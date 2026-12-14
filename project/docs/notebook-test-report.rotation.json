@@ -1,0 +1,11 @@
+{
+  "scope": "slug:rotation",
+  "results": [
+    {
+      "notebook": "project/notebooks/Rotation/rotation_main.ipynb",
+      "status": "PASS",
+      "seconds": 6.1,
+      "errors": []
+    }
+  ]
+}

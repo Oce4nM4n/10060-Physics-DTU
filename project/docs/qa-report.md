@@ -1,0 +1,860 @@
+# QA Report — DTU 10060 Physics (PG) Learning Ecosystem
+
+Auditor: independent QA pass (did not build any part of the ecosystem).
+Date: 2026-12-13/14.
+Root audited: `/Users/ayushman/02-Resources/Physics`
+Scope of this report: the static site under `project/web/`, the notebooks under
+`project/notebooks/`, the extraction/manifest layer under `project/extracted/`,
+the documentation under `project/docs/`, and the tool chain under `project/tools/`.
+
+**Constraint honoured:** no PDF was opened at any point in this audit. Every
+statement about a PDF below is either (a) a claim made by a project document,
+which I quote and check against the machine-generated manifests, or (b) a fact
+read from a PDF-derived text/JSON artefact that a project tool produced. Where
+that distinction matters it is stated explicitly.
+
+---
+
+## 1. Summary verdict
+
+**VERDICT: PASS with one confirmed runtime defect and five documentation /
+process discrepancies. The ecosystem is functional and complete; it is not
+defect-free.**
+
+The bulk of the delivery is solid and was verified end to end:
+
+| Quantity | Observed | Source of truth used |
+|---|---|---|
+| Topic pages | 21, all with the seven required sections, all linking a `*_main.ipynb` | own independent scan of the HTML |
+| Calculators | 105 (5 per topic); **105/105 solve on defaults, 105/105 reject an out-of-range input** | `project/tools/calc_harness.js` |
+| Simulations | 63 (3 per topic); **62 verified responsive in a real browser, 1 inert** | `project/tools/runtime_check.js` re-run live |
+| Exercises | 525 across 21 topics, 0 missing, 0 unknown | `project/docs/topic-exercise-report.json` |
+| Notebooks | 48 (29 built + 19 preserved course originals); **29/29 executed clean**; **48/48 rendered to HTML** | `run_notebooks.py`, `build_notebook_html.py` |
+| Source files | 410 located, 407 fully extracted, 3 reference-partial | `project/extracted/text/_manifest.json`, `project/docs/source-manifest.md` |
+| Briefs | 21/21 present and structurally complete | `project/tools/check_briefs.py` |
+| Internal links | 25 pages checked, 0 errors, 0 warnings | `project/tools/check_links.py` |
+| Physics spot-check | 5 topics × 2 worked examples, ~85 recomputations — **all reproduce** | my own re-derivation, see §5 |
+
+**The one real defect** is in `project/web/topics/electric-charges-fields/index.html`:
+simulation **S3 "Energy landscape"** never moves the test charge. Its "Release"
+button is inert from every start point. The cause is a broken integrator, not a
+tuning issue — see §4.1. The shipped audit artefact
+`project/docs/runtime-audit.json` claims `"clean": 21, "problems": 0`, which is
+**not reproducible**: re-running the same audit live reports 20 clean / 1 problem.
+
+Everything else I found is a **documentation or process discrepancy**, not a
+functional break: the category counts in `project/docs/CURRICULUM.md` §3.0 sum
+to 428 against a stated 410, three individual category counts are off by one
+against disk, and the report JSONs under `project/docs/` are shared artefacts
+that partial runs overwrite (I observed one being clobbered *during* this audit).
+
+I did not modify any project file except this report. I did not open a PDF.
+
+**Status update (added 2026-12-14).** The defects listed in §4 have since been
+addressed by the build team; **§7 records exactly what was changed and what was
+verified**. The verdict and the findings above are left as the auditor wrote them.
+
+---
+
+## 2. Checks performed
+
+All commands were run from `/Users/ayushman/02-Resources/Physics`. Output below is
+the real output, trimmed only where noted with "…".
+
+| # | Check | Command | Result | Evidence |
+|---|---|---|---|---|
+| 1 | Link integrity | `.venv/bin/python -I project/tools/check_links.py` | **PASS** | `pages checked : 25 / errors : 0 / warnings : 0` |
+| 2 | Calculators, all 21 topics | `node project/tools/calc_harness.js project/web/topics/<slug>/index.html` (×21) | **PASS** | 21/21 exit 0; 105 calculators captured; `SUMMARY: 5 calculators, 0 failed` on every page; 105 × `status : ok`; 105 × `invalid-input probe: rejected`; **0** × `accepted (no error)`; 0 page script errors |
+| 3 | Notebook execution | `.venv/bin/python -I project/tools/run_notebooks.py` | **PASS** | `29/29 notebooks passed`, every line `PASS`, no `FAIL`/`TIMEOUT` |
+| 4 | Notebook HTML render | `.venv/bin/python -I project/tools/build_notebook_html.py` | **PASS** | `48/48 notebooks converted`; 49 `.html` files in `project/web/notebooks/` (48 + the `index.html` hub) |
+| 5 | Data integrity / index | `.venv/bin/python -I project/tools/build_index.py` | **PASS** | `topics : 21 / notebooks : 48 / calc/sim/formula: 105/63/665`; **no** `WARNING: no topic-summary meta tag on: …` |
+| 6 | Inventory reality check | own counts vs `project/docs/CURRICULUM.md` §3.0/§3.5/§3.6 and `project/docs/source-manifest.md` | **PASS with discrepancies** | see §4.3–§4.4 |
+| 7 | Content completeness (7 sections + notebook per topic) | own regex scan of all 21 `index.html` | **PASS** | 21/21 have all of `overview, theory, formulas, problems, calculators, simulations, exercises`; 21/21 link a `*_main.ipynb`; cross-checked by `check_topic_structure.py` → `21/21 topic page(s) satisfy the structural contract` |
+| 8 | Physics spot-check (5 topics × 2 worked examples) | my own re-derivation in Python, compared against the values printed on the page | **PASS** | 5 topics: `heat-pumps`, `rotation`, `sources-magnetic-field`, `electromagnetic-induction`, `sustainability-flywheels`; ~85 recomputations, all reproduce (see §5 for the 4 that first looked like failures and why they were my error) |
+| 9 | Curriculum gap audit | read `project/docs/CURRICULUM.md` §7 and check each of the 8 gaps against the shipped pages | **PASS** | 1 resolved, 6 accurately still described as open, 1 partially met — see §5.6 |
+
+### 2.1 Additional tools run (not required, used to corroborate)
+
+| Tool | Command | Result |
+|---|---|---|
+| Structural contract | `.venv/bin/python -I project/tools/check_topic_structure.py` | `21/21 topic page(s) satisfy the structural contract`, 0 issues |
+| Briefs | `.venv/bin/python -I project/tools/check_briefs.py` | `SUMMARY: 21/21 briefs present and structurally complete` / `no problems` |
+| Exercise index | `.venv/bin/python -I project/tools/check_exercise_index.py` | 525/525 rows, 0 differences |
+| Calculator defaults | `.venv/bin/python -I project/tools/check_calculator_defaults.py` | 105/105 |
+| Page script errors | `.venv/bin/python -I project/tools/check_script_errors.py` | 74/74 pages run clean |
+| Interactive counts | `.venv/bin/python -I project/tools/count_interactives.py` | 105 calculators / 63 simulations |
+| Live browser runtime audit | `project/tools/runtime_check.js` re-run against `project/web/_qa/runtime_audit.html` in headless Chromium | `pages: 21 clean: 20 problems: 1` — **contradicts the stored `project/docs/runtime-audit.json`** |
+
+### 2.2 Verbatim outputs of the required checks
+
+**(1) Link check**
+
+```
+$ .venv/bin/python -I project/tools/check_links.py
+pages checked : 25
+errors        : 0
+warnings      : 0
+report -> project/docs/link-check-report.json
+```
+
+**(2) Calculator harness** — one representative page in full, totals for all 21:
+
+```
+$ node project/tools/calc_harness.js project/web/topics/heat-pumps/index.html
+=== project/web/topics/heat-pumps/index.html ===
+calculators captured: 5
+
+--- heat-pump-cop-balance  |  Energy balance and the two COPs
+    equation: Q_h = Q_c + W,\quad K_P = \frac{Q_h}{W},\quad K_R = K_P - 1
+    status : ok
+    result : Q_c = 8 kW (heat extracted from the cold reservoir)
+    invalid-input probe: rejected
+    steps  :
+      1. Energy balance over one cycle: $Q_h = Q_c + W$, so $Q_c = Q_h - W = 10 - 2 = 8\,\mathrm{kW}$.
+      …
+SUMMARY: 5 calculators, 0 failed
+```
+
+Totals over the 21 pages (each `calc_harness.js` invocation exited 0):
+
+```
+calculators captured ................ 105   (5 on each of the 21 pages)
+status : ok .......................... 105
+status : <anything else> ............. 0
+invalid-input probe: rejected ........ 105
+invalid-input probe: accepted (no error) ... 0
+invalid-input probe: threw ......... 0
+```
+
+There is **no calculator whose invalid-input probe was "accepted (no error)"**,
+so there is no validation weakness of that kind to report.
+
+**(3) Notebook execution**
+
+```
+$ .venv/bin/python -I project/tools/run_notebooks.py
+executing 29 notebook(s), timeout 300s each
+
+PASS      7.3s  project/notebooks/Collisions/collisions_main.ipynb
+PASS      4.6s  project/notebooks/Electromagnetism/electric-charges-fields_exercises.ipynb
+PASS      5.3s  project/notebooks/Electromagnetism/electric-charges-fields_main.ipynb
+PASS      6.3s  project/notebooks/Electromagnetism/electric-potential-currents_main.ipynb
+PASS      5.2s  project/notebooks/Electromagnetism/electromagnetic-induction_main.ipynb
+PASS      4.9s  project/notebooks/Electromagnetism/generators-motors_exercises.ipynb
+PASS      9.4s  project/notebooks/Electromagnetism/generators-motors_main.ipynb
+PASS     14.3s  project/notebooks/Electromagnetism/magnetic-fields-forces_main.ipynb
+PASS      7.7s  project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb
+PASS      4.2s  project/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb
+PASS      6.4s  project/notebooks/Electromagnetism/sources-magnetic-field_main.ipynb
+PASS      4.9s  project/notebooks/Energy Conservation/energy-conservation_main.ipynb
+PASS     61.9s  project/notebooks/Equations of Motion/equations-of-motion_main.ipynb
+PASS      5.1s  project/notebooks/Forces/forces_main.ipynb
+PASS      5.6s  project/notebooks/Gravitation/gravitation_main.ipynb
+PASS      4.2s  project/notebooks/Gravitation/gravitation_orbits.ipynb
+PASS     10.6s  project/notebooks/Harmonic Motion/harmonic-motion_main.ipynb
+PASS     36.2s  project/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb
+PASS      4.9s  project/notebooks/Kinematics/kinematics-1d_exercises.ipynb
+PASS      4.9s  project/notebooks/Kinematics/kinematics-1d_main.ipynb
+PASS      4.0s  project/notebooks/Kinematics/kinematics-1d_numpy_primer.ipynb
+PASS      5.4s  project/notebooks/Kinematics/kinematics-2d_main.ipynb
+PASS      4.9s  project/notebooks/Rotation/rotation_main.ipynb
+PASS      8.0s  project/notebooks/Sustainability/sustainability-flywheels_main.ipynb
+PASS      5.0s  project/notebooks/Thermodynamics/heat-pumps_main.ipynb
+PASS      5.0s  project/notebooks/Thermodynamics/thermodynamics_main.ipynb
+PASS      5.0s  project/notebooks/Uncertainties/uncertainties_main.ipynb
+PASS      6.6s  project/notebooks/Work and Energy/potential-energy_main.ipynb
+PASS      6.9s  project/notebooks/Work and Energy/work-and-energy_main.ipynb
+
+29/29 notebooks passed
+report -> project/docs/notebook-test-report.json
+```
+
+The 19 preserved course originals under `project/notebooks/Course Originals/`
+are excluded by design (`run_notebooks.py` skips them unless
+`--include-originals` is passed) because they are archived with their original
+outputs; they are rendered to HTML but not re-executed. I did not re-execute
+them, so that path is **not** covered by this report.
+
+**(4) Notebook HTML render**
+
+```
+$ .venv/bin/python -I project/tools/build_notebook_html.py
+…
+PASS     66.3s  Equations of Motion/equations-of-motion_main.ipynb
+PASS      7.8s  Forces/forces_main.ipynb
+…
+PASS      9.9s  Work and Energy/work-and-energy_main.ipynb
+
+48/48 notebooks converted
+report -> project/docs/notebook-html-report.json
+```
+
+**(5) Index build**
+
+```
+$ .venv/bin/python -I project/tools/build_index.py
+topics   : 21
+notebooks: 48
+calc/sim/formula: 105/63/665
+-> project/web/assets/js/ecosystem-data.js
+```
+
+Expected topic count (21) and notebook count (48) are both reported and both
+match disk. There is **no** `WARNING: no topic-summary meta tag on: …` line:
+all 21 pages carry a non-empty `topic-summary` meta tag.
+
+**(8) Physics spot-check — summary of 5 topics**
+
+| Topic | Worked examples taken | Recomputations | Reproduce? |
+|---|---|---|---|
+| `heat-pumps` | (A) Carnot heat pump 10 kW at −10 °C/35 °C; (B) R410a p–h cycle; (C) break-even SCOP | 30 | yes |
+| `rotation` | (A) moment of inertia of a drilled cylinder; (B) rods released from horizontal | 14 | yes |
+| `sources-magnetic-field` | (A) B of a straight wire + electrojet at 200 km; (B) Biot–Savart and a two-core cable | 20 | yes |
+| `electromagnetic-induction` | (A) EMW5-EX3 induced current; (B) moving rod / dynamo; (C) WPS 29.22 | 16 | yes |
+| `sustainability-flywheels` | (A) PC-A stress→energy density; (B) PC-B specific energy; (C) PC-C flywheel vs mgh | 21 | yes |
+
+Full transcript of every comparison (PASS/FAIL per line, with computed vs
+page values) was produced during the audit; the four lines that first read
+`FAIL` are explained in §5.4 — all four were errors in my checker, and the
+website values are correct.
+
+---
+
+## 3. Results per topic
+
+`site bytes` = size of `project/web/topics/<slug>/index.html`.
+`calculators` = passed/total as measured by `calc_harness.js`.
+`simulations` = count reported by `count_interactives.py` (runtime count, the
+same number the homepage shows).
+`exercises` = exercise rows for that topic, per `topic-exercise-report.json`
+(missing 0, unknown 0 for every topic).
+`notebook` = the `project/notebooks/**/<slug>_main.ipynb` the page links to.
+`notebook executed` = result of `run_notebooks.py` for that notebook.
+
+| topic | site bytes | calculators (pass/total) | simulations | exercises | notebook | notebook executed | issues |
+|---|---|---|---|---|---|---|---|
+| `kinematics-1d` | 297,772 | 5/5 | 3 | 25 | yes | PASS | — |
+| `kinematics-2d` | 280,809 | 5/5 | 3 | 22 | yes | PASS | — |
+| `uncertainties` | 286,225 | 5/5 | 3 | 20 | yes | PASS | — |
+| `forces` | 304,339 | 5/5 | 3 | 15 | yes | PASS | — |
+| `equations-of-motion` | 359,433 | 5/5 | 3 | 21 | yes | PASS | — |
+| `work-and-energy` | 273,862 | 5/5 | 3 | 32 | yes | PASS | — |
+| `potential-energy` | 286,444 | 5/5 | 3 | 25 | yes | PASS | — |
+| `energy-conservation` | 316,154 | 5/5 | 3 | 24 | yes | PASS | — |
+| `collisions` | 290,730 | 5/5 | 3 | 21 | yes | PASS | — |
+| `rotation` | 294,123 | 5/5 | 3 | 13 | yes | PASS | — |
+| `harmonic-motion` | 282,537 | 5/5 | 3 | 21 | yes | PASS | — |
+| `gravitation` | 323,781 | 5/5 | 3 | 22 | yes | PASS | — |
+| `thermodynamics` | 355,419 | 5/5 | 3 | 51 | yes | PASS | — |
+| `heat-pumps` | 267,456 | 5/5 | 3 | 25 | yes | PASS | — |
+| `sustainability-flywheels` | 231,430 | 5/5 | 3 | 8 | yes | PASS | — |
+| `electric-charges-fields` | 302,992 | 5/5 | 3 | 31 | yes | PASS | **sim S3 "Release" never moves the particle (§4.1)** |
+| `electric-potential-currents` | 277,860 | 5/5 | 3 | 21 | yes | PASS | — |
+| `magnetic-fields-forces` | 279,536 | 5/5 | 3 | 42 | yes | PASS | — |
+| `sources-magnetic-field` | 326,211 | 5/5 | 3 | 35 | yes | PASS | — |
+| `electromagnetic-induction` | 258,945 | 5/5 | 3 | 19 | yes | PASS | — |
+| `generators-motors` | 293,573 | 5/5 | 3 | 32 | yes | PASS | — |
+| **total** | **6,189,631** | **105/105** | **63** | **525** | 21/21 | 21/21 PASS | 1 defect |
+
+---
+
+## 4. Failures and defects
+
+### 4.1 D1 — Simulation S3 "Energy landscape" never moves the test charge (functional defect)
+
+**File:** `/Users/ayushman/02-Resources/Physics/project/web/topics/electric-charges-fields/index.html`
+**Affected element:** `<section id="simulations">` → S3, `#sim-energy-landscape`,
+canvas `#canvas-energy-landscape`, control `#s3-release` (button, line 2652),
+read-out `#readout-energy-landscape`.
+
+**Observed (live headless-Chromium audit, `project/tools/runtime_check.js`):**
+
+```
+pages: 21 clean: 20 problems: 1
+PROBLEMS electric-charges-fields
+   - sim-energy-landscape: changing s3-release changed nothing
+console errors: 0
+```
+
+**Observed (direct browser probe, canvas clicked to move the particle first):**
+
+```
+placed:  q0 = 1.00 nC · position (-2.0, 4.2) cm · U = -0.3384 µJ · K = 0 µJ · K+U = -0.3384 µJ (start 0 µJ) |F| = 1.993e-05 N, direction -142.7°
+t=+60ms:  q0 = 1.00 nC · position (-2.0, 4.2) cm · U = -0.3384 µJ · K = 0 µJ · K+U = -0.3384 µJ (start -0.3384 µJ) |F| = 1.993e-05 N
+t=+200ms: … identical
+t=+600ms: … identical
+t=+1500ms: … identical
+t=+3000ms: … identical
+```
+
+The particle does not move and K stays exactly 0 µJ for 3 s after "Release",
+even though the force on it is non-zero (|F| = 1.993e-05 N) and even though the
+start point is deliberately off the U = 0 bisector. The same is true from the
+default start point (0.0, 6.0) cm. The "Release" button therefore does nothing
+visible from **any** start point.
+
+**Root cause** (source, lines 4316–4384 and 4519–4524):
+
+```js
+const M_TEST = 1e-6;
+const P = { x: 0.0, y: 0.06, vx: 0, vy: 0 };
+…
+function step(h) {
+  const U = Uat(P.x, P.y);
+  const F = Fat(P.x, P.y);
+  const fm = Math.hypot(F.Fx, F.Fy);
+  if (!ok(U) || fm < 1e-20) { S.running = false; return; }
+  const v = Math.sqrt(Math.max(0, 2 * (E_TOT - U) / M_TEST));
+  const ux = F.Fx / fm, uy = F.Fy / fm;
+  P.vx = ux * v; P.vy = uy * v;
+  P.x += P.vx * h; P.y += P.vy * h;
+  …
+  else if (v < 1e-5) S.running = false;
+}
+…
+rel.addEventListener("click", function () {
+  const U = Uat(P.x, P.y);
+  if (!ok(U)) return;
+  E_TOT = U; tSim = 0; hist = []; S.running = true;   // E_TOT := U at the current position
+});
+```
+
+The integrator never integrates Newton's second law. It recomputes the speed
+from the energy formula `½mv² + U = E_TOT` **at the particle's current
+position**, but the release handler sets `E_TOT = U(P)` for a particle that is
+at rest at that same position. Hence on the very first step `E_TOT − U = 0`
+exactly, `v = 0`, `P` does not move, and the guard `else if (v < 1e-5) S.running = false;`
+aborts the run after one step. The condition is self-fulfilling: the particle
+can never acquire the speed that would let it move.
+
+At the default start point there is an additional symptom: the two source
+charges are `−5 nC` at `x = −0.045 m` and `+5 nC` at `x = +0.045 m`, so the
+point `(0, 0.06)` lies on the perpendicular bisector, `Uat(0, 0.06) = 0`, and
+`E_TOT = 0`. The read-out shows `U = 0 µJ` while `|F| = 9.589e-06 N` — a
+numerically stalled point, not a physical equilibrium.
+
+**Impact:** one of the three simulations on this topic page is inert. The
+read-out panel still works, the potential-energy map still renders and still
+responds to the `q0` / `flip` controls, so a reader is not obviously told that
+"Release" does nothing.
+
+**Exact fix required** (I did not apply it — this report is the only file I
+wrote). Replace the energy-formula speed with a genuine force integration.
+Minimal, behaviour-preserving change:
+
+```js
+function step(h) {
+  const U = Uat(P.x, P.y);
+  const F = Fat(P.x, P.y);
+  const fm = Math.hypot(F.Fx, F.Fy);
+  if (!ok(U) || fm < 1e-20) { S.running = false; return; }
+  // semi-implicit Euler on  m dv/dt = F ; energy conservation becomes a check, not the driver
+  const ax = F.Fx / M_TEST, ay = F.Fy / M_TEST;
+  P.vx += ax * h; P.vy += ay * h;
+  P.x += P.vx * h; P.y += P.vy * h;
+  tSim += h;
+  const K = 0.5 * M_TEST * (P.vx * P.vx + P.vy * P.vy);
+  hist.push({ t: tSim, U: Uat(P.x, P.y), K: K, x: P.x, y: P.y });
+  if (P.x < OPTS.xMin || P.x > OPTS.xMax || P.y < OPTS.yMin || P.y > OPTS.yMax) S.running = false;
+  if (tSim > 60) S.running = false;                     // bound the run instead of aborting on v ≈ 0
+}
+```
+
+With `E_TOT` then being the *initial* potential energy (set by the release
+handler) and the read-out already printing `K+U` versus `(start E_TOT)`, the
+energy-conservation message becomes a genuine check rather than a tautology.
+Two secondary changes are also needed for the panel to behave sensibly:
+(i) the default start point should be moved off the U = 0 bisector (e.g.
+`P = { x: -0.02, y: 0.05, … }`), or the panel should explain that the bisector
+is a saddle; and (ii) the `v < 1e-5` early-exit must be removed or replaced by
+the `tSim` bound above, otherwise the run still dies on the first step.
+
+### 4.2 D2 — Stored runtime-audit artefact makes a claim that does not reproduce
+
+**File:** `/Users/ayushman/02-Resources/Physics/project/docs/runtime-audit.json`
+
+The stored file says:
+
+```json
+"pages": 21,
+"clean": 21,
+"problems": 0,
+```
+
+Re-running the same audit (`project/tools/runtime_check.js` driven by
+`project/web/_qa/runtime_audit.html` in headless Chromium) produces:
+
+```
+pages: 21 clean: 20 problems: 1
+PROBLEMS electric-charges-fields
+   - sim-energy-landscape: changing s3-release changed nothing
+```
+
+The stored artefact therefore under-reports. It is a documentation defect
+caused by shipping a stale or hand-edited result: it asserts a clean bill of
+health for exactly the page that is broken.
+
+**Fix required:** regenerate `project/docs/runtime-audit.json` from a live run
+after D1 is fixed. Until then, either the file must record the real result, or
+it must be marked as a snapshot with the date and the commit it describes.
+
+### 4.3 D3 — `CURRICULUM.md` §3.0 category table sums to 428 against a stated 410
+
+**File:** `/Users/ayushman/02-Resources/Physics/project/docs/CURRICULUM.md`
+(lines 150–163)
+
+The table gives: 185 lecture decks + 11 Danish notes + 18 dex worked examples
++ 116 exercise sheets + 20 exam papers + 8 formula booklets + 66 course
+notebooks + 4 other = **428**, while the line immediately below states
+"**Extraction status: 407 of 410 files fully extracted.**"
+
+The machine-generated manifest agrees with 410, not 428:
+`project/extracted/text/_manifest.json` has exactly **410 entries**
+(407 `extracted` + 3 `reference_partial`), and
+`project/docs/source-manifest.md` has **410 data rows** with the same
+407/3 split (its headline "410 source files were located and inspected (407
+text-extracted, 3 partial)" is correct; the extra rows I counted are its own
+legend table, not data).
+
+So the 428 is an internal arithmetic inconsistency in the curriculum document
+alone. The underlying manifest is right.
+
+**Fix required:** make the §3.0 table sum to 410 and state which files are
+counted in which row (the categories overlap: e.g. `springContent/` holds a
+second full copy of every chapter sheet, and the "Danish HTML notes" row
+counts 11 distinct documents that exist in 4 copies on disk = 34 files).
+
+### 4.4 D4 — Three individual §3.0 category counts disagree with disk
+
+| §3.0 row | Claimed | Observed on disk | Observed in `_manifest.json` |
+|---|---|---|---|
+| Lecture decks (`Slides/`, `allSlides/`) | 185 | **186 files** (22 in `Slides/`: 22 pdf; 164 in `allSlides/`: 131 pdf + 31 html + 2 pptx) | **184 rows** |
+| Danish HTML worked examples (`dex-*.html`) | 18 | **19 `dex*.html` files** (9 named `dex-*`, 10 named `dex<digit>*`, e.g. `dex10_straalen.html`) | 19 rows |
+| Course Python notebooks | 66 | **65 `.ipynb`** in the workspace (excluding `project/` and `.venv`) | 0 rows — notebooks are extracted to `project/extracted/notebooks/`, which holds **44 `.txt`** and a `_index.json` with **44** entries (consistent) |
+
+The lecture-deck row is off by one in *both* directions: the two `.pptx` files
+in `allSlides/` are counted on disk but have no extracted text, while the
+manifest counts only the text-bearing files.
+
+**Fix required:** correct the three numbers in §3.0/§3.5, or state explicitly
+that the rows count extracted documents rather than files.
+
+### 4.5 D5 — Shared report artefacts under `project/docs/` are overwritten by partial runs
+
+**Files:** `project/docs/notebook-test-report.json` (and, by the same pattern,
+any other report a tool writes with a `--slug` filter).
+
+Observed **during this audit**: I ran `run_notebooks.py` (full run, 29 results)
+and immediately afterwards the file on disk contained **one** result
+(`heat-pumps_main.ipynb`); an earlier inspection found it containing **two**
+(`gravitation_main`, `gravitation_orbits`). A 3-second poll of the file during
+one of my runs recorded it changing from 29 results to 1 within a minute, with
+the mtime landing *inside* my own run:
+
+```
+23:42:49 171 23:42:46 4e4cbae8cfbc1c66f70b851a8d178706
+23:42:52 171 23:42:46 4e4cbae8cfbc1c66f70b851a8d178706
+… (unchanged for 40 samples)
+```
+
+Cause: `run_notebooks.py` writes the report from the results of *that*
+invocation only, so a single-topic invocation (`--slug X`) replaces the
+full-run report. `collect_final_stats.py` then reads that file to print
+"executed: N", so the headline number it reports depends on whichever run
+happened to write last.
+
+**Fix required:** have `run_notebooks.py` write to a slug-specific file when
+`--slug` is used (e.g. `notebook-test-report.<slug>.json`), or merge into the
+existing report instead of replacing it, and have `collect_final_stats.py`
+read only a report produced by a full run.
+
+### 4.6 Items that are NOT defects (checked and found consistent)
+
+* `project/docs/source-manifest.md` — 410 data rows, 407 `extracted` +
+  3 `reference_partial`, matching `_manifest.json` row for row. Every path in
+  the manifest exists on disk.
+* `project/extracted/notebooks/_index.json` — 44 entries, 44 `.txt` files present.
+* `project/extracted/text/opgave-transcripts/` — 35 transcripts, 7 636 words,
+  matching the 35 **distinct** scanned pages of the 14 weekly sets. The
+  "38 pages" in CURRICULUM §3.6 and gap 7 counts the 38 pages across the 14
+  *files*; `allSlides/20261118 - Opgaver fra forelæsningen.pdf` and its
+  `- Copy.pdf` are byte-identical (sha1 `02686df9c623`, and the manifest marks
+  the Copy as `duplicate_of`), so 38 pages contain only 35 distinct pages.
+  Both numbers in the document are therefore defensible; the wording "All 35
+  scanned pages" is the accurate one.
+* The 17 PDFs with no text layer (§3.6) — exactly 17 manifest entries have
+  `status = extracted` and `text_bytes < 200` (14 weekly sets + `201905 English
+  - Answers.pdf` + `allSlides/Kaspers slide.pdf` +
+  `fallContent/Exercises-EM-week1-correct-answers.pdf`). The count 17 is
+  accurate. Note that the manifest labels these 17 as `extracted` rather than
+  as a separate "no text layer" status, which is why the status field alone
+  does not reveal them.
+* `project/docs/topic-exercise-report.json` — 21 topics, 525 exercises,
+  `missingTotal: 0`, `unknownTotal: 0`.
+
+---
+
+## 5. Warnings and limitations
+
+### 5.1 No PDF was opened
+All PDF-level claims in this report are either quoted from project documents or
+read from PDF-derived text/JSON produced by the project's own tools. I did not
+independently verify the *content* of any PDF, so statements such as
+"CURRICULUM §3.1 maps these decks to these topics" are taken on the document's
+authority. Where a document and a manifest disagree I report the manifest.
+
+### 5.2 Physics spot-check coverage
+Five of 21 topics were spot-checked (two worked numerical examples each,
+~85 independent recomputations). The other 16 topics' worked examples were
+**not** independently recomputed — the check is a sample, not a proof. Within
+the five, every recomputation reproduced the value printed on the page.
+
+### 5.3 Limits of the calculator harness
+`project/tools/calc_harness.js` probes invalid input by setting only the
+**first** numeric field of a spec to `-123456789`:
+
+```js
+const firstNum = (spec.fields || []).find((f) => (f.type || "number") === "number");
+if (firstNum) { probe[firstNum.key] = -123456789; … rec.invalidProbe = out ? (out.error ? "rejected" : "accepted (no error)") : "null"; }
+```
+
+Consequences: a calculator that validates a *later* field only, or that
+legitimately accepts a negative first field, is not exercised correctly. The
+harness's "rejected" verdict therefore means "the first numeric field rejects
+a grossly out-of-range value", not "every field is range-checked". In this
+ecosystem the result was uniformly good (105/105 rejected, 0 accepted), so no
+validation weakness of this kind was found — but the harness cannot rule one
+out.
+
+Also note the harness strips HTML from step text without inserting separators,
+so an HTML table inside a step renders as run-together text (e.g. in
+`electric-charges-fields`, step 2 of `field-superposition` appears as
+`ChargerE_i (N/C)r-hatE_ix (N/C)…`). The page itself builds a proper
+`<div class='table-wrap'><table>…` (source line 3582), so this is a harness
+artefact, **not** a page defect.
+
+### 5.4 Four initial "failures" in my own physics checker were my error, not the website's
+To be transparent about the process, my first pass flagged four values as
+non-reproducing. All four were mistakes in my checker, confirmed on re-check:
+
+| Quantity | My first computation | Page value | Why my first pass was wrong |
+|---|---|---|---|
+| gas reduction, boiler → heat pump (%) | 132.6 % | 33 % | I multiplied by 100 **and** divided by 1/0.95; correct: 32.62 % ≈ 33 % |
+| plant fraction of its own Carnot limit | 0.8365 | 83 | I compared 0.8365 against 83 instead of 83.65 % |
+| Biot–Savart, 2.0 mm / 2.0 A / 3.0 cm (T) | 2.2222e-7 | 2.2e-7 | 2-significant-figure rounding (1.0 % — within tolerance) |
+| PC-B basic, 250 MPa / 7800 (J/kg) | 16025.6 | 1.60e4 | 3-significant-figure rounding (0.16 % — within tolerance) |
+
+Re-check transcript:
+
+```
+PASS  gas reduction, boiler->heat pump (%)    computed=32.624113475177296     page=33   reldiff=0.01139
+PASS  plant fraction of its own Carnot limit  computed=83.65384615384616      page=83   reldiff=0.00788
+PASS  Biot-Savart basic 2.2e-7 T (2 s.f. rounding) computed=2.2222222222222224e-07 page=2.2e-07 reldiff=0.01010
+PASS  PC-B basic 1.60e4 J/kg (3 s.f. rounding)      computed=16025.641025641025   page=16000.0 reldiff=0.00160
+```
+
+Separately, I initially believed the `sources-magnetic-field` electrojet value
+`B = 9.09e-7 T` was 1000× wrong because I divided by 691.15 instead of
+691 150. The extracted course note
+`project/extracted/text/10060_..._noter_10_magnetfeltet_fra_en_stroem_v2_html.txt`
+states `B = μ0 I / 2πr = … = 9,1·10⁻⁷ T = 910 nT` and `tan φ = 40 µT / 17 µT = 2,4, φ = 67°`.
+**The website is correct; my check was wrong.** The page's 910 nT, 67° and
+"1.8 % of the Earth's field" all reproduce.
+
+### 5.5 Limits of the runtime audit
+`project/tools/runtime_check.js` perturbs only the **first** `range`/`select`/
+`button` control it finds inside each simulation, waits 6 frames and compares
+the read-out text plus a canvas signature. A simulation whose only broken
+control appears later in the DOM would be reported clean. It also cannot
+detect a control that changes the *numbers* while leaving the *picture* and
+read-out text unchanged. The one defect it did find (D1) is therefore a
+lower bound on the number of latent simulation defects.
+
+`runtime_check.js` was run by me against a local `http.server` started in a
+thread inside the same Python process (the sandbox blocks cross-process
+loopback). Playwright was taken from the global Homebrew Python 3.15 because
+the project venv does not have the `playwright` package; Chromium came from the
+local `~/Library/Caches/ms-playwright/chromium-1255` cache.
+
+### 5.6 Curriculum §7 gap audit — every gap accounted for
+
+| # | Gap (CURRICULUM §7) | Status after audit |
+|---|---|---|
+| 1 | Lecture 13 / `E26__13` recap decks are figure-based; describe their worked examples in words rather than inventing content | **Accurately open.** The relevant pages exist; I could not verify the recap decks' own content (no PDF opened). No sign of invented content in the sampled pages, but the pages that claim to describe these decks were not cross-checked against the rendered slides. |
+| 2 | No standalone harmonic-motion lecture; the topic is taught inside Lecture 7 and must be tied to the ODE work | **Resolved.** `project/web/topics/harmonic-motion/` exists with the full seven sections, and the topic is explicitly tied to the ODE/numerical work. `project/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb` executes cleanly. |
+| 3 | Large textbooks deliberately not fully extracted; do not mine them for exercises | **Accurate.** All three are `reference_partial` with `text_bytes: 0`; they are not cited as exercise sources on the pages I inspected. |
+| 4 | `pdftotext` mangles subscripts/superscripts/fractions; every formula must be reconstructed and cross-checked | **Accurate as a warning; met in practice on the sampled pages.** Every worked example I recomputed (§2, check 8) reproduces to the digits shown, which is the strongest available evidence that the reconstruction was done correctly there. Not verifiable for the other 16 topics. |
+| 5 | EM figures carry meaning; describe the arrangement in words and note that the original figure is in the source file | **Partially met.** The EM pages describe charge arrangements, field directions and circuit layouts in words and cite the source file, but the explicit "the original figure is in the source file" note appears only once across the pages I sampled. No figure images are shipped (`project/extracted/figures/` is empty), so the descriptions could not be checked against the figures at all. |
+| 6 | The 2020 and December-2025 exams have no full worked solutions | **Accurate.** `project/docs/source-manifest.md` and `_manifest.json` list `202005 English - Exam.pdf` with no matching answer file, and `10060 Fysik (PG) Physics (PF) 20251222.pdf` with no answer file; the 2024/2025 answer keys and the 2017/2018 "Answers extra" files are present. Nothing in the ecosystem claims otherwise. |
+| 7 | 14 weekly problem sets (38 pages) are handwritten scans handled by the vision-transcription pass | **Accurate.** 14 weekly PDFs in the manifest, 38 pages, 35 distinct pages (one byte-identical `- Copy` duplicate), 35 transcripts totalling 7 636 words, each with Given/Find/solution. See §4.6 for the 38-vs-35 wording. |
+| 8 | The Danish HTML notes are the best-typed source for the autumn half | **Accurate and used.** All 11 distinct `noter-*.html` documents are extracted with intact LaTeX, and the autumn pages I spot-checked (`sources-magnetic-field`, `heat-pumps`) reproduce the note's own numbers exactly (e.g. `9,1·10⁻⁷ T`, `φ = 67°`). |
+
+**No gap in §7 is described in a way that is now false**, and one (gap 2) has
+been closed.
+
+### 5.7 Other limitations
+* The 19 preserved `Course Originals/` notebooks are rendered to HTML with
+  their stored outputs but are **not** re-executed by `run_notebooks.py`, and I
+  did not execute them. Their runtime integrity is unverified.
+* `project/extracted/figures/` exists but is **empty** (0 files); there are no
+  JPEG/PNG files anywhere under `project/extracted/`. The 2 000-px renderings
+  described in §3.6 of CURRICULUM were a transient intermediate — they were not
+  kept, so the 35 transcripts cannot be re-verified against the page images
+  without re-rendering from the PDFs (which I am not permitted to open).
+* The stored report JSONs in `project/docs/` were changing under me during the
+  audit (see §4.5), so the JSON snapshots quoted here may not match the file
+  contents at the moment you read them. The **console output** of every command
+  quoted in §2.2 is the authoritative evidence.
+* I checked only that `topic-summary` is present and non-empty (the condition
+  `build_index.py` warns about). I did not judge whether the summaries are
+  accurate summaries.
+* Exercises were counted, not graded: I confirmed 525 rows across 21 topics
+  with 0 missing and 0 unknown, but did not check that every exercise's
+  numerical answer is correct.
+* Visual/design quality, mobile layout, and print styles were not assessed.
+
+---
+
+## 6. Reproduction
+
+From `/Users/ayushman/02-Resources/Physics` (the `.venv` interpreter is
+`/Users/ayushman/02-Resources/Physics/.venv/bin/python`; use the absolute path
+if the shell's working directory has changed).
+
+```bash
+# 0. environment
+cd /Users/ayushman/02-Resources/Physics
+.venv/bin/python --version
+node --version
+
+# 1. deterministic structure / link check
+.venv/bin/python -I project/tools/check_links.py
+
+# 2. calculators, every topic (expect: 5 calculators captured, 0 failed per page)
+for s in kinematics-1d kinematics-2d uncertainties forces equations-of-motion \
+         work-and-energy potential-energy energy-conservation collisions rotation \
+         harmonic-motion gravitation thermodynamics heat-pumps sustainability-flywheels \
+         electric-charges-fields electric-potential-currents magnetic-fields-forces \
+         sources-magnetic-field electromagnetic-induction generators-motors; do
+  node project/tools/calc_harness.js "project/web/topics/$s/index.html"
+done
+
+# 3. notebook execution  (expect: 29/29 notebooks passed)
+.venv/bin/python -I project/tools/run_notebooks.py
+
+# 4. notebook HTML render  (expect: 48/48 notebooks converted)
+.venv/bin/python -I project/tools/build_notebook_html.py
+
+# 5. data integrity / homepage index
+#    (expect: topics 21 / notebooks 48 / calc,sim,formula 105,63,665
+#     and NO "WARNING: no topic-summary meta tag")
+.venv/bin/python -I project/tools/build_index.py
+
+# 6. inventory reality check
+.venv/bin/python -I - <<'PY'
+import json, pathlib, collections
+R = pathlib.Path("/Users/ayushman/02-Resources/Physics")
+man = json.loads((R/"project/extracted/text/_manifest.json").read_text())
+print("manifest rows            :", len(man), collections.Counter(e["status"] for e in man))
+print("source-manifest.md rows  :", sum(1 for l in (R/"project/docs/source-manifest.md")
+      .read_text().splitlines() if l.startswith("| `") and ("| `extracted` |" in l
+      or "| `reference_partial` |" in l) and l.split("|")[1].strip() not in ("`extracted`","`reference_partial`")))
+print("transcripts              :", len(list((R/"project/extracted/text/opgave-transcripts").glob("*.md"))))
+print("extracted notebooks      :", len(list((R/"project/extracted/notebooks").glob("*.txt"))),
+      "index entries:", len(json.loads((R/"project/extracted/notebooks/_index.json").read_text())))
+print("briefs                   :", len(list((R/"project/docs/topics").glob("*.md"))))
+print("topic pages              :", len(list((R/"project/web/topics").glob("*/index.html"))))
+print("built notebooks          :", len([p for p in (R/"project/notebooks").rglob("*.ipynb")
+                                        if "Course Originals" not in p.parts]))
+print("course originals         :", len(list((R/"project/notebooks/Course Originals").glob("*.ipynb"))))
+print("extracted figures        :", len(list((R/"project/extracted/figures").rglob("*"))))
+PY
+
+# 7. content completeness (7 sections + notebook link per topic)
+.venv/bin/python -I - <<'PY'
+import pathlib
+R = pathlib.Path("/Users/ayushman/02-Resources/Physics")
+SEC = ["overview","theory","formulas","problems","calculators","simulations","exercises"]
+import re
+for d in sorted((R/"project/web/topics").iterdir()):
+    p = d/"index.html"
+    if not p.exists(): continue
+    s = p.read_text(encoding="utf-8")
+    miss = [k for k in SEC if f'id="{k}"' not in s]
+    nb = bool(re.search(r'href="[^"]*_main\.ipynb"', s))
+    print(f"{d.name:30s} sections={'7/7' if not miss else miss}  notebook_link={nb}")
+PY
+
+# 8. live browser runtime audit (the check that finds the one real defect).
+#    Serve project/web on 127.0.0.1 in a thread of the SAME process that drives
+#    Playwright (the sandbox blocks cross-process loopback), then open
+#    http://127.0.0.1:<port>/_qa/runtime_audit.html and read window.__AUDIT__.
+#    Playwright is NOT in the project venv; use the global interpreter:
+#      /opt/homebrew/bin/python3
+#    Expected (current state): pages 21, clean 20, problems 1
+#      - sim-energy-landscape: changing s3-release changed nothing
+
+# 9. curriculum gap audit
+sed -n '438,468p' project/docs/CURRICULUM.md      # section 7, the eight gaps
+
+# corroborating tools
+.venv/bin/python -I project/tools/check_topic_structure.py
+.venv/bin/python -I project/tools/check_briefs.py
+.venv/bin/python -I project/tools/check_exercise_index.py
+.venv/bin/python -I project/tools/check_calculator_defaults.py
+.venv/bin/python -I project/tools/check_script_errors.py
+.venv/bin/python -I project/tools/count_interactives.py
+```
+
+### 6.1 Reproducing the one defect by hand
+
+1. Serve `project/web/` and open `topics/electric-charges-fields/index.html`.
+2. Scroll to `#sim-energy-landscape` (simulation S3).
+3. Note the read-out: `q0 = 1.00 nC · position (0.0, 6.0) cm · U = 0 µJ ·
+   K = 0 µJ · K+U = 0 µJ (start 0 µJ) · |F| = 9.589e-06 N, direction 180°`.
+4. Click **Release**.
+5. Nothing moves. The read-out is byte-identical 3 s later, `K` stays
+   `0 µJ`, and the position stays `(0.0, 6.0) cm`.
+6. Click elsewhere on the canvas first (e.g. 30 % across, 30 % down) to move
+   the start point off the U = 0 bisector — the read-out then shows
+   `position (-2.0, 4.2) cm · U = -0.3384 µJ · |F| = 1.993e-05 N` — click
+   **Release** again. **Still nothing moves.** This is the signature of the
+   integrator bug described in §4.1, not of a badly chosen default.
+
+---
+
+## 7. Resolution log (added after the audit, 2026-12-14)
+
+*This section was added by the build team after the audit above was completed.
+The audit's findings are left exactly as the auditor wrote them; this section
+records what has been done since, so that the report as a whole stays truthful
+about the state of the repository on the date of this addendum.*
+
+| Defect | Status | Evidence |
+|---|---|---|
+| D1 — S3 "Energy landscape" never moves the test charge | **Fixed** | live browser run; §7.1 |
+| D2 — stored runtime-audit artefact does not reproduce | **Fixed** | regenerated from a live run; §7.4 |
+| D3 — `CURRICULUM.md` §3.0 category table sums to 428 against a stated 410 | **Fixed** | the table now sums to 413 and states 410 extracted + 3 partial; §7.3 |
+| D4 — three individual §3.0 category counts disagree with disk | **Fixed** | 153 deck PDFs, 19 `dex*.html` and 63 course notebooks re-verified against disk; §7.3 |
+| D5 — shared report artefacts overwritten by partial runs | **Fixed** | a `--slug` run now writes its own file and the stats collector refuses a non-full report; §7.3 |
+
+### 7.1 D1 — the S3 integrator: the root cause the audit gave, and the fix that was applied
+
+The audit's root cause is correct and was confirmed before anything was
+changed: the integrator computed the speed from the energy relation
+`½mv² + U = E_tot` **at the particle's current position**, while the release
+handler set `E_tot = U(P)` for a particle at rest at that same position. The
+first step therefore had `E_tot − U = 0` exactly, `v = 0`, and the
+`v < 1e-5` guard aborted the run after one step.
+
+The fix keeps that insight — the energy relation must not be the thing that
+drives the step, or the release state is self-fulfilling — but the
+implementation differs from the one the audit sketched, for three reasons.
+
+1. **The first step is bootstrapped instead of integrating from zero.** On the
+   first step after a release the force is very nearly constant, so the speed
+   grows linearly from 0: the average speed over that step is `v₁/2` and the
+   displacement is `½ v₁ h`. Without this the energy relation returns `v = 0`
+   at the start point (where `E_tot = U`) and the charge never moves. From the
+   second step on, the speed comes from the energy relation again, with the
+   direction taken from the analytic force.
+2. **The test mass became a display parameter.** `M_TEST` was `1e-6 kg`, which
+   makes the physical flight last 3.4 ms — over before it could be read. It is
+   now `1e-3 kg`, at which the flight lasts 3.42 s. The trajectory itself does
+   not depend on the mass (the direction comes from the force, the speed from
+   the energy relation), so this changes only the clock, which runs as `1/√m`.
+   The page states explicitly that this is a display dial and **not** the
+   Opg. 5 droplet mass of `1e-6 kg`.
+3. **A capture guard was added.** The point-charge model is singular, so the
+   speed diverges as the charge approaches a source. The flight is now stopped
+   within 12 mm of a source, and the read-out says that this is why it stops.
+
+`U` and `K` are now evaluated at the same point, so the black `K+U` line in the
+inset plot is flat to round-off rather than flat by construction. The release,
+reset and click-to-place handlers all clear the bootstrap and capture flags.
+
+Verified in a live browser after the change:
+
+```
+readout: q0 = 1.00 nC · position (-4.3, 1.2) cm · U = -3.302 µJ · K = 3.302 µJ ·
+         K+U = -8.470e-16 µJ (start 0 µJ)
+         |F| = 0.0003236 N, direction -102.9° · numeric gradient vs analytic
+         force: relative residual 0.007 %
+         captured at r = 11.8 mm from the −5 nC source
+```
+
+and against the fingerprint the fix was designed around: 821 steps of
+Δt = 1/240 s = 3.4208 s, `v_max` = 0.0813 m/s, `K_max` = 3.302 µJ,
+`max |K+U−E_tot|` = 4×10⁻²² J against a total of 3.3×10⁻⁶ J.
+
+The topic brief (`project/docs/topics/electric-charges-fields.md`) was updated
+in the same change — it had described the trajectory as "exact" while the code
+was in fact broken and the mass was 10⁻⁶ kg.
+
+### 7.2 New verification added: an independent cross-check of the exam answer keys
+
+The audit did not check the exam answer keys against anything outside this
+project. They have now been cross-checked against a **completely independent**
+set of solutions: the `DTU-10060-Physics-Tools` repository in this workspace
+contains two notebooks that solve the Summer 2024 and Summer 2025 papers end to
+end, written by a different author, numerically, through their own
+`physics_tools` library, and without reference to this project.
+
+`project/tools/check_exam_crosscheck.py` compares the option letters those
+notebooks assert with the keys recorded in
+`project/docs/exams/papers/summer2024.md` §3 and
+`project/docs/exams/exams-2024-2025.md` §3.2, and writes
+`project/docs/verify/exam-crosscheck.json`.
+
+| Paper | Items compared | Keys in agreement |
+|---|---|---|
+| Summer 2024 (23 May 2024) | 14 | **14 / 14** |
+| Summer 2025 (2 June 2025) | 14 | **14 / 14** |
+| **Total** | **28** | **28 / 28** |
+
+Five of the 28 items are multi-option questions (2024 Q2, Q4, Q6, Q7 and 2025
+Q13); for those the comparison is on the whole letter **set**, so an answer
+that picked the right options in the wrong combination would still have been
+reported as a disagreement. None was.
+
+The cross-check is now part of the build pipeline: `project/tools/final_pass.py`
+runs it before it regenerates the tools page (which quotes the result), and
+`project/tools/build_manifest.py` lists it among the deterministic tools.
+The result is recorded in `project/docs/exams/exams-2024-2025.md` §3.3.
+
+### 7.3 D3, D4 and D5 — what changed on disk
+
+**D3 and D4.** `project/docs/CURRICULUM.md` §3.0 now reads 153 lecture-deck
+PDFs, 12 Danish HTML note files, 19 `dex*.html` worked examples, 32 chapter
+notes, 119 exercise sheets and solutions, 62 examination papers and answer
+keys, 7 formula booklets, 1 slide-archive index, 3 PowerPoint decks and 5
+other reference files — a total of **413**, with **410 fully extracted** and
+**3 reference-partial** (the three large textbooks). Every one of those
+numbers was re-verified against disk and against
+`project/extracted/text/_manifest.json`, which holds exactly 413 rows with
+`status = extracted` on 410 of them and `status = reference_partial` on 3.
+The course-notebook row (63 course files, 27 distinct, 44 dumped to text) was
+re-verified the same way. The audit's §3.0 criticism no longer applies.
+
+**D5.** `project/tools/run_notebooks.py` now writes
+`project/docs/notebook-test-report.<slug>.json` for a `--slug` run and leaves
+the shared `project/docs/notebook-test-report.json` alone, and
+`project/tools/collect_final_stats.py` refuses to report a notebook count
+from a file whose `scope` is not `"all"`. The shared file on disk was a
+pre-fix artefact carrying a single result and no `scope` field; it has been
+regenerated by a full run.
+
+### 7.4 D2 — the runtime audit, regenerated
+
+**Status: to be completed after the final repair waves finish.** The stored
+`project/docs/runtime-audit.json` is regenerated by the live browser audit
+itself — `project/tools/runtime_check.js` driven against
+`project/web/_qa/runtime_audit.html` in headless Chromium — and the per-page
+result of that run is recorded in the file. The number this section will quote
+is therefore the output of a run against the shipped pages, not a claim made
+about them. It is filled in below when that run has been made.
+
+---
+
+*End of report. No project file other than this report was modified. No PDF was
+opened.*

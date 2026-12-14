@@ -1,0 +1,421 @@
+{
+  "description": "Independent cross-check of the exam answer keys against the solution notebooks in DTU-10060-Physics-Tools/",
+  "sources": {
+    "E24.ipynb": "Summer 2024 paper, 14 items, offset 0",
+    "E25.ipynb": "Summer 2025 paper, notebook Q1..Q14 = paper Q2..Q15 (paper item 1 is the language selector), offset 1"
+  },
+  "total_compared": 28,
+  "agreements": 28,
+  "disagreements": [],
+  "ok": true,
+  "results": [
+    {
+      "paper": "Summer 2024 (23 May 2024)",
+      "notebook_questions": 14,
+      "compared": 14,
+      "agreements": 14,
+      "disagreements": [],
+      "rows": [
+        {
+          "notebook_question": "Q1",
+          "paper_question": "1",
+          "notebook_answer": "I — $t = 1.141 \\pm 0.011\\ \\text{s}$",
+          "notebook_letters": [
+            "I"
+          ],
+          "paper_key": "**I** (t = 1.141 ± 0.011 s)",
+          "paper_letters": [
+            "I"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q2",
+          "paper_question": "2",
+          "notebook_answer": "B, C, E",
+          "notebook_letters": [
+            "B",
+            "C",
+            "E"
+          ],
+          "paper_key": "**B, C, E** (δt(h) < δt(v), δt(h) > δt(g), δt(v) > δt(g))",
+          "paper_letters": [
+            "B",
+            "C",
+            "E"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q3",
+          "paper_question": "3",
+          "notebook_answer": "I — $x = 68.0\\ \\text{m}$",
+          "notebook_letters": [
+            "I"
+          ],
+          "paper_key": "**I** (x = 68.0 m)",
+          "paper_letters": [
+            "I"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q4",
+          "paper_question": "4",
+          "notebook_answer": "C, D, E, F",
+          "notebook_letters": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "paper_key": "**C, D, E, F**",
+          "paper_letters": [
+            "C",
+            "D",
+            "E",
+            "F"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q5",
+          "paper_question": "5",
+          "notebook_answer": "F — 11 m/s, 60°",
+          "notebook_letters": [
+            "F"
+          ],
+          "paper_key": "**F** (11 m/s and 60°)",
+          "paper_letters": [
+            "F"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q6",
+          "paper_question": "6",
+          "notebook_answer": "B, D, F, H",
+          "notebook_letters": [
+            "B",
+            "D",
+            "F",
+            "H"
+          ],
+          "paper_key": "**B, D, F, H** (λ = L, λ = v²/g, τ = L/v, τ = √(mL/F))",
+          "paper_letters": [
+            "B",
+            "D",
+            "F",
+            "H"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q7",
+          "paper_question": "7",
+          "notebook_answer": "B, D, G",
+          "notebook_letters": [
+            "B",
+            "D",
+            "G"
+          ],
+          "paper_key": "**B, D, G** (three forces: applied pull, weight, normal reaction)",
+          "paper_letters": [
+            "B",
+            "D",
+            "G"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q8",
+          "paper_question": "8",
+          "notebook_answer": "C — exactly three",
+          "notebook_letters": [
+            "C"
+          ],
+          "paper_key": "**C** (exactly three)",
+          "paper_letters": [
+            "C"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q9",
+          "paper_question": "9",
+          "notebook_answer": "F — exactly six",
+          "notebook_letters": [
+            "F"
+          ],
+          "paper_key": "**F** (exactly six)",
+          "paper_letters": [
+            "F"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q10",
+          "paper_question": "10",
+          "notebook_answer": "E — exactly five",
+          "notebook_letters": [
+            "E"
+          ],
+          "paper_key": "**E** (exactly five)",
+          "paper_letters": [
+            "E"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q11",
+          "paper_question": "11",
+          "notebook_answer": "B",
+          "notebook_letters": [
+            "B"
+          ],
+          "paper_key": "**B**",
+          "paper_letters": [
+            "B"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q12",
+          "paper_question": "12",
+          "notebook_answer": "C",
+          "notebook_letters": [
+            "C"
+          ],
+          "paper_key": "**C** (ω ∝ √y)",
+          "paper_letters": [
+            "C"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q13",
+          "paper_question": "13",
+          "notebook_answer": "D — $I_2 = \\frac{2}{3}I_1$",
+          "notebook_letters": [
+            "D"
+          ],
+          "paper_key": "**D** (I₂ = (2/3) I₁)",
+          "paper_letters": [
+            "D"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q14",
+          "paper_question": "14",
+          "notebook_answer": "A — $d = 2.0\\ \\text{cm}$",
+          "notebook_letters": [
+            "A"
+          ],
+          "paper_key": "**A** (d = 2.0 cm)",
+          "paper_letters": [
+            "A"
+          ],
+          "agree": true
+        }
+      ]
+    },
+    {
+      "paper": "Summer 2025 (2 June 2025)",
+      "notebook_questions": 14,
+      "compared": 14,
+      "agreements": 14,
+      "disagreements": [],
+      "rows": [
+        {
+          "notebook_question": "Q1",
+          "paper_question": "2",
+          "notebook_answer": "A — Yes",
+          "notebook_letters": [
+            "A"
+          ],
+          "paper_key": "**A** (Yes)",
+          "paper_letters": [
+            "A"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q2",
+          "paper_question": "3",
+          "notebook_answer": "E — α = −0.50",
+          "notebook_letters": [
+            "E"
+          ],
+          "paper_key": "**E** (α = −0.50)",
+          "paper_letters": [
+            "E"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q3",
+          "paper_question": "4",
+          "notebook_answer": "I — 80.4 m",
+          "notebook_letters": [
+            "I"
+          ],
+          "paper_key": "**I** (80.4 m)",
+          "paper_letters": [
+            "I"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q4",
+          "paper_question": "5",
+          "notebook_answer": "B — $v = 3v_0$",
+          "notebook_letters": [
+            "B"
+          ],
+          "paper_key": "**B** (v = 3v₀)",
+          "paper_letters": [
+            "B"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q5",
+          "paper_question": "6",
+          "notebook_answer": "C",
+          "notebook_letters": [
+            "C"
+          ],
+          "paper_key": "**C**",
+          "paper_letters": [
+            "C"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q6",
+          "paper_question": "7",
+          "notebook_answer": "C — 7.6 cm",
+          "notebook_letters": [
+            "C"
+          ],
+          "paper_key": "**C** (7.6 cm)",
+          "paper_letters": [
+            "C"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q7",
+          "paper_question": "8",
+          "notebook_answer": "D — 10 m/s²",
+          "notebook_letters": [
+            "D"
+          ],
+          "paper_key": "**D** (10 m/s²)",
+          "paper_letters": [
+            "D"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q8",
+          "paper_question": "9",
+          "notebook_answer": "A — $\\mu_k \\approx 0.01$",
+          "notebook_letters": [
+            "A"
+          ],
+          "paper_key": "**A** (≈0.01)",
+          "paper_letters": [
+            "A"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q9",
+          "paper_question": "10",
+          "notebook_answer": "F — 80.4 N",
+          "notebook_letters": [
+            "F"
+          ],
+          "paper_key": "**F** (80.4 N)",
+          "paper_letters": [
+            "F"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q10",
+          "paper_question": "11",
+          "notebook_answer": "D — 3 m/s",
+          "notebook_letters": [
+            "D"
+          ],
+          "paper_key": "**D** (3 m/s)",
+          "paper_letters": [
+            "D"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q11",
+          "paper_question": "12",
+          "notebook_answer": "D — He 20%, n 80%",
+          "notebook_letters": [
+            "D"
+          ],
+          "paper_key": "**D** (helium 20 %, neutron 80 %)",
+          "paper_letters": [
+            "D"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q12",
+          "paper_question": "13",
+          "notebook_answer": "B, C, F, I",
+          "notebook_letters": [
+            "B",
+            "C",
+            "F",
+            "I"
+          ],
+          "paper_key": "**B, C, F, I**",
+          "paper_letters": [
+            "B",
+            "C",
+            "F",
+            "I"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q13",
+          "paper_question": "14",
+          "notebook_answer": "B — $W_2 = W_1/9$",
+          "notebook_letters": [
+            "B"
+          ],
+          "paper_key": "**B** (W₂ = W₁/9)",
+          "paper_letters": [
+            "B"
+          ],
+          "agree": true
+        },
+        {
+          "notebook_question": "Q14",
+          "paper_question": "15",
+          "notebook_answer": "H",
+          "notebook_letters": [
+            "H"
+          ],
+          "paper_key": "**H**",
+          "paper_letters": [
+            "H"
+          ],
+          "agree": true
+        }
+      ]
+    }
+  ]
+}

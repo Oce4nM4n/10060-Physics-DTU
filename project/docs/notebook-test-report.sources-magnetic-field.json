@@ -1,0 +1,23 @@
+{
+  "scope": "slug:sources-magnetic-field",
+  "results": [
+    {
+      "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb",
+      "status": "PASS",
+      "seconds": 45.7,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb",
+      "status": "PASS",
+      "seconds": 20.7,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_main.ipynb",
+      "status": "PASS",
+      "seconds": 39.1,
+      "errors": []
+    }
+  ]
+}

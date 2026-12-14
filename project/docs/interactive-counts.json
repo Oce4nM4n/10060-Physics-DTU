@@ -1,0 +1,302 @@
+{
+  "perTopic": {
+    "collisions": {
+      "slug": "collisions",
+      "calculators": 5,
+      "calculatorIds": [
+        "elastic-1d-final-velocities",
+        "sticking-collision-energy-split",
+        "impulse-from-force-time",
+        "collision-average-force-wall",
+        "two-body-energy-split"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "electric-charges-fields": {
+      "slug": "electric-charges-fields",
+      "calculators": 5,
+      "calculatorIds": [
+        "coulomb-force",
+        "field-superposition",
+        "surface-field",
+        "pair-energy",
+        "uniform-field-motion"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "electric-potential-currents": {
+      "slug": "electric-potential-currents",
+      "calculators": 5,
+      "calculatorIds": [
+        "calc-point-charge-potential",
+        "calc-ohm-resistance",
+        "calc-drift-velocity",
+        "calc-joule-power",
+        "calc-field-from-potential"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "electromagnetic-induction": {
+      "slug": "electromagnetic-induction",
+      "calculators": 5,
+      "calculatorIds": [
+        "faraday-emf-flux-change",
+        "motional-emf-moving-rod",
+        "lenz-braking-terminal-speed",
+        "solenoid-induced-efield",
+        "generator-emf-and-torque"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "energy-conservation": {
+      "slug": "energy-conservation",
+      "calculators": 5,
+      "calculatorIds": [
+        "energy-loop-speed-angle",
+        "energy-spring-compression",
+        "energy-friction-stop-distance",
+        "energy-valley-stop-height",
+        "energy-pendulum-nail-depth"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "equations-of-motion": {
+      "slug": "equations-of-motion",
+      "calculators": 5,
+      "calculatorIds": [
+        "oscillator-period-frequency",
+        "euler-vs-euler-cromer",
+        "linear-drag-terminal-velocity",
+        "quadratic-drag-projectile-range",
+        "lennard-jones-oscillator"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "forces": {
+      "slug": "forces",
+      "calculators": 5,
+      "calculatorIds": [
+        "forces-atwood-machine",
+        "forces-incline-block",
+        "forces-friction-angled-pull",
+        "forces-terminal-speed",
+        "forces-three-block-tensions"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "generators-motors": {
+      "slug": "generators-motors",
+      "calculators": 5,
+      "calculatorIds": [
+        "motional-emf-conductor",
+        "rail-bench-power-balance",
+        "rotating-coil-generator",
+        "induced-electric-field",
+        "dc-motor-back-emf"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "gravitation": {
+      "slug": "gravitation",
+      "calculators": 5,
+      "calculatorIds": [
+        "gravitation-force-between-masses",
+        "gravitation-field-strength",
+        "gravitation-potential-energy",
+        "gravitation-escape-velocity",
+        "gravitation-circular-orbit"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "harmonic-motion": {
+      "slug": "harmonic-motion",
+      "calculators": 5,
+      "calculatorIds": [
+        "sho-period",
+        "pendulum-period",
+        "physical-pendulum-period",
+        "shm-velocity",
+        "driven-oscillator-amplitude"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "heat-pumps": {
+      "slug": "heat-pumps",
+      "calculators": 5,
+      "calculatorIds": [
+        "heat-pump-cop-balance",
+        "heat-pump-carnot-limit",
+        "heat-pump-ph-diagram",
+        "heat-pump-scop-season",
+        "heat-pump-gas-comparison"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "kinematics-1d": {
+      "slug": "kinematics-1d",
+      "calculators": 5,
+      "calculatorIds": [
+        "kinematics1d-braking-distance",
+        "kinematics1d-vertical-throw-time",
+        "kinematics1d-constant-acceleration",
+        "kinematics1d-measure-g",
+        "kinematics1d-closing-gap"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "kinematics-2d": {
+      "slug": "kinematics-2d",
+      "calculators": 5,
+      "calculatorIds": [
+        "projectile-range-height-time",
+        "projectile-launch-speed-to-target",
+        "projectile-minimum-speed-for-range",
+        "circular-motion-acceleration",
+        "relative-velocity-crosswind"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "magnetic-fields-forces": {
+      "slug": "magnetic-fields-forces",
+      "calculators": 5,
+      "calculatorIds": [
+        "magnetic-force-on-charge",
+        "cyclotron-orbit",
+        "force-on-current-wire",
+        "loop-torque-and-energy",
+        "velocity-selector-and-hall"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "potential-energy": {
+      "slug": "potential-energy",
+      "calculators": 5,
+      "calculatorIds": [
+        "potential-energy-gravity-speed",
+        "potential-energy-spring-compression",
+        "potential-energy-smooth-then-rough",
+        "potential-energy-force-from-potential",
+        "potential-energy-two-blocks-spring"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "rotation": {
+      "slug": "rotation",
+      "calculators": 5,
+      "calculatorIds": [
+        "rotation-moment-of-inertia",
+        "rotation-torque-and-alpha",
+        "rotation-rolling-speed",
+        "rotation-angular-momentum-collision",
+        "rotation-physical-pendulum"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "sources-magnetic-field": {
+      "slug": "sources-magnetic-field",
+      "calculators": 5,
+      "calculatorIds": [
+        "biot-savart-element",
+        "long-straight-wire-field",
+        "parallel-wires-force",
+        "current-loop-axis-field",
+        "hall-potential"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "sustainability-flywheels": {
+      "slug": "sustainability-flywheels",
+      "calculators": 5,
+      "calculatorIds": [
+        "flywheel-energy-density",
+        "flywheel-critical-speed",
+        "flywheel-stored-energy",
+        "flywheel-vs-gravity",
+        "flywheel-rim-expansion"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "thermodynamics": {
+      "slug": "thermodynamics",
+      "calculators": 5,
+      "calculatorIds": [
+        "thermo-ideal-gas-state",
+        "thermo-heat-transfer",
+        "thermo-pv-cycle-work",
+        "thermo-carnot-efficiency",
+        "thermo-entropy-balance"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "uncertainties": {
+      "slug": "uncertainties",
+      "calculators": 5,
+      "calculatorIds": [
+        "uncertainties-mean-sdom",
+        "uncertainties-propagate-two",
+        "uncertainties-propagate-range",
+        "uncertainties-standard-score",
+        "uncertainties-round-report"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    },
+    "work-and-energy": {
+      "slug": "work-and-energy",
+      "calculators": 5,
+      "calculatorIds": [
+        "work-energy-speed-after-displacement",
+        "work-energy-spring-compression",
+        "power-constant-force",
+        "friction-deceleration-power",
+        "work-gravity-height-change"
+      ],
+      "failedCalculators": [],
+      "simulations": 3,
+      "pageErrors": []
+    }
+  },
+  "totals": {
+    "calculators": 105,
+    "simulations": 63
+  }
+}

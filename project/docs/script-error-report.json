@@ -1,0 +1,539 @@
+{
+  "pagesChecked": 76,
+  "calculatorsTotal": 105,
+  "pagesWithErrors": 0,
+  "pages": [
+    {
+      "file": "project/web/_qa/runtime_audit.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exercises/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/knowledge-graph.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Collisions/collisions_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Data-analysis-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Experiments-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Graphs-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Gravitation-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Kinematics-2D-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Kinematics1D-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Newtons-laws-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Numpy-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Problems-in-uncertainty-Solutions.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Problems-in-uncertainty.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Simulation-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Uncertainties-notebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Work-and-Energy.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/exam.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/mynotebook.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/new.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/physics_python_cheatsheet.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/electric-charges-fields_exercises.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/electric-charges-fields_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/electric-potential-currents_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/electromagnetic-induction_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/generators-motors_exercises.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/generators-motors_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/magnetic-fields-forces_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/sources-magnetic-field_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Energy Conservation/energy-conservation_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Equations of Motion/equations-of-motion_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Forces/forces_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Gravitation/gravitation_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Gravitation/gravitation_orbits.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Harmonic Motion/harmonic-motion_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Harmonic Motion/harmonic-motion_resonance.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Kinematics/kinematics-1d_exercises.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Kinematics/kinematics-1d_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Kinematics/kinematics-1d_numpy_primer.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Kinematics/kinematics-2d_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Rotation/rotation_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Sustainability/sustainability-flywheels_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Thermodynamics/heat-pumps_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Thermodynamics/thermodynamics_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Uncertainties/uncertainties_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Work and Energy/potential-energy_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/Work and Energy/work-and-energy_main.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/notebooks/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/tools/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/collisions/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/electric-charges-fields/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/electric-potential-currents/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/electromagnetic-induction/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/energy-conservation/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/equations-of-motion/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/forces/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/generators-motors/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/gravitation/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/harmonic-motion/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/heat-pumps/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/kinematics-1d/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/kinematics-2d/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/magnetic-fields-forces/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/potential-energy/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/rotation/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/sources-magnetic-field/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/sustainability-flywheels/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/thermodynamics/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/uncertainties/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/work-and-energy/index.html",
+      "errors": [],
+      "calculators": 5,
+      "failedCalculators": [],
+      "ok": true
+    }
+  ]
+}

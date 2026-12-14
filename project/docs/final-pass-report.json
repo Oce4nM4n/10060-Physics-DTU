@@ -1,0 +1,149 @@
+{
+  "steps": [
+    {
+      "name": "fix_asset_paths",
+      "ok": true,
+      "seconds": 0.7,
+      "tail": [
+        "report -> project/docs/asset-path-fix-report.json"
+      ]
+    },
+    {
+      "name": "fix_lt_entities",
+      "ok": true,
+      "seconds": 1.6,
+      "tail": [
+        "report -> project/docs/lt-entity-fix-report.json"
+      ]
+    },
+    {
+      "name": "fix_exercise_anchors",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "report -> project/docs/exercise-anchor-fix-report.json"
+      ]
+    },
+    {
+      "name": "count_interactives",
+      "ok": true,
+      "seconds": 3.7,
+      "tail": [
+        "report -> project/docs/interactive-counts.json"
+      ]
+    },
+    {
+      "name": "build_index",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "-> project/web/assets/js/ecosystem-data.js"
+      ]
+    },
+    {
+      "name": "build_exercise_data",
+      "ok": true,
+      "seconds": 0.2,
+      "tail": [
+        "no problems"
+      ]
+    },
+    {
+      "name": "build_exam_coverage",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "report -> project/docs/exam-coverage.json"
+      ]
+    },
+    {
+      "name": "apply_exam_badges",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "20 badge(s) in 0 page(s) rewritten"
+      ]
+    },
+    {
+      "name": "build_manifest",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "briefs 21/21 | sites 21 | notebooks 29 new + 19 original"
+      ]
+    },
+    {
+      "name": "check_links",
+      "ok": true,
+      "seconds": 2.0,
+      "tail": [
+        "report -> project/docs/link-check-report.json"
+      ]
+    },
+    {
+      "name": "check_script_errors",
+      "ok": true,
+      "seconds": 9.1,
+      "tail": [
+        "report -> project/docs/script-error-report.json"
+      ]
+    },
+    {
+      "name": "check_calculator_defaults",
+      "ok": true,
+      "seconds": 3.7,
+      "tail": [
+        "report -> project/docs/calculator-defaults-report.json"
+      ]
+    },
+    {
+      "name": "check_notebooks",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "report -> project/docs/notebook-structure-report.json"
+      ]
+    },
+    {
+      "name": "check_exercise_index",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "report -> project/docs/exercise-index-report.json"
+      ]
+    },
+    {
+      "name": "check_topic_exercises",
+      "ok": true,
+      "seconds": 0.3,
+      "tail": [
+        "report -> project/docs/topic-exercise-report.json"
+      ]
+    },
+    {
+      "name": "run_notebooks",
+      "ok": true,
+      "seconds": 264.9,
+      "tail": [
+        "report -> project/docs/notebook-test-report.json"
+      ]
+    },
+    {
+      "name": "build_notebook_html",
+      "ok": true,
+      "seconds": 396.3,
+      "tail": [
+        "report -> project/docs/notebook-html-report.json"
+      ]
+    },
+    {
+      "name": "check_links (after render)",
+      "ok": true,
+      "seconds": 2.1,
+      "tail": [
+        "report -> project/docs/link-check-report.json"
+      ]
+    }
+  ],
+  "failed": []
+}

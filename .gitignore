@@ -1,0 +1,75 @@
+# =============================================================================
+# Python
+# =============================================================================
+__pycache__/
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.ipynb_checkpoints/
+.pytest_cache/
+
+# =============================================================================
+# Operating system / editor
+# =============================================================================
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# =============================================================================
+# COPYRIGHTED COURSE MATERIAL — deliberately NOT redistributed
+# -----------------------------------------------------------------------------
+# The repository carries only ORIGINAL work written for this project: the
+# websites, the notebooks, the analysis documents and the tooling.  The course
+# material itself (lecture slides, past exam papers and their official
+# solutions, exercise sheets, formula booklets, the reference textbooks and the
+# recorded lectures) stays on the author's disk and is never committed.
+#
+# Every pattern below is anchored with a leading "/" so that it matches the
+# top-level directory only: macOS has a case-insensitive filesystem, so an
+# unanchored "Notebooks/" would also swallow project/notebooks/.
+# =============================================================================
+
+# Every PDF original: textbooks, exam papers, solution booklets, formula
+# booklets, exercise sheets and the slide decks (which are themselves PDFs).
+*.pdf
+
+# Slide decks, and the flattened copy of them
+/Slides/
+/allSlides/
+
+# Formula booklets, past papers, answer keys and the exam-training set
+/Formula Booklets/
+/Exams/
+/examTraining/
+
+# Exercise sheets with their official solutions
+/Exercises and Solutions/
+
+# Lecture-note corpora (PPTX / HTML / PDF exports of the course slides)
+/content/
+/fallContent/
+/springContent/
+
+# The student's own fill-in notebooks and the lecture recordings
+/Notebooks/
+/Unfilled Notebooks/
+/10060 Physics (Polytechnical Foundation), Spring 2026 - 12102026 - 601 PM/
+/10060 Physics (Polytechnical Foundation), Spring 2026 - 1232026 - 624 PM/
+/10060 Physics (Polytechnical Foundation), Spring 2026 - 1232026 - 624 PM 2/
+
+# A verbatim copy of one course note (HTML) that lives loose in the root
+/noter-01-temperatur-og-varme - Copy.html
+
+# Verbatim text extracted from the copyrighted PDFs above.  This is the working
+# corpus the generator agents read; it is a derivative of the course material
+# and is therefore kept out of the repository.  Regenerate it locally with
+#   pdftotext -layout <file.pdf> project/extracted/text/<name>.txt
+/project/extracted/
+
+# The separate tools repository — it has its own git history and is not part of
+# this project.
+/DTU-10060-Physics-Tools/

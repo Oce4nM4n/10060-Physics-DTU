@@ -1,0 +1,11 @@
+{
+  "scope": "slug:sustainability-flywheels",
+  "results": [
+    {
+      "notebook": "project/notebooks/Sustainability/sustainability-flywheels_main.ipynb",
+      "status": "PASS",
+      "seconds": 8.1,
+      "errors": []
+    }
+  ]
+}

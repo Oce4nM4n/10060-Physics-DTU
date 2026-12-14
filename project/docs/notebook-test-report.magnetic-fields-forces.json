@@ -1,0 +1,11 @@
+{
+  "scope": "slug:magnetic-fields-forces",
+  "results": [
+    {
+      "notebook": "project/notebooks/Electromagnetism/magnetic-fields-forces_main.ipynb",
+      "status": "PASS",
+      "seconds": 37.6,
+      "errors": []
+    }
+  ]
+}

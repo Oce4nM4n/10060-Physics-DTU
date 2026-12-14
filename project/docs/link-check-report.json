@@ -1,0 +1,445 @@
+{
+  "pages": 26,
+  "errors": [],
+  "warnings": [],
+  "details": [
+    {
+      "file": "project/web/topics/collisions/index.html",
+      "bytes": 297550,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory",
+        "visualisations"
+      ],
+      "ids": 84,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 21
+    },
+    {
+      "file": "project/web/topics/electric-charges-fields/index.html",
+      "bytes": 306095,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 69,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 18
+    },
+    {
+      "file": "project/web/topics/electric-potential-currents/index.html",
+      "bytes": 277967,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 97,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 21
+    },
+    {
+      "file": "project/web/topics/electromagnetic-induction/index.html",
+      "bytes": 263227,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 88,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 23
+    },
+    {
+      "file": "project/web/topics/energy-conservation/index.html",
+      "bytes": 317445,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 84,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 18
+    },
+    {
+      "file": "project/web/topics/equations-of-motion/index.html",
+      "bytes": 360651,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 94,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 21
+    },
+    {
+      "file": "project/web/topics/forces/index.html",
+      "bytes": 306025,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 81,
+      "runtime_ids": 10,
+      "calculators": 6,
+      "simulations": 24
+    },
+    {
+      "file": "project/web/topics/generators-motors/index.html",
+      "bytes": 293809,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 90,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 21
+    },
+    {
+      "file": "project/web/topics/gravitation/index.html",
+      "bytes": 333523,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 80,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 23
+    },
+    {
+      "file": "project/web/topics/harmonic-motion/index.html",
+      "bytes": 285899,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 48,
+      "runtime_ids": 10,
+      "calculators": 1,
+      "simulations": 18
+    },
+    {
+      "file": "project/web/topics/heat-pumps/index.html",
+      "bytes": 268581,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 117,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 20
+    },
+    {
+      "file": "project/web/topics/kinematics-1d/index.html",
+      "bytes": 299452,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 89,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 24
+    },
+    {
+      "file": "project/web/topics/kinematics-2d/index.html",
+      "bytes": 282016,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 75,
+      "runtime_ids": 10,
+      "calculators": 2,
+      "simulations": 24
+    },
+    {
+      "file": "project/web/topics/magnetic-fields-forces/index.html",
+      "bytes": 281804,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 89,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 22
+    },
+    {
+      "file": "project/web/topics/potential-energy/index.html",
+      "bytes": 289024,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 79,
+      "runtime_ids": 10,
+      "calculators": 1,
+      "simulations": 18
+    },
+    {
+      "file": "project/web/topics/rotation/index.html",
+      "bytes": 295465,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 82,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 18
+    },
+    {
+      "file": "project/web/topics/sources-magnetic-field/index.html",
+      "bytes": 326539,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 77,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 28
+    },
+    {
+      "file": "project/web/topics/sustainability-flywheels/index.html",
+      "bytes": 233101,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 62,
+      "runtime_ids": 16,
+      "calculators": 5,
+      "simulations": 21
+    },
+    {
+      "file": "project/web/topics/thermodynamics/index.html",
+      "bytes": 356274,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 117,
+      "runtime_ids": 10,
+      "calculators": 6,
+      "simulations": 21
+    },
+    {
+      "file": "project/web/topics/uncertainties/index.html",
+      "bytes": 286419,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 78,
+      "runtime_ids": 10,
+      "calculators": 5,
+      "simulations": 20
+    },
+    {
+      "file": "project/web/topics/work-and-energy/index.html",
+      "bytes": 275936,
+      "sections": [
+        "calculators",
+        "exercises",
+        "formulas",
+        "overview",
+        "problems",
+        "simulations",
+        "theory"
+      ],
+      "ids": 102,
+      "runtime_ids": 10,
+      "calculators": 1,
+      "simulations": 23
+    },
+    {
+      "file": "project/web/index.html",
+      "bytes": 27469,
+      "sections": [
+        "curriculum",
+        "exams",
+        "graph",
+        "method",
+        "notebooks",
+        "start",
+        "topics"
+      ],
+      "ids": 17,
+      "runtime_ids": 0,
+      "kind": "central"
+    },
+    {
+      "file": "project/web/exercises/index.html",
+      "bytes": 674046,
+      "sections": [
+        "counts",
+        "electromagnetism",
+        "exam-relevance",
+        "filters",
+        "how-to-use",
+        "mechanics",
+        "thermal"
+      ],
+      "ids": 20,
+      "runtime_ids": 0,
+      "kind": "central"
+    },
+    {
+      "file": "project/web/exams/index.html",
+      "bytes": 134592,
+      "sections": [
+        "format",
+        "frequency",
+        "order",
+        "papers",
+        "selftest",
+        "traps",
+        "types"
+      ],
+      "ids": 24,
+      "runtime_ids": 0,
+      "kind": "central"
+    },
+    {
+      "file": "project/web/notebooks/index.html",
+      "bytes": 232981,
+      "sections": [
+        "course-originals",
+        "electromagnetism",
+        "mechanics",
+        "run",
+        "thermal"
+      ],
+      "ids": 53,
+      "runtime_ids": 0,
+      "kind": "central"
+    },
+    {
+      "file": "project/web/tools/index.html",
+      "bytes": 86090,
+      "sections": [
+        "api",
+        "boundaries",
+        "cheatsheet",
+        "constants",
+        "crosscheck",
+        "library",
+        "notebooks",
+        "overview",
+        "repo"
+      ],
+      "ids": 14,
+      "runtime_ids": 0,
+      "kind": "central"
+    }
+  ]
+}

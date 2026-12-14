@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime audit — DTU 10060 Physics</title>
+<style>
+  body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+         margin: 0; padding: 24px; background: #fbfbfd; color: #1b1d21; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p.lead { color: #55596a; margin: 0 0 16px; max-width: 70ch; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px;
+           border: 1px solid #b9bdc9; background: #fff; cursor: pointer; }
+  button.primary { background: #24507f; border-color: #24507f; color: #fff; }
+  #summary { font-weight: 600; margin: 14px 0 8px; }
+  pre { background: #fff; border: 1px solid #e2e4ea; border-radius: 6px;
+        padding: 14px; overflow: auto; max-height: 70vh; font-size: 12.5px; }
+  .ok { color: #1c6b3c; }
+  .bad { color: #a32020; }
+  code { background: #eef0f4; padding: 1px 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>Runtime audit of the topic websites</h1>
+<p class="lead">
+  This page loads every topic page in a hidden same-origin iframe and checks
+  what a student actually gets: the required sections, the rendered maths, the
+  calculators (mounted, with units, a finite result, steps, a method, and a
+  rejected out-of-range input) and the simulations (a painted canvas, a
+  read-out, and a control that really changes the picture).  The checker lives
+  in <code>project/tools/runtime_check.js</code>.
+</p>
+
+<p>
+  <button class="primary" id="run" type="button">Run the audit</button>
+  <span id="state"></span>
+</p>
+
+<div id="summary"></div>
+<pre id="out">not run yet</pre>
+
+<script src="../../tools/runtime_check.js"></script>
+<script>
+(function () {
+  var out = document.getElementById("out");
+  var summary = document.getElementById("summary");
+  var state = document.getElementById("state");
+
+  function show(res) {
+    out.textContent = JSON.stringify(res, null, 2);
+    var bad = res.detail.filter(function (r) { return r.problems.length; });
+    summary.innerHTML = res.clean === res.pages
+      ? '<span class="ok">' + res.clean + "/" + res.pages + " pages clean</span>"
+      : '<span class="bad">' + (res.pages - res.clean) + " of " + res.pages +
+        " pages have problems</span> (" + res.problems + " in total)";
+    summary.innerHTML += "\n" + bad.map(function (r) {
+      return r.slug + "\n" + r.problems.map(function (p) { return "    - " + p; }).join("\n");
+    }).join("\n");
+    state.textContent = "done";
+    window.__AUDIT__ = res;
+    return res;
+  }
+
+  function go() {
+    state.textContent = "running...";
+    summary.textContent = "";
+    out.textContent = "running...";
+    if (!window.RUNTIME_CHECK) {
+      // The checker could not be loaded (for example when this page is opened
+      // straight from the file system).  Say so instead of throwing.
+      var msg = "runtime_check.js could not be loaded - open this page through " +
+                "project/tools/serve.py so that the checker is reachable.";
+      state.textContent = "failed";
+      summary.innerHTML = '<span class="bad">' + msg + "</span>";
+      out.textContent = msg;
+      return Promise.resolve(null);
+    }
+    return window.RUNTIME_CHECK.run(window.RUNTIME_CHECK.SLUGS, "/").then(show);
+  }
+
+  document.getElementById("run").addEventListener("click", go);
+  window.__AUDIT_PROMISE__ = go();
+})();
+</script>
+
+</body>
+</html>

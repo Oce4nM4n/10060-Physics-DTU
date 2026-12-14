@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Training — DTU 10060 Physics (PG)</title>
+<meta name="description" content="Revision cockpit for the DTU 10060 Physics (PG) exam: the real exam format, every past paper analysed, topic frequency counts, the traps that cost marks, recurring question types, an interactive self-test built from real questions, and a justified revision order.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/physics.css">
+<style>
+  /* Exam-training page additions.  Scoped to body.exams so that no other page
+     in the ecosystem is affected; the shared design system in
+     assets/css/physics.css is reused unchanged. */
+  body.exams .chart { margin: 1rem 0 1.5rem; }
+  body.exams .chart svg { width: 100%; height: auto; display: block; }
+  body.exams .chart .bar-label { font-size: 12px; fill: var(--text-soft); }
+  body.exams .chart .bar-value { font-size: 12px; fill: var(--text); font-weight: 700; }
+  body.exams .chart .bar-sub   { font-size: 10.5px; fill: var(--text-faint); }
+  body.exams .chart .bar-track { fill: var(--bg-sunk); }
+  body.exams .chart .bar-fill  { fill: var(--accent); }
+  body.exams .chart .bar-fill.single { fill: var(--medium); }
+  body.exams .chart .bar-fill.zero   { fill: var(--border-strong); }
+  body.exams .chart .chart-note { font-size: 11px; fill: var(--text-faint); }
+  body.exams .chart .axis { stroke: var(--border-strong); stroke-width: 1; }
+
+  body.exams .matrix { min-width: 880px; }
+  body.exams table td.num, body.exams table th.num { text-align: right; }
+  body.exams .matrix th.tot, body.exams .matrix td.tot { font-weight: 700; }
+  body.exams .matrix tbody tr.zrow td { color: var(--text-faint); }
+
+  body.exams .qcard { border: 1px solid var(--border); border-radius: var(--radius-s);
+    background: var(--bg-soft); padding: .9rem 1rem; margin: .9rem 0; }
+  body.exams .qcard h3 { margin: .1rem 0 .3rem; font-size: 1rem; }
+  body.exams .qsrc { font-size: .78rem; color: var(--text-faint); margin: 0 0 .6rem; }
+  body.exams .qsrc a { color: var(--accent-text); }
+  body.exams .opts { list-style: none; margin: .4rem 0 0; padding: 0; }
+  body.exams .opts li { display: flex; gap: .5rem; align-items: flex-start; margin: .3rem 0;
+    padding: .1rem 0; }
+  body.exams .opts input { margin-top: .28rem; }
+  body.exams .opts .ol { font-family: var(--mono); font-weight: 700; color: var(--accent-text);
+    min-width: 1.1em; }
+  body.exams .opts .otxt { flex: 1 1 auto; }
+  body.exams .opts li.is-correct { background: var(--ok-soft); border-left: 3px solid var(--ok);
+    padding-left: .5rem; }
+  body.exams .opts li.is-wrong { background: var(--high-soft); border-left: 3px solid var(--high);
+    padding-left: .5rem; }
+  body.exams .opts li.is-missed { background: var(--warn-soft); border-left: 3px solid var(--warn);
+    padding-left: .5rem; }
+  body.exams .qexp { display: none; margin-top: .75rem; font-size: .87rem; }
+  body.exams .qcard.revealed .qexp { display: block; }
+  body.exams .qcard.ok { border-color: var(--ok); }
+  body.exams .qcard.bad { border-color: var(--high); }
+  body.exams .qexp ol { margin: .3rem 0 .4rem; padding-left: 1.2rem; }
+  body.exams .qexp li { margin: .3rem 0; }
+  body.exams .qexp .tag { font-weight: 700; }
+
+  body.exams .score-box { border: 1px solid var(--border); border-radius: var(--radius-s);
+    background: var(--bg-soft); padding: 1rem 1.1rem; margin: 1rem 0; }
+  body.exams .score-n { font-size: 2rem; font-weight: 720; color: var(--accent-text);
+    line-height: 1.1; }
+  body.exams .score-box ul { margin: .5rem 0 0; padding-left: 1.2rem; font-size: .88rem; }
+  body.exams .score-box li { margin: .25rem 0; }
+
+  body.exams .trap { border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
+    border-radius: var(--radius-s); padding: .8rem .95rem; margin: .75rem 0; background: var(--bg); }
+  body.exams .trap h3 { margin: 0 0 .35rem; font-size: .98rem; }
+  body.exams .trap p { margin: .3rem 0; font-size: .89rem; }
+  body.exams .trap .tlab { font-size: .74rem; text-transform: uppercase; letter-spacing: .07em;
+    font-weight: 700; margin-right: .35rem; }
+  body.exams .trap .wrong { color: var(--high); }
+  body.exams .trap .right { color: var(--ok); }
+  body.exams .trap .caught { color: var(--text-faint); }
+  body.exams .tid { font-family: var(--mono); color: var(--accent-text); font-weight: 700;
+    margin-right: .35rem; }
+
+  body.exams .type-card p { font-size: .87rem; }
+  body.exams .type-card .att { color: var(--text-soft); }
+  body.exams .type-card .co-title { font-size: .74rem; }
+
+  body.exams .steps { list-style: none; padding: 0; margin: .6rem 0 0; counter-reset: st; }
+  body.exams .steps li { counter-increment: st; border: 1px solid var(--border);
+    border-radius: var(--radius-s); background: var(--bg-soft); padding: .65rem .85rem;
+    margin: .55rem 0; font-size: .89rem; }
+  body.exams .steps li::before { content: counter(st) "."; font-family: var(--mono);
+    font-weight: 700; color: var(--accent-text); margin-right: .5rem; }
+  body.exams .steps .step-title { font-weight: 660; color: var(--text); }
+
+  body.exams .hidden { display: none !important; }
+  body.exams table td, body.exams table th { vertical-align: top; }
+</style>
+</head>
+<body class="exams">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Exam training — DTU 10060 Physics</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Site navigation">
+    <a class="sidebar-brand" href="../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>On this page</h5>
+    <ul>
+      <li><a href="#format">Exam format</a></li>
+      <li><a href="#papers">Past papers</a></li>
+      <li><a href="#frequency">Topic frequency</a></li>
+      <li><a href="#traps">Traps that cost marks</a></li>
+      <li><a href="#types">Recurring question types</a></li>
+      <li><a href="#selftest">Self-test</a></li>
+      <li><a href="#order">Revision order</a></li>
+    </ul>
+    <h5>Revise first</h5>
+    <ul>
+      <li><a href="../topics/thermodynamics/index.html">Thermodynamics</a></li>
+      <li><a href="../topics/forces/index.html">Forces and Newton's laws</a></li>
+      <li><a href="../topics/kinematics-1d/index.html">Kinematics in 1D</a></li>
+      <li><a href="../topics/rotation/index.html">Rotation and angular momentum</a></li>
+      <li><a href="../topics/collisions/index.html">Collisions and momentum</a></li>
+    </ul>
+    <h5>Source documents</h5>
+    <ul>
+      <li><a href="../../docs/exams/exam-analysis.md">Master exam analysis</a></li>
+      <li><a href="../../docs/exams/exams-2024-2025.md">Summer 2024 + 2025 study</a></li>
+      <li><a href="../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Every number on this page comes from the analysis documents, and the
+         paper it comes from is named. Questions are paraphrased, never
+         reproduced verbatim.</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+
+      <div class="hero">
+        <h1>Exam training cockpit</h1>
+        <p class="lede">
+          The revision page for the DTU 10060 Physics (PG) exam, built from what
+          the actual papers contain: eight graded sittings and one training set,
+          166 distinct items in all. It tells you how the exam is marked, which
+          topics the papers really ask about, the twenty-two specific wrong
+          beliefs the option lists are built to catch, and lets you test
+          yourself on questions taken from the papers themselves.
+        </p>
+        <div class="pill-row" style="margin-top:1rem">
+          <a class="btn btn-primary" href="#selftest">Take the self-test</a>
+          <a class="btn" href="#traps">Read the traps</a>
+          <a class="btn" href="#order">Revision order</a>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat"><div class="stat-n">8</div><div class="stat-l">graded sittings</div></div>
+        <div class="stat"><div class="stat-n">166</div><div class="stat-l">distinct items</div></div>
+        <div class="stat"><div class="stat-n">164</div><div class="stat-l">physics questions</div></div>
+        <div class="stat"><div class="stat-n">21</div><div class="stat-l">course topics</div></div>
+        <div class="stat"><div class="stat-n">22</div><div class="stat-l">documented traps</div></div>
+        <div class="stat"><div class="stat-n">15</div><div class="stat-l">question types</div></div>
+      </div>
+
+      <!-- ============================================================ FORMAT -->
+      <section id="format">
+        <h2>Exam format</h2>
+        <p>
+          The format changed twice in the corpus. Anything you have read that
+          says "14 to 15 multiple-choice questions, with negative marking and a
+          neutral <em>Do not know</em>" describes the papers up to and including
+          Summer 2024, and is <strong>stale</strong> for December 2024 onwards.
+          The table below is the format as each paper actually states it.
+        </p>
+
+        <div class="callout warning">
+          <p class="co-title">What to plan for</p>
+          <p>
+            The two summer sittings (May 2024, June 2025) ran for
+            <strong>two hours</strong>; every other graded sitting ran for
+            <strong>four hours</strong>, and the course overview also says four.
+            The most defensible reading is that the summer sittings were
+            shortened and that <strong>the four-hour December sitting is the
+            format to plan for</strong>. The workspace contains no explicit
+            statement of which format the next sitting uses — the DTU exam plan
+            is the authoritative source and is not part of these documents.
+          </p>
+        </div>
+
+        <div class="callout note">
+          <p class="co-title">The marking regime changed in Summer 2025</p>
+          <p>
+            Negative marking was present in 2017 (both papers), 2019, 2020 and
+            Summer 2024, and is <strong>absent from Summer 2025, December 2024
+            and December 2025</strong>, where a partially correct multi-select
+            answer can score <em>positively</em>. A student who trains on the
+            Summer 2024 rule (penalise every uncertain guess) will misplay a
+            December paper.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Format as stated in the front matter of each graded paper
+              (source: the master exam analysis, section 2.2).</caption>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>May 2017</th>
+                <th>Aug 2017</th>
+                <th>May 2019</th>
+                <th>May 2020</th>
+                <th>Summer 2024</th>
+                <th>Summer 2025</th>
+                <th>Dec 2024</th>
+                <th>Dec 2025</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Items</td><td>15</td><td>15</td><td>19</td><td>18</td><td>14</td><td>15</td><td>26</td><td>24</td></tr>
+              <tr><td>Physics questions</td><td>15</td><td>15</td><td>19</td><td>18</td><td>14</td><td>14</td><td>26</td><td>23</td></tr>
+              <tr><td>Duration</td><td>4 h</td><td>4 h</td><td>4 h</td><td>4 h</td><td><strong>2 h</strong></td><td><strong>2 h</strong></td><td>4 h</td><td>4 h</td></tr>
+              <tr><td>Negative marking</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td><strong>no</strong></td><td><strong>no</strong></td><td><strong>no</strong></td></tr>
+              <tr><td>Partial credit</td><td>not stated</td><td>not stated</td><td>not stated</td><td>not stated</td><td>key note</td><td>yes</td><td>yes</td><td>yes</td></tr>
+              <tr><td>"Do not know" option</td><td>every item</td><td>every item</td><td>every item</td><td>every item</td><td>every item</td><td><strong>none</strong></td><td><strong>none</strong></td><td><strong>none</strong></td></tr>
+              <tr><td>Multi-correct items</td><td>3</td><td>4</td><td>0 as keyed</td><td>0</td><td>4</td><td>1</td><td>8</td><td>11</td></tr>
+              <tr><td>Options per item</td><td>4&ndash;9</td><td>5&ndash;13</td><td>5&ndash;9</td><td>3&ndash;7, plus "Don't know"</td><td>4&ndash;9, plus escape</td><td>2&ndash;10 (A&ndash;J), no escape</td><td>5&ndash;12</td><td>2&ndash;10</td></tr>
+              <tr><td>Language</td><td>EN + DK editions</td><td>EN + DK editions</td><td>EN only</td><td>EN only</td><td>EN only</td><td>DK + EN side by side</td><td>EN only</td><td>DK + EN side by side</td></tr>
+              <tr><td>Shared stems</td><td>2 groups</td><td>2 groups</td><td>2 groups of 4</td><td>4 groups</td><td>2 groups</td><td>none</td><td>none</td><td>3 groups</td></tr>
+              <tr><td>Uploaded argument file</td><td>no</td><td>no</td><td>no</td><td><strong>yes</strong></td><td>no</td><td>no</td><td>no</td><td>no</td></tr>
+              <tr><td>Answer key</td><td>yes, worked</td><td>yes, worked</td><td>yes, letters</td><td><strong>none</strong></td><td>yes, letters</td><td>yes, letters (Q1 missing)</td><td>yes, letters</td><td><strong>none</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout exam">
+          <p class="co-title">Both semesters, and the December structure</p>
+          <p>
+            <strong>Yes — the exam covers the whole course, both halves.</strong>
+            The course overview says the material is "fra hele kurset (b&aring;s
+            for&aring;r og efter&aring;r)", and the papers agree:
+          </p>
+          <ul>
+            <li><strong>December 2024 (26 questions):</strong> Q1&ndash;10 mechanics
+              and experimental method, Q11&ndash;18 thermal physics, Q19&ndash;26
+              electromagnetism. Sixteen of the 26 are from the autumn half.</li>
+            <li><strong>December 2025 (24 items):</strong> Q2&ndash;9 mechanics and
+              method, Q10&ndash;15 thermal physics, Q17&ndash;24 electromagnetism.
+              Q16 is a one-dimensional-kinematics question that happens to open
+              the shared stem Q16&ndash;Q18. Eight of the 24 items are
+              electromagnetism questions by topic; the fragment counts the
+              electromagnetism block as Q16&ndash;24, nine items, because Q16
+              sits inside it.</li>
+            <li><strong>Summer 2024 and Summer 2025 contain no electromagnetism at
+              all</strong>, and the four spring papers are almost entirely
+              mechanics with a small thermal block.</li>
+          </ul>
+        </div>
+
+        <div class="callout assumption">
+          <p class="co-title">Two details that catch people out</p>
+          <p>
+            <strong>Course numbers.</strong> The English 2017, 2018, 2019 and
+            2020 papers print <strong>10018</strong>; the Danish 2017 and 2018
+            papers and their keys print <strong>10022</strong>; the 2024 and 2025
+            papers print <strong>10060</strong>; the December 2024 cover prints
+            <strong>10063</strong>. These are the same course under different
+            administrative codes, not different examinations.
+          </p>
+          <p>
+            <strong>May 2020 needed an upload.</strong> That paper required an
+            uploaded file with short arguments and equations supporting the
+            answers. It is the only paper in the corpus that asked for written
+            work.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>How large the corpus is, and what is in it (source: the
+              master exam analysis, section 3.3).</caption>
+            <thead><tr><th>Population</th><th class="num">Count</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Graded past-paper items (8 distinct sittings)</td><td class="num">146</td><td class="small muted">15 + 15 + 19 + 18 + 14 + 15 + 26 + 24</td></tr>
+              <tr><td>Administrative language-selector items</td><td class="num">2</td><td class="small muted">Summer 2025 Q1 and December 2025 Q1</td></tr>
+              <tr><td>Physics questions in the graded papers</td><td class="num">144</td><td class="small muted">the administrative items test no physics</td></tr>
+              <tr><td>Training set, counted once</td><td class="num">20</td><td class="small muted">Danish and English editions of one paper</td></tr>
+              <tr><td><strong>Total distinct physics questions</strong></td><td class="num"><strong>164</strong></td><td class="small muted">144 + 20</td></tr>
+              <tr><td>Total distinct items including administrative</td><td class="num">166</td><td class="small muted">every number on this page adds up to this</td></tr>
+              <tr><td>Items with no curriculum slug</td><td class="num">4</td><td class="small muted">2 off-curriculum fluid-mechanics questions + 2 administrative</td></tr>
+              <tr><td>Physics questions mapped onto the 21 slugs</td><td class="num">162</td><td class="small muted">the population behind the frequency table below</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ PAPERS -->
+      <section id="papers">
+        <h2>Past papers</h2>
+        <p>
+          Every source that was read for the analysis, including the three
+          documents that are <em>not</em> sittings and must not be counted as
+          new questions. The last column links to the per-paper fragment in the
+          documentation, where the question-by-question table, the option
+          readings and the traps live.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Source inventory (source: the master exam analysis,
+              section 3.1).</caption>
+            <thead>
+              <tr>
+                <th>Paper / source</th>
+                <th>Date</th>
+                <th class="num">Items</th>
+                <th class="num">Physics</th>
+                <th>Answer key</th>
+                <th>Coverage</th>
+                <th>Status</th>
+                <th>Fragment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>May 2017</td>
+                <td class="small">Sat 20 May 2017</td>
+                <td class="num">15</td><td class="num">15</td>
+                <td class="small">Yes &mdash; "Answers extra", 4 pp, summary letters <em>and</em> worked derivations, both languages</td>
+                <td class="small muted">kinematics-1d &times;2, forces &times;2, gravitation, collisions &times;2, rotation &times;4, harmonic-motion, thermodynamics &times;3</td>
+                <td><span class="badge badge-new">Past paper</span></td>
+                <td><a href="../../docs/exams/papers/201705.md">201705.md</a></td>
+              </tr>
+              <tr>
+                <td>August 2017 retake</td>
+                <td class="small">Sat 26 Aug 2017</td>
+                <td class="num">15</td><td class="num">15</td>
+                <td class="small">Yes &mdash; "Answers extra", 3 pp, summary letters + worked derivations</td>
+                <td class="small muted">kinematics-1d &times;2, kinematics-2d, forces &times;2, collisions &times;2, rotation &times;3, thermodynamics &times;3, heat-pumps, 1 off-curriculum fluids item</td>
+                <td><span class="badge badge-new">Past paper</span></td>
+                <td><a href="../../docs/exams/papers/201708.md">201708.md</a></td>
+              </tr>
+              <tr>
+                <td>May 2019</td>
+                <td class="small">Sat 25 May 2019</td>
+                <td class="num">19</td><td class="num">19</td>
+                <td class="small">Yes &mdash; 1 p, <strong>letters only</strong>, no workings</td>
+                <td class="small muted">kinematics-1d &times;4, kinematics-2d, forces &times;2, collisions &times;3, rotation &times;2, work-and-energy, energy-conservation, thermodynamics &times;4, 1 off-curriculum fluids item</td>
+                <td><span class="badge badge-new">Past paper</span></td>
+                <td><a href="../../docs/exams/papers/201905.md">201905.md</a></td>
+              </tr>
+              <tr>
+                <td>May 2020</td>
+                <td class="small">Sat 16 May 2020</td>
+                <td class="num">18</td><td class="num">18</td>
+                <td class="small"><strong>None in the workspace</strong> &mdash; every answer is derived</td>
+                <td class="small muted">kinematics-1d, kinematics-2d &times;5, forces &times;6, collisions, rotation, thermodynamics &times;4</td>
+                <td><span class="badge badge-new">Past paper</span></td>
+                <td><a href="../../docs/exams/papers/202005.md">202005.md</a></td>
+              </tr>
+              <tr>
+                <td>Summer 2024</td>
+                <td class="small">Thu 23 May 2024</td>
+                <td class="num">14</td><td class="num">14</td>
+                <td class="small">Yes &mdash; 1 p, letters + "Other answers can be partially correct"</td>
+                <td class="small muted">uncertainties &times;3, kinematics-1d &times;2, kinematics-2d, forces &times;4, collisions, rotation &times;3</td>
+                <td><span class="badge badge-new">Past paper</span></td>
+                <td><a href="../../docs/exams/papers/summer2024.md">summer2024.md</a></td>
+              </tr>
+              <tr>
+                <td>Summer 2025</td>
+                <td class="small">Mon 2 Jun 2025</td>
+                <td class="num">15</td><td class="num">14</td>
+                <td class="small">Yes &mdash; 1 p, letters; <strong>no entry for Q1</strong> (the language selector)</td>
+                <td class="small muted">uncertainties, kinematics-1d &times;3, kinematics-2d, forces &times;2, collisions &times;2, rotation &times;2, harmonic-motion &times;2, work-and-energy</td>
+                <td><span class="badge badge-new">Past paper</span></td>
+                <td><a href="../../docs/exams/exams-2024-2025.md">exams-2024-2025.md</a></td>
+              </tr>
+              <tr>
+                <td>December 2024</td>
+                <td class="small">Sat 14 Dec 2024</td>
+                <td class="num">26</td><td class="num">26</td>
+                <td class="small">Yes &mdash; 1 p, letters; 8 multi-answer items, 41 letters keyed</td>
+                <td class="small muted">uncertainties &times;2, kinematics-1d, forces &times;3, collisions, gravitation, rotation, harmonic-motion, thermodynamics &times;6, heat-pumps &times;2, and all five EM topics examined</td>
+                <td><span class="badge badge-new">Past paper</span></td>
+                <td><a href="../../docs/exams/papers/dec2024.md">dec2024.md</a></td>
+              </tr>
+              <tr>
+                <td>December 2025</td>
+                <td class="small">Mon 22 Dec 2025</td>
+                <td class="num">24</td><td class="num">23</td>
+                <td class="small"><strong>None anywhere in the workspace</strong> &mdash; every letter derived</td>
+                <td class="small muted">kinematics-1d &times;2, kinematics-2d, uncertainties &times;2, forces &times;2, work-and-energy, rotation, thermodynamics &times;4, heat-pumps &times;2, electric-charges-fields &times;2, electric-potential-currents, magnetic-fields-forces &times;2, sources-magnetic-field, electromagnetic-induction &times;2</td>
+                <td><span class="badge badge-new">Past paper</span></td>
+                <td><a href="../../docs/exams/papers/dec2025.md">dec2025.md</a></td>
+              </tr>
+              <tr>
+                <td>Training set, Danish edition</td>
+                <td class="small">header says December 2024; no calendar date</td>
+                <td class="num">20</td><td class="num">20</td>
+                <td class="small">Yes &mdash; embedded in a 22 pp official solution document (bold marks + a prose sentence per question)</td>
+                <td class="small muted">uncertainties, kinematics-1d &times;2, kinematics-2d, forces &times;3, energy-conservation, potential-energy, gravitation, rotation &times;2, thermodynamics &times;5, electric-charges-fields, magnetic-fields-forces &times;2</td>
+                <td><span class="badge badge-info">Training set</span></td>
+                <td><a href="../../docs/exams/papers/examstraening2024.md">examstraening2024.md</a></td>
+              </tr>
+              <tr>
+                <td>Same training set, second filing</td>
+                <td class="small">as above</td>
+                <td class="num muted">(20)</td><td class="num muted">(20)</td>
+                <td class="small">same solution document</td>
+                <td class="small muted">same 20 questions</td>
+                <td><span class="badge badge-info">Duplicate of the row above &mdash; byte-identical PDF</span></td>
+                <td><a href="../../docs/exams/papers/examstraening2025.md">examstraening2025.md</a></td>
+              </tr>
+              <tr>
+                <td>Same training set, English edition</td>
+                <td class="small">header says December 2024; filenames say 2025</td>
+                <td class="num muted">(20)</td><td class="num muted">(20)</td>
+                <td class="small">Yes &mdash; from a 25 pp solutions document filed under course 10062</td>
+                <td class="small muted">same 20 questions</td>
+                <td><span class="badge badge-info">Same questions as the two rows above, different language edition</span></td>
+                <td><a href="../../docs/exams/papers/examtraining2025.md">examtraining2025.md</a></td>
+              </tr>
+              <tr>
+                <td>Lecture 13 exam-prep deck</td>
+                <td class="small">lecture dated 1 Dec 2026</td>
+                <td class="num">0</td><td class="num">0</td>
+                <td class="small">None</td>
+                <td class="small muted">12 readable content items: thermodynamics &times;5, rotation &times;4, uncertainties &times;2, kinematics-1d &times;1</td>
+                <td><span class="badge badge-low">Revision deck, not a paper</span></td>
+                <td><a href="../../docs/exams/papers/examprep.md">examprep.md</a></td>
+              </tr>
+              <tr>
+                <td>"Combined exams and solutions" handout</td>
+                <td class="small">prepared for the summer test 2026</td>
+                <td class="num">0 new</td><td class="num">0 new</td>
+                <td class="small">No key of its own; it points at the official keys</td>
+                <td class="small muted">21 recoverable re-presentations of items from the 2019, 2020, 2024 and 2025 papers</td>
+                <td><span class="badge badge-low">Compilation, not a new sitting</span></td>
+                <td><a href="../../docs/exams/papers/combined.md">combined.md</a></td>
+              </tr>
+              <tr>
+                <td>Quiz collection + glossary</td>
+                <td class="small">no date in either document</td>
+                <td class="num">0</td><td class="num">0</td>
+                <td class="small">None extractable (the solutions are raster images)</td>
+                <td class="small muted">9 course quizzes (8 of the 21 topics); 65 glossary terms (10 of the 21 topics + 7 off-curriculum)</td>
+                <td><span class="badge badge-low">Course self-test, not an exam</span></td>
+                <td><a href="../../docs/exams/papers/quizzes-glossary.md">quizzes-glossary.md</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout note">
+          <p class="co-title">Three documents that must not be double-counted</p>
+          <p>
+            The three training-set fragments are <strong>one</strong>
+            20-question paper in two language editions, filed under three names;
+            it is counted once. The "Combined exams and solutions" handout
+            re-presents six papers and <strong>adds zero questions</strong>. The
+            Lecture 13 exam-prep deck contains no question numbers, no option
+            lists and no key &mdash; its twelve readable items are worked
+            examples, not exam items.
+          </p>
+        </div>
+
+        <div class="callout assumption">
+          <p class="co-title">Where the answer keys are</p>
+          <p>
+            Six of the eight graded papers have a key: the two 2017 papers have
+            worked solutions, May 2019 and the summer papers have letters, and
+            December 2024 has letters. <strong>May 2020 and December 2025 have
+            no key anywhere in the workspace</strong>, so every answer in those
+            two fragments is derived and flagged as such. The training set's key
+            is a full official solution document. The analysis sets out a
+            seven-step protocol for reconstructing an answer when no key exists.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========================================================= FREQUENCY -->
+      <section id="frequency">
+        <h2>Topic frequency</h2>
+        <p>
+          How many questions each of the 21 course topics actually gets. The unit
+          of count is <strong>one question</strong>, not one option: a question
+          with six correct options still counts as one. Each question is
+          assigned to exactly one primary topic, so the column totals add up to
+          the population of each paper.
+        </p>
+
+        <div class="callout note">
+          <p class="co-title">What the counts are built from</p>
+          <p>
+            Eight graded sittings plus the training set, counted once &mdash;
+            nine distinct question-bearing sources, 166 items. The training-set
+            fragments contribute one column between them, the combined handout
+            and the exam-prep deck contribute none, and two documented
+            resolutions are applied: Summer 2024 Q6 (dimensional analysis) is
+            filed under <code>uncertainties</code>, and the training set's Q6 and
+            Q7 are filed under <code>energy-conservation</code> and
+            <code>potential-energy</code>.
+          </p>
+        </div>
+
+        <h3>Paper by paper</h3>
+        <div class="table-wrap">
+          <table class="matrix" id="freqMatrix">
+            <caption>Questions per topic per paper (source: the master exam
+              analysis, section 4.2). Column totals are printed at the bottom.</caption>
+            <thead id="freqMatrixHead"></thead>
+            <tbody id="freqMatrixBody"></tbody>
+          </table>
+        </div>
+
+        <h3>How many papers is that count from?</h3>
+        <p>
+          A total of 3 can mean three separate papers each asking once, or one
+          paper asking three times. The table below separates those cases: the
+          <strong>sources</strong> column is the number of distinct papers the
+          topic appears in, and <strong>largest single source</strong> names the
+          paper that contributes the most.
+        </p>
+        <div class="table-wrap">
+          <table id="freqSummary">
+            <caption>Totals, spread and evidence class for every topic (source:
+              the master exam analysis, sections 4.1 and 8).</caption>
+            <thead id="freqSummaryHead"></thead>
+            <tbody id="freqSummaryBody"></tbody>
+          </table>
+        </div>
+
+        <h3>The same counts as a chart</h3>
+        <div class="chart" id="freqChart"></div>
+        <p class="small faint">
+          Bars are proportional to the total number of questions in the corpus.
+          Each bar is labelled with the number of distinct papers the count is
+          drawn from. Amber means the count comes from a single paper only;
+          grey means the topic has no exam evidence at all. Source: the master
+          exam analysis, section 4.2.
+        </p>
+
+        <div class="callout warning">
+          <p class="co-title">Three topics have no exam evidence</p>
+          <p>
+            <code>equations-of-motion</code>,
+            <code>sustainability-flywheels</code> and
+            <code>generators-motors</code> have <strong>zero</strong>
+            questions in all nine sources. This is stated as an absence of
+            evidence, not as evidence of absence. The course overview says the
+            exam covers the whole course, all three have their own lecture
+            deck, and all three are also among the topics with no course quiz.
+            Revise them from the lectures, not from the papers.
+          </p>
+        </div>
+
+        <div class="callout assumption">
+          <p class="co-title">Two counting decisions that change the numbers</p>
+          <ul>
+            <li><strong>Summer 2024 Q6</strong> (dimensional analysis) is filed
+              under <code>uncertainties</code>, which raises that topic from 8 to
+              9 and empties the off-curriculum bucket for that paper. Had it
+              stayed unclassified, <code>uncertainties</code> would read 8.</li>
+            <li><strong>Training set Q6 and Q7</strong> are filed under
+              <code>energy-conservation</code> and <code>potential-energy</code>.
+              The alternative reading would give
+              <code>work-and-energy</code> 4,
+              <code>energy-conservation</code> 2 and
+              <code>potential-energy</code> 0 instead of 3 / 2 / 1. Both
+              readings agree on every other topic.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================= TRAPS -->
+      <section id="traps">
+        <h2>The traps that cost marks</h2>
+        <p>
+          Twenty-two <em>specific wrong beliefs</em> that an option in an actual
+          paper encodes. Each one is a belief you can hold without noticing that
+          you hold it &mdash; which is why it survives revision. For every trap:
+          the belief, the statement that is actually true, and the paper and
+          question number where it bites, so you can go and check the original.
+        </p>
+
+        <div class="field" style="max-width:320px;margin:.9rem 0 1.1rem">
+          <label for="trapFilter">Filter the traps by topic</label>
+          <select id="trapFilter">
+            <option value="">All 22 traps</option>
+          </select>
+        </div>
+
+        <div id="trapList">
+
+          <div class="trap" data-topics="rotation">
+            <h3><span class="tid">1</span>A stacked fraction reads the other way up</h3>
+            <p><span class="tlab wrong">Wrong</span>The extractor puts the <strong>numerator on the line above</strong> the option and the denominator below it (or inline after an equals sign), so an inverted read swaps every fraction in the list at once.</p>
+            <p><span class="tlab right">Right</span>Decode with the numerator-above rule, and confirm against the official key &mdash; the rule reproduces the key wherever the two overlap.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2024 Q13 (nine inertia ratios; numerator-above gives the keyed <strong>D</strong>, two thirds of $I_1$, while the inverted read gives 3/2 or 3/5 of $I_1$); also Training Q12 and May 2020 Q14. &middot; <a href="../topics/rotation/index.html#exercises">Rotation exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="rotation kinematics-2d thermodynamics kinematics-1d">
+            <h3><span class="tid">2</span>The result is the right number in the wrong unit</h3>
+            <p><span class="tlab wrong">Wrong</span>The option list usually spans several decades or several units, so the discriminator is often a prefix rather than the physics.</p>
+            <p><span class="tlab right">Right</span>Carry the unit through every step and check the option's unit before accepting a value.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2024 Q14 (the correct 2.0 cm also appears as 2.0 mm); Summer 2025 Q7 (the correct 7.6 cm also appears as 15.2 cm &mdash; the diameter &mdash; 0.021 mm if 10 000 rpm is read as rev/s, and 0.27 km if the division by 60 is applied at the wrong stage); December 2024 Q12 (atm and L not converted); Training Q2 (220 km/h read as m/s).</p>
+          </div>
+
+          <div class="trap" data-topics="uncertainties">
+            <h3><span class="tid">3</span>Uncertainties add up in quadrature</h3>
+            <p><span class="tlab wrong">Wrong</span>They do &mdash; but only for <strong>independent</strong> inputs. When two outputs are computed from the same measured length their errors are correlated and add linearly.</p>
+            <p><span class="tlab right">Right</span>Square and add independent contributions; add correlated ones with their signs.</p>
+            <p><span class="tlab caught">Caught at</span>December 2024 Q2 (0.035 linear against 0.027 in quadrature &mdash; the keyed answer uses the correlated treatment); Summer 2024 Q1 (the distractor "1.14 &plusmn; 0.01 s" has the right central value with a one-significant-figure uncertainty); December 2025 Q4 (5 % linear against 3 % in quadrature). &middot; <a href="../topics/uncertainties/index.html#exercises">Uncertainties exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="forces">
+            <h3><span class="tid">4</span>A body needs friction to move</h3>
+            <p><span class="tlab wrong">Wrong</span>Friction is a <em>response</em>, not a cause. A box on a smooth plane has no friction force at all, and a box in an accelerating stack needs friction <em>because</em> it is being accelerated, with the reaction friction on the box below pointing backwards.</p>
+            <p><span class="tlab right">Right</span>Draw the diagram from the interactions that are actually present, then let Newton's third law supply the reactions.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2024 Q7 (the friction arrow must be excluded) and Q8&ndash;Q10 (three forces on the top box, six on the middle, five on the bottom); Training Q5 (the same seven-arrow figure &mdash; the course reuses the item). &middot; <a href="../topics/forces/index.html#exercises">Forces exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="forces">
+            <h3><span class="tid">5</span>The normal force equals $mg$</h3>
+            <p><span class="tlab wrong">Wrong</span>$N$ is set by the perpendicular balance, which on a slope is $mg\cos\theta$ and not $mg$, and it changes whenever an applied force has a perpendicular component.</p>
+            <p><span class="tlab right">Right</span>Resolve perpendicular to the surface first, then use $N$ inside the friction term.</p>
+            <p><span class="tlab caught">Caught at</span>Training Q8 (the keyed answer uses $\mu_k mg\cos\theta$, not $\mu_k mg$); May 2017 Q4 (the upward component of an angled pull lightens only the first box); May 2020 Q13 (the conveyor belt's largest acceleration before slipping). &middot; <a href="../topics/forces/index.html#exercises">Forces exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="forces work-and-energy thermodynamics">
+            <h3><span class="tid">6</span>The system is the body I am thinking about</h3>
+            <p><span class="tlab wrong">Wrong</span>The answer for a part of a system is not the answer for the system, and internal forces cancel only when you take the whole system.</p>
+            <p><span class="tlab right">Right</span>Choose the system boundary first, then write one equation.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2025 Q8 (the centre of mass accelerates at 10 m/s&sup2;, not 20 or 15); May 2017 Q9 and August 2017 Q9 (the force on a swing bearing needs the $M a_{cm}$ term); December 2025 Q15 (only the <em>state function</em> returns to its start over a cycle &mdash; the work and the heat do not).</p>
+          </div>
+
+          <div class="trap" data-topics="rotation collisions">
+            <h3><span class="tid">7</span>The given ratio is the answer</h3>
+            <p><span class="tlab wrong">Wrong</span>The ratio supplied is usually the <em>output</em> of one conservation law, and the question asks for a <em>different</em> quantity that follows from it.</p>
+            <p><span class="tlab right">Right</span>Write the conservation law with the given ratio and solve for the unknown; then check the answer against the physical bound.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2024 Q13 (the angular-velocity ratio 3/5 is not the inertia ratio; three fifths of $I_1$ and five thirds of $I_1$ are both in the option list); Summer 2025 Q12 (the 50/50 split is the symmetry trap &mdash; the correct split is 20 % / 80 %, because kinetic energy at fixed momentum goes as $1/m$).</p>
+          </div>
+
+          <div class="trap" data-topics="collisions">
+            <h3><span class="tid">8</span>Equal masses behave the same way</h3>
+            <p><span class="tlab wrong">Wrong</span>The equal-mass results (velocity exchange, equal energy split) are a special case, and the papers use unequal masses deliberately.</p>
+            <p><span class="tlab right">Right</span>Apply momentum conservation with the actual masses and derive the rest.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2025 Q11 (2 kg and 6 kg give 3 m/s, with "1 m/s" as the equal-mass distractor); Summer 2025 Q12 (helium four times the neutron's mass, so the <em>lighter</em> particle gets the larger share). &middot; <a href="../topics/collisions/index.html#exercises">Collisions exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="thermodynamics">
+            <h3><span class="tid">9</span>Work done on the gas means energy goes in</h3>
+            <p><span class="tlab wrong">Wrong</span>The sign of $\Delta S$ follows the sign of $Q$ (heat into the gas), not the sign of the work, and the two can differ.</p>
+            <p><span class="tlab right">Right</span>Put the work sign convention on the gas explicitly, then apply $\Delta S = Q_{rev}/T$.</p>
+            <p><span class="tlab caught">Caught at</span>Training Q14 ($\Delta S = -1.91$ J/K, with +1.91 J/K as the signed distractor, and 20 &deg;C used instead of 293.15 K); December 2025 Q13 (an isobaric expansion is not isothermal, and an adiabatic expansion does change $\Delta E$). &middot; <a href="../topics/thermodynamics/index.html#exercises">Thermodynamics exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="thermodynamics">
+            <h3><span class="tid">10</span>The universe's entropy always increases</h3>
+            <p><span class="tlab wrong">Wrong</span>It increases for an <strong>irreversible</strong> process. A quasi-static isothermal compression is reversible, and then $\Delta S_{universe} = 0$.</p>
+            <p><span class="tlab right">Right</span>Check reversibility before invoking the second law.</p>
+            <p><span class="tlab caught">Caught at</span>December 2024 Q18 (the keyed answers include $\Delta S_{universe} = 0$). &middot; <a href="../topics/thermodynamics/index.html#exercises">Thermodynamics exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="thermodynamics">
+            <h3><span class="tid">11</span>The adiabatic leg exchanges heat</h3>
+            <p><span class="tlab wrong">Wrong</span>By definition $Q = 0$ on an adiabatic leg; and an isochoric leg does no work, so its heat equals its $\Delta U$.</p>
+            <p><span class="tlab right">Right</span>Label each leg before applying the first law.</p>
+            <p><span class="tlab caught">Caught at</span>Training Q15 (the four legs of the p&ndash;V cycle; the options include "heat added" and "heat removed" claims for the adiabatic leg, both wrong); August 2017 Q14 (the isochoric leg releases heat and the adiabatic leg takes none); May 2017 Q14.</p>
+          </div>
+
+          <div class="trap" data-topics="rotation">
+            <h3><span class="tid">12</span>$\omega$ grows linearly with the distance fallen</h3>
+            <p><span class="tlab wrong">Wrong</span>The box accelerates under gravity, so $v \propto \sqrt{y}$ and $\omega = v/R \propto \sqrt{y}$. Constant angular acceleration does <strong>not</strong> mean constant angular velocity.</p>
+            <p><span class="tlab right">Right</span>Derive the shape from $v^2 = 2ay$ before comparing it with the curves.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2024 Q12 (key C, the square-root curve); Training Q11 (the same trap in numbers &mdash; the answer changes from 0.63 to about 1 m/s if the rotational term is dropped). &middot; <a href="../topics/rotation/index.html#exercises">Rotation exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="rotation">
+            <h3><span class="tid">13</span>A frictionless bearing means the energy is conserved</h3>
+            <p><span class="tlab wrong">Wrong</span>The bearing can be frictionless while the <em>contact between the two discs</em> is not; the spin-up dissipates mechanical energy into heat.</p>
+            <p><span class="tlab right">Right</span>Identify which contact dissipates, not which surface is smooth.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2025 Q15 (the keyed graph shows $E_m$ stepping down and then decaying).</p>
+          </div>
+
+          <div class="trap" data-topics="electric-charges-fields magnetic-fields-forces">
+            <h3><span class="tid">14</span>A negative charge is pushed away from the negative charge</h3>
+            <p><span class="tlab wrong">Wrong</span>Like charges repel, so the force on the negative charge points <em>away</em> from the negative source &mdash; towards the centre in that geometry. And a zero field at the centre does not make the field zero on the whole axis.</p>
+            <p><span class="tlab right">Right</span>Write the vector sum and check each contribution's direction.</p>
+            <p><span class="tlab caught">Caught at</span>Training Q18 (field at the centre against field on the axis; the direction of the force on the negative charge); December 2024 Q21 (a negative point charge cannot hold a negative charge in orbit, and a uniform electric field cannot produce a centripetal force).</p>
+          </div>
+
+          <div class="trap" data-topics="magnetic-fields-forces">
+            <h3><span class="tid">15</span>A magnetic field speeds the particle up</h3>
+            <p><span class="tlab wrong">Wrong</span>The magnetic force is perpendicular to the velocity and does no work, so the speed is constant and only the radius of curvature changes.</p>
+            <p><span class="tlab right">Right</span>$R = mv/(qB)$; a tighter curve means a stronger field, not a faster particle.</p>
+            <p><span class="tlab caught">Caught at</span>December 2025 Q22 (comparing two field strengths from the radius of curvature); December 2024 Q25 (a shrinking spiral means the field is growing, not shrinking). &middot; <a href="../topics/magnetic-fields-forces/index.html#exercises">Magnetic fields and forces exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="electromagnetic-induction">
+            <h3><span class="tid">16</span>The loop's resistance affects the induced emf</h3>
+            <p><span class="tlab wrong">Wrong</span>$\varepsilon = A \cdot dB/dt$ depends on the area and on $dB/dt$ only; the resistance determines the current, not the emf.</p>
+            <p><span class="tlab right">Right</span>Separate $\varepsilon$ from $I = \varepsilon/R$.</p>
+            <p><span class="tlab caught">Caught at</span>December 2025 Q23 (the option that doubles the emf when the resistance doubles); December 2025 Q24. &middot; <a href="../topics/electromagnetic-induction/index.html#exercises">Electromagnetic induction exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="electromagnetic-induction">
+            <h3><span class="tid">17</span>Induction opposes the field</h3>
+            <p><span class="tlab wrong">Wrong</span>Lenz's law says the induced current opposes the <strong>change</strong> in flux, not the field itself; and where $dB/dt = 0$ there is no induced current at all.</p>
+            <p><span class="tlab right">Right</span>Find $d\Phi/dt$ first, then fix the direction.</p>
+            <p><span class="tlab caught">Caught at</span>December 2024 Q26 (three marked times, one with $dB/dt = 0$). &middot; <a href="../topics/electromagnetic-induction/index.html#exercises">Electromagnetic induction exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="uncertainties">
+            <h3><span class="tid">18</span>A negative root is just another answer</h3>
+            <p><span class="tlab wrong">Wrong</span>The discarded root of a quadratic is unphysical for the stated situation, and both roots usually appear in the option list.</p>
+            <p><span class="tlab right">Right</span>List all algebraic roots, then state which one the physics admits.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2024 Q1 (the option "t = &minus;0.286 &plusmn; 0.007 s" is the discarded root). &middot; <a href="../topics/uncertainties/index.html#exercises">Uncertainties exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="kinematics-1d uncertainties">
+            <h3><span class="tid">19</span>$g = 10$ m/s&sup2; is close enough</h3>
+            <p><span class="tlab wrong">Wrong</span>The option ladder is often tighter than the difference between 9.81 and 10.</p>
+            <p><span class="tlab right">Right</span>Use the value the paper states, and quote the uncertainty if the paper gives one.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2025 Q4 ("80.0 m" instead of "80.4 m" is exactly the $g = 10$ answer); Summer 2024 Q1 ($g = 9.82 \pm 0.01$ m/s&sup2; is given, and $\delta g$ is one of the three propagated contributions).</p>
+          </div>
+
+          <div class="trap" data-topics="rotation work-and-energy thermodynamics">
+            <h3><span class="tid">20</span>The best answer is the most familiar one</h3>
+            <p><span class="tlab wrong">Wrong</span>The papers set near-miss distractors that come from a plausible one-line slip, so familiarity is not evidence.</p>
+            <p><span class="tlab right">Right</span>Check the answer by a limiting case or a back-substitution before committing.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2024 Q12 (the linear-in-$y$ curve is the familiar one); Summer 2024 Q14 (the halving ladder 2.0 &rarr; 1.0 &rarr; 0.5 cm encodes $A \propto d^2$); December 2025 Q15 (believing $\Delta E = 0$ over a cycle makes $Q = W = 0$).</p>
+          </div>
+
+          <div class="trap" data-topics="harmonic-motion">
+            <h3><span class="tid">21</span>An angle is the answer because the question is about angles</h3>
+            <p><span class="tlab wrong">Wrong</span>The trap option and the correct option are often the <em>same kind of quantity</em> with a different value &mdash; the new angle rather than the change.</p>
+            <p><span class="tlab right">Right</span>Read what is asked for, not what you can compute.</p>
+            <p><span class="tlab caught">Caught at</span>May 2019 Q9 (the new amplitude 38.9&deg; rather than the change from 60&deg;; the combined handout's own note falls into exactly this trap). &middot; <a href="../topics/harmonic-motion/index.html#exercises">Harmonic motion exercises</a></p>
+          </div>
+
+          <div class="trap" data-topics="">
+            <h3><span class="tid">22</span>A shared stem means one question</h3>
+            <p><span class="tlab wrong">Wrong</span>A shared stem is three or four separate items with separate answers and separate keys. It is the cheapest way to score well, not a trap.</p>
+            <p><span class="tlab right">Right</span>Decode the stem once, then read each question's own ask.</p>
+            <p><span class="tlab caught">Caught at</span>Summer 2024 Q8&ndash;Q10 (one stack, three answers: three, six, five forces); August 2017 Q12&ndash;Q15 (one p&ndash;V diagram, four answers); May 2019 Q1&ndash;Q4 and Q16&ndash;Q19; May 2020 Q7&ndash;Q10 and Q15&ndash;Q18; December 2025 Q16&ndash;Q18, Q21&ndash;Q22 and Q23&ndash;Q24; Training Q15&ndash;Q17.</p>
+          </div>
+
+        </div>
+
+        <div class="callout exam">
+          <p class="co-title">The single most valuable habit</p>
+          <p>
+            A shared stem is the cheapest way to score well. Decode the stem
+            once and you have answered three or four items. The largest shared
+            stems in the corpus are August 2017 Q12&ndash;Q15 (one p&ndash;V
+            diagram, four questions), May 2019 Q1&ndash;Q4 and Q16&ndash;Q19,
+            May 2020 Q7&ndash;Q10 and Q15&ndash;Q18, and December 2025
+            Q16&ndash;Q18, Q21&ndash;Q22 and Q23&ndash;Q24.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============================================================= TYPES -->
+      <section id="types">
+        <h2>Recurring question types</h2>
+        <p>
+          Fifteen question <em>shapes</em> that recur across the corpus. Each
+          one appears in at least two papers unless the "seen in" line says
+          otherwise. These are the forms to prepare for: the wording tells you
+          what kind of work is wanted before you read a single number.
+        </p>
+
+        <div class="card-grid">
+
+          <div class="card type-card">
+            <h3><span class="tid">1</span> Free-body diagram: which arrows, and how many</h3>
+            <p><strong>Phrased as:</strong> "Which of the drawn arrows belong in the free-body diagram of &hellip;?" or "How many forces act on the &hellip; box?"</p>
+            <p><strong>Physics:</strong> which interactions actually exist, and the direction of each.</p>
+            <p><strong>Trap:</strong> inventing a force the situation forbids (friction on a <em>smooth</em> plane, a "force of motion", a separate "component of the pull"), or omitting a contact force the motion needs (the top box of an accelerating stack needs friction).</p>
+            <p class="att"><strong>Attack it:</strong> List every interaction present &mdash; weight, each contact, each applied pull &mdash; and nothing else. Draw them, then apply Newton's third law, then count.</p>
+            <p class="card-foot">Seen in: Summer 2024 Q7 and Q8&ndash;Q10, August 2017 Q4 and Q6, Training Q5, December 2025 Q6, May 2020 Q3 and Q8. &middot; <a href="../topics/forces/index.html#exercises">Forces</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">2</span> The system versus the part</h3>
+            <p><strong>Phrased as:</strong> "Find the acceleration of the <em>centre of mass</em> of &hellip;" or "find the force on the &hellip; bearing of the whole system".</p>
+            <p><strong>Physics:</strong> choosing the system boundary before writing Newton's law.</p>
+            <p><strong>Trap:</strong> answering for one member of the system, or counting an internal friction force twice.</p>
+            <p class="att"><strong>Attack it:</strong> Say the system out loud before writing anything, and check what the question asks for &mdash; a part, or the whole.</p>
+            <p class="card-foot">Seen in: Summer 2025 Q8, May 2017 Q9, August 2017 Q9 and Q8. &middot; <a href="../topics/forces/index.html#exercises">Forces</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">3</span> Conservation law with a ratio twist</h3>
+            <p><strong>Phrased as:</strong> "Two bodies &hellip; find the other one's speed"; "a second disc is placed on a spinning disc, find $I_2$"; "how is the energy split".</p>
+            <p><strong>Physics:</strong> momentum, energy and angular-momentum conservation with a ratio to unpick.</p>
+            <p><strong>Trap:</strong> copying the <em>given</em> ratio straight into the answer, or importing the equal-mass intuition into an unequal-mass problem.</p>
+            <p class="att"><strong>Attack it:</strong> Put the given ratio into the conservation law and solve for the unknown; then check the result against a physical bound (a share of energy cannot exceed 100 %).</p>
+            <p class="card-foot">Seen in: Summer 2024 Q13, Summer 2025 Q11 and Q12, Training Q12, May 2017 Q6, August 2017 Q7, May 2019 Q11. &middot; <a href="../topics/collisions/index.html#exercises">Collisions</a>, <a href="../topics/rotation/index.html#exercises">Rotation</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">4</span> Graph reading: which graph, which curve, which shape</h3>
+            <p><strong>Phrased as:</strong> "Which of the graphs A&ndash;H could describe &hellip;?" or "which curve of $\omega$ against $y$ is correct?"</p>
+            <p><strong>Physics:</strong> turning a formula into a <em>shape</em> before recognising it.</p>
+            <p><strong>Trap:</strong> assuming linearity where the physics gives a square root, or reading a curve's value where its slope or area was wanted.</p>
+            <p class="att"><strong>Attack it:</strong> Derive the shape from the formula first &mdash; linear, square root, exponential &mdash; then match it to the picture.</p>
+            <p class="card-foot">Seen in: Summer 2024 Q3, Q5 and Q12; Summer 2025 Q6 and Q15; May 2017 Q1 and Q15; May 2019 Q1&ndash;Q4; August 2017 Q2 and Q11; December 2024 Q1; December 2025 Q3. &middot; <a href="../topics/kinematics-1d/index.html#exercises">Kinematics 1D</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">5</span> Read the data and infer a parameter</h3>
+            <p><strong>Phrased as:</strong> "The measurements give &hellip; find the friction coefficient"; "$T$ depends on $k$; find the exponent"; "may we assume the new sample has the same mass?"</p>
+            <p><strong>Physics:</strong> turning a data set into a number &mdash; fitting, comparing a mean against a scatter, reading values off a figure.</p>
+            <p><strong>Trap:</strong> guessing a physically plausible constant instead of reading the data, or using a Celsius ratio where a Kelvin ratio is meant.</p>
+            <p class="att"><strong>Attack it:</strong> Compute the mean and the scatter and compare them with the reference value before answering yes or no; on a log&ndash;log plot, the slope <em>is</em> the exponent.</p>
+            <p class="card-foot">Seen in: Summer 2025 Q2, Q3 and Q9; December 2024 Q2, Q3 and Q4; December 2025 Q4 and Q5; Training Q1, Q3 and Q4. &middot; <a href="../topics/uncertainties/index.html#exercises">Uncertainties</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">6</span> Sign and direction conventions</h3>
+            <p><strong>Phrased as:</strong> "Is $\Delta S$ positive or negative?", "on which leg is heat added?", "in which direction is the force?"</p>
+            <p><strong>Physics:</strong> getting a sign right <em>and</em> naming the convention it depends on.</p>
+            <p><strong>Trap:</strong> sign errors, and assuming the direction of a field is the direction of the force on a positive charge without checking the sign of the charge.</p>
+            <p class="att"><strong>Attack it:</strong> Write the sign convention in words before the equation; for a charge in a field, decide the sign of the charge first.</p>
+            <p class="card-foot">Seen in: Training Q14 and Q15; December 2024 Q18, Q21 and Q25; December 2025 Q13, Q17 and Q21; Summer 2025 Q13. &middot; <a href="../topics/thermodynamics/index.html#exercises">Thermodynamics</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">7</span> The ideal-gas cycle: name the legs, then sign Q and W</h3>
+            <p><strong>Phrased as:</strong> "Which processes are a&rarr;b, b&rarr;c &hellip;?", "on which legs is heat added or removed?", "find the volume at point c".</p>
+            <p><strong>Physics:</strong> identifying the four thermodynamic legs from a p&ndash;V diagram and applying the first law leg by leg.</p>
+            <p><strong>Trap:</strong> reading the entropy or temperature axis to decide which leg is adiabatic; counting the isochoric leg as a heat input; using a Celsius ratio inside the ideal-gas law; using $\gamma = 7/5$ where the gas is monatomic.</p>
+            <p class="att"><strong>Attack it:</strong> Label every leg (isobaric, isochoric, isothermal, adiabatic) before touching the first law, and note which axis tells you what.</p>
+            <p class="card-foot">Seen in: August 2017 Q12&ndash;Q15, May 2017 Q14&ndash;Q15, May 2019 Q16&ndash;Q19, May 2020 Q15&ndash;Q18, December 2024 Q14, Q16 and Q18, December 2025 Q15, Training Q15&ndash;Q17. &middot; <a href="../topics/thermodynamics/index.html#exercises">Thermodynamics</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">8</span> Dimensional analysis and natural scales</h3>
+            <p><strong>Phrased as:</strong> "Which expressions are natural length scales and time scales of this model?"</p>
+            <p><strong>Physics:</strong> checking dimensions before trusting a formula.</p>
+            <p><strong>Trap:</strong> declaring an expression a scale because its letters look right ($g^2/v$ contains $v$ and $g$ but is neither a time nor a length).</p>
+            <p class="att"><strong>Attack it:</strong> Write the dimensions of every symbol, then reduce each candidate expression to a single dimension and check it against time or length.</p>
+            <p class="card-foot">Seen in: Summer 2024 Q6 and December 2024 Q3 &mdash; only two occurrences, but this is the explicit content of the course's "Natural scales" lecture, so it is under-taught relative to the course rather than over-tested. &middot; <a href="../topics/uncertainties/index.html#exercises">Uncertainties</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">9</span> Uncertainty handling: quadrature, and shared inputs</h3>
+            <p><strong>Phrased as:</strong> "Find the result and quote its uncertainty"; "which of the three contributions is largest?"; "which two velocities share an input?"</p>
+            <p><strong>Physics:</strong> propagating independent uncertainties in quadrature, and recognising that two outputs computed from a shared input have <strong>correlated</strong> errors.</p>
+            <p><strong>Trap:</strong> adding absolute uncertainties instead of adding them in quadrature; treating a shared length error as two independent errors.</p>
+            <p class="att"><strong>Attack it:</strong> Before combining, ask "are these two outputs independent?" If they share an input, the errors add linearly with their signs.</p>
+            <p class="card-foot">Seen in: Summer 2024 Q1 and Q2, December 2024 Q2, December 2025 Q4, Training Q1. &middot; <a href="../topics/uncertainties/index.html#exercises">Uncertainties</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">10</span> Energy accounting with a loss channel</h3>
+            <p><strong>Phrased as:</strong> "How much thermal energy was generated?", "which of these four curves is the total mechanical energy?"</p>
+            <p><strong>Physics:</strong> writing one energy balance, then isolating the dissipated part.</p>
+            <p><strong>Trap:</strong> reporting $mgh$ or $\frac12 mv^2$ instead of the difference; assuming the kinetic-energy curve goes negative; assuming the total mechanical energy decreases.</p>
+            <p class="att"><strong>Attack it:</strong> Write one balance &mdash; energy in = energy out + loss &mdash; and solve for the unknown term rather than reporting a term you already know.</p>
+            <p class="card-foot">Seen in: Training Q6 and Q7, May 2020 Q18, December 2025 Q8, May 2019 Q10. &middot; <a href="../topics/energy-conservation/index.html#exercises">Energy conservation</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">11</span> Constrained dynamics: the normal force is not $mg$</h3>
+            <p><strong>Phrased as:</strong> "A block slides down a rough incline at constant speed &mdash; find the drag force"; "a cylinder rolls down an incline while pulling a mass &mdash; find the speed".</p>
+            <p><strong>Physics:</strong> using the right contact force, the right friction regime (static versus kinetic) and the right constraint.</p>
+            <p><strong>Trap:</strong> using $mg$ where $N$ is required ($\mu mg$ instead of $\mu mg\cos\theta$); assuming friction keeps pointing the same way when the body reverses; dropping the rotational kinetic energy of a rolling body.</p>
+            <p class="att"><strong>Attack it:</strong> Resolve perpendicular to the surface first, pick static or kinetic friction from the motion, and keep the $\frac12 I\omega^2$ term for rolling bodies.</p>
+            <p class="card-foot">Seen in: Training Q8 and Q11, December 2024 Q5, May 2020 Q6, August 2017 Q10, December 2025 Q6. &middot; <a href="../topics/forces/index.html#exercises">Forces</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">12</span> Magnetism: force on a conductor and force on a charge</h3>
+            <p><strong>Phrased as:</strong> "What is the net force on the loop?", "which field can hold the charge in orbit?", "at which labelled point does the ion leave the region?"</p>
+            <p><strong>Physics:</strong> magnitude <em>and</em> sense of the Lorentz force, and superposition of the field of a source.</p>
+            <p><strong>Trap:</strong> using only the near-side (or only the far-side) contribution instead of their difference; getting the sense of rotation wrong for a negative charge; forgetting that a magnetic field does no work, so the speed is constant and a tighter curve means a stronger field.</p>
+            <p class="att"><strong>Attack it:</strong> Get the sense of the force right first (right-hand rule, then the sign of the charge), then add the contributions vectorially.</p>
+            <p class="card-foot">Seen in: Training Q19 and Q20, December 2024 Q21, Q23, Q24 and Q25, December 2025 Q20, Q21 and Q22. &middot; <a href="../topics/magnetic-fields-forces/index.html#exercises">Magnetic fields and forces</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">13</span> Induction: Faraday and Lenz</h3>
+            <p><strong>Phrased as:</strong> "Find the induced current in the loop at these marked times"; "how does the emf scale with the side length?"</p>
+            <p><strong>Physics:</strong> $\varepsilon = -d\Phi/dt$, and the direction of the induced current.</p>
+            <p><strong>Trap:</strong> getting Lenz's law backwards, using $B$ instead of $dB/dt$ (differentiating $B(t)$ wrongly), forgetting that $A = a^2$ hides a square, and thinking the loop's resistance can change the emf.</p>
+            <p class="att"><strong>Attack it:</strong> Find $d\Phi/dt$ before the direction, and keep the emf and the current as two separate quantities.</p>
+            <p class="card-foot">Seen in: December 2024 Q26, December 2025 Q23 and Q24. &middot; <a href="../topics/electromagnetic-induction/index.html#exercises">Electromagnetic induction</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">14</span> "Which statements are true" (multi-select)</h3>
+            <p><strong>Phrased as:</strong> a list of statements, several of which hold.</p>
+            <p><strong>Physics:</strong> discrimination rather than calculation.</p>
+            <p><strong>Trap:</strong> reading "which can be correct" as "which must be correct" &mdash; December 2025 Q14 sets exactly that trap with $Q_C &lt; W$ and $Q_C = W$, both possible at a COP below 2 and at 2.</p>
+            <p class="att"><strong>Attack it:</strong> Judge each statement independently and mark it true, false or "only possible in this special case". Never reject a statement because it is unusual.</p>
+            <p class="card-foot">Seen in: Summer 2024 Q2, Q4, Q6 and Q7; Summer 2025 Q13; December 2024 Q3, Q7, Q10, Q14, Q18, Q21, Q25 and Q26; the eleven multi-answer items of December 2025; Training Q5, Q7, Q15 and Q18. &middot; <a href="../topics/forces/index.html#exercises">Forces</a>, <a href="../topics/thermodynamics/index.html#exercises">Thermodynamics</a>, <a href="../topics/heat-pumps/index.html#exercises">Heat pumps</a>, <a href="../topics/potential-energy/index.html#exercises">Potential energy</a></p>
+          </div>
+
+          <div class="card type-card">
+            <h3><span class="tid">15</span> Scaling and ratio questions</h3>
+            <p><strong>Phrased as:</strong> "If the time is tripled, how does the work change?"</p>
+            <p><strong>Physics:</strong> reasoning with ratios instead of numbers.</p>
+            <p><strong>Trap:</strong> assuming the quantity scales like the square, or the inverse, of the obvious power.</p>
+            <p class="att"><strong>Attack it:</strong> Write the chain of proportionalities explicitly ($d \propto t^2$, so $a \propto t^{-2}$, so $W \propto a$) and then apply the ratio to the last link only.</p>
+            <p class="card-foot">Seen in: Summer 2025 Q14 ($W \propto t^{-2}$), Summer 2024 Q12 ($\omega \propto \sqrt{y}$). &middot; <a href="../topics/work-and-energy/index.html#exercises">Work and energy</a></p>
+          </div>
+
+        </div>
+
+        <div class="callout exam">
+          <p class="co-title">Three things that hold across the whole corpus</p>
+          <ul>
+            <li><strong>A shared stem is the cheapest way to score well.</strong> Decode
+              the stem once and you have answered three or four items.</li>
+            <li><strong>The multi-answer items cluster in the December papers.</strong>
+              December 2024 has eight and December 2025 eleven, against none in
+              May 2017, May 2019 and May 2020. Multi-select is a recent skill, and
+              "pick the best one" habits are now a liability.</li>
+            <li><strong>The corpus is bilingual in a specific way.</strong> Danish
+              appears only in the 2017 papers and the training set, English
+              everywhere else, and December 2025 is bilingual within one
+              document &mdash; so the physics vocabulary is an English-paper
+              skill, not a translation exercise.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ========================================================= SELFTEST -->
+      <section id="selftest">
+        <h2>Self-test</h2>
+        <p>
+          Twenty-one questions taken from the papers above, rewritten in plain
+          words. Each one names the paper and question number it came from, so
+          you can check the original against the fragment in the documentation.
+          Four options each, one right answer, and an explanation of why the
+          right option is right <em>and</em> why each wrong one is wrong.
+        </p>
+
+        <div class="callout note">
+          <p class="co-title">How the questions were chosen</p>
+          <p>
+            Every question below is a real exam item, paraphrased rather than
+            reproduced, and every one has an <strong>official keyed answer</strong>
+            in the papers or in the training set's official solution document.
+            That rules out May 2020 and December 2025 (no key exists for either)
+            and the multi-select items, whose keyed answers are combinations
+            rather than a single letter. <strong>One exception: December 2024
+            Q26</strong> is a multi-answer item whose key is the set C, E, G.
+            One of those three keyed statements is the case where the field
+            passes through a turning point and no current is induced, and I
+            have isolated that one keyed statement and built the distractors
+            around it.
+          </p>
+          <p>
+            The numeric values in the option lists are the paper's own wherever
+            the paper's option list supplied them, so you can find the same
+            numbers in the original. Where it did not, the wrong options are
+            mine, and each one is a mistake a student can actually make; where
+            the analysis documents the slip, the explanation names it.
+          </p>
+        </div>
+
+        <div class="flex" style="margin:1.1rem 0 .4rem">
+          <button class="btn btn-primary" type="button" id="stCheck">Check my answers</button>
+          <button class="btn" type="button" id="stReset">Reset</button>
+          <span class="small faint" id="stProgress"></span>
+        </div>
+
+        <div id="stScore" aria-live="polite"></div>
+
+        <div id="stList"></div>
+
+        <noscript>
+          <div class="callout warning">
+            <p class="co-title">JavaScript is off</p>
+            <p>The self-test needs JavaScript to mark your answers. The rest of
+              this page &mdash; the format, the paper list, the frequency tables,
+              the traps, the question types and the revision order &mdash; works
+              without it.</p>
+          </div>
+        </noscript>
+      </section>
+
+      <!-- ============================================================= ORDER -->
+      <section id="order">
+        <h2>Revision order</h2>
+        <p>
+          The 21 topics in the order the papers actually justify. The bands are
+          thresholds on the counts, not opinions:
+          <strong>revise-first</strong> means 12 or more exam questions,
+          <strong>standard</strong> means 4 to 11, <strong>light</strong> means
+          1 to 3. Three topics have no count at all, and for those the band
+          shown is a syllabus-weight band, flagged as such.
+        </p>
+
+        <ol class="steps" id="orderList"></ol>
+
+        <div class="callout warning">
+          <p class="co-title">Three structural consequences you should plan around</p>
+          <ul>
+            <li><strong>The spring mechanics spine is over-served by exam material.</strong>
+              Forces, kinematics in 1D, rotation and collisions carry 76 of the
+              164 physics questions, while the autumn half is under-served:
+              thermodynamics, heat pumps, gravitation and the electromagnetism
+              topics with any evidence carry 56, and only 19 of the 164
+              questions are electromagnetism at all &mdash; 16 from the two
+              December sittings and 3 from the training set.</li>
+            <li><strong>Every electromagnetism count comes from December 2024
+              onwards</strong> (plus the training set). No electromagnetism
+              question appears before December 2024. A low EM count means "the
+              paper evidence is thin", not "the topic is not taught" &mdash; the
+              whole EM block is 8 lectures, and the December papers test it
+              hard.</li>
+            <li><strong>The topics that are light on counts but HIGH on priority</strong>
+              &mdash; work and energy, potential energy, electric potential and
+              currents, electromagnetic induction, sources of magnetic fields and
+              generators and motors &mdash; are precisely the ones where a
+              student with a thin exam-memory has no self-test instrument at
+              all. Do them from the lectures and the topic sites, not from
+              past-paper memory.</li>
+          </ul>
+        </div>
+
+        <div class="callout note">
+          <p class="co-title">One counting caveat</p>
+          <p>
+            The training set is a <strong>December 2024</strong> paper in
+            substance, so it belongs with the December papers rather than with
+            the spring sequence. If you revise the summer papers first and the
+            December papers last, the topic mix will feel very different &mdash;
+            and that difference is the point.
+          </p>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          Built from the course's own exam papers and the analysis documents in
+          <code>project/docs/exams/</code>. Every figure on this page is traceable
+          to a named paper. Questions are paraphrased; the original papers remain
+          the authoritative source.
+        </p>
+        <p class="small">
+          <a href="../../docs/exams/exam-analysis.md">Master exam analysis</a> &middot;
+          <a href="../../docs/exams/exams-2024-2025.md">Summer 2024 and 2025 study</a> &middot;
+          <a href="../index.html">Back to the ecosystem home</a>
+        </p>
+      </footer>
+
+    </div>
+
+    <script src="../assets/vendor/katex/katex.min.js"></script>
+    <script src="../assets/vendor/katex/auto-render.min.js"></script>
+    <script src="../assets/js/physics.js"></script>
+    <script>
+    (function () {
+      "use strict";
+
+      var TOPIC_URL = function (slug) { return "../topics/" + slug + "/index.html#exercises"; };
+
+      /* ---------------------------------------------------------------
+         1. Topic frequency
+         Counts are taken verbatim from the master exam analysis, section
+         4.2.  Every row sums to its total; every column sums to the
+         number of items in that paper.
+         --------------------------------------------------------------- */
+      var COLS = ["May 17", "Aug 17", "May 19", "May 20", "Sum 24", "Sum 25",
+                  "Dec 24", "Dec 25", "Train 24"];
+      var COLFULL = ["May 2017", "August 2017", "May 2019", "May 2020", "Summer 2024",
+                     "Summer 2025", "December 2024", "December 2025", "Training set 2024"];
+
+      var FREQ = [
+        { slug: "thermodynamics", t: "Thermodynamics", short: "Thermodynamics",
+          per: [3, 3, 4, 4, 0, 0, 6, 4, 5], band: "revise-first" },
+        { slug: "forces", t: "Forces and Newton's Laws", short: "Forces",
+          per: [2, 2, 2, 6, 4, 2, 3, 2, 3], band: "revise-first" },
+        { slug: "kinematics-1d", t: "Kinematics in One Dimension", short: "Kinematics in 1D",
+          per: [2, 2, 4, 1, 2, 3, 1, 2, 2], band: "revise-first" },
+        { slug: "rotation", t: "Rotation, Torque and Angular Momentum", short: "Rotation",
+          per: [4, 3, 2, 1, 3, 2, 1, 1, 2], band: "revise-first" },
+        { slug: "collisions", t: "Collisions and Momentum", short: "Collisions",
+          per: [2, 2, 3, 1, 1, 2, 1, 0, 0], band: "revise-first" },
+        { slug: "kinematics-2d", t: "Kinematics in Two Dimensions", short: "Kinematics in 2D",
+          per: [0, 1, 1, 5, 1, 1, 0, 1, 1], band: "standard" },
+        { slug: "uncertainties", t: "Uncertainties and Experimental Method", short: "Uncertainties",
+          per: [0, 0, 0, 0, 3, 1, 2, 2, 1], band: "standard" },
+        { slug: "magnetic-fields-forces", t: "Magnetic Fields and Forces", short: "Magnetic forces",
+          per: [0, 0, 0, 0, 0, 0, 4, 2, 2], band: "standard" },
+        { slug: "heat-pumps", t: "Heat Pumps and Refrigerators", short: "Heat pumps",
+          per: [0, 1, 0, 0, 0, 0, 2, 2, 0], band: "standard" },
+        { slug: "harmonic-motion", t: "Harmonic Motion and Oscillations", short: "Harmonic motion",
+          per: [1, 0, 0, 0, 0, 2, 1, 0, 0], band: "standard" },
+        { slug: "electric-charges-fields", t: "Electric Charges and Fields", short: "Charges and fields",
+          per: [0, 0, 0, 0, 0, 0, 1, 2, 1], band: "standard" },
+        { slug: "gravitation", t: "Gravitation", short: "Gravitation",
+          per: [1, 0, 0, 0, 0, 0, 1, 0, 1], band: "light" },
+        { slug: "work-and-energy", t: "Work, Energy and Power", short: "Work and energy",
+          per: [0, 0, 1, 0, 0, 1, 0, 1, 0], band: "light" },
+        { slug: "electromagnetic-induction", t: "Electromagnetic Induction", short: "Induction",
+          per: [0, 0, 0, 0, 0, 0, 1, 2, 0], band: "light" },
+        { slug: "energy-conservation", t: "Energy Conservation", short: "Energy conservation",
+          per: [0, 0, 1, 0, 0, 0, 0, 0, 1], band: "light" },
+        { slug: "electric-potential-currents", t: "Electric Potential and Currents", short: "Potential and currents",
+          per: [0, 0, 0, 0, 0, 0, 1, 1, 0], band: "light" },
+        { slug: "sources-magnetic-field", t: "Sources of Magnetic Fields", short: "Sources of B",
+          per: [0, 0, 0, 0, 0, 0, 1, 1, 0], band: "light" },
+        { slug: "potential-energy", t: "Potential Energy and Conservative Forces", short: "Potential energy",
+          per: [0, 0, 0, 0, 0, 0, 0, 0, 1], band: "light" },
+        { slug: "equations-of-motion", t: "Equations of Motion and Numerical Simulation", short: "Equations of motion",
+          per: [0, 0, 0, 0, 0, 0, 0, 0, 0], band: "syllabus" },
+        { slug: "sustainability-flywheels", t: "Sustainability and Flywheel Energy Storage", short: "Flywheels",
+          per: [0, 0, 0, 0, 0, 0, 0, 0, 0], band: "syllabus" },
+        { slug: "generators-motors", t: "Generators and Electric Motors", short: "Generators and motors",
+          per: [0, 0, 0, 0, 0, 0, 0, 0, 0], band: "syllabus" }
+      ];
+      var OTHER = { t: "Administrative / off-curriculum", per: [0, 1, 1, 0, 0, 1, 0, 1, 0] };
+
+      var BAND_LABEL = {
+        "revise-first": "revise-first",
+        "standard": "standard",
+        "light": "light",
+        "syllabus": "standard (syllabus weight, no exam evidence)"
+      };
+      var BAND_CLASS = {
+        "revise-first": "badge-high",
+        "standard": "badge-info",
+        "light": "badge-low",
+        "syllabus": "badge-medium"
+      };
+
+      function total(per) {
+        var s = 0;
+        for (var i = 0; i < per.length; i++) { s += per[i]; }
+        return s;
+      }
+      function sources(per) {
+        var s = 0;
+        for (var i = 0; i < per.length; i++) { if (per[i] > 0) { s++; } }
+        return s;
+      }
+      function largest(per) {
+        var best = 0, idx = -1;
+        for (var i = 0; i < per.length; i++) {
+          if (per[i] > best) { best = per[i]; idx = i; }
+        }
+        return { n: best, col: idx };
+      }
+
+      /* ---- matrix table ---- */
+      (function renderMatrix() {
+        var head = document.getElementById("freqMatrixHead");
+        var body = document.getElementById("freqMatrixBody");
+        if (!head || !body) { return; }
+        var h = "<tr><th>Topic</th>";
+        for (var c = 0; c < COLS.length; c++) { h += '<th class="num" title="' + COLFULL[c] + '">' + COLS[c] + "</th>"; }
+        h += '<th class="num tot">Total</th></tr>';
+        head.innerHTML = h;
+
+        var rows = "";
+        for (var i = 0; i < FREQ.length; i++) {
+          var f = FREQ[i];
+          var cls = (total(f.per) === 0) ? ' class="zrow"' : "";
+          rows += "<tr" + cls + '><td><a href="' + TOPIC_URL(f.slug) + '">' + f.t + "</a></td>";
+          for (var j = 0; j < f.per.length; j++) {
+            rows += '<td class="num">' + (f.per[j] === 0 ? '<span class="faint">0</span>' : f.per[j]) + "</td>";
+          }
+          rows += '<td class="num tot">' + total(f.per) + "</td></tr>";
+        }
+        rows += "<tr><td><em>Administrative / off-curriculum</em></td>";
+        for (var k = 0; k < OTHER.per.length; k++) {
+          rows += '<td class="num">' + (OTHER.per[k] === 0 ? '<span class="faint">0</span>' : OTHER.per[k]) + "</td>";
+        }
+        rows += '<td class="num tot">' + total(OTHER.per) + "</td></tr>";
+
+        var colTotals = [];
+        for (var m = 0; m < COLS.length; m++) { colTotals.push(0); }
+        for (var n = 0; n < FREQ.length; n++) {
+          for (var p = 0; p < FREQ[n].per.length; p++) { colTotals[p] += FREQ[n].per[p]; }
+        }
+        for (var q = 0; q < OTHER.per.length; q++) { colTotals[q] += OTHER.per[q]; }
+        rows += "<tr><td><strong>Column total</strong></td>";
+        for (var r = 0; r < colTotals.length; r++) { rows += '<td class="num tot">' + colTotals[r] + "</td>"; }
+        var grand = 0;
+        for (var s = 0; s < colTotals.length; s++) { grand += colTotals[s]; }
+        rows += '<td class="num tot">' + grand + "</td></tr>";
+
+        body.innerHTML = rows;
+      })();
+
+      /* ---- summary table ---- */
+      (function renderSummary() {
+        var head = document.getElementById("freqSummaryHead");
+        var body = document.getElementById("freqSummaryBody");
+        if (!head || !body) { return; }
+        head.innerHTML = "<tr><th>Topic</th><th class=\"num\">Questions</th>" +
+          "<th class=\"num\">Distinct sources</th><th>Largest single source</th>" +
+          "<th>Evidence</th><th>Band</th></tr>";
+
+        var rows = "";
+        for (var i = 0; i < FREQ.length; i++) {
+          var f = FREQ[i];
+          var tot = total(f.per);
+          var src = sources(f.per);
+          var lg = largest(f.per);
+          var ev;
+          if (tot === 0) {
+            ev = '<span class="faint">no paper evidence</span>';
+          } else if (src === 1) {
+            ev = '<span class="badge badge-medium">one paper only</span>';
+          } else {
+            ev = '<span class="badge badge-info">several papers</span>';
+          }
+          var lgTxt = (lg.n === 0)
+            ? '<span class="faint">—</span>'
+            : lg.n + " (" + COLFULL[lg.col] + ")";
+          rows += "<tr><td><a href=\"" + TOPIC_URL(f.slug) + "\">" + f.t + "</a></td>" +
+            '<td class="num"><strong>' + tot + "</strong></td>" +
+            '<td class="num">' + src + " of 9</td>" +
+            "<td class=\"small\">" + lgTxt + "</td>" +
+            "<td>" + ev + "</td>" +
+            "<td><span class=\"badge " + BAND_CLASS[f.band] + "\">" + BAND_LABEL[f.band] + "</span></td></tr>";
+        }
+        body.innerHTML = rows;
+      })();
+
+      /* ---- horizontal bar chart, inline SVG, no library ---- */
+      (function renderChart() {
+        var host = document.getElementById("freqChart");
+        if (!host) { return; }
+        var W = 800, labelX = 205, trackX = 215, trackW = 430;
+        var rowH = 25, top = 8, barH = 14;
+        var maxN = 29;
+        var n = FREQ.length;
+        var axisY = top + n * rowH + 10;
+        var H = axisY + 26;
+
+        var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" ' +
+          'aria-label="Horizontal bar chart of exam questions per topic, ' +
+          'sorted from most to fewest.">';
+        s += '<rect x="' + trackX + '" y="' + top + '" width="' + trackW +
+             '" height="' + (n * rowH - 6) + '" fill="none" />';
+
+        for (var i = 0; i < n; i++) {
+          var f = FREQ[i];
+          var tot = total(f.per);
+          var src = sources(f.per);
+          var y = top + i * rowH;
+          var w = Math.round((tot / maxN) * trackW);
+          var fillCls = (tot === 0) ? "zero" : (src === 1 ? "single" : "");
+          var sub;
+          if (tot === 0) {
+            sub = "no exam evidence in the 9 sources";
+          } else if (src === 1) {
+            sub = "1 of 9 papers — single paper only";
+          } else {
+            sub = src + " of 9 papers";
+          }
+          s += '<text class="bar-label" x="' + (labelX - 8) + '" y="' + (y + 11) + '" text-anchor="end">' +
+               f.short + "</text>";
+          s += '<rect class="bar-track" x="' + trackX + '" y="' + (y + 3) + '" width="' + trackW +
+               '" height="' + barH + '" rx="3" />';
+          if (w > 0) {
+            s += '<rect class="bar-fill ' + fillCls + '" x="' + trackX + '" y="' + (y + 3) +
+                 '" width="' + w + '" height="' + barH + '" rx="3" />';
+          }
+          s += '<text class="bar-value" x="' + (trackX + trackW + 8) + '" y="' + (y + 10) + '">' +
+               tot + "</text>";
+          s += '<text class="bar-sub" x="' + (trackX + trackW + 8) + '" y="' + (y + 21) + '">' +
+               sub + "</text>";
+        }
+
+        /* axis */
+        s += '<line class="axis" x1="' + trackX + '" y1="' + axisY + '" x2="' + (trackX + trackW) +
+             '" y2="' + axisY + '" />';
+        var ticks = [0, 10, 20, 30];
+        for (var t = 0; t < ticks.length; t++) {
+          var tx = trackX + Math.round((ticks[t] / maxN) * trackW);
+          s += '<line class="axis" x1="' + tx + '" y1="' + axisY + '" x2="' + tx + '" y2="' + (axisY + 5) + '" />';
+          s += '<text class="chart-note" x="' + tx + '" y="' + (axisY + 17) + '" text-anchor="middle">' +
+               ticks[t] + "</text>";
+        }
+        s += '<text class="chart-note" x="' + (trackX + trackW) + '" y="' + (axisY + 17) +
+             '" text-anchor="end">questions</text>';
+        s += "</svg>";
+        host.innerHTML = s;
+      })();
+
+      /* ---------------------------------------------------------------
+         2. Trap filter
+         --------------------------------------------------------------- */
+      var TRAP_TOPICS = [
+        ["forces", "Forces and Newton's Laws"],
+        ["kinematics-1d", "Kinematics in One Dimension"],
+        ["kinematics-2d", "Kinematics in Two Dimensions"],
+        ["rotation", "Rotation, Torque and Angular Momentum"],
+        ["collisions", "Collisions and Momentum"],
+        ["uncertainties", "Uncertainties and Experimental Method"],
+        ["thermodynamics", "Thermodynamics"],
+        ["heat-pumps", "Heat Pumps and Refrigerators"],
+        ["harmonic-motion", "Harmonic Motion and Oscillations"],
+        ["work-and-energy", "Work, Energy and Power"],
+        ["energy-conservation", "Energy Conservation"],
+        ["gravitation", "Gravitation"],
+        ["electric-charges-fields", "Electric Charges and Fields"],
+        ["electric-potential-currents", "Electric Potential and Currents"],
+        ["magnetic-fields-forces", "Magnetic Fields and Forces"],
+        ["sources-magnetic-field", "Sources of Magnetic Fields"],
+        ["electromagnetic-induction", "Electromagnetic Induction"]
+      ];
+
+      (function trapFilter() {
+        var sel = document.getElementById("trapFilter");
+        var list = document.getElementById("trapList");
+        if (!sel || !list) { return; }
+        var traps = list.querySelectorAll(".trap");
+        var used = {};
+        for (var i = 0; i < traps.length; i++) {
+          var t = (traps[i].getAttribute("data-topics") || "").split(/\s+/);
+          for (var j = 0; j < t.length; j++) { if (t[j]) { used[t[j]] = true; } }
+        }
+        for (var k = 0; k < TRAP_TOPICS.length; k++) {
+          var slug = TRAP_TOPICS[k][0];
+          if (!used[slug]) { continue; }
+          var opt = document.createElement("option");
+          opt.value = slug;
+          opt.textContent = TRAP_TOPICS[k][1];
+          sel.appendChild(opt);
+        }
+        sel.addEventListener("change", function () {
+          var want = sel.value;
+          for (var m = 0; m < traps.length; m++) {
+            var tags = (traps[m].getAttribute("data-topics") || "").split(/\s+/);
+            var show = (want === "") || (tags.indexOf(want) !== -1);
+            traps[m].classList.toggle("hidden", !show);
+          }
+        });
+      })();
+
+      /* ---------------------------------------------------------------
+         3. Self-test
+         Every question is a real item from a paper, paraphrased.  Each
+         one has an official keyed answer; the paper's own key letter is
+         quoted in the explanation so the student can check the original.
+         --------------------------------------------------------------- */
+      var QUESTIONS = [
+        {
+          topic: "uncertainties", topicTitle: "Uncertainties and Experimental Method",
+          paper: "Summer 2024, Q1", src: "../../docs/exams/papers/summer2024.md",
+          q: "A stone is thrown straight up from a platform 1.60 m above the ground with an initial speed of 4.20 m/s. The paper quotes h = 1.60 ± 0.05 m, v = 4.20 ± 0.05 m/s and g = 9.82 ± 0.01 m/s², and asks for the time until the stone hits the ground, with its uncertainty. Which result is the correctly propagated one?",
+          options: [
+            "t = 1.141 ± 0.011 s",
+            "t = 1.2 ± 0.3 s",
+            "t = 1.14 ± 0.01 s",
+            "t = −0.286 ± 0.007 s"
+          ],
+          answer: 0,
+          expl: [
+            "Correct. Solving the quadratic in t with the stated inputs and combining the three independent contributions in quadrature gives δt = 0.011 s, so t = 1.141 ± 0.011 s. The paper's keyed option was I, with exactly this value.",
+            "The same physics, reported far too loosely: the central value is rounded to one significant figure and the uncertainty is inflated to 0.3 s, when the three partial-derivative contributions are each of order 0.005 to 0.01 s. The physics of this one is not in doubt — the reporting is.",
+            "The same physics as the keyed answer, rounded more coarsely: the paper's own option A prints the uncertainty to one significant figure (0.0109 s → 0.01 s) and the central value to three (1.1412 s → 1.14 s). The key selects I, which keeps the digit that separates 1.14 from 1.141.",
+            "This is the discarded root of the quadratic: a negative time is unphysical for a stone that is thrown up and falls to the ground. Both roots appear in the paper's option list, and the physics picks one."
+          ]
+        },
+        {
+          topic: "forces", topicTitle: "Forces and Newton's Laws",
+          paper: "Summer 2024, Q8", src: "../../docs/exams/papers/summer2024.md",
+          q: "Three identical boxes are stacked on a horizontal floor and the middle box is pulled horizontally, so that the whole stack accelerates. How many separate forces act on the top box?",
+          options: ["one", "two", "three", "four"],
+          answer: 2,
+          expl: [
+            "One force would mean nothing is pushing the top box forward. The top box rests on the middle one and is being accelerated, so at least a contact force and friction act on it.",
+            "Two forces would be the answer for a box merely resting on a surface — its weight and the normal reaction. This box is being accelerated, so it also needs a horizontal friction force from the box beneath it.",
+            "Correct. The top box carries three forces: its weight, the normal reaction from the box below, and the friction force from the box below that drags it forward. The paper's key was C, \"exactly three\".",
+            "Four would require a fourth interaction the situation does not provide — most often a separate \"force of the pull\" drawn on the top box. The pull is not transmitted to the top box directly; it reaches it through the middle box."
+          ]
+        },
+        {
+          topic: "rotation", topicTitle: "Rotation, Torque and Angular Momentum",
+          paper: "Summer 2024, Q12", src: "../../docs/exams/papers/summer2024.md",
+          q: "A falling box turns a massive pulley through a string that does not slip. With y the distance fallen (measured downwards), what is the shape of the pulley's angular speed ω as a function of y?",
+          options: [
+            "ω ∝ y — a straight line through the origin",
+            "ω ∝ √y — a square-root curve",
+            "ω ∝ y² — a parabola",
+            "ω is constant"
+          ],
+          answer: 1,
+          expl: [
+            "Linear growth would mean a constant angular velocity, which is not what a constant angular acceleration gives. This was the paper's familiar-looking distractor: the constant acceleration is right, but it acts on ω and not on y.",
+            "Correct. The box accelerates, so v² = 2ay and v ∝ √y; because the string does not slip, ω = v/R ∝ √y. The paper's key was C, the square-root curve.",
+            "A y² dependence would mean ω grew faster than the speed, which contradicts ω = v/R with a fixed pulley radius.",
+            "Constant ω would mean the system is not accelerating. The angular acceleration is constant, but ω itself keeps growing as the square root of the drop."
+          ]
+        },
+        {
+          topic: "rotation", topicTitle: "Rotation, Torque and Angular Momentum",
+          paper: "Summer 2024, Q14", src: "../../docs/exams/papers/summer2024.md",
+          q: "A 50 kg ball is held at the end of a 1.0 m carbon-fibre arm that rotates in a horizontal plane. The ball's speed is 100 m/s and the fibre fails above a stress of 1600 MPa. What is the smallest fibre diameter that survives?",
+          options: ["2.0 mm", "1.0 cm", "2.0 cm", "4.0 cm"],
+          answer: 2,
+          expl: [
+            "This is the right number in the wrong unit. The paper's option ladder steps by factors of two and ten, and a millimetre reading of a 2 cm fibre is far too thin for the stress.",
+            "This is the answer with the factor ¼ missing from the cross-section: using A = πd² instead of A = πd²/4 doubles the radius you get, so the diameter comes out half as large.",
+            "Correct. F = mv²/R = 5.0 × 10⁵ N; the cross-section must satisfy F/A ≤ σ, so A = F/σ = 3.125 × 10⁻⁴ m²; with A = πd²/4 that gives d ≈ 2.0 cm. The paper's keyed option was A.",
+            "Twice the correct diameter, which quadruples the area — the stress would then be a quarter of the limit, so the fibre is far thicker than it needs to be."
+          ]
+        },
+        {
+          topic: "kinematics-1d", topicTitle: "Kinematics in One Dimension",
+          paper: "Summer 2025, Q4", src: "../../docs/exams/exams-2024-2025.md",
+          q: "A ball is thrown vertically upward from the ground with an initial speed of 50 m/s. At the same instant a second ball is released from rest 100 m above the ground. At what height above the ground do the two balls meet? (g = 9.82 m/s².)",
+          options: ["127 m", "80.0 m", "80.4 m", "97.8 m"],
+          answer: 2,
+          expl: [
+            "That is the top of the thrown ball's flight — v²/2g = 50²/(2 × 9.82) = 127 m. The instinct that the two balls meet at the top of the throw is wrong: the dropped ball is already back on the ground by then, because it falls 100 m in 4.51 s while the thrown ball only reaches its apex at 5.09 s.",
+            "This is the g = 10 m/s² answer: 100 − ½·10·(2 s)² = 80.0 m. The paper offered exactly this as a distractor. The option ladder is tighter than the difference between 9.81 and 10, so rounding g is not safe.",
+            "Correct. Both balls share the same downward acceleration, so the quadratic terms cancel and the meeting time is set by the closing speed alone: 50 m/s × t = 100 m gives t = 2.00 s. The dropped ball has then fallen ½·9.82·(2.00)² = 19.64 m from 100 m, so they meet at 80.4 m. The paper's keyed option was I.",
+            "97.8 m is where the dropped ball is 0.67 s after release, so this answer evaluates one ball at the wrong time instead of finding when the two are at the same height. The meeting takes 2.00 s, and by then the dropped ball is at 80.4 m."
+          ]
+        },
+        {
+          topic: "kinematics-2d", topicTitle: "Kinematics in Two Dimensions",
+          paper: "Summer 2025, Q7", src: "../../docs/exams/exams-2024-2025.md",
+          q: "A centrifuge rotor turns at 10 000 rpm and the centripetal acceleration at the rotor tip is 8500 g. What is the radius of the rotor?",
+          options: ["7.6 cm", "15.2 cm", "0.021 mm", "0.55 km"],
+          answer: 0,
+          expl: [
+            "Correct. ω = 2πn/60 = 1047 rad/s, a_c = 8500 × 9.81 = 8.34 × 10⁴ m/s², and r = a_c/ω² = 0.076 m = 7.6 cm. The paper's keyed option was C, with 7.6 cm.",
+            "Exactly twice the correct radius — the diameter instead of the radius. The paper offered this as its option D.",
+            "This is what you get if you read 10 000 rpm as 10 000 revolutions per second: ω is sixty times too large and the radius comes out far too small.",
+            "Four orders of magnitude too large. The paper's option list spanned millimetres to kilometres precisely so that a unit slip could not pass unnoticed."
+          ]
+        },
+        {
+          topic: "forces", topicTitle: "Forces and Newton's Laws",
+          paper: "Summer 2025, Q8", src: "../../docs/exams/exams-2024-2025.md",
+          q: "Two identical 1.0 kg blocks are stacked on a smooth floor. The coefficient of static friction between them is 0.80 and of kinetic friction 0.50. A horizontal force of 20 N is applied to the top block. What is the acceleration of the common centre of mass of the two blocks?",
+          options: ["4.9 m/s²", "10 m/s²", "15 m/s²", "20 m/s²"],
+          answer: 1,
+          expl: [
+            "That is the acceleration of the lower block alone: the only horizontal force on it is the kinetic friction from the top one, 0.50 × 1.0 kg × 9.81 m/s² = 4.9 N, over 1.0 kg.",
+            "Correct. For the two-block system the only external horizontal force is the applied 20 N — the floor is smooth — so a = F/(m₁ + m₂) = 20 N / 2.0 kg = 10 m/s². This does not depend on whether the blocks slip. The paper's keyed option was D.",
+            "That is the acceleration of the top block alone, once it starts sliding: (20 N − 4.9 N)/1.0 kg ≈ 15 m/s². It is a real acceleration in the situation, but not the one that was asked for.",
+            "20 N divided by the top block's mass alone, i.e. treating the system as if it were only the block the force is applied to — the classic \"the system is the body I am thinking about\" trap."
+          ]
+        },
+        {
+          topic: "collisions", topicTitle: "Collisions and Momentum",
+          paper: "Summer 2025, Q11", src: "../../docs/exams/exams-2024-2025.md",
+          q: "A 2.00 kg block and a 6.00 kg block rest on a smooth table with a compressed light spring between them. When the spring has expanded and fallen away, the 6.00 kg block moves to the right at 1.00 m/s. What is the speed of the 2.00 kg block at that instant?",
+          options: ["1 m/s", "2 m/s", "3 m/s", "6 m/s"],
+          answer: 2,
+          expl: [
+            "The equal-mass intuition: two equal masses pushed apart by a spring leave with equal speeds. The masses here are 2 kg and 6 kg, and the lighter one must leave with the larger speed.",
+            "Half the right answer. That comes from dividing the system momentum (6 kg · 1 m/s) by 3 kg instead of by the 2 kg that carries it.",
+            "Correct. Momentum conservation gives 2.00·v_A = 6.00 × 1.00, so v_A = 3.00 m/s, directed opposite to B. The paper's keyed option was D, with 3 m/s.",
+            "Twice the right answer. Momentum conservation gives 2.00·v_A = 6.00 × 1.00; dividing by 1.00 kg instead of 2.00 kg would give 6 m/s."
+          ]
+        },
+        {
+          topic: "collisions", topicTitle: "Collisions and Momentum",
+          paper: "Summer 2025, Q12", src: "../../docs/exams/exams-2024-2025.md",
+          q: "A fusion reaction produces a helium nucleus and a free neutron that leave with equal and opposite momenta. The helium nucleus has four times the mass of the neutron. What share of the released kinetic energy goes to the helium nucleus?",
+          options: ["80 %", "50 %", "33 %", "20 %"],
+          answer: 3,
+          expl: [
+            "80 % is the neutron's share, not the helium's. At equal momentum the kinetic energy goes as 1/m, so the lighter particle — the neutron — carries the larger share.",
+            "A 50/50 split is what symmetry alone would suggest, and it is exactly the trap the paper set: the two products have the same momentum but very different masses.",
+            "One third would be the helium's share if its mass were twice the neutron's rather than four times: with equal momenta the helium takes m_n/(m_He + m_n), and that fraction is 1/3 only when m_He = 2 m_n. Here m_He = 4 m_n, so the fraction is 1/5, not 1/3.",
+            "Correct. With equal momenta, K_He/K_n = m_n/m_He = 1/4, so the helium takes 1 part out of 5 = 20 % and the neutron 80 %. The paper's keyed option was D."
+          ]
+        },
+        {
+          topic: "harmonic-motion", topicTitle: "Harmonic Motion and Oscillations",
+          paper: "Summer 2025, Q3", src: "../../docs/exams/exams-2024-2025.md",
+          q: "The period T of an oscillating system is found to depend on a stiffness parameter k. Plotting log T against log k makes the measurements fall on a straight line with a slope of −0.50. Which power law does the system obey?",
+          options: ["T ∝ k⁻¹", "T ∝ k^(−1/2)", "T ∝ k^(1/2)", "T ∝ k¹"],
+          answer: 1,
+          expl: [
+            "A slope of −1 on a log–log plot would be a different measurement, not the one described. The slope you read off the graph is the exponent itself.",
+            "Correct. On a log–log plot the slope of the straight line is the exponent in the power law, so a slope of −0.50 means T ∝ k^(−0.50). The paper's keyed option was E, with α = −0.50.",
+            "The sign is wrong. The measured slope is negative, so the period falls as the stiffness rises.",
+            "Both the sign and the magnitude are wrong; the fitted slope is −0.50."
+          ]
+        },
+        {
+          topic: "work-and-energy", topicTitle: "Work, Energy and Power",
+          paper: "Summer 2025, Q14", src: "../../docs/exams/exams-2024-2025.md",
+          q: "A constant force moves a box a distance d starting from rest, taking a time t and doing work W₁. A second constant force moves the same box over the same distance d in a time of 3t. What work does it do?",
+          options: ["W₂ = W₁", "W₂ = W₁/9", "W₂ = W₁/3", "W₂ = 81 W₁"],
+          answer: 1,
+          expl: [
+            "The work is Fd and d is the same, so the work would be the same only if the force were the same — but covering the same distance in three times the time needs a smaller force.",
+            "Correct. From d = ½at², the same distance in three times the time needs a = a₁/9; with W = Fd = mad, the work scales like t⁻², so W₂ = W₁/9. The paper's keyed option was B.",
+            "That is the scaling of the acceleration alone if the time were tripled linearly, but the distance constraint makes the acceleration fall like 1/t².",
+            "81 is what you get by assuming the work scales like t². The paper offered both 9W₁ and 81W₁ as distractors."
+          ]
+        },
+        {
+          topic: "uncertainties", topicTitle: "Uncertainties and Experimental Method",
+          paper: "Training set, Q1", src: "../../docs/exams/papers/examstraening2024.md",
+          q: "An electric car has a mass of (1.7 ± 0.1) × 10³ kg and its motor can produce at most an acceleration of 12 ± 1 m/s². Using F = ma, what is the largest force, with its uncertainty?",
+          options: ["(20 ± 2) kN", "(20.4 ± 0.2) kN", "20 400 ± 0.08 N", "(20.4 ± 2.1) kN"],
+          answer: 3,
+          expl: [
+            "This is the paper's own distractor for this item, and the training set names it as the maximum-error answer: adding the two relative uncertainties linearly instead of in quadrature (5.9 % + 8.3 % = 14 %, i.e. δF ≈ 2.9 kN on 20.4 kN) is the wrong route, and written out coarsely it lands on '20 ± 2 kN' rather than on the keyed '20.4 ± 2.1 kN'. Independent inputs must be combined in quadrature.",
+            "The central value is right but the uncertainty is far too small: 0.2 kN on 20.4 kN is about 1 %, smaller than either input's own relative uncertainty.",
+            "A unit-and-precision slip: the value is the same number in newtons, but the uncertainty has been written as 0.08 N, which is meaningless next to a 20 kN force.",
+            "Correct. δF/F = √((0.1/1.7)² + (1/12)²) = 0.102, so δF = 0.102 × 20.4 kN = 2.1 kN and F = (20.4 ± 2.1) kN. The paper's keyed option was H."
+          ]
+        },
+        {
+          topic: "forces", topicTitle: "Forces and Newton's Laws",
+          paper: "Training set, Q8", src: "../../docs/exams/papers/examstraening2024.md",
+          q: "A 100 kg skier slides down a 21.3° slope at constant speed. The coefficient of kinetic friction between the skis and the snow is 0.100. What is the magnitude of the air drag force on the skier? (g = 9.81 m/s².)",
+          options: [
+            "mg sinθ ≈ 356 N",
+            "mg(sinθ + μ_k cosθ) ≈ 448 N",
+            "mg(sinθ − μ_k) ≈ 258 N",
+            "mg(sinθ − μ_k cosθ) ≈ 265 N"
+          ],
+          answer: 3,
+          expl: [
+            "This is the down-slope component of the weight alone — the balance before friction is included. At constant speed both friction and the drag oppose the motion, so the drag is what is left after friction is removed.",
+            "Adding the friction instead of subtracting it treats the friction as helping the skier down the slope. Friction acts up the slope, so it reduces the drag the skier must overcome.",
+            "The cosθ has been dropped from the friction term, so μ_k mg is used instead of μ_k mg cosθ. This was the paper's own option C, at 258 N.",
+            "Correct. Constant speed means the net force along the slope is zero: mg sinθ = F_drag + μ_k mg cosθ, so F_drag = mg(sinθ − μ_k cosθ) = 981(0.3632 − 0.0932) ≈ 265 N. The paper's keyed option was D."
+          ]
+        },
+        {
+          topic: "thermodynamics", topicTitle: "Thermodynamics",
+          paper: "Training set, Q13", src: "../../docs/exams/papers/examstraening2024.md",
+          q: "An 8.0 mg raindrop falls 1.0 km through still air, slowed by a constant drag force of 1.4 × 10⁻⁴ N. By how much does its temperature rise, if all the work done by the drag becomes heat in the drop? (c of water = 4186 J kg⁻¹ K⁻¹.)",
+          options: ["2.3 K", "4.2 K", "0.42 K", "6.5 K"],
+          answer: 1,
+          expl: [
+            "Using the drop's weight instead of the stated drag force: 8.0 × 10⁻⁶ kg × 9.81 m/s² = 7.85 × 10⁻⁵ N, so the work over the full 1.0 km is 0.0785 J and ΔT = 0.0785/(8.0 × 10⁻⁶ × 4186) = 2.3 K. The drag is what decelerates the drop and does the work; the weight only supplies the energy.",
+            "Correct. W = Fd = 1.4 × 10⁻⁴ N × 1000 m = 0.14 J; with m = 8.0 × 10⁻⁶ kg, ΔT = Q/(mc) = 0.14/(8.0 × 10⁻⁶ × 4186) = 4.2 K. The paper's keyed option was F; its own option list also carries 3.4 K and 10.7 K as near-misses.",
+            "The work is done over the whole 1.0 km, not over 100 m: with d = 100 m, W = 0.014 J and ΔT = 0.42 K.",
+            "Adding the drop's weight to the drag force as though both did work against the air: (1.4 × 10⁻⁴ + 7.85 × 10⁻⁵) N × 1000 m = 0.22 J, giving 6.5 K. Only the stated drag does work against the air."
+          ]
+        },
+        {
+          topic: "thermodynamics", topicTitle: "Thermodynamics",
+          paper: "Training set, Q14", src: "../../docs/exams/papers/examstraening2024.md",
+          q: "An ideal gas is compressed isothermally at 20 °C, and 560 J of work is done on the gas. What is the entropy change of the gas?",
+          options: ["+1.91 J/K", "−1.91 J/K", "+8.6 J/K", "−28.0 J/K"],
+          answer: 1,
+          expl: [
+            "The right magnitude with the wrong sign. Compressing a gas isothermally removes heat from it — the work done on the gas is expelled — so its entropy falls. \"Work done on the gas\" sounds like energy entering, but for an isothermal compression of an ideal gas the heat leaves.",
+            "Correct. The gas gives up the work as heat, so Q_rev = −560 J at T = 293.15 K and ΔS = −560/293.15 = −1.91 J/K. The paper's keyed option was B.",
+            "8.6 J/K comes from dividing by some other temperature or using some other amount of heat — none of which matches a 560 J isothermal compression at 293.15 K.",
+            "This is what you get if you use 20 as the temperature instead of 293.15: −560/20 = −28 J/K. The Celsius reading is not the thermodynamic temperature."
+          ]
+        },
+        {
+          topic: "gravitation", topicTitle: "Gravitation",
+          paper: "Training set, Q10", src: "../../docs/exams/papers/examstraening2024.md",
+          q: "A planet orbits a star. Its orbital period T is known, as are the star's mass and the planet's mass. By which power of T does the planet–star distance r scale?",
+          options: ["r ∝ T^(1/3)", "r ∝ T^(2/3)", "r ∝ T", "r ∝ T²"],
+          answer: 1,
+          expl: [
+            "That is the inverse of the correct exponent — what you get if you invert r³ ∝ T² the wrong way round.",
+            "Correct. Kepler's third law gives T² ∝ r³, so r ∝ T^(2/3). The training set's numerical version of this question, with a period of 1039 days, gives r = 1.49 × 10⁸ km, and the cube-root step is exactly what the paper's distractors attack.",
+            "Linear scaling would mean r³ ∝ T, which is not the Newtonian result; it is the intuition that the period scales with the distance.",
+            "Squaring is the step that gets lost when the cube root at the end of r³ = (GM/4π²)T² is forgotten."
+          ]
+        },
+        {
+          topic: "magnetic-fields-forces", topicTitle: "Magnetic Fields and Forces",
+          paper: "Training set, Q19", src: "../../docs/exams/papers/examstraening2024.md",
+          q: "A square current loop (side 30 cm, current 3 A) sits 10 cm from a long straight wire carrying 7 A. What is the magnitude and direction of the net magnetic force on the loop? (μ₀ = 4π × 10⁻⁷ T·m/A.)",
+          options: [
+            "1.26 × 10⁻⁵ N, downward",
+            "9.45 × 10⁻⁶ N, downward",
+            "9.45 × 10⁻⁶ N, upward",
+            "zero — the near and far sides cancel"
+          ],
+          answer: 1,
+          expl: [
+            "The near side on its own: 3.00 A × 0.30 m × 2 × 10⁻⁷ × 7.00 A / 0.10 m = 1.26 × 10⁻⁵ N. The far side contributes too, and in the opposite sense, so this over-states the net force. The paper's option A is exactly this.",
+            "Correct. F = i·a·(μ₀I/2π)·(1/h − 1/(h+a)) = 3.00 × 0.30 × 2 × 10⁻⁷ × 7.00 × (10 − 2.5) = 9.45 × 10⁻⁶ N, downward, because the near side at 10 cm sits in a stronger field than the far side at 40 cm. The paper's keyed option was D.",
+            "The right magnitude with the wrong direction. The near side of the loop sits in the stronger field, so its force dominates and the net force points in the near side's direction, which here is downward — the paper's own option A puts that near-side force downwards.",
+            "Zero is what you get if you assume the wire's field is uniform across the loop, so the near and far sides cancel. The field falls off as 1/r, so the near side always wins."
+          ]
+        },
+        {
+          topic: "heat-pumps", topicTitle: "Heat Pumps and Refrigerators",
+          paper: "December 2024, Q17", src: "../../docs/exams/papers/dec2024.md",
+          q: "A heat pump has a coefficient of performance KP = 4.3. If the same machine is used as a refrigerator, what is its coefficient of performance KR?",
+          options: ["4.3", "5.3", "3.3", "0.23"],
+          answer: 2,
+          expl: [
+            "The heat pump's COP is not the refrigerator's COP. A refrigerator extracts heat at a lower rate for the same work, because the heat pump also delivers the heat it extracts to the warm reservoir.",
+            "KP + 1 is not a relation that exists. The two coefficients differ by exactly one, and the refrigerator's is the smaller one.",
+            "Correct. The heat pump delivers Q_H = Q_C + W while the refrigerator removes Q_C using the same W, so KR = Q_C/W = KP − 1 = 4.3 − 1 = 3.3. The paper's keyed option was E.",
+            "0.23 is the reciprocal, 1/4.3. That would be the efficiency of the ideal Carnot machine operating between the same two reservoirs, not the refrigerator's COP."
+          ]
+        },
+        {
+          topic: "electric-potential-currents", topicTitle: "Electric Potential and Currents",
+          paper: "December 2024, Q19", src: "../../docs/exams/papers/dec2024.md",
+          q: "Two wires are made of the same material. Wire A is 10 km long with a diameter of 1 cm; wire B is 50 km long with a diameter of 2 cm. What is the ratio of their resistances, R_A/R_B?",
+          options: ["2/5", "1/5", "4/5", "5/4"],
+          answer: 2,
+          expl: [
+            "2/5 is the answer if you apply the diameter ratio linearly instead of squaring it: (10/50)·(2/1) = 0.4. The cross-section goes as d², so the diameter has to be squared too.",
+            "1/5 comes from comparing the lengths alone — 10/50 — as if the two wires had the same thickness. The cross-section term is the whole point here: A is half as thick as B, so each metre of A is four times more resistive.",
+            "Correct. R ∝ L/d², so R_A/R_B = (10/50)·(2/1)² = 0.8 = 4/5. The paper's keyed option was E, and this question was printed as a set of stacked fractions — read it with the numerator-above rule.",
+            "5/4 is the keyed option read the wrong way up: the paper printed the ratios as stacked fractions, and taking the lower line as the numerator turns the keyed 4/5 into 5/4. It is also just the ratio the other way round, R_B/R_A = 5 × ¼ = 1.25."
+          ]
+        },
+        {
+          topic: "energy-conservation", topicTitle: "Energy Conservation",
+          paper: "Training set, Q6", src: "../../docs/exams/papers/examstraening2024.md",
+          q: "A 95.3 kg ski jumper starts from rest 130 m above the landing point and reaches the bottom at 28.0 m/s. Some of the released gravitational potential energy has become thermal energy through air resistance and sliding friction. Which expression gives that thermal energy?",
+          options: ["mgh", "½mv²", "mgh − ½mv²", "mgh + ½mv²"],
+          answer: 2,
+          expl: [
+            "This is the total potential energy released, mgh. It is the sum of the kinetic energy and the thermal energy, not the thermal energy alone.",
+            "This is the kinetic energy he still has at the end. The thermal energy is what is left over after that has been subtracted.",
+            "Correct. Write one balance: mgh = ½mv² + E_thermal, so E_thermal = mgh − ½mv². The paper's keyed option was C, with 84.2 kJ.",
+            "Adding the two terms counts the kinetic energy twice. The released potential energy has to be shared between the kinetic energy and the heat, not summed with it."
+          ]
+        },
+        {
+          topic: "electromagnetic-induction", topicTitle: "Electromagnetic Induction",
+          paper: "December 2024, Q26", src: "../../docs/exams/papers/dec2024.md",
+          q: "A square conducting loop sits in a uniform magnetic field perpendicular to its plane, and the field's strength varies with time. At one of the marked instants the rate of change of the field is zero. What is the induced current in the loop at that instant?",
+          options: [
+            "The maximum possible",
+            "Zero",
+            "It depends on the resistance of the loop",
+            "It depends on whether the field is growing or shrinking"
+          ],
+          answer: 1,
+          expl: [
+            "The induced emf is largest when dB/dt is largest. At the instant in question the rate of change has just passed through zero.",
+            "Correct. ε = −A·dB/dt, and at that instant dB/dt = 0, so the emf is zero and so is the current. The paper's key for this multi-answer item is the set C, E, G — one of the three keyed statements is the turning point of B(t), where there is no current at all.",
+            "The resistance sets the current for a given emf, but if the emf is zero the current is zero whatever the resistance is.",
+            "The direction of the induced current depends on whether the field is growing or shrinking, but its magnitude at this instant is zero either way."
+          ]
+        }
+      ];
+
+      var LETTERS = ["A", "B", "C", "D"];
+
+      (function renderSelfTest() {
+        var host = document.getElementById("stList");
+        if (!host) { return; }
+        var html = "";
+        for (var i = 0; i < QUESTIONS.length; i++) {
+          var q = QUESTIONS[i];
+          html += '<div class="qcard" id="st-card-' + i + '">';
+          html += "<h3><span class=\"tid\">" + (i + 1) + ".</span>" + q.q + "</h3>";
+          html += '<p class="qsrc">Source: <a href="' + q.src + '">' + q.paper + "</a> &middot; " +
+                  "topic: <a href=\"" + TOPIC_URL(q.topic) + "\">" + q.topicTitle + "</a></p>";
+          html += '<ul class="opts">';
+          for (var j = 0; j < q.options.length; j++) {
+            html += '<li><input type="radio" name="st' + i + '" id="st' + i + "-" + j +
+                    '" value="' + j + '"><label for="st' + i + "-" + j +
+                    '" class="ol">' + LETTERS[j] + '</label><span class="otxt">' + q.options[j] + "</span></li>";
+          }
+          html += "</ul>";
+          html += '<div class="qexp"><p><strong>Why each option reads the way it does.</strong></p><ol>';
+          for (var k = 0; k < q.expl.length; k++) {
+            html += "<li><strong>" + LETTERS[k] + "</strong> — " + q.expl[k] + "</li>";
+          }
+          html += "</ol>";
+          html += '<p class="small"><a href="' + TOPIC_URL(q.topic) + '">Revise this on the ' +
+                  q.topicTitle + " topic page &rarr;</a></p></div>";
+          html += "</div>";
+        }
+        host.innerHTML = html;
+
+        /* progress counter */
+        var progress = document.getElementById("stProgress");
+        function updateProgress() {
+          if (!progress) { return; }
+          var done = 0;
+          for (var m = 0; m < QUESTIONS.length; m++) {
+            var radios = document.querySelectorAll('input[name="st' + m + '"]');
+            for (var n = 0; n < radios.length; n++) {
+              if (radios[n].checked) { done++; break; }
+            }
+          }
+          progress.textContent = done + " of " + QUESTIONS.length + " answered";
+        }
+        var all = host.querySelectorAll('input[type="radio"]');
+        for (var p = 0; p < all.length; p++) {
+          all[p].addEventListener("change", updateProgress);
+        }
+        updateProgress();
+
+        /* scoring */
+        var checkBtn = document.getElementById("stCheck");
+        var resetBtn = document.getElementById("stReset");
+        var scoreHost = document.getElementById("stScore");
+
+        checkBtn.addEventListener("click", function () {
+          var right = 0, answered = 0;
+          var missed = [];
+          var missedTopics = [];
+
+          for (var i = 0; i < QUESTIONS.length; i++) {
+            var q = QUESTIONS[i];
+            var card = document.getElementById("st-card-" + i);
+            var items = card.querySelectorAll(".opts li");
+            var radios = card.querySelectorAll('input[type="radio"]');
+            var picked = -1;
+            for (var j = 0; j < radios.length; j++) {
+              if (radios[j].checked) { picked = parseInt(radios[j].value, 10); }
+              items[j].classList.remove("is-correct", "is-wrong", "is-missed");
+            }
+            card.classList.remove("ok", "bad");
+            card.classList.add("revealed");
+
+            if (picked === -1) {
+              items[q.answer].classList.add("is-missed");
+            } else {
+              answered++;
+              items[q.answer].classList.add("is-correct");
+              if (picked === q.answer) {
+                right++;
+                card.classList.add("ok");
+              } else {
+                card.classList.add("bad");
+                items[picked].classList.add("is-wrong");
+                missed.push(q);
+                if (missedTopics.indexOf(q.topic) === -1) { missedTopics.push(q.topic); }
+              }
+            }
+          }
+
+          var totalQ = QUESTIONS.length;
+          var pct = Math.round((right / totalQ) * 100);
+          var verdict;
+          if (pct >= 90) { verdict = "Exam-ready on this set."; }
+          else if (pct >= 70) { verdict = "Solid — close the gaps listed below."; }
+          else if (pct >= 50) { verdict = "Half there. Work through the traps and the revision order next."; }
+          else { verdict = "Start with the traps and the revision order, then come back to this set."; }
+
+          var out = '<div class="score-box"><div class="score-n">' + right + " / " + totalQ +
+                    '</div><p class="small muted" style="margin:.2rem 0 0">' + pct + " % correct &middot; " +
+                    answered + " of " + totalQ + " answered &middot; " + verdict + "</p>";
+          if (missed.length === 0) {
+            out += '<p class="small" style="margin:.5rem 0 0">Every question correct. Move on to the ' +
+                   "<a href=\"#order\">revision order</a> and check the traps anyway &mdash; the traps are " +
+                   "where the marks actually go.</p>";
+          } else {
+            out += "<p class=\"small\" style=\"margin:.6rem 0 .2rem\"><strong>Revise these topics:</strong></p><ul>";
+            for (var t = 0; t < missedTopics.length; t++) {
+              var slug = missedTopics[t];
+              var title = "";
+              for (var u = 0; u < QUESTIONS.length; u++) {
+                if (QUESTIONS[u].topic === slug) { title = QUESTIONS[u].topicTitle; break; }
+              }
+              out += '<li><a href="' + TOPIC_URL(slug) + '">' + title + "</a> &mdash; " +
+                     missed.filter(function (x) { return x.topic === slug; }).length + " missed</li>";
+            }
+            out += "</ul>";
+          }
+          out += "</div>";
+          scoreHost.innerHTML = out;
+        });
+
+        resetBtn.addEventListener("click", function () {
+          for (var i = 0; i < QUESTIONS.length; i++) {
+            var card = document.getElementById("st-card-" + i);
+            card.classList.remove("ok", "bad", "revealed");
+            var items = card.querySelectorAll(".opts li");
+            for (var j = 0; j < items.length; j++) {
+              items[j].classList.remove("is-correct", "is-wrong", "is-missed");
+            }
+            var radios = card.querySelectorAll('input[type="radio"]');
+            for (var k = 0; k < radios.length; k++) { radios[k].checked = false; }
+          }
+          scoreHost.innerHTML = "";
+          updateProgress();
+        });
+      })();
+
+      /* ---------------------------------------------------------------
+         4. Revision order
+         The order is the recommendation band of the master exam analysis
+         (section 8), sorted by count inside each band, with the three
+         no-evidence topics placed by syllabus priority.
+         --------------------------------------------------------------- */
+      var ORDER = [
+        { slug: "thermodynamics", t: "Thermodynamics", band: "revise-first",
+          why: "29 questions, the largest total in the corpus, and present in 7 of the 9 distinct sources. Three of the four largest shared stems in the corpus are p&ndash;V or T&ndash;V cycles." },
+        { slug: "forces", t: "Forces and Newton's Laws", band: "revise-first",
+          why: "26 questions in every single source. Free-body-diagram items alone account for at least 12 of them." },
+        { slug: "kinematics-1d", t: "Kinematics in One Dimension", band: "revise-first",
+          why: "19 questions in all nine sources &mdash; one of only three topics with perfect coverage, the others being forces and rotation. May 2019 Q1&ndash;Q4 is a four-question shared stem." },
+        { slug: "rotation", t: "Rotation, Torque and Angular Momentum", band: "revise-first",
+          why: "19 questions in all nine sources. The two-disc inertia problem is reused verbatim in Summer 2024 Q13 and Training Q12, one of only two items in the corpus that a paper reuses as-is (the other is the three-box free-body figure, in forces)." },
+        { slug: "collisions", t: "Collisions and Momentum", band: "revise-first",
+          why: "12 questions in seven sources. Elastic-versus-inelastic discrimination recurs in May 2017 Q6, August 2017 Q7 and Summer 2025 Q12." },
+        { slug: "kinematics-2d", t: "Kinematics in Two Dimensions", band: "standard",
+          why: "11 questions, but five of them are in one paper (May 2020) and one of those cannot be answered from the text. The paper evidence is concentrated, not broad." },
+        { slug: "uncertainties", t: "Uncertainties and Experimental Method", band: "standard",
+          why: "9 questions, but none before 2024. The two sittings that carry them are also the two that changed the marking scheme (no negative marking, partial credit)." },
+        { slug: "magnetic-fields-forces", t: "Magnetic Fields and Forces", band: "standard",
+          why: "8 questions, all from December 2024 onwards, plus the training set. The three one-sided-field traps in Training Q19&ndash;Q20 are the densest trap cluster in the corpus." },
+        { slug: "heat-pumps", t: "Heat Pumps and Refrigerators", band: "standard",
+          why: "5 questions, but they carry the COP-versus-efficiency distinction and the Carnot bound, which are also the traps in the December 2025 Q14 multi-answer item." },
+        { slug: "harmonic-motion", t: "Harmonic Motion and Oscillations", band: "standard",
+          why: "4 questions in three papers. The topic is taught inside Lecture 7 rather than as its own lecture, so the paper evidence is naturally sparse." },
+        { slug: "electric-charges-fields", t: "Electric Charges and Fields", band: "standard",
+          why: "4 questions, all in the most recent three sources." },
+        { slug: "equations-of-motion", t: "Equations of Motion and Numerical Simulation", band: "syllabus",
+          why: "0 questions in the papers. It is a HIGH-priority topic with its own lecture (Lecture 7) and four simulation notebooks, and it is the subject of course Quiz 9 &mdash; the only place in the whole ecosystem where it is tested. Treat it as unassessed, not as low priority." },
+        { slug: "generators-motors", t: "Generators and Electric Motors", band: "syllabus",
+          why: "0 questions, 0 quiz, 0 glossary terms &mdash; but a whole lecture (E26__12), its own website, and it is the natural culmination of the EM block. Revise it from the lectures." },
+        { slug: "sustainability-flywheels", t: "Sustainability and Flywheel Energy Storage", band: "syllabus",
+          why: "0 questions, 0 quiz, 0 glossary terms, and a MEDIUM priority. The course's only flywheel notebook is a one-cell stub that the curriculum marks \"rewrite from scratch\"." },
+        { slug: "gravitation", t: "Gravitation", band: "light",
+          why: "3 questions, and it is the only MEDIUM-priority topic with any paper evidence at all." },
+        { slug: "work-and-energy", t: "Work, Energy and Power", band: "light",
+          why: "3 questions. The topic is examinable in principle &mdash; it is a HIGH priority and the training set's Q6&ndash;Q7 touch it &mdash; but the papers rarely ask it head-on." },
+        { slug: "electromagnetic-induction", t: "Electromagnetic Induction", band: "light",
+          why: "3 questions, all in the two most recent sittings. Read the Lenz trap before anything else here." },
+        { slug: "energy-conservation", t: "Energy Conservation", band: "light",
+          why: "2 questions. The count depends on the training-set slug resolution." },
+        { slug: "electric-potential-currents", t: "Electric Potential and Currents", band: "light",
+          why: "2 questions, both about R = ρL/A &mdash; the diameter-squared trap and the uncertainty propagation." },
+        { slug: "sources-magnetic-field", t: "Sources of Magnetic Fields", band: "light",
+          why: "2 questions, both superposition problems." },
+        { slug: "potential-energy", t: "Potential Energy and Conservative Forces", band: "light",
+          why: "1 question, and that single question exists only because of the training-set slug resolution. On the alternative reading of the training set this topic would have no exam evidence at all." }
+      ];
+
+      (function renderOrder() {
+        var host = document.getElementById("orderList");
+        if (!host) { return; }
+        var html = "";
+        for (var i = 0; i < ORDER.length; i++) {
+          var o = ORDER[i];
+          var f = null;
+          for (var j = 0; j < FREQ.length; j++) {
+            if (FREQ[j].slug === o.slug) { f = FREQ[j]; break; }
+          }
+          var tot = f ? total(f.per) : 0;
+          var src = f ? sources(f.per) : 0;
+          var count;
+          if (tot === 0) {
+            count = '<span class="faint">0 exam questions &mdash; revise from the lectures</span>';
+          } else {
+            count = "<strong>" + tot + "</strong> exam question" + (tot === 1 ? "" : "s") +
+                    " from " + src + " of 9 papers";
+          }
+          html += "<li><span class=\"step-title\"><a href=\"" + TOPIC_URL(o.slug) + "\">" + o.t +
+                  "</a></span> <span class=\"badge " + BAND_CLASS[o.band] + "\">" + BAND_LABEL[o.band] +
+                  "</span><br><span class=\"small muted\">" + count + "</span><br>" +
+                  "<span class=\"small\">" + o.why + "</span></li>";
+        }
+        host.innerHTML = html;
+      })();
+
+      /* ---------------------------------------------------------------
+         5. Chrome: sidebar, theme, and KaTeX over everything that was
+            injected above.
+         --------------------------------------------------------------- */
+      Phys.initChrome({ themeKey: "phys-theme" });
+    })();
+    </script>
+  </main>
+</div>
+
+</body>
+</html>

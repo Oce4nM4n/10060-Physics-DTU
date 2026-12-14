@@ -1,0 +1,17 @@
+{
+  "scope": "slug:electric-charges-fields",
+  "results": [
+    {
+      "notebook": "project/notebooks/Electromagnetism/electric-charges-fields_exercises.ipynb",
+      "status": "PASS",
+      "seconds": 40.4,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/electric-charges-fields_main.ipynb",
+      "status": "PASS",
+      "seconds": 35.1,
+      "errors": []
+    }
+  ]
+}

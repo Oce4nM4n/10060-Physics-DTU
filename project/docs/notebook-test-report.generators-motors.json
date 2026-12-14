@@ -1,0 +1,17 @@
+{
+  "scope": "slug:generators-motors",
+  "results": [
+    {
+      "notebook": "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
+      "status": "PASS",
+      "seconds": 5.4,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/generators-motors_main.ipynb",
+      "status": "PASS",
+      "seconds": 8.9,
+      "errors": []
+    }
+  ]
+}

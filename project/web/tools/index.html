@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools & Utilities &mdash; DTU 10060 Physics</title>
+<meta name="description" content="The DTU-10060-Physics-Tools repository: an 81-function unit-aware physics library, two independently worked exam papers, and a Typst collection of solutions — with the cross-check that ties it to this ecosystem.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/physics.css">
+<style>
+/* Page-scoped tweaks only. Every selector is prefixed with body.tools-page so
+   the shared stylesheet (assets/css/physics.css) is never overridden for the
+   other pages in the ecosystem. */
+body.tools-page .tool-toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: .7rem .9rem;
+  align-items: end;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  margin: 1rem 0 1.1rem;
+}
+body.tools-page .tool-toolbar .field label { font-size: .78rem; }
+body.tools-page .tool-toolbar .field input[type="search"],
+body.tools-page .tool-toolbar .field select { font-size: .88rem; }
+body.tools-page .tool-toolbar .tool-search { grid-column: 1 / -1; }
+body.tools-page .tool-status { margin: .3rem 0 1.1rem; font-size: .9rem; }
+body.tools-page .tool-status strong { color: var(--accent-text); font-size: 1.05rem; }
+body.tools-page tbody tr.fn-row[hidden] { display: none; }
+body.tools-page td.fn-name { font-family: var(--mono); font-size: .82rem; white-space: nowrap; }
+body.tools-page td.fn-sig { font-family: var(--mono); font-size: .78rem; color: var(--text-soft); }
+body.tools-page td.fn-sig code { white-space: normal; }
+body.tools-page td.fn-sec { font-size: .8rem; }
+body.tools-page td.fn-sec .fn-sec-t { display: block; color: var(--text-faint); }
+body.tools-page td.fn-sec .badge { font-size: .68rem; margin-top: .15rem; }
+body.tools-page td.fn-doc { font-size: .86rem; min-width: 17rem; }
+body.tools-page .ok { color: var(--ok, #1a7f37); }
+body.tools-page .bad { color: #b42318; }
+body.tools-page pre.tree {
+  background: var(--bg-sunk);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+body.tools-page .qlist { columns: 2 18rem; }
+body.tools-page .qlist li { margin-bottom: .28rem; }
+body.tools-page .qlist code { font-family: var(--mono); }
+body.tools-page .no-link { color: inherit; text-decoration: none; }
+@media (max-width: 640px) {
+  body.tools-page .tool-toolbar { grid-template-columns: 1fr 1fr; }
+  body.tools-page .tool-toolbar .tool-search { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body class="tools-page">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">Tools & Utilities</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Tools navigation">
+    <a class="sidebar-brand" href="../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>On this page</h5>
+    <ul>
+      <li><a href="#overview">Why this page exists</a></li>
+      <li><a href="#library">The physics library</a></li>
+      <li><a href="#constants">Constants and units</a></li>
+      <li><a href="#api">All 81 functions</a></li>
+      <li><a href="#notebooks">Two solved exam papers</a></li>
+      <li><a href="#crosscheck">The independent cross-check</a></li>
+      <li><a href="#cheatsheet">The Typst solution collection</a></li>
+      <li><a href="#repo">Repository layout</a></li>
+      <li><a href="#boundaries">What this page does not claim</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../index.html">All topics</a></li>
+      <li><a href="../exercises/index.html">Exercise index</a></li>
+      <li><a href="../exams/index.html">Exam papers</a></li>
+      <li><a href="../notebooks/index.html">Notebook hub</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Library functions: <span class="badge badge-info">81</span></p>
+      <p>Cross-check: <span class="badge badge-high">28/28</span></p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../index.html">Home</a> / Tools & Utilities</div>
+        <div class="eyebrow">THE SECOND REPOSITORY IN THIS WORKSPACE</div>
+        <h1>Tools & Utilities</h1>
+        <p class="lede">The workspace contains a second, independently written Git
+          repository &mdash; <code>DTU-10060-Physics-Tools/</code> &mdash; that nothing
+          else in this ecosystem pointed at. It holds a unit-aware physics library of
+          <strong>81 public functions</strong>, <strong>two exam papers worked
+          end to end</strong>, and a Typst collection of solutions. This page documents
+          it, links it to the topic sites, and records the cross-check that makes it
+          usable as independent evidence rather than as an orphan.</p>
+        <div class="pill-row">
+          <span class="badge badge-info">81 functions</span>
+          <span class="badge badge-info">12 constants</span>
+          <span class="badge badge-info">2 solved papers</span>
+          <span class="badge badge-high">28/28 answers cross-checked</span>
+          <a class="badge badge-new" href="https://github.com/SFSteffensen/DTU-10060-Physics-Tools">GitHub</a>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#overview">Why this page exists</a></li>
+          <li><a href="#library">The physics library</a></li>
+          <li><a href="#constants">Constants and units</a></li>
+          <li><a href="#api">All 81 functions</a></li>
+          <li><a href="#notebooks">Two solved exam papers</a></li>
+          <li><a href="#crosscheck">The independent cross-check</a></li>
+          <li><a href="#cheatsheet">The Typst solution collection</a></li>
+          <li><a href="#repo">Repository layout</a></li>
+          <li><a href="#boundaries">What this page does not claim</a></li>
+        </ol>
+      </div>
+
+      <section id="overview">
+        <h2>Why this page exists</h2>
+        <p>The brief for this project asked that existing code be reused rather than
+          discarded, and that every file in the workspace be accounted for. The
+          <code>DTU-10060-Physics-Tools/</code> repository is the one substantial piece
+          of pre-existing code in the workspace that no other file referenced, so it
+          would have been silently dropped by any build that only looked at the
+          course material.</p>
+        <p>It is worth keeping for three separate reasons, and the page below
+          separates them:</p>
+        <div class="card-grid">
+          <div class="card">
+            <h3>1. It is a working library</h3>
+            <p><code>physics_tools.py</code> implements the course's mechanics in
+              closed form and by numerical integration, with unit checking through
+              <code>pint</code>, dimensional analysis through <code>sympy</code>, and
+              fitting through <code>scipy</code>. Every function in it has a place in
+              the course syllabus.</p>
+            <p class="card-foot">81 functions &middot; 1,697 lines</p>
+          </div>
+          <div class="card">
+            <h3>2. It is independent evidence</h3>
+            <p><code>E24.ipynb</code> and <code>E25.ipynb</code> solve two of the eight
+              graded papers numerically, written by a different author and a different
+              method from this project's analysis. Their answers therefore test the
+              answer keys recorded here from the official answer sheets &mdash; and
+              they agree on all 28 of them.</p>
+            <p class="card-foot">28/28 independent agreements</p>
+          </div>
+          <div class="card">
+            <h3>3. It is a worked-solution collection</h3>
+            <p><code>physics_cheatsheet.typ</code> is a typeset solution booklet for
+              the course, built on the DTU house template, with a "Common Exam Traps
+              and Checklists" section at the end.</p>
+            <p class="card-foot">2,858 lines of Typst</p>
+          </div>
+        </div>
+        <div class="callout">
+          <p><strong>It is not a dependency of the websites.</strong> The topic sites,
+            the exercise index, the exam pages and the notebook hub are static HTML
+            with vendored KaTeX and no build step, and they open straight from
+            <code>file://</code>. The library runs in its own virtual environment
+            (Python 3.14, <code>pint</code>, <code>polars</code>) and is used from
+            notebooks and from the command line, not by the browser.</p>
+        </div>
+      </section>
+
+      <section id="library">
+        <h2>The physics library</h2>
+        <p><code>physics_tools.py</code> is <strong>55.4 KB</strong> of
+          <strong>1,697 lines</strong> holding
+          <strong>81 public functions</strong> and
+          <strong>12 module constants</strong>, with no classes: every
+          entry point is a plain function that returns floats, tuples or plain
+          dictionaries. The library's own module docstring states its conventions,
+          and they are the course's conventions &mdash; SI units unless stated,
+          positive <em>y</em> is up, and a returned dictionary always names its keys
+          in plain English.</p>
+        <p>The file is organised into the course's own sections, marked in the source
+          with <code># §N</code> headers. The table in
+          <a href="#api">All 81 functions</a> follows those markers, and each
+          row carries a link to the topic site that teaches the same material &mdash;
+          so a function you find in the library always has a page of theory next to
+          it.</p>
+        <h3>What the library does that the websites do not</h3>
+        <ul>
+          <li><strong>Unit awareness.</strong> A <code>units()</code> decorator turns
+            an ordinary float function into one that accepts and returns
+            <code>pint</code> quantities, and <code>check_dimensions()</code> derives
+            the M-L-T dimensions of a SymPy expression so a formula can be tested
+            before it is trusted.</li>
+          <li><strong>Numerical integration of the equation of motion.</strong>
+            <code>integrate_em()</code> solves <code>m·x'' = F(t, x, x')</code> with
+            <code>solve_ivp</code>, which is how the drag, terminal-velocity and
+            non-linear oscillator results on the <a href="../topics/equations-of-motion/index.html">equation-of-motion</a>
+            and <a href="../topics/harmonic-motion/index.html">harmonic-motion</a>
+            pages are checked against their analytic limits.</li>
+          <li><strong>Error analysis.</strong> <code>error_propagation()</code> is
+            first-order Gaussian propagation through a SymPy expression, which is the
+            same operation the <a href="../topics/uncertainties/index.html">uncertainties</a>
+            page performs numerically in its notebooks.</li>
+          <li><strong>Fit summaries.</strong> <code>linear_fit()</code>,
+            <code>power_law_fit()</code>, <code>exp_fit()</code> and
+            <code>quadratic_fit()</code> return a common dictionary shape, and
+            <code>fit_summary_df()</code> collects several of them into one
+            <code>polars</code> table &mdash; the "experiments" half of the course
+            that the website covers under uncertainty and curve fitting.</li>
+        </ul>
+        <h3>Using it</h3>
+        <pre class="tree">cd DTU-10060-Physics-Tools
+uv sync                       # or: .venv/bin/python -m pip install -e .
+.venv/bin/python - &lt;&lt;'PY'
+import physics_tools as pt
+
+# Projectile motion: the full state at the apex and on landing.
+r = pt.projectile(v0=20, theta_deg=45)
+print(r["range"], r["t_flight"])
+
+# Error propagation through an arbitrary SymPy expression.
+import sympy as sp
+x, dx = sp.symbols("x dx")
+value, sigma = pt.error_propagation(x**2, {x: 3.0}, {x: 0.1})
+print(value, sigma)
+
+# The ODE integrator, for the equation of motion.
+out = pt.integrate_em(lambda t, x, v: -9.82, mass=1.0,
+                      x0=0.0, v0=0.0, t_span=(0.0, 2.0))
+print(out["t"][-1], out["x"][-1])
+PY</pre>
+        <p class="small muted">The library requires Python 3.14 or newer and
+          <code>pint</code>, <code>polars</code>, <code>scipy</code> and
+          <code>sympy</code>; it is installed with <code>uv sync</code> into its own
+          <code>.venv</code>. It is a normal Python package
+          (<code>dtu-10060-physics-tools</code>) and is independent of this
+          ecosystem's own Python environment.</p>
+      </section>
+
+      <section id="constants">
+        <h2>Constants and units</h2>
+        <p>The module exposes the physical constants the course uses directly, so a
+          notebook never has to hard-code a gravitational acceleration. Note the
+          first row: the library's default is <strong>9.82 m/s²</strong>, while the
+          course slides use <strong>9.81 m/s²</strong> and some problem statements
+          say 9.82. Both values occur across this ecosystem, and the difference
+          matters in the third significant figure &mdash; so the convention is to
+          state which one a given answer used, and the library lets you override it
+          per call through the <code>g_local</code> argument that its kinematics,
+          friction and pendulum functions accept.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Value</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+<tr><td class="fn-name"><code>g</code></td><td class="fn-sig"><code>9.82</code></td><td class="fn-doc">Local gravity at DTU Lyngby, in m/s².</td></tr>
+<tr><td class="fn-name"><code>G</code></td><td class="fn-sig"><code>_sc.G</code></td><td class="fn-doc">Newtonian constant of gravitation.</td></tr>
+<tr><td class="fn-name"><code>c</code></td><td class="fn-sig"><code>_sc.c</code></td><td class="fn-doc">Speed of light in vacuum.</td></tr>
+<tr><td class="fn-name"><code>eV</code></td><td class="fn-sig"><code>_sc.eV</code></td><td class="fn-doc">Electronvolt as an energy unit.</td></tr>
+<tr><td class="fn-name"><code>NA</code></td><td class="fn-sig"><code>_sc.Avogadro</code></td><td class="fn-doc">Avogadro constant.</td></tr>
+<tr><td class="fn-name"><code>kB</code></td><td class="fn-sig"><code>_sc.Boltzmann</code></td><td class="fn-doc">Boltzmann constant.</td></tr>
+<tr><td class="fn-name"><code>R_gas</code></td><td class="fn-sig"><code>_sc.R</code></td><td class="fn-doc">Molar gas constant.</td></tr>
+<tr><td class="fn-name"><code>M_earth</code></td><td class="fn-sig"><code>5.9722e+24</code></td><td class="fn-doc">Earth&#x27;s mass in kg.</td></tr>
+<tr><td class="fn-name"><code>R_earth</code></td><td class="fn-sig"><code>6371000.0</code></td><td class="fn-doc">Earth&#x27;s mean radius in m.</td></tr>
+<tr><td class="fn-name"><code>ureg</code></td><td class="fn-sig"><code>pint.UnitRegistry()</code></td><td class="fn-doc">The pint unit registry.</td></tr>
+<tr><td class="fn-name"><code>Q_</code></td><td class="fn-sig"><code>ureg.Quantity</code></td><td class="fn-doc">pint.Quantity alias.</td></tr>
+<tr><td class="fn-name"><code>u</code></td><td class="fn-sig"><code>ureg</code></td><td class="fn-doc">The pint unit registry, short alias.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="api">
+        <h2>All 81 functions</h2>
+        <p>The table is generated from the library's own source tree, so it lists
+          exactly the functions that exist. Filter it by name or by section.</p>
+        <div class="tool-toolbar">
+          <div class="field tool-search">
+            <label for="fnSearch">Search name or description</label>
+            <input id="fnSearch" type="search" placeholder="e.g. collision, friction, fit">
+          </div>
+          <div class="field">
+            <label for="fnSection">Section</label>
+            <select id="fnSection">
+              <option value="">All sections (81)</option>
+<option value="2">&sect;2 Statistics & error analysis (8)</option>
+<option value="2.5">&sect;2.5 Units (pint) (3)</option>
+<option value="3">&sect;3 Curve fitting (5)</option>
+<option value="4">&sect;4 Kinematics 1D (5)</option>
+<option value="5">&sect;5 Kinematics 2D (2)</option>
+<option value="6">&sect;6 Circular motion (6)</option>
+<option value="7">&sect;7 Newton's laws & friction (5)</option>
+<option value="8">&sect;8 Equation of motion (ODE integration) (6)</option>
+<option value="9">&sect;9 Work and energy (6)</option>
+<option value="10">&sect;10 Conservation of energy (8)</option>
+<option value="11">&sect;11 Momentum, collisions & centre of mass (7)</option>
+<option value="12">&sect;12 Rotation (17)</option>
+<option value="13">&sect;13 Plot helpers (3)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fnReset">&nbsp;</label>
+            <button class="btn" id="fnReset" type="button">Reset</button>
+          </div>
+        </div>
+        <p class="tool-status" id="fnStatus"><strong>81</strong> functions
+          shown.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Function</th><th>Signature</th><th>Section & topic</th><th>What it does</th></tr>
+            </thead>
+            <tbody id="fnBody">
+<tr class="fn-row" data-section="2" data-search="sample_stats sample statistics: mean, sample std (ddof=1), standard error of the mean. statistics &amp; error analysis"><td class="fn-name"><code>sample_stats</code></td><td class="fn-sig"><code>data</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2 Statistics & error analysis</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Sample statistics: mean, sample std (ddof=1), standard error of the mean.</td></tr>
+<tr class="fn-row" data-section="2" data-search="standard_score standard score (z-score): how many standard deviations x is from x_ref. statistics &amp; error analysis"><td class="fn-name"><code>standard_score</code></td><td class="fn-sig"><code>x: float, x_ref: float, sigma: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2 Statistics & error analysis</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Standard score (z-score): how many standard deviations x is from x_ref.</td></tr>
+<tr class="fn-row" data-section="2" data-search="is_consistent does `new_value` plausibly come from the same population as `data`? statistics &amp; error analysis"><td class="fn-name"><code>is_consistent</code></td><td class="fn-sig"><code>new_value: float, data, n_sigma: float=2.0</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2 Statistics & error analysis</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Does `new_value` plausibly come from the same population as `data`?</td></tr>
+<tr class="fn-row" data-section="2" data-search="compare_measurements compare two independent measurements x ± σ_x and y ± σ_y. statistics &amp; error analysis"><td class="fn-name"><code>compare_measurements</code></td><td class="fn-sig"><code>x: float, sigma_x: float, y: float, sigma_y: float, n_sigma: float=2.0</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2 Statistics & error analysis</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Compare two independent measurements x ± σ_x and y ± σ_y.</td></tr>
+<tr class="fn-row" data-section="2" data-search="round_uncertainty round σ to 1 significant figure, or 2 if the leading digit is 1, 2, or 3 statistics &amp; error analysis"><td class="fn-name"><code>round_uncertainty</code></td><td class="fn-sig"><code>value: float, sigma: float</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2 Statistics & error analysis</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Round σ to 1 significant figure, or 2 if the leading digit is 1, 2, or 3</td></tr>
+<tr class="fn-row" data-section="2" data-search="weighted_mean inverse-variance-weighted mean and its standard error. statistics &amp; error analysis"><td class="fn-name"><code>weighted_mean</code></td><td class="fn-sig"><code>values, uncertainties</code><span class="muted small">&rarr; tuple[float, float]</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2 Statistics & error analysis</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Inverse-variance-weighted mean and its standard error.</td></tr>
+<tr class="fn-row" data-section="2" data-search="error_propagation first-order gaussian error propagation. statistics &amp; error analysis"><td class="fn-name"><code>error_propagation</code></td><td class="fn-sig"><code>expr: sp.Expr, values: dict, uncertainties: dict</code><span class="muted small">&rarr; tuple[float, float]</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2 Statistics & error analysis</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">First-order Gaussian error propagation.</td></tr>
+<tr class="fn-row" data-section="2" data-search="check_dimensions find the m-l-t dimensions of a sympy expression. statistics &amp; error analysis"><td class="fn-name"><code>check_dimensions</code></td><td class="fn-sig"><code>expr: sp.Expr, custom_dims: Optional[dict]=None</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2 Statistics & error analysis</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Find the M-L-T dimensions of a SymPy expression.</td></tr>
+<tr class="fn-row" data-section="2.5" data-search="units decorator factory: make a plain-float physics function unit-aware. units  (pint) — proper physical units attached to inputs and outputs"><td class="fn-name"><code>units</code></td><td class="fn-sig"><code>out: str | dict[str, str] | tuple[str | None, ...] | None=None, **in_units: str</code></td><td class="fn-sec"><span class="fn-sec-t">&sect;2.5 Units (pint)</span><span class="muted small">general</span></td><td class="fn-doc">Decorator factory: make a plain-float physics function unit-aware.</td></tr>
+<tr class="fn-row" data-section="2.5" data-search="dim dimensionality of a pint quantity. units  (pint) — proper physical units attached to inputs and outputs"><td class="fn-name"><code>dim</code></td><td class="fn-sig"><code>quantity</code><span class="muted small">&rarr; str</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;2.5 Units (pint)</span><span class="muted small">general</span></td><td class="fn-doc">Dimensionality of a pint Quantity.</td></tr>
+<tr class="fn-row" data-section="2.5" data-search="to_si convert a pint quantity to si base units (kg, m, s, a, k, mol, cd). units  (pint) — proper physical units attached to inputs and outputs"><td class="fn-name"><code>to_si</code></td><td class="fn-sig"><code>quantity</code></td><td class="fn-sec"><span class="fn-sec-t">&sect;2.5 Units (pint)</span><span class="muted small">general</span></td><td class="fn-doc">Convert a pint Quantity to SI base units (kg, m, s, A, K, mol, cd).</td></tr>
+<tr class="fn-row" data-section="3" data-search="linear_fit least-squares fit y = m x + b. curve fitting  (experiments 2/2)"><td class="fn-name"><code>linear_fit</code></td><td class="fn-sig"><code>x, y</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;3 Curve fitting</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Least-squares fit y = m x + b.</td></tr>
+<tr class="fn-row" data-section="3" data-search="power_law_fit fit y = a · x^α via log-log linear regression. curve fitting  (experiments 2/2)"><td class="fn-name"><code>power_law_fit</code></td><td class="fn-sig"><code>x, y</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;3 Curve fitting</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Fit y = A · x^α via log-log linear regression.</td></tr>
+<tr class="fn-row" data-section="3" data-search="exp_fit fit y = a · exp(k x) via semi-log linear regression. curve fitting  (experiments 2/2)"><td class="fn-name"><code>exp_fit</code></td><td class="fn-sig"><code>x, y</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;3 Curve fitting</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Fit y = A · exp(k x) via semi-log linear regression.</td></tr>
+<tr class="fn-row" data-section="3" data-search="quadratic_fit least-squares fit y = a + b x + c x². curve fitting  (experiments 2/2)"><td class="fn-name"><code>quadratic_fit</code></td><td class="fn-sig"><code>x, y</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;3 Curve fitting</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Least-squares fit y = A + B x + C x².</td></tr>
+<tr class="fn-row" data-section="3" data-search="curve_fit thin wrapper around scipy.optimize.curve_fit returning (popt, perr). curve fitting  (experiments 2/2)"><td class="fn-name"><code>curve_fit</code></td><td class="fn-sig"><code>f: Callable, x, y, p0=None, sigma=None</code><span class="muted small">&rarr; tuple[np.ndarray, np.ndarray]</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;3 Curve fitting</span><a class="badge badge-info" href="../topics/uncertainties/index.html">uncertainties</a></td><td class="fn-doc">Thin wrapper around scipy.optimize.curve_fit returning (popt, perr).</td></tr>
+<tr class="fn-row" data-section="4" data-search="kin1d constant-acceleration 1d solver. provide any 3 of {v0, v, a, t, dx}, get kinematics 1d  (constant acceleration)"><td class="fn-name"><code>kin1d</code></td><td class="fn-sig"><code>*, v0=None, v=None, a=None, t=None, dx=None</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;4 Kinematics 1D</span><a class="badge badge-info" href="../topics/kinematics-1d/index.html">kinematics-1d</a></td><td class="fn-doc">Constant-acceleration 1D solver. Provide any 3 of {v0, v, a, t, dx}, get</td></tr>
+<tr class="fn-row" data-section="4" data-search="free_fall_y vertical position under gravity (positive up):  y(t) = y0 + v0 t − ½ g t². kinematics 1d  (constant acceleration)"><td class="fn-name"><code>free_fall_y</code></td><td class="fn-sig"><code>y0: float, v0: float, t, g_local: float=g</code><span class="muted small">&rarr; float | np.ndarray</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;4 Kinematics 1D</span><a class="badge badge-info" href="../topics/kinematics-1d/index.html">kinematics-1d</a></td><td class="fn-doc">Vertical position under gravity (positive up):  y(t) = y0 + v0 t − ½ g t².</td></tr>
+<tr class="fn-row" data-section="4" data-search="free_fall_v vertical velocity under gravity:  v(t) = v0 − g t. kinematics 1d  (constant acceleration)"><td class="fn-name"><code>free_fall_v</code></td><td class="fn-sig"><code>v0: float, t, g_local: float=g</code><span class="muted small">&rarr; float | np.ndarray</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;4 Kinematics 1D</span><a class="badge badge-info" href="../topics/kinematics-1d/index.html">kinematics-1d</a></td><td class="fn-doc">Vertical velocity under gravity:  v(t) = v0 − g t.</td></tr>
+<tr class="fn-row" data-section="4" data-search="two_balls_meet two objects in free fall, both subject only to gravity. find when and kinematics 1d  (constant acceleration)"><td class="fn-name"><code>two_balls_meet</code></td><td class="fn-sig"><code>y0_a: float, v0_a: float, y0_b: float, v0_b: float, g_local: float=g</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;4 Kinematics 1D</span><a class="badge badge-info" href="../topics/kinematics-1d/index.html">kinematics-1d</a></td><td class="fn-doc">Two objects in free fall, both subject only to gravity. Find when and</td></tr>
+<tr class="fn-row" data-section="4" data-search="meeting_time smallest t &gt; 0 where y_a(t) = y_b(t). coarse scan + brentq refinement. kinematics 1d  (constant acceleration)"><td class="fn-name"><code>meeting_time</code></td><td class="fn-sig"><code>y_a: Callable, y_b: Callable, t_max: float=1000, n_scan: int=5000</code><span class="muted small">&rarr; Optional[float]</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;4 Kinematics 1D</span><a class="badge badge-info" href="../topics/kinematics-1d/index.html">kinematics-1d</a></td><td class="fn-doc">Smallest t > 0 where y_a(t) = y_b(t). Coarse scan + brentq refinement.</td></tr>
+<tr class="fn-row" data-section="5" data-search="projectile projectile launched from (0, y0) with speed v0 at angle θ above horizontal. kinematics 2d"><td class="fn-name"><code>projectile</code></td><td class="fn-sig"><code>v0: float, theta_deg: float, y0: float=0, g_local: float=g</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;5 Kinematics 2D</span><a class="badge badge-info" href="../topics/kinematics-2d/index.html">kinematics-2d</a></td><td class="fn-doc">Projectile launched from (0, y0) with speed v0 at angle θ above horizontal.</td></tr>
+<tr class="fn-row" data-section="5" data-search="relative_velocity_1d convenience: sum velocities. velocity_of_a_wrt_c = kinematics 2d"><td class="fn-name"><code>relative_velocity_1d</code></td><td class="fn-sig"><code>*objects</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;5 Kinematics 2D</span><a class="badge badge-info" href="../topics/kinematics-2d/index.html">kinematics-2d</a></td><td class="fn-doc">Convenience: sum velocities. velocity_of_A_wrt_C =</td></tr>
+<tr class="fn-row" data-section="6" data-search="rpm_to_rads convert revolutions per minute → angular velocity ω [rad/s]. circular motion"><td class="fn-name"><code>rpm_to_rads</code></td><td class="fn-sig"><code>rpm: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;6 Circular motion</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a> <a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Convert revolutions per minute → angular velocity ω [rad/s].</td></tr>
+<tr class="fn-row" data-section="6" data-search="centripetal_acc centripetal (radial) acceleration. use either (v, r) or (ω, r). circular motion"><td class="fn-name"><code>centripetal_acc</code></td><td class="fn-sig"><code>*, v=None, r=None, omega=None</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;6 Circular motion</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a> <a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Centripetal (radial) acceleration. Use either (v, r) or (ω, r).</td></tr>
+<tr class="fn-row" data-section="6" data-search="centrifuge_radius radius of a centrifuge spinning at `rpm` whose outer rim acceleration circular motion"><td class="fn-name"><code>centrifuge_radius</code></td><td class="fn-sig"><code>rpm: float, a_in_g: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;6 Circular motion</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a> <a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Radius of a centrifuge spinning at `rpm` whose outer rim acceleration</td></tr>
+<tr class="fn-row" data-section="6" data-search="conical_pendulum conical pendulum (mass on string of length l sweeping at constant circular motion"><td class="fn-name"><code>conical_pendulum</code></td><td class="fn-sig"><code>L: float, theta_deg: float, g_local: float=g</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;6 Circular motion</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a> <a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Conical pendulum (mass on string of length L sweeping at constant</td></tr>
+<tr class="fn-row" data-section="6" data-search="physical_pendulum_period small-angle period of a rigid body pivoting at distance `d_cm` from its circular motion"><td class="fn-name"><code>physical_pendulum_period</code></td><td class="fn-sig"><code>I_pivot: float, mass: float, d_cm: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;6 Circular motion</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a> <a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Small-angle period of a rigid body pivoting at distance `d_cm` from its</td></tr>
+<tr class="fn-row" data-section="6" data-search="banked_curve_angle banking angle [deg] for a curve of radius r negotiated at speed v circular motion"><td class="fn-name"><code>banked_curve_angle</code></td><td class="fn-sig"><code>v: float, r: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;6 Circular motion</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a> <a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Banking angle [deg] for a curve of radius r negotiated at speed v</td></tr>
+<tr class="fn-row" data-section="7" data-search="friction_force friction magnitude on a flat surface:  f = μ n. newton&#x27;s laws &amp; friction"><td class="fn-name"><code>friction_force</code></td><td class="fn-sig"><code>mu: float, N: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;7 Newton's laws & friction</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a></td><td class="fn-doc">Friction magnitude on a flat surface:  f = μ N.</td></tr>
+<tr class="fn-row" data-section="7" data-search="will_slip static slip test: returns true if applied force exceeds μ_s n. newton&#x27;s laws &amp; friction"><td class="fn-name"><code>will_slip</code></td><td class="fn-sig"><code>F_applied: float, mu_s: float, N: float</code><span class="muted small">&rarr; bool</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;7 Newton's laws & friction</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a></td><td class="fn-doc">Static slip test: returns True if applied force exceeds μ_s N.</td></tr>
+<tr class="fn-row" data-section="7" data-search="inclined_plane block on a fixed incline. newton&#x27;s laws &amp; friction"><td class="fn-name"><code>inclined_plane</code></td><td class="fn-sig"><code>theta_deg: float, mu_k: float=0, mu_s: float | None=None, g_local: float=g</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;7 Newton's laws & friction</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a></td><td class="fn-doc">Block on a fixed incline.</td></tr>
+<tr class="fn-row" data-section="7" data-search="two_blocks_stacked two stacked blocks on a smooth floor. horizontal force f on the chosen newton&#x27;s laws &amp; friction"><td class="fn-name"><code>two_blocks_stacked</code></td><td class="fn-sig"><code>m_top: float, m_bot: float, F: float, mu_s: float, mu_k: float, g_local: float=g, pulled: str=&#x27;top&#x27;</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;7 Newton's laws & friction</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a></td><td class="fn-doc">Two stacked blocks on a smooth floor. Horizontal force F on the chosen</td></tr>
+<tr class="fn-row" data-section="7" data-search="mu_k_from_deceleration pure-friction deceleration on a flat surface:  μ_k = |a| / g. newton&#x27;s laws &amp; friction"><td class="fn-name"><code>mu_k_from_deceleration</code></td><td class="fn-sig"><code>a_decel: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;7 Newton's laws & friction</span><a class="badge badge-info" href="../topics/forces/index.html">forces</a></td><td class="fn-doc">Pure-friction deceleration on a flat surface:  μ_k = |a| / g.</td></tr>
+<tr class="fn-row" data-section="8" data-search="integrate_em integrate m·ẍ = f(t, x, ẋ) using scipy.solve_ivp (rk45 default). equation of motion  (ode integration)"><td class="fn-name"><code>integrate_em</code></td><td class="fn-sig"><code>force_func: Callable[[float, float, float], float], mass: float, x0: float, v0: float, t_span: tuple[float, float], n_points: int=1001</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;8 Equation of motion (ODE integration)</span><a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Integrate m·ẍ = F(t, x, ẋ) using scipy.solve_ivp (RK45 default).</td></tr>
+<tr class="fn-row" data-section="8" data-search="air_drag_fall 1d fall with linear drag:  f = −m g − b v  (positive up). equation of motion  (ode integration)"><td class="fn-name"><code>air_drag_fall</code></td><td class="fn-sig"><code>mass: float, drag_coef_b: float, y0: float=100, v0: float=0, t_max: float=20, g_local: float=g, n_points: int=1001</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;8 Equation of motion (ODE integration)</span><a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">1D fall with linear drag:  F = −m g − b v  (positive up).</td></tr>
+<tr class="fn-row" data-section="8" data-search="quadratic_drag_fall 1d fall with quadratic drag:  f = −m g − d · v · |v|  (positive up). equation of motion  (ode integration)"><td class="fn-name"><code>quadratic_drag_fall</code></td><td class="fn-sig"><code>mass: float, drag_coef_D: float, y0: float=100, v0: float=0, t_max: float=20, g_local: float=g, n_points: int=1001</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;8 Equation of motion (ODE integration)</span><a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">1D fall with quadratic drag:  F = −m g − D · v · |v|  (positive up).</td></tr>
+<tr class="fn-row" data-section="8" data-search="terminal_velocity terminal fall speed for a body in steady-state drag. equation of motion  (ode integration)"><td class="fn-name"><code>terminal_velocity</code></td><td class="fn-sig"><code>mass: float, drag_coef: float, regime: str=&#x27;linear&#x27;, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;8 Equation of motion (ODE integration)</span><a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Terminal fall speed for a body in steady-state drag.</td></tr>
+<tr class="fn-row" data-section="8" data-search="oscillation_period period of a (possibly nonlinear) oscillation, found by detecting successive equation of motion  (ode integration)"><td class="fn-name"><code>oscillation_period</code></td><td class="fn-sig"><code>force_func: Callable[[float, float, float], float], mass: float, x0: float, v0: float, t_max: float=100</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;8 Equation of motion (ODE integration)</span><a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Period of a (possibly nonlinear) oscillation, found by detecting successive</td></tr>
+<tr class="fn-row" data-section="8" data-search="damped_driven_sho driven damped harmonic oscillator:  m·ẍ + b·ẋ + k·x = f0·sin(ω·t). equation of motion  (ode integration)"><td class="fn-name"><code>damped_driven_sho</code></td><td class="fn-sig"><code>mass: float, damping_b: float, spring_k: float, F0: float=0.0, omegas: Optional[np.ndarray]=None, t_transient: float=50.0, t_measure: float=50.0, n_points_per_period: int=200</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;8 Equation of motion (ODE integration)</span><a class="badge badge-info" href="../topics/equations-of-motion/index.html">equations-of-motion</a></td><td class="fn-doc">Driven damped harmonic oscillator:  m·ẍ + b·ẋ + k·x = F0·sin(ω·t).</td></tr>
+<tr class="fn-row" data-section="9" data-search="kinetic_energy k = ½ m v² work and energy"><td class="fn-name"><code>kinetic_energy</code></td><td class="fn-sig"><code>m: float, v: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;9 Work and energy</span><a class="badge badge-info" href="../topics/work-and-energy/index.html">work-and-energy</a></td><td class="fn-doc">K = ½ m v²</td></tr>
+<tr class="fn-row" data-section="9" data-search="potential_energy_grav u = m g h work and energy"><td class="fn-name"><code>potential_energy_grav</code></td><td class="fn-sig"><code>m: float, h: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;9 Work and energy</span><a class="badge badge-info" href="../topics/work-and-energy/index.html">work-and-energy</a></td><td class="fn-doc">U = m g h</td></tr>
+<tr class="fn-row" data-section="9" data-search="potential_energy_spring u = ½ k x² work and energy"><td class="fn-name"><code>potential_energy_spring</code></td><td class="fn-sig"><code>k: float, x: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;9 Work and energy</span><a class="badge badge-info" href="../topics/work-and-energy/index.html">work-and-energy</a></td><td class="fn-doc">U = ½ k x²</td></tr>
+<tr class="fn-row" data-section="9" data-search="work_constant_force work by constant force at angle θ to displacement:  w = f d cos θ. work and energy"><td class="fn-name"><code>work_constant_force</code></td><td class="fn-sig"><code>F: float, d: float, theta_deg: float=0</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;9 Work and energy</span><a class="badge badge-info" href="../topics/work-and-energy/index.html">work-and-energy</a></td><td class="fn-doc">Work by constant force at angle θ to displacement:  W = F d cos θ.</td></tr>
+<tr class="fn-row" data-section="9" data-search="work_variable_force work by 1d variable force:  w = ∫ f(x) dx. work and energy"><td class="fn-name"><code>work_variable_force</code></td><td class="fn-sig"><code>F_of_x: Callable[[float], float], x_start: float, x_end: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;9 Work and energy</span><a class="badge badge-info" href="../topics/work-and-energy/index.html">work-and-energy</a></td><td class="fn-doc">Work by 1D variable force:  W = ∫ F(x) dx.</td></tr>
+<tr class="fn-row" data-section="9" data-search="constant_f_to_travel_d_in_t starting from rest under constant net force f, travel distance d in time t. work and energy"><td class="fn-name"><code>constant_F_to_travel_d_in_t</code></td><td class="fn-sig"><code>d: float, t: float, m: float</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;9 Work and energy</span><a class="badge badge-info" href="../topics/work-and-energy/index.html">work-and-energy</a></td><td class="fn-doc">Starting from rest under constant net force F, travel distance d in time t.</td></tr>
+<tr class="fn-row" data-section="10" data-search="height_to_speed speed at the bottom after dropping height h (frictionless): v = √(v_top² + 2 g h). conservation of energy"><td class="fn-name"><code>height_to_speed</code></td><td class="fn-sig"><code>h: float, v_top: float=0, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;10 Conservation of energy</span><a class="badge badge-info" href="../topics/energy-conservation/index.html">energy-conservation</a></td><td class="fn-doc">Speed at the bottom after dropping height h (frictionless): v = √(v_top² + 2 g h).</td></tr>
+<tr class="fn-row" data-section="10" data-search="speed_at_height speed after rising height δh (frictionless):  v² = v0² − 2 g δh. conservation of energy"><td class="fn-name"><code>speed_at_height</code></td><td class="fn-sig"><code>v0: float, dh: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;10 Conservation of energy</span><a class="badge badge-info" href="../topics/energy-conservation/index.html">energy-conservation</a></td><td class="fn-doc">Speed after rising height Δh (frictionless):  v² = v0² − 2 g Δh.</td></tr>
+<tr class="fn-row" data-section="10" data-search="pendulum_speed_at_angle speed of pendulum bob at angle θ from the downward vertical. conservation of energy"><td class="fn-name"><code>pendulum_speed_at_angle</code></td><td class="fn-sig"><code>v0_bottom: float, R: float, theta_deg: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;10 Conservation of energy</span><a class="badge badge-info" href="../topics/energy-conservation/index.html">energy-conservation</a></td><td class="fn-doc">Speed of pendulum bob at angle θ from the downward vertical.</td></tr>
+<tr class="fn-row" data-section="10" data-search="pendulum_tension tension in the string of a simple pendulum at angle θ from vertical conservation of energy"><td class="fn-name"><code>pendulum_tension</code></td><td class="fn-sig"><code>v0_bottom: float, R: float, theta_deg: float, m: float, g_local: float=g</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;10 Conservation of energy</span><a class="badge badge-info" href="../topics/energy-conservation/index.html">energy-conservation</a></td><td class="fn-doc">Tension in the string of a simple pendulum at angle θ from vertical</td></tr>
+<tr class="fn-row" data-section="10" data-search="spring_launch_speed speed of a mass launched by a spring compressed by x: v = x √(k/m). conservation of energy"><td class="fn-name"><code>spring_launch_speed</code></td><td class="fn-sig"><code>k: float, x: float, m: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;10 Conservation of energy</span><a class="badge badge-info" href="../topics/energy-conservation/index.html">energy-conservation</a></td><td class="fn-doc">Speed of a mass launched by a spring compressed by x: v = x √(k/m).</td></tr>
+<tr class="fn-row" data-section="10" data-search="spring_max_compression maximum compression when mass m hits a spring at speed v. conservation of energy"><td class="fn-name"><code>spring_max_compression</code></td><td class="fn-sig"><code>m: float, v: float, k: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;10 Conservation of energy</span><a class="badge badge-info" href="../topics/energy-conservation/index.html">energy-conservation</a></td><td class="fn-doc">Maximum compression when mass m hits a spring at speed v.</td></tr>
+<tr class="fn-row" data-section="10" data-search="spring_k_from_drop spring constant when mass m is dropped from height h above a spring and conservation of energy"><td class="fn-name"><code>spring_k_from_drop</code></td><td class="fn-sig"><code>m: float, h: float, d: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;10 Conservation of energy</span><a class="badge badge-info" href="../topics/energy-conservation/index.html">energy-conservation</a></td><td class="fn-doc">Spring constant when mass m is dropped from height h above a spring and</td></tr>
+<tr class="fn-row" data-section="10" data-search="hanging_spring_lowest lowest point reached when mass m is attached to a vertical spring (constant k) conservation of energy"><td class="fn-name"><code>hanging_spring_lowest</code></td><td class="fn-sig"><code>m: float, k: float, g_local: float=g</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;10 Conservation of energy</span><a class="badge badge-info" href="../topics/energy-conservation/index.html">energy-conservation</a></td><td class="fn-doc">Lowest point reached when mass m is attached to a vertical spring (constant k)</td></tr>
+<tr class="fn-row" data-section="11" data-search="momentum p = m v momentum, collisions, com"><td class="fn-name"><code>momentum</code></td><td class="fn-sig"><code>m: float, v: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;11 Momentum, collisions & centre of mass</span><a class="badge badge-info" href="../topics/collisions/index.html">collisions</a></td><td class="fn-doc">p = m v</td></tr>
+<tr class="fn-row" data-section="11" data-search="center_of_mass com of point masses. `positions` may be 1d scalars or 2d coordinates. momentum, collisions, com"><td class="fn-name"><code>center_of_mass</code></td><td class="fn-sig"><code>masses, positions</code><span class="muted small">&rarr; float | np.ndarray</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;11 Momentum, collisions & centre of mass</span><a class="badge badge-info" href="../topics/collisions/index.html">collisions</a></td><td class="fn-doc">COM of point masses. `positions` may be 1D scalars or 2D coordinates.</td></tr>
+<tr class="fn-row" data-section="11" data-search="elastic_1d standard 1d elastic-collision formulas: momentum, collisions, com"><td class="fn-name"><code>elastic_1d</code></td><td class="fn-sig"><code>m1: float, v1i: float, m2: float, v2i: float</code><span class="muted small">&rarr; tuple[float, float]</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;11 Momentum, collisions & centre of mass</span><a class="badge badge-info" href="../topics/collisions/index.html">collisions</a></td><td class="fn-doc">Standard 1D elastic-collision formulas:</td></tr>
+<tr class="fn-row" data-section="11" data-search="inelastic_1d perfectly inelastic collision: objects stick together after impact. momentum, collisions, com"><td class="fn-name"><code>inelastic_1d</code></td><td class="fn-sig"><code>m1: float, v1i: float, m2: float, v2i: float</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;11 Momentum, collisions & centre of mass</span><a class="badge badge-info" href="../topics/collisions/index.html">collisions</a></td><td class="fn-doc">Perfectly inelastic collision: objects stick together after impact.</td></tr>
+<tr class="fn-row" data-section="11" data-search="collision_2d 2d collision via momentum conservation (per component). momentum, collisions, com"><td class="fn-name"><code>collision_2d</code></td><td class="fn-sig"><code>m1: float, v1i, m2: float, v2i, v1f</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;11 Momentum, collisions & centre of mass</span><a class="badge badge-info" href="../topics/collisions/index.html">collisions</a></td><td class="fn-doc">2D collision via momentum conservation (per component).</td></tr>
+<tr class="fn-row" data-section="11" data-search="explosion_2body two-body explosion from rest: m1 v1 + m2 v2 = 0  ⇒  v1 = −m2 v2 / m1. momentum, collisions, com"><td class="fn-name"><code>explosion_2body</code></td><td class="fn-sig"><code>m1: float, m2: float, v2: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;11 Momentum, collisions & centre of mass</span><a class="badge badge-info" href="../topics/collisions/index.html">collisions</a></td><td class="fn-doc">Two-body explosion from rest: m1 v1 + m2 v2 = 0  ⇒  v1 = −m2 v2 / m1.</td></tr>
+<tr class="fn-row" data-section="11" data-search="fusion_energy_split two-body decay/fusion from rest: heavy product has mass ratio = m_h / m_l. momentum, collisions, com"><td class="fn-name"><code>fusion_energy_split</code></td><td class="fn-sig"><code>mass_ratio: float, E_total: float=1.0</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;11 Momentum, collisions & centre of mass</span><a class="badge badge-info" href="../topics/collisions/index.html">collisions</a></td><td class="fn-doc">Two-body decay/fusion from rest: heavy product has mass ratio = m_H / m_L.</td></tr>
+<tr class="fn-row" data-section="12" data-search="i_solid_sphere moment of inertia of a uniform solid sphere about a diameter: i = 2/5 m r². rotation"><td class="fn-name"><code>I_solid_sphere</code></td><td class="fn-sig"><code>m: float, r: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Moment of inertia of a uniform solid sphere about a diameter: I = 2/5 m r².</td></tr>
+<tr class="fn-row" data-section="12" data-search="i_hollow_sphere moment of inertia of a uniform thin spherical shell about a diameter: i = 2/3 m r². rotation"><td class="fn-name"><code>I_hollow_sphere</code></td><td class="fn-sig"><code>m: float, r: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Moment of inertia of a uniform thin spherical shell about a diameter: I = 2/3 m r².</td></tr>
+<tr class="fn-row" data-section="12" data-search="i_solid_disc moment of inertia of a uniform solid disc about its central axis: i = 1/2 m r². rotation"><td class="fn-name"><code>I_solid_disc</code></td><td class="fn-sig"><code>m: float, r: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Moment of inertia of a uniform solid disc about its central axis: I = 1/2 m r².</td></tr>
+<tr class="fn-row" data-section="12" data-search="i_hoop moment of inertia of a thin hoop about its central axis: i = m r². rotation"><td class="fn-name"><code>I_hoop</code></td><td class="fn-sig"><code>m: float, r: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Moment of inertia of a thin hoop about its central axis: I = m r².</td></tr>
+<tr class="fn-row" data-section="12" data-search="i_rod_center moment of inertia of a uniform rod about an axis through its centre, perpendicular to the rod: i = (1/12) m l². rotation"><td class="fn-name"><code>I_rod_center</code></td><td class="fn-sig"><code>m: float, L: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Moment of inertia of a uniform rod about an axis through its centre, perpendicular to the rod: I = (1/12) m L².</td></tr>
+<tr class="fn-row" data-section="12" data-search="i_rod_end moment of inertia of a uniform rod about an axis through one end, perpendicular to the rod: i = (1/3) m l². rotation"><td class="fn-name"><code>I_rod_end</code></td><td class="fn-sig"><code>m: float, L: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Moment of inertia of a uniform rod about an axis through one end, perpendicular to the rod: I = (1/3) m L².</td></tr>
+<tr class="fn-row" data-section="12" data-search="i_point moment of inertia of a point mass at distance r from the axis: i = m r². rotation"><td class="fn-name"><code>I_point</code></td><td class="fn-sig"><code>m: float, r: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Moment of inertia of a point mass at distance r from the axis: I = m r².</td></tr>
+<tr class="fn-row" data-section="12" data-search="parallel_axis steiner: i = i_cm + m d² (parallel-axis theorem). rotation"><td class="fn-name"><code>parallel_axis</code></td><td class="fn-sig"><code>I_cm: float, m: float, d: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Steiner: I = I_cm + m d² (parallel-axis theorem).</td></tr>
+<tr class="fn-row" data-section="12" data-search="rotational_ke k_rot = ½ i ω² rotation"><td class="fn-name"><code>rotational_ke</code></td><td class="fn-sig"><code>inertia: float, omega: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">K_rot = ½ I ω²</td></tr>
+<tr class="fn-row" data-section="12" data-search="angular_momentum l = i ω rotation"><td class="fn-name"><code>angular_momentum</code></td><td class="fn-sig"><code>inertia: float, omega: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">L = I ω</td></tr>
+<tr class="fn-row" data-section="12" data-search="torque |τ| = r f sin θ rotation"><td class="fn-name"><code>torque</code></td><td class="fn-sig"><code>F: float, r: float, theta_deg: float=90</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">|τ| = r F sin θ</td></tr>
+<tr class="fn-row" data-section="12" data-search="angular_acceleration α = τ_net / i rotation"><td class="fn-name"><code>angular_acceleration</code></td><td class="fn-sig"><code>tau_net: float, inertia: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">α = τ_net / I</td></tr>
+<tr class="fn-row" data-section="12" data-search="rolling_without_slipping_v v_cm = ω r for pure rolling. rotation"><td class="fn-name"><code>rolling_without_slipping_v</code></td><td class="fn-sig"><code>omega: float, r: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">v_cm = ω r for pure rolling.</td></tr>
+<tr class="fn-row" data-section="12" data-search="kinetic_energy_rolling k_total = ½ m v² + ½ i_cm ω²  with ω = v/r. rotation"><td class="fn-name"><code>kinetic_energy_rolling</code></td><td class="fn-sig"><code>m: float, v_cm: float, I_cm: float, r: float</code><span class="muted small">&rarr; float</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">K_total = ½ m v² + ½ I_cm ω²  with ω = v/r.</td></tr>
+<tr class="fn-row" data-section="12" data-search="bowling_ball_after_release bowling ball released sliding with no initial spin. kinetic friction decelerates rotation"><td class="fn-name"><code>bowling_ball_after_release</code></td><td class="fn-sig"><code>m: float, r: float, v0: float, mu_k: float, g_local: float=g</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Bowling ball released sliding with no initial spin. Kinetic friction decelerates</td></tr>
+<tr class="fn-row" data-section="12" data-search="atwood_with_pulley atwood machine with a *massive* pulley. m1 is taken to be the heavier rotation"><td class="fn-name"><code>atwood_with_pulley</code></td><td class="fn-sig"><code>m1: float, m2: float, I_pulley: float, R_pulley: float, g_local: float=g</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">Atwood machine with a *massive* pulley. m1 is taken to be the heavier</td></tr>
+<tr class="fn-row" data-section="12" data-search="collide_disc_drop a non-rotating disc lands on a spinning disc with frictionless bearing. rotation"><td class="fn-name"><code>collide_disc_drop</code></td><td class="fn-sig"><code>I1: float, omega1: float, I2_falling: float</code><span class="muted small">&rarr; dict</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;12 Rotation</span><a class="badge badge-info" href="../topics/rotation/index.html">rotation</a></td><td class="fn-doc">A non-rotating disc lands on a spinning disc with frictionless bearing.</td></tr>
+<tr class="fn-row" data-section="13" data-search="plot_1d_motion plot x(t), v(t), a(t) for constant-acc 1d motion. plot helpers"><td class="fn-name"><code>plot_1d_motion</code></td><td class="fn-sig"><code>v0: float, a: float, t_max: float, *, ax=None</code><span class="muted small">&rarr; None</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;13 Plot helpers</span><span class="muted small">general</span></td><td class="fn-doc">Plot x(t), v(t), a(t) for constant-acc 1D motion.</td></tr>
+<tr class="fn-row" data-section="13" data-search="plot_trajectory plot a projectile trajectory in the x-y plane. plot helpers"><td class="fn-name"><code>plot_trajectory</code></td><td class="fn-sig"><code>v0: float, theta_deg: float, y0: float=0, *, ax=None, g_local: float=g</code><span class="muted small">&rarr; None</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;13 Plot helpers</span><span class="muted small">general</span></td><td class="fn-doc">Plot a projectile trajectory in the x-y plane.</td></tr>
+<tr class="fn-row" data-section="13" data-search="fit_summary_df collect several fit-result dicts (from *_fit functions) into a polars table. plot helpers"><td class="fn-name"><code>fit_summary_df</code></td><td class="fn-sig"><code>fits: dict</code><span class="muted small">&rarr; pl.DataFrame</span></td><td class="fn-sec"><span class="fn-sec-t">&sect;13 Plot helpers</span><span class="muted small">general</span></td><td class="fn-doc">Collect several fit-result dicts (from *_fit functions) into a Polars table.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="notebooks">
+        <h2>Two solved exam papers</h2>
+        <p>The two notebooks are worked solutions to two of the eight graded
+          papers, each written the way a student would work it: the question
+          restated, the method chosen, the numbers carried through and the answer
+          marked. They are the only place in the workspace where a complete exam
+          paper is solved end to end rather than tabulated.</p>
+        <div class="card-grid">
+          <div class="card">
+            <h3>E24.ipynb</h3>
+            <p><strong>DTU 10060 &mdash; E24 Physics Exam, 23 May 2024.</strong>
+              37 cells (8 of them code), 14 questions,
+              with ten figures rendered into <code>figures/E24/</code>. The paper is
+              the Summer 2024 sitting: 14 items, negative marking for a wrong
+              answer, and a neutral "Do not know" option.</p>
+            <p class="card-foot">14 questions &middot; 10 figures</p>
+          </div>
+          <div class="card">
+            <h3>E25.ipynb</h3>
+            <p><strong>DTU 10060 &mdash; E25 Physics Exam, 2 June 2025.</strong>
+              42 cells (13 of them code), 14 questions,
+              with seven figures in <code>figures/E25/</code>. The paper is the
+              Summer 2025 sitting: 15 items of which the first is the Danish or
+              English language selector, so 14 physics questions, and this time
+              there is no penalty for a wrong answer and no "Do not know" option.</p>
+            <p class="card-foot">14 questions &middot; 7 figures</p>
+          </div>
+        </div>
+        <h3>E24 &mdash; Summer 2024 (23 May 2024)</h3>
+        <ul class="qlist">
+<li><code>Q1</code> &mdash; Projectile: time to hit ground (with uncertainty propagation)</li>
+<li><code>Q2</code> &mdash; Uncertainty contributions (continuation of Q1)</li>
+<li><code>Q3</code> &mdash; Position from v–t graph</li>
+<li><code>Q4</code> &mdash; When does a car turn?</li>
+<li><code>Q5</code> &mdash; Projectile identification from graph</li>
+<li><code>Q6</code> &mdash; Natural scales for length and time (dimensional analysis)</li>
+<li><code>Q7</code> &mdash; Force diagram: box on smooth inclined plane</li>
+<li><code>Q8</code> &mdash; Forces on top box $m_1$ (three stacked boxes)</li>
+<li><code>Q9</code> &mdash; Forces on middle box $m_2$ (continuation)</li>
+<li><code>Q10</code> &mdash; Forces on bottom box $m_3$ (continuation)</li>
+<li><code>Q11</code> &mdash; 2D collision: velocity of B after impact</li>
+<li><code>Q12</code> &mdash; Pulley: $\omega$ vs $y$ (falling box)</li>
+<li><code>Q13</code> &mdash; Moment of inertia of dropped disc</li>
+<li><code>Q14</code> &mdash; Minimum fiber diameter (circular motion stress)</li>
+        </ul>
+        <h3>E25 &mdash; Summer 2025 (2 June 2025)</h3>
+        <ul class="qlist">
+<li><code>Q1</code> &mdash; Statistical consistency of measurements</li>
+<li><code>Q2</code> &mdash; Power-law fit (log-log regression)</li>
+<li><code>Q3</code> &mdash; Two-ball meeting height</li>
+<li><code>Q4</code> &mdash; River boat speed</li>
+<li><code>Q5</code> &mdash; Bird dive: vertical acceleration graph</li>
+<li><code>Q6</code> &mdash; Centrifuge rotor radius</li>
+<li><code>Q7</code> &mdash; Two stacked blocks: center-of-mass acceleration</li>
+<li><code>Q8</code> &mdash; Curling stone: kinetic friction coefficient</li>
+<li><code>Q9</code> &mdash; Pendulum string tension when horizontal</li>
+<li><code>Q10</code> &mdash; Spring-released blocks: momentum conservation</li>
+<li><code>Q11</code> &mdash; Fusion energy distribution (He + neutron)</li>
+<li><code>Q12</code> &mdash; Bowling ball: sliding without rolling</li>
+<li><code>Q13</code> &mdash; Work scaling with time</li>
+<li><code>Q14</code> &mdash; Two discs: total mechanical energy vs time</li>
+        </ul>
+        <p class="small muted">The notebooks live in the tools repository, not in this
+          ecosystem's notebook tree: they are the author's own worked solutions, kept
+          as they were. Open them from
+          <a href="../../../DTU-10060-Physics-Tools/E24.ipynb">E24.ipynb</a> and
+          <a href="../../../DTU-10060-Physics-Tools/E25.ipynb">E25.ipynb</a>.</p>
+      </section>
+
+      <section id="crosscheck">
+        <h2>The independent cross-check</h2>
+        <p>The answer keys recorded in this project's exam analysis were derived from
+          the official answer sheets supplied with the papers. The two notebooks
+          solve the same papers from scratch, numerically, by a different route and
+          with a different author. Comparing the two sets is therefore a genuine
+          test of the keys rather than a restatement of them.</p>
+        <p>The comparison is automated and re-runnable:
+          <code>project/tools/check_exam_crosscheck.py</code> extracts the answer
+          line of every question from both notebooks, extracts the key column from
+          both papers' tables in
+          <code>project/docs/exams/papers/summer2024.md</code> and
+          <code>project/docs/exams/exams-2024-2025.md</code>, and compares the
+          option letters. The machine-readable result is
+          <code>project/docs/verify/exam-crosscheck.json</code>.</p>
+        <div class="callout">
+          <p><strong>Result: 28 of 28 agree, with no
+            disagreements.</strong> Summer 2024 (23 May 2024):
+            14/14. Summer 2025 (2 June 2025):
+            14/14. The check fails loudly (exit code 1) if any
+            answer differs, so it is part of the verification suite rather than a
+          one-off.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Paper Q</th><th>Notebook answer</th><th>Key from the official sheet</th><th>Notebook's full answer</th><th>Agree</th></tr>
+            </thead>
+            <tbody>
+<tr><td class="fn-name">1</td><td class="fn-sig"><code>I</code></td><td class="fn-sig"><code>I</code></td><td class="fn-doc">I — $t = 1.141 \pm 0.011\ \text{s}$</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">2</td><td class="fn-sig"><code>B, C, E</code></td><td class="fn-sig"><code>B, C, E</code></td><td class="fn-doc">B, C, E</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">3</td><td class="fn-sig"><code>I</code></td><td class="fn-sig"><code>I</code></td><td class="fn-doc">I — $x = 68.0\ \text{m}$</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">4</td><td class="fn-sig"><code>C, D, E, F</code></td><td class="fn-sig"><code>C, D, E, F</code></td><td class="fn-doc">C, D, E, F</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">5</td><td class="fn-sig"><code>F</code></td><td class="fn-sig"><code>F</code></td><td class="fn-doc">F — 11 m/s, 60°</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">6</td><td class="fn-sig"><code>B, D, F, H</code></td><td class="fn-sig"><code>B, D, F, H</code></td><td class="fn-doc">B, D, F, H</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">7</td><td class="fn-sig"><code>B, D, G</code></td><td class="fn-sig"><code>B, D, G</code></td><td class="fn-doc">B, D, G</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">8</td><td class="fn-sig"><code>C</code></td><td class="fn-sig"><code>C</code></td><td class="fn-doc">C — exactly three</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">9</td><td class="fn-sig"><code>F</code></td><td class="fn-sig"><code>F</code></td><td class="fn-doc">F — exactly six</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">10</td><td class="fn-sig"><code>E</code></td><td class="fn-sig"><code>E</code></td><td class="fn-doc">E — exactly five</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">11</td><td class="fn-sig"><code>B</code></td><td class="fn-sig"><code>B</code></td><td class="fn-doc">B</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">12</td><td class="fn-sig"><code>C</code></td><td class="fn-sig"><code>C</code></td><td class="fn-doc">C</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">13</td><td class="fn-sig"><code>D</code></td><td class="fn-sig"><code>D</code></td><td class="fn-doc">D — $I_2 = \frac{2}{3}I_1$</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">14</td><td class="fn-sig"><code>A</code></td><td class="fn-sig"><code>A</code></td><td class="fn-doc">A — $d = 2.0\ \text{cm}$</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">2</td><td class="fn-sig"><code>A</code></td><td class="fn-sig"><code>A</code></td><td class="fn-doc">A — Yes</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">3</td><td class="fn-sig"><code>E</code></td><td class="fn-sig"><code>E</code></td><td class="fn-doc">E — α = −0.50</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">4</td><td class="fn-sig"><code>I</code></td><td class="fn-sig"><code>I</code></td><td class="fn-doc">I — 80.4 m</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">5</td><td class="fn-sig"><code>B</code></td><td class="fn-sig"><code>B</code></td><td class="fn-doc">B — $v = 3v_0$</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">6</td><td class="fn-sig"><code>C</code></td><td class="fn-sig"><code>C</code></td><td class="fn-doc">C</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">7</td><td class="fn-sig"><code>C</code></td><td class="fn-sig"><code>C</code></td><td class="fn-doc">C — 7.6 cm</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">8</td><td class="fn-sig"><code>D</code></td><td class="fn-sig"><code>D</code></td><td class="fn-doc">D — 10 m/s²</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">9</td><td class="fn-sig"><code>A</code></td><td class="fn-sig"><code>A</code></td><td class="fn-doc">A — $\mu_k \approx 0.01$</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">10</td><td class="fn-sig"><code>F</code></td><td class="fn-sig"><code>F</code></td><td class="fn-doc">F — 80.4 N</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">11</td><td class="fn-sig"><code>D</code></td><td class="fn-sig"><code>D</code></td><td class="fn-doc">D — 3 m/s</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">12</td><td class="fn-sig"><code>D</code></td><td class="fn-sig"><code>D</code></td><td class="fn-doc">D — He 20%, n 80%</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">13</td><td class="fn-sig"><code>B, C, F, I</code></td><td class="fn-sig"><code>B, C, F, I</code></td><td class="fn-doc">B, C, F, I</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">14</td><td class="fn-sig"><code>B</code></td><td class="fn-sig"><code>B</code></td><td class="fn-doc">B — $W_2 = W_1/9$</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+<tr><td class="fn-name">15</td><td class="fn-sig"><code>H</code></td><td class="fn-sig"><code>H</code></td><td class="fn-doc">H</td><td class="fn-doc"><strong class="ok">yes</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Notebook numbering: <code>E25.ipynb</code> numbers its
+          questions Q1 to Q14 for the paper's items 2 to 15, because the paper's item
+          1 is the language selector. The comparison offsets for that.</p>
+      </section>
+
+      <section id="cheatsheet">
+        <h2>The Typst solution collection</h2>
+        <p><code>physics_cheatsheet.typ</code> is <strong>87.2 KB</strong>
+          of <strong>2,858 lines</strong> of Typst: a typeset
+          collection of solutions for the course, titled
+          &ldquo;Seb's Collection of Solutions — Physics PF&rdquo;, laid out on the DTU house template
+          (<code>@local/dtu-template:0.6.3</code>, vendored under
+          <code>packages/local/</code> in the repository) and using
+          <code>@preview/physica</code>, <code>@preview/unify</code> and
+          <code>@preview/cetz</code> for the physics typesetting and the
+          diagrams.</p>
+        <p>The section structure of the booklet:</p>
+        <ul class="qlist">
+<li>Quick Reference</li>
+<li>Experiments, Statistics and Error Propagation</li>
+<li>Kinematics 1D</li>
+<li>Kinematics 2D — Projectile and Relative Motion</li>
+<li>Newton's Laws and Forces</li>
+<li>Equation of Motion (ODE-integration)</li>
+<li>Work and Energy</li>
+<li>Conservation of Energy</li>
+<li>Impulse and Conservation of Momentum</li>
+<li>Rotation</li>
+<li>Common Exam Traps and Checklists</li>
+        </ul>
+        <p class="small muted">Building it needs the <code>typst</code> compiler and
+          the local package path; the repository's
+          <code>.github/workflows/release-pdf.yml</code> workflow does exactly that
+          and publishes the PDF on a tag.</p>
+      </section>
+
+      <section id="repo">
+        <h2>Repository layout</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Path</th><th>What it is</th></tr>
+            </thead>
+            <tbody>
+<tr><td class="fn-name"><code>physics_tools.py</code></td><td class="fn-doc">The physics library: <strong>81 public functions</strong> and <strong>12 constants</strong> in 1,697 lines. The source of the function table above.</td></tr>
+<tr><td class="fn-name"><code>physics_cheatsheet.typ</code></td><td class="fn-doc">The typeset solution booklet &mdash; <strong>2,858 lines</strong> of Typst on the DTU house template, with a &ldquo;Common Exam Traps and Checklists&rdquo; section.</td></tr>
+<tr><td class="fn-name"><code>E24.ipynb</code></td><td class="fn-doc">Worked solutions to the Summer 2024 paper (23 May 2024), <strong>14 questions</strong>, with ten figures in <code>figures/E24/</code>.</td></tr>
+<tr><td class="fn-name"><code>E25.ipynb</code></td><td class="fn-doc">Worked solutions to the Summer 2025 paper (2 June 2025), <strong>14 questions</strong>, with seven figures in <code>figures/E25/</code>.</td></tr>
+<tr><td class="fn-name"><code>pyproject.toml</code></td><td class="fn-doc">The package definition: <code>dtu-10060-physics-tools</code>, Python 3.14.5 or newer, with numpy, scipy, sympy, matplotlib, pint and polars.</td></tr>
+<tr><td class="fn-name"><code>uv.lock</code></td><td class="fn-doc">The pinned dependency lock file.</td></tr>
+<tr><td class="fn-name"><code>packages/local/dtu-template/0.6.3/</code></td><td class="fn-doc">The vendored DTU house template the Typst booklet is laid out on.</td></tr>
+<tr><td class="fn-name"><code>.github/workflows/ci.yml</code></td><td class="fn-doc">Continuous integration: installs the environment and runs the checks.</td></tr>
+<tr><td class="fn-name"><code>.github/workflows/release-pdf.yml</code></td><td class="fn-doc">Builds and publishes the solution booklet as a PDF on a tag.</td></tr>
+<tr><td class="fn-name"><code>figures/E24/, figures/E25/</code></td><td class="fn-doc">The rendered figures used by the two solution notebooks.</td></tr>
+<tr><td class="fn-name"><code>README.md</code></td><td class="fn-doc">The repository's own short introduction and usage example.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">The repository is a separate Git history with its own
+          continuous integration (<code>.github/workflows/ci.yml</code>) and its own
+          release workflow. Nothing in this ecosystem depends on it at build time, so
+          it can be checked out, changed or removed without breaking the websites
+          &mdash; but its answers are now checked against this project's, so a
+          change to one of them should be reflected in the other.</p>
+      </section>
+
+      <section id="boundaries">
+        <h2>What this page does not claim</h2>
+        <p>Three things are deliberately <em>not</em> claimed here, because getting
+          them wrong would put invented numbers into the record:</p>
+        <ul>
+          <li><strong>The &ldquo;Exam May 2022&rdquo; slides are not a 10060
+            paper.</strong> The supplementary DTU Energy rotation lecture in
+            <code>springContent/Lecture on Rotation after.pptx</code> ends with
+            slides labelled &ldquo;Example: Exam May 2022&rdquo;. That is the
+            <em>DTU Energy</em> course's exam, not a 10060 paper &mdash; the 10060
+            papers are May 2017, August 2017, May 2019, May 2020, Summer 2024,
+            Summer 2025, December 2024 and December 2025. Nothing from those slides
+            is counted as a 10060 exam question anywhere in this ecosystem.</li>
+          <li><strong>No number from the previous autumn's decks is used as a worked
+            answer.</strong> The two PowerPoint decks of the previous course run
+            (<code>allSlides/E25__05*.pptx</code>) are cited in the thermodynamics,
+            heat-pumps and sustainability briefs for the course's own phrasing and
+            structure only. Their worked numbers are not reproduced as answers here.</li>
+          <li><strong>The June 2025 paper from course 10062 is a different course.</strong>
+            It is excluded from the corpus statistics of this ecosystem, though its
+            items may be cited by course number. &ldquo;Summer 2025&rdquo; always
+            means the course-10060 paper, which is the one the cross-check above
+            tests.</li>
+        </ul>
+        <div class="callout">
+          <p>Open questions about the tools repository that are recorded rather than
+            guessed: the library's own <code>README.md</code> describes its
+            dependencies but not its numerical conventions in detail (the choice of
+            quadrature, the integration tolerances and the treatment of the
+            <code>g_local</code> override are all visible in the source but not
+            documented), and the two notebooks are the author's own solutions
+            without a written statement of which official answer sheet they were
+            checked against. Both facts are why the cross-check compares against
+            this project's keys rather than assuming agreement.</p>
+        </div>
+      </section>
+
+      <div class="page-foot">
+        <p class="small muted">This page is generated by
+          <code>project/tools/build_tools_page.py</code> from the
+          <code>DTU-10060-Physics-Tools</code> repository and the machine-readable
+          cross-check report, so its function list and its answer table cannot drift
+          away from the code they describe.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/physics.js"></script>
+<script>
+(function () {
+  "use strict";
+  var search = document.getElementById("fnSearch");
+  var section = document.getElementById("fnSection");
+  var reset = document.getElementById("fnReset");
+  var status = document.getElementById("fnStatus");
+  if (!search || !section || !status) { return; }
+  var rows = Array.prototype.slice.call(
+    document.querySelectorAll("#fnBody tr.fn-row"));
+
+  function apply() {
+    var q = search.value.trim().toLowerCase();
+    var s = section.value;
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var okSec = !s || row.getAttribute("data-section") === s;
+      var okQ = !q || (row.getAttribute("data-search") || "").indexOf(q) !== -1;
+      var visible = okSec && okQ;
+      row.hidden = !visible;
+      if (visible) { shown++; }
+    }
+    status.innerHTML = "<strong>" + shown + "</strong> of " + rows.length +
+      " functions shown.";
+  }
+
+  search.addEventListener("input", apply);
+  section.addEventListener("change", apply);
+  if (reset) {
+    reset.addEventListener("click", function () {
+      search.value = "";
+      section.value = "";
+      apply();
+    });
+  }
+  apply();
+}());
+</script>
+</body>
+</html>

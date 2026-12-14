@@ -1,0 +1,11 @@
+{
+  "scope": "slug:electromagnetic-induction",
+  "results": [
+    {
+      "notebook": "project/notebooks/Electromagnetism/electromagnetic-induction_main.ipynb",
+      "status": "PASS",
+      "seconds": 53.2,
+      "errors": []
+    }
+  ]
+}

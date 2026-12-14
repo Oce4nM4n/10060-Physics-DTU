@@ -1,0 +1,14 @@
+{
+  "filesScanned": 73,
+  "filesChanged": 1,
+  "occurrences": 1,
+  "details": [
+    {
+      "file": "project/web/topics/equations-of-motion/index.html",
+      "count": 1,
+      "samples": [
+        " + 4 = 0$: the discriminant is $25 - 32 = -7 < 0$, so there are no                     rea"
+      ]
+    }
+  ]
+}

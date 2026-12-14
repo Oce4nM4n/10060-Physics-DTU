@@ -1,0 +1,403 @@
+{
+  "kinematics-1d": {
+    "notebookDir": "Kinematics",
+    "title": "Kinematics in One Dimension",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/Slides_Lecture_1_Copy_pdf.txt",
+      "project/extracted/text/allSlides_10060_1D_kinematics_F2026_efter_pdf.txt",
+      "project/extracted/text/allSlides_10060_F2026_Lecture1_Kinematik_1D_prior_lecture_Copy_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_3_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_3_solutions_Physics_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt",
+      "project/extracted/text/Formula_Booklets_Unknown_4_pdf.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_Kinematics_1d_Kinematics1D_notebook_ipynb.txt",
+      "project/extracted/notebooks/content_Kinematics_1d_Numpy_notebook_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Kinematics1D_notebook_ipynb.txt"
+    ]
+  },
+  "kinematics-2d": {
+    "notebookDir": "Kinematics",
+    "title": "Kinematics in Two Dimensions",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/Slides_Lecture_Kinematics_2D_Copy_pdf.txt",
+      "project/extracted/text/allSlides_10060_2D_kinematics_F2026_efter_pdf.txt",
+      "project/extracted/text/allSlides_10060_F2026_Lecture2_Kinematik_2D_with_notes_pdf.txt",
+      "project/extracted/text/allSlides_Lectures2_Kinematics2D_Wednesday_Copy_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_4_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_4_solutions_Physics_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_Kinematics_2d_Kinematics_2D_notebook_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Kinematics_2D_notebook_ipynb.txt"
+    ]
+  },
+  "uncertainties": {
+    "notebookDir": "Uncertainties",
+    "title": "Uncertainties and Experimental Method",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/Slides_Lecture3_experiment_1_Copy_pdf.txt",
+      "project/extracted/text/Slides_Lecture_4_Experiments_after_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_3_Usikkerhed_with_notes_Copy_1_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_4_Experiments_with_Notes_Copy_pdf.txt",
+      "project/extracted/text/allSlides_10060_Usikkerheder_F2026_efter_pdf.txt",
+      "project/extracted/text/allSlides_10060_PG_Lecture_4_Natural_scales_Efter_pdf.txt",
+      "project/extracted/text/springContent_Physics_PF_video_data_analysis_Copy_pdf.txt",
+      "project/extracted/text/springContent_Physics_PF_video_experiments_Copy_pdf.txt",
+      "project/extracted/text/springContent_Physics_PF_video_units_and_dimensions_Copy_pdf.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_Uncertainities_Uncertainties_notebook_ipynb.txt",
+      "project/extracted/notebooks/content_Uncertainities_Problems_in_uncertainty_ipynb.txt",
+      "project/extracted/notebooks/content_Uncertainities_Problems_in_uncertainty_Solutions_ipynb.txt",
+      "project/extracted/notebooks/content_Experiments2_Experiments_notebook_ipynb.txt",
+      "project/extracted/notebooks/content_Experiments2_Graphs_notebook_ipynb.txt",
+      "project/extracted/notebooks/content_Experiments2_Data_analysis_notebook_ipynb.txt",
+      "project/extracted/notebooks/content_Experiments2_Problems_in_experiments_ipynb.txt",
+      "project/extracted/notebooks/content_Experiments2_Problems_in_experiments_Solutions_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Data_analysis_notebook_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Experiments_notebook_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Graphs_notebook_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Uncertainties_notebook_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Problems_in_uncertainty_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Problems_in_uncertainty_Solutions_ipynb.txt",
+      "project/extracted/notebooks/Exercises_and_Solutions_Problems_in_uncertainty_ipynb.txt"
+    ]
+  },
+  "forces": {
+    "notebookDir": "Forces",
+    "title": "Forces and Newton's Laws",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/Slides_Lecture_5_Forces_1_after_pdf.txt",
+      "project/extracted/text/Slides_Lecture6_Force2_After_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_6_Forces_2_with_notes_pdf.txt",
+      "project/extracted/text/allSlides_Forel_sning_6_Anvendelse_af_Newtons_love_pdf.txt",
+      "project/extracted/text/allSlides_Application_of_Newtons_laws_after_pdf.txt",
+      "project/extracted/text/allSlides_10060_Newtons_love_F2026_efter_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_5_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_5_solutions_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_6_Physics_Copy_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_6_solutions_Physics_pdf.txt",
+      "project/extracted/text/Formula_Booklets_Unknown_5_pdf.txt",
+      "project/extracted/text/Formula_Booklets_Unknown_6_pdf.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_Forces_Newtons_laws_notebook_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Newtons_laws_notebook_ipynb.txt",
+      "project/extracted/notebooks/Notebooks_physics_toolkit_kinematics_forces_uncertainty_ipynb.txt"
+    ]
+  },
+  "equations-of-motion": {
+    "notebookDir": "Equations of Motion",
+    "title": "Equations of Motion and Numerical Simulation",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/Slides_Lecture7_Eq_of_Motion_after_pdf.txt",
+      "project/extracted/text/Slides_Thermo2_Kinematic_derivation_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_7_Equations_of_Motion_with_notes_pdf.txt",
+      "project/extracted/text/allSlides_10060_Numerisk_simulering_F2026_efter_pdf.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_SimulatingMotion_Simulation_notebook_ipynb.txt",
+      "project/extracted/notebooks/content_SimulatingMotion_Simulation_Problems_ipynb.txt",
+      "project/extracted/notebooks/content_SimulatingMotion_Simulation_Problems_Solutions_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Simulation_notebook_ipynb.txt",
+      "project/extracted/notebooks/Exercises_and_Solutions_Simulation_notebook_ipynb.txt"
+    ]
+  },
+  "work-and-energy": {
+    "notebookDir": "Work and Energy",
+    "title": "Work, Energy and Power",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/content_Work_and_Energy_Lecture_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_8_Work_and_Energy_with_notes_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Forel_sning_8_Arbejde_og_kinetisk_energi_pdf.txt",
+      "project/extracted/text/allSlides_10060_Arbejde_og_Energi_Lecture_8_2_efter_pdf.txt",
+      "project/extracted/text/content_Work_and_Energy_Problems_in_chapter_7_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_7_solutions_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_7_answers_Physics_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_Work_and_Energy_Work_and_Energy_ipynb.txt",
+      "project/extracted/notebooks/Unfilled_Notebooks_Work_and_Energy_ipynb.txt"
+    ]
+  },
+  "potential-energy": {
+    "notebookDir": "Work and Energy",
+    "title": "Potential Energy and Conservative Forces",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/allSlides_Efter_10060_PotentielEnergi_F2026_2_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_9_energibevarelse_Copy_pdf.txt",
+      "project/extracted/text/content_Energy_consv_Energy_Conservation_Copy_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_Work_and_Energy_Work_and_Energy_ipynb.txt"
+    ]
+  },
+  "energy-conservation": {
+    "notebookDir": "Energy Conservation",
+    "title": "Energy Conservation",
+    "priority": "MEDIUM",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/content_Energy_consv_Energy_Conservation_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_9_energibevarelse_Copy_pdf.txt",
+      "project/extracted/text/allSlides_10060_F2024_Lecture13_Sustainability_with_notes_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_8_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_8_solutions_Physics_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": []
+  },
+  "collisions": {
+    "notebookDir": "Collisions",
+    "title": "Collisions and Momentum",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/content_Collisions_Collisions_and_Momentum_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_10_Impacts_and_Conservation_of_Momentum_with_notes_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Forel_sning_10_Impuls_og_impulsbevarelse_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Efter_10060_Impuls_F10_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_9_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_9_solution_Physics_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": []
+  },
+  "rotation": {
+    "notebookDir": "Rotation",
+    "title": "Rotation, Torque and Angular Momentum",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/content_Rotation_Lecture_on_Rotation_Copy_pdf.txt",
+      "project/extracted/text/content_Rotation_Lecture_on_Dynamics_of_Rotation_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_11_Rotation_1_with_notes2026_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_12_Rotation_2_with_notes_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Forel_sning_11_Rotation_og_inertimomenter_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Forel_sning_12_Rotation_og_inertimomenter_2_Copy_pdf.txt",
+      "project/extracted/text/allSlides_Efter_10060_Rotation1_F11_pdf.txt",
+      "project/extracted/text/allSlides_Efter_Rotation2_10060_F12_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_10_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_10_solutions_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_11_Physics_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_11_solutions_Physics_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt",
+      "project/extracted/text/springContent_Lecture_on_Rotation_after_pptx.txt"
+    ],
+    "notebooks": []
+  },
+  "harmonic-motion": {
+    "notebookDir": "Harmonic Motion",
+    "title": "Harmonic Motion and Oscillations",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/Slides_Lecture7_Eq_of_Motion_after_pdf.txt",
+      "project/extracted/text/allSlides_Lecture_7_Equations_of_Motion_with_notes_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt",
+      "project/extracted/text/Formula_Booklets_Unknown_7_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_in_chapter_8_Physics_pdf.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_SimulatingMotion_Simulation_notebook_ipynb.txt"
+    ]
+  },
+  "gravitation": {
+    "notebookDir": "Gravitation",
+    "title": "Gravitation",
+    "priority": "MEDIUM",
+    "block": "Mechanics",
+    "sources": [
+      "project/extracted/text/Slides_Lecture6_Gravity_10060_Copy_pdf.txt",
+      "project/extracted/text/allSlides_E26_06_gravitation_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_noter_06_gravitation_Copy_html.txt",
+      "project/extracted/text/allSlides_dex6_tyngdefeltet_Copy_html.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/Unfilled_Notebooks_Gravitation_notebook_ipynb.txt",
+      "project/extracted/notebooks/Exercises_and_Solutions_Problems_in_Gravitation_ipynb.txt",
+      "project/extracted/notebooks/Exercises_and_Solutions_Solutions_in_Gravitation_ipynb.txt"
+    ]
+  },
+  "thermodynamics": {
+    "notebookDir": "Thermodynamics",
+    "title": "Thermodynamics",
+    "priority": "HIGH",
+    "block": "Thermal physics",
+    "sources": [
+      "project/extracted/text/Slides_Lecture2_Thermo_10060_final_pdf.txt",
+      "project/extracted/text/Slides_Lecture3_Thermo_10060_After_pdf.txt",
+      "project/extracted/text/Slides_Lecture4_Thermo_10060_final_pdf.txt",
+      "project/extracted/text/Slides_Thermodynamics_1_pdf.txt",
+      "project/extracted/text/allSlides_E26_01_temperatur_og_varme_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_E26_02_kinetisk_gasteori_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_E26_03_termodynamikkens_f_rste_hoveds_tning_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_E26_04_termodynamikkens_anden_hoveds_tning_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_noter_01_temperatur_og_varme_Copy_html.txt",
+      "project/extracted/text/allSlides_noter_02_kinetisk_gasteori_Copy_html.txt",
+      "project/extracted/text/allSlides_noter_03_foerste_hovedsaetning_Copy_1_html.txt",
+      "project/extracted/text/allSlides_noter_04_anden_hovedsaetning_Copy_html.txt",
+      "project/extracted/text/Exercises_and_Solutions_Thermodynamics_1_Problems_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Thermodynamics_1_Solutions_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Thermodynamics_2_Problems_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Thermodynamics_2_Solutions_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Thermodynamics_3_Problems_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Thermodynamics_3_Solutions_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Thermodynamics_4_Problems_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Thermodynamics_4_Solutions_Copy_pdf.txt",
+      "project/extracted/text/allSlides_E25_05a_repetition_af_termodynamik_10060_alec_pptx.txt",
+      "project/extracted/text/allSlides_E25_05b_b_redygtig_termodynamik_10060_alec_pptx.txt"
+    ],
+    "notebooks": []
+  },
+  "heat-pumps": {
+    "notebookDir": "Thermodynamics",
+    "title": "Heat Pumps and Refrigerators",
+    "priority": "HIGH",
+    "block": "Thermal physics",
+    "sources": [
+      "project/extracted/text/allSlides_noter_05_varmepumper_html.txt",
+      "project/extracted/text/Slides_Lecture5_Thermo_Sustainable_Theme_pdf.txt",
+      "project/extracted/text/allSlides_E26_13_repetition_10060_alec_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_Lecture5_heatpump_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Problems_Lecture5_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt",
+      "project/extracted/text/allSlides_E25_05b_b_redygtig_termodynamik_10060_alec_pptx.txt"
+    ],
+    "notebooks": []
+  },
+  "sustainability-flywheels": {
+    "notebookDir": "Sustainability",
+    "title": "Sustainability and Flywheel Energy Storage",
+    "priority": "MEDIUM",
+    "block": "Thermal physics",
+    "sources": [
+      "project/extracted/text/Slides_flywheels_pdf.txt",
+      "project/extracted/text/content_Sustainability_flywheels_pdf.txt",
+      "project/extracted/text/allSlides_F_r_10060_Flywheel_F13_pdf.txt",
+      "project/extracted/text/allSlides_Efter_10060_Flywheel_F13_pdf.txt",
+      "project/extracted/text/allSlides_10060_F2024_Lecture13_Sustainability_with_notes_pdf.txt",
+      "project/extracted/text/allSlides_Forel_sning_13_Energitema_1_Copy_1_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Theme_Day_1_problems_pdf.txt",
+      "project/extracted/text/allSlides_E25_05b_b_redygtig_termodynamik_10060_alec_pptx.txt"
+    ],
+    "notebooks": [
+      "project/extracted/notebooks/content_Sustainability_flywheels_ipynb.txt"
+    ]
+  },
+  "electric-charges-fields": {
+    "notebookDir": "Electromagnetism",
+    "title": "Electric Charges and Fields",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "project/extracted/text/Slides_E26_07_electric_charge_fields_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_E26_07_elektriske_ladninger_felter_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_noter_07_ladning_og_felt_html.txt",
+      "project/extracted/text/allSlides_dex_01a_det_ukendte_stof_html.txt",
+      "project/extracted/text/allSlides_dex_01b_koelekassen_html.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week1_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week1_solutions_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week2_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week2_solutions_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": []
+  },
+  "electric-potential-currents": {
+    "notebookDir": "Electromagnetism",
+    "title": "Electric Potential and Currents",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "project/extracted/text/Slides_Lecture_8_Electric_potential_and_Currents_pdf.txt",
+      "project/extracted/text/allSlides_E26_08_potential_str_m_modstand_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_noter_08_potential_stroem_og_resistans_html.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week2_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week2_solutions_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week3_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week3_solutions_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": []
+  },
+  "magnetic-fields-forces": {
+    "notebookDir": "Electromagnetism",
+    "title": "Magnetic Fields and Forces",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "project/extracted/text/Slides_Lecture_9_Magnetic_fields_and_forces_pdf.txt",
+      "project/extracted/text/allSlides_E26_09_magnetiske_kr_fter_og_felter_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_noter_09_magnetiske_kraefter_og_felter_html.txt",
+      "project/extracted/text/allSlides_dex9_hvorfor_loefter_spolen_ikke_html.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week3_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week3_solutions_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week4_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week4_solutions_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": []
+  },
+  "sources-magnetic-field": {
+    "notebookDir": "Electromagnetism",
+    "title": "Sources of Magnetic Fields",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "project/extracted/text/Slides_E26_10_magnetic_fields_from_electric_currents_10060_alec_pdf.txt",
+      "project/extracted/text/Slides_Lecture_11_Sources_of_Magnetic_Fields_pdf.txt",
+      "project/extracted/text/allSlides_E26_10_magnetfeler_fra_elektriske_str_mme_10060_alec_pdf.txt",
+      "project/extracted/text/allSlides_noter_10_magnetfeltet_fra_en_stroem_v2_html.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week5_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week5_solutions_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": []
+  },
+  "electromagnetic-induction": {
+    "notebookDir": "Electromagnetism",
+    "title": "Electromagnetic Induction",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "project/extracted/text/Slides_Lecture_12_Electromagnetic_induction_pdf.txt",
+      "project/extracted/text/allSlides_E26_11_elektromagneter_og_induktion_10060_alec_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week6_pdf.txt",
+      "project/extracted/text/Exercises_and_Solutions_Exercises_EM_week6_w_solutions_pdf.txt",
+      "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
+    ],
+    "notebooks": []
+  },
+  "generators-motors": {
+    "notebookDir": "Electromagnetism",
+    "title": "Generators and Electric Motors",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "project/extracted/text/allSlides_E26_12_generatorer_og_elektromotorer_10060_sbko_pdf.txt",
+      "project/extracted/text/allSlides_noter_12_generatorer_og_elektromotorer_v10_html.txt",
+      "project/extracted/text/allSlides_dex12t_minigolf_turnering_html.txt"
+    ],
+    "notebooks": []
+  }
+}

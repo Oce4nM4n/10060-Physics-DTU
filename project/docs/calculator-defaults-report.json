@@ -1,0 +1,490 @@
+{
+  "pages": 21,
+  "calculators": 105,
+  "degenerate": [],
+  "warningOnDefaults": [
+    {
+      "id": "surface-field",
+      "warning": "The field of an infinite sheet does not depend on the distance from it - only on the surface charge density."
+    },
+    {
+      "id": "pair-energy",
+      "warning": "The pair is <strong>bound</strong>: $U_1 &lt; 0$, so a charge released from rest at $r_1$ can never reach infinity (there is no escape speed). The Coulomb force also grows during the move - at $r_2 = "
+    },
+    {
+      "id": "uniform-field-motion",
+      "warning": "The particle <strong>does not reach</strong> the surface at 1 cm. It is accelerated away from the surface, so it curves off instead of hitting it."
+    },
+    {
+      "id": "motional-emf-moving-rod",
+      "warning": "The magnetic force always opposes the motion (Lenz's law): the mechanical power you supply is converted into Joule heat in R. In an open circuit (R \u2192 \u221e) the emf is unchanged but the current and the fo"
+    },
+    {
+      "id": "lenz-braking-terminal-speed",
+      "warning": "The braking force is finite and proportional to the speed, so the body settles at a terminal speed instead of stopping. With R \u2192 \u221e (a plastic tube) the force vanishes and the body free-falls. Lecture "
+    },
+    {
+      "id": "generator-emf-and-torque",
+      "warning": "The torque always opposes the rotation (Lenz's law), so the drive must supply the power: the mean electrical power equals the mean mechanical power \u03c4\u0304\u00b7\u03c9 = 4.756 W. The torque follows sin\u00b2, so it never"
+    },
+    {
+      "id": "energy-spring-compression",
+      "warning": "With $h=0$ the weight is released just touching the spring and the answer becomes $d=2mg/k$ \u2014 check this limit."
+    },
+    {
+      "id": "energy-friction-stop-distance",
+      "warning": "Halving $\\mu_k$ doubles the stopping distance, because friction removes fewer joules **per metre** of path. This is the structure of the May 2023 exam question about the glass sliding across the count"
+    },
+    {
+      "id": "energy-pendulum-nail-depth",
+      "warning": "A string cannot push: if the required tension would be negative the string goes slack and the bob follows a parabola. The marginal condition above is exactly what enforces $T\\ge0$."
+    },
+    {
+      "id": "oscillator-period-frequency",
+      "warning": "The oscillator modelled here is horizontal, so gravity does not enter the motion at all. If the same spring were mounted vertically, the mass would hang at the static sag $mg/k$ and oscillate about <e"
+    },
+    {
+      "id": "euler-vs-euler-cromer",
+      "warning": "Euler\u2019s amplitude grew by 64.3 % over the run. That is not physics: the per-step energy increment $\\Delta E=\\tfrac12(ma_i^2+kv_i^2)\\Delta t^2$ is a sum of squares, so plain Euler can only add energy."
+    },
+    {
+      "id": "linear-drag-terminal-velocity",
+      "warning": "Course cross-check: with the notebook\u2019s own parameters ($m=0.200\\ \\mathrm{kg}$, $k=0.3\\ \\mathrm{kg/s}$, $g=9.82$, $x_0=2.0$, $v_0=10.0$) this calculator gives $x_{\\mathrm{peak}}=4.6198\\ \\mathrm m$ at "
+    },
+    {
+      "id": "quadratic-drag-projectile-range",
+      "warning": "Note on the course\u2019s solution notebook: it writes the vertical equation as $\\dot v_y=-g-\\frac12\\rho A c\\,vv_x/m$, using $v_x$ where $v_y$ belongs. The drag force is anti-parallel to the velocity <em>v"
+    },
+    {
+      "id": "motional-emf-conductor",
+      "warning": "Sign convention: with **B into the page** and the bar moving **right**, the top end of the bar sits at the higher potential, so the emf is positive upward in the bar. This calculator returns magnitude"
+    },
+    {
+      "id": "rail-bench-power-balance",
+      "warning": "The energy balance is an algebraic identity, not a coincidence: it holds because $F = I\\ell B$ and $\\varepsilon = B\\ell v$ contain the same $B$ and $\\ell$. If the residual is not zero, a sign or a uni"
+    },
+    {
+      "id": "rotating-coil-generator",
+      "warning": "The emf is a **sine**, not a cosine: it is zero at the flux maximum and maximum where the flux crosses zero. The reaction torque is a $\\sin^{2}$, so it never changes sign \u2014 it always brakes."
+    },
+    {
+      "id": "induced-electric-field",
+      "warning": "Direction: with $dB/dt > 0$ (a field out of the page growing) the induced current circulates **clockwise**; with $dB/dt < 0$ it is **anticlockwise**. The field is tangential, so it does no work on a c"
+    },
+    {
+      "id": "dc-motor-back-emf",
+      "warning": "At standstill the current is $V/R$ and **all** the power is heat in the winding: that is why a stalled drill burns out. As the motor reaches speed the back emf rises, the current falls, and the motor "
+    },
+    {
+      "id": "gravitation-force-between-masses",
+      "warning": "Because $m_2 \\ll m_1$, the heavy body barely accelerates ($a_1 = 3.325e-05\\ \\mathrm{m/s^2}$) while the light body accelerates at $a_2 = 0.0027\\ \\mathrm{m/s^2}$. Both feel the **same** force $F$; the a"
+    },
+    {
+      "id": "gravitation-circular-orbit",
+      "warning": "Higher orbit, lower speed: at an altitude of 400 km the orbit moves at 7.669 km/s, less than the 7.906 km/s needed for a grazing surface orbit \u2014 but it takes 92.44 min to go round, because the circumf"
+    },
+    {
+      "id": "physical-pendulum-period",
+      "warning": "<p>I = 1.4167 kg m^2 is larger than m\u00b7d\u00b2 = 1.125 kg m^2. This is perfectly normal: the parallel-axis theorem gives I = I_cm + m\u00b7d\u00b2, so I \u2212 m\u00b7d\u00b2 = I_cm = 0.2917 kg m^2 > 0, i.e. the mass is distributed"
+    },
+    {
+      "id": "heat-pump-scop-season",
+      "warning": "The arithmetic mean of the COPs is NOT the SCOP: SCOP is a ratio of sums (equivalently an electricity-weighted mean). Here the mean would be 3.6 while the SCOP is 3.428."
+    },
+    {
+      "id": "kinematics1d-vertical-throw-time",
+      "warning": "The second root $t = -0.2857\\,\\mathrm{s}$ lies **before** the release instant and is discarded; reporting it is the classic error in this question type."
+    },
+    {
+      "id": "kinematics1d-measure-g",
+      "warning": "The measured time agrees with the vacuum prediction to within 0.0561 % (1.61 s measured against 1.609 s predicted) \u2014 the fall is consistent with vacuum free fall at the reference value of g."
+    },
+    {
+      "id": "magnetic-force-on-charge",
+      "warning": "The magnetic power is exactly 0 W: the field cannot speed the particle up or slow it down. At $\\theta = 90^\\circ$ the force is at its maximum for this speed and field. The acceleration is about 3.585e"
+    },
+    {
+      "id": "cyclotron-orbit",
+      "warning": "Dimensional checks: $[m v/(|q|B)] = \\mathrm{m}$ and $[m/(|q|B)] = \\mathrm{s}$. At $\\theta = 90^\\circ$ the whole speed produces the circle, which gives the maximum radius for this speed."
+    },
+    {
+      "id": "force-on-current-wire",
+      "warning": "Dimensional check: $[\\mathrm{A}]\\cdot[\\mathrm{m}]\\cdot[\\mathrm{kg/(C\\,s)}] = \\mathrm{kg\\,m/s^2} = \\mathrm{N}$. Limiting cases: $l = 0$, $B = 0$, $I = 0$ or $\\theta = 0^\\circ$ all give $F = 0$."
+    },
+    {
+      "id": "loop-torque-and-energy",
+      "warning": "Dimensional checks: $[\\mathrm{A}\\cdot\\mathrm{m^2}] = \\mathrm{A\\,m^2}$ for $\\mu$; $[\\mathrm{A\\,m^2}]\\cdot[\\mathrm{kg/(C\\,s)}] = \\mathrm{kg\\,m^2/s^2} = \\mathrm{N\\,m} = \\mathrm{J}$ for both $\\tau$ and $U"
+    },
+    {
+      "id": "velocity-selector-and-hall",
+      "warning": "Dimensional checks: $[\\mathrm{V/m}]/[\\mathrm{T}] = \\mathrm{m/s}$ and $[\\mathrm{A}]\\cdot[\\mathrm{T}]/([\\mathrm{m^{-3}}]\\cdot[\\mathrm{C}]\\cdot[\\mathrm{m}]) = \\mathrm{V}$."
+    },
+    {
+      "id": "potential-energy-gravity-speed",
+      "warning": "The body reaches a maximum height of $y_{\\max} = 5.097\\ \\mathrm{m}$; it cannot go higher. With $g = 9.81 m/s\u00b2 (the course slides use 9.82 m/s\u00b2)."
+    },
+    {
+      "id": "potential-energy-spring-compression",
+      "warning": "Both algebraic roots were computed; only the physical one ($d_{+} = 0.1161 m) is a valid compression. Value of $g$ used: 9.81 m/s\u00b2."
+    },
+    {
+      "id": "potential-energy-smooth-then-rough",
+      "warning": "The stopping distance $\\Delta s = H/\\mu_k$ does **not** depend on the mass or on $g$ \u2014 only on the height and the friction coefficient. Value of $g$ used: 9.81 m/s\u00b2."
+    },
+    {
+      "id": "potential-energy-two-blocks-spring",
+      "warning": "Momentum alone cannot give the speeds (it only fixes the ratio); energy alone cannot either (it only fixes the magnitudes). Both conservation laws are needed, which is why this is a two-line problem a"
+    },
+    {
+      "id": "current-loop-axis-field",
+      "warning": "The probe sits essentially at the centre of the loop; the axial formula is exact there, but remember that the field of a real loop is uniform only over a very small region near the centre."
+    },
+    {
+      "id": "flywheel-critical-speed",
+      "warning": "The other root $\\omega=-\\omega_{\\max}$ is discarded: the wheel must spin in the positive sense."
+    },
+    {
+      "id": "uncertainties-mean-sdom",
+      "warning": "Dimensional check: $\\bar{x}$, $\\sigma$ and $\\delta\\bar{x}$ all carry the unit of the measured quantity. Limiting check: the trial scatter $\\sigma = 0.0611$ m/s\u00b2 is 2.45 times the uncertainty of the me"
+    },
+    {
+      "id": "uncertainties-propagate-two",
+      "warning": "Dimensional check: $\\delta z$ carries the unit of $z$ in every mode (cm\u00b2). Limiting check: $\\delta x = 0$ gives $\\delta z = c_y$ and $\\delta y = 0$ gives $\\delta z = c_x$, in both dependence modes. Cr"
+    },
+    {
+      "id": "uncertainties-propagate-range",
+      "warning": "Dimensional check: $\\partial R/\\partial\\theta$ carries m per radian and $\\delta\\theta$ is in radians, so the product is a length. Limiting check: at $\\theta = 45^\\circ$ the range is maximal and $\\cos "
+    },
+    {
+      "id": "uncertainties-standard-score",
+      "warning": "Dimensional check: $z$ is dimensionless, being a ratio of two quantities with the same unit. Limiting check: as $\\delta x \\to 0$ with $x \\ne \\mu$, $|z| \\to \\infty$ and the test becomes hypersensitive "
+    },
+    {
+      "id": "uncertainties-round-report",
+      "warning": "Dimensional check: both numbers keep the unit of $x$. Limiting check: $\\delta x = 0$ returns the value alone. Cross-check: the rounded uncertainty must lie within a factor of about 2 of the raw one (0"
+    }
+  ],
+  "pagesDetail": [
+    {
+      "file": "project/web/topics/collisions/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/electric-charges-fields/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "surface-field",
+          "warning": "The field of an infinite sheet does not depend on the distance from it - only on the surface charge density."
+        },
+        {
+          "id": "pair-energy",
+          "warning": "The pair is <strong>bound</strong>: $U_1 &lt; 0$, so a charge released from rest at $r_1$ can never reach infinity (there is no escape speed). The Coulomb force also grows during the move - at $r_2 = "
+        },
+        {
+          "id": "uniform-field-motion",
+          "warning": "The particle <strong>does not reach</strong> the surface at 1 cm. It is accelerated away from the surface, so it curves off instead of hitting it."
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/electric-potential-currents/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/electromagnetic-induction/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "motional-emf-moving-rod",
+          "warning": "The magnetic force always opposes the motion (Lenz's law): the mechanical power you supply is converted into Joule heat in R. In an open circuit (R \u2192 \u221e) the emf is unchanged but the current and the fo"
+        },
+        {
+          "id": "lenz-braking-terminal-speed",
+          "warning": "The braking force is finite and proportional to the speed, so the body settles at a terminal speed instead of stopping. With R \u2192 \u221e (a plastic tube) the force vanishes and the body free-falls. Lecture "
+        },
+        {
+          "id": "generator-emf-and-torque",
+          "warning": "The torque always opposes the rotation (Lenz's law), so the drive must supply the power: the mean electrical power equals the mean mechanical power \u03c4\u0304\u00b7\u03c9 = 4.756 W. The torque follows sin\u00b2, so it never"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/energy-conservation/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "energy-spring-compression",
+          "warning": "With $h=0$ the weight is released just touching the spring and the answer becomes $d=2mg/k$ \u2014 check this limit."
+        },
+        {
+          "id": "energy-friction-stop-distance",
+          "warning": "Halving $\\mu_k$ doubles the stopping distance, because friction removes fewer joules **per metre** of path. This is the structure of the May 2023 exam question about the glass sliding across the count"
+        },
+        {
+          "id": "energy-pendulum-nail-depth",
+          "warning": "A string cannot push: if the required tension would be negative the string goes slack and the bob follows a parabola. The marginal condition above is exactly what enforces $T\\ge0$."
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/equations-of-motion/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "oscillator-period-frequency",
+          "warning": "The oscillator modelled here is horizontal, so gravity does not enter the motion at all. If the same spring were mounted vertically, the mass would hang at the static sag $mg/k$ and oscillate about <e"
+        },
+        {
+          "id": "euler-vs-euler-cromer",
+          "warning": "Euler\u2019s amplitude grew by 64.3 % over the run. That is not physics: the per-step energy increment $\\Delta E=\\tfrac12(ma_i^2+kv_i^2)\\Delta t^2$ is a sum of squares, so plain Euler can only add energy."
+        },
+        {
+          "id": "linear-drag-terminal-velocity",
+          "warning": "Course cross-check: with the notebook\u2019s own parameters ($m=0.200\\ \\mathrm{kg}$, $k=0.3\\ \\mathrm{kg/s}$, $g=9.82$, $x_0=2.0$, $v_0=10.0$) this calculator gives $x_{\\mathrm{peak}}=4.6198\\ \\mathrm m$ at "
+        },
+        {
+          "id": "quadratic-drag-projectile-range",
+          "warning": "Note on the course\u2019s solution notebook: it writes the vertical equation as $\\dot v_y=-g-\\frac12\\rho A c\\,vv_x/m$, using $v_x$ where $v_y$ belongs. The drag force is anti-parallel to the velocity <em>v"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/forces/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/generators-motors/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "motional-emf-conductor",
+          "warning": "Sign convention: with **B into the page** and the bar moving **right**, the top end of the bar sits at the higher potential, so the emf is positive upward in the bar. This calculator returns magnitude"
+        },
+        {
+          "id": "rail-bench-power-balance",
+          "warning": "The energy balance is an algebraic identity, not a coincidence: it holds because $F = I\\ell B$ and $\\varepsilon = B\\ell v$ contain the same $B$ and $\\ell$. If the residual is not zero, a sign or a uni"
+        },
+        {
+          "id": "rotating-coil-generator",
+          "warning": "The emf is a **sine**, not a cosine: it is zero at the flux maximum and maximum where the flux crosses zero. The reaction torque is a $\\sin^{2}$, so it never changes sign \u2014 it always brakes."
+        },
+        {
+          "id": "induced-electric-field",
+          "warning": "Direction: with $dB/dt > 0$ (a field out of the page growing) the induced current circulates **clockwise**; with $dB/dt < 0$ it is **anticlockwise**. The field is tangential, so it does no work on a c"
+        },
+        {
+          "id": "dc-motor-back-emf",
+          "warning": "At standstill the current is $V/R$ and **all** the power is heat in the winding: that is why a stalled drill burns out. As the motor reaches speed the back emf rises, the current falls, and the motor "
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/gravitation/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "gravitation-force-between-masses",
+          "warning": "Because $m_2 \\ll m_1$, the heavy body barely accelerates ($a_1 = 3.325e-05\\ \\mathrm{m/s^2}$) while the light body accelerates at $a_2 = 0.0027\\ \\mathrm{m/s^2}$. Both feel the **same** force $F$; the a"
+        },
+        {
+          "id": "gravitation-circular-orbit",
+          "warning": "Higher orbit, lower speed: at an altitude of 400 km the orbit moves at 7.669 km/s, less than the 7.906 km/s needed for a grazing surface orbit \u2014 but it takes 92.44 min to go round, because the circumf"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/harmonic-motion/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "physical-pendulum-period",
+          "warning": "<p>I = 1.4167 kg m^2 is larger than m\u00b7d\u00b2 = 1.125 kg m^2. This is perfectly normal: the parallel-axis theorem gives I = I_cm + m\u00b7d\u00b2, so I \u2212 m\u00b7d\u00b2 = I_cm = 0.2917 kg m^2 > 0, i.e. the mass is distributed"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/heat-pumps/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "heat-pump-scop-season",
+          "warning": "The arithmetic mean of the COPs is NOT the SCOP: SCOP is a ratio of sums (equivalently an electricity-weighted mean). Here the mean would be 3.6 while the SCOP is 3.428."
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/kinematics-1d/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "kinematics1d-vertical-throw-time",
+          "warning": "The second root $t = -0.2857\\,\\mathrm{s}$ lies **before** the release instant and is discarded; reporting it is the classic error in this question type."
+        },
+        {
+          "id": "kinematics1d-measure-g",
+          "warning": "The measured time agrees with the vacuum prediction to within 0.0561 % (1.61 s measured against 1.609 s predicted) \u2014 the fall is consistent with vacuum free fall at the reference value of g."
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/kinematics-2d/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/magnetic-fields-forces/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "magnetic-force-on-charge",
+          "warning": "The magnetic power is exactly 0 W: the field cannot speed the particle up or slow it down. At $\\theta = 90^\\circ$ the force is at its maximum for this speed and field. The acceleration is about 3.585e"
+        },
+        {
+          "id": "cyclotron-orbit",
+          "warning": "Dimensional checks: $[m v/(|q|B)] = \\mathrm{m}$ and $[m/(|q|B)] = \\mathrm{s}$. At $\\theta = 90^\\circ$ the whole speed produces the circle, which gives the maximum radius for this speed."
+        },
+        {
+          "id": "force-on-current-wire",
+          "warning": "Dimensional check: $[\\mathrm{A}]\\cdot[\\mathrm{m}]\\cdot[\\mathrm{kg/(C\\,s)}] = \\mathrm{kg\\,m/s^2} = \\mathrm{N}$. Limiting cases: $l = 0$, $B = 0$, $I = 0$ or $\\theta = 0^\\circ$ all give $F = 0$."
+        },
+        {
+          "id": "loop-torque-and-energy",
+          "warning": "Dimensional checks: $[\\mathrm{A}\\cdot\\mathrm{m^2}] = \\mathrm{A\\,m^2}$ for $\\mu$; $[\\mathrm{A\\,m^2}]\\cdot[\\mathrm{kg/(C\\,s)}] = \\mathrm{kg\\,m^2/s^2} = \\mathrm{N\\,m} = \\mathrm{J}$ for both $\\tau$ and $U"
+        },
+        {
+          "id": "velocity-selector-and-hall",
+          "warning": "Dimensional checks: $[\\mathrm{V/m}]/[\\mathrm{T}] = \\mathrm{m/s}$ and $[\\mathrm{A}]\\cdot[\\mathrm{T}]/([\\mathrm{m^{-3}}]\\cdot[\\mathrm{C}]\\cdot[\\mathrm{m}]) = \\mathrm{V}$."
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/potential-energy/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "potential-energy-gravity-speed",
+          "warning": "The body reaches a maximum height of $y_{\\max} = 5.097\\ \\mathrm{m}$; it cannot go higher. With $g = 9.81 m/s\u00b2 (the course slides use 9.82 m/s\u00b2)."
+        },
+        {
+          "id": "potential-energy-spring-compression",
+          "warning": "Both algebraic roots were computed; only the physical one ($d_{+} = 0.1161 m) is a valid compression. Value of $g$ used: 9.81 m/s\u00b2."
+        },
+        {
+          "id": "potential-energy-smooth-then-rough",
+          "warning": "The stopping distance $\\Delta s = H/\\mu_k$ does **not** depend on the mass or on $g$ \u2014 only on the height and the friction coefficient. Value of $g$ used: 9.81 m/s\u00b2."
+        },
+        {
+          "id": "potential-energy-two-blocks-spring",
+          "warning": "Momentum alone cannot give the speeds (it only fixes the ratio); energy alone cannot either (it only fixes the magnitudes). Both conservation laws are needed, which is why this is a two-line problem a"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/rotation/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/sources-magnetic-field/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "current-loop-axis-field",
+          "warning": "The probe sits essentially at the centre of the loop; the axial formula is exact there, but remember that the field of a real loop is uniform only over a very small region near the centre."
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/sustainability-flywheels/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "flywheel-critical-speed",
+          "warning": "The other root $\\omega=-\\omega_{\\max}$ is discarded: the wheel must spin in the positive sense."
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/thermodynamics/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/uncertainties/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [
+        {
+          "id": "uncertainties-mean-sdom",
+          "warning": "Dimensional check: $\\bar{x}$, $\\sigma$ and $\\delta\\bar{x}$ all carry the unit of the measured quantity. Limiting check: the trial scatter $\\sigma = 0.0611$ m/s\u00b2 is 2.45 times the uncertainty of the me"
+        },
+        {
+          "id": "uncertainties-propagate-two",
+          "warning": "Dimensional check: $\\delta z$ carries the unit of $z$ in every mode (cm\u00b2). Limiting check: $\\delta x = 0$ gives $\\delta z = c_y$ and $\\delta y = 0$ gives $\\delta z = c_x$, in both dependence modes. Cr"
+        },
+        {
+          "id": "uncertainties-propagate-range",
+          "warning": "Dimensional check: $\\partial R/\\partial\\theta$ carries m per radian and $\\delta\\theta$ is in radians, so the product is a length. Limiting check: at $\\theta = 45^\\circ$ the range is maximal and $\\cos "
+        },
+        {
+          "id": "uncertainties-standard-score",
+          "warning": "Dimensional check: $z$ is dimensionless, being a ratio of two quantities with the same unit. Limiting check: as $\\delta x \\to 0$ with $x \\ne \\mu$, $|z| \\to \\infty$ and the test becomes hypersensitive "
+        },
+        {
+          "id": "uncertainties-round-report",
+          "warning": "Dimensional check: both numbers keep the unit of $x$. Limiting check: $\\delta x = 0$ returns the value alone. Cross-check: the rounded uncertainty must lie within a factor of about 2 of the raw one (0"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "file": "project/web/topics/work-and-energy/index.html",
+      "calculators": 5,
+      "bad": [],
+      "warned": [],
+      "ok": true
+    }
+  ]
+}

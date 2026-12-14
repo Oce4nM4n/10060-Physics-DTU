@@ -1,0 +1,143 @@
+{
+ "topics": 21,
+ "exercises": 525,
+ "missingTotal": 0,
+ "unknownTotal": 0,
+ "perTopic": {
+  "collisions": {
+   "expected": 21,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "electric-charges-fields": {
+   "expected": 31,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "electric-potential-currents": {
+   "expected": 21,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "electromagnetic-induction": {
+   "expected": 19,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "energy-conservation": {
+   "expected": 24,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "equations-of-motion": {
+   "expected": 21,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "forces": {
+   "expected": 15,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "generators-motors": {
+   "expected": 32,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "gravitation": {
+   "expected": 22,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "harmonic-motion": {
+   "expected": 21,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "heat-pumps": {
+   "expected": 25,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "kinematics-1d": {
+   "expected": 25,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": [
+    "EX-2024-Q1"
+   ]
+  },
+  "kinematics-2d": {
+   "expected": 22,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "magnetic-fields-forces": {
+   "expected": 42,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "potential-energy": {
+   "expected": 25,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "rotation": {
+   "expected": 13,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "sources-magnetic-field": {
+   "expected": 35,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "sustainability-flywheels": {
+   "expected": 8,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "thermodynamics": {
+   "expected": 51,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "uncertainties": {
+   "expected": 20,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  },
+  "work-and-energy": {
+   "expected": 32,
+   "missing": [],
+   "unknownOnPage": [],
+   "crossListed": []
+  }
+ },
+ "problems": [],
+ "warnings": [],
+ "notes": [
+  "electric-charges-fields: the page shows 'EX-2512-Q16/17/18', which stands for 'EX-2512-Q16', 'EX-2512-Q17', 'EX-2512-Q18'",
+  "kinematics-1d: the page shows 'EX-2024-Q1', which is cross-listed from uncertainties"
+ ],
+ "ok": true
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "source": "Notebooks/Physics_Winter_Exam_2024-a-Carl_Johan.ipynb",
+    "copy": "project/notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.ipynb",
+    "bytes": 296817
+  },
+  {
+    "source": "Notebooks/exam.ipynb",
+    "copy": "project/notebooks/Course Originals/exam.ipynb",
+    "bytes": 1666
+  },
+  {
+    "source": "Notebooks/mynotebook.ipynb",
+    "copy": "project/notebooks/Course Originals/mynotebook.ipynb",
+    "bytes": 3308
+  },
+  {
+    "source": "Notebooks/new.ipynb",
+    "copy": "project/notebooks/Course Originals/new.ipynb",
+    "bytes": 2507
+  },
+  {
+    "source": "Notebooks/physics_python_cheatsheet.ipynb",
+    "copy": "project/notebooks/Course Originals/physics_python_cheatsheet.ipynb",
+    "bytes": 40594
+  },
+  {
+    "source": "Notebooks/physics_toolkit_kinematics_forces_uncertainty.ipynb",
+    "copy": "project/notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.ipynb",
+    "bytes": 25713
+  },
+  {
+    "source": "Unfilled Notebooks/Data analysis notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Data-analysis-notebook.ipynb",
+    "bytes": 526360
+  },
+  {
+    "source": "Unfilled Notebooks/Experiments notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Experiments-notebook.ipynb",
+    "bytes": 40210
+  },
+  {
+    "source": "Unfilled Notebooks/Graphs notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Graphs-notebook.ipynb",
+    "bytes": 1119233
+  },
+  {
+    "source": "Unfilled Notebooks/Gravitation notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Gravitation-notebook.ipynb",
+    "bytes": 10469098
+  },
+  {
+    "source": "Unfilled Notebooks/Kinematics 2D notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Kinematics-2D-notebook.ipynb",
+    "bytes": 53937
+  },
+  {
+    "source": "Unfilled Notebooks/Kinematics1D notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Kinematics1D-notebook.ipynb",
+    "bytes": 185777
+  },
+  {
+    "source": "Unfilled Notebooks/Newtons laws notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Newtons-laws-notebook.ipynb",
+    "bytes": 62919
+  },
+  {
+    "source": "Unfilled Notebooks/Numpy notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Numpy-notebook.ipynb",
+    "bytes": 107496
+  },
+  {
+    "source": "Unfilled Notebooks/Problems in uncertainty Solutions.ipynb",
+    "copy": "project/notebooks/Course Originals/Problems-in-uncertainty-Solutions.ipynb",
+    "bytes": 19336
+  },
+  {
+    "source": "Unfilled Notebooks/Problems in uncertainty.ipynb",
+    "copy": "project/notebooks/Course Originals/Problems-in-uncertainty.ipynb",
+    "bytes": 7357
+  },
+  {
+    "source": "Unfilled Notebooks/Simulation notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Simulation-notebook.ipynb",
+    "bytes": 1631881
+  },
+  {
+    "source": "Unfilled Notebooks/Uncertainties notebook.ipynb",
+    "copy": "project/notebooks/Course Originals/Uncertainties-notebook.ipynb",
+    "bytes": 163282
+  },
+  {
+    "source": "Unfilled Notebooks/Work and Energy.ipynb",
+    "copy": "project/notebooks/Course Originals/Work-and-Energy.ipynb",
+    "bytes": 306065
+  }
+]

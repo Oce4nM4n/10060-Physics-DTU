@@ -1,0 +1,154 @@
+{
+  "total": 21,
+  "ok": 21,
+  "problems": [],
+  "rows": [
+    {
+      "slug": "kinematics-1d",
+      "lines": 1556,
+      "display_equations": 102,
+      "id_fields": 2,
+      "status": "ok"
+    },
+    {
+      "slug": "kinematics-2d",
+      "lines": 1211,
+      "display_equations": 47,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "uncertainties",
+      "lines": 1464,
+      "display_equations": 67,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "forces",
+      "lines": 1738,
+      "display_equations": 132,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "equations-of-motion",
+      "lines": 2250,
+      "display_equations": 21,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "work-and-energy",
+      "lines": 1051,
+      "display_equations": 13,
+      "id_fields": 3,
+      "status": "ok"
+    },
+    {
+      "slug": "potential-energy",
+      "lines": 2192,
+      "display_equations": 95,
+      "id_fields": 2,
+      "status": "ok"
+    },
+    {
+      "slug": "energy-conservation",
+      "lines": 1230,
+      "display_equations": 71,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "collisions",
+      "lines": 1013,
+      "display_equations": 26,
+      "id_fields": 2,
+      "status": "ok"
+    },
+    {
+      "slug": "rotation",
+      "lines": 1370,
+      "display_equations": 29,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "harmonic-motion",
+      "lines": 1210,
+      "display_equations": 41,
+      "id_fields": 9,
+      "status": "ok"
+    },
+    {
+      "slug": "gravitation",
+      "lines": 1452,
+      "display_equations": 34,
+      "id_fields": 9,
+      "status": "ok"
+    },
+    {
+      "slug": "thermodynamics",
+      "lines": 1114,
+      "display_equations": 47,
+      "id_fields": 2,
+      "status": "ok"
+    },
+    {
+      "slug": "heat-pumps",
+      "lines": 1277,
+      "display_equations": 58,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "sustainability-flywheels",
+      "lines": 1348,
+      "display_equations": 63,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "electric-charges-fields",
+      "lines": 830,
+      "display_equations": 1,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "electric-potential-currents",
+      "lines": 701,
+      "display_equations": 0,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "magnetic-fields-forces",
+      "lines": 1486,
+      "display_equations": 33,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "sources-magnetic-field",
+      "lines": 1229,
+      "display_equations": 95,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "electromagnetic-induction",
+      "lines": 877,
+      "display_equations": 24,
+      "id_fields": 1,
+      "status": "ok"
+    },
+    {
+      "slug": "generators-motors",
+      "lines": 1732,
+      "display_equations": 15,
+      "id_fields": 1,
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "notebook": "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/generators-motors_exercises.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
+      "figuresCopied": 0,
+      "status": "PASS",
+      "seconds": 7.2,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/generators-motors_main.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/generators-motors_main.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/generators-motors_main.ipynb",
+      "figuresCopied": 0,
+      "status": "PASS",
+      "seconds": 11.6,
+      "errors": []
+    }
+  ]
+}

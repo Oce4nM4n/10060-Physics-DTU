@@ -1,0 +1,398 @@
+{
+  "kinematics-1d": {
+    "notebookDir": "Kinematics",
+    "title": "Kinematics in One Dimension",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "Slides/Lecture 1 - Copy.pdf",
+      "allSlides/10060_1D_kinematics_F2026_efter.pdf",
+      "allSlides/10060_F2026_Lecture1_Kinematik_1D_prior_lecture - Copy.pdf",
+      "Exercises and Solutions/Problems_in_chapter_3_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_3_solutions_Physics.pdf",
+      "Notebooks/FormulaBooklet.pdf",
+      "Formula Booklets/Unknown-4.pdf"
+    ],
+    "notebooks": [
+      "content/Kinematics_1d/Kinematics1D notebook.ipynb",
+      "content/Kinematics_1d/Numpy notebook.ipynb",
+      "Unfilled Notebooks/Kinematics1D notebook.ipynb"
+    ]
+  },
+  "kinematics-2d": {
+    "notebookDir": "Kinematics",
+    "title": "Kinematics in Two Dimensions",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "Slides/Lecture_Kinematics 2D - Copy.pdf",
+      "allSlides/10060 2D kinematics_F2026_efter.pdf",
+      "allSlides/10060_F2026_Lecture2_Kinematik_2D_with_notes.pdf",
+      "allSlides/Lectures2_Kinematics2D_Wednesday - Copy.pdf",
+      "Exercises and Solutions/Problems_in_chapter_4_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_4_solutions_Physics.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": [
+      "content/Kinematics_2d/Kinematics 2D notebook.ipynb",
+      "Unfilled Notebooks/Kinematics 2D notebook.ipynb"
+    ]
+  },
+  "uncertainties": {
+    "notebookDir": "Uncertainties",
+    "title": "Uncertainties and Experimental Method",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "Slides/Lecture3_experiment 1 - Copy.pdf",
+      "Slides/Lecture 4_Experiments_after.pdf",
+      "allSlides/Lecture 3 - Usikkerhed - with notes - Copy (1).pdf",
+      "allSlides/Lecture 4 - Experiments - with Notes - Copy.pdf",
+      "allSlides/10060 Usikkerheder_F2026_efter.pdf",
+      "allSlides/10060 PG Lecture 4 (Natural scales) Efter.pdf",
+      "springContent/Physics (PF) video data analysis - Copy.pdf",
+      "springContent/Physics (PF) video experiments - Copy.pdf",
+      "springContent/Physics (PF) video units and dimensions - Copy.pdf"
+    ],
+    "notebooks": [
+      "content/Uncertainities/Uncertainties notebook.ipynb",
+      "content/Uncertainities/Problems in uncertainty.ipynb",
+      "content/Uncertainities/Problems in uncertainty Solutions.ipynb",
+      "content/Experiments2/Experiments notebook.ipynb",
+      "content/Experiments2/Graphs notebook.ipynb",
+      "content/Experiments2/Data analysis notebook.ipynb",
+      "content/Experiments2/Problems in experiments.ipynb",
+      "content/Experiments2/Problems in experiments Solutions.ipynb",
+      "Unfilled Notebooks/Data analysis notebook.ipynb",
+      "Unfilled Notebooks/Experiments notebook.ipynb",
+      "Unfilled Notebooks/Graphs notebook.ipynb",
+      "Unfilled Notebooks/Uncertainties notebook.ipynb",
+      "Unfilled Notebooks/Problems in uncertainty.ipynb",
+      "Unfilled Notebooks/Problems in uncertainty Solutions.ipynb",
+      "Exercises and Solutions/Problems in uncertainty.ipynb"
+    ]
+  },
+  "forces": {
+    "notebookDir": "Forces",
+    "title": "Forces and Newton's Laws",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "Slides/Lecture  5_Forces 1_after.pdf",
+      "Slides/Lecture6_Force2_After.pdf",
+      "allSlides/Lecture 6 - Forces 2 - with notes.pdf",
+      "allSlides/Forelæsning 6 - Anvendelse af Newtons love.pdf",
+      "allSlides/Application of Newtons laws_after.pdf",
+      "allSlides/10060_Newtons love_F2026_efter.pdf",
+      "Exercises and Solutions/Problems_in_chapter_5_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_5_solutions_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_6_Physics - Copy.pdf",
+      "Exercises and Solutions/Problems_in_chapter_6_solutions_Physics.pdf",
+      "Formula Booklets/Unknown-5.pdf",
+      "Formula Booklets/Unknown-6.pdf"
+    ],
+    "notebooks": [
+      "content/Forces/Newtons laws notebook.ipynb",
+      "Unfilled Notebooks/Newtons laws notebook.ipynb",
+      "Notebooks/physics_toolkit_kinematics_forces_uncertainty.ipynb"
+    ]
+  },
+  "equations-of-motion": {
+    "notebookDir": "Equations of Motion",
+    "title": "Equations of Motion and Numerical Simulation",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "Slides/Lecture7_Eq of Motion_after.pdf",
+      "Slides/Thermo2 - Kinematic derivation.pdf",
+      "allSlides/Lecture 7 - Equations of Motion -with notes.pdf",
+      "allSlides/10060_Numerisk simulering_F2026_efter.pdf"
+    ],
+    "notebooks": [
+      "content/SimulatingMotion/Simulation notebook.ipynb",
+      "content/SimulatingMotion/Simulation Problems.ipynb",
+      "content/SimulatingMotion/Simulation Problems Solutions.ipynb",
+      "Unfilled Notebooks/Simulation notebook.ipynb",
+      "Exercises and Solutions/Simulation notebook.ipynb"
+    ]
+  },
+  "work-and-energy": {
+    "notebookDir": "Work and Energy",
+    "title": "Work, Energy and Power",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "content/Work_and_Energy/Lecture.pdf",
+      "allSlides/Lecture 8 - Work and Energy - with notes - Copy.pdf",
+      "allSlides/Forelæsning 8 - Arbejde og kinetisk energi.pdf",
+      "allSlides/10060_Arbejde og Energi_Lecture 8_2_efter.pdf",
+      "content/Work_and_Energy/Problems_in_chapter_7_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_7_solutions_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_7_answers_Physics.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": [
+      "content/Work_and_Energy/Work and Energy.ipynb",
+      "Unfilled Notebooks/Work and Energy.ipynb"
+    ]
+  },
+  "potential-energy": {
+    "notebookDir": "Work and Energy",
+    "title": "Potential Energy and Conservative Forces",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "allSlides/Efter_10060_PotentielEnergi_F2026_2.pdf",
+      "allSlides/Lecture 9 -  energibevarelse - Copy.pdf",
+      "content/Energy_consv/Energy Conservation - Copy.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": [
+      "content/Work_and_Energy/Work and Energy.ipynb"
+    ]
+  },
+  "energy-conservation": {
+    "notebookDir": "Energy Conservation",
+    "title": "Energy Conservation",
+    "priority": "MEDIUM",
+    "block": "Mechanics",
+    "sources": [
+      "content/Energy_consv/Energy Conservation - Copy.pdf",
+      "allSlides/Lecture 9 -  energibevarelse - Copy.pdf",
+      "allSlides/10060_F2024_Lecture13_Sustainability - with notes.pdf",
+      "Exercises and Solutions/Problems_in_chapter_8_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_8_solutions_Physics.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "collisions": {
+    "notebookDir": "Collisions",
+    "title": "Collisions and Momentum",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "content/Collisions/Collisions and Momentum - Copy.pdf",
+      "allSlides/Lecture 10 - Impacts and Conservation of Momentum - with notes - Copy.pdf",
+      "allSlides/Forelæsning 10 - Impuls og impulsbevarelse - Copy.pdf",
+      "allSlides/Efter_10060_Impuls_F10.pdf",
+      "Exercises and Solutions/Problems_in_chapter_9_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_9_solution_Physics.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "rotation": {
+    "notebookDir": "Rotation",
+    "title": "Rotation, Torque and Angular Momentum",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "content/Rotation/Lecture on Rotation - Copy.pdf",
+      "content/Rotation/Lecture on Dynamics of Rotation - Copy.pdf",
+      "allSlides/Lecture 11- Rotation 1 - with notes2026.pdf",
+      "allSlides/Lecture 12 - Rotation 2 - with notes - Copy.pdf",
+      "allSlides/Forelæsning 11 Rotation og inertimomenter - Copy.pdf",
+      "allSlides/Forelæsning 12 Rotation og inertimomenter 2 - Copy.pdf",
+      "allSlides/Efter_10060_Rotation1_F11.pdf",
+      "allSlides/Efter_Rotation2_10060_F12.pdf",
+      "Exercises and Solutions/Problems_in_chapter_10_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_10_solutions_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_11_Physics.pdf",
+      "Exercises and Solutions/Problems_in_chapter_11_solutions_Physics.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "harmonic-motion": {
+    "notebookDir": "Harmonic Motion",
+    "title": "Harmonic Motion and Oscillations",
+    "priority": "HIGH",
+    "block": "Mechanics",
+    "sources": [
+      "Slides/Lecture7_Eq of Motion_after.pdf",
+      "allSlides/Lecture 7 - Equations of Motion -with notes.pdf",
+      "Notebooks/FormulaBooklet.pdf",
+      "Formula Booklets/Unknown-7.pdf",
+      "Exercises and Solutions/Problems_in_chapter_8_Physics.pdf"
+    ],
+    "notebooks": [
+      "content/SimulatingMotion/Simulation notebook.ipynb"
+    ]
+  },
+  "gravitation": {
+    "notebookDir": "Gravitation",
+    "title": "Gravitation",
+    "priority": "MEDIUM",
+    "block": "Mechanics",
+    "sources": [
+      "Slides/Lecture6_Gravity_10060 - Copy.pdf",
+      "allSlides/E26__06__gravitation__10060__alec.pdf",
+      "allSlides/noter-06-gravitation - Copy.html",
+      "allSlides/dex6_tyngdefeltet - Copy.html"
+    ],
+    "notebooks": [
+      "Unfilled Notebooks/Gravitation notebook.ipynb",
+      "Exercises and Solutions/Problems in Gravitation.ipynb",
+      "Exercises and Solutions/Solutions in Gravitation.ipynb"
+    ]
+  },
+  "thermodynamics": {
+    "notebookDir": "Thermodynamics",
+    "title": "Thermodynamics",
+    "priority": "HIGH",
+    "block": "Thermal physics",
+    "sources": [
+      "Slides/Lecture2_Thermo_10060 final.pdf",
+      "Slides/Lecture3_Thermo_10060_After.pdf",
+      "Slides/Lecture4_Thermo_10060_final.pdf",
+      "Slides/Thermodynamics 1.pdf",
+      "allSlides/E26__01__temperatur_og_varme__10060__alec.pdf",
+      "allSlides/E26__02__kinetisk_gasteori__10060__alec.pdf",
+      "allSlides/E26__03__termodynamikkens_første_hovedsætning__10060__alec.pdf",
+      "allSlides/E26__04__termodynamikkens_anden_hovedsætning__10060__alec.pdf",
+      "allSlides/noter-01-temperatur-og-varme - Copy.html",
+      "allSlides/noter-02-kinetisk-gasteori - Copy.html",
+      "allSlides/noter-03-foerste-hovedsaetning - Copy (1).html",
+      "allSlides/noter-04-anden-hovedsaetning - Copy.html",
+      "Exercises and Solutions/Thermodynamics 1 Problems.pdf",
+      "Exercises and Solutions/Thermodynamics 1 Solutions.pdf",
+      "Exercises and Solutions/Thermodynamics 2 Problems.pdf",
+      "Exercises and Solutions/Thermodynamics 2 Solutions.pdf",
+      "Exercises and Solutions/Thermodynamics 3 Problems.pdf",
+      "Exercises and Solutions/Thermodynamics 3 Solutions.pdf",
+      "Exercises and Solutions/Thermodynamics 4 Problems.pdf",
+      "Exercises and Solutions/Thermodynamics 4 Solutions - Copy.pdf"
+    ],
+    "notebooks": []
+  },
+  "heat-pumps": {
+    "notebookDir": "Thermodynamics",
+    "title": "Heat Pumps and Refrigerators",
+    "priority": "HIGH",
+    "block": "Thermal physics",
+    "sources": [
+      "allSlides/noter-05-varmepumper.html",
+      "Slides/Lecture5_Thermo_Sustainable Theme.pdf",
+      "allSlides/E26__13__repetition__10060__alec.pdf",
+      "Exercises and Solutions/Problems_Lecture5_heatpump.pdf",
+      "Exercises and Solutions/Problems_Lecture5.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "sustainability-flywheels": {
+    "notebookDir": "Sustainability",
+    "title": "Sustainability and Flywheel Energy Storage",
+    "priority": "MEDIUM",
+    "block": "Thermal physics",
+    "sources": [
+      "Slides/flywheels.pdf",
+      "content/Sustainability/flywheels.pdf",
+      "allSlides/Før_10060_Flywheel_F13.pdf",
+      "allSlides/Efter_10060_Flywheel_F13.pdf",
+      "allSlides/10060_F2024_Lecture13_Sustainability - with notes.pdf",
+      "allSlides/Forelæsning 13 Energitema 1 - Copy (1).pdf",
+      "Exercises and Solutions/Theme Day 1 problems.pdf"
+    ],
+    "notebooks": [
+      "content/Sustainability/flywheels.ipynb"
+    ]
+  },
+  "electric-charges-fields": {
+    "notebookDir": "Electromagnetism",
+    "title": "Electric Charges and Fields",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "Slides/E26__07__electric_charge_fields__10060__alec.pdf",
+      "allSlides/E26__07__elektriske_ladninger_felter__10060__alec.pdf",
+      "allSlides/noter-07-ladning-og-felt.html",
+      "allSlides/dex-01a-det-ukendte-stof.html",
+      "allSlides/dex-01b-koelekassen.html",
+      "Exercises and Solutions/Exercises-EM-week1.pdf",
+      "Exercises and Solutions/Exercises-EM-week1-solutions.pdf",
+      "Exercises and Solutions/Exercises-EM-week2.pdf",
+      "Exercises and Solutions/Exercises-EM-week2-solutions.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "electric-potential-currents": {
+    "notebookDir": "Electromagnetism",
+    "title": "Electric Potential and Currents",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "Slides/Lecture 8 Electric potential and Currents.pdf",
+      "allSlides/E26__08__potential_strøm_modstand__10060__alec.pdf",
+      "allSlides/noter-08-potential-stroem-og-resistans.html",
+      "Exercises and Solutions/Exercises-EM-week2.pdf",
+      "Exercises and Solutions/Exercises-EM-week2-solutions.pdf",
+      "Exercises and Solutions/Exercises-EM-week3.pdf",
+      "Exercises and Solutions/Exercises-EM-week3-solutions.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "magnetic-fields-forces": {
+    "notebookDir": "Electromagnetism",
+    "title": "Magnetic Fields and Forces",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "Slides/Lecture 9 Magnetic fields and forces.pdf",
+      "allSlides/E26__09__magnetiske_kræfter_og_felter__10060__alec.pdf",
+      "allSlides/noter-09-magnetiske-kraefter-og-felter.html",
+      "allSlides/dex9_hvorfor_loefter_spolen_ikke.html",
+      "Exercises and Solutions/Exercises-EM-week3.pdf",
+      "Exercises and Solutions/Exercises-EM-week3-solutions.pdf",
+      "Exercises and Solutions/Exercises-EM-week4.pdf",
+      "Exercises and Solutions/Exercises-EM-week4-solutions.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "sources-magnetic-field": {
+    "notebookDir": "Electromagnetism",
+    "title": "Sources of Magnetic Fields",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "Slides/E26__10__magnetic_fields_from_electric_currents__10060__alec.pdf",
+      "Slides/Lecture 11 Sources of Magnetic Fields.pdf",
+      "allSlides/E26__10__magnetfeler_fra_elektriske_strømme__10060__alec.pdf",
+      "allSlides/noter-10-magnetfeltet-fra-en-stroem-v2.html",
+      "Exercises and Solutions/Exercises-EM-week5.pdf",
+      "Exercises and Solutions/Exercises-EM-week5-solutions.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "electromagnetic-induction": {
+    "notebookDir": "Electromagnetism",
+    "title": "Electromagnetic Induction",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "Slides/Lecture 12 Electromagnetic induction.pdf",
+      "allSlides/E26__11__elektromagneter_og_induktion__10060__alec.pdf",
+      "Exercises and Solutions/Exercises-EM-week6.pdf",
+      "Exercises and Solutions/Exercises-EM-week6-w-solutions.pdf",
+      "Notebooks/FormulaBooklet.pdf"
+    ],
+    "notebooks": []
+  },
+  "generators-motors": {
+    "notebookDir": "Electromagnetism",
+    "title": "Generators and Electric Motors",
+    "priority": "HIGH",
+    "block": "Electromagnetism",
+    "sources": [
+      "allSlides/E26__12__generatorer_og_elektromotorer__10060__sbko.pdf",
+      "allSlides/noter-12-generatorer-og-elektromotorer-v10.html",
+      "allSlides/dex12t_minigolf_turnering.html"
+    ],
+    "notebooks": []
+  }
+}

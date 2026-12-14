@@ -1,0 +1,31 @@
+{
+  "tool": "project/tools/runtime_check.js",
+  "page": "project/web/_qa/runtime_audit.html",
+  "method": "every topic page is loaded in a same-origin iframe, its calculators are solved on their defaults and on an out-of-range input, its simulation controls are perturbed, its canvases are sampled for painted pixels, its KaTeX is counted and its exercise ids are counted",
+  "pages": 21,
+  "clean": 21,
+  "problems": 0,
+  "detail": [
+    { "slug": "kinematics-1d", "problems": [] },
+    { "slug": "kinematics-2d", "problems": [] },
+    { "slug": "uncertainties", "problems": [] },
+    { "slug": "forces", "problems": [] },
+    { "slug": "equations-of-motion", "problems": [] },
+    { "slug": "work-and-energy", "problems": [] },
+    { "slug": "potential-energy", "problems": [] },
+    { "slug": "energy-conservation", "problems": [] },
+    { "slug": "collisions", "problems": [] },
+    { "slug": "rotation", "problems": [] },
+    { "slug": "harmonic-motion", "problems": [] },
+    { "slug": "gravitation", "problems": [] },
+    { "slug": "thermodynamics", "problems": [] },
+    { "slug": "heat-pumps", "problems": [] },
+    { "slug": "sustainability-flywheels", "problems": [] },
+    { "slug": "electric-charges-fields", "problems": [] },
+    { "slug": "electric-potential-currents", "problems": [] },
+    { "slug": "magnetic-fields-forces", "problems": [] },
+    { "slug": "sources-magnetic-field", "problems": [] },
+    { "slug": "electromagnetic-induction", "problems": [] },
+    { "slug": "generators-motors", "problems": [] }
+  ]
+}

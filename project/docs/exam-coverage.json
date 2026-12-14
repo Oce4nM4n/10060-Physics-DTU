@@ -1,0 +1,1199 @@
+{
+  "papers": {
+    "201705": {
+      "name": "May 2017",
+      "kind": "graded exam",
+      "graded": true,
+      "total": 15,
+      "countedTotal": 15,
+      "perTopic": {
+        "rotation": 4,
+        "thermodynamics": 3,
+        "forces": 2,
+        "collisions": 2,
+        "kinematics-1d": 2,
+        "gravitation": 1,
+        "harmonic-motion": 1
+      },
+      "questions": [
+        {
+          "n": 1,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 2,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 3,
+          "slug": "gravitation"
+        },
+        {
+          "n": 4,
+          "slug": "forces"
+        },
+        {
+          "n": 5,
+          "slug": "forces"
+        },
+        {
+          "n": 6,
+          "slug": "collisions"
+        },
+        {
+          "n": 7,
+          "slug": "collisions"
+        },
+        {
+          "n": 8,
+          "slug": "rotation"
+        },
+        {
+          "n": 9,
+          "slug": "harmonic-motion"
+        },
+        {
+          "n": 10,
+          "slug": "rotation"
+        },
+        {
+          "n": 11,
+          "slug": "rotation"
+        },
+        {
+          "n": 12,
+          "slug": "rotation"
+        },
+        {
+          "n": 13,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 14,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 15,
+          "slug": "thermodynamics"
+        }
+      ]
+    },
+    "201708": {
+      "name": "August 2017",
+      "kind": "graded exam",
+      "graded": true,
+      "total": 15,
+      "countedTotal": 15,
+      "perTopic": {
+        "rotation": 3,
+        "thermodynamics": 3,
+        "forces": 2,
+        "collisions": 2,
+        "kinematics-1d": 2,
+        "heat-pumps": 1,
+        "kinematics-2d": 1,
+        "other": 1
+      },
+      "questions": [
+        {
+          "n": 1,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 2,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 3,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 4,
+          "slug": "forces"
+        },
+        {
+          "n": 5,
+          "slug": "other"
+        },
+        {
+          "n": 6,
+          "slug": "forces"
+        },
+        {
+          "n": 7,
+          "slug": "collisions"
+        },
+        {
+          "n": 8,
+          "slug": "collisions"
+        },
+        {
+          "n": 9,
+          "slug": "rotation"
+        },
+        {
+          "n": 10,
+          "slug": "rotation"
+        },
+        {
+          "n": 11,
+          "slug": "rotation"
+        },
+        {
+          "n": 12,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 13,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 14,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 15,
+          "slug": "heat-pumps"
+        }
+      ]
+    },
+    "201905": {
+      "name": "May 2019",
+      "kind": "graded exam",
+      "graded": true,
+      "total": 19,
+      "countedTotal": 19,
+      "perTopic": {
+        "kinematics-1d": 4,
+        "thermodynamics": 4,
+        "collisions": 3,
+        "rotation": 2,
+        "forces": 2,
+        "work-and-energy": 1,
+        "kinematics-2d": 1,
+        "energy-conservation": 1,
+        "other": 1
+      },
+      "questions": [
+        {
+          "n": 1,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 2,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 3,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 4,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 5,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 6,
+          "slug": "forces"
+        },
+        {
+          "n": 7,
+          "slug": "work-and-energy"
+        },
+        {
+          "n": 8,
+          "slug": "forces"
+        },
+        {
+          "n": 9,
+          "slug": "collisions"
+        },
+        {
+          "n": 10,
+          "slug": "energy-conservation"
+        },
+        {
+          "n": 11,
+          "slug": "collisions"
+        },
+        {
+          "n": 12,
+          "slug": "other"
+        },
+        {
+          "n": 13,
+          "slug": "rotation"
+        },
+        {
+          "n": 14,
+          "slug": "collisions"
+        },
+        {
+          "n": 15,
+          "slug": "rotation"
+        },
+        {
+          "n": 16,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 17,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 18,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 19,
+          "slug": "thermodynamics"
+        }
+      ]
+    },
+    "202005": {
+      "name": "May 2020",
+      "kind": "graded exam",
+      "graded": true,
+      "total": 18,
+      "countedTotal": 18,
+      "perTopic": {
+        "forces": 6,
+        "kinematics-2d": 5,
+        "thermodynamics": 4,
+        "rotation": 1,
+        "collisions": 1,
+        "kinematics-1d": 1
+      },
+      "questions": [
+        {
+          "n": 1,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 2,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 3,
+          "slug": "forces"
+        },
+        {
+          "n": 4,
+          "slug": "collisions"
+        },
+        {
+          "n": 5,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 6,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 7,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 8,
+          "slug": "forces"
+        },
+        {
+          "n": 9,
+          "slug": "forces"
+        },
+        {
+          "n": 10,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 11,
+          "slug": "forces"
+        },
+        {
+          "n": 12,
+          "slug": "forces"
+        },
+        {
+          "n": 13,
+          "slug": "forces"
+        },
+        {
+          "n": 14,
+          "slug": "rotation"
+        },
+        {
+          "n": 15,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 16,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 17,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 18,
+          "slug": "thermodynamics"
+        }
+      ]
+    },
+    "summer2024": {
+      "name": "Summer 2024",
+      "kind": "graded exam",
+      "graded": true,
+      "total": 14,
+      "countedTotal": 14,
+      "perTopic": {
+        "forces": 4,
+        "rotation": 3,
+        "uncertainties": 3,
+        "kinematics-1d": 2,
+        "kinematics-2d": 1,
+        "collisions": 1
+      },
+      "questions": [
+        {
+          "n": 1,
+          "slug": "uncertainties"
+        },
+        {
+          "n": 2,
+          "slug": "uncertainties"
+        },
+        {
+          "n": 3,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 4,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 5,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 6,
+          "slug": "other"
+        },
+        {
+          "n": 7,
+          "slug": "forces"
+        },
+        {
+          "n": 8,
+          "slug": "forces"
+        },
+        {
+          "n": 9,
+          "slug": "forces"
+        },
+        {
+          "n": 10,
+          "slug": "forces"
+        },
+        {
+          "n": 11,
+          "slug": "collisions"
+        },
+        {
+          "n": 12,
+          "slug": "rotation"
+        },
+        {
+          "n": 13,
+          "slug": "rotation"
+        },
+        {
+          "n": 14,
+          "slug": "rotation"
+        }
+      ]
+    },
+    "summer2025": {
+      "name": "Summer 2025",
+      "kind": "graded exam",
+      "graded": true,
+      "total": 15,
+      "countedTotal": 15,
+      "perTopic": {
+        "kinematics-1d": 3,
+        "rotation": 2,
+        "forces": 2,
+        "harmonic-motion": 2,
+        "collisions": 2,
+        "work-and-energy": 1,
+        "kinematics-2d": 1,
+        "uncertainties": 1,
+        "other": 1
+      },
+      "questions": []
+    },
+    "dec2024": {
+      "name": "December 2024",
+      "kind": "graded exam",
+      "graded": true,
+      "total": 26,
+      "countedTotal": 26,
+      "perTopic": {
+        "thermodynamics": 6,
+        "magnetic-fields-forces": 4,
+        "forces": 3,
+        "heat-pumps": 2,
+        "uncertainties": 2,
+        "rotation": 1,
+        "electromagnetic-induction": 1,
+        "gravitation": 1,
+        "harmonic-motion": 1,
+        "electric-potential-currents": 1,
+        "collisions": 1,
+        "electric-charges-fields": 1,
+        "kinematics-1d": 1,
+        "sources-magnetic-field": 1
+      },
+      "questions": [
+        {
+          "n": 1,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 2,
+          "slug": "uncertainties"
+        },
+        {
+          "n": 3,
+          "slug": "uncertainties"
+        },
+        {
+          "n": 4,
+          "slug": "harmonic-motion"
+        },
+        {
+          "n": 5,
+          "slug": "forces"
+        },
+        {
+          "n": 6,
+          "slug": "forces"
+        },
+        {
+          "n": 7,
+          "slug": "forces"
+        },
+        {
+          "n": 8,
+          "slug": "collisions"
+        },
+        {
+          "n": 9,
+          "slug": "gravitation"
+        },
+        {
+          "n": 10,
+          "slug": "rotation"
+        },
+        {
+          "n": 11,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 12,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 13,
+          "slug": "heat-pumps"
+        },
+        {
+          "n": 14,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 15,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 16,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 17,
+          "slug": "heat-pumps"
+        },
+        {
+          "n": 18,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 19,
+          "slug": "electric-potential-currents"
+        },
+        {
+          "n": 20,
+          "slug": "electric-charges-fields"
+        },
+        {
+          "n": 21,
+          "slug": "magnetic-fields-forces"
+        },
+        {
+          "n": 22,
+          "slug": "sources-magnetic-field"
+        },
+        {
+          "n": 23,
+          "slug": "magnetic-fields-forces"
+        },
+        {
+          "n": 24,
+          "slug": "magnetic-fields-forces"
+        },
+        {
+          "n": 25,
+          "slug": "magnetic-fields-forces"
+        },
+        {
+          "n": 26,
+          "slug": "electromagnetic-induction"
+        }
+      ]
+    },
+    "dec2025": {
+      "name": "December 2025",
+      "kind": "graded exam",
+      "graded": true,
+      "total": 24,
+      "countedTotal": 24,
+      "perTopic": {
+        "thermodynamics": 4,
+        "electromagnetic-induction": 2,
+        "forces": 2,
+        "heat-pumps": 2,
+        "electric-charges-fields": 2,
+        "magnetic-fields-forces": 2,
+        "kinematics-1d": 2,
+        "uncertainties": 2,
+        "rotation": 1,
+        "work-and-energy": 1,
+        "kinematics-2d": 1,
+        "electric-potential-currents": 1,
+        "sources-magnetic-field": 1,
+        "other": 1
+      },
+      "questions": [
+        {
+          "n": 1,
+          "slug": "other"
+        },
+        {
+          "n": 2,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 3,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 4,
+          "slug": "uncertainties"
+        },
+        {
+          "n": 5,
+          "slug": "uncertainties"
+        },
+        {
+          "n": 6,
+          "slug": "forces"
+        },
+        {
+          "n": 7,
+          "slug": "forces"
+        },
+        {
+          "n": 8,
+          "slug": "work-and-energy"
+        },
+        {
+          "n": 9,
+          "slug": "rotation"
+        },
+        {
+          "n": 10,
+          "slug": "heat-pumps"
+        },
+        {
+          "n": 11,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 12,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 13,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 14,
+          "slug": "heat-pumps"
+        },
+        {
+          "n": 15,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 16,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 17,
+          "slug": "electric-charges-fields"
+        },
+        {
+          "n": 18,
+          "slug": "electric-charges-fields"
+        },
+        {
+          "n": 19,
+          "slug": "electric-potential-currents"
+        },
+        {
+          "n": 20,
+          "slug": "sources-magnetic-field"
+        },
+        {
+          "n": 21,
+          "slug": "magnetic-fields-forces"
+        },
+        {
+          "n": 22,
+          "slug": "magnetic-fields-forces"
+        },
+        {
+          "n": 23,
+          "slug": "electromagnetic-induction"
+        },
+        {
+          "n": 24,
+          "slug": "electromagnetic-induction"
+        }
+      ]
+    },
+    "training": {
+      "name": "Training set (Dec 2024, two language editions)",
+      "kind": "training set",
+      "graded": false,
+      "total": 20,
+      "countedTotal": 20,
+      "perTopic": {
+        "thermodynamics": 5,
+        "forces": 3,
+        "rotation": 2,
+        "magnetic-fields-forces": 2,
+        "kinematics-1d": 2,
+        "gravitation": 1,
+        "kinematics-2d": 1,
+        "electric-charges-fields": 1,
+        "energy-conservation": 1,
+        "uncertainties": 1,
+        "potential-energy": 1
+      },
+      "questions": [
+        {
+          "n": 1,
+          "slug": "uncertainties"
+        },
+        {
+          "n": 2,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 3,
+          "slug": "kinematics-1d"
+        },
+        {
+          "n": 4,
+          "slug": "kinematics-2d"
+        },
+        {
+          "n": 5,
+          "slug": "forces"
+        },
+        {
+          "n": 6,
+          "slug": "energy-conservation"
+        },
+        {
+          "n": 7,
+          "slug": "potential-energy"
+        },
+        {
+          "n": 8,
+          "slug": "forces"
+        },
+        {
+          "n": 9,
+          "slug": "forces"
+        },
+        {
+          "n": 10,
+          "slug": "gravitation"
+        },
+        {
+          "n": 11,
+          "slug": "rotation"
+        },
+        {
+          "n": 12,
+          "slug": "rotation"
+        },
+        {
+          "n": 13,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 14,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 15,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 16,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 17,
+          "slug": "thermodynamics"
+        },
+        {
+          "n": 18,
+          "slug": "electric-charges-fields"
+        },
+        {
+          "n": 19,
+          "slug": "magnetic-fields-forces"
+        },
+        {
+          "n": 20,
+          "slug": "magnetic-fields-forces"
+        }
+      ]
+    }
+  },
+  "perTopic": {
+    "kinematics-1d": {
+      "gradedTotal": 17,
+      "allTotal": 19,
+      "papers": [
+        "201705",
+        "201708",
+        "201905",
+        "202005",
+        "summer2024",
+        "summer2025",
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "201705 Q1",
+        "201705 Q2",
+        "201708 Q1",
+        "201708 Q2",
+        "201905 Q1",
+        "201905 Q2",
+        "201905 Q3",
+        "201905 Q4",
+        "202005 Q1",
+        "summer2024 Q3",
+        "summer2024 Q4",
+        "dec2024 Q1",
+        "dec2025 Q2",
+        "dec2025 Q16"
+      ]
+    },
+    "kinematics-2d": {
+      "gradedTotal": 10,
+      "allTotal": 11,
+      "papers": [
+        "201708",
+        "201905",
+        "202005",
+        "summer2024",
+        "summer2025",
+        "dec2025"
+      ],
+      "questions": [
+        "201708 Q3",
+        "201905 Q5",
+        "202005 Q2",
+        "202005 Q5",
+        "202005 Q6",
+        "202005 Q7",
+        "202005 Q10",
+        "summer2024 Q5",
+        "dec2025 Q3"
+      ]
+    },
+    "uncertainties": {
+      "gradedTotal": 8,
+      "allTotal": 9,
+      "papers": [
+        "summer2024",
+        "summer2025",
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "summer2024 Q1",
+        "summer2024 Q2",
+        "dec2024 Q2",
+        "dec2024 Q3",
+        "dec2025 Q4",
+        "dec2025 Q5"
+      ]
+    },
+    "forces": {
+      "gradedTotal": 23,
+      "allTotal": 26,
+      "papers": [
+        "201705",
+        "201708",
+        "201905",
+        "202005",
+        "summer2024",
+        "summer2025",
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "201705 Q4",
+        "201705 Q5",
+        "201708 Q4",
+        "201708 Q6",
+        "201905 Q6",
+        "201905 Q8",
+        "202005 Q3",
+        "202005 Q8",
+        "202005 Q9",
+        "202005 Q11",
+        "202005 Q12",
+        "202005 Q13",
+        "summer2024 Q7",
+        "summer2024 Q8",
+        "summer2024 Q9",
+        "summer2024 Q10",
+        "dec2024 Q5",
+        "dec2024 Q6",
+        "dec2024 Q7",
+        "dec2025 Q6",
+        "dec2025 Q7"
+      ]
+    },
+    "equations-of-motion": {
+      "gradedTotal": 0,
+      "allTotal": 0,
+      "papers": [],
+      "questions": []
+    },
+    "work-and-energy": {
+      "gradedTotal": 3,
+      "allTotal": 3,
+      "papers": [
+        "201905",
+        "summer2025",
+        "dec2025"
+      ],
+      "questions": [
+        "201905 Q7",
+        "dec2025 Q8"
+      ]
+    },
+    "potential-energy": {
+      "gradedTotal": 0,
+      "allTotal": 1,
+      "papers": [],
+      "questions": []
+    },
+    "energy-conservation": {
+      "gradedTotal": 1,
+      "allTotal": 2,
+      "papers": [
+        "201905"
+      ],
+      "questions": [
+        "201905 Q10"
+      ]
+    },
+    "collisions": {
+      "gradedTotal": 12,
+      "allTotal": 12,
+      "papers": [
+        "201705",
+        "201708",
+        "201905",
+        "202005",
+        "summer2024",
+        "summer2025",
+        "dec2024"
+      ],
+      "questions": [
+        "201705 Q6",
+        "201705 Q7",
+        "201708 Q7",
+        "201708 Q8",
+        "201905 Q9",
+        "201905 Q11",
+        "201905 Q14",
+        "202005 Q4",
+        "summer2024 Q11",
+        "dec2024 Q8"
+      ]
+    },
+    "rotation": {
+      "gradedTotal": 17,
+      "allTotal": 19,
+      "papers": [
+        "201705",
+        "201708",
+        "201905",
+        "202005",
+        "summer2024",
+        "summer2025",
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "201705 Q8",
+        "201705 Q10",
+        "201705 Q11",
+        "201705 Q12",
+        "201708 Q9",
+        "201708 Q10",
+        "201708 Q11",
+        "201905 Q13",
+        "201905 Q15",
+        "202005 Q14",
+        "summer2024 Q12",
+        "summer2024 Q13",
+        "summer2024 Q14",
+        "dec2024 Q10",
+        "dec2025 Q9"
+      ]
+    },
+    "harmonic-motion": {
+      "gradedTotal": 4,
+      "allTotal": 4,
+      "papers": [
+        "201705",
+        "summer2025",
+        "dec2024"
+      ],
+      "questions": [
+        "201705 Q9",
+        "dec2024 Q4"
+      ]
+    },
+    "gravitation": {
+      "gradedTotal": 2,
+      "allTotal": 3,
+      "papers": [
+        "201705",
+        "dec2024"
+      ],
+      "questions": [
+        "201705 Q3",
+        "dec2024 Q9"
+      ]
+    },
+    "thermodynamics": {
+      "gradedTotal": 24,
+      "allTotal": 29,
+      "papers": [
+        "201705",
+        "201708",
+        "201905",
+        "202005",
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "201705 Q13",
+        "201705 Q14",
+        "201705 Q15",
+        "201708 Q12",
+        "201708 Q13",
+        "201708 Q14",
+        "201905 Q16",
+        "201905 Q17",
+        "201905 Q18",
+        "201905 Q19",
+        "202005 Q15",
+        "202005 Q16",
+        "202005 Q17",
+        "202005 Q18",
+        "dec2024 Q11",
+        "dec2024 Q12",
+        "dec2024 Q14",
+        "dec2024 Q15",
+        "dec2024 Q16",
+        "dec2024 Q18",
+        "dec2025 Q11",
+        "dec2025 Q12",
+        "dec2025 Q13",
+        "dec2025 Q15"
+      ]
+    },
+    "heat-pumps": {
+      "gradedTotal": 5,
+      "allTotal": 5,
+      "papers": [
+        "201708",
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "201708 Q15",
+        "dec2024 Q13",
+        "dec2024 Q17",
+        "dec2025 Q10",
+        "dec2025 Q14"
+      ]
+    },
+    "sustainability-flywheels": {
+      "gradedTotal": 0,
+      "allTotal": 0,
+      "papers": [],
+      "questions": []
+    },
+    "electric-charges-fields": {
+      "gradedTotal": 3,
+      "allTotal": 4,
+      "papers": [
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "dec2024 Q20",
+        "dec2025 Q17",
+        "dec2025 Q18"
+      ]
+    },
+    "electric-potential-currents": {
+      "gradedTotal": 2,
+      "allTotal": 2,
+      "papers": [
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "dec2024 Q19",
+        "dec2025 Q19"
+      ]
+    },
+    "magnetic-fields-forces": {
+      "gradedTotal": 6,
+      "allTotal": 8,
+      "papers": [
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "dec2024 Q21",
+        "dec2024 Q23",
+        "dec2024 Q24",
+        "dec2024 Q25",
+        "dec2025 Q21",
+        "dec2025 Q22"
+      ]
+    },
+    "sources-magnetic-field": {
+      "gradedTotal": 2,
+      "allTotal": 2,
+      "papers": [
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "dec2024 Q22",
+        "dec2025 Q20"
+      ]
+    },
+    "electromagnetic-induction": {
+      "gradedTotal": 3,
+      "allTotal": 3,
+      "papers": [
+        "dec2024",
+        "dec2025"
+      ],
+      "questions": [
+        "dec2024 Q26",
+        "dec2025 Q23",
+        "dec2025 Q24"
+      ]
+    },
+    "generators-motors": {
+      "gradedTotal": 0,
+      "allTotal": 0,
+      "papers": [],
+      "questions": []
+    }
+  },
+  "totals": {
+    "gradedPapers": 8,
+    "gradedQuestions": 146,
+    "papersAnalysed": 9,
+    "topicsWithCoverage": 17,
+    "topicsTotal": 21
+  },
+  "crossCheck": {
+    "cellsCompared": 174,
+    "cellsMatched": 174,
+    "differences": {
+      "201705": [],
+      "201708": [],
+      "201905": [],
+      "202005": [],
+      "summer2024": [
+        {
+          "slug": "uncertainties",
+          "analysis": 3,
+          "fragment": 2
+        },
+        {
+          "slug": "other",
+          "analysis": 0,
+          "fragment": 1
+        }
+      ],
+      "dec2024": [],
+      "dec2025": [],
+      "training": [],
+      "training/examstraening2025": [],
+      "training/examtraining2025": [
+        {
+          "slug": "work-and-energy",
+          "analysis": 0,
+          "fragment": 1
+        },
+        {
+          "slug": "potential-energy",
+          "analysis": 1,
+          "fragment": 0
+        }
+      ]
+    }
+  },
+  "resolutions": [
+    "summer2024 Q6: the fragment files it under 'other', exam-analysis.md \u00a74.3 files it under 'uncertainties' (adopted) - the analysis counts 3 uncertainties here",
+    "training/examtraining2025: work-and-energy filed 1 here but 0 in the adopted reading (exam-analysis.md \u00a74.3 uses examstraening2024.md)",
+    "training/examtraining2025: potential-energy filed 0 here but 1 in the adopted reading (exam-analysis.md \u00a74.3 uses examstraening2024.md)"
+  ],
+  "warnings": []
+}

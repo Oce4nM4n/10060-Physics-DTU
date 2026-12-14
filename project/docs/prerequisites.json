@@ -1,0 +1,29 @@
+{
+  "_comment": "The curriculum prerequisite edges. This file is the SINGLE machine-readable source for the prerequisite relation: project/tools/build_knowledge_graph.py (central knowledge graph), project/tools/build_index.py (homepage ecosystem data) and project/tools/check_prerequisites.py (consistency check) all read it. It mirrors the ASCII diagram in project/docs/CURRICULUM.md section 2 ('Cross-topic prerequisite edges'); check_prerequisites.py asserts that the two agree, so neither can drift from the other. Each entry is [prerequisite, topic-that-builds-on-it].",
+  "edges": [
+    ["kinematics-1d", "kinematics-2d"],
+    ["kinematics-2d", "forces"],
+    ["uncertainties", "kinematics-2d"],
+    ["uncertainties", "equations-of-motion"],
+    ["forces", "gravitation"],
+    ["forces", "work-and-energy"],
+    ["forces", "collisions"],
+    ["work-and-energy", "potential-energy"],
+    ["potential-energy", "energy-conservation"],
+    ["energy-conservation", "rotation"],
+    ["equations-of-motion", "harmonic-motion"],
+    ["equations-of-motion", "rotation"],
+    ["work-and-energy", "thermodynamics"],
+    ["rotation", "thermodynamics"],
+    ["gravitation", "thermodynamics"],
+    ["thermodynamics", "heat-pumps"],
+    ["work-and-energy", "sustainability-flywheels"],
+    ["rotation", "sustainability-flywheels"],
+    ["thermodynamics", "sustainability-flywheels"],
+    ["electric-charges-fields", "electric-potential-currents"],
+    ["electric-charges-fields", "magnetic-fields-forces"],
+    ["magnetic-fields-forces", "sources-magnetic-field"],
+    ["magnetic-fields-forces", "electromagnetic-induction"],
+    ["electromagnetic-induction", "generators-motors"]
+  ]
+}

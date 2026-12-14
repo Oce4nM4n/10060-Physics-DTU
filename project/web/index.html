@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTU 10060 Physics — Interactive Learning Ecosystem</title>
+<meta name="description" content="An interactive learning and exam-preparation environment for the DTU 10060 Physics (PG) course: theory, formula cheatsheets, problem-solving guides, calculators, simulations and Python notebooks.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/physics.css">
+<style>
+  /* Homepage-scoped additions. */
+  body.home .topic-card .tc-summary { font-size: .875rem; color: var(--text-soft); margin: .3rem 0 .55rem; }
+  body.home .nb-group { margin: 1.1rem 0 1.6rem; }
+  body.home .nb-group h3 { font-size: .98rem; margin: .2rem 0 .5rem; color: var(--text-soft);
+    text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
+  body.home .nb-list { list-style: none; padding: 0; margin: 0; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: .5rem; }
+  body.home .nb-list li { border: 1px solid var(--border); border-radius: var(--radius-s);
+    background: var(--bg-soft); padding: .55rem .75rem; font-size: .87rem; }
+  body.home .nb-list a { font-weight: 600; }
+  body.home .nb-list .nb-meta { color: var(--text-faint); font-size: .78rem; display: block; margin-top: .15rem; }
+  body.home .block-h { margin: 2rem 0 .2rem; display: flex; align-items: baseline; gap: .6rem; }
+  body.home .block-h h2 { border: 0; margin: 0; }
+  body.home .block-h .block-n { font-size: .8rem; color: var(--text-faint); }
+  body.home .flow { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: .85rem;
+    color: var(--text-soft); margin: .5rem 0 1rem; }
+  body.home .flow .node { border: 1px solid var(--border); background: var(--bg-soft);
+    border-radius: 100px; padding: .18rem .65rem; }
+  body.home .flow .node a { color: inherit; }
+  body.home .flow .arrow { color: var(--text-faint); }
+  body.home .exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: .7rem; margin: .8rem 0; }
+  body.home .exam-grid .eg { border: 1px solid var(--border); border-radius: var(--radius-s);
+    padding: .7rem .85rem; background: var(--bg-soft); font-size: .87rem; }
+  body.home .exam-grid .eg b { display: block; margin-bottom: .2rem; }
+  body.home .toolbar { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 1rem 0; }
+  body.home .toolbar input[type="search"] { font: inherit; padding: .45rem .6rem; border-radius: var(--radius-s);
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text); min-width: 230px; }
+  body.home .toolbar .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-s); overflow: hidden; }
+  body.home .toolbar .seg button { font: inherit; font-size: .84rem; padding: .38rem .7rem; border: 0;
+    background: var(--bg-soft); color: var(--text-soft); cursor: pointer; }
+  body.home .toolbar .seg button.on { background: var(--accent); color: #fff; }
+  body.home .hidden { display: none !important; }
+</style>
+</head>
+<body class="home">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">DTU 10060 Physics</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Site navigation">
+    <a class="sidebar-brand" href="index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Ecosystem</h5>
+    <ul>
+      <li><a href="#start">Start here</a></li>
+      <li><a href="#curriculum">Curriculum</a></li>
+      <li><a href="#topics">All topics</a></li>
+      <li><a href="#notebooks">Python notebooks</a></li>
+      <li><a href="#graph">Topic connections</a></li>
+      <li><a href="knowledge-graph.html">Knowledge graph</a></li>
+      <li><a href="#exams">Exam preparation</a></li>
+      <li><a href="tools/index.html">Tools & utilities</a></li>
+      <li><a href="#method">How to use this</a></li>
+    </ul>
+    <h5>Course blocks</h5>
+    <ul id="blockNav"></ul>
+    <div class="sidebar-foot">
+      <p>Built from the course lectures, exercise sheets with official
+         solutions, the exam papers and the course formula booklet.</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+
+      <div class="hero">
+        <h1>DTU 10060 Physics — interactive learning ecosystem</h1>
+        <p class="lede">
+          A working environment for the course: first-principles theory,
+          formula cheatsheets, exam-focused problem-solving guides, functional
+          calculators, interactive simulations, and executable Python notebooks
+          — built directly from your lectures, exercise sheets, official
+          solutions and exam papers.
+        </p>
+        <div class="pill-row" style="margin-top:1rem">
+          <a class="btn btn-primary" href="#topics">Browse the topics</a>
+          <a class="btn" href="#notebooks">Open the notebooks</a>
+          <a class="btn" href="#exams">Exam focus</a>
+        </div>
+      </div>
+
+      <div class="stat-row" id="stats"></div>
+
+      <section id="start">
+        <h2>Start here</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Learn a topic</h3>
+            <p>Each topic site opens with the physical principles, then works
+               through derivations step by step, always stating the assumptions
+               that make each equation valid.</p>
+            <p class="card-foot">Theory · derivations · formula sheets</p>
+          </div>
+          <div class="card">
+            <h3>Solve like the exam</h3>
+            <p>The exam is a set of multiple-choice questions — 14 to 26
+               depending on the paper. The papers up to and including Summer
+               2024 penalise wrong answers and offer a neutral "Do not know";
+               Summer 2025, December 2024 and December 2025 do not penalise
+               wrong answers, drop the "Do not know" option and can award
+               credit for a partially correct combination of options. Every
+               topic has problem-solving guides organised by problem category,
+               with worked examples and the traps the options are designed to
+               set.</p>
+            <p class="card-foot">Problem guides · worked examples · traps</p>
+          </div>
+          <div class="card">
+            <h3>Compute and check</h3>
+            <p>Calculators rearrange equations for you and show every
+               intermediate step. Simulations let you vary parameters and watch
+               the physics, usually against the analytic solution.</p>
+            <p class="card-foot">Calculators · simulations</p>
+          </div>
+          <div class="card">
+            <h3>Do the numbers</h3>
+            <p>Python notebooks are computational workbenches with a clearly
+               marked user-input block, documented code, plots and self-checks
+               that assert the physics is right.</p>
+            <p class="card-foot">Jupyter · NumPy · SciPy · SymPy</p>
+          </div>
+        </div>
+        <div class="pill-row" style="margin-top:1rem">
+          <a class="btn btn-primary" href="exercises/index.html">Exercise index</a>
+          <a class="btn" href="tools/index.html">Tools & utilities</a>
+        </div>
+        <p class="small muted">
+          The exercise index lists every course exercise in one searchable
+          table, tagged by topic and by exam relevance. The notebook hub —
+          linked in the notebooks section below — lists every notebook so you
+          can read it, with its figures, straight in the browser. The tools
+          page documents the second repository in this workspace: a physics
+          library of 81 functions, two exam papers worked end to end, and the
+          cross-check that tests this project's answer keys against them.
+        </p>
+      </section>
+
+      <section id="curriculum">
+        <h2>Curriculum</h2>
+        <p class="muted">
+          The structure below follows the course's own formula booklet and is
+          cross-checked against the lecture slides, the exercise sheets with
+          official solutions, and the exam papers.
+        </p>
+        <div id="blocks"></div>
+      </section>
+
+      <section id="topics">
+        <h2>All topics</h2>
+        <div class="toolbar">
+          <input type="search" id="q" placeholder="Search topics…" aria-label="Search topics">
+          <span class="seg" role="group" aria-label="Filter by priority">
+            <button type="button" data-p="all" class="on">All</button>
+            <button type="button" data-p="HIGH">High</button>
+            <button type="button" data-p="MEDIUM">Medium</button>
+            <button type="button" data-p="LOW">Low</button>
+          </span>
+          <span class="spacer"></span>
+          <span class="faint small" id="count"></span>
+        </div>
+        <div class="card-grid" id="topicGrid"></div>
+      </section>
+
+      <section id="notebooks">
+        <h2>Python notebooks</h2>
+        <p class="muted">
+          The notebooks written for this course follow the same shape: theory, a
+          clearly marked <code>USER INPUTS</code> block you can edit, the
+          calculations with intermediate results, labelled plots, interpretation,
+          optional extra experiments, and course exercises. Run them with
+          <code>jupyter nbconvert --execute</code>, open them in JupyterLab, or
+          read them — with their figures and outputs — in the browser.
+        </p>
+        <div class="pill-row" style="margin-top:.6rem">
+          <a class="btn btn-primary" href="notebooks/index.html">Notebook hub</a>
+        </div>
+        <p class="small muted">
+          The notebooks preserved verbatim from the original course archive — the
+          <em>Course Originals</em> group in the list below — are reproduced as
+          they were, with their stored outputs and without the
+          <code>USER INPUTS</code> block.
+        </p>
+        <div id="notebooksList"></div>
+      </section>
+
+      <section id="graph">
+        <h2>Topic connections</h2>
+        <p class="muted">
+          Prerequisites run left to right. Later topics reuse the earlier
+          mathematics: kinematics becomes projectile motion, forces become
+          energy methods, rotational dynamics becomes angular momentum, and
+          Newton's laws become the basis of every electromagnetism topic.
+        </p>
+        <div class="pill-row" style="margin-top:.4rem">
+          <a class="btn btn-primary" href="knowledge-graph.html">Central knowledge graph</a>
+        </div>
+        <div id="flows"></div>
+        <div class="table-wrap">
+          <table>
+            <caption>Prerequisite and cross-topic links</caption>
+            <thead>
+              <tr><th>Topic</th><th>Prerequisites (curriculum)</th>
+                  <th>Frequently used together with</th><th>Textbook chapters</th></tr>
+            </thead>
+            <tbody id="relTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="exams">
+        <h2>Exam preparation</h2>
+        <div class="pill-row" style="margin-top:.4rem">
+          <a class="btn btn-primary" href="exams/index.html">Exam training cockpit</a>
+        </div>
+        <div class="callout exam">
+          <div class="co-title">What the papers actually look like</div>
+          <p>
+            All eight graded papers analysed in this workspace are sets of
+            <strong>multiple-choice questions answered in an online task module
+            and judged as a whole</strong> — CampusNet in the two 2017 papers,
+            the DTU Inside task module in 2019 and 2020; the 2024 and 2025
+            papers do not state a submission mechanism in their extracted text.
+            The item counts are 15 (May 2017), 15 (August 2017), 19 (May 2019),
+            18 (May 2020), 14 (Summer 2024), 15 (Summer 2025), 26 (December
+            2024) and 24 (December 2025). Both 2025 papers open with an item
+            that only chooses the paper language, so it tests no physics.
+            The marking rule <strong>changed regime in Summer 2025</strong>:
+            the papers up to and including Summer 2024 penalise wrong answers
+            and put a neutral "Do not know" option on every item, while Summer
+            2025, December 2024 and December 2025 do not penalise wrong answers
+            and carry no "Do not know" option — but partially correct option
+            combinations can score positively. Some questions have one correct
+            option, others require a combination of several, and several papers
+            reuse a <strong>shared stem</strong> across two or more consecutive
+            questions. The two summer sittings ran for two hours; every other
+            graded sitting, and the course overview, say four.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Per-paper inventory — the eight graded sittings and the training set, from project/docs/exams/exam-analysis.md</caption>
+            <thead>
+              <tr><th>Paper</th><th>Date</th><th>Questions</th><th>Answer key</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>May 2017</td><td>Sat 20 May 2017</td><td>15</td><td>Yes — answer letters and worked derivations</td></tr>
+              <tr><td>August 2017 (retake)</td><td>Sat 26 Aug 2017</td><td>15</td><td>Yes — answer letters and worked derivations</td></tr>
+              <tr><td>May 2019</td><td>Sat 25 May 2019</td><td>19</td><td>Yes — answer letters only</td></tr>
+              <tr><td>May 2020</td><td>Sat 16 May 2020</td><td>18</td><td class="small muted">No — every answer in the workspace is derived</td></tr>
+              <tr><td>Summer 2024</td><td>Thu 23 May 2024</td><td>14</td><td>Yes — answer letters</td></tr>
+              <tr><td>Summer 2025</td><td>Mon 2 Jun 2025</td><td>15 (14 physics)</td><td>Yes — answer letters; the language item has no entry</td></tr>
+              <tr><td>December 2024</td><td>Sat 14 Dec 2024</td><td>26</td><td>Yes — answer letters</td></tr>
+              <tr><td>December 2025</td><td>Mon 22 Dec 2025</td><td>24 (23 physics)</td><td class="small muted">No — every answer in the workspace is derived</td></tr>
+              <tr><td class="muted">Training set (not a graded sitting)</td><td class="muted">header says December 2024</td><td>20</td><td>Yes — full worked solutions</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">
+          146 graded items in all (144 physics questions after the two language
+          selectors) plus the 20-question training set — 164 distinct physics
+          questions. The exam-prep lecture deck is a lecture and the combined
+          handout re-presents questions from these papers, so neither adds a
+          new question and nothing is counted twice.
+        </p>
+        <div class="exam-grid">
+          <div class="eg">
+            <b>Recall under time pressure</b>
+            Formula sheets are organised so you can find a relation in seconds.
+            Each formula states its units, dimensions, validity conditions and
+            a worked example.
+          </div>
+          <div class="eg">
+            <b>Discriminate between similar options</b>
+            Options usually differ by a sign, a factor of two, an uncertainty
+            format, or a wrong-but-plausible assumption. Every topic lists its
+            specific traps.
+          </div>
+          <div class="eg">
+            <b>Handle uncertainties explicitly</b>
+            The Summer 2024 paper opens with a shared-stem pair on uncertainty
+            propagation: item 1 asks for the flight time of a stone thrown up
+            from 1.60 m at 4.20 m/s with the uncertainties of h, v and g
+            propagated through the quadratic, and item 2 then asks you to rank
+            the three propagated contributions δt(h), δt(v) and δt(g).
+          </div>
+          <div class="eg">
+            <b>One paper, whole course</b>
+            The December sittings test mechanics, thermal physics and
+            electromagnetism in one paper, which is what the course overview
+            means by material from the whole course, both halves. The summer
+            sittings contain no electromagnetism at all.
+          </div>
+        </div>
+        <p class="muted">
+          The <a href="exams/index.html">exam training cockpit</a> carries the
+          item-by-item inventory, the topic frequency table and the trap
+          analysis; the source documents live under
+          <code>project/docs/exams/</code>. Every count was obtained by reading
+          the papers, and every paper is named.
+        </p>
+        <div class="callout note">
+          <div class="co-title">What is here — and what is not</div>
+          <p>
+            Three of the 21 topics — equations of motion, sustainability and
+            flywheel energy storage, and generators and electric motors — have
+            <strong>no question in any of the examined papers</strong>; they are
+            covered by lectures, notes and exercises only. Two graded sittings,
+            May 2020 and December 2025, have <strong>no official answer key</strong>
+            in the workspace, so every answer recorded for them is derived, not
+            official. The nine course quizzes have no extractable answer key
+            either, and the 65-term glossary stops before the electromagnetism
+            topics. These gaps are stated here rather than papered over.
+          </p>
+        </div>
+      </section>
+
+      <section id="method">
+        <h2>How to use this</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>1. Diagnose</h3>
+            <p>Pick a topic from the priority badges. Start at the theory
+               section and check the worked example in each formula block
+               against your own solution.</p>
+          </div>
+          <div class="card">
+            <h3>2. Practise</h3>
+            <p>Work the exercise index for the topic before opening the
+               worked solutions. Then check your method, not just your
+               number.</p>
+          </div>
+          <div class="card">
+            <h3>3. Verify</h3>
+            <p>Use the calculators to check arithmetic and to see which of
+               several algebraic roots is physical. Use the simulations to
+               build intuition about the limits of each formula.</p>
+          </div>
+          <div class="card">
+            <h3>4. Compute</h3>
+            <p>Move to the notebook when the algebra is not the bottleneck.
+               Edit the <code>USER INPUTS</code> block and re-run.</p>
+          </div>
+        </div>
+        <div class="callout note">
+          <div class="co-title">Conventions used throughout</div>
+          <p>
+            <strong>g = 9.81 m/s²</strong> unless a problem states otherwise
+            (some use 9.82). One-dimensional motion takes the direction of
+            motion as positive; two-dimensional motion uses x right and y up
+            with angles measured counter-clockwise from +x. Magnetic fields are
+            described with the right-hand rules, and a field into the plane is
+            drawn as crosses. Uncertainties on independent inputs are combined
+            in quadrature.
+          </p>
+        </div>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="#start">top</a> ·
+          built from the course lectures, exercise sheets and official
+          solutions, exam papers, and formula booklet.
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script src="assets/js/physics.js"></script>
+<script src="assets/js/ecosystem-data.js"></script>
+<script>
+(function () {
+  const D = window.ECOSYSTEM || { topics: [], notebooks: [], blocks: [], stats: {} };
+  const $ = Phys.$;
+
+  // ---- stats -------------------------------------------------------------
+  const st = D.stats || {};
+  const stats = [
+    ["Topics", st.topics || 0],
+    ["Calculators", st.calculators || 0],
+    ["Simulations", st.simulations || 0],
+    ["Notebooks", st.notebooks || 0],
+    ["Formula blocks", st.formulas || 0]
+  ];
+  $("#stats").innerHTML = stats.map(([l, n]) =>
+    '<div class="stat"><div class="stat-n">' + n + '</div><div class="stat-l">' + l + '</div></div>'
+  ).join("");
+
+  // ---- sidebar block nav -------------------------------------------------
+  $("#blockNav").innerHTML = D.blocks.map((b) =>
+    '<li><a href="#block-' + b.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + '">' +
+    Phys.esc(b.name) + '</a></li>').join("");
+
+  // ---- curriculum blocks -------------------------------------------------
+  const bySlug = {};
+  D.topics.forEach(t => { bySlug[t.slug] = t; });
+
+  function topicCard(t) {
+    const badge = t.priority === "HIGH" ? "badge-high"
+                : t.priority === "MEDIUM" ? "badge-medium" : "badge-low";
+    const meta = [];
+    if (t.lectures) meta.push(Phys.esc(t.lectures));
+    if (t.chapters) meta.push(Phys.esc(t.chapters));
+    if (t.calculators) meta.push(t.calculators + " calculators");
+    if (t.simulations) meta.push(t.simulations + " simulations");
+    return '' +
+      '<a class="card-link" href="' + t.url + '" data-slug="' + t.slug +
+      '" data-priority="' + t.priority + '" data-search="' +
+      (t.title + " " + t.summary + " " + t.lectures + " " + t.chapters).toLowerCase() + '">' +
+      '<div class="card topic-card">' +
+        '<div class="tc-top"><h3>' + Phys.esc(t.title) + '</h3>' +
+        '<span class="badge ' + badge + '">' + t.priority + '</span></div>' +
+        '<p class="tc-summary">' + Phys.esc(t.summary || "") + '</p>' +
+        '<div class="tc-meta"><span>' + meta.join("</span><span>&middot;</span><span>") + '</span></div>' +
+      '</div></a>';
+  }
+
+  $("#blocks").innerHTML = D.blocks.map((b) => {
+    const id = "block-" + b.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const members = b.topics.map(s => bySlug[s]).filter(Boolean);
+    return '<div class="block-h" id="' + id + '"><h2>' + Phys.esc(b.name) + '</h2>' +
+      '<span class="block-n">' + members.length + ' topics</span></div>' +
+      '<div class="card-grid">' + members.map(topicCard).join("") + '</div>';
+  }).join("");
+
+  // ---- all topics + search + filter ---------------------------------------
+  const grid = $("#topicGrid");
+  grid.innerHTML = D.topics.map(topicCard).join("");
+  const allCards = Array.from(grid.querySelectorAll(".card-link"));
+
+  function applyFilter() {
+    const q = ($("#q").value || "").trim().toLowerCase();
+    const pri = document.querySelector('.toolbar .seg button.on').dataset.p;
+    let shown = 0;
+    allCards.forEach(c => {
+      const okQ = !q || c.dataset.search.indexOf(q) !== -1;
+      const okP = pri === "all" || c.dataset.priority === pri;
+      const vis = okQ && okP;
+      c.classList.toggle("hidden", !vis);
+      if (vis) shown++;
+    });
+    $("#count").textContent = shown + " of " + allCards.length + " topics";
+  }
+  $("#q").addEventListener("input", applyFilter);
+  document.querySelectorAll(".toolbar .seg button").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".toolbar .seg button").forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+      applyFilter();
+    });
+  });
+  applyFilter();
+
+  // ---- notebooks ---------------------------------------------------------
+  const folders = {};
+  D.notebooks.forEach(n => { (folders[n.folder] = folders[n.folder] || []).push(n); });
+  const nbHost = $("#notebooksList");
+  if (!D.notebooks.length) {
+    nbHost.innerHTML = '<p class="muted">No notebooks found yet.</p>';
+  } else {
+    nbHost.innerHTML = Object.keys(folders).sort().map(f => {
+      const items = folders[f].sort((a, b) => (b.primary - a.primary) || a.name.localeCompare(b.name));
+      return '<div class="nb-group"><h3>' + Phys.esc(f) + ' <span class="faint">(' + items.length + ')</span></h3>' +
+        '<ul class="nb-list">' + items.map(n =>
+          '<li><a href="' + n.url + '">' + Phys.esc(n.title) + '</a>' +
+          '<span class="nb-meta">' + Phys.esc(n.file) + (n.primary ? " · primary" : "") + '</span></li>'
+        ).join("") + '</ul></div>';
+    }).join("");
+  }
+
+  // ---- connections -------------------------------------------------------
+  const flows = [
+    { title: "Measurement first", chain: ["uncertainties", "kinematics-1d", "equations-of-motion"] },
+    { title: "Mechanics spine", chain: ["kinematics-1d", "kinematics-2d", "forces", "equations-of-motion", "harmonic-motion"] },
+    { title: "Energy and rotation", chain: ["forces", "work-and-energy", "potential-energy", "energy-conservation", "collisions", "rotation"] },
+    { title: "Thermal", chain: ["work-and-energy", "thermodynamics", "heat-pumps", "sustainability-flywheels"] },
+    { title: "Electromagnetism", chain: ["electric-charges-fields", "electric-potential-currents", "magnetic-fields-forces", "sources-magnetic-field", "electromagnetic-induction", "generators-motors"] },
+    { title: "Gravity", chain: ["kinematics-2d", "forces", "gravitation", "thermodynamics"] }
+  ];
+  // Two of the topic titles would otherwise both shorten to "Kinematics",
+  // which makes the mechanics spine ambiguous.
+  const SHORT_TITLE = {
+    "kinematics-1d": "Kinematics 1-D",
+    "kinematics-2d": "Kinematics 2-D"
+  };
+  const shortTitle = t => SHORT_TITLE[t.slug] || t.title.replace(/ (in|and) .*/, "");
+
+  $("#flows").innerHTML = flows.map(f => {
+    const nodes = f.chain.map(s => bySlug[s]).filter(Boolean)
+      .map(t => '<span class="node"><a href="' + t.url + '">' + Phys.esc(shortTitle(t)) + '</a></span>');
+    if (!nodes.length) return "";
+    return '<div class="small muted" style="margin-top:.9rem">' + Phys.esc(f.title) + '</div>' +
+      '<div class="flow">' + nodes.join('<span class="arrow">&rarr;</span>') + '</div>';
+  }).join("");
+
+  $("#relTable").innerHTML = D.topics.map(t => {
+    const rel = (t.related || []).map(s => bySlug[s])
+      .filter(Boolean).map(x => '<a href="' + x.url + '">' + Phys.esc(x.title) + '</a>').join(", ");
+    // The prerequisites are the curriculum edges from
+    // project/docs/prerequisites.json, not the textbook chapters.
+    const pre = (t.prerequisites || []).map(s => bySlug[s])
+      .filter(Boolean).map(x => '<a href="' + x.url + '">' + Phys.esc(x.title) + '</a>').join(", ");
+    return '<tr><td><a href="' + t.url + '">' + Phys.esc(t.title) + '</a><br>' +
+      '<span class="faint small">' + Phys.esc(t.lectures || "") + '</span></td>' +
+      '<td class="small">' + (pre || "—") + '</td>' +
+      '<td class="small">' + (rel || "—") + '</td>' +
+      '<td class="small muted">' + (Phys.esc(t.chapters || "") || "—") + '</td></tr>';
+  }).join("");
+
+  Phys.initChrome({ themeKey: "phys-theme" });
+})();
+</script>
+</body>
+</html>

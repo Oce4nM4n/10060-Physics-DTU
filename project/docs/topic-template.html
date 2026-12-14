@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIC NAME — DTU 10060 Physics</title>
+<!-- The central homepage auto-discovers topics and notebooks by scanning
+     these meta tags. Keep them accurate and on one line each. -->
+<meta name="topic-title" content="TOPIC NAME">
+<meta name="topic-slug" content="TOPIC-SLUG">
+<meta name="topic-priority" content="HIGH|MEDIUM|LOW">
+<meta name="topic-summary" content="One sentence, <= 180 characters, describing the topic.">
+<meta name="topic-lectures" content="Lecture 5, Lecture 6">
+<meta name="topic-chapters" content="Textbook chapters 5-6">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<style>
+/* Topic-scoped tweaks only; prefix every selector with body.topic-<slug> */
+body.topic-example .sim-readout { max-width: 460px; }
+</style>
+</head>
+<body class="topic-example">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">TOPIC NAME</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>On this page</h5>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#theory">Theory</a></li>
+      <li><a href="#formulas">Formula cheatsheet</a></li>
+      <li><a href="#problems">Problem-solving guides</a></li>
+      <li><a href="#calculators">Calculators</a></li>
+      <li><a href="#simulations">Simulations</a></li>
+      <li><a href="#exercises">Exercises and exams</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../../index.html">All topics</a></li>
+      <li><a href="../../index.html#notebooks">Notebooks</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span></p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / TOPIC NAME</div>
+        <div class="eyebrow">TOPIC NAME · Lecture N</div>
+        <h1>TOPIC NAME</h1>
+        <p class="lede">Two or three sentences: what this topic covers and why it matters.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Exams: N questions</span>
+        </div>
+      </div>
+
+      <!-- ============ SECTION INDEX ============ -->
+      <div class="section-index">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#overview">Overview and exam relevance</a></li>
+          <li><a href="#theory">Theory and derivations</a></li>
+          <li><a href="#formulas">Formula cheatsheet</a></li>
+          <li><a href="#problems">Problem-solving guides</a></li>
+          <li><a href="#calculators">Calculators</a></li>
+          <li><a href="#simulations">Simulations</a></li>
+          <li><a href="#exercises">Exercises and exam links</a></li>
+        </ol>
+      </div>
+
+      <!-- ================================================================ -->
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>What this topic covers, how it connects to the rest of the course, and
+           how it is examined.</p>
+
+        <div class="callout exam">
+          <div class="co-title">Exam relevance</div>
+          <p>State what the exam papers show for this topic, with real counts
+             and the paper names. If it is not examined, say so plainly.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Prerequisites and related topics</caption>
+            <thead><tr><th>Relationship</th><th>Topic</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Prerequisite</td><td><a href="../kinematics-1d/index.html">Kinematics in One Dimension</a></td><td>…</td></tr>
+              <tr><td>Related</td><td><a href="../forces/index.html">Forces and Newton's Laws</a></td><td>…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section id="theory">
+        <h2>Theory</h2>
+
+        <h3>Concept name</h3>
+        <p>Introduce the phenomenon and the underlying principle.</p>
+
+        <div class="callout derivation">
+          <div class="co-title">Derivation</div>
+          <p><strong>Start from:</strong> the law you begin with.</p>
+          <ol>
+            <li>Intermediate algebraic step.</li>
+            <li>Next step, with the substitution.</li>
+          </ol>
+          <p>$$\text{result equation}$$</p>
+          <p><strong>Interpretation:</strong> what the result means physically.</p>
+        </div>
+
+        <div class="callout assumption">
+          <div class="co-title">Assumptions and validity</div>
+          <p>Under what conditions this holds, and what breaks it.</p>
+        </div>
+
+        <div class="callout warning">
+          <div class="co-title">Common mistake</div>
+          <p>The wrong turn students usually make, and the sign that reveals it.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section id="formulas">
+        <h2>Formula cheatsheet</h2>
+
+        <div class="formula">
+          <div class="f-eq">$$F = m\,a$$</div>
+          <dl>
+            <dt>\(F\)</dt><dd>resultant force [N] [M L T^-2]</dd>
+            <dt>\(m\)</dt><dd>mass [kg] [M]</dd>
+            <dt>\(a\)</dt><dd>acceleration [m/s²] [L T^-2]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the net force determines how the
+               momentum of a body changes.</p>
+            <p><strong>Assumptions:</strong> constant mass, inertial frame, and
+               all forces resolved along one axis.</p>
+            <p><strong>When to use:</strong> whenever a problem gives forces and
+               asks for motion.</p>
+            <p><strong>Rearrangements:</strong> \(a = F/m\), \(F = ma\).</p>
+            <p><strong>Worked example:</strong> \(m = 2\,\mathrm{kg}\),
+               \(F = 10\,\mathrm{N}\) gives \(a = 5\,\mathrm{m/s^2}\).</p>
+            <p><strong>Common mistake:</strong> adding a force that is not
+               acting on the body.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Quick reference</caption>
+            <thead><tr><th>Quantity</th><th>Formula</th><th>Units</th><th>Valid when</th></tr></thead>
+            <tbody>
+              <tr><td>Newton's second law</td><td>\(F = ma\)</td><td>N</td><td>constant mass</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section id="problems">
+        <h2>Problem-solving guides</h2>
+
+        <h3>Category: name of the problem type</h3>
+
+        <div class="callout note">
+          <div class="co-title">Problem recognition</div>
+          <p>How to spot this type of problem and what it usually gives.</p>
+        </div>
+
+        <div class="callout note">
+          <div class="co-title">Method selection</div>
+          <p>Which equations, why, and what assumptions.</p>
+        </div>
+
+        <h4>Solution</h4>
+        <ol>
+          <li>First step with the algebra.</li>
+          <li>Substitution of numbers, with units.</li>
+          <li>Final result and physical interpretation.</li>
+        </ol>
+
+        <div class="callout derivation">
+          <div class="co-title">Verification</div>
+          <ul>
+            <li>Dimensional analysis.</li>
+            <li>Limiting-case check.</li>
+            <li>Physical plausibility.</li>
+          </ul>
+        </div>
+
+        <div class="callout exam">
+          <div class="co-title">Exam advice</div>
+          <p>Common mistakes, alternative methods, typical variations.</p>
+        </div>
+
+        <h4>Worked examples</h4>
+        <div class="table-wrap">
+          <table>
+            <caption>Worked examples by difficulty</caption>
+            <thead><tr><th>Level</th><th>Problem</th><th>Answer</th></tr></thead>
+            <tbody>
+              <tr><td>Basic</td><td>…</td><td>…</td></tr>
+              <tr><td>Standard</td><td>…</td><td>…</td></tr>
+              <tr><td>Hard</td><td>…</td><td>…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section id="calculators">
+        <h2>Calculators</h2>
+        <div id="calc-slot-1"></div>
+        <div id="calc-slot-2"></div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section id="simulations">
+        <h2>Simulations</h2>
+
+        <div class="sim">
+          <div class="sim-head"><h3>Simulator title</h3></div>
+          <p>What the system is and what you are looking at.</p>
+          <p><strong>Governing equations:</strong></p>
+          <div class="formula">
+            <div class="f-eq">$$x(t) = x_0 + v_0 t - \tfrac{1}{2} g t^2$$</div>
+          </div>
+          <div class="callout assumption">
+            <div class="co-title">Model assumptions</div>
+            <p>List them.</p>
+          </div>
+
+          <div class="sim-canvas-wrap">
+            <canvas id="sim-canvas" height="360" aria-label="Simulation"></canvas>
+          </div>
+
+          <div class="sim-controls">
+            <div class="field">
+              <label for="s-v0">Initial speed <span class="unit">(m/s)</span></label>
+              <input id="s-v0" type="range" min="0" max="20" step="0.5" value="10">
+              <div class="hint" id="s-v0-val">10 m/s</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="sim-reset" type="button">Reset</button>
+          <div class="sim-readout" id="sim-readout"></div>
+          <div class="sim-legend">
+            <strong>Legend:</strong> blue = analytic trajectory, orange = numeric.
+          </div>
+
+          <div class="callout note">
+            <div class="co-title">Interpretation</div>
+            <p>What the observed behaviour means and how it changes with the
+               parameters.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <section id="exercises">
+        <h2>Exercises and exam links</h2>
+        <ul class="ex-list">
+          <li>
+            <div class="ex-head">
+              <span class="ex-id">ch7-ex3</span>
+              <span class="ex-title">Short original description of the exercise</span>
+            </div>
+            <div class="ex-body">
+              <p><strong>Concept tested:</strong> …</p>
+              <p><strong>Required equations:</strong> …</p>
+              <p><strong>Method:</strong> …</p>
+              <p><strong>Calculator:</strong> <a href="#calculators">…</a> ·
+                 <strong>Notebook:</strong>
+                 <a href="../../notebooks/Example%20Topic/example_main.ipynb">…</a></p>
+            </div>
+            <details><summary>Worked solution guide</summary>
+              <ol><li>…</li></ol>
+            </details>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="page-foot">
+        <p>DTU 10060 Physics (PG) learning ecosystem ·
+           <a href="../../index.html">back to all topics</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+/* ==========================================================================
+   Reference pattern. Copy the structure, replace the physics.
+   ========================================================================== */
+(function () {
+  const $ = Phys.$;
+
+  /* ---------------------------------------------------------------- calc */
+  const calc = Phys.calculator({
+    id: "example-newton-second-law",
+    title: "Newton's second law — solve for the unknown",
+    equation: "F = m\\,a",
+    description: "Enter any two of the three quantities; select which one to solve for.",
+    fields: [
+      // NOTE: the physically-significant quantity comes FIRST, because the
+      // headless harness probes the first numeric field with a negative value
+      // and calls solve() directly. solve() must reject it itself.
+      { key: "m", label: "Mass", unit: "kg", value: 2, step: "0.1", min: 0.001, max: 1e6 },
+      { key: "F", label: "Resultant force", unit: "N", value: 10, step: "0.1", min: -1e9, max: 1e9 },
+      { key: "a", label: "Acceleration", unit: "m/s²", value: 5, step: "0.1", min: -1e9, max: 1e9 },
+      { key: "solve", label: "Solve for", type: "select", value: "a",
+        options: [
+          { value: "a", label: "Acceleration a" },
+          { value: "m", label: "Mass m" },
+          { value: "F", label: "Force F" }
+        ] }
+    ],
+    solve: (v) => {
+      // --- validate first: the harness calls solve() directly, so min/max on
+      // --- the fields above is NOT enough.
+      if (!isFinite(v.m) || v.m <= 0) return { error: "Mass must be a positive number (kg)." };
+      if (!isFinite(v.F)) return { error: "Resultant force must be a number (N)." };
+      if (!isFinite(v.a)) return { error: "Acceleration must be a number (m/s²)." };
+      const known = ["F", "m", "a"].filter((k) => k !== v.solve);
+      if (known.some((k) => !isFinite(v[k]))) {
+        return { error: "Enter values for both known quantities." };
+      }
+      let result, steps, interpretation;
+      if (v.solve === "a") {
+        if (v.m === 0) return { error: "Mass must be non-zero." };
+        result = v.F / v.m;
+        steps = [`$$a = \\frac{F}{m} = \\frac{${v.F}}{${v.m}} = ${Phys.fmt(result)}\\,\\mathrm{m/s^2}$$`];
+        interpretation = "The net force changes the momentum of the body.";
+      } else if (v.solve === "m") {
+        if (v.a === 0) return { error: "Cannot solve for mass when a = 0." };
+        result = v.F / v.a;
+        if (result <= 0) return { error: "A positive mass requires F and a to have the same sign." };
+        steps = [`$$m = \\frac{F}{a} = ${Phys.fmt(result)}\\,\\mathrm{kg}$$`];
+        interpretation = "A larger mass means the same force gives less acceleration.";
+      } else {
+        result = v.m * v.a;
+        steps = [`$$F = ma = ${Phys.fmt(result)}\\,\\mathrm{N}$$`];
+        interpretation = "The force is the rate of change of momentum.";
+      }
+      steps.push("Dimensional check: [N] = [kg]·[m/s²] ✓");
+      return {
+        result: Phys.num(result, v.solve === "a" ? "m/s²" : v.solve === "m" ? "kg" : "N"),
+        steps: steps,
+        method: "Newton's second law is a **fundamental law**, valid for a body of " +
+                "constant mass in an inertial frame, with all forces resolved along one axis."
+      };
+    }
+  });
+  const slot1 = document.getElementById("calc-slot-1");
+  if (slot1) slot1.appendChild(calc.node);
+
+  /* ------------------------------------------------------------- sim */
+  const canvas = document.getElementById("sim-canvas");
+  if (canvas) {
+    const stage = Phys.canvasStage(canvas, {
+      padding: 40, xMin: 0, xMax: 20, yMin: -5, yMax: 15,
+      xLabel: "x (m)", yLabel: "y (m)"
+    });
+    const g = 9.81, v0 = 10, dt = 1 / 240;
+    let t = 0, x = 0, y = 0, vx = v0, vy = 0, running = true;
+    const trail = [];
+
+    // Fixed-timestep accumulator so the integration is stable and
+    // independent of the display refresh rate.
+    let acc = 0, last = null;
+    const loop = Phys.animate((dtime) => {
+      if (!running) return;
+      if (last == null) last = dtime;
+      acc += dtime;
+      let guard = 0;
+      while (acc >= dt && guard++ < 500) {
+        acc -= dt;
+        // Semi-implicit Euler: update velocity first, then position.
+        vy -= g * dt;
+        x += vx * dt;
+        y += vy * dt;
+        t += dt;
+        trail.push({ x: x, y: y });
+        if (y < 0) { running = false; }
+      }
+    }, () => {
+      stage.drawGrid();
+      const th = stage.theme();
+      stage.ctx.clearRect(0, 0, stage.w, stage.h);
+      stage.drawGrid();
+      // Analytic trajectory for comparison.
+      stage.ctx.strokeStyle = th.accent;
+      stage.ctx.lineWidth = 2;
+      stage.ctx.beginPath();
+      for (let tt = 0; tt <= t + 0.001; tt += 0.02) {
+        const px = stage.X(v0 * tt);
+        const py = stage.Y(-0.5 * g * tt * tt);
+        if (tt === 0) stage.ctx.moveTo(px, py); else stage.ctx.lineTo(px, py);
+      }
+      stage.ctx.stroke();
+      // Numeric trail.
+      stage.ctx.strokeStyle = "#e08030";
+      stage.ctx.lineWidth = 2;
+      stage.ctx.beginPath();
+      trail.forEach((p, i) => {
+        const px = stage.X(p.x), py = stage.Y(p.y);
+        if (i === 0) stage.ctx.moveTo(px, py); else stage.ctx.lineTo(px, py);
+      });
+      stage.ctx.stroke();
+      // Body and velocity vector.
+      stage.ctx.fillStyle = th.accent;
+      stage.ctx.beginPath();
+      stage.ctx.arc(stage.X(x), stage.Y(y), 6, 0, 2 * Math.PI);
+      stage.ctx.fill();
+      stage.arrow(stage.X(x), stage.Y(y), stage.X(x + vx * 0.25), stage.Y(y + vy * 0.25), th.text, 2);
+      stage.label("v", stage.X(x + vx * 0.25) + 4, stage.Y(y + vy * 0.25) - 4, th.text);
+
+      const ro = document.getElementById("sim-readout");
+      if (ro) {
+        ro.textContent =
+          `t   = ${Phys.fmt(t)} s\n` +
+          `x   = ${Phys.fmt(x)} m\n` +
+          `y   = ${Phys.fmt(y)} m\n` +
+          `vx  = ${Phys.fmt(vx)} m/s\n` +
+          `vy  = ${Phys.fmt(vy)} m/s\n` +
+          `KE  = ${Phys.fmt(0.5 * (vx * vx + vy * vy))} J`;
+      }
+    });
+
+    const reset = document.getElementById("sim-reset");
+    if (reset) reset.addEventListener("click", () => {
+      t = 0; x = 0; y = 0; vx = v0; vy = 0; running = true; trail.length = 0;
+    });
+  }
+
+  /* ---------------------------------------------------------- page wiring */
+  Phys.initChrome({ themeKey: "phys-theme" });
+})();
+</script>
+</body>
+</html>
