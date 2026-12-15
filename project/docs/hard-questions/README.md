@@ -3,7 +3,7 @@
 The hardest questions in every topic of DTU 10060 Physics (PG), written
 as original multi-step problems with complete worked solutions.
 
-*Topics:* 20 &nbsp;&nbsp; *Questions:* 87
+*Topics:* 21 &nbsp;&nbsp; *Questions:* 92
 
 This file is generated from `project/docs/hard-questions/*.json` by
 `project/tools/build_hard_questions.py`.  The interactive version of
@@ -2080,6 +2080,236 @@ Here $V = 20.0\,\mathrm{m/s} > 8.165\,\mathrm{m/s}$, so both fragments move forw
 
 ---
 
+## Rotation, Torque and Angular Momentum
+
+`rotation` &mdash; 5 questions
+
+### 1. A cylinder rolling on a cart that is free to move
+
+`rotation/HQ-1` &middot; difficulty: hard
+
+Concepts: rolling without slipping on a moving support; coupled Newton equations for two bodies; static friction as a constraint force; work done by a static friction force; moment of inertia of a solid cylinder
+
+**Exam link.** Examstraening 2025 Q11 - a cylinder rolling down an incline while pulling a hanging mass: the rolling constraint and the energy bookkeeping that depends on it
+
+A uniform solid cylinder of mass $M = 2.00\ \mathrm{kg}$ and radius $R = 0.250\ \mathrm{m}$ stands on the horizontal top of a cart of mass $m = 4.00\ \mathrm{kg}$ that runs on frictionless rollers. The coefficient of static friction between the cylinder and the cart is $\mu_s = 0.30$. A horizontal force $F = 12.0\ \mathrm{N}$ is applied to the cylinder along its axis, so the line of action of the force passes through the cylinder's centre. Take $+x$ along the force; the cylinder rolls without slipping on the moving cart. Use $g = 9.81\ \mathrm{m/s^2}$.
+
+(a) Find the acceleration of the cart, the acceleration of the cylinder's centre of mass, the friction force on the cylinder, and the cylinder's angular acceleration (state the sense).
+
+(b) The friction force is static. Explain in which of the two bodies it does work, how much work it does, and verify the energy balance of the whole system $2.00\ \mathrm{s}$ after the start.
+
+(c) Find the smallest value of $\mu_s$ for which the cylinder keeps rolling without slipping on the cart.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Two coupled Newton equations plus the rolling constraint on a *moving* surface, then a work-energy check.
+
+The cylinder's contact point has the same velocity as the cart's top surface. With $\alpha$ the magnitude of the cylinder's clockwise angular acceleration,
+
+$$v_{\rm contact} = v_{\rm cm} - \alpha R = v_{\rm cart} \quad\Rightarrow\quad a_{\rm cm} - \alpha R = a_{\rm cart}.$$
+
+The applied force passes through the axis and produces no torque about the cylinder's own centre, so only friction does:
+
+$$I\alpha = |f|R, \qquad I = \tfrac{1}{2}MR^2 = 0.0625\ \mathrm{kg\,m^2}.$$
+
+Newton for the two bodies, with $f$ the friction on the cylinder measured along $+x$:
+
+$$Ma_{\rm cm} = F + f, \qquad m a_{\rm cart} = -f.$$
+
+Substituting $a_{\rm cm} = a_{\rm cart} + \alpha R = a_{\rm cart}\left(1 + mR^2/I\right)$ gives
+
+$$a_{\rm cart} = \frac{F}{M + m + MmR^2/I} = \frac{F}{3m+M} = \frac{12.0}{14.0} = 0.857\ \mathrm{m/s^2},$$
+
+and then $a_{\rm cm} = \frac{2m+M}{M}a_{\rm cart} = 4.286\ \mathrm{m/s^2}$, $f = -m a_{\rm cart} = -3.429\ \mathrm{N}$ (backwards) and $\alpha = |f|R/I = 13.71\ \mathrm{rad/s^2}$, clockwise.
+
+(b) A static friction force does no work only when its contact point is at rest in the ground frame. Here the contact point travels with the cart, so the friction on the cylinder does $W_{f,\rm cyl} = f\,\Delta x_{\rm cart} = -3.429 \times 1.714 = -5.878\ \mathrm{J}$, while the reaction on the cart does $+5.878\ \mathrm{J}$. The two cancel, so the system's kinetic-energy gain equals the work of $F$ alone. After $2.00\ \mathrm{s}$ the speeds are $v_{\rm cm} = 8.571\ \mathrm{m/s}$, $v_{\rm cart} = 1.714\ \mathrm{m/s}$ and $\omega = 27.43\ \mathrm{rad/s}$, and
+
+$$K = \tfrac{1}{2}Mv_{\rm cm}^2 + \tfrac{1}{2}I\omega^2 + \tfrac{1}{2}mv_{\rm cart}^2 = 96.98 + 5.88 = 102.86\ \mathrm{J} = F\,\Delta x_{\rm cm} = 12.0 \times 8.571\ \mathrm{J}.$$
+
+(c) $\mu_{s,\min} = |f|/(Mg) = 3.429/19.62 = 0.175 < 0.30$, so the cylinder keeps rolling. Consistency check: for a support fixed to the ground ($m \to \infty$) this gives $a_{\rm cm} \to 2F/3M = 4.00\ \mathrm{m/s^2}$, the standard result for a pulled cylinder.
+
+**Final answer.** $a_{\rm cart} = 0.857\ \mathrm{m/s^2}$ and $a_{\rm cm} = 4.286\ \mathrm{m/s^2}$, both forwards; friction on the cylinder $f = 3.43\ \mathrm{N}$ backwards; $\alpha = 13.71\ \mathrm{rad/s^2}$ clockwise; the friction does $-5.88\ \mathrm{J}$ on the cylinder and $+5.88\ \mathrm{J}$ on the cart, and $\mu_{s,\min} = 0.175$.
+
+**The trap.** Pretending the cart is fixed in the ground frame gives $a_{\rm cm} = 2F/3M = 4.00\ \mathrm{m/s^2}$ and $\alpha = a_{\rm cm}/R = 16.0\ \mathrm{rad/s^2}$, with a friction of $4.00\ \mathrm{N}$; the support moves, so both the rolling constraint and the friction impulse are different. The other trap is the slogan that static friction does no work - it does $-5.88\ \mathrm{J}$ on the cylinder here, because the contact point is carried along by the cart.
+
+</details>
+
+### 2. The force on the pivot of a swinging rod
+
+`rotation/HQ-2` &middot; difficulty: hard
+
+Concepts: moment of inertia of a rod about its end; energy method for a body on a fixed pivot; Newton's second law for the centre of mass; centripetal versus tangential acceleration; reaction force at a bearing
+
+**Exam link.** August 2017 Q9-Q11 - a stick swinging on a pivot: the bearing force (Q9), the torque balance (Q10) and the alpha-versus-angle graph (Q11)
+
+A uniform rod of mass $M = 4.00\ \mathrm{kg}$ and length $L = 1.20\ \mathrm{m}$ is pivoted at one end in a frictionless bearing. It is released from rest when horizontal, so its centre of mass is then at the same height as the pivot. Take $+x$ along the rod's initial direction (the direction in which the centre of mass starts to move), $+y$ upwards, and let $\varphi$ be the angle the rod has turned downwards from horizontal, so $\varphi = 0$ at release and $\varphi = 90^\circ$ when the rod hangs straight down. Use $g = 9.81\ \mathrm{m/s^2}$.
+
+(a) Find the angular speed of the rod and the speed of its centre of mass when it reaches the bottom.
+
+(b) Find the force $R$ that the pivot exerts on the rod: its magnitude and direction (a) at the moment of release, (b) when the rod has turned through $45^\circ$, and (c) at the bottom. Give the general expression for $R(\varphi)$.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Energy for the speeds, then Newton's second law for the centre of mass, which is where the bearing force enters.
+
+The pivot is fixed, so its force does no work and $I_O = ML^2/3 = 1.920\ \mathrm{kg\,m^2}$ about the pivot. The centre of mass is at $d = L/2$ from the axis and drops $d\sin\varphi$, so
+
+$$\tfrac{1}{2}I_O\omega^2 = Mg\,d\sin\varphi \quad\Rightarrow\quad \omega^2(\varphi) = \frac{3g\sin\varphi}{L}, \qquad \alpha = \frac{3g\cos\varphi}{2L}.$$
+
+At the bottom, $\omega = \sqrt{3g/L} = 4.952\ \mathrm{rad/s}$ and $v_{\rm cm} = \omega L/2 = 2.971\ \mathrm{m/s}$ (the free end moves twice as fast, at $5.943\ \mathrm{m/s}$).
+
+For the centre of mass, write $\mathbf{u}_r = (\cos\varphi,-\sin\varphi)$ along the rod and $\mathbf{u}_t = (-\sin\varphi,-\cos\varphi)$ along the motion. Then
+
+$$\mathbf{a}_{\rm cm} = -\omega^2 d\,\mathbf{u}_r + \alpha d\,\mathbf{u}_t, \qquad \mathbf{R} + (0,-Mg) = M\mathbf{a}_{\rm cm},$$
+
+which gives, component by component,
+
+$$R_x = -\frac{9Mg}{8}\sin 2\varphi, \qquad R_y = \frac{Mg}{4}\left(10 - 9\cos^2\varphi\right), \qquad |R| = \frac{Mg}{4}\sqrt{100 - 99\cos^2\varphi}.$$
+
+Numerically: at release ($\varphi = 0$) $\omega = 0$ and $\alpha = 3g/2L = 12.26\ \mathrm{rad/s^2}$, so $a_{\rm cm} = (0,-7.358)\ \mathrm{m/s^2}$ and $\mathbf{R} = (0, +9.81\ \mathrm{N})$: purely vertical, magnitude $Mg/4$. At $\varphi = 45^\circ$, $R_x = -44.15\ \mathrm{N}$ and $R_y = +53.96\ \mathrm{N}$, so $|R| = 69.71\ \mathrm{N}$, tilted $39.3^\circ$ from the vertical and leaning *backwards*, against the direction of the swing. At the bottom ($\varphi = 90^\circ$) $\alpha = 0$ and the only acceleration is the centripetal one, $a_{\rm cm} = \omega^2 d = 3g/2 = 14.72\ \mathrm{m/s^2}$ upwards, so $\mathbf{R} = (0, +98.10\ \mathrm{N}) = (5/2)Mg$ straight up.
+
+**Final answer.** $\omega_{\rm bottom} = 4.952\ \mathrm{rad/s}$ and $v_{\rm cm} = 2.971\ \mathrm{m/s}$; the pivot force is $9.81\ \mathrm{N}$ straight up at release, $69.71\ \mathrm{N}$ at $45^\circ$ ($44.15\ \mathrm{N}$ backwards and $53.96\ \mathrm{N}$ up), and $98.10\ \mathrm{N}$ straight up at the bottom; in general $|R(\varphi)| = \frac{Mg}{4}\sqrt{100-99\cos^2\varphi}$ with $R_x = -\frac{9Mg}{8}\sin 2\varphi$ and $R_y = \frac{Mg}{4}(10-9\cos^2\varphi)$.
+
+**The trap.** Writing the bearing force as $Mg + M a_{\rm cm}$ with a single (tangential) acceleration, or assuming the reaction is vertical. The centre of mass also has a centripetal acceleration $\omega^2 L/2$ towards the pivot, which is why the reaction at the bottom is $(5/2)Mg = 98.1\ \mathrm{N}$ and not $Mg$ or $2Mg$, and why a horizontal component appears in between - the missing centripetal term is exactly the trap of the August 2017 paper.
+
+</details>
+
+### 3. A bullet in a rolling cylinder: two phases
+
+`rotation/HQ-3` &middot; difficulty: hard
+
+Concepts: inelastic collision with a spinning body; linear and angular momentum during an impact; rolling constraint and slip; angular momentum about the contact point; work done by kinetic friction
+
+**Exam link.** May 2017 Q10-Q11 - a bullet embedding in a freely rotating cylinder: angular-momentum bookkeeping in an inelastic impact
+
+A uniform solid cylinder of mass $M = 2.00\ \mathrm{kg}$ and radius $R = 0.150\ \mathrm{m}$ rolls without slipping to the right with speed $v_0 = 6.00\ \mathrm{m/s}$ on a rough horizontal surface (kinetic friction coefficient $\mu_k = 0.40$ is available). A bullet of mass $m = 0.0200\ \mathrm{kg}$ travelling horizontally at $u = 400\ \mathrm{m/s}$ **to the left** strikes the cylinder along a horizontal line through the cylinder's centre and embeds in it. The impact is so fast that the friction impulse from the ground during the collision is negligible.
+
+(a) Find the translational speed and the angular speed of the cylinder immediately after the impact, and say whether the cylinder is still rolling without slipping.
+
+(b) Describe the motion that follows and find the translational speed and the angular speed at the instant rolling without slipping is restored, together with the kinetic energy dissipated by friction during this phase.
+
+(c) Compare the total kinetic energy before the impact with the kinetic energy after the slipping has ended, and account for the difference.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Phase 1 (impact): momentum bookkeeping, energy is *not* conserved. Phase 2 (sliding): angular momentum about the contact point is conserved.
+
+*Phase 1.* Linear momentum along $x$ (the friction impulse during the impact is neglected):
+
+$$Mv_0 - mu = (M+m)v_1 \quad\Rightarrow\quad v_1 = \frac{12.0 - 8.0}{2.02} = 1.980\ \mathrm{m/s}.$$
+
+Angular momentum about the cylinder's centre: the bullet's line of motion passes through the centre, so it carries no angular momentum about it, and the friction impulse is neglected, so the spin is unchanged:
+
+$$I\omega_1 = I\omega_0 \quad\Rightarrow\quad \omega_1 = \omega_0 = v_0/R = 40.0\ \mathrm{rad/s} \ \text{(clockwise)}.$$
+
+The rolling condition is therefore broken: the contact point slips backwards at $v_1 - \omega_1 R = 1.980 - 6.000 = -4.020\ \mathrm{m/s}$. Kinetic energy falls from $\tfrac{1}{2}Mv_0^2 + \tfrac{1}{2}mu^2 = 1636.0\ \mathrm{J}$ to $\tfrac{1}{2}(M+m)v_1^2 + \tfrac{1}{2}I\omega_1^2 = 21.96\ \mathrm{J}$; the impact is perfectly inelastic.
+
+*Phase 2.* Friction now acts forwards, on the cylinder, opposing the slip: it speeds up the translation and brakes the spin. Take the contact point $P$ as origin. The normal force and the friction act at $P$, and gravity's line of action passes through $P$, so the external torque about $P$ is zero and $L_P$ is conserved:
+
+$$I\omega_1 + (M+m)Rv_1 = I\omega_f + (M+m)Rv_f, \qquad v_f = R\omega_f .$$
+
+Hence $\omega_f = [I\omega_1 + (M+m)Rv_1]/[I + (M+m)R^2] = [0.900 + 0.600]/0.06795 = 22.075\ \mathrm{rad/s}$ and $v_f = R\omega_f = 3.311\ \mathrm{m/s}$; in closed form $v_f = (3Mv_0 - 2mu)/(3M + 2m) = 20.0/6.04 = 3.311\ \mathrm{m/s}$. A rigid-body simulation with $\mu_k = 0.40$ confirms it: the slip ends after $0.339\ \mathrm{s}$ at exactly $v_f = 3.311\ \mathrm{m/s}$, $\omega_f = 22.075\ \mathrm{rad/s}$.
+
+The energy at the end is $\tfrac{1}{2}(M+m)v_f^2 + \tfrac{1}{2}I\omega_f^2 = 16.56\ \mathrm{J}$, so the sliding phase dissipates $21.96 - 16.56 = 5.40\ \mathrm{J}$: friction brakes the spin faster than it accelerates the translation, so the cylinder speeds up while its total kinetic energy falls. Overall $1636.0\ \mathrm{J} \to 16.56\ \mathrm{J}$.
+
+**Final answer.** After the impact $v_1 = 1.980\ \mathrm{m/s}$ and $\omega_1 = 40.0\ \mathrm{rad/s}$ (clockwise), with the contact point slipping backwards at $4.02\ \mathrm{m/s}$; rolling is restored at $v_f = 3.311\ \mathrm{m/s}$ and $\omega_f = 22.08\ \mathrm{rad/s}$ (clockwise), with $5.40\ \mathrm{J}$ dissipated by friction and $16.56\ \mathrm{J}$ of kinetic energy left out of the initial $1636\ \mathrm{J}$.
+
+**The trap.** Conserving kinetic energy through the bullet impact (it is perfectly inelastic: $1636\ \mathrm{J} \to 22\ \mathrm{J}$), or keeping the rolling condition after the impact ($v_1 = \omega_1 R$ is false: the impact leaves a $4.02\ \mathrm{m/s}$ slip), or conserving energy during the sliding phase (friction does negative work there, because it brakes the spin faster than it accelerates the translation).
+
+</details>
+
+### 4. A gyroscope whose spin dies away
+
+`rotation/HQ-4` &middot; difficulty: hard
+
+Concepts: gyroscope precession; angular momentum and external torque; spin decay from pivot friction; validity conditions of the fast-top approximation; nutation
+
+A flywheel is pivoted at one end of its axle: a uniform disc of mass $M = 2.00\ \mathrm{kg}$ and radius $R = 0.200\ \mathrm{m}$ whose centre lies a distance $a = 0.300\ \mathrm{m}$ from the pivot along the axle. The axle is horizontal and the disc is spun up to $\omega_0 = 120\ \mathrm{rad/s}$ about the axle, then released. The pivot's bearing exerts a constant resisting torque $\tau_f = 0.060\ \mathrm{N\,m}$ on the spin. Use $g = 9.81\ \mathrm{m/s^2}$ and the course precession formula
+
+$$\Omega = \frac{F_g\,r}{I\,\omega},$$
+
+which assumes a steady, slow precession with the spin axis horizontal (so $\tau \perp L$ and the spin rate is much larger than the precession rate).
+
+(a) Find the initial precession rate $\Omega_0$ and the time for one precession revolution.
+
+(b) Find the spin rate and the precession rate $20.0\ \mathrm{s}$, $40.0\ \mathrm{s}$ and $60.0\ \mathrm{s}$ after the release.
+
+(c) Find the time at which the fast-top assumption first breaks down (take the breakdown point as $\Omega = \omega$) and the spin rate at that moment. Also give the time at which the ratio $\Omega/\omega$ first reaches $0.1$.
+
+(d) Describe what the gyroscope does after that point, and explain why the precession formula cannot be stretched to cover it.
+
+<details><summary>Worked solution</summary>
+
+**Route.** The precession formula plus the spin's own equation of motion; the hard part is noticing that the formula's validity condition is a moving target.
+
+The disc has $I = \tfrac{1}{2}MR^2 = 0.0400\ \mathrm{kg\,m^2}$ about the axle, so $L_0 = I\omega_0 = 4.800\ \mathrm{kg\,m^2/s}$. The weight $F_g = Mg = 19.62\ \mathrm{N}$ acts at the centre, a distance $a = 0.300\ \mathrm{m}$ from the pivot, and the torque $\tau_g = Mga = 5.886\ \mathrm{N\,m}$ is horizontal and perpendicular to the spin axis, so it turns $\mathbf{L}$ rather than changing its size.
+
+(a) $\Omega_0 = \tau_g/L_0 = 5.886/4.800 = 1.226\ \mathrm{rad/s}$, so one precession revolution takes $T = 2\pi/\Omega_0 = 5.124\ \mathrm{s}$. The validity condition is well satisfied at the start: $\Omega_0/\omega_0 = 0.0102$. (A full rigid-body simulation of the same disc gives $1.255\ \mathrm{rad/s}$, about $2.4\%$ higher; the difference is the small nutation that the fast-top formula ignores.)
+
+(b) The bearing torque opposes the spin and has no other effect on it:
+
+$$I\frac{d\omega}{dt} = -\tau_f \quad\Rightarrow\quad \omega(t) = \omega_0 - \frac{\tau_f}{I}t = 120 - 1.50\,t \ \mathrm{rad/s},$$
+
+so the spin reaches zero at $t = 80.0\ \mathrm{s}$. Substituting into $\Omega(t) = \tau_g/[I\omega(t)]$:
+
+$$t = 20.0\ \mathrm{s}:\ \omega = 90.0\ \mathrm{rad/s},\ \Omega = 1.635\ \mathrm{rad/s}; \qquad t = 40.0\ \mathrm{s}:\ \omega = 60.0,\ \Omega = 2.453; \qquad t = 60.0\ \mathrm{s}:\ \omega = 30.0,\ \Omega = 4.905\ \mathrm{rad/s}.$$
+
+The precession speeds up as the spin dies, exactly as $\Omega \propto 1/\omega$ demands.
+
+(c) Setting $\Omega = \omega$ gives $\omega_{\rm crit} = \sqrt{\tau_g/I} = \sqrt{147.15} = 12.13\ \mathrm{rad/s}$, reached at $t = (120 - 12.13)/1.50 = 71.9\ \mathrm{s}$. The milder criterion $\Omega = \omega/10$ is met already at $\omega = 38.36\ \mathrm{rad/s}$, $t = 54.4\ \mathrm{s}$.
+
+(d) After that the axis can no longer be treated as horizontal and the precession can no longer be treated as slow: the gyroscope sags, nutates and falls. The rigid-body simulation shows the axle already $18^\circ$ below horizontal at $t = 60\ \mathrm{s}$ and $21^\circ$ below at $t = 71.9\ \mathrm{s}$. The formula $\Omega = \tau/L$ came from $\mathbf{L}$ being almost parallel to the axle and $\boldsymbol{\tau}$ perpendicular to it; once $\Omega$ is comparable to $\omega$, the angular momentum is no longer almost parallel to the axle and the relation no longer describes the motion.
+
+**Final answer.** $\Omega_0 = 1.226\ \mathrm{rad/s}$ with a precession period of $5.124\ \mathrm{s}$; $\omega(t) = 120 - 1.50\,t\ \mathrm{rad/s}$ and $\Omega(t) = 5.886/[0.0400\,\omega(t)]$, giving $\Omega = 1.635$, $2.453$ and $4.905\ \mathrm{rad/s}$ at $t = 20.0$, $40.0$ and $60.0\ \mathrm{s}$; the fast-top condition fails at $t = 71.9\ \mathrm{s}$ with $\omega = 12.13\ \mathrm{rad/s}$ (and $\Omega/\omega = 0.1$ already at $t = 54.4\ \mathrm{s}$), after which the gyroscope sags, nutates and falls.
+
+**The trap.** Treating $\Omega = \tau/L$ as a constant rate and forgetting that the bearing friction keeps eating the spin: the precession rate grows from $1.23$ to $4.91\ \mathrm{rad/s}$ within a minute, and the formula's own condition $\omega \gg \Omega$ is violated after about $72\ \mathrm{s}$. Taking the lever arm of the weight to be the radius $R$ instead of the pivot-to-centre distance $a$ gives $\Omega = 0.818\ \mathrm{rad/s}$, $33\%$ too small.
+
+</details>
+
+### 5. The yo-yo and the spool: the same body, two geometries
+
+`rotation/HQ-5` &middot; difficulty: hard
+
+Concepts: rolling and unwinding constraints; moment of inertia about the symmetry axis; tension and torque about the centre of mass; work done by a tension applied to a moving contact point; static friction on a driven spool
+
+A spool has mass $M = 0.500\ \mathrm{kg}$, outer radius $R = 0.050\ \mathrm{m}$ and hub radius $r = 0.020\ \mathrm{m}$; its moment of inertia about its symmetry axis is $I = 6.25\times 10^{-4}\ \mathrm{kg\,m^2}$, the same as that of a uniform solid cylinder of radius $R$. A light, inextensible string is wound around the hub. Use $g = 9.81\ \mathrm{m/s^2}$.
+
+(a) *Hanging from the ceiling.* The string is fixed to the ceiling and does not slip on the hub, so the spool unwinds as it falls. Find the acceleration with which the spool descends and the string tension, and show that the tension does no work. After the spool has fallen $0.500\ \mathrm{m}$, find its translational speed, its spin rate, and how the kinetic energy is divided between translation and rotation.
+
+(b) *On a table.* The spool now lies on a rough horizontal table, the string leaves the hub tangentially at the bottom of the hub and is pulled horizontally with a constant force $F = 2.00\ \mathrm{N}$. Assuming the spool rolls without slipping on the table, find the acceleration of the centre, the friction force on the spool and the angular acceleration, and state the minimum coefficient of static friction needed.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Newton plus torque for the centre of mass, with the constraint that the string does not slip on the hub; the same constraint with a different geometry in part (b).
+
+*(a) Ceiling.* The string's contact point on the hub is instantaneously at rest, so $v_{\rm cm} = r\omega$. Translation and rotation about the centre of mass:
+
+$$Mg - T = Ma, \qquad Tr = I\alpha = I\frac{a}{r} \quad\Rightarrow\quad T = \frac{Ia}{r^2}.$$
+
+Hence $a = g/(1 + I/(Mr^2)) = g/(1+3.125) = 8g/33 = 2.378\ \mathrm{m/s^2}$ and $T = M(g-a) = 25Mg/33 = 3.716\ \mathrm{N}$, well below $Mg = 4.905\ \mathrm{N}$. The tension does no work because its point of application (the string on the hub) is instantaneously at rest. After a fall of $h = 0.500\ \mathrm{m}$:
+
+$$v = \sqrt{2ah} = 1.542\ \mathrm{m/s}, \qquad \omega = \frac{v}{r} = 77.11\ \mathrm{rad/s}, \qquad K_{\rm trans} = \tfrac{1}{2}Mv^2 = 0.595\ \mathrm{J}, \qquad K_{\rm rot} = \tfrac{1}{2}I\omega^2 = 1.858\ \mathrm{J},$$
+
+with $K_{\rm rot}/K_{\rm trans} = I/(Mr^2) = 3.125$ and $K_{\rm total} = 2.4525\ \mathrm{J} = Mgh$, as it must be. The result is independent of $R$: only the hub radius enters.
+
+*(b) Table.* Take $+x$ along the pull, $z$ out of the page (counter-clockwise positive). The tension $F$ acts at the bottom of the hub (moment arm $r$, torque $+rF$), the friction $f$ acts at the bottom of the outer rim (moment arm $R$, torque $+Rf$), and the rolling condition is $v_{\rm cm} = R\omega$ with $\omega$ clockwise, so $a = -R\alpha$:
+
+$$Ma = F + f, \qquad I\alpha = rF + Rf, \qquad a = -R\alpha .$$
+
+Solving,
+
+$$a = \frac{FR(R-r)}{I + MR^2} = \frac{2F(R-r)}{3MR} = 1.600\ \mathrm{m/s^2}, \qquad f = -\frac{F(I + MRr)}{I + MR^2} = -\frac{F(R+2r)}{3R} = -1.200\ \mathrm{N},$$
+
+and $\alpha = -32.0\ \mathrm{rad/s^2}$, i.e. $32.0\ \mathrm{rad/s^2}$ clockwise. The check $Ma = 0.800\ \mathrm{N} = F + f$ closes. The energy route agrees: the string's contact point moves at $(R-r)\omega$, so $W_F = F(R-r)\,\Delta\theta = \tfrac{1}{2}(MR^2 + I)\omega^2$. The spool is therefore dragged *towards* the pull while the friction on it points *backwards*; $\mu_{s,\min} = |f|/(Mg) = 1.200/4.905 = 0.245$.
+
+**Final answer.** (a) $a = \frac{8g}{33} = 2.378\ \mathrm{m/s^2}$ downwards and $T = \frac{25Mg}{33} = 3.716\ \mathrm{N}$; after $0.500\ \mathrm{m}$, $v = 1.542\ \mathrm{m/s}$, $\omega = 77.11\ \mathrm{rad/s}$, $K_{\rm trans} = 0.595\ \mathrm{J}$, $K_{\rm rot} = 1.858\ \mathrm{J}$. (b) $a = 1.600\ \mathrm{m/s^2}$ in the pull direction, $f = 1.20\ \mathrm{N}$ backwards, $\alpha = 32.0\ \mathrm{rad/s^2}$ clockwise, and $\mu_{s,\min} = 0.245$.
+
+**The trap.** In (a) treating the spool as falling freely or the tension as $Mg$: the tension is $24\%$ below $Mg$ and the acceleration is $4.1$ times smaller than $g$, because the string's contact point is at rest and all the work goes into rotation. In (b) assuming that friction must push the spool forward: the string pulls *below* the axis, so the spool accelerates towards the pull while the friction on it points backwards.
+
+</details>
+
+---
+
 ## Harmonic Motion and Oscillations
 
 `harmonic-motion` &mdash; 5 questions
@@ -2611,7 +2841,7 @@ Use $T$ in kelvin everywhere an absolute temperature appears.
 
 Step 1 — does all the ice melt? Cooling the water to 0 °C releases $m_w c_w(80\,\mathrm{K}) = 0.400\cdot 4186\cdot 80 = 134\ \mathrm{kJ}$; melting all the ice needs $m_i L_f = 0.200\cdot 334 = 66.8\ \mathrm{kJ}$. Since $134 > 66.8$ kJ, all the ice melts and the final state is liquid water at $T_f > 273.15\ \mathrm{K}$.
 
-Step 2 — final temperature: $m_w c_w(T_h - T_f) = m_i L_f + m_i c_w(T_f - T_i)$, so $T_f = \frac{m_w c_w T_h + m_i c_w T_i - m_i L_f}{(m_w + m_i)c_w} = 299.9\ \mathrm{K} = 26.7\ ^\circ\mathrm{C}$.
+Step 2 — final temperature: $m_w c_w(T_h - T_f) = m_i L_f + m_i c_w(T_f - T_i)$, so $T_f = \frac{m_w c_w T_h + m_i c_w T_i - m_i L_f}{(m_w + m_i)c_w} = 299.9\ \mathrm{K} = 26.7\ {}^\circ\mathrm{C}$.
 
 Step 3 — entropy. The ice first melts at 273.15 K and then warms as water: $\Delta S_i = \frac{m_i L_f}{273.15} + m_i c_w\ln\frac{T_f}{273.15} = \frac{66800}{273.15} + 0.200\cdot 4186\cdot\ln\frac{299.9}{273.15} = +323\ \mathrm{J/K}$. The original water: $\Delta S_w = m_w c_w\ln\frac{T_f}{T_h} = 0.400\cdot 4186\cdot\ln\frac{299.9}{353.15} = -274\ \mathrm{J/K}$. The reversible-path point: the ice actually melts irreversibly in contact with warmer water, but entropy is a state function, so the reversible path (melt at 273.15 K, then warm reversibly) gives the same $\Delta S_i$.
 
@@ -3301,7 +3531,7 @@ so the non-relativistic treatment is consistent. Check: $V(1) = -50\,\mathrm{V} 
 
 Concepts: temperature dependence of resistance; Joule heating at a fixed supply voltage; self-consistent operating point with two algebraic roots
 
-A resistor has resistance $R_0 = 10.0\,\Omega$ at $T_0 = 20.0\,^{\circ}\mathrm{C}$ and temperature coefficient $\alpha = 3.90\times10^{-3}\,\mathrm{K^{-1}}$ (linear model). It is connected across a fixed $12.0\,\mathrm{V}$ supply and warms up, losing heat to its surroundings at $P_{\rm out} = h(T-T_{\rm amb})$ with $h = 0.500\,\mathrm{W/K}$ and $T_{\rm amb} = 20.0\,^{\circ}\mathrm{C}$. Assume the resistor is ohmic at each temperature and that all electrical power leaves through this thermal link.
+A resistor has resistance $R_0 = 10.0\,\Omega$ at $T_0 = 20.0\,{}^{\circ}\mathrm{C}$ and temperature coefficient $\alpha = 3.90\times10^{-3}\,\mathrm{K^{-1}}$ (linear model). It is connected across a fixed $12.0\,\mathrm{V}$ supply and warms up, losing heat to its surroundings at $P_{\rm out} = h(T-T_{\rm amb})$ with $h = 0.500\,\mathrm{W/K}$ and $T_{\rm amb} = 20.0\,{}^{\circ}\mathrm{C}$. Assume the resistor is ohmic at each temperature and that all electrical power leaves through this thermal link.
 
 **(a)** Write the steady-state energy balance and show that it is a quadratic in $\theta = T - T_0$.
 
@@ -3325,9 +3555,9 @@ $$\theta = \frac{-5 \pm \sqrt{25 + 4(0.0195)(144)}}{2(0.0195)} = \frac{-5 \pm 6.
 
 giving $\theta_1 = +26.1\,\mathrm{K}$ and $\theta_2 = -282.5\,\mathrm{K}$.
 
-Root $\theta_2$ is unphysical: it would give $R = 10(1 + 0.0039\times(-282.5)) = -1.02\,\Omega < 0$ — a negative resistance — and lies far outside the range where the linear model about $T_0 = 20\,^{\circ}\mathrm{C}$ is valid. The physical root is $\theta_1 = +26.1\,\mathrm{K}$, i.e.
+Root $\theta_2$ is unphysical: it would give $R = 10(1 + 0.0039\times(-282.5)) = -1.02\,\Omega < 0$ — a negative resistance — and lies far outside the range where the linear model about $T_0 = 20\,{}^{\circ}\mathrm{C}$ is valid. The physical root is $\theta_1 = +26.1\,\mathrm{K}$, i.e.
 
-$$T = 46.1\,^{\circ}\mathrm{C}.$$
+$$T = 46.1\,{}^{\circ}\mathrm{C}.$$
 
 At the operating point:
 
@@ -3339,7 +3569,7 @@ Checks: $I^2R = (1.089)^2(11.02) = 13.07\,\mathrm{W}$ and $V^2/R = 144/11.02 = 1
 
 The cold-resistance estimate uses $I_0 = 12.0/10.0 = 1.20\,\mathrm{A}$ and $P_0 = I_0^2R_0 = 14.4\,\mathrm{W}$. It is wrong because the supply holds the **voltage** fixed, not the current: as the resistor warms, $R$ rises and the current falls to $1.09\,\mathrm{A}$, so $P = V^2/R$ drops to $13.1\,\mathrm{W}$. (At fixed current, $P = I^2R$ would grow with $R$ — the form must match what is held fixed.)
 
-Validity: linear $R(T)$ near $T_0 = 20\,^{\circ}\mathrm{C}$; steady state; all heat leaves through the single linear link (no radiation or other paths); ohmic behaviour at every temperature.
+Validity: linear $R(T)$ near $T_0 = 20\,{}^{\circ}\mathrm{C}$; steady state; all heat leaves through the single linear link (no radiation or other paths); ohmic behaviour at every temperature.
 
 **Final answer.** Physical root: T = 46.1 °C (theta = +26.1 K; the other root theta = -282.5 K gives R = -1.02 Omega < 0 and is unphysical); R = 11.0 Omega; I = 1.09 A; P = 13.1 W. The cold-resistance estimate P = 14.4 W is wrong at fixed voltage.
 
@@ -3353,7 +3583,7 @@ Validity: linear $R(T)$ near $T_0 = 20\,^{\circ}\mathrm{C}$; steady state; all h
 
 Concepts: resistance of a wire R = rho L / A; Joule heating in transmission lines; the return cable doubles the loss; loss fraction scales as 1 / Delta V^2 at fixed power
 
-An HVDC link delivers $P_0 = 500\,\mathrm{MW}$ at a line voltage $\Delta V_0$ through two identical copper cables, one out and one back, each of length $L = 800\,\mathrm{km}$. Copper resistivity $\rho = 1.68\times10^{-8}\,\Omega\cdot\mathrm{m}$ (taken at $20\,^{\circ}\mathrm{C}$, temperature-independent here). In the course's simplified model the source holds $\Delta V_0$ fixed and delivers $P_0$, so the current is $I = P_0/\Delta V_0$ and the cable voltage drop does not feed back on it.
+An HVDC link delivers $P_0 = 500\,\mathrm{MW}$ at a line voltage $\Delta V_0$ through two identical copper cables, one out and one back, each of length $L = 800\,\mathrm{km}$. Copper resistivity $\rho = 1.68\times10^{-8}\,\Omega\cdot\mathrm{m}$ (taken at $20\,{}^{\circ}\mathrm{C}$, temperature-independent here). In the course's simplified model the source holds $\Delta V_0$ fixed and delivers $P_0$, so the current is $I = P_0/\Delta V_0$ and the cable voltage drop does not feed back on it.
 
 **(a)** At $\Delta V_0 = 600\,\mathrm{kV}$, find the current and the diameter $d$ of each round cable such that the total resistive loss is $4.0\%$ of $P_0$.
 

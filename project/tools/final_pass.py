@@ -130,6 +130,10 @@ def main() -> int:
                      [str(PY), "-I", str(TOOLS / "check_topic_structure.py")]))
     steps.append(run("check_status_labels",
                      [str(PY), "-I", str(TOOLS / "check_status_labels.py")]))
+    # Every maths span on the site is rendered with the vendored KaTeX, so a
+    # formula KaTeX refuses to parse is caught here and not in the browser.
+    steps.append(run("check_math_render",
+                     [str(PY), "-I", str(TOOLS / "check_math_render.py")]))
 
     if not args.no_exec:
         steps.append(run("run_notebooks",
