@@ -1156,7 +1156,7 @@ Three scripts, and the chain they form:
 
 | Script | Role |
 |---|---|
-| `project/tools/wave9-critique-hard-questions.js` | one **independent critic** per topic, then one **adversarial verifier** per topic, then a global critic and a completeness critic |
+| `project/tools/wave9-critique-hard-questions.js` | one **independent critic** per topic, then one **adversarial verifier** per topic, then a **global critic** that also carries the coverage and completeness checks |
 | `project/tools/collect_hq_critique.py` | unpacks the workflow transcript into repair briefs |
 | `project/tools/wave10-fix-hard-questions.js` | one **repair agent** per topic applies the confirmed findings; a final global agent re-checks the whole set |
 

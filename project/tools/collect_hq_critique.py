@@ -189,6 +189,9 @@ def main() -> int:
     ap.add_argument("run_dir", help="the workflow run directory (the runId folder)")
     ap.add_argument("--dry-run", action="store_true",
                     help="print what would be written and write nothing")
+    ap.add_argument("--slugs-only", action="store_true",
+                    help="print the topics that have at least one confirmed "
+                         "finding, one per line, and write nothing")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir).expanduser().resolve()
@@ -253,6 +256,15 @@ def main() -> int:
     total = sum(len(v) for v in all_findings.values())
     print("topics critiqued : %d" % len(critiques))
     print("confirmed findings: %d" % total)
+
+    if args.slugs_only:
+        # The coordinator needs the list of topics that actually have a
+        # repair to do.  A topic whose every finding was refuted has no
+        # repair, and sending it to the repair wave would only burn an
+        # agent.
+        print("\n".join(slug for slug in sorted(all_findings)
+                        if slug != "global" and all_findings[slug]))
+        return 0
 
     if args.dry_run:
         for slug in sorted(all_findings):
