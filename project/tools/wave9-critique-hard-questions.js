@@ -371,11 +371,18 @@ for (let i = 0; i < SELECTED.length; i += BATCH) {
 
 let global = null
 if (RUN_GLOBAL) {
-  global = await agent(GLOBAL_PROMPT, {
-    label: 'critique:global',
-    phase: 'Critique',
-    schema: GLOBAL_SCHEMA,
-  })
+  /* The upstream provider occasionally dies on a long agent.  A dead global
+     critic must not throw away the per-topic critiques that already ran, so
+     the failure is caught and reported instead of propagated. */
+  try {
+    global = await agent(GLOBAL_PROMPT, {
+      label: 'critique:global',
+      phase: 'Critique',
+      schema: GLOBAL_SCHEMA,
+    })
+  } catch (err) {
+    log(`the global critic failed: ${err && err.message ? err.message : err}`)
+  }
 }
 
 results.forEach(r => {

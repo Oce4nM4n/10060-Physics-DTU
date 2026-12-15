@@ -429,3 +429,28 @@ from `FUNDAMENTAL LAW`, `DERIVED FORMULA (UNDER ASSUMPTIONS)`,
 `MATHEMATICAL IDENTITY`, `APPROXIMATION` and `DEFINITION`.  The "30 of the
 427" figure quoted in the entry above was the pre-repair measurement; the gap
 is now **0**, and the gate runs as part of `final_pass.py`.
+
+### 2.5 Notebook execution was only partially evidenced — RESOLVED
+
+`project/docs/notebook-test-report.json` used to hold a single result, because
+a `--slug` run overwrote the aggregate report.  Two things changed.
+
+* `project/tools/run_notebooks.py` now writes a **full** run to the aggregate
+  report and a `--slug` run to its own `notebook-test-report.<slug>.json`, so a
+  partial run can never clobber the aggregate again.  The per-slug files were
+  by-products of one debugging pass; they have been deleted, because the
+  aggregate report supersedes them.
+* The full run was re-executed from scratch:
+
+```
+29/29 notebooks passed
+report -> project/docs/notebook-test-report.json
+```
+
+  with `"scope": "all"` and 29 PASS results, 0 FAIL.  The 19 preserved
+  `Course Originals/` notebooks are excluded from that run by design; they were
+  audited separately by the new
+  `project/tools/check_course_originals.py`, which now reports **18 of 19
+  passing** — see §5.8 of `project/docs/qa-report.md` for the one remaining
+  failure (a wheel measurement CSV that is not in the repository) and for the
+  two repairs that got the other three notebooks running.

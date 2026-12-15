@@ -3,7 +3,7 @@
 The hardest questions in every topic of DTU 10060 Physics (PG), written
 as original multi-step problems with complete worked solutions.
 
-*Topics:* 8 &nbsp;&nbsp; *Questions:* 37
+*Topics:* 20 &nbsp;&nbsp; *Questions:* 87
 
 This file is generated from `project/docs/hard-questions/*.json` by
 `project/tools/build_hard_questions.py`.  The interactive version of
@@ -1130,7 +1130,7 @@ $$R_0 = 1.485795\quad\bigl(U(R_0) = -0.0140516\bigr).$$
 
 Concepts: spring work and elastic energy; static versus kinetic friction; work-energy theorem with gravity and friction; quadratic energy balance and its two roots; validity conditions
 
-**Exam link.** May 2019 Q10 — spring energy converted into kinetic energy (here the same physics is done with an energy budget instead of solving the ODE)
+**Exam link.** May 2019 Q10 — the speed of a block launched by compressed springs (the same spring-energy-to-kinetic-energy route, here with friction on an incline)
 
 A light spring is anchored at the foot of a rough incline and is attached to a block of mass $m = 2.00\ \mathrm{kg}$. The spring constant is $k = 400\ \mathrm{N/m}$. The block is held at the anchor point with the spring compressed by $x_0 = 0.150\ \mathrm{m}$ (measured from the spring's unstretched length) and is then released from rest. The incline makes an angle $\theta = 30.0^\circ$ with the horizontal. The coefficients of friction are $\mu_s = 0.300$ (static) and $\mu_k = 0.200$ (kinetic). Take $g = 9.81\ \mathrm{m/s^2}$.
 
@@ -1144,23 +1144,23 @@ A light spring is anchored at the foot of a rough incline and is attached to a b
 
 <details><summary>Worked solution</summary>
 
-**Route.** Two phases: first the spring pushes the block up the incline to a turning point, then the block slides back down. Because the incline is straight and every force is constant, one energy equation per phase is enough — no kinematics needed. The subtlety is that the distance the block travels is *not* the spring's final extension.
+**Route.** Two phases: the spring pushes the block up the incline to a turning point, then the block slides back down. Every force is constant, so one energy equation per phase is enough. The subtlety: the distance travelled is *not* the spring's final extension.
 
-**Step 1 — (a) does it break loose?** At release the spring pushes along the incline with $F_s = kx_0 = 400(0.150) = 60.0\ \mathrm{N}$, the downslope weight component is $mg\sin\theta = (2.00)(9.81)(0.500) = 9.81\ \mathrm{N}$, and the normal force is $N = mg\cos\theta = (2.00)(9.81)(0.8660) = 16.99\ \mathrm{N}$, so the largest static friction available is $\mu_s N = 0.300(16.99) = 5.10\ \mathrm{N}$. The net up-slope driving force is $60.0 - 9.81 - 5.10 = +45.1\ \mathrm{N} > 0$: **the block breaks loose** and from then on $\mu_k$ applies. The condition to check is $kx_0 > mg\sin\theta + \mu_s mg\cos\theta$; had the spring been weaker the block would have stayed where it was.
+**Step 1 — (a) does it break loose?** At release the spring pushes along the incline with $F_s = kx_0 = 60.0\ \mathrm{N}$, the downslope weight component is $mg\sin\theta = 9.81\ \mathrm{N}$, and $N = mg\cos\theta = 16.99\ \mathrm{N}$, so the largest static friction is $\mu_s N = 5.10\ \mathrm{N}$. The net up-slope drive is $60.0 - 9.81 - 5.10 = +45.1\ \mathrm{N} > 0$: **the block breaks loose** and $\mu_k$ applies from then on. The condition is $kx_0 > mg\sin\theta + \mu_s mg\cos\theta$.
 
-**Step 2 — (b) the turning point.** Let $S$ be the distance travelled up the incline from the release point and $X = S - x_0$ the spring's extension at the turning point (positive = stretched). The spring's work is $\tfrac12 k(x_0^2 - X^2)$, gravity's is $-mg\sin\theta\,S$ and friction's is $-\mu_k mg\cos\theta\,S$; the kinetic energy is zero at both ends, so
+**Step 2 — (b) the turning point.** Let $S$ be the distance travelled up the incline from the release point and $X = S - x_0$ the spring's extension there (positive = stretched). The spring's work is $\tfrac12 k(x_0^2 - X^2)$, gravity's is $-mg\sin\theta\,S$ and friction's is $-\mu_k mg\cos\theta\,S$; the kinetic energy is zero at both ends, so
 
 $$\tfrac12 k\left(x_0^2 - (S-x_0)^2\right) = \left(mg\sin\theta + \mu_k mg\cos\theta\right)S .$$
 
-The bracket on the right is $B = 9.81 + 3.398 = 13.208\ \mathrm{N}$, so $\tfrac12 k(2x_0 S - S^2) = BS$, i.e. $S(kx_0 - B) - \tfrac12 k S^2 = 0$, i.e. $S\left[(kx_0 - B) - \tfrac12 k S\right] = 0$. The two algebraic roots are $S = 0$ (the release point itself: the block has not moved) and $S = 2x_0 - 2B/k = 0.300 - 0.06604 = 0.23396\ \mathrm{m}$. Only the second is physical. So the block travels $S = 0.234\ \mathrm{m}$ up the incline and the spring ends stretched by $X = 0.23396 - 0.150 = 0.08396\ \mathrm{m}$.
+With $B = 9.81 + 3.398 = 13.208\ \mathrm{N}$ this becomes $\tfrac12 k(2x_0 S - S^2) = BS$, i.e. $S\left[(kx_0 - B) - \tfrac12 k S\right] = 0$. The two algebraic roots are $S = 0$ (the block has not moved) and $S = 2x_0 - 2B/k = 0.300 - 0.06604 = 0.23396\ \mathrm{m}$; only the second is physical. So the block travels $S = 0.234\ \mathrm{m}$ up the incline and the spring ends stretched by $X = 0.08396\ \mathrm{m}$.
 
-**Step 3 — (c) the way back.** On the way down the stretched spring pulls the block down the incline, gravity also helps, and friction still opposes the motion (it acts up the incline). From the turning point to $x = 0$:
+**Step 3 — (c) the way back.** On the way down the stretched spring pulls the block down the incline, gravity also helps, and friction still opposes the motion. From the turning point to $x = 0$:
 
 $$\tfrac12 mv^2 = \tfrac12 kX^2 + mg\sin\theta\,X - \mu_k mg\cos\theta\,X = 1.4098 + 0.8236 - 0.2853 = 1.9481\ \mathrm{J},$$
 
 so $v = \sqrt{2(1.9481)/2.00} = 1.396\ \mathrm{m/s}$.
 
-**Step 4 — (d) checks.** (i) $S = 0.234\ \mathrm{m} > x_0 = 0.150\ \mathrm{m}$, so the block does pass the unstretched length; equivalently the spring's stored energy at release, $\tfrac12 kx_0^2 = 4.50\ \mathrm{J}$, exceeds the $Bx_0 = 1.98\ \mathrm{J}$ needed to push the block the first $x_0 = 0.150\ \mathrm{m}$. (ii) The spring and the weight both act along the incline, so $N = mg\cos\theta = 16.99\ \mathrm{N}$ on the way down as well and $f = \mu_k N = 3.40\ \mathrm{N}$; the downslope drive $mg\sin\theta = 9.81\ \mathrm{N} > f$, so the block cannot stop before it reaches $x = 0$.
+**Step 4 — (d) checks.** (i) $S = 0.234\ \mathrm{m} > x_0 = 0.150\ \mathrm{m}$, so the block does pass the unstretched length; equivalently $\tfrac12 kx_0^2 = 4.50\ \mathrm{J} > Bx_0 = 1.98\ \mathrm{J}$, the energy needed for the first $0.150\ \mathrm{m}$. (ii) The spring and the weight act along the incline, so $N = 16.99\ \mathrm{N}$ and $f = \mu_k N = 3.40\ \mathrm{N}$ on the way down too; the downslope drive $mg\sin\theta = 9.81\ \mathrm{N} > f$, so the block cannot stop before it reaches $x = 0$.
 
 **Final answer.** $S = 0.234\ \mathrm{m}$ up the incline (spring stretched $0.0840\ \mathrm{m}$ at the turning point); on the way back the block passes the unstretched length with $v = 1.40\ \mathrm{m/s}$.
 
@@ -1174,7 +1174,7 @@ so $v = \sqrt{2(1.9481)/2.00} = 1.396\ \mathrm{m/s}$.
 
 Concepts: work of kinetic friction; laboratory frame versus the frame of the sliding surface; Newton's third law and the work of a force pair; average power; energy balance for a driven belt
 
-**Exam link.** May 2020 Q13 — an inclined conveyor belt (asked there as a force problem; the same set-up is asked here as a work-and-energy question)
+**Exam link.** May 2020 Q13 — a block on a moving belt on an incline (asked there as an acceleration problem; the same set-up is asked here as a work-and-energy question)
 
 A horizontal conveyor belt runs at a constant speed $v_b = 2.50\ \mathrm{m/s}$ to the right. A block of mass $m = 3.00\ \mathrm{kg}$ is dropped onto the belt at $t = 0$ with zero horizontal velocity (the belt is long enough that the block never reaches its end). The coefficient of kinetic friction between the block and the belt is $\mu_k = 0.300$. Take $g = 9.81\ \mathrm{m/s^2}$.
 
@@ -1214,7 +1214,7 @@ In that time the belt surface travels $v_b t = 2.1237\ \mathrm{m}$ and the block
 
 Concepts: path independence of the work of gravity; path dependence of the work of friction; energy budget over a multi-stage route; thermal energy as the missing term; normal force on a slope
 
-**Exam link.** Training set 2025 Q6 — the thermal energy generated by a ski jumper (an energy budget with a dissipation channel)
+**Exam link.** Training set 2025 Q6 — an energy balance with a dissipation channel, mgh = ½mv² + E_thermal (the same bookkeeping, here over a multi-stage route)
 
 A block of mass $m = 3.00\ \mathrm{kg}$ is released from rest at the top of a rough slope and slides down onto a horizontal rough shelf, then up a second rough slope, where it comes to rest. All the surfaces have the same coefficient of kinetic friction $\mu_k = 0.250$. The first slope makes an angle $\alpha = 40.0^\circ$ with the horizontal and the vertical drop from the release point to the shelf is $h = 6.00\ \mathrm{m}$. The shelf is $L = 10.0\ \mathrm{m}$ long, and the second slope makes an angle $\beta = 25.0^\circ$ with the horizontal. Take $g = 9.81\ \mathrm{m/s^2}$.
 
@@ -1630,6 +1630,204 @@ But $K = E - U$ is unchanged ($2.033 - 1.087 = 0.946\ \mathrm{J}$), and the turn
 
 ---
 
+## Energy Conservation
+
+`energy-conservation` &mdash; 4 questions
+
+### 1. A bead on a double-hump wire
+
+`energy-conservation/HQ-1` &middot; difficulty: hard
+
+Concepts: potential-energy landscape; turning points and barriers; stable and unstable equilibrium; separatrix and asymptotic approach; force from a height profile
+
+**Exam link.** Exam training 2025 Q7 — reading the four energy curves of a bungee jump (keys A, E, H, L)
+
+A small bead of mass $m = 0.500\ \mathrm{kg}$ slides without friction on a thin wire that lies in a vertical plane. Let $x$ be the horizontal coordinate along the wire, with $x = 0$ at the centre, and put the zero of gravitational potential energy at the lowest point of the wire. The height of the wire above that point is
+
+$$h(x) = \frac{(x^2 - a^2)^2}{4a^2}, \qquad a = 1.00\ \mathrm{m}.$$
+
+The wire therefore has two valleys at $x = \pm a$ (where $h = 0$) and one crest at $x = 0$ (where $h = a^2/4 = 0.250\ \mathrm{m}$). Use $g = 9.81\ \mathrm{m/s^2}$.
+
+The bead is released from rest at $x_0 = 1.60\ \mathrm{m}$, to the right of the right-hand valley.
+
+(a) Find every equilibrium point of the bead and say which are stable and which are unstable.
+
+(b) Does the bead cross the crest at $x = 0$? Give an energy argument, and if it does, find its speed there.
+
+(c) How far to the left does the bead travel? Where is its speed largest, and what is that speed?
+
+(d) Now release the bead from rest at $x = x_c$, still to the right of the right-hand valley. Find the smallest such $x_c$ for which the bead still reaches the crest. What happens if it is released from slightly closer to the crest than this?
+
+(e) Find the tangential force on the bead when it is at $x = +0.500\ \mathrm{m}$ on its way from the right-hand valley up to the crest, and say whether that force is doing positive or negative work at that instant.
+
+<details><summary>Worked solution</summary>
+
+(a) The only tangential force is the component of gravity along the wire, $F_x = -mg\,\mathrm{d}h/\mathrm{d}x$. Differentiating gives $\mathrm{d}h/\mathrm{d}x = x(x^2 - a^2)/a^2$, so $F_x = 0$ at $x = 0$ and $x = \pm a$. The curvature $\mathrm{d}^2h/\mathrm{d}x^2 = 3x^2/a^2 - 1$ equals $+2.00\ \mathrm{m^{-1}}$ at $x = \pm a$ (a minimum of the height: stable) and $-1.00\ \mathrm{m^{-1}}$ at $x = 0$ (a maximum of the height: unstable).
+
+(b) The wire is smooth, so mechanical energy is conserved. Released from rest, the bead carries $E = mg\,h(x_0) = 0.500 \times 9.81 \times 0.6084\ \mathrm{m} = 2.984\ \mathrm{J}$. The crest is a barrier that the bead must climb over, and $mg\,h(0) = 0.500 \times 9.81 \times 0.250\ \mathrm{m} = 1.226\ \mathrm{J} < E$, so the bead does cross it, with speed
+
+$$v(0) = \sqrt{\frac{2\left(E - mg\,h(0)\right)}{m}} = \sqrt{2 \times 9.81 \times (0.6084 - 0.250)\ \mathrm{m}} = 2.65\ \mathrm{m/s}.$$
+
+(c) On the far side the bead climbs until $h$ has grown back to $h(x_0) = 0.6084\ \mathrm{m}$. Solving $(x^2 - a^2)^2 = (x_0^2 - a^2)^2 = (1.56\ \mathrm{m^2})^2$ gives $x^2 - a^2 = \pm 1.56\ \mathrm{m^2}$, i.e. $x^2 = 2.56\ \mathrm{m^2}$ or $x^2 = -0.56\ \mathrm{m^2}$; the second branch has no real root, so the bead stops at $x = -1.60\ \mathrm{m}$. Its speed is largest where $h$ is smallest, that is in the valleys at $x = \pm 1.00\ \mathrm{m}$ where $h = 0$:
+
+$$v_{\max} = \sqrt{\frac{2E}{m}} = \sqrt{\frac{2 \times 2.984\ \mathrm{J}}{0.500\ \mathrm{kg}}} = 3.45\ \mathrm{m/s}.$$
+
+(d) The bead just reaches the crest if $mg\,h(x_c) = mg\,h(0)$, i.e. $(x_c^2 - a^2)^2 = a^4$, so $x_c^2 - a^2 = \pm a^2$ and the algebraic roots are $x_c = \pm \sqrt{2}\,a$ and $x_c = 0$ (a double root). The release point to the right of the valley that just suffices is
+
+$$x_c = \sqrt{2}\,a = 1.414\ \mathrm{m}.$$
+
+At exactly this release the bead reaches the crest only asymptotically: near $x = 0$, $h(x_c) - h(x) = \frac{x^2}{4a^2}(2a^2 - x^2)$, hence $v \approx |x|\sqrt{g}$ and the time $\int \mathrm{d}x/(|x|\sqrt{g})$ diverges logarithmically. Released from slightly closer to the crest ($x_c < 1.414\ \mathrm{m}$) the bead has too little energy to climb over: it turns round on the right-hand flank, at the turning point where $h(x) = h(x_c)$, and returns to the right-hand valley without ever crossing $x = 0$.
+
+(e) At $x = +0.500\ \mathrm{m}$, $\mathrm{d}h/\mathrm{d}x = x(x^2 - a^2)/a^2 = 0.500(0.250 - 1.00) = -0.375$, so
+
+$$F_x = -mg\,\mathrm{d}h/\mathrm{d}x = -0.500 \times 9.81 \times (-0.375) = +1.84\ \mathrm{N},$$
+
+directed along $+x$, that is down the wire towards the right-hand valley. The bead is moving along $-x$ at that instant (it is climbing the right-hand flank towards the crest), so the force is opposite the velocity and does negative work: the bead is slowing down.
+
+**Final answer.** (a) Stable at $x = \pm 1.00\ \mathrm{m}$, unstable at $x = 0$. (b) It crosses the crest, with $v(0) = 2.65\ \mathrm{m/s}$. (c) It stops at $x = -1.60\ \mathrm{m}$; the speed is largest in the valleys, $v_{\max} = 3.45\ \mathrm{m/s}$ at $x = \pm 1.00\ \mathrm{m}$. (d) $x_c = \sqrt{2}\,a = 1.414\ \mathrm{m}$, reached only asymptotically; released closer in, the bead turns back before the crest. (e) $F = +1.84\ \mathrm{N}$ along $+x$, doing negative work.
+
+**The trap.** Confusing the equilibrium points ($x = \pm a$ and $x = 0$) with the turning points, or assuming that because the profile is symmetric the bead stays in the right-hand well: the crest is a barrier, and the bead crosses it because $mg\,h(x_0) = 2.98\ \mathrm{J} > mg\,h(0) = 1.23\ \mathrm{J}$. The second trap is to release at exactly $x_c$ and then say the bead reaches the crest and rests there: it approaches the crest asymptotically (the time diverges), and the crest is an unstable equilibrium, not a resting place.
+
+</details>
+
+### 2. A rough strip and a vertical loop
+
+`energy-conservation/HQ-2` &middot; difficulty: hard
+
+Concepts: work done by kinetic friction; loop-the-loop contact condition; loss of contact; projectile motion from a moving release point; minimum launch speed
+
+**Exam link.** May 2019 Q11 — the speed a pendulum bob needs to stay in contact round a vertical circle
+
+A small block slides along a horizontal track. The first part of the track is rough, with kinetic friction coefficient $\mu_k = 0.250$, and is $L = 1.20\ \mathrm{m}$ long. At its right-hand end the track continues smoothly into a vertical circular loop of radius $R = 0.400\ \mathrm{m}$, whose lowest point lies at the level of the horizontal track and whose centre is directly above that point; the block runs along the inner side of the loop. Beyond the loop the track is smooth. The block is launched to the right along the rough strip with speed $v_0 = 4.00\ \mathrm{m/s}$ from its left-hand end. Use $g = 9.81\ \mathrm{m/s^2}$ and treat the block as a particle.
+
+(a) What is the block's speed at the bottom of the loop?
+
+(b) The block does not get round the loop. Show this, and find the smallest launch speed $v_{0,\min}$ that would let it complete the loop while staying in contact with the track all the way round.
+
+(c) Find the angle $\theta$, measured from the bottom of the loop, at which the block loses contact with the track, and its speed at that instant.
+
+(d) After leaving the track the block is a projectile. Find the greatest height above the bottom of the loop that it reaches.
+
+(e) Does the block come back down to the bottom of the loop and carry on along the track, or does it strike the loop again first? Justify your answer.
+
+<details><summary>Worked solution</summary>
+
+(a) The strip is at the same height as the bottom of the loop, and friction removes $\mu_k m g L$ from the mechanical energy:
+
+$$v_b^2 = v_0^2 - 2\mu_k g L = 4.00^2 - 2 \times 0.250 \times 9.81 \times 1.20 = 10.114\ \mathrm{m^2/s^2}, \qquad v_b = 3.18\ \mathrm{m/s}.$$
+
+(The strip alone would stop the block after $v_0^2/(2\mu_k g) = 3.26\ \mathrm{m} > L$, so it does reach the loop.)
+
+(b) At angle $\theta$ from the bottom, the inward radial equation for a block on the inside of the loop is $N - mg\cos\theta = m v^2/R$, so $N = m v^2/R + mg\cos\theta$; the track can only push, hence contact is lost when $N = 0$. Staying in contact right at the top ($\theta = 180^\circ$) needs $v_{\mathrm{top}}^2 = gR$, and energy between the bottom and the top gives $v_b^2 = v_{\mathrm{top}}^2 + 4gR = 5gR$. The strip has to be paid for as well:
+
+$$v_{0,\min}^2 = 5gR + 2\mu_k g L = 19.62 + 5.886 = 25.506\ \mathrm{m^2/s^2}, \qquad v_{0,\min} = 5.05\ \mathrm{m/s}.$$
+
+Since $4.00\ \mathrm{m/s} < 5.05\ \mathrm{m/s}$, the block fails to get round. Note that $\sqrt{4gR}$ (reaching the top with zero speed) is not enough; the contact must be maintained all the way round, which is why $\sqrt{5gR}$ is the number that matters.
+
+(c) Energy from the bottom up to angle $\theta$ gives $v^2 = v_b^2 - 2gR(1 - \cos\theta)$. Setting $N = 0$, i.e. $v^2 = -gR\cos\theta$:
+
+$$v_b^2 - 2gR + 2gR\cos\theta = -gR\cos\theta \quad \Rightarrow \quad \cos\theta = \frac{2 - v_b^2/(gR)}{3} = \frac{2 - 2.5775}{3} = -0.1925,$$
+
+so $\theta = 101.1^\circ$ (the single physical root in $0 < \theta < 180^\circ$) and $v = \sqrt{-gR\cos\theta} = 0.869\ \mathrm{m/s}$.
+
+(d) The release point is a height $R(1 - \cos\theta) = 0.4770\ \mathrm{m}$ above the bottom and the velocity is tangent to the circle there: $v_y = v\sin\theta = +0.853\ \mathrm{m/s}$ and $v_x = v\cos\theta = -0.167\ \mathrm{m/s}$. The flight adds $v_y^2/(2g) = 0.0371\ \mathrm{m}$ of height, so the greatest height above the bottom of the loop is
+
+$$H_{\max} = 0.4770 + 0.0371 = 0.514\ \mathrm{m}.$$
+
+(e) With the loop centre as origin the release point is $(0.3925, 0.0770)\ \mathrm{m}$ and the flight is $x(t) = 0.3925 - 0.1673\,t$ and $y(t) = 0.0770 + 0.8528\,t - 4.905\,t^2$. Once it is off the track the block is a free projectile. Its trajectory runs just inside the circle (at the release point the parabola and the circle have the same curvature, which is exactly what the condition $N = 0$ means), and it re-intersects the circle $x^2 + y^2 = R^2$ at $t = 0.348\ \mathrm{s}$, where $(x, y) = (0.3343, -0.2196)\ \mathrm{m}$, that is $0.180\ \mathrm{m}$ above the bottom of the loop. The block therefore lands back on the track well before it could return to the bottom level.
+
+**Final answer.** (a) $v_b = 3.18\ \mathrm{m/s}$. (b) $v_{0,\min} = \sqrt{5gR + 2\mu_k g L} = 5.05\ \mathrm{m/s} > v_0 = 4.00\ \mathrm{m/s}$, so the block does not get round the loop. (c) $\theta = 101.1^\circ$ from the bottom, with $v = 0.869\ \mathrm{m/s}$. (d) $H_{\max} = 0.514\ \mathrm{m}$ above the bottom. (e) It lands back on the track, $0.180\ \mathrm{m}$ above the bottom, at $t = 0.348\ \mathrm{s}$ after leaving it.
+
+**The trap.** Forgetting the friction loss on the strip before the loop, or quoting the textbook launch speed $\sqrt{5gR}$ as if the block started at the loop. The other trap is the contact condition: it is $N = m v^2/R + mg\cos\theta$, not $N = mg\cos\theta$. The wrong number $131.8^\circ$ comes from releasing the block from rest at the top of the loop; this block arrives at the bottom with speed and therefore loses contact much earlier, at $101.1^\circ$.
+
+</details>
+
+### 3. A block that goes up a rough slope, comes back, and finally stops
+
+`energy-conservation/HQ-3` &middot; difficulty: hard
+
+Concepts: friction ledger over several legs; normal force on an incline; climb and return on a rough slope; mechanical energy converted to thermal energy
+
+**Exam link.** Eksamenstræning 2024 Q6 — thermal energy when mechanical energy is converted to heat (key C, 84.2 kJ)
+
+A block of mass $m = 2.00\ \mathrm{kg}$ is released from rest at the top of a smooth slope, a vertical height $H = 1.20\ \mathrm{m}$ above a horizontal floor. At the foot of the slope the floor is rough ($\mu_k = 0.200$) for a distance $\ell = 2.00\ \mathrm{m}$, measured from the foot of the smooth slope to the foot of a second slope. The second slope is rough with the same coefficient, has length $3.00\ \mathrm{m}$ and makes an angle $\theta = 30.0^\circ$ with the horizontal, and rises to the right. So the block slides down the smooth slope, then rightwards along the rough floor, then up the rough slope. Use $g = 9.81\ \mathrm{m/s^2}$.
+
+(a) How fast is the block moving at the foot of the smooth slope, and how fast is it moving at the foot of the rough incline?
+
+(b) Does the block stop on the rough floor before it reaches the incline? How far up the incline does it get, and how high above the floor is that point?
+
+(c) It slides back down the incline. With what speed does it arrive back on the floor, and where does it finally come to rest?
+
+(d) Show that the total thermal energy produced by friction over the whole journey equals the gravitational potential energy the block started with.
+
+<details><summary>Worked solution</summary>
+
+(a) The smooth slope conserves mechanical energy, so at the foot $v_A = \sqrt{2gH} = \sqrt{2 \times 9.81 \times 1.20} = 4.85\ \mathrm{m/s}$. The floor is rough, so $v_B^2 = v_A^2 - 2\mu_k g\ell = 23.544 - 7.848 = 15.696\ \mathrm{m^2/s^2}$, i.e. $v_B = 3.96\ \mathrm{m/s}$.
+
+(b) On the floor alone the block would need $v_A^2/(2\mu_k g) = 6.00\ \mathrm{m} > \ell = 2.00\ \mathrm{m}$ to be stopped, so it reaches the incline. On the incline the normal force is $N = mg\cos\theta$ (not $mg$), so the friction force is $\mu_k mg\cos\theta$ and the deceleration on the way up is $g(\sin\theta + \mu_k\cos\theta) = 9.81(0.500 + 0.1732) = 6.604\ \mathrm{m/s^2}$. Hence
+
+$$L_{\uparrow} = \frac{v_B^2}{2g(\sin\theta + \mu_k\cos\theta)} = \frac{15.696}{13.208} = 1.19\ \mathrm{m},$$
+
+which is less than the $3.00\ \mathrm{m}$ length of the incline, so the block turns round $1.19\ \mathrm{m}$ along it, a height $h_c = L_{\uparrow}\sin\theta = 0.594\ \mathrm{m}$ above the floor.
+
+(c) On the way down friction still opposes the motion but now acts up the slope, so the acceleration down the slope is $g(\sin\theta - \mu_k\cos\theta) = 3.206\ \mathrm{m/s^2}$ and the speed at the foot of the incline is
+
+$$v_C = \sqrt{2 \times 3.206 \times 1.188} = 2.76\ \mathrm{m/s}.$$
+
+On the rough floor this speed needs $v_C^2/(2\mu_k g) = 1.94\ \mathrm{m}$ to be killed, and the floor section is $2.00\ \mathrm{m}$ long, so the block stops $0.058\ \mathrm{m}$ short of the foot of the smooth slope.
+
+(d) The floor does friction over $\ell + 1.94 = 3.94\ \mathrm{m}$ at $f = \mu_k m g = 3.924\ \mathrm{N}$, producing $15.467\ \mathrm{J}$ of heat, and the incline does it over $2 \times 1.188 = 2.38\ \mathrm{m}$ at $\mu_k mg\cos\theta = 3.398\ \mathrm{N}$, producing $8.077\ \mathrm{J}$. The total is $23.54\ \mathrm{J} = mgH$, exactly the potential energy the block started with; the block ends at rest at floor level, so all of it has become thermal energy.
+
+**Final answer.** (a) $v_A = 4.85\ \mathrm{m/s}$ at the slope foot and $v_B = 3.96\ \mathrm{m/s}$ at the incline foot. (b) It reaches the incline; it turns round $L_{\uparrow} = 1.19\ \mathrm{m}$ up it, at a height $h_c = 0.594\ \mathrm{m}$ above the floor. (c) It returns to the floor at $v_C = 2.76\ \mathrm{m/s}$ and stops $1.94\ \mathrm{m}$ from the incline foot, that is $0.058\ \mathrm{m}$ short of the slope foot. (d) Total thermal energy $23.5\ \mathrm{J} = mgH$.
+
+**The trap.** Using $N = mg$ on the incline instead of $N = mg\cos\theta$, and using the vertical drop instead of the distance travelled along the slope when computing friction work. The other trap is to forget that the block comes back: it does not stay on the incline and it does not reach the top of it — it returns to the floor and slides back, so the friction on the floor is charged twice, once on the way out and once on the way back.
+
+</details>
+
+### 4. The system, the string and the cut
+
+`energy-conservation/HQ-4` &middot; difficulty: hard
+
+Concepts: system boundary for a coupled two-block system; work done by a constraint; extended energy theorem; post-cut free fall
+
+**Exam link.** Summer 2024 Q12 — a falling box spinning a massive pulley, where the constraint splits energy between translation and rotation (key C, omega proportional to square root of y)
+
+A block A of mass $m_A = 2.00\ \mathrm{kg}$ lies on a horizontal table whose surface has kinetic friction coefficient $\mu_k = 0.100$. A light, inextensible string ties A to a hanging block B of mass $m_B = 4.00\ \mathrm{kg}$ over a frictionless, massless pulley at the table edge. The system is released from rest, and when B has fallen $h = 0.500\ \mathrm{m}$ the string is cut. Assume the table is long enough for A to stop before reaching the edge, and that the floor is far enough below for B to be in free flight throughout. Use $g = 9.81\ \mathrm{m/s^2}$.
+
+(a) Find the speed of both blocks at the instant the string is cut, and the tension in the string just before the cut.
+
+(b) Find the work done by the string tension on B during the descent and the work done by the tension on A. Use them to check the energy balance for the two-block system.
+
+(c) After the cut, A slides on the rough table. How far does it travel before stopping, and what is the total thermal energy produced by friction over the whole history of the two blocks?
+
+(d) After the cut B is in free fall. How far below its starting point is it when its speed has reached $5.00\ \mathrm{m/s}$?
+
+<details><summary>Worked solution</summary>
+
+(a) Taking the direction of B's motion as positive for both blocks, $m_B g - T = m_B a$ for B and $T - \mu_k m_A g = m_A a$ for A, so
+
+$$a = \frac{m_B g - \mu_k m_A g}{m_A + m_B} = \frac{39.24 - 1.962}{6.00} = 6.213\ \mathrm{m/s^2}.$$
+
+Both blocks therefore have $v^2 = 2ah = 6.213\ \mathrm{m^2/s^2}$ at the cut, i.e. $v = 2.49\ \mathrm{m/s}$, and the tension is $T = m_A a + \mu_k m_A g = 12.426 + 1.962 = 14.388\ \mathrm{N}$ (the same value comes from $m_B g - m_B a = 39.24 - 24.852$).
+
+(b) During the descent A moves $0.500\ \mathrm{m}$ in the direction of the tension and B moves $0.500\ \mathrm{m}$ against it, so
+
+$$W_{T,B} = -Th = -7.194\ \mathrm{J}, \qquad W_{T,A} = +Th = +7.194\ \mathrm{J}.$$
+
+The two works cancel exactly, so the tension is internal to the system and cannot change its mechanical energy. The extended energy theorem for the system reads $\Delta K + \Delta U = W_{nc}$ with $W_{nc} = -\mu_k m_A g h = -0.981\ \mathrm{J}$ (friction) and $\Delta U = -m_B g h = -19.62\ \mathrm{J}$, giving $\Delta K = 19.62 - 0.981 = 18.639\ \mathrm{J}$, which is indeed $\frac{1}{2}(m_A + m_B)v^2 = \frac{1}{2} \times 6.00 \times 6.213$.
+
+(c) After the cut A is alone on the rough table, so $x_{\mathrm{stop}} = v^2/(2\mu_k g) = 6.213/1.962 = 3.17\ \mathrm{m}$, and the friction heat is $Q = \mu_k m_A g\,(h + x_{\mathrm{stop}}) = 1.962 \times 3.667 = 7.194\ \mathrm{J}$. This is exactly the magnitude of the tension's work on B: the tension handed A $Th = 7.194\ \mathrm{J}$, of which $0.981\ \mathrm{J}$ was eaten by friction during the descent and the remaining $6.213\ \mathrm{J} = \frac{1}{2}m_A v^2$ was still kinetic energy when the string was cut; that last $6.213\ \mathrm{J}$ turns into heat during the slide to rest.
+
+(d) After the cut B accelerates at $g$, so $v^2 = v_{\mathrm{cut}}^2 + 2gs$. At $v = 5.00\ \mathrm{m/s}$ the fall below the cut is $s = (5.00^2 - 6.213)/(2 \times 9.81) = 0.958\ \mathrm{m}$, so B is $h + s = 0.500 + 0.958 = 1.458\ \mathrm{m}$ below its starting point.
+
+**Final answer.** (a) $v = 2.49\ \mathrm{m/s}$ for both blocks, $T = 14.4\ \mathrm{N}$. (b) $W_{T,B} = -7.19\ \mathrm{J}$ and $W_{T,A} = +7.19\ \mathrm{J}$; the net tension work on the system is zero and $\Delta K = 18.64\ \mathrm{J}$, consistent with $\Delta K + \Delta U = W_{nc}$. (c) A slides $3.17\ \mathrm{m}$ and the total thermal energy is $Q = 7.19\ \mathrm{J}$. (d) B is $1.458\ \mathrm{m}$ below its starting point.
+
+**The trap.** Treating the string as if it did no work on either block: on B the tension does $-7.19\ \mathrm{J}$ of work, and applying $m_B g h = \frac{1}{2}m_B v^2$ to B alone (which would give $v = 3.13\ \mathrm{m/s}$) ignores both the constraint and the friction. The matching trap in (d) is to treat the whole descent as free fall and get $1.274\ \mathrm{m}$; the descent is not free fall because the string and the table hold B back.
+
+</details>
+
+---
+
 ## Collisions and Momentum
 
 `collisions` &mdash; 4 questions
@@ -1640,7 +1838,7 @@ But $K = E - U$ is unchanged ($2.033 - 1.087 = 0.946\ \mathrm{J}$), and the turn
 
 Concepts: coefficient of restitution applied to relative speeds, not ground-frame speeds; momentum conservation with a target of finite mass that recoils; impulse-momentum theorem and the average contact force; two-body kinetic-energy loss in terms of the reduced mass
 
-**Exam link.** Summer 2024 Q11 — an oblique impact in which only the vector momentum is conserved (here the same normal/tangential bookkeeping, but with a moving target and a coefficient of restitution)
+**Exam link.** Summer 2024 Q11 — the velocity of one ball after an oblique impact, found from the other ball's outgoing velocity (here the same normal/tangential bookkeeping, but with a moving target and a coefficient of restitution)
 
 A small steel ball of mass $m = 0.100\,\mathrm{kg}$ flies in with velocity $\vec v_1 = (8.00, -3.00)\,\mathrm{m/s}$ and strikes the smooth flat rear face of a cart of mass $M = 2.00\,\mathrm{kg}$ that is rolling along a straight track in the $+x$ direction at $U = 3.00\,\mathrm{m/s}$. The ball catches the cart from behind and hits the rear face off-centre. The face is smooth (frictionless), so the impulse during the contact is purely along the normal to the face and the ball's $y$ component of velocity is unchanged by the impact. The coefficient of restitution of the contact is $e = 0.60$: the relative speed of separation along the normal is $0.60$ times the relative speed of approach along the normal. The track is horizontal and frictionless, so the cart is free to translate and the ball's push is the only horizontal force acting on it; rotational effects are neglected.
 
@@ -1672,7 +1870,7 @@ $$m v_{1x} + MU = m v_{2x} + M U_2 \quad\Rightarrow\quad 0.800 + 6.00 = 0.100\,v
 
 $$U_2 = \frac{7.10}{2.10} = 3.381\,\mathrm{m/s},\qquad v_{2x} = U_2 - 3.00 = 0.381\,\mathrm{m/s}.$$
 
-The ball therefore leaves with $\vec v_2 = (0.381, -3.00)\,\mathrm{m/s}$, a speed of $|v_2| = \sqrt{0.381^2 + 3.00^2} = 3.02\,\mathrm{m/s}$ directed $82.8^\circ$ below the $+x$ axis. The ball arrived at $8.54\,\mathrm{m/s}$, $20.6^\circ$ below $+x$; it leaves at a third of the speed and almost perpendicular to its original direction. The cart has meanwhile been pushed forward, from $3.00$ to $3.381\,\mathrm{m/s}$.
+The ball therefore leaves with $\vec v_2 = (0.381, -3.00)\,\mathrm{m/s}$, a speed of $|v_2| = \sqrt{0.381^2 + 3.00^2} = 3.02\,\mathrm{m/s}$ directed $82.8^\circ$ below the $+x$ axis. The ball arrived at $8.54\,\mathrm{m/s}$, $20.6^\circ$ below $+x$, so it leaves at a little over a third of its original speed, deflected by $62.2^\circ$ from its original direction. The cart has meanwhile been pushed forward, from $3.00$ to $3.381\,\mathrm{m/s}$.
 
 **(b) The impulse and the average contact force.** The only horizontal impulse on the cart is the ball's push:
 
@@ -1692,7 +1890,7 @@ $$K_f = \tfrac{1}{2}(0.100)(0.381^2 + 3.00^2) + \tfrac{1}{2}(2.00)(3.381^2) = 0.
 
 The loss is therefore
 
-$$\Delta K = 12.65 - 11.89 = 0.762\,\mathrm{J}.$$
+$$\Delta K = 12.65 - 11.888 = 0.762\,\mathrm{J}.$$
 
 The reduced-mass formula agrees: $\mu = 0.200/2.100 = 0.09524\,\mathrm{kg}$ and $u_{\text{rel},n} = 5.00\,\mathrm{m/s}$, so $\tfrac{1}{2}(0.09524)(1 - 0.60^2)(5.00)^2 = 0.762\,\mathrm{J}$. Only the *normal* relative motion is destroyed; the tangential relative motion ($-3.00\,\mathrm{m/s}$) is untouched, which is why the tangential energy of the ball is unchanged.
 
@@ -1708,7 +1906,7 @@ The reduced-mass formula agrees: $\mu = 0.200/2.100 = 0.09524\,\mathrm{kg}$ and 
 
 Concepts: Galilean transformation between the ground frame and the belt frame; repeated inelastic collisions with a fixed coefficient of restitution; geometric series for the bounce sequence; impulse-momentum theorem and the energy budget for the contact
 
-**Exam link.** May 2019 Q9 — an inelastic landing whose outcome decides the next stage of the motion (here: a whole infinite series of further inelastic landings)
+**Exam link.** May 2019 Q9 — an inelastic landing on a pendulum bob, where the new amplitude decides the next stage of the motion (here: a whole infinite series of further inelastic landings)
 
 A conveyor belt runs horizontally at constant speed $U = 2.00\,\mathrm{m/s}$. A small ball of mass $m = 0.200\,\mathrm{kg}$ is released from rest, in the ground frame, from a height $h = 1.00\,\mathrm{m}$ above the belt surface and falls straight down onto the belt. The first contact is brief, $\Delta t = 1.0\times 10^{-3}\,\mathrm{s}$, and does two things at once: the belt is rough enough to grip the ball completely, so the ball leaves the first contact moving horizontally with the belt at $U$, and the vertical impact is inelastic with coefficient of restitution $e = 0.70$ measured along the vertical. After the first contact the ball already runs with the belt, so from then on it only bounces vertically, with the same $e$ at every bounce. Air resistance is neglected and the belt's speed does not change.
 
@@ -1724,17 +1922,17 @@ Use $g = 9.81\,\mathrm{m/s^2}$.
 
 <details><summary>Worked solution</summary>
 
-**(a) The first contact.** The fall speed at the belt is $v_0 = \sqrt{2gh} = \sqrt{2\times 9.81\times 1.00} = 4.429\,\mathrm{m/s}$ downwards, reached after $t_0 = v_0/g = 0.4515\,\mathrm{s}$. Along the vertical the separation speed is $e$ times the approach speed, so the ball leaves with $v_y = +0.700\times 4.429 = +3.101\,\mathrm{m/s}$; the grip gives it $v_x = U = 2.00\,\mathrm{m/s}$. In the ground frame
+**(a) The first contact.** The fall speed at the belt is $v_0 = \sqrt{2gh} = \sqrt{2\times 9.81\times 1.00} = 4.4294\,\mathrm{m/s}$ downwards, reached after $t_0 = v_0/g = 0.45152\,\mathrm{s}$. Along the vertical the separation speed is $e$ times the approach speed, so the ball leaves with $v_y = +0.700\times 4.4294 = +3.101\,\mathrm{m/s}$; the grip gives it $v_x = U = 2.00\,\mathrm{m/s}$. In the ground frame
 
 $$\vec v = (2.00, +3.10)\,\mathrm{m/s}.$$
 
 In the belt frame you subtract the belt's velocity, $\vec v{}' = \vec v - (U, 0) = (0, +3.10)\,\mathrm{m/s}$: straight up. Because the belt moves horizontally, the vertical restitution law is identical in the two frames; only the horizontal component changes between them.
 
-**(b) The bounce sequence.** Work in the belt frame, where the ball is a ball bouncing vertically on a floor. After the $n$-th bounce the upward speed is $e^{n-1}v_0$, and every flight is symmetric (up at $e^{n-1}v_0$, down at the same speed), so the gap between bounce $n$ and bounce $n+1$ is $2e^n v_0/g$. The total time is a geometric series:
+**(b) The bounce sequence.** Work in the belt frame, where the ball is a ball bouncing vertically on a floor. Number the first contact as bounce 1: the ball arrives at it with downward speed $v_0$ and leaves at $e v_0$. After the $n$-th bounce the upward speed is $e^n v_0$, and every flight is symmetric (up at $e^n v_0$, down at the same speed), so the gap between bounce $n$ and bounce $n+1$ is $2e^n v_0/g$. The total time is a geometric series:
 
 $$T = \frac{v_0}{g}\left(1 + 2e + 2e^2 + 2e^3 + \cdots\right) = \frac{v_0}{g}\left(1 + \frac{2e}{1-e}\right) = \frac{v_0}{g}\,\frac{1+e}{1-e}.$$
 
-Numerically $T = 0.4515\times\dfrac{1.70}{0.30} = 2.559\,\mathrm{s}$. The series converges because $e < 1$; the bouncing never actually stops at a finite time, and $T$ is the limit.
+Numerically $T = 0.45152\times\dfrac{1.70}{0.30} = 2.559\,\mathrm{s}$. The series converges because $e < 1$; the bouncing never actually stops at a finite time, and $T$ is the limit.
 
 In the ground frame the ball feels no horizontal force while it is in the air, so it moves forward at $U$ for the whole time $T$ and drifts
 
@@ -1800,7 +1998,7 @@ So the results are: A has normal component $-3.28\,\mathrm{m/s}$ (it rebounds al
 
 **(c) The energy split.** $K_A = \tfrac{1}{2}(0.200)(7.218)^2 = 5.21\,\mathrm{J}$ and $K_B = \tfrac{1}{2}(0.500)(4.377)^2 = 4.79\,\mathrm{J}$, and $5.21 + 4.79 = 10.0\,\mathrm{J}$ as required. The lighter ball has $52.1\,\%$ of the energy.
 
-Split the energy by direction. The tangential energy is $\tfrac{1}{2}m_Au_t^2 = 4.13\,\mathrm{J}$; the impulse is normal, so it is untouched, and A keeps all of it while B keeps none (it had none). The normal energy starts at $\tfrac{1}{2}m_Au_n^2 = 5.87\,\mathrm{J}$ and ends as $\tfrac{1}{2}m_Av_{An}^2 = 1.08\,\mathrm{J}$ in A and $\tfrac{1}{2}m_Bv_{Bn}^2 = 4.79\,\mathrm{J}$ in B. In the normal direction the *heavier* ball takes the larger share, exactly as the inverse-mass rule says; but A's untouched tangential energy (4.13 J) is nearly as large as the 4.79 J of normal energy A hands over. The two effects very nearly cancel, and the final split is 52.1 % to the lighter ball against 47.9 % to the heavier one. The lighter ball's slight advantage is the tangential energy it never lost, not any advantage in speed: A ends slower than B ($7.22$ against $4.38\,\mathrm{m/s}$ — no, wait: A ends *faster*, $7.22$ against $4.38\,\mathrm{m/s}$, but it is the lighter body, so its energy is smaller for the same speed).
+Split the energy by direction. The tangential energy is $\tfrac{1}{2}m_Au_t^2 = 4.13\,\mathrm{J}$; the impulse is normal, so it is untouched, and A keeps all of it while B keeps none (it had none). The normal energy starts at $\tfrac{1}{2}m_Au_n^2 = 5.87\,\mathrm{J}$ and ends as $\tfrac{1}{2}m_Av_{An}^2 = 1.08\,\mathrm{J}$ in A and $\tfrac{1}{2}m_Bv_{Bn}^2 = 4.79\,\mathrm{J}$ in B. In the normal direction the *heavier* ball takes the larger share, exactly as the inverse-mass rule says; but A's untouched tangential energy (4.13 J) is nearly as large as the 4.79 J of normal energy A hands over. The two effects very nearly cancel, and the final split is 52.1 % to the lighter ball against 47.9 % to the heavier one. The lighter ball's slight advantage is the tangential energy it never lost, not any advantage in speed: A actually ends *faster* than B ($7.22$ against $4.38\,\mathrm{m/s}$), but it is the lighter body, so speed alone buys it less energy.
 
 **Final answer.** (a) A: normal $-3.28\,\mathrm{m/s}$, tangential $+6.43\,\mathrm{m/s}$; B: normal $+4.38\,\mathrm{m/s}$, tangential $0$. (b) $v_A = 7.22\,\mathrm{m/s}$ at $117.1^\circ$ from the normal (a deflection of $77.1^\circ$), $v_B = 4.38\,\mathrm{m/s}$ along the normal; the angle between the outgoing velocities is $117.1^\circ$. (c) $K_A = 5.21\,\mathrm{J}$ (52.1 %) and $K_B = 4.79\,\mathrm{J}$ (47.9 %).
 
@@ -1814,9 +2012,9 @@ Split the energy by direction. The tangential energy is $\tfrac{1}{2}m_Au_t^2 = 
 
 Concepts: centre-of-mass frame for a two-body decay; equal and opposite momenta in the CM frame; kinetic energy in momentum form $K = p^2/(2m)$; Galilean transformation of the fragment velocities and of their energies
 
-**Exam link.** Summer 2025 Q12 — the kinetic-energy split of a two-body decay (here the parent is moving, so the split must be done in the centre-of-mass frame)
+**Exam link.** Summer 2025 Q12 — the inverse-mass split of the released energy in a two-body reaction (here the parent is moving, so the split must be done in the centre-of-mass frame)
 
-A pressurised steel canister of total mass $M = 1.00\,\mathrm{kg}$ slides along a frictionless horizontal track with velocity $V = 20.0\,\mathrm{m/s}$ along $+x$. It suddenly ruptures into two pieces of masses $m_1 = 0.250\,\mathrm{kg}$ and $m_2 = 0.750\,\mathrm{kg}$ and releases $Q = 100\,\mathrm{J}$ of stored internal energy, all of which becomes kinetic energy of the two fragments. The rupture is instantaneous, so no external impulse acts and the momentum of the canister-plus-fragments system is unchanged. Piece 1 is the lighter piece.
+A pressurised steel canister of total mass $M = 1.00\,\mathrm{kg}$ slides along a frictionless horizontal track with velocity $V = 20.0\,\mathrm{m/s}$ along $+x$. It suddenly ruptures into two pieces of masses $m_1 = 0.250\,\mathrm{kg}$ and $m_2 = 0.750\,\mathrm{kg}$ and releases $Q = 100\,\mathrm{J}$ of stored internal energy, all of which becomes kinetic energy of the two fragments. The rupture is instantaneous, so no external impulse acts and the momentum of the canister-plus-fragments system is unchanged. Piece 1 is the lighter piece. The rupture is oriented so that the internal pressure pushes piece 1 in the $+x$ direction relative to the canister's centre of mass, and piece 2 the other way.
 
 **(a)** Find the velocity of each fragment in the ground frame.
 
@@ -1850,13 +2048,23 @@ $$v_1 = V + v_1^* = 20.0 + 24.49 = 44.49\,\mathrm{m/s},\qquad v_2 = V - v_2^* = 
 
 Both fragments move forwards. The momentum check is $m_1v_1 + m_2v_2 = 0.250\times 44.49 + 0.750\times 11.84 = 11.12 + 8.88 = 20.0\,\mathrm{kg\,m/s} = MV$.
 
+*Which root?* You do not need the CM frame to see the ambiguity. Momentum conservation and the energy budget alone give two equations for $v_1$ and $v_2$,
+
+$$m_1v_1 + m_2v_2 = MV, \qquad \tfrac{1}{2}m_1v_1^2 + \tfrac{1}{2}m_2v_2^2 = \tfrac{1}{2}MV^2 + Q,$$
+
+and eliminating $v_2$ turns the second into a quadratic in $v_1$:
+
+$$(v_1 - V)^2 = \frac{2m_2Q}{m_1M} \quad\Rightarrow\quad v_1 = V \pm \sqrt{\frac{2m_2Q}{m_1M}} = 20.0 \pm 24.49\,\mathrm{m/s}.$$
+
+The two roots are $v_1 = +44.49$ and $v_1 = -4.49\,\mathrm{m/s}$, with $v_2 = +11.84$ and $+28.16\,\mathrm{m/s}$ respectively. They are the two mirror-image ways the pieces can separate: light piece forward, or light piece backward. Only the first is consistent with the stated direction of the internal impulse, so $v_1 = +44.49\,\mathrm{m/s}$ is the physical root; the other would have the light piece recoiling backwards in the CM frame.
+
 **(b) The ground-frame energy split.**
 
-$$K_1 = \tfrac{1}{2}(0.250)(44.49)^2 = 247.5\,\mathrm{J},\qquad K_2 = \tfrac{1}{2}(0.750)(11.84)^2 = 52.5\,\mathrm{J}.$$
+$$K_1 = \tfrac{1}{2}(0.250)(44.495)^2 = 247.5\,\mathrm{J},\qquad K_2 = \tfrac{1}{2}(0.750)(11.835)^2 = 52.5\,\mathrm{J}.$$
 
 The total is $300.0\,\mathrm{J}$, which is the parent's original kinetic energy $\tfrac{1}{2}MV^2 = 200.0\,\mathrm{J}$ plus the released $Q = 100\,\mathrm{J}$, so the energy budget closes. The shares are $247.5/300.0 = 82.5\,\%$ and $17.5\,\%$, not the $75\,\% / 25\,\%$ that the inverse-mass rule would suggest.
 
-The reason is the cross term in $K = \tfrac{1}{2}m(V \pm v^*)^2 = \tfrac{1}{2}mV^2 \pm mVv^* + K^*$: the CM translation's cross term adds $m_1Vv_1^* = +122.5\,\mathrm{J}$ to the light fragment and removes $m_2Vv_2^* = -122.5\,\mathrm{J}$ from the heavy one (the two are equal and opposite because $m_1v_1^* = m_2v_2^*$). The light fragment is carried forward by the CM motion *and* by its own forward recoil, so it gains energy the heavy fragment does not have.
+The reason is the cross term in $K = \tfrac{1}{2}m(V \pm v^*)^2 = \tfrac{1}{2}mV^2 \pm mVv^* + K^*$: the CM translation's cross term adds $m_1Vv_1^* = 122.5\,\mathrm{J}$ to the light fragment and subtracts $m_2Vv_2^* = 122.5\,\mathrm{J}$ from the heavy one (the two are equal and opposite because $m_1v_1^* = m_2v_2^*$). The light fragment is carried forward by the CM motion *and* by its own forward recoil, so it gains energy the heavy fragment does not have.
 
 **(c) Do they separate?** Piece 2 moves backwards only if its own recoil beats the CM velocity, i.e.
 
@@ -1866,7 +2074,2090 @@ Here $V = 20.0\,\mathrm{m/s} > 8.165\,\mathrm{m/s}$, so both fragments move forw
 
 **Final answer.** (a) $v_1 = +44.5\,\mathrm{m/s}$ and $v_2 = +11.8\,\mathrm{m/s}$, both along $+x$. (b) $K_1 = 247.5\,\mathrm{J}$ (82.5 %) and $K_2 = 52.5\,\mathrm{J}$ (17.5 %) of the total $300.0\,\mathrm{J}$, against the $75\,\%/25\,\%$ that the inverse-mass rule would give. (c) No: both fragments move forwards. They separate in the ground frame only if $V < \sqrt{2m_1Q/(m_2M)} = 8.17\,\mathrm{m/s}$.
 
-**The trap.** The rule 'the kinetic energy splits inversely with mass' ($75\,\%/25\,\%$) is a centre-of-mass-frame statement and holds only when the parent is at rest. With a moving parent the fragments have *unequal* momenta in the ground frame ($11.1$ against $8.88\,\mathrm{kg\,m/s}$) and the cross term of the CM motion hands $122.5\,\mathrm{J}$ from the heavy fragment to the light one, so the ground-frame split is $82.5\,\%/17.5\,\%$. The second trap is assuming the fragments always fly apart in opposite directions — they only do so if the parent's speed is below $8.17\,\mathrm{m/s}$.
+**The trap.** The rule 'the kinetic energy splits inversely with mass' ($75\,\%/25\,\%$) is a centre-of-mass-frame statement and holds only when the parent is at rest. With a moving parent the fragments have *unequal* momenta in the ground frame ($11.1$ against $8.88\,\mathrm{kg\,m/s}$) and the cross term of the CM motion hands $122.5\,\mathrm{J}$ from the heavy fragment to the light one, so the ground-frame split is $82.5\,\%/17.5\,\%$. The second trap is assuming the fragments always fly apart in opposite directions — they only do so if the parent's speed is below $8.17\,\mathrm{m/s}$. A third path is to solve momentum and energy together, get the quadratic $(v_1-V)^2 = 2m_2Q/(m_1M)$, and take either root without checking which one matches the direction of the internal impulse.
+
+</details>
+
+---
+
+## Harmonic Motion and Oscillations
+
+`harmonic-motion` &mdash; 5 questions
+
+### 1. A driven oscillator: the resonance peak is not at the natural frequency
+
+`harmonic-motion/HQ-1` &middot; difficulty: hard
+
+Concepts: steady-state amplitude of a driven damped oscillator; the three different 'natural' frequencies: omega_0, omega_d and omega_r; phase lag of the displacement behind the driving force; mean absorbed power and the half-power bandwidth
+
+A laboratory oscillator consists of a block of mass $m = 0.500\ \mathrm{kg}$ on a horizontal frictionless table, attached to a spring of constant $k = 20.0\ \mathrm{N/m}$. A viscous damper acts in parallel with the spring: its force on the block is $F_d = -b\dot x$ with $b = 2.00\ \mathrm{kg/s}$. The block is driven by a force $F(t) = F_0\sin(\omega t)$ with $F_0 = 1.00\ \mathrm{N}$, and $\omega$ is adjustable. Take the spring and the damper to be linear at all speeds, and read the **steady-state** amplitude (i.e. after the transient has died away, which the course workflow calls "skip the transient").
+
+**(a)** Find the driving frequency at which the steady-state displacement amplitude is largest, and the amplitude at that frequency.
+
+**(b)** Find the driving frequency at which the displacement lags the driving force by exactly $90^\circ$, and the amplitude there. Then find the phase lag of the displacement at the frequency found in (a).
+
+**(c)** The mean power absorbed by the oscillator is $\langle P\rangle = \tfrac{1}{2}b\omega^2 A^2$. At what driving frequency is it largest, and what is its maximum value?
+
+**(d)** Find the two driving frequencies at which the amplitude is exactly $1/\sqrt{2}$ of its maximum value. Do the algebra: do **not** assume the two half-power frequencies are symmetric about $\omega_0$.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Work with the steady-state solution $x(t) = A\cos(\omega t + \phi)$ of $m\ddot x + b\dot x + kx = F_0\sin(\omega t)$, i.e.
+
+$$A(\omega) = \frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2 + b^2\omega^2}},\qquad \tan\phi = \frac{b\omega}{m(\omega_0^2-\omega^2)},$$
+
+with $\omega_0 = \sqrt{k/m} = \sqrt{40} = 6.3246\ \mathrm{rad/s}$, $\alpha = b/(2m) = 2.00\ \mathrm{s^{-1}}$, $\omega_d = \sqrt{\omega_0^2-\alpha^2} = 6.0000\ \mathrm{rad/s}$, and $Q = m\omega_0/b = 1.581$.
+
+**(a)** Maximising $A$ means minimising $D^2 \equiv m^2(\omega^2-\omega_0^2)^2 + b^2\omega^2$. Then $dD^2/d\omega = 2\omega\left[2m^2(\omega^2-\omega_0^2)+b^2\right] = 0$, so the non-trivial root is
+
+$$\omega_r = \sqrt{\omega_0^2 - \frac{b^2}{2m^2}} = \sqrt{40-8} = \sqrt{32} = 5.6569\ \mathrm{rad/s}.$$
+
+The peak exists because $b^2 = 4.00 < 2mk = 20.0$. Substituting back, $D^2(\omega_r) = b^2\omega_d^2 = 4\times36 = 144$, so
+
+$$A_{\max} = \frac{F_0}{b\omega_d} = \frac{1.00}{2.00\times6.0000} = 0.08333\ \mathrm{m}.$$
+
+**(b)** The lag is exactly $90^\circ$ when the denominator of $\tan\phi$ vanishes, $\omega = \omega_0 = 6.3246\ \mathrm{rad/s}$; there $A = F_0/(b\omega_0) = 0.07906\ \mathrm{m}$, which is 5.1 % below the peak. At the peak frequency $\omega_r$, $\tan\phi = b\omega_r/\left[m(\omega_0^2-\omega_r^2)\right] = 11.3137/4.000 = 2.8284$, so $\phi = 70.53^\circ$.
+
+**(c)** $\langle P\rangle = \tfrac12 b\omega^2A^2$ is maximised at $\omega = \omega_0$ exactly, and there
+
+$$\langle P\rangle_{\max} = \frac{F_0^2}{2b} = \frac{1.00}{4.00} = 0.250\ \mathrm{W}.$$
+
+**(d)** The half-power condition is $A = A_{\max}/\sqrt2$, i.e. $D^2(\omega) = 2D^2(\omega_r) = 288$. With $u = \omega^2$:
+
+$$0.25\,(u-40)^2 + 4u = 288\ \Longrightarrow\ u^2 - 64u + 448 = 0\ \Longrightarrow\ u = 56\ \text{ or } u = 8,$$
+
+so $\omega = 7.4833\ \mathrm{rad/s}$ and $\omega = 2.8284\ \mathrm{rad/s}$. The full width is $4.6549\ \mathrm{rad/s}$, whereas the weak-damping formula $\Delta\omega = b/m$ gives $4.00\ \mathrm{rad/s}$ (14 % low): with $Q = 1.58$ the oscillator is not strongly damped, and the two half-power points are not symmetric about $\omega_0$ (their midpoint is $5.156\ \mathrm{rad/s}$).
+
+**Final answer.** (a) $\omega_r = 5.657\ \mathrm{rad/s}$, $A_{\max} = 0.0833\ \mathrm{m}$ at $F_0 = 1.00\ \mathrm N$; (b) $90^\circ$ lag at $\omega_0 = 6.325\ \mathrm{rad/s}$ with $A = 0.0791\ \mathrm m$, and the lag at $\omega_r$ is $70.5^\circ$; (c) $\langle P\rangle_{\max} = 0.250\ \mathrm W$ at $\omega = \omega_0 = 6.325\ \mathrm{rad/s}$; (d) half-power frequencies $2.828$ and $7.483\ \mathrm{rad/s}$ (full width $4.655\ \mathrm{rad/s}$).
+
+**The trap.** Putting the resonance peak at $\omega_0$ (and its height at $F_0/(b\omega_0)$ or $F_0/(b\omega_r)$): with damping the displacement peak sits at $\omega_r = \sqrt{\omega_0^2-b^2/(2m^2)} = 5.657\ \mathrm{rad/s}$ and its height is $F_0/(b\omega_d) = 0.0833\ \mathrm m$, while $\omega_0$ is where the *power* peaks and where the lag is $90^\circ$. A second trap is using the weak-damping bandwidth $\Delta\omega = b/m = 4.00\ \mathrm{rad/s}$ instead of the exact $4.655\ \mathrm{rad/s}$.
+
+</details>
+
+### 2. A weight dropped on a vertical spring: the equilibrium that is not where you think
+
+`harmonic-motion/HQ-2` &middot; difficulty: hard
+
+Concepts: energy conservation for a mass dropped onto a vertical spring; a quadratic with two algebraic roots and only one physical; the static equilibrium shift mg/k and the amplitude measured from it; the contact motion as simple harmonic motion about the shifted equilibrium
+
+A weight of mass $m = 1.20\ \mathrm{kg}$ is dropped from rest from a height $h = 0.300\ \mathrm m$ above the lower end of a vertical spring of constant $k = 200\ \mathrm{N/m}$ whose upper end is fixed to the ceiling. The spring is ideal (Hooke's law at every compression) and its *relaxed* length is the length it has when it carries no load. Use $g = 9.81\ \mathrm{m/s^2}$.
+
+**(a)** How far does the spring compress at most? Set up the equation, show both algebraic roots, and say which one is physical.
+
+**(b)** Find the tension in the spring at that instant and the net force on the weight there.
+
+**(c)** The weight is **not** attached to the spring. With what speed does it leave the spring on the way back up, and how high above the point where it was released does it rise?
+
+**(d)** While the weight is in contact with the spring, its motion is simple harmonic about an equilibrium that is *not* the relaxed position. Find that equilibrium position (measured downwards from the relaxed position), the amplitude of that SHM, and the greatest speed the weight reaches during the contact. Confirm with an energy calculation that also carries the change in gravitational potential energy.
+
+**(e)** Now suppose the weight is glued to the lower end of the spring so that it cannot leave, and it is again released from rest at the same height. Find the new equilibrium position, the amplitude of the oscillation about it, the period, the maximum speed, and the tension in the spring at the lowest point.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Two ideas are needed: an energy budget that follows the weight *through* the compression, and the fact that a mass on a vertical spring oscillates about the static equilibrium $x_{eq} = mg/k$, not about the relaxed position. Put $x = 0$ at the relaxed position, measured downwards.
+
+**(a)** The weight falls $h + d$ before it stops, so $mg(h+d) = \tfrac12 kd^2$, i.e. $kd^2 - 2mg\,d - 2mgh = 0$. With $mg = 11.772\ \mathrm N$,
+
+$$d = \frac{mg \pm \sqrt{m^2g^2 + 2kmgh}}{k} = \frac{11.772 \pm \sqrt{138.580 + 1412.640}}{200}.$$
+
+The roots are $d = +0.255788\ \mathrm m$ and $d = -0.138068\ \mathrm m$; the second is a negative compression and is rejected.
+
+**(b)** $T = kd = 200\times0.255788 = 51.158\ \mathrm N$. Gravity still pulls down with $mg = 11.772\ \mathrm N$, so the net force on the weight is $51.158-11.772 = 39.386\ \mathrm N$ **upwards**.
+
+**(c)** At the instant the weight leaves, the spring is relaxed again (zero elastic energy) and the weight has fallen exactly $h$ below its release point, so energy gives $v = \sqrt{2gh} = 2.4261\ \mathrm{m/s}$ upwards. It then rises in free flight exactly back to its release point, $0.300\ \mathrm m$ above the relaxed position: it *bounces off* the spring instead of staying on it.
+
+**(d)** The equilibrium of a mass resting on the vertical spring is $x_{eq} = mg/k = 0.058860\ \mathrm m$ below the relaxed position. The contact motion is SHM about that point, with $\omega_0 = \sqrt{k/m} = 12.9099\ \mathrm{rad/s}$, and its amplitude is the distance from the turning point to the equilibrium: $A = d - x_{eq} = 0.255788-0.058860 = 0.196928\ \mathrm m$. Hence the greatest speed during the contact is $A\omega_0 = 2.5423\ \mathrm{m/s}$, reached as the weight passes through $x_{eq}$. Energy check (with the datum at the relaxed position, $E = \tfrac12 kx^2 - mgx$):
+
+$$\tfrac12 m v^2 = \tfrac12 k\left(d^2-x_{eq}^2\right) - mg\left(d-x_{eq}\right) = \tfrac12 k\left(d-x_{eq}\right)^2 = 3.878\ \mathrm J \;\Longrightarrow\; v = 2.5423\ \mathrm{m/s}.$$
+
+**(e)** Glued, the weight starts at $x = -0.300\ \mathrm m$ (spring compressed by $0.300\ \mathrm m$) and the equilibrium is still $x_{eq} = 0.058860\ \mathrm m$, so the amplitude is $A = 0.300 + 0.058860 = 0.358860\ \mathrm m$ - **not** $0.300\ \mathrm m$. The lowest point is $x_{eq}+A = 0.417720\ \mathrm m$ below the relaxed position, where the tension is $k(0.417720) = 83.544\ \mathrm N$. The period is $T = 2\pi\sqrt{m/k} = 0.48669\ \mathrm s$ and the maximum speed is $A\omega_0 = 4.6329\ \mathrm{m/s}$.
+
+**Final answer.** (a) $d = 0.2558\ \mathrm m$ (the root $d = -0.1381\ \mathrm m$ is rejected); (b) spring tension $51.16\ \mathrm N$, net force $39.39\ \mathrm N$ upwards; (c) the weight leaves at $2.426\ \mathrm{m/s}$ and returns to its release height $0.300\ \mathrm m$; (d) equilibrium $0.05886\ \mathrm m$ below the relaxed position, amplitude $0.1969\ \mathrm m$, greatest speed $2.542\ \mathrm{m/s}$; (e) glued: equilibrium $0.05886\ \mathrm m$ below the relaxed position, amplitude $0.3589\ \mathrm m$, period $0.4867\ \mathrm s$, maximum speed $4.633\ \mathrm{m/s}$, tension at the lowest point $83.54\ \mathrm N$.
+
+**The trap.** Treating the maximum compression $d$ as the amplitude of the oscillation. The amplitude is measured from the *shifted* equilibrium $x_{eq} = mg/k$, so it is $d - x_{eq} = 0.197\ \mathrm m$ and not $0.256\ \mathrm m$; for the glued weight it is $h + mg/k = 0.359\ \mathrm m$ and not $h = 0.300\ \mathrm m$. The related trap is forgetting that the weight keeps falling while the spring compresses (using $d = \sqrt{2mgh/k}$ instead of solving the quadratic).
+
+</details>
+
+### 3. Dropping a second block onto an oscillator: the answer depends on the phase
+
+`harmonic-motion/HQ-3` &middot; difficulty: hard
+
+Concepts: perfectly inelastic impact: momentum, not energy, is conserved; the amplitude of the new SHM from the state right after the impact; how the period changes when the oscillating mass changes; the phase dependence of the energy dissipated in a collision
+
+A block of mass $m = 0.500\ \mathrm{kg}$ slides on a frictionless horizontal table and is attached to a spring of constant $k = 100\ \mathrm{N/m}$ whose other end is fixed. It oscillates with amplitude $A = 0.200\ \mathrm m$ about its equilibrium position $x = 0$ (the spring's relaxed position).
+
+**(a)** The block passes through $x = 0$ moving to the right. At that instant an identical second block is dropped vertically onto it, and the two stick together (the impact is instantaneous, so the table exerts no horizontal impulse and the spring force is zero at that instant). Find the amplitude, the period and the greatest speed of the motion **after** the impact, and the mechanical energy dissipated in the collision.
+
+**(b)** Now the second block is dropped onto the first at the instant the first block is at its right-hand turning point ($x = +A$, momentarily at rest). Find the same quantities.
+
+**(c)** Explain the difference between (a) and (b) in terms of the phase of the oscillation, and say which conservation law is used in each step.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Across the impact use **momentum** (it is perfectly inelastic); before and after it use **energy** and the SHM relations. The whole point is that the impact happens at two different phases, so it dissipates different amounts of energy.
+
+Initially $\omega_0 = \sqrt{k/m} = 14.1421\ \mathrm{rad/s}$, $T = 0.44429\ \mathrm s$, $v_{\max} = A\omega_0 = 2.8284\ \mathrm{m/s}$, and $E = \tfrac12 kA^2 = 2.000\ \mathrm J$.
+
+**(a)** At $x = 0$ all the energy is kinetic and the speed is $v_{\max} = 2.8284\ \mathrm{m/s}$. Horizontal momentum across the impact: $mv_{\max} = 2m v'$, so $v' = 1.4142\ \mathrm{m/s}$. The new angular frequency is $\omega' = \sqrt{k/(2m)} = 10.0000\ \mathrm{rad/s}$, so $T' = 0.62832\ \mathrm s$. Right after the impact the system is at $x = 0$ with speed $v'$, hence
+
+$$A' = \frac{v'}{\omega'} = 0.141421\ \mathrm m,\qquad v'_{\max} = A'\omega' = 1.4142\ \mathrm{m/s}.$$
+
+Energy before the impact: $2.000\ \mathrm J$; after: $\tfrac12 (2m)v'^2 = 1.000\ \mathrm J$ (equal to $\tfrac12 kA'^2$). So $1.000\ \mathrm J$ is dissipated in the collision.
+
+**(b)** At the turning point the block is instantaneously at rest, so there is no kinetic energy to dissipate and no momentum change: the amplitude is unchanged, $A' = 0.200\ \mathrm m$, but the period is still $T' = 0.62832\ \mathrm s$ and the new greatest speed is $A'\omega' = 2.000\ \mathrm{m/s}$. The energy is still $2.000\ \mathrm J$ and nothing is dissipated.
+
+**(c)** The difference is entirely a phase effect. At $x = 0$ the oscillator's energy is kinetic, and a perfectly inelastic impact removes the fraction $m/(2m) = 1/2$ of the kinetic energy (the lost energy is $\tfrac12\mu v_{\rm rel}^2$ with $\mu = m/2$), so the amplitude drops. At the turning point the energy is potential and the block is at rest, so the impact costs no energy and the amplitude survives - even though the period changed in both cases.
+
+**Final answer.** (a) $A' = 0.1414\ \mathrm m$, $T' = 0.6283\ \mathrm s$, greatest speed $1.414\ \mathrm{m/s}$, energy dissipated $1.00\ \mathrm J$; (b) $A' = 0.200\ \mathrm m$, $T' = 0.6283\ \mathrm s$, greatest speed $2.00\ \mathrm{m/s}$, energy dissipated $0$; (c) momentum is conserved across the impact in both cases, energy only before and after it; the impact at the equilibrium crossing (all energy kinetic) destroys half the energy, the impact at the turning point (all energy potential, block at rest) destroys none.
+
+**The trap.** Conserving mechanical energy across the inelastic impact. That would give $A' = A = 0.200\ \mathrm m$ in case (a), but the correct amplitude is $0.1414\ \mathrm m$; the impact really dissipates $1.00\ \mathrm J$. The mirror-image trap is to think the amplitude is unaffected in case (b) *and* to carry the old period $T = 0.444\ \mathrm s$ over - the mass has doubled, so the period is $\sqrt2\,T = 0.6283\ \mathrm s$ in both cases.
+
+</details>
+
+### 4. A compound pendulum released at 45 degrees: the period and the force on the bearing
+
+`harmonic-motion/HQ-4` &middot; difficulty: hard
+
+Concepts: compound pendulum: moment of inertia about the pivot and the centre-of-gravity distance; the parallel-axis theorem and the equivalent length I/(Md); the finite-amplitude correction to the small-angle period; the angular speed at the bottom of a large swing from energy conservation
+
+**Exam link.** December 2024 Q4 - the 45 degree compound pendulum, where the small-angle period (1.64 s) is a distractor for the finite-amplitude value (1.70 s)
+
+A uniform rod of mass $M = 2.00\ \mathrm{kg}$ and length $L = 1.00\ \mathrm m$ swings in a vertical plane about a frictionless horizontal axis through a point $p = 0.250\ \mathrm m$ above its lower end, so the centre of gravity lies $d = L/2 - p = 0.250\ \mathrm m$ above the axis. The rod is released from rest at an angle $\theta_0 = 45.0^\circ$ from the downward vertical. Use $g = 9.81\ \mathrm{m/s^2}$.
+
+**(a)** Find the moment of inertia $I$ about the axis and the equivalent simple-pendulum length $L_{\rm eff} = I/(Md)$.
+
+**(b)** Find the small-angle period $T_0$ and the true period at $45^\circ$, and state by how many per cent the small-angle value is too small. (The exact period is $T = 4\sqrt{L_{\rm eff}/g}\,K(s)$ with $s = \sin(\theta_0/2)$ and $K(s) = \int_0^{\pi/2}\mathrm d\varphi/\sqrt{1-s^2\sin^2\varphi}$ the complete elliptic integral of the first kind; a series in $\sin(\theta_0/2)$ is acceptable.)
+
+**(c)** Find the force the axis exerts on the rod at the lowest point of the swing. Compare it with the value a small-angle treatment would give, and say which is correct.
+
+<details><summary>Worked solution</summary>
+
+**Route.** The equation of motion is $I\ddot\theta = -Mgd\sin\theta$, so the small-angle period is $2\pi\sqrt{I/(Mgd)}$ and the *same* finite-amplitude factor as for a simple pendulum applies, with $L_{\rm eff} = I/(Md)$ in place of $L$. For the bearing force, take the angular speed at the bottom from energy conservation, not from the small-angle frequency.
+
+**(a)** About its centre the rod has $I_{cm} = \tfrac{1}{12}ML^2 = 0.166667\ \mathrm{kg\,m^2}$, so the parallel-axis theorem gives
+
+$$I = I_{cm} + Md^2 = 0.166667 + 2.00\times0.0625 = 0.291667\ \mathrm{kg\,m^2},\qquad L_{\rm eff} = \frac{I}{Md} = \frac{0.291667}{0.500} = 0.583333\ \mathrm m.$$
+
+**(b)** $T_0 = 2\pi\sqrt{L_{\rm eff}/g} = 2\pi\sqrt{0.583333/9.81} = 1.53216\ \mathrm s$. With $s = \sin(\theta_0/2) = \sin 22.5^\circ = 0.382683$,
+
+$$T = T_0\left[1 + \tfrac14 s^2 + \tfrac{9}{64}s^4 + \tfrac{25}{256}s^6\right] = 1.53216\times1.039934 = 1.59334\ \mathrm s,$$
+
+and the exact elliptic value is $4\sqrt{L_{\rm eff}/g}\,K(s) = 1.59340\ \mathrm s$ (the series is accurate to 0.004 %). The small-angle value is $(1.59340-1.53216)/1.59340 = 3.8\ \%$ too small, so at $45^\circ$ it is no longer usable.
+
+**(c)** Energy from the release point to the bottom gives $\tfrac12 I\omega_b^2 = Mgd(1-\cos\theta_0)$, hence
+
+$$\omega_b^2 = \frac{2Mgd(1-\cos45^\circ)}{I} = 9.8516\ \mathrm{s^{-2}},\qquad \omega_b = 3.1387\ \mathrm{rad/s},$$
+
+which is far below the small-angle value $\sqrt{Mgd/I} = 4.1009\ \mathrm{rad/s}$. The centre of gravity is on a circle of radius $d$, so at the bottom its upward acceleration is $\omega_b^2 d = 2.4629\ \mathrm{m/s^2}$ and the upward force balance on the rod gives
+
+$$F_{axis} - Mg = M\omega_b^2 d\ \Longrightarrow\ F_{axis} = 19.62 + 2.00\times2.4629 = 24.55\ \mathrm N.$$
+
+A small-angle treatment would use $\omega_0$ and obtain $28.03\ \mathrm N$, i.e. 14 % too large; the energy-based value $24.55\ \mathrm N$ is the correct one.
+
+**Final answer.** (a) $I = 0.2917\ \mathrm{kg\,m^2}$, $L_{\rm eff} = 0.5833\ \mathrm m$; (b) $T_0 = 1.532\ \mathrm s$, true period at $45^\circ$ $T = 1.593\ \mathrm s$ (small-angle value $3.8\ \%$ too small); (c) $F_{axis} = 24.5\ \mathrm N$ upwards (the small-angle value $28.0\ \mathrm N$ is wrong).
+
+**The trap.** Using the moment of inertia about the centre of gravity ($0.1667\ \mathrm{kg\,m^2}$) instead of about the pivot, or forgetting that adding the parallel-axis term also changes the distance $d$. The second trap is linearising at $45^\circ$: the period is $1.593\ \mathrm s$, not $1.532\ \mathrm s$. The third is using the small-angle frequency $\omega_0 = \sqrt{Mgd/I}$ in the bearing force instead of the energy-derived $\omega_b$ at the bottom of the large swing.
+
+</details>
+
+### 5. Two blocks and one spring: the relative coordinate, the reduced mass and the mode shapes
+
+`harmonic-motion/HQ-5` &middot; difficulty: hard
+
+Concepts: the relative coordinate and the reduced mass mu = m1 m2/(m1+m2); the two normal modes of a two-body system: a zero-frequency mode and a relative mode; momentum conservation during a spring-driven separation; the split of the spring energy between two unequal masses
+
+Two blocks, $m_1 = 2.00\ \mathrm{kg}$ and $m_2 = 6.00\ \mathrm{kg}$, rest on a frictionless horizontal table and are pushed together by a light spring of constant $k = 300\ \mathrm{N/m}$. The spring is **not** attached to the blocks: it is compressed by $\Delta = 0.100\ \mathrm m$ between them and they are released from rest. The blocks separate the instant the spring reaches its natural length.
+
+**(a)** Find the angular frequency and the period of the relative motion of the two blocks (the oscillation of the spring's extension), and the time after release at which the blocks separate.
+
+**(b)** Find the speed of each block at the instant of separation, and the total kinetic energy then. Check the energy budget explicitly.
+
+**(c)** Find how far each block travels from its release position during the contact, and the ratio of those two distances. Interpret the result in terms of the normal modes of the two-block system.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Do not treat the pair as one mass. Write the two equations of motion, introduce the relative coordinate (the spring's extension) and the centre-of-mass coordinate; they decouple.
+
+**(a)** With $x_1, x_2$ measured in the same direction, $m_1\ddot x_1 = kq$ and $m_2\ddot x_2 = -kq$, where $q = (x_2-x_1) - L_0$ is the extension. Then $\ddot q = \ddot x_2-\ddot x_1 = -kq\left(\tfrac{1}{m_2}+\tfrac{1}{m_1}\right) = -\dfrac{k}{\mu}q$ with the reduced mass
+
+$$\mu = \frac{m_1m_2}{m_1+m_2} = \frac{2.00\times6.00}{8.00} = 1.500\ \mathrm{kg}.$$
+
+So $\omega_{rel} = \sqrt{k/\mu} = \sqrt{200} = 14.1421\ \mathrm{rad/s}$ and $T_{rel} = 0.44429\ \mathrm s$. The relative coordinate starts at a turning point ($q=-\Delta$, $\dot q = 0$), so it reaches $q=0$ after a **quarter** period: the blocks separate at $t = T_{rel}/4 = 0.11107\ \mathrm s$.
+
+**(b)** The relative speed at $q = 0$ is $|\dot q| = \Delta\omega_{rel} = 1.41421\ \mathrm{m/s}$. The total horizontal momentum stays zero, so $m_1v_1 + m_2v_2 = 0$ together with $v_2-v_1 = 1.41421\ \mathrm{m/s}$, giving
+
+$$v_1 = -1.06066\ \mathrm{m/s},\qquad v_2 = +0.353553\ \mathrm{m/s}.$$
+
+The kinetic energy is $\tfrac12(2.00)(1.06066)^2 + \tfrac12(6.00)(0.353553)^2 = 1.125 + 0.375 = 1.500\ \mathrm J$, exactly the spring's initial energy $\tfrac12 k\Delta^2 = 1.500\ \mathrm J$. The energy does **not** split equally: the light block gets three times the kinetic energy of the heavy one.
+
+**(c)** Block 1 travels $\tfrac{m_2}{m_1+m_2}\Delta = 0.0750\ \mathrm m$ and block 2 travels $\tfrac{m_1}{m_1+m_2}\Delta = 0.0250\ \mathrm m$, so the ratio is $3:1 = m_2:m_1$. That is the mode shape of the relative mode: $A_1/A_2 = -m_2/m_1$, so the momentum of the two blocks cancels and the centre of mass stays at rest. The two-block system has two normal modes: a zero-frequency mode (both blocks translating together, which is not excited here because the total momentum is zero) and the relative mode at $\omega_{rel}$. If one instead lumps the blocks into a single mass $m_1+m_2 = 8.00\ \mathrm{kg}$, one gets $\omega = \sqrt{k/8} = 6.12\ \mathrm{rad/s}$ and a relative speed of only $0.612\ \mathrm{m/s}$; splitting that in the momentum ratio $3:1$ gives a kinetic energy of $0.281\ \mathrm J$ instead of $1.500\ \mathrm J$, so the energy check fails and that model is wrong.
+
+**Final answer.** (a) $\omega_{rel} = \sqrt{k/\mu} = 14.14\ \mathrm{rad/s}$ with $\mu = 1.50\ \mathrm{kg}$, $T_{rel} = 0.4443\ \mathrm s$, separation at $t = T_{rel}/4 = 0.1111\ \mathrm s$; (b) $v_1 = 1.06\ \mathrm{m/s}$ backwards and $v_2 = 0.354\ \mathrm{m/s}$ forwards, total kinetic energy $1.50\ \mathrm J = \tfrac12 k\Delta^2$; (c) distances $0.0750\ \mathrm m$ and $0.0250\ \mathrm m$, ratio $3:1 = m_2:m_1$ (the relative normal mode; the centre of mass stays at rest and the second, zero-frequency mode is not excited).
+
+**The trap.** Treating the two blocks as a single mass $m_1+m_2$, which gives $\omega = \sqrt{k/(m_1+m_2)} = 6.12\ \mathrm{rad/s}$ instead of $\sqrt{k/\mu} = 14.14\ \mathrm{rad/s}$ and, with the velocities split in the momentum ratio $3:1$, fails the energy budget (0.281 J instead of 1.50 J). The second trap is assuming the spring's stored energy divides equally between the blocks: equal and opposite forces give equal *momenta*, so the lighter block gets three times the kinetic energy.
+
+</details>
+
+---
+
+## Gravitation
+
+`gravitation` &mdash; 4 questions
+
+### 1. The midpoint that is not a resting place: a binary with comparable masses
+
+`gravitation/HQ-1` &middot; difficulty: hard
+
+Concepts: two-body reduction to the barycentre; Kepler's third law with comparable masses; escape velocity from two fixed sources; saddle point of the gravitational potential
+
+Two stars of **equal mass** $m = 2.00\times10^{30}\ \mathrm{kg}$ are separated by a fixed distance $d = 1.00\times10^{11}\ \mathrm{m}$ and orbit their common centre of mass. Use $G = 6.67\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$.
+
+Treat each star as moving on a circular path about the barycentre. In parts (c) and (d) the stars are held **fixed** while a third, much lighter body is considered (the "fixed sources" model).
+
+**(a)** Find the orbital period $T$ of the system and the distance of each star from the barycentre.
+
+**(b)** Find the speed of each star in its orbit.
+
+**(c)** A spacecraft of negligible mass is held exactly at the barycentre, where the gravitational forces of the two stars cancel each other exactly. Find the speed it must be given in order to escape the pair of stars to infinity, and compare that speed with the orbital speed of a star found in (b). (In this model the escape speed is defined by the energy needed to reach infinity; a trajectory that reaches infinity must of course not pass through a star.)
+
+**(d)** The potential energy of the spacecraft per unit mass is
+
+$$U(x) = -Gm^2\left(\frac{1}{d/2-x} + \frac{1}{d/2+x}\right),$$
+
+where $x$ is the displacement from the barycentre **along the line joining the stars**. Use this expression to show that the barycentre is an unstable equilibrium point along that line but a stable one perpendicular to it, and state what happens to the spacecraft if it is displaced slightly along the line.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Reduce the two-body problem to the barycentre, use Kepler's third law with the *total* mass $M_1+M_2$, then treat the escape condition as an energy statement with **both** potentials added, and finally examine the curvature of the potential at the barycentre.
+
+**Step 1 - the barycentre and the period.** Equal masses put the barycentre at the midpoint, so each star sits at $r_b = d/2 = 5.00\times10^{10}\ \mathrm{m}$ from it. The relative orbit of the two stars has semi-major axis $d$ about a focus, so Kepler's third law gives the period of the whole system:
+
+$$T = 2\pi\sqrt{\frac{d^3}{G(M_1+M_2)}} = 2\pi\sqrt{\frac{(1.00\times10^{11})^3}{6.67\times10^{-11}\times 4.00\times10^{30}}} = 2\pi\sqrt{3.7481\times10^{12}} = 1.2164\times10^{7}\ \mathrm{s} = 140.8\ \mathrm{days}.$$
+
+**Step 2 - the speed of a star.** Each star moves on a circle of radius $d/2$ with the gravitational pull of its companion providing the centripetal force: $Gm^2/d^2 = m v^2/(d/2)$, so
+
+$$v = \sqrt{\frac{Gm}{2d}} = \sqrt{\frac{6.67\times10^{-11}\times2.00\times10^{30}}{2\times1.00\times10^{11}}} = 2.5826\times10^{4}\ \mathrm{m/s} = 25.8\ \mathrm{km/s},$$
+
+which also equals $2\pi r_b/T$ ✓.
+
+**Step 3 - escape from the barycentre.** The spacecraft is at distance $d/2$ from *each* star, so the two potentials add (they do not cancel, even though the two forces do):
+
+$$U = -\frac{Gm^2}{d/2} - \frac{Gm^2}{d/2} = -\frac{4Gm^2}{d}.$$
+
+Marginal escape means $E = 0$, i.e. $\tfrac12 v^2 + U = 0$, giving
+
+$$v_{\text{esc}} = \sqrt{\frac{8Gm}{d}} = \sqrt{\frac{8\times6.67\times10^{-11}\times2.00\times10^{30}}{1.00\times10^{11}}} = 1.0331\times10^{5}\ \mathrm{m/s} = 103.3\ \mathrm{km/s},$$
+
+and the ratio to the stellar orbital speed is $v_{\text{esc}}/v = \sqrt{8Gm/d}\big/\sqrt{Gm/2d} = 4.000$.
+
+**Step 4 - is the barycentre stable?** Expand $U$ to second order in $x$:
+
+$$\frac{1}{d/2-x}+\frac{1}{d/2+x} = \frac{d}{(d/2)^2-x^2} = \frac{4}{d}\frac{1}{1-4x^2/d^2} \approx \frac{4}{d}\left(1+\frac{4x^2}{d^2}\right),$$
+
+so $U(x) \approx -\frac{4Gm^2}{d} - \frac{16Gm^2}{d^3}x^2$ and therefore $U''(0) = -32Gm^2/d^3 = -8.54\times10^{18}\ \mathrm{J\,kg^{-1}\,m^{-2}} < 0$: a **maximum** of $U$ along the axis, so the force $-m_s\,\mathrm{d}U/\mathrm{d}x$ points *away* from the barycentre and a displaced spacecraft departs exponentially. Perpendicular to the axis both stars are at distance $\sqrt{(d/2)^2+y^2}$, so $U(y) \approx -\frac{4Gm^2}{d} + \frac{8Gm^2}{d^3}y^2$ and $U''(0) = +16Gm^2/d^3 = +4.27\times10^{18}\ \mathrm{J\,kg^{-1}\,m^{-2}} > 0$: a **minimum**, stable. The barycentre is therefore a saddle point - stable across the line joining the stars, unstable along it.
+
+**Verification.** $T$ from the force balance and from Kepler's third law agree; $\mathrm{d}U/\mathrm{d}x = 0$ at $x = 0$ (zero net force) while $U'' < 0$ (unstable), which is the whole point: the *field* vanishes but the *potential* does not.
+
+**Final answer.** $T = 1.2164\times10^{7}\ \mathrm{s}$ (140.8 days), $r_b = d/2 = 5.00\times10^{10}\ \mathrm{m}$; $v_{\text{star}} = 2.583\times10^{4}\ \mathrm{m/s} = 25.8\ \mathrm{km/s}$; $v_{\text{esc}}(\text{barycentre}) = 1.0331\times10^{5}\ \mathrm{m/s} = 103.3\ \mathrm{km/s} = 4.000\,v_{\text{star}}$; the barycentre is a saddle point: $U''_{x} = -32Gm^2/d^3 < 0$ (unstable along the line of the stars), $U''_{y} = +16Gm^2/d^3 > 0$ (stable across it).
+
+**The trap.** "The forces of the two stars cancel at the barycentre, so the escape speed there is zero and a spacecraft parked there is in equilibrium forever." The forces cancel, but the two *potentials* add: $U = -4Gm^2/d$, so the marginal escape speed is $\sqrt{8Gm/d} = 103.3\ \mathrm{km/s}$, four times the orbital speed of a star, and the equilibrium is a saddle, not a well. Two further slips are common: using $M$ instead of $M_1+M_2 = 2M$ in Kepler's third law, and putting each star on a circle of radius $d$ instead of $d/2$; each makes the period or the speed wrong by a factor $\sqrt{2}$.
+
+</details>
+
+### 2. Nine kilometres per second is not a parabola: a ballistic trajectory is an ellipse
+
+`gravitation/HQ-2` &middot; difficulty: hard
+
+Concepts: specific orbital energy and the semi-major axis; angular momentum and the eccentricity of an ellipse; apsis radii and the vis-viva relation; the flat-Earth projectile model as a wrong frame
+
+**Exam link.** December 2024 Q9 - the Earth sits at a focus of the satellite's elliptical orbit
+
+A projectile is launched from the Earth's surface with speed $v_0 = 9.00\ \mathrm{km/s}$ at $45^\circ$ above the local horizontal. Use $M_\oplus = 5.97\times10^{24}\ \mathrm{kg}$, $R_\oplus = 6.37\times10^{6}\ \mathrm{m}$, $G = 6.67\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$ and $g_0 = 9.81\ \mathrm{m/s^2}$. Ignore air resistance and treat the Earth as a point mass.
+
+**(a)** Show that the trajectory is a **bound** orbit, and find its semi-major axis $a$.
+
+**(b)** Find the eccentricity $e$ of the orbit and the two apsis radii of the complete orbit.
+
+**(c)** What is the greatest distance from the Earth's centre that the projectile reaches, and hence its greatest altitude above the surface?
+
+**(d)** At what speed does it hit the ground again?
+
+**(e)** A student treats the flight as a flat-Earth parabola in a constant field $g = 9.81\ \mathrm{m/s^2}$ and obtains a maximum height of $2.06\ \mathrm{km}$ and an impact speed of $11.0\ \mathrm{km/s}$. Explain why both of those numbers are wrong.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Do not treat the flight as a flat-Earth parabola: in the inverse-square field the trajectory is a conic with the Earth's centre at a focus. Three steps: specific energy gives the semi-major axis, specific angular momentum gives the eccentricity, and the ellipse geometry then gives the apsis radii.
+
+**Step 1 - energy and the semi-major axis.** With $\mu = GM_\oplus = 3.9820\times10^{14}\ \mathrm{m^3/s^2}$ the specific mechanical energy is
+
+$$\varepsilon = \frac{v_0^2}{2} - \frac{\mu}{R_\oplus} = \frac{(9.00\times10^3)^2}{2} - \frac{3.9820\times10^{14}}{6.37\times10^6} = 4.0500\times10^{7} - 6.2512\times10^{7} = -2.2012\times10^{7}\ \mathrm{J/kg}.$$
+
+$\varepsilon < 0$, so the orbit is **bound** (an ellipse). Using $\varepsilon = -\mu/(2a)$:
+
+$$a = -\frac{\mu}{2\varepsilon} = \frac{3.9820\times10^{14}}{4.4023\times10^{7}} = 9.0452\times10^{6}\ \mathrm{m} = 1.420\,R_\oplus.$$
+
+**Step 2 - angular momentum and the eccentricity.** The velocity is $45^\circ$ above the horizontal, so its component perpendicular to the radius vector is $v_0\sin45^\circ$ and the specific angular momentum is $h = R_\oplus v_0\sin45^\circ = 4.0538\times10^{10}\ \mathrm{m^2/s}$. For an ellipse $h^2 = \mu a(1-e^2)$, hence
+
+$$e = \sqrt{1-\frac{h^2}{\mu a}} = \sqrt{1-\frac{(4.0538\times10^{10})^2}{3.9820\times10^{14}\times9.0452\times10^{6}}} = \sqrt{0.54380} = 0.73738,$$
+
+$$r_p = a(1-e) = 2.3754\times10^{6}\ \mathrm{m},\qquad r_a = a(1+e) = 1.57150\times10^{7}\ \mathrm{m}.$$
+
+Note that $r_p < R_\oplus$: the *complete* orbit would dive inside the Earth, where the point-mass model is invalid. The projectile itself never goes there - it flies the outer arc of the ellipse, from the launch point up to the apoapsis and back down to the surface.
+
+**Step 3 - greatest altitude.** The greatest distance from the centre is the apoapsis, $r_a = 1.57150\times10^{7}\ \mathrm{m}$, so the greatest altitude above the surface is $r_a - R_\oplus = 9.3450\times10^{6}\ \mathrm{m} = 9345\ \mathrm{km}$. (At that point the radial velocity is zero but the speed is not: the vis-viva relation gives $v_a = \sqrt{\mu(2/r_a-1/a)} = 2.58\times10^{3}\ \mathrm{m/s}$.)
+
+**Step 4 - the landing speed.** The projectile lands back at $r = R_\oplus$, so its potential energy is exactly what it was at launch and energy conservation gives $\tfrac12 v^2 = \tfrac12 v_0^2$: the landing speed is $v = v_0 = 9.00\ \mathrm{km/s}$, with a different direction but the same magnitude.
+
+**Step 5 - why the flat-Earth answer fails.** The constant-$g$ model assumes a field of $9.81\ \mathrm{m/s^2}$ everywhere; at the apoapsis the real field is only $\mu/r_a^2 = 1.61\ \mathrm{m/s^2}$, so the projectile keeps climbing long after the flat-Earth model says it must have stopped, and it reaches 4.5 times the height the flat-Earth model predicts ($2.06$ km against $9.35$ km). The flat-Earth impact speed $11.0\ \mathrm{km/s}$ comes from $\sqrt{v_0^2 + 2gh}$, which assumes the horizontal velocity component never changes; in a central field the horizontal component does change, and the flat-Earth number violates energy conservation in the real field (same radius in, same radius out must mean same speed).
+
+**Verification.** Direct numerical integration of $\ddot{\vec r} = -\mu\vec r/r^3$ from the launch point reproduces $r_{\max} = 1.57150\times10^{7}\ \mathrm{m}$ to twelve significant figures and an impact speed of $9.000\ \mathrm{km/s}$; the conic equation $r = \ell/(1+e\cos\theta)$ with $\ell = a(1-e^2) = 4.1270\times10^{6}\ \mathrm{m}$ puts the landing point $122.95^\circ$ around the Earth from the launch point.
+
+**Final answer.** Bound ellipse with $a = 9.0452\times10^{6}\ \mathrm{m}$ and $e = 0.73738$, so $r_p = 2.3754\times10^{6}\ \mathrm{m}$ and $r_a = 1.57150\times10^{7}\ \mathrm{m}$; greatest distance from the centre $1.57150\times10^{7}\ \mathrm{m}$, greatest altitude $9.3450\times10^{6}\ \mathrm{m} \approx 9345\ \mathrm{km}$; landing speed $9.00\ \mathrm{km/s}$ (equal to the launch speed); the flat-Earth answers $2.06\ \mathrm{km}$ and $11.0\ \mathrm{km/s}$ are both wrong.
+
+**The trap.** Treating the flight as a flat-Earth parabola ($h = v_0^2\sin^2\theta/2g$ and $v = \sqrt{v_0^2+2gh}$) gives $2.06\ \mathrm{km}$ and $11.0\ \mathrm{km/s}$. The trajectory is a conic: the field falls from $9.81$ to $1.61\ \mathrm{m/s^2}$ during the flight, so the projectile keeps rising and reaches $9345\ \mathrm{km}$, and since it lands at the same distance from the centre it must land with exactly its launch speed, $9.00\ \mathrm{km/s}$. A second trap is to treat the apoapsis as a stopping point - only the *radial* velocity vanishes there, the speed is still $2.58\ \mathrm{km/s}$.
+
+</details>
+
+### 3. The Roche limit from the tidal gradient: when the planet's pull tears a satellite apart
+
+`gravitation/HQ-3` &middot; difficulty: hard
+
+Concepts: tidal gradient of the gravitational field; self-gravity of a satellite; density scaling of the disruption distance; circular orbit at the disruption distance
+
+A planet of mass $M_p = 5.97\times10^{24}\ \mathrm{kg}$ and radius $R_p = 6.37\times10^{6}\ \mathrm{m}$ is orbited by a spherical satellite of radius $R_s = 5.00\times10^{5}\ \mathrm{m}$ and mean density $\rho_s = 2500\ \mathrm{kg/m^3}$. Use $G = 6.67\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$.
+
+The satellite is held together by its own gravity and is torn apart by the **gradient** of the planet's field, which the course estimates as
+
+$$\Delta g \approx \frac{2GM_p\ell}{r^3}\qquad (\ell \ll r).$$
+
+**(a)** Find the orbital distance $d$ from the planet's centre at which the satellite is pulled apart. State explicitly which length you use for $\ell$ and justify the choice.
+
+**(b)** Check the result numerically: evaluate the tidal acceleration difference and the satellite's own surface gravity at that distance and show that they agree.
+
+**(c)** Show that $d$ does not depend on the satellite's radius at all. What would the disruption distance be for a satellite of the same size but half the density?
+
+**(d)** What would be the speed and the period of the satellite's (hypothetical) circular orbit at the disruption distance?
+
+<details><summary>Worked solution</summary>
+
+**Route.** Compare the *gradient* of the planet's field across the satellite with the satellite's own surface gravity - the gravity that holds it together - and solve for the distance at which the two are equal.
+
+**Step 1 - the disruption condition.** The satellite is held together by its own gravity at its surface, $g_{\text{self}} = Gm_s/R_s^2$ with $m_s = \tfrac43\pi R_s^3\rho_s$. The planet's field differs between the satellite's centre and its near-side surface point, which lies $R_s$ closer to the planet, so the tidal (differential) acceleration is $\Delta g \approx 2GM_pR_s/d^3$. Setting them equal,
+
+$$\frac{2GM_pR_s}{d^3} = \frac{Gm_s}{R_s^2} \quad\Longrightarrow\quad d^3 = \frac{2M_pR_s^3}{m_s} = \frac{2M_pR_s^3}{\tfrac43\pi R_s^3\rho_s} = \frac{3M_p}{2\pi\rho_s},$$
+
+$$d = \left(\frac{3M_p}{2\pi\rho_s}\right)^{1/3}.$$
+
+Writing the planet's mean density $\rho_p = M_p/(\tfrac43\pi R_p^3) = 5514\ \mathrm{kg/m^3}$, this is the useful closed form
+
+$$d = 2^{1/3}R_p\left(\frac{\rho_p}{\rho_s}\right)^{1/3} = 1.2599\,R_p\left(\frac{\rho_p}{\rho_s}\right)^{1/3}.$$
+
+With $\rho_s = 2500\ \mathrm{kg/m^3}$: $d = 1.2599\times6.37\times10^6\times(5514/2500)^{1/3} = 1.0447\times10^{7}\ \mathrm{m} = 10\,447\ \mathrm{km}$, i.e. $1.640\,R_p$ from the centre (an altitude of $4077\ \mathrm{km}$ above the surface).
+
+**Choice of $\ell$.** The course's estimate compares the field at a point $\ell$ *nearer* the planet with the field at the centre of the body, i.e. it is the near-side-relative-to-the-centre difference, so $\ell = R_s$. (Taking the full near-side-to-far-side difference, $\ell = 2R_s$, gives a distance larger by $2^{1/3} = 1.26$, namely $1.3162\times10^{7}\ \mathrm{m}$; the numerical prefactor depends on the failure criterion chosen, so the criterion has to be stated.)
+
+**Step 2 - the numerical check.** The satellite's mass is $m_s = \tfrac43\pi(5.00\times10^5)^3\times2500 = 1.3090\times10^{21}\ \mathrm{kg}$, so at $d = 1.0447\times10^{7}\ \mathrm{m}$
+
+$$\Delta g = \frac{2GM_pR_s}{d^3} = \frac{2\times3.9820\times10^{14}\times5.00\times10^{5}}{(1.0447\times10^{7})^3} = 0.3492\ \mathrm{m/s^2},$$
+
+$$g_{\text{self}} = \frac{Gm_s}{R_s^2} = \frac{6.67\times10^{-11}\times1.3090\times10^{21}}{(5.00\times10^5)^2} = 0.3492\ \mathrm{m/s^2},$$
+
+equal, as they must be at the critical distance ✓.
+
+**Step 3 - the radius cancels.** $R_s$ appears only through $m_s = \tfrac43\pi R_s^3\rho_s$, so it cancels in $d^3 = 2M_pR_s^3/m_s$: a 1 m ball of the same density and a 1000 km moon of the same density break up at the *same* distance. What matters is the density contrast. For half the density, $\rho_s = 1250\ \mathrm{kg/m^3}$, the distance grows by $2^{1/3}$: $d' = 1.0447\times10^{7}\times1.2599 = 1.3162\times10^{7}\ \mathrm{m} = 13\,162\ \mathrm{km}$.
+
+**Step 4 - the orbit at that distance.** $v = \sqrt{\mu/d} = \sqrt{3.9820\times10^{14}/1.0447\times10^{7}} = 6.174\times10^{3}\ \mathrm{m/s}$ and $T = 2\pi\sqrt{d^3/\mu} = 2\pi\sqrt{1.1403\times10^{21}/3.9820\times10^{14}} = 1.0632\times10^{4}\ \mathrm{s} = 2.95\ \mathrm{h}$.
+
+**Verification.** $\ell/r = 5.00\times10^5/1.0447\times10^7 = 0.048 \ll 1$, so the tidal expansion is valid, and $d = 1.64\,R_p$ is well outside the planet, where the exterior field law applies.
+
+**Final answer.** $d = \left(3M_p/2\pi\rho_s\right)^{1/3} = 1.2599\,R_p\left(\rho_p/\rho_s\right)^{1/3} = 1.0447\times10^{7}\ \mathrm{m}$ (10 447 km from the centre, $1.640\,R_p$), independent of $R_s$; half density gives $d' = 1.3162\times10^{7}\ \mathrm{m}$; at that distance $v = 6.17\ \mathrm{km/s}$ and $T = 2.95\ \mathrm{h}$.
+
+**The trap.** Using the planet's field $GM_p/d^2$ instead of its gradient $2GM_p\ell/d^3$ turns a $1/d^3$ effect into a $1/d^2$ one and gives a completely different distance, and taking $\ell$ to be the satellite's diameter $2R_s$ instead of its radius changes the answer by $2^{1/3} = 1.26$. The self-gravity to compare with is the *surface* value $Gm_s/R_s^2$ - the central value $Gm_s/R_s^3$ is not a force. The density ratio, not the satellite's size, is what sets the disruption distance.
+
+</details>
+
+### 4. Hohmann transfer: the second burn is a speed-up
+
+`gravitation/HQ-4` &middot; difficulty: hard
+
+Concepts: circular orbital speed; vis-viva on a transfer ellipse; orbital energy and the two-burn budget; Hohmann transfer time
+
+**Exam link.** Training 2025 Q10 - orbital radius from an orbital period (Kepler's third law inverted); the flight time here uses the same third law
+
+A satellite of mass $m$ starts in a circular orbit at altitude $400\ \mathrm{km}$ above the Earth's surface and must be moved to a circular orbit at the geostationary altitude, $h_{\text{geo}} = 3.578\times10^{7}\ \mathrm{m}$ above the surface. Use $M_\oplus = 5.97\times10^{24}\ \mathrm{kg}$, $R_\oplus = 6.37\times10^{6}\ \mathrm{m}$ and $G = 6.67\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$. The two burns are instantaneous (impulsive) and the transfer ellipse touches both circular orbits.
+
+**(a)** Find the orbital speed in each of the two circular orbits.
+
+**(b)** Find the semi-major axis of the transfer ellipse and the speed of the satellite at each end of it.
+
+**(c)** Find the two velocity increments and their total. What is the direction of the second burn, and which of the two increments is the larger?
+
+**(d)** Find the time of flight.
+
+**(e)** Show that the total energy that the two burns add to the satellite equals the increase in its total orbital energy.
+
+<details><summary>Worked solution</summary>
+
+**Route.** A Hohmann transfer is two burns joined by half an ellipse: use the circular speed at each radius, the vis-viva equation on the transfer ellipse for the two transfer speeds, and Kepler's third law with the transfer semi-major axis for the flight time.
+
+**Step 1 - the circular orbits.** With $r_1 = R_\oplus + 4.00\times10^{5} = 6.77\times10^{6}\ \mathrm{m}$ and $r_2 = R_\oplus + 3.578\times10^{7} = 4.215\times10^{7}\ \mathrm{m}$, and $\mu = 3.9820\times10^{14}\ \mathrm{m^3/s^2}$,
+
+$$v_1 = \sqrt{\frac{\mu}{r_1}} = 7.669\times10^{3}\ \mathrm{m/s},\qquad v_2 = \sqrt{\frac{\mu}{r_2}} = 3.074\times10^{3}\ \mathrm{m/s}.$$
+
+Note that the high orbit is **slower**: $v_2 = 0.401\,v_1$.
+
+**Step 2 - the transfer ellipse.** Its apsides are $r_1$ and $r_2$, so $a_t = (r_1+r_2)/2 = 2.446\times10^{7}\ \mathrm{m}$. The vis-viva relation $v^2 = \mu(2/r - 1/a_t)$ gives the two transfer speeds:
+
+$$v_{t1} = \sqrt{\mu\left(\frac{2}{r_1}-\frac{1}{a_t}\right)} = 1.0068\times10^{4}\ \mathrm{m/s},\qquad v_{t2} = \sqrt{\mu\left(\frac{2}{r_2}-\frac{1}{a_t}\right)} = 1.617\times10^{3}\ \mathrm{m/s}.$$
+
+**Step 3 - the two burns.** Both are prograde: $\Delta v_1 = v_{t1}-v_1 = 2.398\times10^{3}\ \mathrm{m/s}$ and $\Delta v_2 = v_2 - v_{t2} = 1.457\times10^{3}\ \mathrm{m/s}$, total $\Delta v = 3.855\ \mathrm{km/s}$. The **first** burn is the larger one for this transfer. The second burn is a **speed-up**, even though the satellite is moving more slowly in the final orbit than in the initial one: on the transfer ellipse it reaches apoapsis at only $1617\ \mathrm{m/s}$, far below the $3074\ \mathrm{m/s}$ needed for a circular orbit at that radius, so it must be accelerated prograde to circularise.
+
+**Step 4 - the time of flight.** The satellite covers half of the transfer ellipse, so the flight time is half its period:
+
+$$T_{\text{tr}} = \pi\sqrt{\frac{a_t^3}{\mu}} = \pi\sqrt{\frac{(2.446\times10^{7})^3}{3.9820\times10^{14}}} = 1.9045\times10^{4}\ \mathrm{s} = 5.29\ \mathrm{h}.$$
+
+**Step 5 - the energy book-keeping.** The specific orbital energy of a circular orbit is $\varepsilon = -\mu/(2r)$, so the change between the two orbits is
+
+$$\Delta\varepsilon = \frac{\mu}{2}\left(\frac{1}{r_1}-\frac{1}{r_2}\right) = 2.4685\times10^{7}\ \mathrm{J/kg}.$$
+
+Each impulsive burn adds $\tfrac12(v_{\text{after}}^2 - v_{\text{before}}^2)$, so the two burns together add
+
+$$\frac12(v_{t1}^2-v_1^2) + \frac12(v_2^2-v_{t2}^2) = \frac{\mu(r_2-r_1)}{2r_1(r_1+r_2)} + \frac{\mu(r_2-r_1)}{2r_2(r_1+r_2)} = \frac{\mu}{2}\left(\frac{1}{r_1}-\frac{1}{r_2}\right) = 2.4685\times10^{7}\ \mathrm{J/kg},$$
+
+which is exactly $\Delta\varepsilon$ ✓. The energy budget closes to the last digit.
+
+**Verification.** The transfer ellipse's periapsis is exactly $r_1$ and its apoapsis exactly $r_2$, so the transfer never dips below the initial orbit; and $v_{t2} = 1617\ \mathrm{m/s} \neq 0$ - the speed at apoapsis is tangential, not zero.
+
+**Final answer.** $v_1 = 7.669\ \mathrm{km/s}$, $v_2 = 3.074\ \mathrm{km/s}$; transfer ellipse $a_t = 2.446\times10^{7}\ \mathrm{m}$ with $v_{t1} = 10.068\ \mathrm{km/s}$ and $v_{t2} = 1.617\ \mathrm{km/s}$; $\Delta v_1 = 2.398\ \mathrm{km/s}$ and $\Delta v_2 = 1.457\ \mathrm{km/s}$ (both prograde, the second is a speed-up), total $\Delta v = 3.855\ \mathrm{km/s}$; flight time $1.9045\times10^{4}\ \mathrm{s} = 5.29\ \mathrm{h}$; burn energy = orbital-energy increase $= 2.4685\times10^{7}\ \mathrm{J/kg}$.
+
+**The trap.** The satellite is slower in the high circular orbit ($v_2 = 0.40\,v_1$), so students expect the second burn to be a braking burn. It is not: on the transfer ellipse the satellite reaches apoapsis at only $1617\ \mathrm{m/s}$, well below the $3074\ \mathrm{m/s}$ required for the circular orbit there, so the second burn is a prograde speed-up of $1.46\ \mathrm{km/s}$. The complementary error is to take the circular speed at each radius as the transfer speed, which would make the transfer ellipse a circle and the total $\Delta v$ appear to be zero.
+
+</details>
+
+---
+
+## Thermodynamics
+
+`thermodynamics` &mdash; 5 questions
+
+### 1. The Otto cycle: compression ratio, efficiency and the Carnot ceiling
+
+`thermodynamics/HQ-1` &middot; difficulty: hard
+
+Concepts: reversible adiabatic relations pV^gamma = const and TV^(gamma-1) = const; first law over a cycle: Q_net = W_net since Delta E_int = 0; Otto-cycle efficiency as a function of compression ratio; Carnot efficiency bound between two reservoir temperatures; sign convention Delta E_int = Q - W with W = work done by the gas
+
+**Exam link.** Dec 2025 Q15 — reading a pV cycle: state-function change over a cycle, signs of heat and work on each leg (the same leg-by-leg bookkeeping used here)
+
+A diatomic ideal gas ($n = 0.050\ \mathrm{mol}$, $\gamma = C_p/C_V = 1.40$, hence $C_V = \tfrac52 R$) is taken around an Otto cycle idealised as two reversible adiabats and two isochores, traversed clockwise on a p–V diagram:
+
+- A $\rightarrow$ B: reversible adiabatic compression from $V_A$ to $V_B = V_A/8$ (compression ratio $r = 8$).
+- B $\rightarrow$ C: isochoric heat addition; the temperature rises to $T_C = 2200\ \mathrm{K}$.
+- C $\rightarrow$ D: reversible adiabatic expansion back to $V_D = V_A$.
+- D $\rightarrow$ A: isochoric heat rejection back to $T_A = 300\ \mathrm{K}$.
+
+State A is fixed at $T_A = 300\ \mathrm{K}$. In words: on the p–V diagram the cycle is a clockwise loop with two vertical isochores and two steep adiabats connecting them.
+
+Use the course convention $\Delta E_{\mathrm{int}} = Q - W$, where $W$ is the work done **by** the gas (expansion: $W > 0$; compression: $W < 0$).
+
+**(a)** Find $T_B$ and $T_D$.
+
+**(b)** Find the heat transferred on B $\rightarrow$ C and on D $\rightarrow$ A, with signs, and state how much heat is rejected.
+
+**(c)** Find the net work per cycle and the efficiency $e = W_{\mathrm{net}}/Q_{\mathrm{in}}$; verify $e = 1 - r^{1-\gamma}$.
+
+**(d)** Compare with the Carnot efficiency between $T_C$ and $T_A$, and explain why the Otto cycle cannot reach it although its maximum and minimum temperatures equal the Carnot reservoir temperatures.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Use $TV^{\gamma-1} = \mathrm{const}$ on the reversible adiabats, $\Delta E_{\mathrm{int}} = nC_V\Delta T$ for an ideal gas (a state function), and the first law $\Delta E_{\mathrm{int}} = Q - W$ leg by leg. Over the full cycle $\Delta E_{\mathrm{int}} = 0$, so $Q_{\mathrm{net}} = W_{\mathrm{net}}$ — that is the closure check.
+
+$T_B = T_A r^{\gamma-1} = 300\cdot 8^{0.4} = 689\ \mathrm{K}$, and $T_D = T_C r^{1-\gamma} = 2200\cdot 8^{-0.4} = 958\ \mathrm{K}$.
+
+The isochoric legs do no work: $Q_{BC} = nC_V(T_C - T_B) = 0.050\cdot\tfrac52\cdot 8.314\cdot(2200 - 689) = +1.57\ \mathrm{kJ}$, and $Q_{DA} = nC_V(T_A - T_D) = -0.683\ \mathrm{kJ}$, i.e. $0.683\ \mathrm{kJ}$ is rejected.
+
+The adiabatic legs have $Q = 0$, so $W = -\Delta E_{\mathrm{int}}$: $W_{AB} = -nC_V(T_B - T_A) = -0.405\ \mathrm{kJ}$ (work done on the gas) and $W_{CD} = -nC_V(T_D - T_C) = +1.29\ \mathrm{kJ}$ (work done by the gas). Hence $W_{\mathrm{net}} = 0.887\ \mathrm{kJ}$. Check: $Q_{BC} + Q_{DA} = 1.570 - 0.683 = 0.887\ \mathrm{kJ} = W_{\mathrm{net}}$ ✓. Efficiency: $e = 0.887/1.570 = 0.565 = 56.5\%$, and $1 - 8^{1-1.40} = 0.565$ ✓.
+
+$e_C(2200\ \mathrm{K}, 300\ \mathrm{K}) = 1 - 300/2200 = 0.864 = 86.4\%$. The Otto cycle stays below it because heat is added at constant volume while the gas warms from $T_B$ to $T_C$ (and rejected while it cools from $T_D$ to $T_A$) — not isothermally at two fixed reservoir temperatures — so the Carnot equality conditions are not met.
+
+Validity: ideal gas, constant $\gamma$, reversible (quasi-static and frictionless) adiabatic legs.
+
+**Final answer.** $T_B = 689\ \mathrm{K}$, $T_D = 958\ \mathrm{K}$; $Q_{BC} = +1.57\ \mathrm{kJ}$, $Q_{DA} = -0.683\ \mathrm{kJ}$ ($0.683\ \mathrm{kJ}$ rejected); $W_{\mathrm{net}} = +0.887\ \mathrm{kJ}$ per cycle; $e = 56.5\%$, versus Carnot $e_C = 86.4\%$ between 2200 K and 300 K.
+
+**The trap.** Quoting $e_C = 1 - T_A/T_C = 86.4\%$ as the cycle's efficiency: the Carnot formula assumes heat exchange only at the two reservoir temperatures, whereas here heat is added and rejected over temperature ranges at constant volume, so $e_{\mathrm{Otto}} < e_C$. Secondary trap: signs — compression work and rejected heat are negative under $\Delta E_{\mathrm{int}} = Q - W$ with $W$ = work done by the gas.
+
+</details>
+
+### 2. Ice and water in an insulated jug: final temperature and the entropy of the universe
+
+`thermodynamics/HQ-2` &middot; difficulty: hard
+
+Concepts: calorimetry with a phase change: sensible heat plus latent heat; equilibrium temperature from an energy balance with a check that the assumed final phase is right; entropy change as a state function: $mc\ln(T_2/T_1)$ and $mL/T$ along a reversible path; entropy of the universe and the second law: $\Delta S_{\mathrm{univ}} \ge 0$; kelvin required inside logarithms and in $Q/T$
+
+**Exam link.** Dec 2024 Q18 — entropy of gas, surroundings and universe (the same $\Delta S_{\mathrm{univ}} = \Delta S_{\mathrm{sys}} + \Delta S_{\mathrm{surr}}$ bookkeeping, here for irreversible mixing with a phase change)
+
+0.400 kg of water at 80.0 °C is poured onto 0.200 kg of ice at 0.00 °C in an insulated, rigid container; neglect the container's heat capacity. Take $c_w = 4186\ \mathrm{J/(kg\cdot K)}$ and $L_f = 334\ \mathrm{kJ/kg}$ for water.
+
+Use $T$ in kelvin everywhere an absolute temperature appears.
+
+**(a)** Show whether all the ice melts, and find the final temperature $T_f$.
+
+**(b)** Find the entropy change of the ice, of the original water, and of the universe. Say which parts of the calculation use a reversible path even though the actual mixing is irreversible.
+
+**(c)** Decide from the sign of $\Delta S_{\mathrm{univ}}$ whether the process is allowed, and comment on the asymmetry: the water's entropy decreases while the universe's increases.
+
+<details><summary>Worked solution</summary>
+
+**Route.** First the energy balance (calorimetry) to fix the final state; then entropy as a state function — each body's $\Delta S$ is evaluated along a convenient reversible path between the same end states, while the actual process is irreversible.
+
+Step 1 — does all the ice melt? Cooling the water to 0 °C releases $m_w c_w(80\,\mathrm{K}) = 0.400\cdot 4186\cdot 80 = 134\ \mathrm{kJ}$; melting all the ice needs $m_i L_f = 0.200\cdot 334 = 66.8\ \mathrm{kJ}$. Since $134 > 66.8$ kJ, all the ice melts and the final state is liquid water at $T_f > 273.15\ \mathrm{K}$.
+
+Step 2 — final temperature: $m_w c_w(T_h - T_f) = m_i L_f + m_i c_w(T_f - T_i)$, so $T_f = \frac{m_w c_w T_h + m_i c_w T_i - m_i L_f}{(m_w + m_i)c_w} = 299.9\ \mathrm{K} = 26.7\ ^\circ\mathrm{C}$.
+
+Step 3 — entropy. The ice first melts at 273.15 K and then warms as water: $\Delta S_i = \frac{m_i L_f}{273.15} + m_i c_w\ln\frac{T_f}{273.15} = \frac{66800}{273.15} + 0.200\cdot 4186\cdot\ln\frac{299.9}{273.15} = +323\ \mathrm{J/K}$. The original water: $\Delta S_w = m_w c_w\ln\frac{T_f}{T_h} = 0.400\cdot 4186\cdot\ln\frac{299.9}{353.15} = -274\ \mathrm{J/K}$. The reversible-path point: the ice actually melts irreversibly in contact with warmer water, but entropy is a state function, so the reversible path (melt at 273.15 K, then warm reversibly) gives the same $\Delta S_i$.
+
+Step 4 — $\Delta S_{\mathrm{univ}} = 323 - 274 = +49\ \mathrm{J/K} > 0$: allowed and irreversible, as the second law requires for spontaneous heat flow from hot to cold.
+
+Validity: constant $c_w$, no heat loss to container or surroundings, all ice melted (checked in step 1), kelvin inside the logarithms.
+
+**Final answer.** All the ice melts; $T_f = 299.9\ \mathrm{K}$ (26.7 °C); $\Delta S_{\mathrm{ice}} = +323\ \mathrm{J/K}$, $\Delta S_{\mathrm{water}} = -274\ \mathrm{J/K}$, $\Delta S_{\mathrm{univ}} = +49\ \mathrm{J/K} > 0$ (irreversible but allowed).
+
+**The trap.** Evaluating $\Delta S = Q/T$ with one temperature for a body that changes temperature (the water cooling from 80 °C to 26.7 °C needs $\ln(T_f/T_h)$; using $T_h$ or $T_f$ gives $-253$ or $-297\ \mathrm{J/K}$ instead of $-274\ \mathrm{J/K}$), entering Celsius inside a logarithm, and forgetting the latent-heat term $m_i L_f/T_{\mathrm{melt}}$ for the ice. A body's entropy may decrease here — only $\Delta S_{\mathrm{univ}}$ must be non-negative.
+
+</details>
+
+### 3. Heating an apartment with a heat pump: COP, Carnot bound and lost work
+
+`thermodynamics/HQ-3` &middot; difficulty: hard
+
+Concepts: coefficients of performance $K_{\mathrm{HP}} = Q_h/W$ (heating) and $K_{\mathrm{ref}} = Q_c/W$ (cooling); for the same cycle run in reverse: $K_{\mathrm{HP}} = K_{\mathrm{ref}} + 1 = 1/e$; Carnot COP bounds $K_{\mathrm{HP},C} = T_h/(T_h - T_c)$ and $K_{\mathrm{ref},C} = T_c/(T_h - T_c)$; entropy generation and lost work: $T_c\dot S_{\mathrm{gen}}$ with $\dot S_{\mathrm{gen}} = \dot Q_h/T_h - \dot Q_c/T_c$; kelvin in Carnot temperatures; a COP above 1 is not an efficiency over 100%
+
+**Exam link.** Dec 2024 Q17 — a heat pump used as a refrigerator: $K_{\mathrm{ref}} = K_{\mathrm{HP}} - 1$, the COP duality used here
+
+A heat pump delivers $\dot Q_h = 14.0\ \mathrm{kW}$ of heat to a room kept at $T_h = 293\ \mathrm{K}$ (20 °C), drawing $\dot W = 3.50\ \mathrm{kW}$ of electrical power and extracting heat from outdoors at $T_c = 263\ \mathrm{K}$ (−10 °C). Model it as a steady device operating between two reservoirs, with $Q_h = Q_c + W$.
+
+Use the course convention $K_{\mathrm{HP}} = Q_h/W$ for heating and $K_{\mathrm{ref}} = Q_c/W$ for cooling; for the same cycle run in reverse, $K_{\mathrm{HP}} = K_{\mathrm{ref}} + 1 = 1/e$.
+
+**(a)** Find $K_{\mathrm{HP}}$, $Q_c$, $K_{\mathrm{ref}}$ and the number $e = 1/K_{\mathrm{HP}}$. Check $K_{\mathrm{HP}} = K_{\mathrm{ref}} + 1$ explicitly.
+
+**(b)** Find the Carnot bounds $K_{\mathrm{HP},C}$, $K_{\mathrm{ref},C}$ and $e_C = 1 - T_c/T_h$ between the same reservoirs, and state whether the device as a heat pump is physically possible.
+
+**(c)** For the same heat delivery $\dot Q_h$, how much power would a Carnot heat pump need, and how much extra power does the real device use? Verify the extra power equals $T_c\,\dot S_{\mathrm{gen}}$ with $\dot S_{\mathrm{gen}} = \dot Q_h/T_h - \dot Q_c/T_c$.
+
+**(d)** Say what goes wrong if the temperatures are inserted in °C in the Carnot formulas.
+
+<details><summary>Worked solution</summary>
+
+**Route.** All performance figures follow from the definitions applied to the same cycle numbers; the Carnot bounds then test plausibility. Temperatures enter every Carnot expression in kelvin.
+
+$K_{\mathrm{HP}} = \dot Q_h/\dot W = 14.0/3.50 = 4.00$. $\dot Q_c = \dot Q_h - \dot W = 10.5\ \mathrm{kW}$, so $K_{\mathrm{ref}} = \dot Q_c/\dot W = 10.5/3.50 = 3.00$, and indeed $K_{\mathrm{HP}} = K_{\mathrm{ref}} + 1$ ($4.00 = 3.00 + 1$). The derived engine figure is $e = 1/K_{\mathrm{HP}} = 0.250$.
+
+Carnot: $K_{\mathrm{HP},C} = T_h/(T_h - T_c) = 293/30 = 9.77$, $K_{\mathrm{ref},C} = T_c/(T_h - T_c) = 263/30 = 8.77$, $e_C = 1 - 263/293 = 0.102$. Since $4.00 < 9.77$ and $3.00 < 8.77$, the real device sits below both Carnot COP bounds — possible, at $4.00/9.77 \approx 41\%$ of the ideal COP.
+
+Carnot power for the same heat delivery: $\dot W_C = \dot Q_h/K_{\mathrm{HP},C} = 14.0/9.77 = 1.43\ \mathrm{kW}$. Extra real power: $3.50 - 1.43 = 2.07\ \mathrm{kW}$. Entropy generation rate: $\dot S_{\mathrm{gen}} = \dot Q_h/T_h - \dot Q_c/T_c = 14.0/293 - 10.5/263 = 7.86\times 10^{-3}\ \mathrm{kW/K}$, and $T_c\dot S_{\mathrm{gen}} = 263\cdot 7.86\times 10^{-3} = 2.07\ \mathrm{kW}$ ✓ — the extra power is the lost work (Gouy–Stodola), with the outdoors as reference temperature.
+
+Inserting °C directly would make ratios such as $T_c/T_h$ negative or nonsensical; absolute temperature is required. (The difference $T_h - T_c = 30$ K happens to be the same in °C, but the Carnot formulas are not differences alone.)
+
+**Final answer.** $K_{\mathrm{HP}} = 4.00$, $\dot Q_c = 10.5\ \mathrm{kW}$, $K_{\mathrm{ref}} = 3.00 = K_{\mathrm{HP}} - 1$, $e = 0.250$; Carnot bounds $K_{\mathrm{HP},C} = 9.77$, $K_{\mathrm{ref},C} = 8.77$, $e_C = 0.102$ (device below both bounds, so possible); Carnot power $1.43\ \mathrm{kW}$, extra real power $2.07\ \mathrm{kW} = T_c\dot S_{\mathrm{gen}}$.
+
+**The trap.** Taking $K_{\mathrm{ref}} = K_{\mathrm{HP}}$ instead of $K_{\mathrm{HP}} - 1$ ('cools' versus 'heats' — they differ by exactly 1), treating a COP above 1 as 'over-unity efficiency' (a COP is heat moved per unit work, not $W/Q_h$, so it is not bounded by 1), and inserting Celsius temperatures into Carnot ratios.
+
+</details>
+
+### 4. One straight line on a p–V diagram: work, heat and path dependence
+
+`thermodynamics/HQ-4` &middot; difficulty: hard
+
+Concepts: work as the signed area under a p–V path, $W = \int p\,dV$ (quasi-static path required); trapezoid work for a straight p–V segment; first law $\Delta E_{\mathrm{int}} = Q - W$ with $W$ = work done by the gas; internal energy is a state function; heat and work are path-dependent; the adiabatic relation $pV^\gamma = \mathrm{const}$ requires a reversible adiabat
+
+**Exam link.** Dec 2024 Q14 — work and heat along each leg of a pV cycle (sign discipline per segment, compression means work done on the gas)
+
+0.300 mol of a diatomic ideal gas ($C_V = \tfrac52 R$, $C_p = \tfrac72 R$, $\gamma = 1.40$) is taken quasi-statically along a straight line on a p–V diagram from state 1, $(p_1, V_1) = (4.00\times 10^5\ \mathrm{Pa},\ 2.00\times 10^{-3}\ \mathrm{m^3})$, to state 2, $(p_2, V_2) = (1.00\times 10^5\ \mathrm{Pa},\ 6.00\times 10^{-3}\ \mathrm{m^3})$ — an expansion. In words: on the p–V diagram the path is a single straight segment sloping downwards; the work is the area under that segment.
+
+Use $\Delta E_{\mathrm{int}} = Q - W$ with $W$ = work done **by** the gas.
+
+**(a)** Find $T_1$ and $T_2$, the work $W_{12}$, $\Delta E_{\mathrm{int},12}$ and the heat $Q_{12}$.
+
+**(b)** Now connect the same two states by a different path: 1 $\rightarrow$ a isochoric cooling at $V_1$ from $p_1$ to $p_2$, then a $\rightarrow$ 2 isobaric expansion at $p_2$ from $V_1$ to $V_2$. Find $W$, $Q$ and $\Delta E_{\mathrm{int}}$ for this path and compare with (a).
+
+**(c)** Could the straight line of (a) be an adiabat? Justify with numbers.
+
+<details><summary>Worked solution</summary>
+
+**Route.** The work is the signed area under the actual path ($W = \int p\,dV$, valid because the path is quasi-static, so the gas pressure equals the plotted pressure at every point). $\Delta E_{\mathrm{int}}$ is a state function: identical for both paths. The first law then gives $Q$ on each path.
+
+Temperatures: $T_1 = p_1V_1/(nR) = 321\ \mathrm{K}$, $T_2 = p_2V_2/(nR) = 241\ \mathrm{K}$.
+
+(a) Straight line: $W_{12} = \tfrac12(p_1 + p_2)(V_2 - V_1) = \tfrac12(5.00\times 10^5)(4.00\times 10^{-3}) = +1000\ \mathrm{J}$ (expansion, so positive). $\Delta E_{\mathrm{int}} = nC_V(T_2 - T_1) = \tfrac52(p_2V_2 - p_1V_1) = \tfrac52(600 - 800)\ \mathrm{J} = -500\ \mathrm{J}$. First law: $Q = \Delta E_{\mathrm{int}} + W = -500 + 1000 = +500\ \mathrm{J}$ — heat is absorbed.
+
+(b) L-shaped path: 1 $\rightarrow$ a isochoric: $W_{1a} = 0$, $Q_{1a} = \Delta E_{1a} = \tfrac52(p_2V_1 - p_1V_1) = \tfrac52(200 - 800)\ \mathrm{J} = -1500\ \mathrm{J}$. a $\rightarrow$ 2 isobaric: $W_{a2} = p_2(V_2 - V_1) = +400\ \mathrm{J}$, $Q_{a2} = nC_p(T_2 - T_a) = \tfrac72(p_2V_2 - p_2V_1) = \tfrac72(600 - 200)\ \mathrm{J} = +1400\ \mathrm{J}$. Totals: $W = +400\ \mathrm{J}$, $Q = -100\ \mathrm{J}$, $\Delta E_{\mathrm{int}} = Q - W = -500\ \mathrm{J}$ — same end states, same $\Delta E_{\mathrm{int}}$, different work and heat: work and heat are path quantities.
+
+(c) No. $Q_{12} = +500\ \mathrm{J} \neq 0$, so heat must be exchanged; also $p_2V_2^\gamma/(p_1V_1^\gamma) = 1.16 \neq 1$, so the end states are not on one adiabat. That relation requires a **reversible** adiabatic path anyway.
+
+Validity: ideal gas, constant heat capacities, quasi-static path.
+
+**Final answer.** $T_1 = 321\ \mathrm{K}$, $T_2 = 241\ \mathrm{K}$; straight path: $W = +1000\ \mathrm{J}$, $\Delta E_{\mathrm{int}} = -500\ \mathrm{J}$, $Q = +500\ \mathrm{J}$; L-shaped path: $W = +400\ \mathrm{J}$, $Q = -100\ \mathrm{J}$, same $\Delta E_{\mathrm{int}} = -500\ \mathrm{J}$; not an adiabat ($Q \neq 0$, $p_2V_2^\gamma/(p_1V_1^\gamma) = 1.16 \neq 1$).
+
+**The trap.** Computing the work on the straight path as $p\Delta V$ with a single endpoint pressure ($p_1\Delta V = +1600\ \mathrm{J}$ or $p_2\Delta V = +400\ \mathrm{J}$) instead of the trapezoid area $\tfrac12(p_1+p_2)\Delta V = +1000\ \mathrm{J}$, and concluding from that that $Q$ is fixed by the end states — $Q$ is path-dependent ($+500\ \mathrm{J}$ versus $-100\ \mathrm{J}$), while $\Delta E_{\mathrm{int}}$ is not.
+
+</details>
+
+### 5. Free expansion into vacuum: temperature unchanged, entropy increased
+
+`thermodynamics/HQ-5` &middot; difficulty: hard
+
+Concepts: first law for free expansion: $Q = W = 0$, so $\Delta E_{\mathrm{int}} = 0$; ideal-gas internal energy depends on temperature alone; entropy of isothermal expansion $\Delta S = nR\ln(V_2/V_1)$ via a reversible path (entropy is a state function); second law: $\Delta S_{\mathrm{univ}} > 0$ for an irreversible process; $pV^\gamma = \mathrm{const}$ requires a reversible adiabat; it fails for free expansion
+
+**Exam link.** Training set 2025 Q14 — entropy change of an ideal gas in an isothermal process, $\Delta S = nR\ln(V_f/V_i)$ (the same state-function method, here applied to free expansion)
+
+0.800 mol of a monatomic ideal gas (argon, $M = 39.9\ \mathrm{g/mol}$) at $T_1 = 300\ \mathrm{K}$ occupies half ($V_1 = 20.0\ \mathrm{L}$) of a rigid, insulated container of total volume $V_2 = 40.0\ \mathrm{L}$; the other half is evacuated. A partition between the halves is removed and the gas expands freely into the vacuum.
+
+Use $\Delta E_{\mathrm{int}} = Q - W$ with $W$ = work done **by** the gas.
+
+**(a)** Find $Q$, $W$ and the final temperature $T_2$.
+
+**(b)** Find the final pressure $p_2$ and compare with $p_1$.
+
+**(c)** Find the entropy change of the gas, of the surroundings and of the universe, and state whether the process is allowed. Give the rms speed of the molecules before and after.
+
+**(d)** Explain why the relation $TV^{\gamma-1} = \mathrm{const}$ (or $pV^\gamma = \mathrm{const}$) must not be used here, and why $\Delta S = Q/T = 0$ is not the entropy change of the gas.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Free expansion means expansion against zero external pressure; combine the first law with the ideal-gas property that $E_{\mathrm{int}}$ depends on temperature alone, then compute the entropy as a state function along a reversible path between the same end states.
+
+(a) The container is insulated: $Q = 0$. The gas pushes against a vacuum, so $p_{\mathrm{ext}} = 0$ and $W = \int p_{\mathrm{ext}}\,dV = 0$. Hence $\Delta E_{\mathrm{int}} = 0$, and for an ideal gas $E_{\mathrm{int}}$ depends on temperature alone, so $T_2 = T_1 = 300\ \mathrm{K}$.
+
+(b) $p_1 = nRT_1/V_1 = (0.800\cdot 8.314\cdot 300)/0.0200 = 99.8\ \mathrm{kPa}$; $p_2 = nRT_2/V_2 = 49.9\ \mathrm{kPa} = p_1/2$ (Boyle's law at fixed $T$, as expected for the end states).
+
+(c) Entropy is a state function, so evaluate it along a reversible isothermal expansion at 300 K from 20.0 L to 40.0 L: $\Delta S_{\mathrm{gas}} = nR\ln(V_2/V_1) = 0.800\cdot 8.314\cdot\ln 2 = +4.61\ \mathrm{J/K}$. The surroundings exchange no heat and undergo no change: $\Delta S_{\mathrm{surr}} = 0$. Therefore $\Delta S_{\mathrm{univ}} = +4.61\ \mathrm{J/K} > 0$: irreversible but allowed — entropy is created inside the gas. Microscopically, $T$ is unchanged so $\tfrac12 m\langle v^2\rangle = \tfrac32 k_B T$ and $v_{\mathrm{rms}} = \sqrt{3RT/M} = 433\ \mathrm{m/s}$ both before and after; the entropy rises because the molecules now access twice the volume (more microstates).
+
+(d) $TV^{\gamma-1} = \mathrm{const}$ requires a **reversible** adiabatic path. Here $Q = W = 0$ but the process is irreversible: during the expansion the gas pressure is not equal to an external pressure ($p_{\mathrm{ext}} = 0$), so $pV^\gamma = \mathrm{const}$ fails — numerically $p_2V_2^\gamma/(p_1V_1^\gamma) = 2^{1-\gamma} = 0.794 \neq 1$ — while $T$ stays fixed. Likewise $\Delta S \neq Q/T$: $Q/T$ applies to a reversible isothermal transfer; the actual path is irreversible, which is why $\Delta S_{\mathrm{gas}} = +4.61\ \mathrm{J/K}$ even though $Q = 0$.
+
+Validity: ideal gas (internal energy a function of $T$ only), rigid container (no boundary work of any kind), perfect insulation ($Q = 0$).
+
+**Final answer.** $Q = W = 0$, $T_2 = 300\ \mathrm{K}$; $p_2 = 49.9\ \mathrm{kPa} = p_1/2$; $\Delta S_{\mathrm{gas}} = +4.61\ \mathrm{J/K}$, $\Delta S_{\mathrm{surr}} = 0$, $\Delta S_{\mathrm{univ}} = +4.61\ \mathrm{J/K} > 0$ (irreversible, allowed); $v_{\mathrm{rms}} = 433\ \mathrm{m/s}$ before and after.
+
+**The trap.** Applying $TV^{\gamma-1} = \mathrm{const}$ (it would wrongly predict cooling to about 189 K) or $pV^\gamma = \mathrm{const}$ — both require a reversible adiabat; free expansion is irreversible with $p_{\mathrm{ext}} = 0$. And '$Q = 0 \Rightarrow \Delta S = 0$' confuses the actual irreversible path with the reversible isothermal path ($\Delta S = nR\ln(V_2/V_1)$) that must be used because entropy is a state function.
+
+</details>
+
+---
+
+## Heat Pumps and Refrigerators
+
+`heat-pumps` &mdash; 4 questions
+
+### 1. Heat pump on a cold day: COP duality, Carnot ceiling and lost work
+
+`heat-pumps/HQ-1` &middot; difficulty: hard
+
+Concepts: energy balance of a cyclic machine Q_h = Q_c + W with the all-positive sign convention; heat-pump and refrigerator COPs: K_P = Q_h/W, K_R = Q_c/W, K_P = K_R + 1; Carnot bounds K_{P,C} = T_h/(T_h-T_c), K_{R,C} = T_c/(T_h-T_c), T in kelvin; fraction of Carnot reached by a real machine; lost work T_c \dot S_{gen}; kelvin versus Celsius inside Carnot ratios
+
+**Exam link.** December 2024 Q13 — a real machine's COP measured against its Carnot bound as a percentage; here the same comparison is applied to a heat pump, with the K_P = K_R + 1 duality and the lost-work check added
+
+A heat pump keeps a house supplied at 35.0 °C while it is −10.0 °C outdoors. It delivers \dot Q_h = 8.00 kW of heat to the house and draws \dot W = 2.20 kW of electrical power. Model it as a steady cyclic machine between two reservoirs, with every heat and work rate a positive magnitude: W is supplied to the machine, Q_c is removed from the cold reservoir (outdoor air) and Q_h is delivered to the hot reservoir (the house).
+
+In words, the diagram is: cold reservoir at T_c on the left, hot reservoir at T_h on the right, work W flowing into the machine, heat Q_c leaving the cold side and heat Q_h entering the hot side.
+
+Validity conditions: the machine runs a steady cycle (the working fluid returns to its initial state), the reservoirs are large enough that their temperatures do not change during a cycle, and all powers are in consistent units (here kW). Use absolute temperatures (kelvin) in every Carnot expression.
+
+**(a)** Find K_P = \dot Q_h/\dot W, then \dot Q_c = \dot Q_h − \dot W and K_R = \dot Q_c/\dot W. Check K_P = K_R + 1 explicitly.
+
+**(b)** Find the Carnot bounds K_{P,C} = T_h/(T_h − T_c) and K_{R,C} = T_c/(T_h − T_c) between the same reservoirs, and the fraction of each bound the real machine reaches. Is the device physically possible?
+
+**(c)** How much power would a Carnot heat pump need for the same 8.00 kW heat delivery, and how much extra power does the real machine use? Verify that the extra power equals T_c \dot S_{gen} with \dot S_{gen} = \dot Q_h/T_h − \dot Q_c/T_c (powers in kW, temperatures in kelvin, so \dot S_{gen} in kW/K).
+
+**(d)** Say exactly what goes wrong if −10.0 °C and 35.0 °C are inserted directly as the temperatures in the Carnot ratios.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Apply the definitions to the same cycle numbers, then test them against the Carnot ceiling. The sign convention is all-positive magnitudes: W > 0 is supplied to the machine and Q_h = Q_c + W. Temperatures enter Carnot formulas in kelvin.
+
+Temperatures: T_h = 35.0 + 273.15 = 308.15 K, T_c = −10.0 + 273.15 = 263.15 K, lift T_h − T_c = 45.00 K. This difference is the same in kelvin and °C, but the absolute temperatures are not.
+
+**(a)** K_P = 8.00/2.20 = 3.64 (more precisely 3.636). \dot Q_c = 8.00 − 2.20 = 5.80 kW. K_R = 5.80/2.20 = 2.64 (precisely 2.636). Check: K_R + 1 = 2.636 + 1 = 3.636 = K_P ✓ — the heat pump delivers the whole heat lifted from outdoors plus the one unit of work it was given, so its COP exceeds the refrigerator COP of the same machine by exactly 1.
+
+**(b)** K_{P,C} = 308.15/45.00 = 6.85; K_{R,C} = 263.15/45.00 = 5.85. Fractions of Carnot: 3.636/6.848 = 53.1% for the heat pump and 2.636/5.848 = 45.1% for the refrigerator. Both are below 1, so the machine sits below the reversible ceiling and is physically possible. A real machine must fall short of Carnot: any irreversibility — compressor losses, the throttling valve, heat transfer across a finite temperature difference — generates entropy and pushes the COP below the bound (this course's rule of thumb is about half).
+
+**(c)** Carnot power for the same heat delivery: \dot W_C = \dot Q_h/K_{P,C} = 8.00/6.848 = 1.17 kW. Extra real power: 2.20 − 1.17 = 1.03 kW. Entropy generation rate: \dot S_{gen} = \dot Q_h/T_h − \dot Q_c/T_c = 8.00/308.15 − 5.80/263.15 = 3.92×10^{−3} kW/K. Then T_c \dot S_{gen} = 263.15 × 3.92×10^{−3} kW/K = 1.03 kW ✓ — the extra power is exactly the lost work (Gouy–Stodola), the price of irreversibility referenced to the cold-reservoir temperature.
+
+**(d)** Inserting °C directly gives K_{P,C} = 35/(35 − (−10)) = 35/45 = 0.778 < 1, impossible for a heat pump since K_P = Q_h/W = (Q_c + W)/W > 1 always; and K_{R,C} = −10/45 = −0.222 < 0, impossible for any COP. The lift T_h − T_c = 45 K is unit-insensitive, but every absolute temperature in a Carnot ratio must be kelvin.
+
+**Final answer.** K_P = 3.64, \dot Q_c = 5.80 kW, K_R = 2.64 (= K_P − 1, checked explicitly); Carnot bounds K_{P,C} = 6.85 and K_{R,C} = 5.85; the real machine reaches 53.1% and 45.1% of them, hence it is possible; Carnot power 1.17 kW, extra real power 1.03 kW = T_c \dot S_{gen} with \dot S_{gen} = 3.92×10^{−3} kW/K; inserting °C directly gives K_{P,C} = 0.778 < 1 and K_{R,C} = −0.222, both impossible.
+
+**The trap.** Quoting K_R = K_P = 3.64: the refrigerator COP of the same machine is smaller by exactly one (K_R = K_P − 1 = 2.64) because the heat pump's useful product includes the work itself. Inserting Celsius temperatures into Carnot ratios yields a heat-pump Carnot COP below 1 (0.778) or a negative refrigerator COP (−0.222), both impossible — only the temperature difference is unit-insensitive.
+
+</details>
+
+### 2. Freezing water with a freezer: sensible heat, latent heat and the COP rate converter
+
+`heat-pumps/HQ-2` &middot; difficulty: hard
+
+Concepts: refrigerator COP K_R = Q_c/W converts electrical power into a cooling rate \dot Q_c; heat to remove = sensible heat to the phase-change temperature plus latent heat mL_f; the phase change happens at the melting temperature T_melt = 273.15 K; Q = mL needs a complete phase change at constant T and p; do not confuse the cooling rate \dot Q_c with the heat dumped \dot Q_h = \dot Q_c + \dot W
+
+**Exam link.** December 2025 Q10 — a freezer with a given COP freezes a litre of water from 20 °C, turning COP and power into a time; same COP-as-rate-converter idea, different mass, start temperature and COP (that paper has no official key, so this is an original analogue)
+
+A freezer is rated at K_R = 3.00 and draws P_el = 120 W of electrical power. You place 0.800 kg of water at 15.0 °C in it and want ice at 0.00 °C. Take c_w = 4186 J/(kg·K) and L_f = 334 kJ/kg. Treat the freezer as a refrigerator: its useful product is the heat removed from the cold space, \dot Q_c, and K_R = \dot Q_c/\dot W.
+
+Assume the freezer runs at constant power and its cooling power goes entirely into the water (no heat leak, no container heat capacity). The freezing happens at the melting temperature T_melt = 273.15 K.
+
+**(a)** Find the cooling rate \dot Q_c the freezer actually provides.
+
+**(b)** Find the heat that must be removed from the water: first the sensible heat to cool it from 15.0 °C to 0.00 °C, then the latent heat to freeze it at 0.00 °C = 273.15 K. State the total heat Q.
+
+**(c)** Find the time required. Then say what two plausible shortcuts would give: using the latent heat only, and dividing the total heat by the electrical power instead of by the cooling rate. Also say why \dot Q_h = \dot Q_c + \dot W = 480 W is the wrong rate to use.
+
+<details><summary>Worked solution</summary>
+
+**Route.** The COP turns electrical power into a cooling rate; the cooling rate then turns a total heat removal into a time. The useful product of a refrigerator is Q_c, never Q_h — the heat dumped outdoors (or into the kitchen) is not what freezes the water.
+
+**(a)** \dot Q_c = K_R P_el = 3.00 × 120 W = 360 W = 0.360 kW. This is the rate at which heat leaves the water.
+
+**(b)** Sensible heat: Q_sens = m c_w ΔT = 0.800 kg × 4186 J/(kg·K) × 15.0 K = 5.02×10^4 J = 50.2 kJ. Latent heat at T_melt = 273.15 K: Q_lat = m L_f = 0.800 kg × 334 kJ/kg = 267 kJ. Total: Q = 50.2 + 267 = 317 kJ, precisely 317.4 kJ. Q = mL needs a complete phase change at constant temperature and pressure, and the latent heat is released at the fixed phase-change temperature 273.15 K.
+
+**(c)** t = Q/\dot Q_c = 317432 J/360 W = 882 s = 14.7 min. Shortcut 1 (latent heat only): 267200 J/360 W = 742 s = 12.4 min — it misses the 50.2 kJ of sensible heat, an underestimate of about 16%. Shortcut 2 (divide by electrical power): 317432 J/120 W = 2645 s = 44.1 min — longer by exactly the factor K_R = 3, because it forgets that two thirds of the removed heat is pumped in from the cold space rather than paid for as electricity. And \dot Q_h = \dot Q_c + \dot W = 480 W is the heat delivered to the kitchen (the hot side), not the cooling rate of the water, so it must not go in the denominator.
+
+Validity: constant COP and power; all cooling power enters the water; c_w constant; the ice ends at 0 °C.
+
+**Final answer.** \dot Q_c = 360 W; Q = 317 kJ total (50.2 kJ sensible from 15.0 °C to 0.00 °C, then 267 kJ latent at 273.15 K); t = 882 s ≈ 14.7 min (latent-only shortcut: 12.4 min; ignoring the COP: 44.1 min; 480 W = \dot Q_h is the heat dumped into the kitchen, not the cooling rate).
+
+**The trap.** Using \dot Q_h = \dot Q_c + \dot W as if it were the cooling rate: 480 W is the heat delivered to the room, not the heat taken from the water. And treating COP = 3 as '300 % efficiency': a COP is not an efficiency and is not bounded by 1 — two thirds of the removed heat comes from the cold space.
+
+</details>
+
+### 3. Seasonal SCOP: why COPs must not be averaged
+
+`heat-pumps/HQ-3` &middot; difficulty: hard
+
+Concepts: seasonal energy balance E_{heat,i} = P_i t_i and E_{el,i} = E_{heat,i}/K_i; SCOP = ΣE_{heat}/ΣE_{el}, a ratio of sums over the season; SCOP equals an electricity-weighted mean of the COPs with weights w_i = E_{el,i}/ΣE_{el}; Carnot sanity check: a real COP must lie below K_{P,C} = T_h/(T_h − T_c)
+
+**Exam link.** Exercise-5 Problem 3 — SCOP from a three-band heating table with COPs read from a graph; the documented trap is averaging the COPs instead of summing energy
+
+A heating season is split into three outdoor-temperature bands. For each band the table gives the heating power the house needs, the hours per year in that band, and the heat-pump COP read from the manufacturer's curve for that band's outdoor and supply temperature:
+
+| Band | Heating power P_i | Hours per year t_i | COP K_i |
+| 1 (cold) | 7.0 kW | 900 h | 2.4 |
+| 2 (cool) | 5.0 kW | 1500 h | 3.5 |
+| 3 (mild) | 3.0 kW | 2200 h | 4.8 |
+
+Only space heating is counted; power and COP are constant within each band; the bands do not overlap and together cover 5600 h of the year.
+
+**(a)** For each band find the heat delivered E_{heat,i} = P_i t_i and the electricity used E_{el,i} = E_{heat,i}/K_i.
+
+**(b)** Find the seasonal totals and SCOP = ΣE_{heat}/ΣE_{el}. As a sanity check, take band 1 to run at T_c = −3 °C = 270.15 K outdoors and T_h = 55 °C = 328.15 K supply: is the quoted COP 2.4 below the Carnot bound for those temperatures?
+
+**(c)** Find the arithmetic mean (2.4 + 3.5 + 4.8)/3, compare it with SCOP, and verify SCOP = Σw_i K_i with w_i = E_{el,i}/ΣE_{el} (the electricity share of each band).
+
+<details><summary>Worked solution</summary>
+
+**Route.** Build the season energy balance band by band, then divide the totals — SCOP is a ratio of sums, not a mean of ratios. The weighting that turns the mean into SCOP is the electricity share, not the hour share or the heat share.
+
+**(a)** Band 1: E_{heat} = 7.0 × 900 = 6300 kWh; E_{el} = 6300/2.4 = 2625 kWh. Band 2: E_{heat} = 5.0 × 1500 = 7500 kWh; E_{el} = 7500/3.5 = 2142.9 kWh. Band 3: E_{heat} = 3.0 × 2200 = 6600 kWh; E_{el} = 6600/4.8 = 1375 kWh.
+
+**(b)** Totals: E_{heat} = 6300 + 7500 + 6600 = 20400 kWh; E_{el} = 2625 + 2142.9 + 1375 = 6142.9 kWh. SCOP = 20400/6142.9 = 3.32. Sanity check for band 1: K_{P,C} = 328.15/(328.15 − 270.15) = 328.15/58.00 = 5.66, so the quoted COP 2.4 is 2.4/5.66 = 42.4% of the Carnot bound — below 1, hence plausible for a real machine.
+
+**(c)** Arithmetic mean: (2.4 + 3.5 + 4.8)/3 = 3.57. This exceeds SCOP (3.32) by 0.25, about 7.4% relative to SCOP — it is the wrong answer. The correct weighting: w_1 = 2625/6142.9 = 0.427, w_2 = 2142.9/6142.9 = 0.349, w_3 = 1375/6142.9 = 0.224; then Σw_i K_i = 0.427×2.4 + 0.349×3.5 + 0.224×4.8 = 1.025 + 1.221 + 1.075 = 3.32 ✓. The cold band consumes the most electricity (its low COP multiplies a large heat demand), so it carries the largest weight — exactly why averaging the COPs flatters the season.
+
+Validity: constant power and COP within each band; the bands tile the season; no standby or warm-up losses counted; the COPs come from the manufacturer's curve, not from the Carnot formula — Carnot is only an upper bound, as band 1's check confirms.
+
+**Final answer.** Band 1: 6300 kWh heat, 2625 kWh electricity; band 2: 7500 kWh, 2142.9 kWh; band 3: 6600 kWh, 1375 kWh. Season: 20400 kWh heat, 6142.9 kWh electricity, SCOP = 3.32. Band-1 Carnot bound at −3 °C/55 °C is 5.66, so COP 2.4 is 42.4% of Carnot — plausible. Arithmetic mean 3.57 is wrong (exceeds SCOP by 0.25, i.e. 7.4% relative to SCOP); the electricity-weighted mean Σw_iK_i = 3.32 ✓.
+
+**The trap.** Averaging the COPs: (2.4+3.5+4.8)/3 = 3.57 ≠ SCOP. The cold period has both the lowest COP and the largest electricity use, so it must carry the largest weight; SCOP weights by electricity share, not by hours or by heat delivered.
+
+</details>
+
+### 4. Heat pump versus gas boiler: break-even plant efficiency and the Carnot plant limit
+
+`heat-pumps/HQ-4` &middot; difficulty: hard
+
+Concepts: gas → power plant → grid → heat pump chain: η(1−f)·SCOP heat per unit gas energy; break-even plant efficiency η = η_b/[(1−f)·SCOP] versus a boiler of efficiency η_b; Carnot limit of a thermal plant η_C = 1 − T_c/T_h with T in kelvin; the rejected heat can be district-heating supply, not waste; the conclusion is conditional on η, f, SCOP and η_b — never universal
+
+**Exam link.** Exercise-5 Problem 4 — break-even power-plant efficiency η = 1/[(1−f)·SCOP] for a heat pump versus a gas boiler (official answer η = 0.32); here with different numbers plus the plant's own Carnot limit
+
+Compare two ways to heat a house with natural gas, starting from one kilowatt-hour of gas in each case. Route A: a gas boiler turns gas into heat with efficiency η_b. Route B: a gas power plant of efficiency η turns gas into electricity, the grid loses a fraction f of it, and a heat pump of seasonal COP SCOP turns the electricity that arrives into heat.
+
+Take SCOP = 3.2 and grid loss f = 0.08.
+
+**(a)** With a 100 % efficient boiler (η_b = 1), find the plant efficiency at which the two routes deliver the same heat per kWh of gas. A real gas plant runs at η = 0.48: which route wins, how much heat does each route deliver per kWh of gas, how much gas does each route need per kWh of heat, and for 10 000 kWh of heat how many kWh of gas does each route consume?
+
+**(b)** The plant's steam is at 600 °C and its cooling water at 20 °C. Find the plant's Carnot limit η_C = 1 − T_c/T_h (kelvin) and the real plant's efficiency as a fraction of that limit. Is the rejected heat necessarily waste?
+
+**(c)** Now take a 95 % efficient boiler (η_b = 0.95): how does the break-even plant efficiency change, and what is the minimum SCOP the heat pump would need (at η = 0.48, f = 0.08) to beat this boiler? Conclude conditionally.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Follow one kWh of gas along both paths and compare heat delivered per unit gas. The condition for the heat-pump path to win is η(1−f)·SCOP > η_b; every factor is dimensionless.
+
+**(a)** Break-even: η(1−f)·SCOP = 1 ⇒ η = 1/((1−0.08)×3.2) = 1/2.944 = 0.340. The real plant at 0.48 clears this with margin, so route B wins. Heat per kWh of gas: boiler 1.00 kWh heat (η_b = 1); heat pump 0.48 × 0.92 × 3.2 = 1.41 kWh heat. Gas per kWh of heat: boiler 1/1.00 = 1.00 kWh gas; heat pump 1/1.41 = 0.708 kWh gas. For 10 000 kWh of heat: boiler 10 000 kWh of gas; heat pump 10000/1.41 = 7080 kWh of gas — 29.2% less gas.
+
+**(b)** T_h = 600 + 273.15 = 873.15 K; T_c = 20 + 273.15 = 293.15 K. η_C = 1 − 293.15/873.15 = 0.664. Real plant as a fraction of its Carnot limit: 0.48/0.664 = 0.723 — the plant runs at about 72% of its Carnot limit, the gap being irreversibility. A real plant must reject heat to a colder reservoir to complete its cycle, but that rejected heat is not necessarily waste: collected, it is district-heating supply, which improves the overall picture of the gas path.
+
+**(c)** η = η_b/((1−f)·SCOP) = 0.95/2.944 = 0.323: the break-even plant efficiency falls (a worse boiler is easier to beat, because it delivers less heat per kWh of gas). Minimum SCOP at η = 0.48: SCOP_min = η_b/(η(1−f)) = 0.95/(0.48×0.92) = 0.95/0.4416 = 2.15. The actual SCOP 3.2 exceeds 2.15, so the heat pump still wins against the 95% boiler. Conclusion: conditional — the heat-pump path wins whenever η(1−f)·SCOP > η_b, assuming it can deliver at a supply temperature the house can actually use.
+
+Validity: the boiler efficiencies as stated (100% in the official Problem 4, 95% here as a variant); constant grid-loss fraction; the same useful heat delivered on both paths (same delivery temperature assumed); the plant Carnot limit belongs to exactly these steam and cooling-water temperatures — it is not a universal bound on all gas plants.
+
+**Final answer.** Break-even plant efficiency η = 0.340 for a 100% boiler; the real plant at η = 0.48 wins; 1.41 kWh heat per kWh gas via the heat pump versus 1.00 via the boiler; 0.708 versus 1.00 kWh gas per kWh heat (10 000 kWh heat: 7080 versus 10 000 kWh gas, 29.2% less); η_C = 0.664 for 873.15 K/293.15 K, real plant at 72.3% of Carnot; with η_b = 0.95: η_break-even = 0.323 and SCOP_min = 2.15, still beaten by SCOP 3.2.
+
+**The trap.** Comparing against an electricity price or grid mix instead of against gas energy, forgetting the grid loss f, or thinking a more efficient boiler is easier to beat — it is the opposite, since a worse boiler delivers less heat per kWh of gas. Also, the plant's Carnot limit belongs to exactly its steam and cooling-water temperatures; it is not a universal bound on every gas plant.
+
+</details>
+
+---
+
+## Sustainability and Flywheel Energy Storage
+
+`sustainability-flywheels` &mdash; 4 questions
+
+### 1. Sizing a flywheel hoop from an energy target - then checking the stress
+
+`sustainability-flywheels/HQ-1` &middot; difficulty: hard
+
+Concepts: thin-hoop moment of inertia I = m R^2; hoop stress sigma = rho R^2 omega^2 from steady rotation; yield strength governs ductile steel, ultimate strength governs brittle carbon fibre; design iteration: size the radius from the energy target, then verify the stress limit; E_max = m sigma_max/(2 rho) contains neither R nor omega
+
+A student must size a thin-hoop flywheel that stores an energy target $E = 25\,\mathrm{MJ}$ while spinning at $\omega = 450\,\mathrm{rad/s}$. The available rim is $m = 600\,\mathrm{kg}$ of structural steel: density $\rho = 7800\,\mathrm{kg/m^3}$, yield strength $\sigma_d = 250\,\mathrm{MPa}$, ultimate tensile strength $\sigma_u = 400\,\mathrm{MPa}$. Use the lecture's design strategy: (1) choose the radius from the energy requirement, (2) check the resulting hoop stress against the correct strength limit.
+
+Model: an ideal thin hoop ($I = mR^2$), steady rotation about a fixed axis, bearing and windage losses neglected. Sign convention: $\omega > 0$ in the direction of spin; $\sigma > 0$ denotes tension.
+
+**(a)** What radius $R$ is required?
+
+**(b)** What tensile stress does the rim carry at $450\,\mathrm{rad/s}$? Compare it with $\sigma_d$ and $\sigma_u$, and state the failure verdict for this ductile material (yield first: permanent deformation, then unbalance, then burst).
+
+**(c)** At that radius, what is the largest angular speed the steel hoop may take, in $\mathrm{rad/s}$ and in rpm, and what is the corresponding rim speed? The stress equation gives two algebraic roots, $\omega = \pm\sqrt{\sigma_d/(\rho R^2)}$; show both and say which is physical.
+
+**(d)** Could the same $600\,\mathrm{kg}$ hoop at the same radius and $450\,\mathrm{rad/s}$ be built from carbon-fibre laminate ($\sigma_m = 1600\,\mathrm{MPa}$ ultimate, $\rho = 1750\,\mathrm{kg/m^3}$)? Compute the rim stress.
+
+**(e)** How much steel would actually be needed to store $25\,\mathrm{MJ}$ at the yield limit, re-choosing $R$ for $450\,\mathrm{rad/s}$?
+
+<details><summary>Worked solution</summary>
+
+**Route.** The energy equation fixes the geometry; the stress equation then accepts or rejects the material/speed combination. This is exactly the lecture's five-step strategy, and step (2) is the one students most often skip.
+
+**(a)** For a thin hoop, $I = mR^2$, so
+$$E = \tfrac12 I\omega^2 = \tfrac12 mR^2\omega^2
+\quad\Longrightarrow\quad
+R = \sqrt{\frac{2E}{m\omega^2}}
+= \sqrt{\frac{2(25\times10^6)}{600\times 450^2}}
+= \sqrt{0.4115}\,\mathrm{m} = 0.642\,\mathrm{m}.$$
+
+**(b)** The rim stress at the design speed is
+$$\sigma = \rho R^2\omega^2 = 7800\times 0.4115\times 450^2 = 6.50\times10^8\,\mathrm{Pa} = 650\,\mathrm{MPa}.$$
+Since $650 > 250\,\mathrm{MPa} = \sigma_d$, the steel yields before this speed is reached; since $650 > 400\,\mathrm{MPa} = \sigma_u$, the rim would in fact fracture. Verdict: **not buildable in structural steel at $450\,\mathrm{rad/s}$**. Because the material is ductile, it yields first, deforms permanently, the wheel goes out of balance, and it can then burst — a violent failure because the stored energy scales as $\omega^2$.
+
+**(c)** The stress limit gives
+$$\omega_{\max} = \sqrt{\frac{\sigma_d}{\rho R^2}}
+= \sqrt{\frac{250\times10^6}{7800\times 0.4115}}
+= 279\,\mathrm{rad/s} = 279\frac{60}{2\pi} = 2.66\times10^3\,\mathrm{rpm}.$$
+The corresponding rim speed is $v_{\max} = R\omega_{\max} = 0.642\times 279 = 179\,\mathrm{m/s}$ — equivalently $v_{\max} = \sqrt{\sigma_d/\rho} = \sqrt{250\times10^6/7800} = 179\,\mathrm{m/s}$, which depends on the material alone. Algebraically, $\omega^2 = \sigma_d/(\rho R^2)$ has two roots, $\omega = \pm 279\,\mathrm{rad/s}$; the negative root is the same wheel spinning in the opposite sense, so only $\omega \ge 0$ is physical. Note the trade-off: $v_{\max}$ is set by the material, while $\omega_{\max} \propto 1/R$ — a smaller wheel must spin faster.
+
+**(d)** Carbon fibre is brittle, so the ultimate column governs. Its stress at the same speed and radius is
+$$\sigma_{\mathrm{CF}} = \rho R^2\omega^2 = 1750\times 0.4115\times 450^2 = 1.46\times10^8\,\mathrm{Pa} = 146\,\mathrm{MPa} \ll 1600\,\mathrm{MPa} = \sigma_m,$$
+so the carbon-fibre design is safe at $450\,\mathrm{rad/s}$. (At its own stress limit, a $600\,\mathrm{kg}$ carbon-fibre hoop would hold $m\sigma_m/(2\rho) = 274\,\mathrm{MJ}$.)
+
+**(e)** Inverting $E_{\max} = m\sigma_d/(2\rho)$,
+$$m = \frac{2\rho E}{\sigma_d} = \frac{2(7800)(25\times10^6)}{250\times10^6} = 1560\,\mathrm{kg},$$
+with $R = \sqrt{2E/(m\omega^2)} = 0.398\,\mathrm{m}$ at $450\,\mathrm{rad/s}$, where the stress equals exactly $250\,\mathrm{MPa}$. Also decisive: even with any choice of $R$ or $\omega$, $600\,\mathrm{kg}$ of steel at its yield limit stores only $m\sigma_d/(2\rho) = 9.62\,\mathrm{MJ} < 25\,\mathrm{MJ}$ — $E_{\max} = m\sigma_{\max}/(2\rho)$ contains neither $R$ nor $\omega$, so more mass or a stronger material is the only remedy.
+
+**Final answer.** R = 0.642 m; sigma(450 rad/s) = 650 MPa > sigma_d = 250 MPa and > sigma_u = 400 MPa, so structural steel fails at 450 rad/s (yield first, then permanent deformation, unbalance and burst); omega_max = 279 rad/s = 2.66e3 rpm at that radius, with v_max = 179 m/s (roots ±279 rad/s, positive root physical); carbon fibre at 450 rad/s: sigma = 146 MPa << 1600 MPa, safe; steel needs m = 1560 kg (R = 0.398 m at 450 rad/s) to store 25 MJ at its yield limit.
+
+**The trap.** Stopping after part (a): a radius that meets the energy target can still grossly over-stress the rim (650 MPa versus a 250 MPa yield limit). Related traps: using steel's ultimate strength (400 MPa) as the design limit although the ductile material yields at 250 MPa first; using the solid-disc value I = 1/2 m R^2, which changes both R and the stress; and overlooking that E_max = m sigma_max/(2 rho) contains no R or omega.
+
+</details>
+
+### 2. Which rim material stores the most energy per kilogram?
+
+`sustainability-flywheels/HQ-2` &middot; difficulty: hard
+
+Concepts: gravimetric versus volumetric energy density, E/m = sigma_max/(2 rho) and E/V = sigma_max/2; yield strength for ductile materials, ultimate strength for brittle composites; unit conversion J/kg <-> Wh/kg (1 Wh = 3.6 kJ); inverting the size relation, m = 2 rho E/sigma_max; comparison with Li-ion cells and with the lecture's power bank
+
+Compare the maximum gravimetric energy density of three flywheel rim materials, each an ideal thin hoop running at its allowable stress:
+
+* structural steel — ductile, so design to the yield strength: sigma_max = sigma_d = 250 MPa, rho = 7800 kg/m^3;
+* aluminium alloy 2014-T6 — ductile: sigma_max = sigma_d = 414 MPa, rho = 2800 kg/m^3;
+* carbon-fibre laminate — brittle/composite, so design to the ultimate strength: sigma_max = sigma_m = 1600 MPa, rho = 1750 kg/m^3.
+
+**(a)** For each material, compute the maximum gravimetric energy density $E/m = \sigma_{\max}/(2\rho)$ in J/kg and in Wh/kg ($1\,\mathrm{Wh} = 3.6\,\mathrm{kJ}$), and the volumetric density $E/V = \sigma_{\max}/2$ in MJ/m^3. State explicitly which strength column (yield or ultimate) you used for each material and why.
+
+**(b)** Rank the three materials by energy per kilogram. Compare with typical Li-ion cells (150–300 Wh/kg) and with the lecture's power bank (0.137 MJ/220 g = 610 J/g = 167 Wh/kg).
+
+**(c)** A flywheel must deliver $E_{\text{target}} = 10\,\mathrm{kWh}$ at its stress limit. How many kilograms of each material are required? Which materials can do it with at most 200 kg of rim?
+
+Sign convention: sigma_max > 0 is a tensile allowable stress; all energy densities are positive.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Pick the correct strength column for each material class, apply $E/m = \sigma_{\max}/(2\rho)$, convert units, then invert for mass.
+
+**(a)** Steel and aluminium are ductile: beyond the yield stress the rim deforms permanently and the wheel goes out of balance, so design to $\sigma_d$. Carbon fibre is brittle: it has no yield point and fractures at its ultimate strength, so design to $\sigma_m$.
+
+Steel:
+$$E/m = \frac{250\times10^6}{2\times 7800} = 1.60\times10^4\,\mathrm{J/kg} = 4.45\,\mathrm{Wh/kg},\qquad E/V = \frac{250\times10^6}{2} = 125\,\mathrm{MJ/m^3}.$$
+Aluminium:
+$$E/m = \frac{414\times10^6}{2\times 2800} = 7.39\times10^4\,\mathrm{J/kg} = 20.5\,\mathrm{Wh/kg},\qquad E/V = 207\,\mathrm{MJ/m^3}.$$
+Carbon fibre:
+$$E/m = \frac{1.6\times10^9}{2\times 1750} = 4.57\times10^5\,\mathrm{J/kg} = 127\,\mathrm{Wh/kg},\qquad E/V = 800\,\mathrm{MJ/m^3}.$$
+
+Cross-check: $(E/V)/\rho$ reproduces each $E/m$ (steel: $1.25\times10^8/7800 = 1.60\times10^4\,\mathrm{J/kg}$ ✓).
+
+**(b)** Ranking by energy per kilogram: carbon fibre (127 Wh/kg) $\gg$ aluminium (20.5 Wh/kg) $>$ steel (4.45 Wh/kg). Aluminium wins over steel because its lower density cancels most of its lower strength — on the course's own yield numbers steel does *not* come close. Volumetrically the order is the same: 800 > 207 > 125 MJ/m^3. All three lie below the Li-ion band (150–300 Wh/kg) and below the power bank (167 Wh/kg); carbon fibre comes closest but still stores less energy per kilogram than a modern Li-ion cell.
+
+**(c)** Invert $E = m\sigma_{\max}/(2\rho)$ to $m = 2\rho E/\sigma_{\max}$, with $E = 10\,\mathrm{kWh} = 3.6\times10^7\,\mathrm{J}$:
+Steel: $m = 2(7800)(3.6\times10^7)/(250\times10^6) = 2246\,\mathrm{kg}$.
+Aluminium: $m = 2(2800)(3.6\times10^7)/(414\times10^6) = 487\,\mathrm{kg}$.
+Carbon fibre: $m = 2(1750)(3.6\times10^7)/(1.6\times10^9) = 78.8\,\mathrm{kg}$.
+Only carbon fibre meets the 10 kWh target within 200 kg of rim.
+
+Physical point: even the best flywheel loses to Li-ion on energy per kilogram. Flywheels earn their place on power density and response time (minute to sub-second grid duty), not on energy capacity — which is why the lecture pairs batteries with flywheels rather than replacing one with the other.
+
+**Final answer.** Steel: 1.60e4 J/kg = 4.45 Wh/kg (E/V = 125 MJ/m^3); aluminium: 7.39e4 J/kg = 20.5 Wh/kg (207 MJ/m^3); carbon fibre: 4.57e5 J/kg = 127 Wh/kg (800 MJ/m^3). Rank: carbon fibre >> aluminium > steel; all are below Li-ion cells (150-300 Wh/kg) and the 167 Wh/kg power bank. For 10 kWh at the stress limit: steel 2246 kg, aluminium 487 kg, carbon fibre 78.8 kg - only carbon fibre fits in 200 kg.
+
+**The trap.** Using steel's ultimate strength (400 MPa) as the design limit: steel is ductile and yields at 250 MPa first, so the rim would permanently deform and unbalance long before 400 MPa. Also common: dividing instead of multiplying by 3600 for Wh/kg; quoting E/V (MJ/m^3) when the question asks per kilogram; and concluding that flywheels beat batteries on energy density - they do not, for these numbers.
+
+</details>
+
+### 3. The speed limit of a spinning steel rim
+
+`sustainability-flywheels/HQ-3` &middot; difficulty: hard
+
+Concepts: critical peripheral speed v_max = sqrt(sigma_max/rho) and omega_max = sqrt(sigma_max/(rho R^2)); quadratic omega-squared scaling of rim stress and stored energy; both algebraic roots of omega = +/- sqrt(...), with omega >= 0 physical; stored energy at the stress limit, E = m sigma_max/(2 rho), and ideal power duration
+
+A thin steel-hoop flywheel has mass $m = 100\,\mathrm{kg}$, radius $R = 0.50\,\mathrm{m}$, density $\rho = 7800\,\mathrm{kg/m^3}$ and yield strength $\sigma_d = 250\,\mathrm{MPa}$. It spins about a fixed axis; bearing friction and air drag are neglected, so every result is an ideal upper bound.
+
+**(a)** Find the maximum peripheral speed $v_{\max}$ and the maximum angular velocity $\omega_{\max}$ (in rad/s and rpm). The stress equation $\sigma_d = \rho R^2\omega^2$ gives two algebraic roots for $\omega$; show both and say which is physical and why.
+
+**(b)** How much energy is stored at the limit, in MJ and kWh and per kilogram? Check the result two ways: $E = \tfrac12 mR^2\omega_{\max}^2$ and $E = m\sigma_d/(2\rho)$.
+
+**(c)** Suppose the wheel runs at exactly half the limiting angular speed, $\omega = \omega_{\max}/2$. What are the rim stress and stored energy then? Explain the factor.
+
+**(d)** If the wheel delivered all of its stored energy to a $2.0\,\mathrm{kW}$ load, for how long could it supply power (ideal, no losses)? Comment on the time scale and what it means for flywheels versus batteries for grid duty.
+
+Sign convention: $\omega > 0$ in the spin direction; tensile stress $\sigma > 0$.
+
+<details><summary>Worked solution</summary>
+
+**Route.** The stress limit fixes the fastest safe rim speed; the energy equation then gives the stored energy at that speed. Both scale as $\omega^2$, which is the central trap of this topic.
+
+**(a)** The hoop stress is $\sigma = \rho v^2 = \rho R^2\omega^2$, so at the limit
+$$v_{\max} = \sqrt{\frac{\sigma_d}{\rho}} = \sqrt{\frac{250\times10^6}{7800}} = 179\,\mathrm{m/s},\qquad
+\omega_{\max} = \frac{v_{\max}}{R} = \frac{179}{0.50} = 358\,\mathrm{rad/s} = 358\frac{60}{2\pi} = 3.42\times10^3\,\mathrm{rpm}.$$
+Equivalently $\omega = \pm\sqrt{\sigma_d/(\rho R^2)} = \pm 358\,\mathrm{rad/s}$: the negative root is the same wheel spinning in the opposite sense, so only $\omega \ge 0$ is physical. Note the design trade-off — $v_{\max}$ depends on the material alone, while $\omega_{\max} \propto 1/R$: a smaller wheel must spin faster to reach the same rim speed.
+
+**(b)** At the limit,
+$$E = \tfrac12 mR^2\omega_{\max}^2 = \tfrac12(100)(0.50^2)(358^2) = 1.60\times10^6\,\mathrm{J} = 1.60\,\mathrm{MJ} = 0.445\,\mathrm{kWh}.$$
+Cross-check: $E = m\sigma_d/(2\rho) = 100(250\times10^6)/(2\times7800) = 1.60\times10^6\,\mathrm{J}$ ✓. Per kilogram: $E/m = 1.60\times10^4\,\mathrm{J/kg} = 4.45\,\mathrm{Wh/kg}$.
+
+**(c)** Stress and stored energy both scale as $\omega^2$: at half speed,
+$$\sigma = \tfrac14\sigma_d = 62.5\,\mathrm{MPa},\qquad E = \tfrac14(1.60\,\mathrm{MJ}) = 0.401\,\mathrm{MJ}.$$
+Doubling the speed does not double the stress — it quadruples it, and likewise the stored energy. This is exactly why a flywheel's operating speed is set by the material's strength, not by the motor.
+
+**(d)** Ideally, $t = E/P = 1.60\times10^6/(2.0\times10^3) = 801\,\mathrm{s} \approx 13.4\,\mathrm{min}$ — an upper bound with no losses. Real flywheels serve minute-to-sub-second duty (grid shocks, frequency regulation), not hour-scale energy capacity, which is why the lecture pairs batteries with flywheels rather than replacing batteries with them.
+
+**Final answer.** v_max = 179 m/s; omega_max = 358 rad/s = 3.42e3 rpm (roots ±358 rad/s, positive root physical); E = 1.60 MJ = 0.445 kWh; E/m = 1.60e4 J/kg = 4.45 Wh/kg; at half speed sigma = 62.5 MPa and E = 0.401 MJ (both one quarter, from the omega^2 scaling); 2.0 kW load: 801 s = 13.4 min ideal upper bound.
+
+**The trap.** Believing stress grows linearly with omega - it grows as omega^2, so half speed means one-quarter stress and one-quarter energy. Also common: using v = 2 pi R omega or confusing rad/s with rpm; and applying steel's ultimate strength (400 MPa) although the ductile rim yields at 250 MPa first.
+
+</details>
+
+### 4. Unwinding a flywheel to lift a mass: a two-body spin-down
+
+`sustainability-flywheels/HQ-4` &middot; difficulty: hard
+
+Concepts: rotational-translational coupling v = omega r on the axle; energy conservation with two kinetic terms (wheel plus hanging mass); Newton's second law plus tau = I alpha for the coupled wheel-mass system; sign convention: the mass decelerates while rising, so a < 0 and T != mg
+
+A thin steel hoop ($M = 200\,\mathrm{kg}$, $R = 0.60\,\mathrm{m}$, $\rho = 7800\,\mathrm{kg/m^3}$) spins at $\omega_0 = 290\,\mathrm{rad/s}$ about a fixed horizontal axis. A light string is wound without slip on a small axle of radius $r = 0.050\,\mathrm{m}$ fixed to the wheel, and a hanging mass $m = 20.0\,\mathrm{kg}$ is attached; the wheel's spin lifts the mass. Neglect the axle's mass and inertia, the string's mass and stretch, and all losses. The steel's yield strength is $\sigma_d = 250\,\mathrm{MPa}$.
+
+This is a two-body problem: the wheel's rotational kinetic energy is shared between the wheel's remaining spin, the mass's upward motion, and the mass's gravitational potential energy.
+
+Take upward as positive for the mass, and choose the spin sense so that unwinding lifts it; $\omega_0 > 0$, and while the wheel slows down the angular acceleration $\alpha$ is negative.
+
+**(a)** Check the rim stress at $\omega_0$ against the yield strength before doing anything else.
+
+**(b)** The mass is already moving upward at $v_0 = \omega_0 r$ when counting starts. Using energy conservation for wheel plus mass, find the greatest height $h_{\max}$ the mass reaches (instantaneously at rest at the top).
+
+**(c)** When the mass has risen $h = 1000\,\mathrm{m}$, find its speed $v$ and the wheel's angular speed $\omega$. Check with the energy balance (wheel KE + mass KE + gravitational PE = constant). The equation for $v^2$ has two roots; say which is physical.
+
+**(d)** From $T - mg = ma$ for the mass and $-Tr = I\alpha$ with $a = \alpha r$ for the wheel, find the constant deceleration while the mass rises and the string tension $T$. Compare $T$ with $mg$, and find the time to rise 1000 m.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Treat wheel and mass as one system with the no-slip constraint $v = \omega r$; use energy for the state changes and Newton's laws for the tension and timing.
+
+**(a)** Moment of inertia of the hoop: $I = MR^2 = 200\times 0.60^2 = 72\,\mathrm{kg\,m^2}$. Rim stress:
+$$\sigma = \rho R^2\omega_0^2 = 7800\times 0.60^2\times 290^2 = 2.36\times10^8\,\mathrm{Pa} = 236\,\mathrm{MPa} < 250\,\mathrm{MPa} = \sigma_d \checkmark$$
+The wheel is below yield, though close to it, so the calculation is self-consistent.
+
+**(b)** Initial energy: the wheel holds $E_{\mathrm{wheel}} = \tfrac12 I\omega_0^2 = \tfrac12(72)(290^2) = 3.03\times10^6\,\mathrm{J}$, and the mass is already moving upward at $v_0 = \omega_0 r = 290\times 0.050 = 14.5\,\mathrm{m/s}$, so it carries $E_{\mathrm{mass}} = \tfrac12 mv_0^2 = 2.10\times10^3\,\mathrm{J}$. Total $E_0 = 3.030\times10^6\,\mathrm{J}$. At the highest point everything is potential energy:
+$$mgh_{\max} = E_0 \quad\Longrightarrow\quad h_{\max} = \frac{3.030\times10^6}{20.0\times 9.81} = 1.54\times10^4\,\mathrm{m} \approx 15.4\,\mathrm{km}.$$
+(Idealised: real wheels have bearing/windage losses and a stress margin.)
+
+**(c)** Between the start and height $h$,
+$$E_0 = mgh + \tfrac12 mv^2 + \tfrac12 I\omega^2,\qquad v = \omega r,$$
+so
+$$\tfrac12\left(m + \frac{I}{r^2}\right)v^2 = E_0 - mgh.$$
+With $I/r^2 = 72/0.050^2 = 2.88\times10^4\,\mathrm{kg}$,
+$$v^2 = \frac{2\left(3.030\times10^6 - 20.0\times 9.81\times 1000\right)}{20.0 + 2.88\times10^4} = 196.6\,\mathrm{m^2/s^2},$$
+so $v = \pm 14.0\,\mathrm{m/s}$ algebraically, and the physical root is $v = +14.0\,\mathrm{m/s}$ because the mass is moving upward. Then $\omega = v/r = 14.0/0.050 = 280\,\mathrm{rad/s}$. Energy check: PE $= 1.962\times10^5\,\mathrm{J}$, mass KE $= 1.97\times10^3\,\mathrm{J}$, wheel KE $= \tfrac12(72)(280.5^2) = 2.83\times10^6\,\mathrm{J}$; sum $\approx 3.030\times10^6\,\mathrm{J} = E_0$ ✓. The rim stress at this speed is $\sigma = \rho R^2\omega^2 = 220\,\mathrm{MPa} < 250\,\mathrm{MPa}$ ✓.
+
+**(d)** The mass slows while rising, so its acceleration is negative. Eliminating $T$ and $\alpha$:
+$$a = -\frac{mg}{m + I/r^2} = -\frac{20.0\times 9.81}{2.882\times10^4} = -6.81\times10^{-3}\,\mathrm{m/s^2},$$
+and the tension is
+$$T = m(g + a) = 20.0(9.81 - 0.00681) = 196.1\,\mathrm{N},$$
+which is slightly below $mg = 196.2\,\mathrm{N}$ — not equal, because the mass decelerates. Time to rise 1000 m:
+$$t = \frac{v_0 - v}{|a|} = \frac{14.5 - 14.0}{6.81\times10^{-3}} = 70.1\,\mathrm{s}.$$
+
+**Final answer.** sigma(290 rad/s) = 236 MPa < 250 MPa (safe); h_max = 1.54e4 m = 15.4 km; at h = 1000 m: v = +14.0 m/s (positive root physical) and omega = 280 rad/s, energy sum = 3.030 MJ; deceleration -6.81e-3 m/s^2, tension T = 196.1 N vs mg = 196.2 N, t = 70.1 s.
+
+**The trap.** Treating the string tension as T = mg (the static value) while the mass accelerates; using v = omega R with the flywheel radius instead of v = omega r on the axle; forgetting the mass's initial kinetic energy 1/2 m v_0^2 at the start; and missing that the mass decelerates while rising, so a < 0 and T < mg.
+
+</details>
+
+---
+
+## Electric Charges and Fields
+
+`electric-charges-fields` &mdash; 4 questions
+
+### 1. Charged sphere above a single infinite charged sheet
+
+`electric-charges-fields/HQ-1` &middot; difficulty: hard
+
+Concepts: infinite charged sheet; uniform electric field; constant-acceleration kinematics; force direction on a negative charge
+
+**Exam link.** June 2025 Q20 - a charged particle released above a charged floor (infinite-sheet field plus uniform-field kinematics)
+
+A small polystyrene sphere of mass $m = 2.5	imes10^{-9}\,\mathrm{kg}$ carries charge $q = -3.0\,\mathrm{nC}$. It is released from rest at height $h_0 = 12\,\mathrm{cm}$ above a large horizontal insulating sheet carrying uniform surface charge density $\sigma = -4.0\,\mu\mathrm{C/m^2}$. The sheet is large enough to treat as an infinite plane; treat air as vacuum and take $g = 9.81\,\mathrm{m/s^2}$. Use the upward vertical direction as the positive direction.
+
+(a) Find the electric field at the sphere's position: magnitude, direction, and whether it depends on the height above the sheet.
+(b) Find the sphere's initial acceleration. State which forces you include and justify any you neglect.
+(c) Find the sphere's speed and the time elapsed after it has risen $\Delta h = 10\,\mathrm{cm}$.
+
+<details><summary>Worked solution</summary>
+
+Route: model the sheet as an infinite plane (validity: the sheet is effectively infinite at the sphere's height, the test charge does not disturb $\sigma$, air $\approx$ vacuum). The field of one infinite sheet is $\vec E = \frac{|\sigma|}{2\epsilon_0}$, directed toward the negative sheet, i.e. downward at points above it; it is independent of height, so the acceleration will be constant. Numerically, $E = \frac{4.0\times10^{-6}}{2(8.85\times10^{-12})} = 2.26\times10^5\,\mathrm{N/C}$ downward.
+
+The force on the sphere is $\vec F = q\vec E$: since $q < 0$, it points opposite to $\vec E$, i.e. upward, with magnitude $F_E = |q|E = (3.0\times10^{-9})(2.26\times10^5) = 6.78\times10^{-4}\,\mathrm{N}$. The weight is $mg = (2.5\times10^{-9})(9.81) = 2.45\times10^{-8}\,\mathrm{N}$ downward, only $3.6\times10^{-5}$ of $F_E$, so neglecting gravity changes $a$ by $0.0036\%$ - justified; including it, $a = (F_E - mg)/m$.
+
+With upward positive: $a = +2.71\times10^5\,\mathrm{m/s^2}$, constant. From rest under constant acceleration: $\Delta h = \tfrac12 at^2$ and $v^2 = 2a\Delta h$. For $\Delta h = 0.10\,\mathrm{m}$: $v = \sqrt{2(2.71\times10^5)(0.10)} = 2.33\times10^2\,\mathrm{m/s}$ upward and $t = \sqrt{2(0.10)/(2.71\times10^5)} = 8.59\times10^{-4}\,\mathrm{s}$. The equation $t^2 = \dots$ also gives $t < 0$, which is discarded as it lies before release.
+
+**Final answer.** $E = 2.26\times10^5\,\mathrm{N/C}$ toward the sheet, independent of height; $a = 2.71\times10^5\,\mathrm{m/s^2}$ upward; after rising $10\,\mathrm{cm}$: $v = 2.33\times10^2\,\mathrm{m/s}$ upward, $t = 8.59\times10^{-4}\,\mathrm{s}$.
+
+**The trap.** Using $E = \sigma/\epsilon_0$ - that is the field between two oppositely charged plates; a single infinite sheet gives half as much, $\sigma/(2\epsilon_0)$, so this error overestimates the force and speed by $\sqrt{2}$. Also, the force on the negatively charged sphere is opposite to $\vec E$ (upward, away from the sheet), not along $\vec E$.
+
+</details>
+
+### 2. Bead on the axis of a charged ring: zero field, nonzero energy
+
+`electric-charges-fields/HQ-2` &middot; difficulty: hard
+
+Concepts: field on the axis of a charged ring; electric potential energy of a pair; energy conservation; multiple roots: speed versus velocity direction
+
+A thin insulating ring of radius $R = 8.0\,\mathrm{cm}$ carries a uniform charge $Q = +12\,\mathrm{nC}$. A small bead of charge $q_0 = -3.0\,\mathrm{nC}$ and mass $m = 1.0\times10^{-6}\,\mathrm{kg}$ is released from rest on the ring's symmetry axis at $z = +15\,\mathrm{cm}$ from the centre. Take $+z$ to point along the axis away from the ring, and choose the zero of potential energy at infinity, $U(\infty) = 0$.
+
+(a) Write down the field on the axis of a uniformly charged ring (state its validity conditions), show that the field at the centre is zero, and find the field and the force on the bead at the release point.
+(b) Use energy conservation to find the bead's speed at the centre. Show both algebraic roots of the energy equation and identify the physical one, with the direction of motion.
+(c) Find the turning point on the far side of the ring, and the potential energy at the centre.
+
+<details><summary>Worked solution</summary>
+
+Route: for a thin uniform ring, every charge element is the same distance $\sqrt{z^2+R^2}$ from an axial point and transverse components cancel by rotational symmetry, so $E(z) = \frac{kQz}{(z^2+R^2)^{3/2}}$ (validity: thin ring, uniform linear density, field point on the axis; off-axis there is no such closed form). At $z = 0$, $E = 0$ by symmetry (diametrically opposite elements cancel). At the release point $z_0 = 0.15\,\mathrm{m}$: $\sqrt{z_0^2+R^2} = \sqrt{0.15^2+0.08^2} = 0.17\,\mathrm{m}$, so $E(z_0) = \frac{(8.99\times10^9)(12\times10^{-9})(0.15)}{0.17^3} = 3.29\times10^3\,\mathrm{N/C}$ in the $+z$ direction. The bead's force is $\vec F = q_0\vec E = (-3.0\times10^{-9})(3.29\times10^3)\hat z = -9.88\times10^{-6}\,\mathrm{N}\,\hat z$, i.e. $9.88\,\mu\mathrm{N}$ toward the centre.
+
+Energy: the pair energy is $U(z) = \frac{kQq_0}{\sqrt{z^2+R^2}}$ with $U(\infty)=0$. $U(z_0) = \frac{(8.99\times10^9)(12\times10^{-9})(-3.0\times10^{-9})}{0.17} = -1.90\,\mu\mathrm{J}$ and $U(0) = -4.05\,\mu\mathrm{J}$. Conservation, with the bead released from rest: $\tfrac12 mv^2 + U(0) = U(z_0)$, so $\tfrac12 mv^2 = 2.14\,\mu\mathrm{J}$ and $v = \pm\sqrt{2(2.14\times10^{-6})/(1.0\times10^{-6})} = \pm 2.07\,\mathrm{m/s}$. Both signs solve the equation; the speed is the positive root, $2.07\,\mathrm{m/s}$, and the velocity at the centre is in the $-z$ direction (the bead is still moving toward and past the centre).
+
+Turning point: $U(-z) = U(z)$, so the bead reaches $z = -15\,\mathrm{cm}$ where it stops momentarily, then returns - it oscillates between $z = \pm15\,\mathrm{cm}$. Note $U(0) = -4.05\,\mu\mathrm{J} \neq 0$ even though $E(0) = 0$.
+
+**Final answer.** $E(0) = 0$; at $z = +15\,\mathrm{cm}$: $E = 3.29\times10^3\,\mathrm{N/C}$ in $+z$, $F = 9.88\,\mu\mathrm{N}$ toward the centre; at the centre $v = 2.07\,\mathrm{m/s}$ (positive root; moving in $-z$); turning point $z = -15\,\mathrm{cm}$; $U(0) = -4.05\,\mu\mathrm{J} \neq 0$.
+
+**The trap.** Two traps: (1) $E = 0$ at the centre does not mean $U = 0$ there - the potential energy is $-4.05\,\mu\mathrm{J}$, its minimum; (2) the zero field at the centre does not stop the bead: it passes through at $2.07\,\mathrm{m/s}$ and overshoots, since the force vanishes only at that instant. The roots $v = \pm 2.07\,\mathrm{m/s}$ are both algebraic solutions; only the positive root is a speed, and the direction of motion is $-z$.
+
+</details>
+
+### 3. Three charges on an equilateral triangle: field, force and energy
+
+`electric-charges-fields/HQ-3` &middot; difficulty: hard
+
+Concepts: vector superposition of point-charge fields; force on a charge in a field; potential energy of a charge system, pairs counted once
+
+**Exam link.** 2025 training paper Q18 - four charges at the corners of a square: field, forces and sign of the potential energy (same idea family: a polygon of charges, superposition plus pairwise energy)
+
+Three point charges sit at the corners of an equilateral triangle of side $a = 30\,\mathrm{cm}$: $q_A = +4.0\,\mathrm{nC}$ at the top corner, $q_B = +4.0\,\mathrm{nC}$ at the bottom-left corner, and $q_C = -6.0\,\mathrm{nC}$ at the bottom-right corner. Treat them as point charges in vacuum.
+
+(a) Find the net electric field at the centre of the triangle: magnitude and direction.
+(b) A test charge $q_0 = +1.5\,\mathrm{nC}$ is placed at the centre. Find the force on it.
+(c) Find the total potential energy of the three-charge system, counting each pair once.
+(d) If all three charges were $+4.0\,\mathrm{nC}$ instead, what would the field at the centre and the system's energy be?
+
+<details><summary>Worked solution</summary>
+
+Route: vector superposition of point-charge fields, then $U$ as a sum over pairs, each pair once. The centre is $r = a/\sqrt{3} = 0.1732\,\mathrm{m}$ from each corner. Field magnitudes: $E_A = E_B = \frac{k(4.0\times10^{-9})}{r^2} = 1.20\times10^3\,\mathrm{N/C}$, directed from each positive corner through the centre and beyond; $E_C = \frac{k(6.0\times10^{-9})}{r^2} = 1.80\times10^3\,\mathrm{N/C}$, directed from the centre toward the negative corner $C$. The fields from $A$ and $B$ have equal magnitude at $120^\circ$ to each other, so their sum has magnitude $1.20\times10^3\,\mathrm{N/C}$ and points along the median toward $C$; adding $C$'s contribution (same direction) gives $E = (1.20 + 1.80)\times10^3 = 3.00\times10^3\,\mathrm{N/C}$ toward $q_C$.
+
+Force on the test charge: $\vec F = q_0\vec E = (1.5\times10^{-9})(3.00\times10^3) = 4.50\times10^{-6}\,\mathrm{N}$ toward $q_C$ (a positive test charge is pushed along $\vec E$; the sign of $q_0$ matters - a negative test charge would be pushed away from $C$).
+
+Energy: three pairs, each separated by $a = 0.30\,\mathrm{m}$, counted once: $U_{AB} = \frac{k(4.0\times10^{-9})^2}{0.30} = +4.79\times10^{-7}\,\mathrm{J}$, $U_{AC} = U_{BC} = \frac{k(4.0\times10^{-9})(-6.0\times10^{-9})}{0.30} = -7.19\times10^{-7}\,\mathrm{J}$. So $U = U_{AB} + U_{AC} + U_{BC} = 4.79\times10^{-7} - 2(7.19\times10^{-7}) = -9.59\times10^{-7}\,\mathrm{J}$.
+
+(d) With three $+4.0\,\mathrm{nC}$ charges the three field contributions at the centre cancel by symmetry, so $E = 0$; but $U = 3\frac{k(4.0\times10^{-9})^2}{0.30} = +1.44\times10^{-6}\,\mathrm{J} \neq 0$.
+
+**Final answer.** $E_{\text{centre}} = 3.00\times10^3\,\mathrm{N/C}$ toward the negative charge $q_C$; $F$ on $q_0 = 4.50\,\mu\mathrm{N}$ toward $q_C$ (reversed if $q_0 < 0$); $U_{\text{system}} = -9.59\times10^{-7}\,\mathrm{J}$; for three $+4.0\,\mathrm{nC}$ charges: $E = 0$ but $U = +1.44\times10^{-6}\,\mathrm{J} \neq 0$.
+
+**The trap.** Adding the three field magnitudes ($4.20\times10^3\,\mathrm{N/C}$) instead of adding components; counting pairs twice or counting only two; dropping the minus signs in the unlike-charge pair energies; and concluding that $E = 0$ at the centre implies $U = 0$ - three equal positive charges give $E = 0$ at the centre but $U > 0$.
+
+</details>
+
+### 4. Charged rod: exact field on the bisector vs the point-charge approximation
+
+`electric-charges-fields/HQ-4` &middot; difficulty: hard
+
+Concepts: field of a continuous charge distribution (integral with limits and symmetry); point-charge approximation and its validity limits; force direction on a negative charge
+
+A thin insulating rod of length $L = 40\,\mathrm{cm}$ carries a uniform charge $Q = +1.2\,\mu\mathrm{C}$ ($\lambda = Q/L$). Point $P$ is on the rod's perpendicular bisector, $z = 10\,\mathrm{cm}$ from the rod's centre.
+
+(a) Set up the integral for the electric field at $P$: choose the integration variable and limits, argue which components cancel, and evaluate the integral. State the validity conditions.
+(b) Compare with the point-charge approximation $E = kQ/z^2$: give both values and the percentage error of the approximation.
+(c) Say for which distances the point-charge model is valid, and find the force on an electron placed at $P$.
+
+<details><summary>Worked solution</summary>
+
+Route: direct integration of Coulomb's law over the continuous distribution - the rod is not a point charge at this distance. Put the rod on the $x$-axis from $-L/2$ to $+L/2$ and $P$ at $(0,z)$. An element $dq = \lambda\,dx$ at position $x$ is a distance $r = \sqrt{x^2+z^2}$ from $P$ and contributes $dE = k\lambda\,dx/(x^2+z^2)$; the $x$-components cancel pairwise by the left-right symmetry, leaving $dE_z = dE\frac{z}{r} = k\lambda z\,\frac{dx}{(x^2+z^2)^{3/2}}$. Integrating from $-L/2$ to $+L/2$ using $\int\frac{dx}{(x^2+z^2)^{3/2}} = \frac{x}{z^2\sqrt{x^2+z^2}}$ gives $E = \frac{k\lambda L}{z\sqrt{z^2+L^2/4}}$, directed away from the rod ($+z$) since $\lambda > 0$. Validity: thin, uniform, static rod; vacuum; field point on the perpendicular bisector.
+
+Numbers: $\lambda = 3.0\times10^{-6}\,\mathrm{C/m}$, $\sqrt{z^2+L^2/4} = \sqrt{0.10^2+0.20^2} = 0.2236\,\mathrm{m}$, so $E = \frac{(8.99\times10^9)(3.0\times10^{-6})(0.40)}{(0.10)(0.2236)} = 4.82\times10^5\,\mathrm{N/C}$. The point-charge estimate gives $E_{\text{pc}} = \frac{(8.99\times10^9)(1.2\times10^{-6})}{0.10^2} = 1.08\times10^6\,\mathrm{N/C}$, too large by $(E_{\text{pc}}-E)/E = 1.24$, i.e. $124\%$ (the exact value is only $44.7\%$ of the point-charge value). The point-charge model requires $z \gg L$; here $z = L/4$, so it is not valid. Checks: for $z \gg L$ the formula reduces to $kQ/z^2$; as $z \to 0$ it tends to $2k\lambda/z$, the infinite-line field.
+
+Force on an electron at $P$: $\vec F = -e\vec E$, magnitude $F = (1.602\times10^{-19})(4.82\times10^5) = 7.73\times10^{-14}\,\mathrm{N}$, directed toward the rod (opposite to $\vec E$ because the electron is negative).
+
+**Final answer.** $E(P) = \frac{k\lambda L}{z\sqrt{z^2+L^2/4}} = 4.82\times10^5\,\mathrm{N/C}$ away from the rod; the point-charge estimate $1.08\times10^6\,\mathrm{N/C}$ overestimates by $124\%$ and is valid only for $z \gg L$ (here $z = L/4$); force on an electron at $P$: $7.73\times10^{-14}\,\mathrm{N}$ toward the rod.
+
+**The trap.** Treating the rod as a point charge at its centre: at $z = L/4$ that overestimates the field by more than a factor of two - the point-charge model needs $z \gg L$. Also, the field of the positively charged rod points away from the rod, but the force on the electron points toward it.
+
+</details>
+
+---
+
+## Electric Potential and Currents
+
+`electric-potential-currents` &mdash; 4 questions
+
+### 1. Reading a potential landscape: field, force and turning points
+
+`electric-potential-currents/HQ-1` &middot; difficulty: hard
+
+Concepts: electric potential and potential difference; field as the negative gradient of the potential; energy conversion q Delta V and the sign of the charge
+
+**Exam link.** December 2025 Q19 - potential and potential gradient at the centre of a charged triangle
+
+A proton (charge $q=+e$, mass $m_p=1.67\times10^{-27}\,\mathrm{kg}$) moves along the $x$-axis in a region where the electrostatic potential (zero chosen arbitrarily) is
+
+$$V(x) = 100 - 200x + 50x^2 \quad \mathrm{V}, \qquad x\ \text{in m}.$$
+
+The field is static, so $\mathbf E = -\nabla V$ and energy is conserved. Take $+x$ to the right.
+
+**(a)** Find the field component $E_x$ at $x = 0, 1, 2, 3\,\mathrm{m}$, and state the direction of the field at each point.
+
+**(b)** Find the electric force on the proton at $x = 3\,\mathrm{m}$. What would the force be on an electron at the same point?
+
+**(c)** Show that there is exactly one point where $E_x = 0$, and find the potential there. Is the potential zero where the field is zero?
+
+**(d)** The proton is released from rest at $x = 3\,\mathrm{m}$. Find the two turning points of the motion (show both algebraic roots) and the maximum speed, saying where it occurs.
+
+<details><summary>Worked solution</summary>
+
+**Route.** Differentiate $V$ to get $\mathbf E = -\nabla V$; use $\mathbf F = q\mathbf E$ with the correct sign of the charge; then use energy conservation for the released proton.
+
+**(a)**
+
+$$E_x = -\frac{dV}{dx} = 200 - 100x \quad \mathrm{V/m}.$$
+
+So $E_x(0) = +200\,\mathrm{V/m}$, $E_x(1) = +100\,\mathrm{V/m}$, $E_x(2) = 0$, $E_x(3) = -100\,\mathrm{V/m}$. The field points toward decreasing potential: $+x$ for $x < 2\,\mathrm{m}$ and $-x$ for $x > 2\,\mathrm{m}$.
+
+**(b)** On the proton at $x = 3\,\mathrm{m}$:
+
+$$F_x = qE_x = (1.602\times10^{-19})(-100) = -1.602\times10^{-17}\,\mathrm{N},$$
+
+i.e. toward $-x$. On an electron ($q=-e$) at the same point the force is $+1.602\times10^{-17}\,\mathrm{N}$, toward $+x$. Same field, opposite force — the sign of the charge is decisive.
+
+**(c)** $E_x = 0$ gives $200 - 100x = 0$, so $x = 2.00\,\mathrm{m}$ is the unique root. The potential there is
+
+$$V(2) = 100 - 200(2) + 50(2^2) = -100\,\mathrm{V} \neq 0.$$
+
+So a zero of the field is **not** a zero of the potential: the proton feels no force at $x = 2\,\mathrm{m}$, but the potential there is $-100\,\mathrm{V}$ relative to the chosen zero. (The zero of $V$ itself is arbitrary; only differences are physical.)
+
+**(d)** Released from rest at $x = 3\,\mathrm{m}$, where $V(3) = -50\,\mathrm{V}$,
+
+$$K(x) = -q\bigl(V(x)-V(3)\bigr),\qquad V(x)-V(3) = 150 - 200x + 50x^2 = 50(x-1)(x-3).$$
+
+Turning points ($K=0$): $50(x-1)(x-3) = 0$, so $x = 1\,\mathrm{m}$ and $x = 3\,\mathrm{m}$. Both roots are physical: the proton moves back and forth between them, released from rest at $x=3\,\mathrm{m}$ and coming to rest again at $x=1\,\mathrm{m}$. The speed is largest where $V$ is smallest, at $x = 2\,\mathrm{m}$:
+
+$$K_{\max} = -e\bigl(-100-(-50)\bigr)\,\mathrm{V} = 50\,\mathrm{eV} = 8.01\times10^{-18}\,\mathrm{J},$$
+
+$$v_{\max} = \sqrt{\frac{2K_{\max}}{m_p}} = \sqrt{\frac{2(8.01\times10^{-18})}{1.67\times10^{-27}}} = 9.79\times10^{4}\,\mathrm{m/s} \approx 3.3\times10^{-4}c,$$
+
+so the non-relativistic treatment is consistent. Check: $V(1) = -50\,\mathrm{V} = V(3)$, so $K=0$ at both ends of the swing $\checkmark$.
+
+**Final answer.** E_x(0,1,2,3 m) = (+200, +100, 0, -100) V/m (field toward decreasing V); F on proton at x = 3 m is -1.60e-17 N (toward -x; on an electron, +1.60e-17 N); E_x = 0 only at x = 2.00 m, where V = -100 V != 0; turning points x = 1.00 m and 3.00 m (both physical); v_max = 9.79e4 m/s at x = 2.00 m.
+
+**The trap.** Thinking E = 0 implies V = 0 (here E = 0 at x = 2 m but V = -100 V); dropping the minus sign in E_x = -dV/dx, which sends the proton the wrong way; using +e for an electron, which reverses the force direction.
+
+</details>
+
+### 2. The self-heating resistor: two algebraic roots, one operating point
+
+`electric-potential-currents/HQ-2` &middot; difficulty: hard
+
+Concepts: temperature dependence of resistance; Joule heating at a fixed supply voltage; self-consistent operating point with two algebraic roots
+
+A resistor has resistance $R_0 = 10.0\,\Omega$ at $T_0 = 20.0\,^{\circ}\mathrm{C}$ and temperature coefficient $\alpha = 3.90\times10^{-3}\,\mathrm{K^{-1}}$ (linear model). It is connected across a fixed $12.0\,\mathrm{V}$ supply and warms up, losing heat to its surroundings at $P_{\rm out} = h(T-T_{\rm amb})$ with $h = 0.500\,\mathrm{W/K}$ and $T_{\rm amb} = 20.0\,^{\circ}\mathrm{C}$. Assume the resistor is ohmic at each temperature and that all electrical power leaves through this thermal link.
+
+**(a)** Write the steady-state energy balance and show that it is a quadratic in $\theta = T - T_0$.
+
+**(b)** Solve the quadratic, show both algebraic roots, and state which root is physical and why. Find the operating temperature, resistance, current and dissipated power.
+
+**(c)** Check that $P = VI = I^2R = V^2/R$ agree at the operating point. Compare with the naive estimate obtained from the cold resistance ($I_0 = 1.20\,\mathrm{A}$, $P_0 = 14.4\,\mathrm{W}$) and explain why it is wrong.
+
+<details><summary>Worked solution</summary>
+
+**Route.** The supply fixes the voltage, so use $P_{\rm el} = V_s^2/R(T)$, not a fixed current. Equate electrical power in to heat out at steady state.
+
+With $\theta = T - T_0$ and $T_{\rm amb} = T_0$,
+
+$$R(\theta) = R_0(1+\alpha\theta),\qquad \frac{V_s^2}{R_0(1+\alpha\theta)} = h\theta.$$
+
+$$144 = 5\theta(1+0.0039\theta)\quad\Longrightarrow\quad 0.0195\,\theta^2 + 5\theta - 144 = 0.$$
+
+The two algebraic roots are
+
+$$\theta = \frac{-5 \pm \sqrt{25 + 4(0.0195)(144)}}{2(0.0195)} = \frac{-5 \pm 6.0193}{0.039},$$
+
+giving $\theta_1 = +26.1\,\mathrm{K}$ and $\theta_2 = -282.5\,\mathrm{K}$.
+
+Root $\theta_2$ is unphysical: it would give $R = 10(1 + 0.0039\times(-282.5)) = -1.02\,\Omega < 0$ — a negative resistance — and lies far outside the range where the linear model about $T_0 = 20\,^{\circ}\mathrm{C}$ is valid. The physical root is $\theta_1 = +26.1\,\mathrm{K}$, i.e.
+
+$$T = 46.1\,^{\circ}\mathrm{C}.$$
+
+At the operating point:
+
+$$R = 10(1 + 0.0039\times26.1) = 11.02\,\Omega,\qquad I = \frac{12.0}{11.02} = 1.089\,\mathrm{A},$$
+
+$$P = VI = (12.0)(1.089) = 13.07\,\mathrm{W}.$$
+
+Checks: $I^2R = (1.089)^2(11.02) = 13.07\,\mathrm{W}$ and $V^2/R = 144/11.02 = 13.07\,\mathrm{W}$ agree, and the heat leaving is $h\theta = (0.500)(26.1) = 13.07\,\mathrm{W} = P$ $\checkmark$.
+
+The cold-resistance estimate uses $I_0 = 12.0/10.0 = 1.20\,\mathrm{A}$ and $P_0 = I_0^2R_0 = 14.4\,\mathrm{W}$. It is wrong because the supply holds the **voltage** fixed, not the current: as the resistor warms, $R$ rises and the current falls to $1.09\,\mathrm{A}$, so $P = V^2/R$ drops to $13.1\,\mathrm{W}$. (At fixed current, $P = I^2R$ would grow with $R$ — the form must match what is held fixed.)
+
+Validity: linear $R(T)$ near $T_0 = 20\,^{\circ}\mathrm{C}$; steady state; all heat leaves through the single linear link (no radiation or other paths); ohmic behaviour at every temperature.
+
+**Final answer.** Physical root: T = 46.1 °C (theta = +26.1 K; the other root theta = -282.5 K gives R = -1.02 Omega < 0 and is unphysical); R = 11.0 Omega; I = 1.09 A; P = 13.1 W. The cold-resistance estimate P = 14.4 W is wrong at fixed voltage.
+
+**The trap.** Using P = I^2R with the cold current 1.20 A (giving 14.4 W): at a fixed supply voltage the current is not fixed, so as R rises with temperature the current falls and P = V^2/R drops. Also, rejecting neither algebraic root: the negative root gives negative resistance and must be discarded.
+
+</details>
+
+### 3. HVDC link: choosing the voltage and counting both cables
+
+`electric-potential-currents/HQ-3` &middot; difficulty: hard
+
+Concepts: resistance of a wire R = rho L / A; Joule heating in transmission lines; the return cable doubles the loss; loss fraction scales as 1 / Delta V^2 at fixed power
+
+An HVDC link delivers $P_0 = 500\,\mathrm{MW}$ at a line voltage $\Delta V_0$ through two identical copper cables, one out and one back, each of length $L = 800\,\mathrm{km}$. Copper resistivity $\rho = 1.68\times10^{-8}\,\Omega\cdot\mathrm{m}$ (taken at $20\,^{\circ}\mathrm{C}$, temperature-independent here). In the course's simplified model the source holds $\Delta V_0$ fixed and delivers $P_0$, so the current is $I = P_0/\Delta V_0$ and the cable voltage drop does not feed back on it.
+
+**(a)** At $\Delta V_0 = 600\,\mathrm{kV}$, find the current and the diameter $d$ of each round cable such that the total resistive loss is $4.0\%$ of $P_0$.
+
+**(b)** With that diameter fixed, find the total loss fraction at $\Delta V_0 = 200\,\mathrm{kV}$ and at $1000\,\mathrm{kV}$.
+
+**(c)** What line voltage is needed for the total loss to be $1.0\%$ of $P_0$ with the same cables?
+
+**(d)** What is the total mass of copper in the two cables? (Mass density of copper: $8.80\times10^{3}\,\mathrm{kg/m^3}$.)
+
+Describe the setup in words: two parallel cables run the distance $L$ between source and users; the same current $I$ goes out in one cable and returns in the other.
+
+<details><summary>Worked solution</summary>
+
+**Route.** One cable has resistance $R_c = \rho L/A = 4\rho L/(\pi d^2)$. Both cables carry the same current $I$, so
+
+$$P_{\rm loss} = 2 I^2 R_c,\qquad T_r \equiv \frac{P_{\rm loss}}{P_0} = \frac{2I^2R_c}{P_0} = \frac{8\rho L P_0}{\pi d^2 \Delta V_0^2},$$
+
+where the last step uses $I = P_0/\Delta V_0$. Two traps to avoid: do not put the full supply voltage $\Delta V_0$ across one cable in $P = V^2/R$ — the actual drop across one cable is only $IR_c$ — and do not forget the return cable (a factor of two in the loss).
+
+**(a)** $I = (500\times10^6)/(600\times10^3) = 833\,\mathrm{A}$. With $T_r = 0.040$,
+
+$$d = \sqrt{\frac{8\rho L P_0}{\pi T_r \Delta V_0^2}} = \sqrt{\frac{8(1.68\times10^{-8})(800\times10^3)(500\times10^6)}{\pi(0.040)(600\times10^3)^2}} = 3.45\times10^{-2}\,\mathrm{m}.$$
+
+So $d = 3.45\,\mathrm{cm}$ per cable. Check: $R_c = 4\rho L/(\pi d^2) = 14.4\,\Omega$; drop per cable $IR_c = 12.0\,\mathrm{kV}$, total drop $24.0\,\mathrm{kV} = 4.0\%$ of $600\,\mathrm{kV}$; loss $2I^2R_c = 20.0\,\mathrm{MW} = 4.0\%$ of $P_0$ $\checkmark$.
+
+**(b)** At fixed $d$, $T_r \propto 1/\Delta V_0^2$:
+
+$$T_r(200\,\mathrm{kV}) = 0.040\left(\frac{600}{200}\right)^2 = 0.36 \rightarrow 36\%,\qquad T_r(1000\,\mathrm{kV}) = 0.040\left(\frac{600}{1000}\right)^2 = 0.0144 \rightarrow 1.44\%.$$
+
+**(c)** $T_r = 0.010$: $\Delta V_0 = 600\,\mathrm{kV}\times\sqrt{0.040/0.010} = 1200\,\mathrm{kV} = 1.20\,\mathrm{MV}$.
+
+**(d)** Mass per unit length of one cable:
+
+$$\frac{m}{L} = \rho_m\frac{\pi d^2}{4} = (8.80\times10^3)\frac{\pi(0.0345)^2}{4} = 8.21\,\mathrm{kg/m}.$$
+
+Two cables of $800\,\mathrm{km}$ each: $M = 2(800\times10^3)(8.21) = 1.31\times10^7\,\mathrm{kg} \approx 1.31\times10^4$ tonnes.
+
+**Final answer.** (a) I = 8.33e2 A; d = 3.45 cm per cable (R_c = 14.4 Omega; drop 12.0 kV per cable, total loss 20.0 MW = 4.0%). (b) 36% at 200 kV; 1.44% at 1000 kV. (c) 1.20 MV. (d) 1.31e7 kg of copper (about 13,100 tonnes).
+
+**The trap.** Putting the full supply voltage across one cable in P = (Delta V_0)^2/R_c: the cable drop is only I R_c, not Delta V_0. Also forgetting the return cable, which doubles the loss. At fixed delivered power, raising the voltage cuts the current and the loss quadratically.
+
+</details>
+
+### 4. The tapered copper wire: drift, resistance and the signal-speed trap
+
+`electric-potential-currents/HQ-4` &middot; difficulty: hard
+
+Concepts: current continuity and drift velocity I = n |q| A v_d; resistance of a non-uniform wire by integration; drift speed versus signal speed
+
+A straight copper wire tapers uniformly from diameter $d_1 = 1.00\,\mathrm{mm}$ at one end to $d_2 = 2.00\,\mathrm{mm}$ at the other over a length $L = 10.0\,\mathrm{m}$, carrying a steady current $I = 2.00\,\mathrm{A}$. Copper: $n = 8.3\times10^{28}\,\mathrm{m^{-3}}$, $\rho = 1.68\times10^{-8}\,\Omega\cdot\mathrm{m}$. Assume steady state (no charge piles up anywhere) and uniform resistivity.
+
+**(a)** Explain why the current is the same at every cross-section, and find the electron drift speed at the thin end and at the thick end. Which way do the electrons drift relative to the conventional current?
+
+**(b)** Find the resistance of the tapered wire by integrating $dR = \rho\,dx/A(x)$ along its length. Compare with the value obtained (wrongly) from the mean diameter $1.50\,\mathrm{mm}$.
+
+**(c)** Find the time one electron takes to drift through the whole wire. Compare it with the time the electrical signal needs (take the signal speed as $2\times10^{8}\,\mathrm{m/s}$). What does this say about why a lamp lights immediately after it is switched on?
+
+<details><summary>Worked solution</summary>
+
+**Route.** Current continuity in steady state; $v_d(x) = I/(n|q|A(x))$; integrate $1/A(x)$ for the resistance; integrate $1/v_d(x)$ for the drift transit time.
+
+**(a)** In steady state charge cannot accumulate, so the same current crosses every section: $I(x) = I$. The areas are
+
+$$A_1 = \frac{\pi(1.00\times10^{-3})^2}{4} = 7.85\times10^{-7}\,\mathrm{m^2},\qquad A_2 = \frac{\pi(2.00\times10^{-3})^2}{4} = 3.14\times10^{-6}\,\mathrm{m^2}.$$
+
+$$v_{d,1} = \frac{I}{neA_1} = \frac{2.00}{(8.3\times10^{28})(1.602\times10^{-19})(7.85\times10^{-7})} = 1.92\times10^{-4}\,\mathrm{m/s},$$
+
+$$v_{d,2} = \frac{I}{neA_2} = 4.79\times10^{-5}\,\mathrm{m/s}.$$
+
+Four times the area means four times lower drift speed. The electrons drift **opposite** to the conventional current (their charge is negative).
+
+**(b)** The diameter varies linearly, $d(x) = d_1 + (d_2-d_1)x/L$, so
+
+$$R = \int_0^L \frac{\rho\,dx}{A(x)} = \frac{4\rho}{\pi}\int_0^L \frac{dx}{d(x)^2} = \frac{4\rho}{\pi}\,\frac{L}{d_1d_2},$$
+
+where $\int_0^L dx/(d_1 + (d_2-d_1)x/L)^2 = L/(d_1d_2)$. Hence
+
+$$R = \frac{4(1.68\times10^{-8})}{\pi}\,\frac{10.0}{(1.00\times10^{-3})(2.00\times10^{-3})} = 0.107\,\Omega.$$
+
+The mean-diameter value is $R_{\rm wrong} = 4\rho L/(\pi(1.50\,\mathrm{mm})^2) = 0.0951\,\Omega$, about 11% too low: resistance is governed by $\int dx/A(x)$, not by $1/\langle A\rangle$, and the thin end dominates.
+
+**(c)** The drift transit time is
+
+$$t = \int_0^L \frac{dx}{v_d(x)} = \frac{ne}{I}\int_0^L A(x)\,dx = \frac{ne}{I}\,L\,\frac{A_1+A_2}{2} = 1.31\times10^5\,\mathrm{s} \approx 36\,\mathrm{h}.$$
+
+The signal needs $t_{\rm sig} = L/(2\times10^8) = 5.0\times10^{-8}\,\mathrm{s}$. So an electron crawls — tens of hours to cross 10 m — while the change in the electric field propagates at $\approx 2\times10^8\,\mathrm{m/s}$. That is why the lamp lights immediately: the current starts everywhere essentially at once, and charge is not "used up" by the lamp.
+
+Check: driving 2.00 A through the wire needs $V = IR = 0.214\,\mathrm{V}$ and dissipates $P = I^2R = 0.427\,\mathrm{W}$, plausible for a good conductor.
+
+**Final answer.** (a) The same current I = 2.00 A crosses every section (steady state, no charge accumulation); v_d = 1.92e-4 m/s at the thin end and 4.79e-5 m/s at the thick end; electrons drift opposite the conventional current. (b) R = 0.107 Omega (mean-diameter value 0.095 Omega is wrong). (c) t_drift = 1.31e5 s ~= 36 h versus t_signal = 5.0e-8 s.
+
+**The trap.** Using the mean diameter in R = rho L/A (the thin end dominates; integrate 1/A(x)); assuming one drift speed for the whole wire; confusing drift speed (~1e-4 m/s) with signal speed (~1e8 m/s).
+
+</details>
+
+---
+
+## Magnetic Fields and Forces
+
+`magnetic-fields-forces` &mdash; 4 questions
+
+### 1. A bent wire in a field gap: arc length or end-to-end span?
+
+`magnetic-fields-forces/HQ-1` &middot; difficulty: hard
+
+Concepts: magnetic force on a curved current-carrying conductor in a uniform field; endpoint theorem: F = I L_AB x B, only the end-to-end displacement matters; right-hand rule for I l x B; force is perpendicular to the chord, not along it; only the portion of wire inside the field contributes
+
+A stiff wire carries current $I = 5.0\,\mathrm{A}$ and is bent into a quarter circle of radius
+$R = 6.0\,\mathrm{cm}$. It enters a uniform field region at point $A$ travelling horizontally to the right,
+curves through the field, and leaves at point $B$ travelling vertically upwards. The field region is a
+$10\,\mathrm{cm} \times 10\,\mathrm{cm}$ square; the field $\vec B = 0.40\,\mathrm{T}$ points into the page
+and exists only inside the square. The arc lies entirely inside the field, with $A = (2\,\mathrm{cm},\ 2\,\mathrm{cm})$
+and $B = (8\,\mathrm{cm},\ 8\,\mathrm{cm})$ ($x$ to the right, $y$ up). The lead-in and lead-out wires lie outside
+the field.
+
+**(a)** Find the net magnetic force on the wire: magnitude and direction.
+**(b)** A student measures the length of wire inside the gap with a string, gets the arc length, and computes
+$F = I\ell B$. What value do they get, and why is it not the force?
+**(c)** If the current direction is reversed, what happens to the force? What if, with the original current,
+the field pointed out of the page instead?
+
+<details><summary>Worked solution</summary>
+
+(**a) Endpoint theorem.** The force on an element is $d\vec F = I\,d\vec l\times\vec B$. With
+$\vec B$ uniform over the whole arc and the current steady,
+$\vec F = I(\int d\vec l)\times\vec B = I\,\vec L_{AB}\times\vec B$: only the end-to-end displacement of the
+in-field portion enters, and the lead wires outside the field contribute nothing. This is valid for any smooth
+or bent path in a *uniform* field; in a non-uniform field the integral cannot be collapsed.
+
+$\vec L_{AB} = (0.06\,\hat x + 0.06\,\hat y)\,\mathrm{m}$ and $\vec B = -0.40\,\hat z\,\mathrm{T}$, so
+$\vec L_{AB}\times\vec B = -0.024\,\hat x + 0.024\,\hat y\,\mathrm{m\cdot T}$, and
+$\vec F = I\,\vec L_{AB}\times\vec B = (-0.12\,\hat x + 0.12\,\hat y)\,\mathrm{N}$. Hence
+$|\vec F| = 0.170\,\mathrm{N}$, directed at $135^\circ$ from $+x$ — perpendicular to the chord $AB$ (which runs at
+$45^\circ$), rotated $90^\circ$ counter-clockwise by the cross product with the field into the page.
+
+**(b)** The arc length is $\ell = \pi R/2 = 9.43\,\mathrm{cm}$, so the student gets
+$F = I\ell B = 5.0\times 0.0943\times 0.40 = 0.189\,\mathrm{N}$. That overcounts: the correct chord length is
+$|\vec L_{AB}| = 6\sqrt{2}\,\mathrm{cm} = 8.49\,\mathrm{cm}$, giving $0.170\,\mathrm{N}$. The ratio is
+$\ell/|\vec L_{AB}| = \pi/(2\sqrt{2}) = 1.11$, an 11% error. The force does not depend on the shape of the path,
+only on its endpoints — the arc-length method is the trap.
+
+**(c)** Reversing the current reverses the force: $\vec F = (+0.12\,\hat x - 0.12\,\hat y)\,\mathrm{N}$, same
+magnitude, $315^\circ$ from $+x$. With the original current but the field out of the page, the cross product flips
+sign and the force is again reversed. The right-hand rule (thumb along the current, fingers along $\vec B$) fixes
+the sense in each case.
+
+**Final answer.** $\vec F = (-0.12\,\hat x + 0.12\,\hat y)\,\mathrm{N}$, i.e. $|\vec F| = 0.170\,\mathrm{N}$ at $135^\circ$ from\n$x$ (up and to the left, perpendicular to the end-to-end chord). The arc-length method gives $0.189\,\mathrm{N}$\nand is wrong: only the end-to-end displacement enters. Reversing the current or the field reverses the force.
+
+**The trap.** Using the arc length of the bent wire instead of the end-to-end displacement between entry and\nexit — valid only for a straight wire, and here it overestimates the force by 11%. A second trap is drawing the\nforce along the chord: $\vec F = I\vec L\times\vec B$ is perpendicular to $\vec L$, not parallel to it.
+
+</details>
+
+### 2. An electron held in orbit by a nucleus and a magnet together
+
+`magnetic-fields-forces/HQ-2` &middot; difficulty: hard
+
+Concepts: Lorentz force on a moving charge; direction reverses with the sign of q; Coulomb attraction as one of the radial forces; uniform circular motion with two simultaneous radial forces; sign convention; quadratic equation and its unphysical root
+
+**Exam link.** December 2024 Q21 — which uniform or central fields can hold a negative charge in a circular orbit
+
+An electron ($q = -e$, $m = 9.11\times 10^{-31}\,\mathrm{kg}$) moves in a circle of radius
+$R = 5.0\,\mathrm{cm}$ around a fixed point charge $Q = +0.15\,\mathrm{nC}$ at the centre, in a uniform magnetic
+field perpendicular to the orbital plane. The electron circulates counter-clockwise (viewed from the side the
+field points out of) at speed $v = 2.0\times 10^6\,\mathrm{m/s}$. Take inward (toward the centre) as positive, and
+$B$ positive out of the page. Use $k = 1/(4\pi\varepsilon_0) = 8.987\times 10^9\,\mathrm{N\cdot m^2/C^2}$.
+
+**(a)** What uniform $\vec B$ (magnitude and direction) holds the electron on this circle?
+**(b)** The circulation is reversed (clockwise) with the same speed and radius. What $\vec B$ is needed now?
+**(c)** Keep $\vec B$ fixed at the value from (a), directed into the page, and keep $R$ fixed. Find *every* speed
+at which a circular orbit of this radius is possible, for either circulation sense. Show both algebraic roots of
+each quadratic and say which ones are physical.
+
+<details><summary>Worked solution</summary>
+
+(**a)** At the rightmost point of the orbit the velocity points upward. The Coulomb force on the electron is
+attractive, hence inward:
+$F_e = k e Q/R^2 = (8.987\times 10^9)(1.602\times 10^{-19})(0.15\times 10^{-9})/(0.050)^2 = 8.64\times 10^{-17}\,\mathrm{N}$.
+The required centripetal force is
+$m v^2/R = (9.11\times 10^{-31})(2.0\times 10^6)^2/0.050 = 7.29\times 10^{-17}\,\mathrm{N}$.
+Since $F_e > mv^2/R$, the magnetic force must act *outward* with
+$F_B = F_e - mv^2/R = 1.35\times 10^{-17}\,\mathrm{N}$. For a counter-clockwise-moving *negative* charge, an outward
+magnetic force requires $\vec B$ into the page, with
+$B = F_B/(ev) = 1.35\times 10^{-17}/((1.602\times 10^{-19})(2.0\times 10^6)) = 4.21\times 10^{-5}\,\mathrm{T}$.
+Scalar check with the stated sign convention: $mv^2/R = keQ/R^2 + evB$ gives
+$B = (mv^2/R - keQ/R^2)/(ev) = -4.21\times 10^{-5}\,\mathrm{T}$, i.e. into the page. Consistent.
+
+**(b)** Clockwise circulation reverses $\vec v$, so for the same outward magnetic force $\vec B$ must reverse too:
+$B = +4.21\times 10^{-5}\,\mathrm{T}$, out of the page. Equivalently, $mv^2/R = keQ/R^2 - evB$.
+
+**(c)** With $\vec B = 4.21\times 10^{-5}\,\mathrm{T}$ into the page fixed:
+Counter-clockwise: $\frac{m}{R}v^2 + (eB)v - \frac{keQ}{R^2} = 0$, whose roots are
+$v = 2.00\times 10^6\,\mathrm{m/s}$ and $v = -2.37\times 10^6\,\mathrm{m/s}$. The negative root is not a speed; it is the
+algebraic shadow of the clockwise solution. Clockwise: $\frac{m}{R}v^2 - (eB)v - \frac{keQ}{R^2} = 0$, giving
+$v = 2.37\times 10^6\,\mathrm{m/s}$ (the other root is negative and unphysical). So the two physical answers are
+$2.00\times 10^6\,\mathrm{m/s}$ counter-clockwise and $2.37\times 10^6\,\mathrm{m/s}$ clockwise. Traps avoided:
+assuming the magnetic force always points inward; dropping the Coulomb term (pure cyclotron gives
+$B = 2.27\times 10^{-4}\,\mathrm{T}$, about five times too large); and missing the sign flip for the negative charge.
+
+**Final answer.** (a) $B = 4.2\times 10^{-5}\,\mathrm{T}$ into the page. (b) $4.2\times 10^{-5}\,\mathrm{T}$ out of the page.\n(c) $v = 2.00\times 10^6\,\mathrm{m/s}$ counter-clockwise or $2.37\times 10^6\,\mathrm{m/s}$ clockwise; the negative root\n$-2.37\times 10^6\,\mathrm{m/s}$ is unphysical.
+
+**The trap.** Assuming the magnetic force always supplies (part of) the centripetal force — here it must point\noutward because the Coulomb attraction alone exceeds $mv^2/R$. Forgetting the Coulomb term entirely gives the\npure-cyclotron value $2.27\times 10^{-4}\,\mathrm{T}$, about five times too large. And the force direction flips with\nthe sign of the charge, so the sign convention must be fixed before the algebra.
+
+</details>
+
+### 3. Two stages: velocity selector, then deflection field
+
+`magnetic-fields-forces/HQ-3` &middot; difficulty: hard
+
+Concepts: velocity selector: qE = qvB, so v = E/B independent of mass and charge; energy gain from acceleration through a potential difference: q Delta V = 1/2 m v^2; cyclotron radius in the deflection field: r = mv/(qB); two-stage logic: the accelerator fixes v(m/q), the selector admits only one speed
+
+**Exam link.** December 2024 Q23 — the velocity selector between charged sheets
+
+Singly charged ions ($q = +e$) start from rest and are accelerated through a potential difference
+$\Delta V = 1.00\,\mathrm{kV}$. They then pass through a velocity selector with perpendicular fields
+$E = 1.0\times 10^4\,\mathrm{V/m}$ and $B_1 = 50\,\mathrm{mT}$, and finally enter a second uniform field
+$B_2 = 0.20\,\mathrm{T}$ perpendicular to their velocity, where they execute a semicircle and strike a detector.
+All fields are uniform and the motion is non-relativistic.
+
+**(a)** What speed does the selector transmit, and does it depend on the ion's mass or charge?
+**(b)** Given the 1.00 kV pre-acceleration, what charge-to-mass ratio $m/q$ must the ions have to reach the
+detector at all? Give $m$ for $q = +e$.
+**(c)** What is the orbit radius in $B_2$, and where does the detector sit relative to the entry slit?
+**(d)** Which ions never reach region 2?
+
+<details><summary>Worked solution</summary>
+
+(**a)** Undeflected passage requires the electric and magnetic forces to cancel: $qE = qvB_1$, so
+$v = E/B_1 = (1.0\times 10^4)/0.050 = 2.0\times 10^5\,\mathrm{m/s}$. The charge cancels: every species with this speed
+passes, regardless of mass or charge magnitude or sign.
+
+**(b)** The accelerator gives $\tfrac12 m v^2 = q\Delta V$, so only ions with
+$\frac{m}{q} = \frac{2\Delta V}{v^2} = \frac{2(1000)}{(2.0\times 10^5)^2} = 5.0\times 10^{-8}\,\mathrm{kg/C}$ arrive at the
+selector with the speed it transmits. For $q = +e = 1.602\times 10^{-19}\,\mathrm{C}$,
+$m = (5.0\times 10^{-8})(1.602\times 10^{-19}) = 8.0\times 10^{-27}\,\mathrm{kg} \approx 4.8\,\mathrm{u}$. The two stages must be
+satisfied simultaneously: the accelerator fixes $v(m/q)$, the selector admits only $v = E/B_1$.
+
+**(c)** In the second field,
+$r = \frac{mv}{qB_2} = \frac{m}{q}\frac{v}{B_2} = (5.0\times 10^{-8})\frac{2.0\times 10^5}{0.20} = 5.0\times 10^{-2}\,\mathrm{m}$.
+The ions complete a semicircle, so the detector sits one diameter from the slit: $2r = 0.10\,\mathrm{m}$.
+
+**(d)** Only ions with $m/q = 5.0\times 10^{-8}\,\mathrm{kg/C}$ reach region 2; every other ion emerges from the
+accelerator at a different speed and is absorbed by the selector slits. The selector selects a *speed*, not a
+species or a mass.
+
+**Final answer.** $v = 2.0\times 10^5\,\mathrm{m/s}$ (independent of $m$ and $q$); $m/q = 5.0\times 10^{-8}\,\mathrm{kg/C}$\n($m \approx 8.0\times 10^{-27}\,\mathrm{kg} \approx 4.8\,\mathrm{u}$ for $q = +e$); $r = 5.0\,\mathrm{cm}$, detector at\n$2r = 10.0\,\mathrm{cm}$ from the slit; only ions with that $m/q$ reach region 2.
+
+**The trap.** Using $B_1$ in the radius formula gives $r = 0.20\,\mathrm{m}$ — four times too big: region 2 is governed by\n$B_2$ only. Reading the detector position as $r$ instead of $2r$ is a factor-of-two error. Computing $v$ from\n$\Delta V$ with an assumed mass is circular: $m/q$ is the unknown. And the selector does not separate ions by\nmass — it transmits whichever species happens to have $v = E/B_1$.
+
+</details>
+
+### 4. A current loop as a dipole: torque, energy, and the unstable flip
+
+`magnetic-fields-forces/HQ-4` &middot; difficulty: hard
+
+Concepts: magnetic dipole moment mu = N I A n-hat and the right-hand rule; torque tau = mu x B; theta is the angle between mu and B, not between the loop plane and B; potential energy U = -mu . B; work of turning the loop slowly; stable versus unstable equilibrium: torque vanishes at both 0 and 180 degrees
+
+A flat coil of $N = 80$ turns and area $A = 2.5\times 10^{-4}\,\mathrm{m^2}$ carries $I = 2.0\,\mathrm{A}$ in a uniform
+field $\vec B = 0.25\,\mathrm{T}$. The coil's magnetic dipole moment $\vec\mu = NIA\,\hat n$ makes an angle
+$\theta = 60^\circ$ with $\vec B$. The turn is slow (no kinetic energy stored) and the current is held constant.
+
+**(a)** Give $\vec\mu$: magnitude and direction (right-hand rule). Find the torque magnitude and direction at
+$\theta = 60^\circ$, and state at which angles the torque vanishes and where it is maximal.
+**(b)** How much work must an external agent supply to turn the coil slowly from $\theta = 0$ (aligned with the
+field) to $\theta = 120^\circ$, and how much work does the field do over the same turn? Give the potential energy
+at $\theta = 120^\circ$ relative to $\theta = 0$.
+**(c)** The coil is released from rest at $\theta = 120^\circ$. Describe the motion: which way does it swing,
+where is it fastest, and can it reach $\theta = 180^\circ$ (the anti-parallel state)?
+
+<details><summary>Worked solution</summary>
+
+(**a)** $\mu = NIA = 80\times 2.0\times 2.5\times 10^{-4} = 4.0\times 10^{-2}\,\mathrm{A\cdot m^2}$, directed along
+$\hat n$ by the right-hand rule (curl the fingers along the current; the thumb gives $\hat n$, the loop's "north"
+pole). The torque is $\vec\tau = \vec\mu\times\vec B$, with magnitude
+$\tau = \mu B\sin\theta = (4.0\times 10^{-2})(0.25)\sin 60^\circ = 8.66\times 10^{-3}\,\mathrm{N\cdot m}$, acting to reduce
+$\theta$ (to align $\vec\mu$ with $\vec B$). The torque vanishes at $\theta = 0^\circ$ and $180^\circ$ and is maximal at
+$90^\circ$. Crucially, $\theta$ is the angle between $\vec\mu$ (the normal) and $\vec B$ — not the angle between
+the loop plane and the field.
+
+**(b)** With the current held constant, $U(\theta) = -\vec\mu\cdot\vec B = -\mu B\cos\theta$. Thus
+$U(0) = -1.0\times 10^{-2}\,\mathrm{J}$ and $U(120^\circ) = -(4.0\times 10^{-2})(0.25)\cos 120^\circ = +5.0\times 10^{-3}\,\mathrm{J}$.
+The agent's work is $W_{\text{agent}} = \Delta U = +1.5\times 10^{-2}\,\mathrm{J}$ (positive: the agent pushes against the
+field's torque), and the field does $W_{\text{field}} = -1.5\times 10^{-2}\,\mathrm{J}$. State the sign convention: work
+done *on* the loop by the agent is positive here.
+
+**(c)** Released from rest at $120^\circ$ with $U = +5.0\times 10^{-3}\,\mathrm{J}$, the coil rolls downhill toward
+$\theta = 0$, fastest at alignment where $K = U(120^\circ) - U(0) = 1.5\times 10^{-2}\,\mathrm{J}$, then swings past to
+$-120^\circ$ and oscillates. It can never reach $180^\circ$, because $U(180^\circ) = +\mu B = +1.0\times 10^{-2}\,\mathrm{J}$
+is higher than its starting energy. So although the torque is zero at $180^\circ$, that state is an *unstable*
+equilibrium (a ball on a hill), not a destination the coil can settle into from this release point.
+
+**Final answer.** $\mu = 4.0\times 10^{-2}\,\mathrm{A\cdot m^2}$ along $\hat n$ (right-hand rule);\n$\tau(60^\circ) = 8.66\times 10^{-3}\,\mathrm{N\cdot m}$ via $\vec\tau = \vec\mu\times\vec B$ (zero at $0^\circ$ and $180^\circ$,\nmaximal at $90^\circ$); $W_{\text{agent}}(0\to 120^\circ) = +1.5\times 10^{-2}\,\mathrm{J}$, $W_{\text{field}} = -1.5\times 10^{-2}\,\mathrm{J}$;\nreleased from $120^\circ$ it swings toward $0^\circ$ (fastest there) and oscillates between $\pm 120^\circ$, never\nreaching $180^\circ$ — zero torque there marks unstable equilibrium.
+
+**The trap.** Using the angle between the loop plane and the field in $\tau = \mu B\sin\theta$ — the angle is\nbetween $\vec\mu$ and $\vec B$. Sign of the work: the agent supplies $+1.5\times 10^{-2}\,\mathrm{J}$ while the field\ndoes $-1.5\times 10^{-2}\,\mathrm{J}$. And zero torque at $180^\circ$ does *not* mean stable equilibrium: it is the\nmaximum of the potential energy.
+
+</details>
+
+---
+
+## Sources of Magnetic Fields
+
+`sources-magnetic-field` &mdash; 5 questions
+
+### 1. Field on the axis of a loop: exact value, half-maximum point, and the dipole trap
+
+`sources-magnetic-field/HQ-1` &middot; difficulty: hard
+
+Concepts: field on the axis of a current loop; magnetic dipole moment; far-field approximation and its validity limits
+
+A circular loop of radius $R = 12.0\,\mathrm{cm}$ carries a steady current $I = 5.00\,\mathrm{A}$. Point $P$ is on the loop's symmetry axis, $y = 16.0\,\mathrm{cm}$ from the centre. Take $+y$ along the axis in the direction of the loop's magnetic moment $\vec\mu = I\pi R^2\hat n$ (right-hand rule).
+
+(a) Find $\vec B$ at $P$: magnitude and direction. State the validity conditions of the formula you use.
+
+(b) At what distance(s) $y$ from the centre is the axial field magnitude exactly one half of its value at the centre? Show all algebraic roots and say which are physical.
+
+(c) At one of those points, estimate the field with the far-field dipole formula $B \simeq \frac{\mu_0}{4\pi}\frac{2\mu}{y^3}$ and compare with the exact result. Is the approximation justified there?
+
+<details><summary>Worked solution</summary>
+
+Route: integrate the Biot--Savart contribution around a circular loop. By rotational symmetry the transverse components cancel pairwise, so only the axial component survives -- valid for a thin circular loop, steady current, and a field point on the axis (off-axis there is no closed form in this course).
+
+(a) $B(y) = \dfrac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}$, directed along $+\vec\mu$ on both sides of the loop. With $R^2 + y^2 = 0.120^2 + 0.160^2 = 0.0400\,\mathrm{m^2}$:
+
+$$B = \frac{(4\pi\times10^{-7})(5.00)(0.120)^2}{2(0.0400)^{3/2}} = 5.65\times10^{-6}\,\mathrm{T} = 5.65\,\mu\mathrm{T},$$
+
+in the $+y$ direction, i.e. along $\vec\mu$.
+
+(b) $\dfrac{B(y)}{B(0)} = \dfrac{R^3}{(R^2+y^2)^{3/2}} = \dfrac12 \Rightarrow R^2 + y^2 = 2^{2/3}R^2 \Rightarrow y = \pm R\sqrt{2^{2/3}-1} = \pm 0.09197\,\mathrm{m} = \pm 9.20\,\mathrm{cm}$. Both signs are algebraic roots, and both are physical: the loop is symmetric under $y \to -y$, so the field has the same magnitude and the same direction (along $+\vec\mu$) at $y = +9.20\,\mathrm{cm}$ and at $y = -9.20\,\mathrm{cm}$.
+
+(c) At $y = 9.20\,\mathrm{cm}$, $\mu = I\pi R^2 = 0.226\,\mathrm{A\,m^2}$:
+
+$$B_{\mathrm{dip}} = 10^{-7}\frac{2(0.226)}{(0.09197)^3} = 5.82\times10^{-5}\,\mathrm{T} = 58.2\,\mu\mathrm{T},$$
+
+versus the exact value $B(0)/2 = 13.1\,\mu\mathrm{T}$. The dipole formula overestimates by a factor 4.44. The approximation requires $y \gg R$; here $y = 0.77R$, so it is not justified.
+
+**Final answer.** $B(16\,\mathrm{cm}) = 5.65\,\mu\mathrm{T}$ along $+\vec\mu$; $B = B(0)/2$ at $y = \pm 9.20\,\mathrm{cm}$ (both physical, field along $+\vec\mu$ on both sides); dipole estimate at $9.20\,\mathrm{cm}$ is $58.2\,\mu\mathrm{T}$ versus exact $13.1\,\mu\mathrm{T}$ -- not justified since $y = 0.77R$, i.e. not $y \gg R$.
+
+**The trap.** Using the centre formula $B = \mu_0 I/(2R)$ off-axis, or the far-field $1/y^3$ dipole law at $y \sim R$: the dipole estimate at the half-maximum point overshoots by a factor 4.44. The field also does not reverse direction on the far side of the loop -- it is set by the current sense.
+
+</details>
+
+### 2. Field beyond the end of a finite solenoid: integrate, don't idealise
+
+`sources-magnetic-field/HQ-2` &middot; difficulty: hard
+
+Concepts: finite solenoid as a stack of loops; superposition along the axis; ideal-solenoid validity limits
+
+A long solenoid has $N = 400$ turns, length $L = 0.40\,\mathrm{m}$, radius $R = 6.0\,\mathrm{cm}$, and carries $I = 2.50\,\mathrm{A}$. Point $P$ is on the solenoid's axis, $10.0\,\mathrm{cm}$ beyond one end.
+
+(a) Model the solenoid as a stack of flat loops: set up the integral for the axial field at $P$ and evaluate it analytically.
+
+(b) Give the numerical value of $B$ at $P$, with direction, and compare it with the ideal-solenoid estimate $B = \mu_0 n I$. Is that estimate legitimate here?
+
+(c) As a check, compute the field at the end face ($d = 0$) and compare it with the field at the centre.
+
+<details><summary>Worked solution</summary>
+
+Route: treat the solenoid as a stack of loops. A slice $dz'$ at position $z'$ contains $n\,dz'$ turns ($n = N/L$) and contributes
+
+$$dB = \frac{\mu_0 (n\,dz') I R^2}{2(R^2+u^2)^{3/2}}, \qquad u = z_P - z',$$
+
+directed along the axis for every slice, so the magnitudes add. Integrating over the winding:
+
+$$B = \frac{\mu_0 n I}{2}\left[\frac{u}{\sqrt{R^2+u^2}}\right]_{u=z_P-L}^{u=z_P}.$$
+
+Numbers: $n = 400/0.40 = 1000\,\mathrm{m^{-1}}$, $z_P = 0.50\,\mathrm{m}$. The bracket is
+
+$$\frac{0.50}{\sqrt{0.060^2+0.50^2}} - \frac{0.10}{\sqrt{0.060^2+0.10^2}} = 0.99288 - 0.85749 = 0.13538,$$
+
+so
+
+$$B = \frac{(4\pi\times10^{-7})(1000)(2.50)}{2}(0.13538) = 2.13\times10^{-4}\,\mathrm{T} = 213\,\mu\mathrm{T},$$
+
+along the axis in the direction of $\vec\mu$ (right-hand rule).
+
+(b) The ideal-solenoid estimate gives $\mu_0 n I = 3.14\,\mathrm{mT}$ -- about $14.8\times$ too large. It is not legitimate here: $B = \mu_0 n I$ describes the deep interior of a long solenoid, far from its ends; $P$ lies outside the winding, $10\,\mathrm{cm}$ beyond it, where the ideal result fails.
+
+(c) End face ($d = 0$, so $z_P = L = 0.40\,\mathrm{m}$): bracket $= \dfrac{0.40}{\sqrt{0.060^2+0.40^2}} - 0 = 0.98893$, giving $B = 1.55\,\mathrm{mT}$. Centre ($z_P = L/2$): bracket $= 2\dfrac{0.20}{\sqrt{0.060^2+0.20^2}} = 1.9157$, giving $B = 3.01\,\mathrm{mT}$. The end face gives $\approx 0.52$ of the centre value, tending to exactly one half for an ideal long solenoid.
+
+**Final answer.** $B_P = 2.13\times10^{-4}\,\mathrm{T} = 213\,\mu\mathrm{T}$ along the axis (direction of $\vec\mu$); the ideal-solenoid value $3.14\,\mathrm{mT}$ overestimates by a factor $14.8$ and is invalid outside the winding; end face $1.55\,\mathrm{mT} \approx \tfrac12 B_{\mathrm{centre}} = 1.50\,\mathrm{mT}$ with $B_{\mathrm{centre}} = 3.01\,\mathrm{mT}$.
+
+**The trap.** Applying $B = \mu_0 n I$ at or beyond the end of the solenoid -- that formula describes the deep interior only; outside the winding the field falls off and must be found by integration. Also dropping the minus sign when substituting the integration bounds.
+
+</details>
+
+### 3. Force on a rectangular loop beside a straight wire
+
+`sources-magnetic-field/HQ-3` &middot; difficulty: hard
+
+Concepts: force between parallel currents; superposition of wire fields over a loop; attraction of parallel currents, repulsion of antiparallel ones
+
+**Exam link.** Exam-training paper 2025 Q19 -- net force on a square loop beside a straight wire (same force family; the omission of the loop side length was a printed distractor there)
+
+A long straight wire carries $I_1 = 10.0\,\mathrm{A}$ to the right. A rectangular loop in the same plane as the wire carries $i = 4.00\,\mathrm{A}$ clockwise. Its sides parallel to the wire are $\ell = 0.40\,\mathrm{m}$ long; its near side is $h_1 = 3.0\,\mathrm{cm}$ from the wire and its far side $h_2 = 13.0\,\mathrm{cm}$ from it.
+
+(a) Find the force on each of the four sides and the net force on the loop: magnitude and direction.
+
+(b) State which current senses attract and which repel, and what happens to the net force if the loop's current is reversed (the wire current is unchanged).
+
+(c) What would a student get who forgets the length $\ell$ of the two long sides, and why is that result not a force?
+
+<details><summary>Worked solution</summary>
+
+Route: the long wire's field at the loop is $\vec B_1 = \dfrac{\mu_0 I_1}{2\pi r}$, out of the page above the wire (right-hand grip). The force on a straight segment is $\vec F = i\,\vec\ell \times \vec B$.
+
+(a) $B(h_1) = \dfrac{\mu_0 I_1}{2\pi h_1} = 6.67\times10^{-5}\,\mathrm{T}$ and $B(h_2) = 1.54\times10^{-5}\,\mathrm{T}$, both out of the page. The near side carries current parallel to the wire current, so it is attracted toward the wire:
+
+$$F_1 = i\ell B(h_1) = (4.00)(0.40)(6.67\times10^{-5}) = 1.07\times10^{-4}\,\mathrm{N} = 107\,\mu\mathrm{N}$$
+
+downward (toward the wire). The far side carries current antiparallel to the wire, so it is repelled:
+
+$$F_2 = i\ell B(h_2) = (4.00)(0.40)(1.54\times10^{-5}) = 2.46\times10^{-5}\,\mathrm{N} = 24.6\,\mu\mathrm{N}$$
+
+upward (away). On the two short sides the current runs perpendicular to the wire; their forces point along the wire, in opposite senses on the two sides, and cancel exactly because $B$ depends only on the distance from the wire. Net force:
+
+$$F = 107\,\mu\mathrm{N} - 24.6\,\mu\mathrm{N} = 82.1\,\mu\mathrm{N}$$
+
+toward the wire. Validity: the wire is long compared with the distances involved, and we use the exact $1/r$ field at each side, so no long-wire approximation is needed at the loop itself.
+
+(b) Parallel (same-direction) currents attract and antiparallel currents repel -- the opposite of like charges. Reversing only the loop current swaps which side is parallel, so the net force reverses: $82.1\,\mu\mathrm{N}$ away from the wire. Reversing both currents leaves the force unchanged.
+
+(c) Forgetting $\ell$ gives $F' = \dfrac{\mu_0 i I_1}{2\pi}\left(\dfrac{1}{h_1} - \dfrac{1}{h_2}\right) = 2.05\times10^{-4}$ -- this is a force per unit length ($\mathrm{N/m}$) mislabeled as a force, and numerically $2.5\times$ the true force. The missing $\ell$ is exactly the unit conversion; a dimensional check catches it.
+
+**Final answer.** $F_1 = 107\,\mu\mathrm{N}$ toward the wire (near side), $F_2 = 24.6\,\mu\mathrm{N}$ away (far side), short sides cancel; net $F = 82.1\,\mu\mathrm{N}$ toward the wire. Reversing the loop current reverses the net force to $82.1\,\mu\mathrm{N}$ away; omitting $\ell$ gives $2.05\times10^{-4}$ -- a force per unit length, not a force.
+
+**The trap.** Adding the near-side and far-side forces as if they pointed the same way, using $h_1$ for both sides, or forgetting the side length $\ell$ (the training-paper distractor comes from exactly this omission). Parallel currents attract -- equal currents do not repel like equal charges.
+
+</details>
+
+### 4. Toroid: field inside the winding, in the hole, and outside
+
+`sources-magnetic-field/HQ-4` &middot; difficulty: hard
+
+Concepts: Ampere's law; toroid field; enclosed current and symmetry
+
+**Exam link.** December 2024 Q22 -- two coaxial solenoids, field at the midpoint (same Ampere's-law family: superposition of symmetric source fields)
+
+A toroid has $N = 800$ turns carrying $I = 3.00\,\mathrm{A}$, with inner radius $a = 6.0\,\mathrm{cm}$ and outer radius $b = 9.0\,\mathrm{cm}$. Find the magnetic field (magnitude and direction) at: (a) $r = 7.5\,\mathrm{cm}$, the mean radius inside the winding; (b) $r = 4.0\,\mathrm{cm}$, in the central hole; (c) $r = 12.0\,\mathrm{cm}$, outside the toroid. (d) What current would produce $B = 8.00\,\mathrm{mT}$ at the mean radius? State the validity conditions and the direction of the field inside the winding.
+
+<details><summary>Worked solution</summary>
+
+Route: Ampère's law, $\oint \vec B\cdot\mathrm d\vec l = \mu_0 I_{\mathrm{enc}}$, with a circular Amperian loop of radius $r$ coaxial with the toroid. By symmetry $\vec B$ is tangential and constant on that loop, so $B\,2\pi r = \mu_0 I_{\mathrm{enc}}$.
+
+(a) For $a < r < b$ the Amperian loop threads all $N$ windings, so $I_{\mathrm{enc}} = NI$:
+
+$$B = \frac{\mu_0 N I}{2\pi r} = \frac{(4\pi\times10^{-7})(800)(3.00)}{2\pi(0.075)} = 6.40\times10^{-3}\,\mathrm{T} = 6.40\,\mathrm{mT},$$
+
+tangential, circulating with the current sense given by the right-hand rule.
+
+(b) For $r < a$ the loop encloses no current ($I_{\mathrm{enc}} = 0$), so $B = 0$: the ideal toroid's field does not penetrate the central hole.
+
+(c) For $r > b$ the loop passes through the winding twice, once with current in each direction, so $I_{\mathrm{enc}} = NI - NI = 0$, hence $B = 0$. The field is confined to the ring (ideal toroid, fringing neglected).
+
+The field is not uniform across the winding: $B(a) = \dfrac{\mu_0 NI}{2\pi a} = 8.00\,\mathrm{mT}$ at the inner edge and $B(b) = 5.33\,\mathrm{mT}$ at the outer edge -- the $1/r$ dependence matters across the $3.0\,\mathrm{cm}$ thickness.
+
+(d) Inverting $B = \dfrac{\mu_0 NI}{2\pi r}$:
+
+$$I = \frac{2\pi r B}{\mu_0 N} = \frac{2\pi(0.075)(8.00\times10^{-3})}{(4\pi\times10^{-7})(800)} = 3.75\,\mathrm{A}.$$
+
+Check: $\dfrac{(4\pi\times10^{-7})(800)(3.75)}{2\pi(0.075)} = 8.00\,\mathrm{mT}$ ✓.
+
+Validity: tightly wound toroid, steady current; the ring formula holds for $a < r < b$, and the ideal result is zero in the hole and outside (fringing neglected).
+
+**Final answer.** $B(7.5\,\mathrm{cm}) = 6.40\,\mathrm{mT}$ tangential inside the winding; $B = 0$ both in the central hole ($r < 6.0\,\mathrm{cm}$) and outside ($r > 9.0\,\mathrm{cm}$); $B(6.0\,\mathrm{cm}) = 8.00\,\mathrm{mT}$, $B(9.0\,\mathrm{cm}) = 5.33\,\mathrm{mT}$ ($1/r$ across the winding); required current for $8.00\,\mathrm{mT}$ at $7.5\,\mathrm{cm}$: $I = 3.75\,\mathrm{A}$.
+
+**The trap.** Applying $B = \mu_0 NI/(2\pi r)$ outside the toroid or in the hole, where it gives a nonzero value but the true field is zero because the net enclosed current is zero; or using the solenoid formula $\mu_0 n I$ for a toroid. The field exists only inside the ring.
+
+</details>
+
+### 5. Hall effect: carrier sign from the voltage polarity, then the density
+
+`sources-magnetic-field/HQ-5` &middot; difficulty: hard
+
+Concepts: Hall effect; Hall voltage sign and carrier type; carrier density from a Hall measurement
+
+A Hall ribbon carries $I = 15.0\,\mathrm{mA}$ to the right ($+x$) in a magnetic field $\vec B = 0.350\,\mathrm{T}$ out of the page ($+z$). The ribbon is $w = 4.0\,\mathrm{mm}$ wide (across $\vec B$, top edge to bottom edge) and $t = 0.50\,\mathrm{mm}$ thick (along $\vec B$). The measured Hall voltage is $V_{\mathrm{top}} - V_{\mathrm{bottom}} = +4.80\,\mathrm{mV}$.
+
+(a) Are the charge carriers electrons or holes? State your sign convention and show the force direction for each carrier type.
+
+(b) Find the carrier density $n$.
+
+(c) Check your result: find the drift velocity, the Hall field, and reconstruct $V_H$ from them.
+
+<details><summary>Worked solution</summary>
+
+Route: Hall equilibrium, $q\,\vec v_d \times \vec B + q\,\vec E_H = 0$, with $I = n|q|v_d\,w t$ and $V_H = E_H w$. Sign convention: $+x$ to the right (current direction), $+y$ upward toward the top edge, $+z$ out of the page ($\vec B$).
+
+(a) Positive carriers (holes) drift to the right, and $\vec v_d \times \vec B = \hat x \times \hat z = -\hat y$, so holes are pushed to the bottom edge -- the bottom becomes positive and $V_{\mathrm{top}} - V_{\mathrm{bottom}} < 0$. The measurement is positive, so the carriers are not holes. Electrons drift to the left and carry $q < 0$, so $q\,\vec v_d$ points right again: electrons are also pushed to the bottom edge, but they make it negative, so $V_{\mathrm{top}} - V_{\mathrm{bottom}} > 0$ -- matching the measurement. The carriers are electrons. (Reversing $\vec B$ or $I$ flips the sign; the polarity depends on the relative orientation of $\vec I$ and $\vec B$, never on the current direction alone.)
+
+(b) $|V_H| = \dfrac{IB}{n e t} \Rightarrow n = \dfrac{IB}{e t |V_H|}$:
+
+$$n = \frac{(15.0\times10^{-3})(0.350)}{(1.602\times10^{-19})(0.50\times10^{-3})(4.80\times10^{-3})} = 1.37\times10^{22}\,\mathrm{m^{-3}}.$$
+
+(c) $v_d = \dfrac{I}{n e w t} = 3.43\,\mathrm{m/s}$; $E_H = v_d B = 1.20\,\mathrm{V/m}$; $V_H = E_H w = (1.20)(4.0\times10^{-3}) = 4.80\,\mathrm{mV}$ -- this reproduces the measurement, so $n$ is consistent. Note that the width cancels in the final formula: using $w$ instead of $t$ would give $n = 1.71\times10^{21}\,\mathrm{m^{-3}}$, an $8\times$ error since $w/t = 8$. Validity: one dominant carrier type, $\vec B \perp \vec I$, classical equilibrium, $\mu_0$ does not enter.
+
+**Final answer.** Carriers are electrons (the bottom edge is negative, so $V_{\mathrm{top}} - V_{\mathrm{bottom}} > 0$); $n = 1.37\times10^{22}\,\mathrm{m^{-3}}$; check: $v_d = 3.43\,\mathrm{m/s}$, $E_H = 1.20\,\mathrm{V/m}$, $V_H = E_H w = 4.80\,\mathrm{mV}$ $\checkmark$.
+
+**The trap.** Reading the sign of $V_H$ as the sign of the carrier charge -- electrons and holes are pushed to the same edge (both $q$ and $\vec v_d$ flip sign), so a positive $V_{\mathrm{top}} - V_{\mathrm{bottom}}$ means electrons here, not positive carriers. Also using the ribbon width instead of the thickness along $\vec B$ (an $8\times$ error in $n$).
+
+</details>
+
+---
+
+## Electromagnetic Induction
+
+`electromagnetic-induction` &mdash; 4 questions
+
+### 1. Sliding rod through a field region: emf pulse, magnetic drag, and heat
+
+`electromagnetic-induction/HQ-1` &middot; difficulty: hard
+
+Concepts: motional emf; Faraday's law; Lenz's law; magnetic drag; energy balance (work = heat)
+
+A pair of horizontal frictionless rails, separated by $\ell = 0.4\,\mathrm{m}$, is closed at $x = 0$ by a fixed connecting wire. A conducting rod of mass $m = 0.6\,\mathrm{kg}$ slides on the rails, completing a rectangular loop whose area grows as the rod moves to the right. A uniform magnetic field $B = 0.5\,\mathrm{T}$, directed into the page, fills the region $0 \le x \le D$ with $D = 1\,\mathrm{m}$, and is zero outside it. The rod starts at $x = 0$ at $t = 0$ with speed $v_0 = 3\,\mathrm{m/s}$ to the right. The loop resistance is $R = 0.2\,\Omega$; the rod and rails are otherwise resistanceless. Neglect self-inductance.
+
+Take $+x$ to the right and choose the surface normal $\hat{\mathbf n}$ into the page; by the right-hand rule the positive circulation is then clockwise as seen on the page. State every sign explicitly.
+
+(a) While the rod is in the field region ($0 < x < D$), find the induced emf, the induced current (magnitude and its direction in the rod), and the magnetic force on the rod. Justify the direction with Lenz's law.
+
+(b) Find the rod's speed $v(x)$ while it is in the field, and its speed as it leaves the field at $x = D$. How long does the crossing take?
+
+(c) Find the total Joule heat produced while the rod crosses the field, and compare it with the rod's loss of kinetic energy.
+
+(d) What are the emf, current, force, and speed for $x > D$ (after the rod has left the field)?
+
+<details><summary>Worked solution</summary>
+
+Route: motional emf from Faraday's law for a moving conductor, Lenz's law for the direction, Newton's second law with the magnetic drag force, and energy conservation. Validity: $\mathbf v$, $\mathbf B$, and the rod are mutually perpendicular, so $\varepsilon = B\ell v$ applies; the field is uniform over the loop area in the field region.
+
+Choose $\hat{\mathbf n}$ into the page, so the flux is $\Phi_m = B\ell x > 0$ while the rod is in the field and $d\Phi_m/dt = B\ell v > 0$. Faraday's law: $\varepsilon = -d\Phi_m/dt = -B\ell v$. The minus sign means the emf drives current opposite to the positive (clockwise) circulation, i.e. counterclockwise: in the rod (the right-hand side of the loop) the current flows upward ($+y$). Lenz check: the flux into the page is increasing, so the induced current must create a field out of the page --- counterclockwise --- agreeing. Numbers at entry ($v = 3\,\mathrm{m/s}$): $\varepsilon = -(0.50)(0.40)(3.0) = -0.600\,\mathrm{V}$ (magnitude $0.6\,\mathrm{V}$), $I = |\varepsilon|/R = 3\,\mathrm{A}$ upward in the rod. The force on the rod is $\vec F = I\vec\ell\times\vec B$: current upward and $\vec B$ into the page give a force to the left, opposing the motion, magnitude $F = B\ell I = B^2\ell^2 v/R = 0.6\,\mathrm{N}$ at entry.
+
+(b) Newton's second law: $m\,dv/dt = -(B^2\ell^2/R)v$. With $dv/dt = v\,dv/dx$, $m\,dv/dx = -B^2\ell^2/R$, a constant, so $v(x) = v_0 - (B^2\ell^2/(mR))x = 3 - 0.333 x$ ($x$ in metres, $v$ in m/s). At $x = D = 1\,\mathrm{m}$: $v(D) = 2.67\,\mathrm{m/s}$ --- the rod is still moving, so it leaves the field. Equivalently $v(t) = v_0 e^{-kt/m}$ with $k = B^2\ell^2/R = 0.2\,\mathrm{kg/s}$, and $x(t) = (mv_0/k)(1-e^{-kt/m}) = 9.0(1-e^{-t/3.0})\,\mathrm{m}$; setting $x = D$ gives $t = (m/k)\ln(v_0/v_D) = 0.353\,\mathrm{s}$. The relation $v(x)$ is linear, so there is a single solution (no root ambiguity).
+
+(c) Heat: $Q = \int I^2 R\,dt = (B^2\ell^2/R)\int v\,dx = (B^2\ell^2/R)\,\bar v\,D = 0.567\,\mathrm{J}$. Kinetic-energy loss: $\Delta K = \tfrac12 m(v_0^2 - v_D^2) = \tfrac12(0.60)(3.0^2 - 2.67^2) = 0.567\,\mathrm{J}$. They agree: the work done against the magnetic drag becomes Joule heat.
+
+(d) For $x > D$ the flux $\Phi_m = B\ell D$ is constant, so $\varepsilon = 0$, $I = 0$, $F = 0$, and the rod coasts at constant speed $2.67\,\mathrm{m/s}$.
+
+**Final answer.** $\varepsilon = -B\ell v$ while crossing (magnitude $0.6\,\mathrm{V} \to 0.533\,\mathrm{V}$); current $3\,\mathrm{A} \to 2.67\,\mathrm{A}$, counterclockwise, upward in the rod; $v(x) = 3 - 0.333 x\,\mathrm{m/s}$, $v(D) = 2.67\,\mathrm{m/s}$; crossing time $0.353\,\mathrm{s}$; heat $0.567\,\mathrm{J} = -\Delta K$; for $x > D$: $\varepsilon = I = F = 0$, $v = 2.67\,\mathrm{m/s}$ constant.
+
+**The trap.** Computing the emf from the total flux $\Phi_m = B\ell D = 0.2\,\mathrm{Wb}$ and calling it $0.20\,\mathrm{V}$ --- the emf is $-d\Phi_m/dt$, not $\Phi_m$; while the rod crosses the field the emf is a pulse set by the speed, and once the rod has left the field the flux is constant and the emf is zero. Also, the induced current opposes the *change* of flux: since the into-the-page flux grows, the induced field points out of the page (current upward in the rod), not opposite to the field itself.
+
+</details>
+
+### 2. Induced electric field of a decaying solenoid
+
+`electromagnetic-induction/HQ-2` &middot; difficulty: hard
+
+Concepts: induced electric field; Faraday's law (integral form); solenoid; non-conservative field
+
+A long solenoid of radius $R = 5\,\mathrm{cm}$ with $n = 1000\,\text{turns/m}$ carries a current $I(t) = I_0 e^{-\alpha t}$ with $I_0 = 2\,\mathrm{A}$ and $\alpha = 4\,\mathrm{s^{-1}}$. Its interior field is $B(t) = \mu_0 n I(t)$ along $+z$ (the solenoid axis), and the exterior field is approximately zero. At $t = 0$ the field is decreasing.
+
+(a) Using Faraday's law in integral form, find the induced electric field at $t = 0$ on a circle of radius $r = 2\,\mathrm{cm}$ (inside) and on one of radius $r = 10\,\mathrm{cm}$ (outside): magnitude and direction. Verify that the inside and outside expressions give the same value at the boundary $r = R$.
+
+(b) A copper ring of radius $r = 2\,\mathrm{cm}$ and resistance $R_{\text{ring}} = 0.5\,\Omega$ is mounted coaxially around the solenoid. Find the induced emf and current at $t = 0$, with direction.
+
+(c) Explain why the line integral of $\vec E$ between two fixed points depends on the path taken, so the induced field cannot be written as $-\nabla V$ and a "potential difference" between two points of the ring is not defined. Give a number: $\oint \vec E \cdot d\boldsymbol{\ell}$ around the $r = 2\,\mathrm{cm}$ ring.
+
+<details><summary>Worked solution</summary>
+
+Route: Faraday's law in integral form with circular symmetry; the emf-flux relation for a coaxial ring; the meaning of a nonzero circulation. Validity: long solenoid (length $\gg R$), quasi-static change, circular symmetry, $B \approx 0$ outside; the values below are for $t = 0$ (at general time multiply by $e^{-\alpha t}$).
+
+With axial symmetry, $\vec E$ is tangential and constant on a coaxial circle: $\oint \vec E \cdot d\boldsymbol{\ell} = E(2\pi r) = |\pi r_{<}^2\,dB/dt|$, where $r_{<}$ is the smaller of $r$ and $R$. At $t = 0$, $|dB/dt| = \mu_0 n \alpha I_0 = (4\pi\times10^{-7})(1000)(4.0)(2.0) = 0.0101\,\mathrm{T/s}$.
+
+Inside ($r = 0.02\,\mathrm{m} < R$): $E = (r/2)|dB/dt| = 0.000101\,\mathrm{V/m}$. Outside ($r = 0.1\,\mathrm{m} > R$): $E = (R^2/2r)|dB/dt| = 0.000126\,\mathrm{V/m}$. Boundary check: both give $E(R) = (R/2)|dB/dt| = 0.000251\,\mathrm{V/m}$ --- the field is continuous at $r = R$. Direction: $\vec B$ points along $+z$ and is decreasing, so the induced current would try to maintain a $+z$ field; by the right-hand rule $\vec E$ circulates counterclockwise as seen looking along $+\vec B$ (thumb along $+z$), tangential to the circle.
+
+(b) emf magnitude: $|\varepsilon| = \pi r^2 |dB/dt| = \pi(0.02)^2(0.0101) = 1.26\times10^{-5}\,\mathrm{V}$ ($12.6\,\mu\mathrm{V}$); $I = |\varepsilon|/R_{\text{ring}} = 2.53\times10^{-5}\,\mathrm{A}$ ($25.3\,\mu\mathrm{A}$), counterclockwise as seen looking along $+z$.
+
+(c) $\oint \vec E \cdot d\boldsymbol{\ell} = 1.26e-05\,\mathrm{V} \neq 0$. A conservative field has zero circulation around every closed path; since this one is nonzero, no scalar potential exists: the integral from one point to another differs for the two arcs of the ring, so a voltmeter connected across two points of the ring reads a value that depends on how its leads are routed --- there is no well-defined "potential difference".
+
+**Final answer.** $E(2\,\mathrm{cm}) = 1.01\times10^{-4}\,\mathrm{V/m}$, $E(10\,\mathrm{cm}) = 1.26\times10^{-4}\,\mathrm{V/m}$, tangential and counterclockwise as seen looking along $+z$, continuous at $R$ ($2.51\times10^{-4}\,\mathrm{V/m}$); ring: $|\varepsilon| = 1.26\times10^{-5}\,\mathrm{V}$, $I = 2.53\times10^{-5}\,\mathrm{A}$; circulation $= 1.26\times10^{-5}\,\mathrm{V} \neq 0$, so no potential difference is defined.
+
+**The trap.** Using $E = (r/2)|dB/dt|$ outside the solenoid --- that formula holds only inside the changing-field region; outside, the flux is fixed at $\pi R^2 B$ so $E \propto 1/r$. Also dropping the sign/direction: the induced current opposes the *change* (here it reinforces the field because the field is decreasing).
+
+</details>
+
+### 3. Pulling a loop out of a field: the emf is a rate of change, not a flux
+
+`electromagnetic-induction/HQ-3` &middot; difficulty: hard
+
+Concepts: Faraday's law; flux versus rate of change of flux; Lenz's law; energy balance (work = heat)
+
+**Exam link.** December 2025 Q23 -- emf = A·dB/dt depends on the area and on dB/dt only, never on the loop's resistance
+
+A rectangular wire loop of height $h = 0.3\,\mathrm{m}$ and width $w = 0.5\,\mathrm{m}$ (the side along the direction of motion), total resistance $R = 0.25\,\Omega$, is pulled out of a uniform magnetic field $B = 0.4\,\mathrm{T}$ directed into the page. At $t = 0$ the loop's leading edge reaches the field boundary with the loop fully inside; an external agent then pulls it at constant speed $v = 2\,\mathrm{m/s}$ until it is completely outside. The field is zero outside the region.
+
+Choose $\hat{\mathbf n}$ into the page, so positive circulation is clockwise.
+
+(a) While the loop is leaving the field, find the flux $\Phi_m(t)$, the induced emf (magnitude, sign, and whether it is constant), and the induced current (magnitude and direction). Explain why the emf is not the flux, and why it is constant even though the flux keeps changing.
+
+(b) Find the force the external agent must apply to keep the speed constant, the work done by the agent during the exit, and the Joule heat produced. Compare with the change in kinetic energy.
+
+(c) What are the emf and current while the loop is wholly inside the field, and after it has left? If the same loop were pushed into the field instead, how would the current direction change?
+
+<details><summary>Worked solution</summary>
+
+Route: flux geometry for a loop crossing a straight field boundary, Faraday's law, Lenz's law for the direction, force on a current-carrying wire, and the mechanical work -- heat energy balance. Validity: uniform field with a straight boundary, constant speed, $v$, $B$, and the vertical wire sides mutually perpendicular so $\varepsilon = B\ell v$ applies while crossing.
+
+While exiting, the area still in the field is $A(t) = h(w - vt)$ for $0 \le t \le w/v$, so $\Phi_m = Bh(w - vt) > 0$ and $d\Phi_m/dt = -Bhv = -0.24\,\mathrm{Wb/s}$. Faraday: $\varepsilon = -d\Phi_m/dt = +0.24\,\mathrm{V}$ --- constant during the whole exit. The positive sign means clockwise circulation: in the trailing (left, still-in-field) vertical side the current flows upward ($+y$). $I = \varepsilon/R = 0.96\,\mathrm{A}$.
+
+The emf is not the flux: the flux at mid-exit is $Bh(w/2) = 0.03\,\mathrm{Wb}$, but the emf is $0.24\,\mathrm{V}$. The emf measures how fast the flux changes ($d\Phi_m/dt$), not how much flux there is. It is constant because the boundary is straight: the area leaves the field at the constant rate $dA/dt = -hv$.
+
+Force on the trailing side: $F_{\text{mag}} = B h I$, directed left (opposing the exit); the agent applies $F = B^2 h^2 v/R = 0.115\,\mathrm{N}$ to the right for $0 < t < 0.25\,\mathrm{s}$ . Work: $W = Fw = 0.0576\,\mathrm{J}$. Heat: $Q = I^2 R t = (0.96)^2(0.25)(0.25) = 0.0576\,\mathrm{J}$ --- equal. The kinetic energy is unchanged ($\Delta K = 0$, since $v$ is constant), so all of the agent's work becomes heat: $W_{\text{agent}} = Q$.
+
+(c) Wholly inside: flux constant $\Rightarrow \varepsilon = 0, I = 0$. Outside: $\Phi_m = 0 \Rightarrow \varepsilon = 0, I = 0$. Pushing the loop in: the into-the-page flux grows, so $d\Phi_m/dt > 0$, $\varepsilon < 0$ --- counterclockwise current, and the magnetic force again opposes the motion, so the agent must push right. The current direction reverses between entry and exit.
+
+**Final answer.** $\Phi_m(t) = Bh(w - vt)$, $\varepsilon = +0.24\,\mathrm{V}$ constant while exiting ($0 \le t \le 0.25\,\mathrm{s}$), $I = 0.96\,\mathrm{A}$ clockwise (upward in the trailing side); agent force $0.115\,\mathrm{N}$, work $0.0576\,\mathrm{J}$, heat $0.0576\,\mathrm{J}$, $\Delta K = 0$; wholly inside or outside: $\varepsilon = I = 0$; pushing in reverses the current (counterclockwise).
+
+**The trap.** Computing the emf from the flux itself (e.g. $\Phi/t$) instead of from $d\Phi/dt$ --- the flux at mid-exit is $0.03\,\mathrm{Wb}$ but the emf is $0.24\,\mathrm{V}$; and missing that once the loop is wholly inside or wholly outside the flux is constant and the emf is exactly zero.
+
+</details>
+
+### 4. Generator under load: emf, average power, and braking torque
+
+`electromagnetic-induction/HQ-4` &middot; difficulty: hard
+
+Concepts: rotating-coil generator; Faraday's law; peak versus rms; average power; magnetic torque; energy balance
+
+A generator coil with $N = 200$ turns and area $A = 20\,\mathrm{cm^2}$ rotates at $f = 5\,\mathrm{rev/s} (\omega = 2\pi f)$ in a uniform field $B = 0.25\,\mathrm{T}$; at $t = 0$ the coil's normal is parallel to $\vec B$. The coil is connected to a load resistor $R = 12\,\Omega$. Neglect the coil's own resistance and self-inductance.
+
+(a) Find the flux through one turn and the induced emf as functions of time, and give the emf amplitude $\varepsilon_0$ (the course's hand-generator demonstration gives $3.1\,\mathrm{V}$ for these same numbers).
+
+(b) Find the peak current, the rms current, and the average power delivered to the load.
+
+(c) Find the magnetic torque on the coil as a function of time, its amplitude and its average, and the average mechanical power the shaft must supply to keep $\omega$ constant. Compare with the average electrical power and state the torque's direction relative to the rotation.
+
+(d) What is the average emf over a full cycle, and why is the average power not found from $P = \varepsilon_0^2/R$?
+
+<details><summary>Worked solution</summary>
+
+Route: flux of a rotating coil ($\Phi = BA\cos\theta$), Faraday's law for $N$ turns, rms values for average power in a resistive load, the torque law $\tau = NIAB\sin\theta$, and energy conservation. Validity: uniform field, rigid coil, sinusoidal rotation, self-inductance and coil resistance neglected (so current is in phase with the emf).
+
+With $\theta = \omega t$ measured from the normal parallel to $\vec B$: one-turn flux $\Phi_m = BA\cos\omega t = 0.0005\cos(31.4 t)\,\mathrm{Wb}$. Faraday ($N$ turns): $\varepsilon = -N d\Phi_m/dt = NBA\omega\sin\omega t$, so $\varepsilon(t) = (3.14\,\mathrm{V})\sin(31.4 t)$  and $\varepsilon_0 = NBA\omega = 3.14\,\mathrm{V}$ --- matching the course's $3.1\,\mathrm{V}$  hand-generator value.
+
+(b) $I_0 = \varepsilon_0/R = 0.262\,\mathrm{A}$; $I_\text{rms} = I_0/\sqrt{2} = 0.185\,\mathrm{A}$; $P_\text{avg} = I_\text{rms}^2 R = \varepsilon_0^2/(2R) = 0.4112\,\mathrm{W}$.
+
+(c) Torque: $\tau(t) = \tau_0\sin^2\omega t$ with $\tau_0 = NI_0AB = 0.0262\,\mathrm{N\cdot m}$. Average: $\tau_\text{avg} = \tau_0/2 = 0.0131\,\mathrm{N\cdot m}$ (since $\langle\sin^2\rangle = 1/2$). The magnetic torque opposes the rotation (Lenz's law: the induced current's field resists the flux change driving it), so the shaft must apply an equal opposite torque; average mechanical input power $P_\text{mech} = \tau_\text{avg}\omega = (0.0131)(31.4) = 0.4112\,\mathrm{W}$, equal to the average electrical output --- on average the generator converts shaft work into Joule heat in the load.
+
+(d) $\langle\varepsilon\rangle = 0$ over a full cycle (the sine averages to zero), but the average power is not zero: inserting the peak emf into $P = \varepsilon_0^2/R$ would give 0.822 W, twice the true value; rms values are required for average power.
+
+**Final answer.** $\Phi_m(t) = 0.0005\cos(31.4 t)\,\mathrm{Wb}$ per turn; $\varepsilon(t) = (3.14\,\mathrm{V})\sin(31.4 t)$ , $\varepsilon_0 = 3.14\,\mathrm{V}$; $I_0 = 0.262\,\mathrm{A}$, $I_\text{rms} = 0.185\,\mathrm{A}$, $P_\text{avg} = 0.4112\,\mathrm{W}$; $\tau(t) = (0.0262\,\mathrm{N\cdot m})\sin^2(31.4 t)$ , $\tau_\text{avg} = 0.0131\,\mathrm{N\cdot m}$, $P_\text{mech,avg} = 0.4112\,\mathrm{W} = P_\text{avg}$; torque opposes the rotation; $\langle\varepsilon\rangle = 0$ over a cycle.
+
+**The trap.** Thinking that because the average emf is zero the average power is zero, or inserting the peak emf into $P = \varepsilon^2/R$ (overestimating the power by a factor of two --- rms values are required); also forgetting that the magnetic braking torque opposes the rotation, so an external shaft must continuously supply the power delivered to the load.
+
+</details>
+
+---
+
+## Generators and Electric Motors
+
+`generators-motors` &mdash; 3 questions
+
+### 1. A DC motor winding up a lift: back emf, stall current and the steady lifting speed
+
+`generators-motors/HQ-1` &middot; difficulty: hard
+
+Concepts: DC motor back emf epsilon_mod = NBA omega; motor terminal equation V = epsilon_mod + IR; steady torque tau = NBA I against a load torque; stall current I_stall = V/R; efficiency eta = epsilon_mod / V
+
+A permanent-magnet DC motor has a coil of $N = 200$ turns and area $A = 2.00\times 10^{-3}\,\mathrm{m^2}$, in a uniform field $B = 0.250\,\mathrm{T}$. Its winding resistance is $R = 1.00\,\Omega$ and it is supplied from a battery of $V = 12.0\,\mathrm{V}$. The motor drives a winding drum of radius $r = 2.00\,\mathrm{cm}$ that lifts a mass $m = 5.00\,\mathrm{kg}$. Use $g = 9.81\,\mathrm{m/s^2}$.
+
+Model the motor in steady state: while the armature turns at angular speed $\omega$ it generates a back emf $\varepsilon_{\mathrm{mod}} = NBA\omega$ that opposes the battery, so the terminal equation is
+$$V = \varepsilon_{\mathrm{mod}} + IR,$$
+and the commutator keeps the shaft torque in one sense, with magnitude $\tau = NBA\,I$. At standstill ($\omega = 0$) there is no back emf and the motor draws the stall current $I_{\mathrm{stall}} = V/R$. The drum lifts the mass at constant speed, so the shaft torque equals the load torque and the mechanical power is $mgv$ with $v = \omega r$.
+
+Sign convention: take $\omega > 0$ and $I > 0$ in the lifting sense; the back emf opposes the supply, so $\varepsilon_{\mathrm{mod}} \ge 0$ and $I \ge 0$ while the motor lifts.
+
+**(a)** Find the stall current and the stall torque.
+
+**(b)** Show that the motor can lift the $5.00\,\mathrm{kg}$ mass, and find the steady current, the back emf, the angular speed and the lifting speed.
+
+**(c)** Find the mechanical output power, the heating power in the winding, the input power from the battery, and the efficiency. Check that the power balance closes.
+
+**(d)** What is the largest mass the motor can hold steady, and what is its lifting speed then?
+
+<details><summary>Worked solution</summary>
+
+Validity of the model: steady state, negligible friction and iron losses, uniform field, no self-inductance; $\tau = NBA\,I$ is the course's steady-state torque model for a commutator machine (the commutator keeps the torque in one sense).
+
+**(a) Stall.** At standstill, $\omega = 0$, so $\varepsilon_{\mathrm{mod}} = 0$ and
+$$I_{\mathrm{stall}} = \frac{V}{R} = \frac{12.0\,\mathrm{V}}{1.00\,\Omega} = 12.0\,\mathrm{A}.$$
+The torque constant is $NBA = (200)(0.250\,\mathrm{T})(2.00\times 10^{-3}\,\mathrm{m^2}) = 0.100\,\mathrm{N\,m/A}$, hence
+$$\tau_{\mathrm{stall}} = NBA\,I_{\mathrm{stall}} = (0.100)(12.0) = 1.20\,\mathrm{N\,m}.$$
+
+**(b) The $5.00\,\mathrm{kg}$ load.** The load torque on the drum is
+$$\tau_L = mgr = (5.00)(9.81)(0.0200) = 0.981\,\mathrm{N\,m} < 1.20\,\mathrm{N\,m},$$
+so the motor can hold and lift it. In steady state $\tau = \tau_L$, so
+$$I = \frac{\tau_L}{NBA} = \frac{0.981}{0.100} = 9.81\,\mathrm{A},\qquad
+\varepsilon_{\mathrm{mod}} = V - IR = 12.0 - (9.81)(1.00) = 2.19\,\mathrm{V}.$$
+$$\omega = \frac{\varepsilon_{\mathrm{mod}}}{NBA} = \frac{2.19}{0.100} = 21.9\,\mathrm{rad/s},\qquad
+v = \omega r = (21.9)(0.0200) = 0.438\,\mathrm{m/s}.$$
+
+**(c) Power balance.**
+$$P_{\mathrm{mech}} = \varepsilon_{\mathrm{mod}} I = (2.19)(9.81) = 21.5\,\mathrm{W}.$$
+Independent check: $mgv = (5.00)(9.81)(0.438) = 21.5\,\mathrm{W}$ — the two routes agree.
+$$P_{\mathrm{loss}} = I^2R = (9.81)^2(1.00) = 96.2\,\mathrm{W},\qquad
+P_{\mathrm{in}} = VI = (12.0)(9.81) = 117.7\,\mathrm{W}.$$
+$$P_{\mathrm{mech}} + P_{\mathrm{loss}} = 21.5 + 96.2 = 117.7\,\mathrm{W} = P_{\mathrm{in}}$$ — the balance closes (the last digit is rounding). The efficiency is
+$$\eta = \frac{P_{\mathrm{mech}}}{P_{\mathrm{in}}} = \frac{\varepsilon_{\mathrm{mod}}}{V} = \frac{2.19}{12.0} = 0.1825,\quad\text{i.e. } 18.3\%.$$
+
+**(d) Largest holdable mass.** As the load grows, the speed drops and the current approaches the stall current; at the limit $v \to 0$ and $I \to I_{\mathrm{stall}}$, so
+$$m_\mathrm{max} = \frac{\tau_{\mathrm{stall}}}{gr} = \frac{1.20}{(9.81)(0.0200)} = 6.12\,\mathrm{kg},$$
+and then the lifting speed is zero: the motor can just hold $6.12\,\mathrm{kg}$, not lift it. (At no load, $\omega_0 = V/(NBA) = 120\,\mathrm{rad/s}$ and $I \to 0$.)
+
+**Final answer.** I_stall = 12.0 A, tau_stall = 1.20 N m; with the 5.00 kg load: I = 9.81 A, eps_mod = 2.19 V, omega = 21.9 rad/s, v = 0.438 m/s, eta = 18.3% (P_mech = 21.5 W, P_loss = 96.2 W); m_max = 6.12 kg at v = 0.
+
+**The trap.** Taking I = V/R = 12.0 A as the running current: that is only the stall current at omega = 0. Once the motor spins, eps_mod > 0 and the current is 9.81 A; using 12.0 A overstates the torque (1.20 N m versus the true 0.981 N m). The sign trap is writing V = IR - eps_mod: that makes the back emf add to the current and predicts a speed that grows with the load — backwards. The back emf always opposes the supply.
+
+</details>
+
+### 2. The loaded hand generator: rms power, mean braking torque and work per turn
+
+`generators-motors/HQ-2` &middot; difficulty: hard
+
+Concepts: rotating-coil emf epsilon = NBA omega sin(omega t); rms versus peak values for average AC power; reaction torque tau_z proportional to sin^2(omega t) at double frequency; energy balance tau_avg omega = P_avg
+
+A hand-cranked generator has a coil of $N = 100$ turns and area $A = 5.00\times 10^{-3}\,\mathrm{m^2}$, rotating at $f = 4.00\,\mathrm{rev/s}$ in a uniform field $B = 0.400\,\mathrm{T}$. Take $t = 0$ when the coil normal is parallel to $\vec B$ (flux maximum). One pole pair, so the emf frequency equals the crank frequency. The coil is connected to a resistive load $R_0 = 8.00\,\Omega$.
+
+With the normal at angle $\theta = \omega t$ to $\vec B$, $\omega = 2\pi f$, the flux is $\Phi(t) = BA\cos(\omega t)$ and Faraday's law gives
+$$\varepsilon(t) = -N\frac{d\Phi}{dt} = NBA\omega\sin(\omega t).$$
+When the circuit is closed, $I(t) = \varepsilon(t)/R_0$, and the field exerts the reaction torque
+$$\tau_z(t) = NI(t)AB\sin(\omega t) = \frac{N^2B^2A^2\omega}{R_0}\sin^2(\omega t),$$
+which by Lenz's law always opposes the crank.
+
+**(a)** Write $\Phi(t)$ and $\varepsilon(t)$ with numbers inserted, give the peak emf $\varepsilon_0$, and say at which point of the turn $\varepsilon = 0$ and where it is maximal.
+
+**(b)** Find the current amplitude and the rms current, and the average power delivered to the load. Do not confuse peak and rms values.
+
+**(c)** Find the peak braking torque and its period average, and state the ripple frequency. Does the torque reverse direction every half turn?
+
+**(d)** Find the work the crank must deliver per revolution, and check it against $\tau_{\mathrm{avg}}\omega = P_{\mathrm{avg}}$.
+
+<details><summary>Worked solution</summary>
+
+**(a)** $\omega = 2\pi(4.00) = 25.1\,\mathrm{rad/s}$ and $BA = (0.400)(5.00\times 10^{-3}) = 2.00\times 10^{-3}\,\mathrm{Wb}$, so
+$$\Phi(t) = (2.00\times 10^{-3}\,\mathrm{Wb})\cos(25.1\,t),\qquad
+\varepsilon(t) = (5.03\,\mathrm{V})\sin(25.1\,t),\qquad
+\varepsilon_0 = NBA\omega = 5.03\,\mathrm{V}.$$
+The emf is the *rate of change* of the flux, so $\varepsilon = 0$ at the flux maxima ($\omega t = 0, \pi$: normal parallel or antiparallel to $\vec B$) and maximal where the flux crosses zero ($\omega t = \pi/2, 3\pi/2$).
+
+**(b)** $I_0 = \varepsilon_0/R_0 = 5.03/8.00 = 0.628\,\mathrm{A}$ and $I_{\mathrm{rms}} = I_0/\sqrt{2} = 0.444\,\mathrm{A}$. The average power is
+$$P_{\mathrm{avg}} = \frac{\varepsilon_0^2}{2R_0} = \frac{(5.03)^2}{2(8.00)} = 1.58\,\mathrm{W},$$
+equivalently $P_{\mathrm{avg}} = I_{\mathrm{rms}}^2 R_0 = (0.444)^2(8.00) = 1.58\,\mathrm{W}$. (Inserting $\varepsilon_0$ into $P = \varepsilon^2/R_0$ gives $3.16\,\mathrm{W}$ — that is the instantaneous power at the emf peak, not the average.)
+
+**(c)**
+$$\tau_\mathrm{max} = \frac{N^2B^2A^2\omega}{R_0} = \frac{(100)^2(0.400)^2(5.00\times 10^{-3})^2(25.1)}{8.00} = 0.126\,\mathrm{N\,m}.$$
+Since $\langle\sin^2\rangle = 1/2$ over a period,
+$$\tau_{\mathrm{avg}} = \frac{\tau_\mathrm{max}}{2} = 0.0628\,\mathrm{N\,m}.$$
+The torque is proportional to $\sin^2(\omega t)$, so it is never negative: it always brakes and never reverses, with ripple at twice the crank frequency, $2f = 8.00\,\mathrm{Hz}$. (The current reverses every half turn, but so does $\sin\theta$, so their product keeps its sign.)
+
+**(d)** Work per revolution:
+$$W = \frac{P_{\mathrm{avg}}}{f} = \frac{1.58}{4.00} = 0.395\,\mathrm{J}.$$
+Check: $\tau_{\mathrm{avg}}\omega = (0.0628)(25.1) = 1.58\,\mathrm{W} = P_{\mathrm{avg}}$, and $\tau_{\mathrm{avg}}(2\pi) = 0.395\,\mathrm{J} = W$ — the shaft work per turn equals the electrical energy delivered per turn.
+
+**Final answer.** eps_0 = 5.03 V (eps = 0 at flux maxima, peak at flux zero crossings); I_0 = 0.628 A, I_rms = 0.444 A, P_avg = 1.58 W; tau_max = 0.126 N m, tau_avg = 0.0628 N m, ripple at 8.00 Hz and never reversing; work per revolution W = 0.395 J = tau_avg 2 pi, with tau_avg omega = P_avg = 1.58 W.
+
+**The trap.** Peak-versus-rms: inserting eps_0 = 5.03 V into P = eps^2/R gives 3.16 W, twice the true average — the factor 1/2 from <sin^2> = 1/2 is missing. Torque direction: the torque does not flip every half turn; the current reverses then, but the coil has also passed the neutral position, so tau proportional to sin^2(omega t) stays >= 0 and the ripple is at 2f, not f. Phase: the emf peak sits where the flux is zero, not where the flux is maximal.
+
+</details>
+
+### 3. The coasting bar: exponential magnetic braking, stopping distance and the heat bill
+
+`generators-motors/HQ-3` &middot; difficulty: hard
+
+Concepts: motional emf epsilon = B ell v; magnetic braking force F = B^2 ell^2 v / R; velocity-dependent force => exponential decay; energy balance: initial kinetic energy -> heat
+
+A conducting bar of mass $m = 0.300\,\mathrm{kg}$ and length $\ell = 0.50\,\mathrm{m}$ slides on frictionless horizontal rails through a uniform field $B = 0.50\,\mathrm{T}$ perpendicular to the plane of the rails. The rails are closed by a resistor $R = 0.50\,\Omega$. The bar is given an initial speed $v_0 = 3.00\,\mathrm{m/s}$ along the rails and then released; nothing drives it afterwards.
+
+While the bar moves, the loop area grows and the motional emf is $\varepsilon = B\ell v$, driving a current $I = \varepsilon/R$. The field exerts a force $F = I\ell B$ on the bar, and by Lenz's law it opposes the motion:
+$$m\frac{dv}{dt} = -\frac{B^2\ell^2}{R}v.$$
+Take $+x$ in the direction of $v_0$. Validity: $\ell \perp v \perp B$, uniform $B$, constant $R$, no self-inductance, frictionless rails.
+
+**(a)** Solve for $v(t)$ and give the time constant $\tau$. Does the bar stop at a finite time?
+
+**(b)** Find the total distance travelled before coming to rest, and the time at which the speed has fallen to half of $v_0$.
+
+**(c)** Find the total heat produced in the resistor and compare it with the initial kinetic energy. Also give the initial emf, current, force and power.
+
+<details><summary>Worked solution</summary>
+
+**(a)** Put $k = B^2\ell^2/R = (0.50)^2(0.50)^2/0.50 = 0.125\,\mathrm{kg/s}$. Then
+$$\frac{dv}{dt} = -\frac{k}{m}v
+\quad\Longrightarrow\quad
+v(t) = v_0 e^{-t/\tau},\qquad
+\tau = \frac{m}{k} = \frac{0.300}{0.125} = 2.40\,\mathrm{s},$$
+so $v(t) = (3.00\,\mathrm{m/s})\,e^{-t/(2.40\,\mathrm{s})}$. The speed approaches zero asymptotically: $v = 0$ only at $t \to \infty$, not at any finite time — but the distance travelled is finite (part b).
+
+**(b)**
+$$x(t) = \int_0^t v(t')\,dt' = v_0\tau(1 - e^{-t/\tau}),\qquad
+x_\infty = v_0\tau = (3.00)(2.40) = 7.20\,\mathrm{m}.$$
+Half speed: $e^{-t/\tau} = 1/2 \Rightarrow t_{1/2} = \tau\ln 2 = (2.40)(0.693) = 1.66\,\mathrm{s}$.
+
+**(c)** Initially:
+$$\varepsilon_0 = B\ell v_0 = (0.50)(0.50)(3.00) = 0.750\,\mathrm{V},\quad
+I_0 = \frac{\varepsilon_0}{R} = 1.50\,\mathrm{A},$$
+$$F_0 = I_0\ell B = (1.50)(0.50)(0.50) = 0.375\,\mathrm{N},\quad
+P_0 = F_0v_0 = 1.125\,\mathrm{W}\quad\left(\text{check: }\frac{\varepsilon_0^2}{R} = \frac{0.750^2}{0.50} = 1.125\,\mathrm{W}\right).$$
+The heat is
+$$Q = \int_0^\infty I^2R\,dt
+= \int_0^\infty \frac{B^2\ell^2}{R}v_0^2 e^{-2t/\tau}\,dt
+= \frac{B^2\ell^2 v_0^2}{R}\frac{\tau}{2}
+= \frac12 m v_0^2.$$
+Numerically, $Q = (0.125)(3.00)^2(2.40)/2 = 1.35\,\mathrm{J}$ and $K_0 = \tfrac12(0.300)(3.00)^2 = 1.35\,\mathrm{J}$ — equal. All of the bar's initial kinetic energy ends as heat in the resistor; the magnetic field redirects the energy but supplies none of it.
+
+**Final answer.** v(t) = (3.00 m/s) e^{-t/(2.40 s)} (tau = 2.40 s; rest only as t -> infinity); total distance 7.20 m; t_1/2 = 1.66 s; eps_0 = 0.750 V, I_0 = 1.50 A, F_0 = 0.375 N, P_0 = 1.125 W; total heat Q = 1.35 J = K_0.
+
+**The trap.** Constant force: using the initial force F_0 = 0.375 N as if it stayed constant gives a = F_0/m = 1.25 m/s^2 and stopping distance v_0^2/(2a) = 3.60 m, exactly half the true 7.20 m. The force fades in proportion to the speed and vanishes at rest, so the decay is exponential, not uniform. Also, 'when does it stop' is answered 'only asymptotically': v never reaches zero at finite time even though the total distance is finite.
 
 </details>
 

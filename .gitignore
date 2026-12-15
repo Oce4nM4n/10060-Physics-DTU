@@ -20,6 +20,15 @@ Thumbs.db
 *~
 
 # =============================================================================
+# GENERATED ARTEFACTS — produced by running the notebooks, not source
+# -----------------------------------------------------------------------------
+# The preserved course notebooks write their lab tables into their own folder
+# when they are executed (physics_python_cheatsheet.ipynb writes
+# pendulum_data.csv).  The file is regenerated on every run, so it is not
+# tracked; the notebook recreates it before anything reads it.
+/project/notebooks/Course Originals/pendulum_data.csv
+
+# =============================================================================
 # COPYRIGHTED COURSE MATERIAL — deliberately NOT redistributed
 # -----------------------------------------------------------------------------
 # The repository carries only ORIGINAL work written for this project: the

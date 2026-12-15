@@ -160,7 +160,14 @@ function parseArgObject(raw) {
 const ARGS = parseArgObject(args)
 const WANT = Array.isArray(ARGS.slugs) ? ARGS.slugs.map(s => String(s)) : []
 
-log(`hard-questions repair: ${WANT.length ? WANT.length + ' topic(s) named' : 'every topic that has a brief'}`)
+/* A workflow script has no filesystem access, so the coordinator cannot ask
+   "which topics have a brief?" from here.  The slugs are therefore passed in
+   through args.slugs; with none, only the global re-check runs. */
+if (!WANT.length) {
+  log('no topics named in args.slugs: only the global re-check will run')
+} else {
+  log(`hard-questions repair: ${WANT.length} topic(s) named`)
+}
 
 phase('Repair')
 
@@ -184,11 +191,18 @@ for (let i = 0; i < WANT.length; i += BATCH) {
 
 phase('Re-check')
 
-const global = await agent(RECHECK_PROMPT, {
-  label: 'recheck:global',
-  phase: 'Re-check',
-  schema: GLOBAL_SCHEMA,
-})
+/* A dead re-check agent must not throw away the repairs that already ran, so
+   the failure is caught and reported instead of propagated. */
+let global = null
+try {
+  global = await agent(RECHECK_PROMPT, {
+    label: 'recheck:global',
+    phase: 'Re-check',
+    schema: GLOBAL_SCHEMA,
+  })
+} catch (err) {
+  log(`the global re-check failed: ${err && err.message ? err.message : err}`)
+}
 
 const summary = {
   topicsRepaired: results.filter(r => r.report).length,

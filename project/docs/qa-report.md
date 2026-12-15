@@ -594,8 +594,9 @@ been closed.
 
 ### 5.7 Other limitations
 * The 19 preserved `Course Originals/` notebooks are rendered to HTML with
-  their stored outputs but are **not** re-executed by `run_notebooks.py`, and I
-  did not execute them. Their runtime integrity is unverified.
+  their stored outputs but are **not** re-executed by `run_notebooks.py` (that
+  exclusion is deliberate). They *were* audited separately — see §5.8 — and
+  18 of the 19 now execute cleanly.
 * `project/extracted/figures/` exists but is **empty** (0 files); there are no
   JPEG/PNG files anywhere under `project/extracted/`. The 2 000-px renderings
   described in §3.6 of CURRICULUM were a transient intermediate — they were not
@@ -612,6 +613,39 @@ been closed.
   with 0 missing and 0 unknown, but did not check that every exercise's
   numerical answer is correct.
 * Visual/design quality, mobile layout, and print styles were not assessed.
+
+### 5.8 The preserved course notebooks — an execution audit of its own
+`project/tools/check_course_originals.py` runs the same nbconvert command as
+`run_notebooks.py` over `project/notebooks/Course Originals/` only, and writes
+its own report (`project/docs/course-originals-test-report.json`) so the
+authoritative full-run report is never overwritten.
+
+* **First run: 16 of 19 passed.** Three failed, for two different reasons:
+  * `physics_python_cheatsheet.ipynb` used `um.pi` from `uncertainties.umath`.
+    That constant was removed in `uncertainties` 3.x — the module now exports
+    only the 40 functions — so the cell raised `AttributeError: module
+    'uncertainties.umath' has no attribute 'pi'`.  This is a real API break,
+    not a missing data file.  Fixed in `project/tools/fix_course_original_notebooks.py`:
+    `um.pi` → `np.pi`, because π is exact and never needed an uncertainty.
+  * `Uncertainties-notebook.ipynb` and `Data-analysis-notebook.ipynb` read
+    measurement CSV files that belong to the course material and are therefore
+    **not in this repository** (they live in the copyright-excluded course
+    folders).  Both referred to them as `data/<name>.csv` relative to the
+    notebook's own folder, which does not exist either.
+* **Repair.** The two data notebooks now resolve the file through a small
+  `course_data()` helper that searches, from the notebook's folder upwards, a
+  `data/`, `springContent/`, `fallContent/` or `content/` folder for the file.
+  Nothing is fabricated: if the measurement file is genuinely absent the
+  notebook still stops, but with a message that names the missing file and
+  lists where it looked, instead of a bare `FileNotFoundError`.
+* **Second run: 18 of 19 passed.** `Uncertainties-notebook.ipynb` now runs
+  here, because `springContent/20230627-101440_Therm.csv` is present in the
+  working tree and the helper finds it.  The one remaining failure is
+  `Data-analysis-notebook.ipynb`, whose `20230802-125155_Wheel.csv` does not
+  exist anywhere in the tree; it now fails with the explanatory message.  That
+  file is the student's own wheel-rotation measurement and is not reproducible
+  from the repository, so this limitation is documented rather than papered
+  over.
 
 ---
 
@@ -641,6 +675,10 @@ done
 
 # 3. notebook execution  (expect: 29/29 notebooks passed)
 .venv/bin/python -I project/tools/run_notebooks.py
+
+# 3b. the preserved course notebooks  (expect: 18/19 passed; the one failure
+#     is the wheel CSV that is not in the repository - see §5.8)
+.venv/bin/python -I project/tools/check_course_originals.py
 
 # 4. notebook HTML render  (expect: 48/48 notebooks converted)
 .venv/bin/python -I project/tools/build_notebook_html.py
@@ -892,6 +930,31 @@ the whole of each chunk, in five consecutive chunks of 4 + 5 + 5 + 4 + 3
 pages. Every chunk returned 0 problems, and the per-page result of the run is
 recorded in `project/docs/runtime-audit.json`. The numbers quoted above are
 the output of that run against the shipped pages.
+
+### 7.5 D5 and P10 — notebook execution is now fully evidenced
+
+D5 in §4.5 and P10 in `project/docs/completeness-review.md` both recorded the
+same underlying defect: the aggregate notebook report was being overwritten by
+partial runs, so "notebooks execute" was an assertion rather than a
+measurement.  It is now a measurement.
+
+* `project/tools/run_notebooks.py` writes a **full** run to
+  `project/docs/notebook-test-report.json` and a `--slug` run to its own
+  `notebook-test-report.<slug>.json`, so a partial run can no longer clobber
+  the aggregate.  The 21 per-slug files left behind by earlier debugging runs
+  have been deleted — the aggregate supersedes them.
+* The full run was re-executed from scratch and reports **`scope: "all"`,
+  29 results, 29 PASS, 0 FAIL**.
+* The 19 preserved `Course Originals/` notebooks are excluded from that run by
+  design, and are now audited on their own by the new
+  `project/tools/check_course_originals.py`: **18 of 19 pass**.  Three of them
+  failed the first time; one used an API removed in `uncertainties` 3.x and two
+  read course measurement CSVs that are not in the repository.  The API break
+  was fixed, and the two data notebooks now resolve their CSV through a
+  `course_data()` helper that searches the course content folders and, when
+  the file is genuinely absent, says exactly what is missing and where it
+  looked.  See §5.8 for the full account and for the one notebook that still
+  fails, with the reason.
 
 
 ---
