@@ -187,6 +187,13 @@ const ARGS = parseArgObject(args)
 const WANT = collectStrings(ARGS.slugs, [])
 const BATCH = Math.max(1, parseInt(String(ARGS.batch || BATCH_DEFAULT), 10) || BATCH_DEFAULT)
 
+/* The global re-check judges the WHOLE set.  When the repairs are only
+   partly done - because a critique wave is still running and more topics
+   will be repaired after this one - that judgement would be about an
+   intermediate state and would be misleading.  The coordinator can therefore
+   switch it off and run the final check once, at the end, over everything. */
+const RUN_GLOBAL = String(ARGS.skipGlobal || '') !== 'true'
+
 /* If the coordinator named topics and none of them survived the parsing,
    that is a bug in the hand-over, not a request to skip the repairs: a wave
    that repairs nothing still looks like a successful run. */
@@ -229,14 +236,19 @@ phase('Re-check')
 /* A dead re-check agent must not throw away the repairs that already ran, so
    the failure is caught and reported instead of propagated. */
 let global = null
-try {
-  global = await agent(RECHECK_PROMPT, {
-    label: 'recheck:global',
-    phase: 'Re-check',
-    schema: GLOBAL_SCHEMA,
-  })
-} catch (err) {
-  log(`the global re-check failed: ${err && err.message ? err.message : err}`)
+if (RUN_GLOBAL) {
+  try {
+    global = await agent(RECHECK_PROMPT, {
+      label: 'recheck:global',
+      phase: 'Re-check',
+      schema: GLOBAL_SCHEMA,
+    })
+  } catch (err) {
+    log(`the global re-check failed: ${err && err.message ? err.message : err}`)
+  }
+} else {
+  log('the global re-check was switched off; the coordinator runs it once, '
+      + 'over the whole set, when every topic has been repaired')
 }
 
 const summary = {
