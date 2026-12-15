@@ -95,6 +95,7 @@ def main() -> int:
     add("| `project/web/topics/<slug>/index.html` | one website per topic (21) |")
     add("| `project/web/exercises/index.html` | central exercise index |")
     add("| `project/web/exams/index.html` | exam-training page |")
+    add("| `project/web/hard-questions/index.html` | the hard-question set (2-5 per topic) |")
     add("| `project/web/notebooks/index.html` | notebook hub |")
     add("| `project/web/notebooks/**` | rendered (executed) notebooks |")
     add("| `project/web/assets/css/physics.css` | the single stylesheet |")
@@ -249,6 +250,12 @@ def main() -> int:
         ("build_source_manifest.py", "regenerate `docs/source-manifest.md` from the extraction manifest"),
         ("build_tools_page.py", "regenerate `web/tools/index.html` from the DTU-10060-Physics-Tools repository"),
         ("check_exam_crosscheck.py", "cross-check the exam answer keys against the independent solution notebooks"),
+        ("build_hard_questions.py", "build and validate the hard-question page from the per-topic JSON"),
+        ("wave9-critique-hard-questions.js", "Workflow: one independent critic per topic, then one adversarial verifier"),
+        ("collect_hq_critique.py", "unpack the critique transcript into repair briefs"),
+        ("wave10-fix-hard-questions.js", "Workflow: one repair agent per topic applies the confirmed findings"),
+        ("check_pages_browser.py", "open every published page in headless Chromium and report what it does"),
+        ("fix_notebook_table_pipes.py", "repair the markdown tables whose maths contains a pipe"),
         ("final_pass.py", "run the whole repair → rebuild → verify pipeline in one go"),
         ("build_manifest.py", "regenerate this manifest"),
     ]

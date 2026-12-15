@@ -195,6 +195,10 @@ def main() -> int:
                     help="only pages whose path contains this string")
     ap.add_argument("--report", default=str(REPORT),
                     help="where to write the report")
+    ap.add_argument("--file-url", action="store_true",
+                    help="open the pages as file:// URLs instead of over HTTP; "
+                         "this proves the site works with no server and no "
+                         "network, which is how a student is meant to use it")
     args = ap.parse_args()
 
     try:
@@ -204,9 +208,14 @@ def main() -> int:
               "/opt/homebrew/bin/python3", file=sys.stderr)
         return 2
 
-    httpd, port = serve()
-    base = "http://127.0.0.1:%d" % port
-    print("serving project/web on %s" % base)
+    httpd = None
+    base = ""
+    if args.file_url:
+        print("opening the pages as file:// URLs")
+    else:
+        httpd, port = serve()
+        base = "http://127.0.0.1:%d" % port
+        print("serving project/web on %s" % base)
 
     pages = page_list(args.only)
     detail = []
@@ -228,7 +237,11 @@ def main() -> int:
                                                            % (r.url, r.status))
                         if r.status >= 400 else None)
                 try:
-                    page.goto("%s/%s" % (base, rel), wait_until="load")
+                    if args.file_url:
+                        url = (WEB / rel).resolve().as_uri()
+                    else:
+                        url = "%s/%s" % (base, rel)
+                    page.goto(url, wait_until="load")
                     page.wait_for_timeout(350)
                     result = page.evaluate(PROBE)
                 except Exception as exc:  # noqa: BLE001 - report, do not crash
@@ -257,8 +270,9 @@ def main() -> int:
                                       else "PROBLEM: " + problems[0][:120]))
             browser.close()
     finally:
-        httpd.shutdown()
-        httpd.server_close()
+        if httpd is not None:
+            httpd.shutdown()
+            httpd.server_close()
 
     report = {
         "tool": "project/tools/check_pages_browser.py",
