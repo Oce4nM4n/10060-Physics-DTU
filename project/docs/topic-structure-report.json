@@ -4,9 +4,9 @@
   "detail": [
     {
       "slug": "collisions",
-      "bytes": 297550,
+      "bytes": 297591,
       "sections": {
-        "overview": 10053,
+        "overview": 10081,
         "theory": 34283,
         "formulas": 25010,
         "problems": 26694,
@@ -44,15 +44,15 @@
     },
     {
       "slug": "electric-potential-currents",
-      "bytes": 277967,
+      "bytes": 277979,
       "sections": {
         "overview": 8415,
         "theory": 23033,
-        "formulas": 31775,
-        "problems": 19365,
+        "formulas": 31779,
+        "problems": 19367,
         "calculators": 2216,
-        "simulations": 9477,
-        "exercises": 23504
+        "simulations": 9479,
+        "exercises": 23508
       },
       "formulaCards": 25,
       "simulations": 6,
@@ -84,7 +84,7 @@
     },
     {
       "slug": "energy-conservation",
-      "bytes": 317445,
+      "bytes": 317447,
       "sections": {
         "overview": 10669,
         "theory": 39015,
@@ -144,15 +144,15 @@
     },
     {
       "slug": "generators-motors",
-      "bytes": 293809,
+      "bytes": 294602,
       "sections": {
-        "overview": 10541,
-        "theory": 23435,
-        "formulas": 38413,
-        "problems": 24363,
+        "overview": 10539,
+        "theory": 23476,
+        "formulas": 38540,
+        "problems": 24434,
         "calculators": 4539,
         "simulations": 10757,
-        "exercises": 25324
+        "exercises": 25355
       },
       "formulaCards": 25,
       "simulations": 6,
@@ -164,14 +164,14 @@
     },
     {
       "slug": "gravitation",
-      "bytes": 333523,
+      "bytes": 334187,
       "sections": {
         "overview": 11260,
         "theory": 38880,
         "formulas": 32210,
         "problems": 22528,
         "calculators": 1774,
-        "simulations": 10179,
+        "simulations": 10231,
         "exercises": 37943
       },
       "formulaCards": 19,
@@ -204,15 +204,15 @@
     },
     {
       "slug": "heat-pumps",
-      "bytes": 268581,
+      "bytes": 269245,
       "sections": {
         "overview": 9480,
-        "theory": 35672,
-        "formulas": 31501,
-        "problems": 20657,
-        "calculators": 3966,
+        "theory": 36132,
+        "formulas": 31509,
+        "problems": 20667,
+        "calculators": 3968,
         "simulations": 3649,
-        "exercises": 20751
+        "exercises": 20771
       },
       "formulaCards": 22,
       "simulations": 5,
@@ -264,7 +264,7 @@
     },
     {
       "slug": "magnetic-fields-forces",
-      "bytes": 281804,
+      "bytes": 281930,
       "sections": {
         "overview": 9445,
         "theory": 36664,
@@ -272,7 +272,7 @@
         "problems": 29551,
         "calculators": 2109,
         "simulations": 7687,
-        "exercises": 20378
+        "exercises": 20504
       },
       "formulaCards": 20,
       "simulations": 7,
@@ -284,10 +284,10 @@
     },
     {
       "slug": "potential-energy",
-      "bytes": 289024,
+      "bytes": 289144,
       "sections": {
         "overview": 9572,
-        "theory": 43611,
+        "theory": 43581,
         "formulas": 28810,
         "problems": 26023,
         "calculators": 1829,
@@ -324,14 +324,14 @@
     },
     {
       "slug": "sources-magnetic-field",
-      "bytes": 326539,
+      "bytes": 326990,
       "sections": {
         "overview": 7678,
-        "theory": 36034,
+        "theory": 36139,
         "formulas": 33055,
         "problems": 31494,
         "calculators": 2201,
-        "simulations": 7849,
+        "simulations": 7923,
         "exercises": 26135
       },
       "formulaCards": 18,
@@ -364,12 +364,12 @@
     },
     {
       "slug": "thermodynamics",
-      "bytes": 356274,
+      "bytes": 356902,
       "sections": {
         "overview": 9494,
-        "theory": 30099,
+        "theory": 30541,
         "formulas": 43511,
-        "problems": 36320,
+        "problems": 36326,
         "calculators": 1191,
         "simulations": 9636,
         "exercises": 15262
@@ -384,12 +384,12 @@
     },
     {
       "slug": "uncertainties",
-      "bytes": 286419,
+      "bytes": 286429,
       "sections": {
         "overview": 9067,
         "theory": 32192,
-        "formulas": 30607,
-        "problems": 23956,
+        "formulas": 30611,
+        "problems": 23962,
         "calculators": 1150,
         "simulations": 3980,
         "exercises": 24265

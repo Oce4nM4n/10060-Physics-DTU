@@ -359,8 +359,8 @@ The course's problem sets and the note use the all-positive convention; the exam
 - Solving \(K_{R,C} = T_c/(T_h-T_c)\) for \(T_c\): \(K_{R,C}(T_h-T_c)=T_c \Rightarrow K_{R,C}T_h = T_c(1+K_{R,C}) \Rightarrow \boxed{T_c = \dfrac{K_{R,C}T_h}{1+K_{R,C}}}\)
 - Solving \(K_{P,C} = T_h/(T_h-T_c)\) for \(T_c\): \(K_{P,C}T_h - K_{P,C}T_c = T_h \Rightarrow K_{P,C}T_c = T_h(K_{P,C}-1) \Rightarrow \boxed{T_c = \dfrac{T_h(K_{P,C}-1)}{K_{P,C}}}\)
 
-**Worked application (note Exercise 1(b)).** A heat pump uses 2.0 kW and delivers 8.0 kW, so \(K_P = 4.0\); outside it is \(-5\,^\circ\mathrm{C} \Rightarrow T_c = 268\ \mathrm{K}\).
-$$\frac{T_h}{T_h-268} = 4.0 \;\Rightarrow\; T_h = 4.0T_h - 1072\ \mathrm{K} \;\Rightarrow\; 3.0T_h = 1072\ \mathrm{K} \;\Rightarrow\; T_h = 357.3\ \mathrm{K} = 84.2\,^\circ\mathrm{C}$$
+**Worked application (note Exercise 1(b)).** A heat pump uses 2.0 kW and delivers 8.0 kW, so \(K_P = 4.0\); outside it is \(-5\,{}^\circ\mathrm{C} \Rightarrow T_c = 268\ \mathrm{K}\).
+$$\frac{T_h}{T_h-268} = 4.0 \;\Rightarrow\; T_h = 4.0T_h - 1072\ \mathrm{K} \;\Rightarrow\; 3.0T_h = 1072\ \mathrm{K} \;\Rightarrow\; T_h = 357.3\ \mathrm{K} = 84.2\,{}^\circ\mathrm{C}$$
 A Carnot machine could lift the heat by 89 K and still have \(K_P = 4.0\).
 
 **Physical interpretation.** The lower the outdoor temperature, the higher the delivery temperature must be for the same COP — or, equivalently, for a fixed supply temperature the COP collapses on cold days. This is the quantitative form of "heat pumps want low-temperature delivery".
@@ -385,7 +385,7 @@ $$Q_{\text{boiler}} = 1 \quad (\text{per unit of gas energy})$$
 2. The grid loses a fraction \(f\), so the heat pump receives \((1-f)\eta\).
 3. The heat pump multiplies this by its seasonal COP: \(Q_{\text{heat pump}} = (1-f)\eta\cdot\text{SCOP}\).
 4. Break-even: set the two paths equal:
-   $$(1-f)\eta\,\text{SCOP} = 1 \;\Rightarrow\; \boxed{\eta = \frac{1}{(1-f)\,\text{SCOP}}$$
+   $$(1-f)\eta\,\text{SCOP} = 1 \;\Rightarrow\; \boxed{\eta = \frac{1}{(1-f)\,\text{SCOP}}}$$
 5. With a boiler of efficiency \(\eta_b\) instead of 1: \((1-f)\eta\,\text{SCOP} = \eta_b \Rightarrow \eta = \dfrac{\eta_b}{(1-f)\,\text{SCOP}}\).
 
 *Why the plant cannot be 100 % efficient.* A cyclic heat engine must give back heat to a colder reservoir, so from step 5 of §4.2, \(Q_c/Q_h = T_c/T_h\), and
@@ -574,7 +574,7 @@ Nine distinct types were found across the two course exercise sheets, the course
 **Method.** Period by period: heat \(= P\times t\) (kWh), electricity \(= \text{heat}/\text{COP}\) (with the COP *read off the graph* for that row's \(T_c\) and \(T_h\)). Then SCOP = sum of heats ÷ sum of electricity. Keep extra digits until the last division.
 
 **Solution steps (official Exercise-5 Problem 3).**
-1. Row 1 (\(T<0\ ^\circ\mathrm{C}\), \(T_h = 55\ ^\circ\mathrm{C}\), \(T_c = -3\ ^\circ\mathrm{C}\), \(P = 6\ \mathrm{kW}\), 1000 h): heat \(= 6\times1000 = 6000\ \mathrm{kWh}\); COP from the graph \(= 2.6\); electricity \(= 6000/2.6 \approx \mathbf{2300\ \mathrm{kWh}}\).
+1. Row 1 (\(T<0\ {}^\circ\mathrm{C}\), \(T_h = 55\ {}^\circ\mathrm{C}\), \(T_c = -3\ {}^\circ\mathrm{C}\), \(P = 6\ \mathrm{kW}\), 1000 h): heat \(= 6\times1000 = 6000\ \mathrm{kWh}\); COP from the graph \(= 2.6\); electricity \(= 6000/2.6 \approx \mathbf{2300\ \mathrm{kWh}}\).
 2. Row 2 (\(5<T<0\), \(T_h = 45\), \(T_c = 2\), \(P = 4\ \mathrm{kW}\), 2000 h): heat \(= 4\times2000 = 8000\ \mathrm{kWh}\); COP \(= 3.6\); electricity \(= 8000/3.6 \approx \mathbf{2200\ \mathrm{kWh}}\).
 3. Row 3 (\(10<T<5\), \(T_h = 35\), \(T_c = 7\), \(P = 2\ \mathrm{kW}\), 3000 h): heat \(= 2\times3000 = 6000\ \mathrm{kWh}\); COP \(= 4.6\); electricity \(= 6000/4.6 \approx \mathbf{1300\ \mathrm{kWh}}\).
 4. Totals: heat \(= 6000+8000+6000 = \mathbf{20000\ \mathrm{kWh}}\); electricity \(\approx 2300+2200+1300 = \mathbf{5800\ \mathrm{kWh}}\).
@@ -656,7 +656,7 @@ Nine distinct types were found across the two course exercise sheets, the course
 
 **Solution steps (December 2025 exam Q10; **no official key** — the answer is derived and is option **C) 18.6 min**).**
 1. Cooling rate: \(Q_c = K_R P = 2.50 \times 150\ \mathrm{W} = 375\ \mathrm{W} = 0.375\ \mathrm{kW}\).
-2. Heat to remove from 1.00 kg of water, \(T = 20.0\,^\circ\mathrm{C} \to 0\,^\circ\mathrm{C} \to\) frozen:
+2. Heat to remove from 1.00 kg of water, \(T = 20.0\,{}^\circ\mathrm{C} \to 0\,{}^\circ\mathrm{C} \to\) frozen:
    - sensible: \(Q_{\text{sens}} = mc\Delta T = 1.00\ \mathrm{kg}\times4.186\ \mathrm{kJ/(kg\cdot K)}\times20.0\ \mathrm{K} = 83.72\ \mathrm{kJ}\)
    - latent: \(Q_{\text{lat}} = mL_f = 1.00\ \mathrm{kg}\times334\ \mathrm{kJ/kg} = 334\ \mathrm{kJ}\)
    - total \(Q = 417.72\ \mathrm{kJ}\).
@@ -813,7 +813,7 @@ Five calculators. All implement `Phys.calculator(spec)` exactly as in `CONVENTIO
 
 **Verification.** Limiting case: `tSupplyC` → `tOutC` (lift → 0) makes the COP diverge — flag this rather than print ∞. Dimensional check: a temperature ratio is dimensionless ✓. Independent check: `copCarnotHeat - copCarnotFridge = 1` exactly (within rounding).
 
-**Worked test case.** `tOutC = -10`, `tSupplyC = 35`, `mode = heatPump`, `realCop = 4.0` → \(T_h = 308.15\), \(T_c = 263.15\), lift \(= 45.00\ \mathrm{K}\), \(K_{P,C} = 308.15/45.00 = 6.85\) (deck slide 14 gives 6.8 at −10 °C for 35 °C delivery ✓), fraction of Carnot \(= 4.0/6.85 = 58.4\%\), and \(T_{h,\max} = 4.0\times263.15/3.0 = 350.9\ \mathrm{K} = 77.7\,^\circ\mathrm{C}\) — i.e. with COP 4.0 on a −10 °C day the machine cannot deliver above about 78 °C.
+**Worked test case.** `tOutC = -10`, `tSupplyC = 35`, `mode = heatPump`, `realCop = 4.0` → \(T_h = 308.15\), \(T_c = 263.15\), lift \(= 45.00\ \mathrm{K}\), \(K_{P,C} = 308.15/45.00 = 6.85\) (deck slide 14 gives 6.8 at −10 °C for 35 °C delivery ✓), fraction of Carnot \(= 4.0/6.85 = 58.4\%\), and \(T_{h,\max} = 4.0\times263.15/3.0 = 350.9\ \mathrm{K} = 77.7\,{}^\circ\mathrm{C}\) — i.e. with COP 4.0 on a −10 °C day the machine cannot deliver above about 78 °C.
 
 ---
 
@@ -1047,7 +1047,7 @@ Every exercise and exam item in the course that touches this topic. The **offici
 | HP-2 | R410a machine on a p–h diagram, 253 K → 313 K, 1 kg working medium: COP, heat per cycle, grams per second | §2.4–2.5, §4.5–4.6 | \(Q_c=h_1-h_4\), \(W=h_2-h_1\), \(Q_h=h_2-h_3\), \(h_4=h_3\), \(K=Q_h/W\), \(\dot m=P/Q_h\) | diagram reading + arithmetic | \(Q_c=\mathbf{150}\), \(W=\mathbf{50}\), \(Q_h=\mathbf{200}\ \mathrm{kJ/kg}\); COP = **3.9** (4.0 from the rounded values); **50 g/s** | `Exercises_and_Solutions_Problems_Lecture5_pdf.txt` (Problem 2 + solutions); sheet-only copy in `..._Problems_Lecture5_heatpump_pdf.txt` |
 | HP-3 | Fill the seasonal table for three outside-temperature bands and compute SCOP | §2.6, §4.7 | \(E=P t\), \(E_{\text{el}}=E_{\text{heat}}/K\), \(\text{SCOP}=\sum E_{\text{heat}}/\sum E_{\text{el}}\) | table + graph reading | 6000/8000/6000 kWh heat; COP 2.6/3.6/4.6; 2300/2200/1300 kWh electricity; totals 20000 kWh and 5800 kWh; **SCOP = 3.44** | `Exercises_and_Solutions_Problems_Lecture5_pdf.txt` (Problem 3 + solutions) |
 | HP-4 | Heat pump versus gas stove: break-even power-plant efficiency, typical plant efficiency, why no plant is 100 % | §2.7, §4.4 | \(\eta(1-f)\text{SCOP}\) vs 1, \(\eta=1/[(1-f)\text{SCOP}]\), \(\eta_C=1-T_c/T_h\) | analytic + lookup | **η = 0.32**; Carnot limit ≈ **60 %** (\(1-350/870\)), real ≈ **50 %** (Fraunhofer ISE 2015) | `Exercises_and_Solutions_Problems_Lecture5_pdf.txt` (Problem 4 + solutions) |
-| HP-5 | Heat pump delivering 8.0 kW with 2.0 kW at −5 °C: COP, maximum Carnot supply temperature, fraction of Carnot | §2.3, §4.3, §4.8 | \(K_P=Q_h/W\), \(T_h=K_P T_c/(K_P-1)\), \(K/K_C\) | analytic | \(K_P=\mathbf{4.0}\), \(Q_c=\mathbf{6.0\ kW}\), \(T_{h,\max}=\mathbf{357\ K}\approx84\,^\circ\mathrm{C}\), fraction = **0.52** | `allSlides_noter_05_varmepumper_html.txt` (§8, Opgave 1) |
+| HP-5 | Heat pump delivering 8.0 kW with 2.0 kW at −5 °C: COP, maximum Carnot supply temperature, fraction of Carnot | §2.3, §4.3, §4.8 | \(K_P=Q_h/W\), \(T_h=K_P T_c/(K_P-1)\), \(K/K_C\) | analytic | \(K_P=\mathbf{4.0}\), \(Q_c=\mathbf{6.0\ kW}\), \(T_{h,\max}=\mathbf{357\ K}\approx84\,{}^\circ\mathrm{C}\), fraction = **0.52** | `allSlides_noter_05_varmepumper_html.txt` (§8, Opgave 1) |
 | HP-6 | Freezer at −18 °C in a 22 °C kitchen, 90 W, \(K_R=1.8\): cooling rate, heat to the kitchen, Carnot limit and fraction | §2.2–2.3 | \(K_R=Q_c/W\), \(Q_h=Q_c+W\), \(K_{R,C}=T_c/(T_h-T_c)\) | analytic | \(Q_c=\mathbf{162\ W}\), \(Q_h=\mathbf{252\ W}\), \(K_{R,C}=\mathbf{6.4}\), fraction = **0.28**; \(K_P=\mathbf{2.8}\), \(K_{P,C}=\mathbf{7.4}\) | `allSlides_noter_05_varmepumper_html.txt` (§8, Opgave 2) |
 | HP-7 | Compressor power from a p–h diagram (\(h_1=405, h_2=450, h_3=250\)): per-kg energies, both COPs, grams per second, compressor power | §2.5, §4.5–4.6 | as HP-2 plus \(P_{\text{comp}}=\dot m W\) | diagram reading | \(Q_c=\mathbf{155}\), \(W=\mathbf{45}\), \(Q_h=\mathbf{200}\ \mathrm{kJ/kg}\); \(K_P=\mathbf{4.4}\), \(K_R=\mathbf{3.4}\); **40 g/s**; **1.8 kW** | `allSlides_noter_05_varmepumper_html.txt` (§8, Opgave 3) |
 | HP-8 | Floor heating instead of radiators over a season: electricity, SCOP, savings | §2.6, §4.7 | as HP-3 | table | 4350 kWh, SCOP **3.4**; with floor heating 3450 kWh, **900 kWh saved (21 %)**, SCOP **4.3** | `allSlides_noter_05_varmepumper_html.txt` (§8, Opgave 4) |

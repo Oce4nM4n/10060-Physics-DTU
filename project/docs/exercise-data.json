@@ -4186,7 +4186,7 @@
    "concept": "§2.3, §4.3, §4.8",
    "equations": "$K_P=Q_h/W$, $T_h=K_P T_c/(K_P-1)$, $K/K_C$",
    "method": "analytic",
-   "answer": "$K_P=\\mathbf{4.0}$, $Q_c=\\mathbf{6.0\\ kW}$, $T_{h,\\max}=\\mathbf{357\\ K}\\approx84\\,^\\circ\\mathrm{C}$, fraction = 0.52",
+   "answer": "$K_P=\\mathbf{4.0}$, $Q_c=\\mathbf{6.0\\ kW}$, $T_{h,\\max}=\\mathbf{357\\ K}\\approx84\\,{}^\\circ\\mathrm{C}$, fraction = 0.52",
    "source": "allSlides_noter_05_varmepumper_html.txt (§8, Opgave 1)",
    "topic": "heat-pumps",
    "sourceRef": "allSlides_noter_05_varmepumper_html.txt (§8, Opgave 1)",

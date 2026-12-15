@@ -312,7 +312,7 @@ This constraint means the deviations are **not** independent: at most \(N-1\) of
 $$\sigma^{2} = \frac{1}{N-1}\sum_{i=1}^{N}\left(x_i-\bar x\right)^{2},$$
 and the standard deviation is its square root.
 
-3. **Why the mean is the best estimate.** Minimise the sum of squared deviations \(S(a) = \sum_i (x_i - a)^2\) with respect to the candidate value \(a$:
+3. **Why the mean is the best estimate.** Minimise the sum of squared deviations \(S(a) = \sum_i (x_i - a)^2\) with respect to the candidate value \(a\):
 $$\frac{dS}{da} = -2\sum_{i=1}^{N}(x_i - a) = 0 \;\Longrightarrow\; \sum_i x_i = Na \;\Longrightarrow\; a = \frac{1}{N}\sum_i x_i = \bar x .$$
 Second derivative \(d^2S/da^2 = 2N > 0\), so this is a minimum. Note that minimising the *sum of absolute* deviations would give the median instead — a more robust estimator, but not the course's choice.
 

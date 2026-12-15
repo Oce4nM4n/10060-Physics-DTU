@@ -1,5 +1,5 @@
 {
-  "pagesChecked": 76,
+  "pagesChecked": 77,
   "calculatorsTotal": 105,
   "pagesWithErrors": 0,
   "pages": [
@@ -19,6 +19,13 @@
     },
     {
       "file": "project/web/exercises/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/hard-questions/index.html",
       "errors": [],
       "calculators": 0,
       "failedCalculators": [],

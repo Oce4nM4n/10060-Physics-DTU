@@ -244,7 +244,7 @@ $$\omega(y) \propto \sqrt{y} \quad\text{for a body driven by a hanging mass} \qq
 
 **Governing equations.**
 
-$$\Omega = \frac{\tau}{L} = \frac{F_g\, r}{I\,\omega} \qquad \text{[DERIVED FORMULA UNDER ASSUMPTIONS: steady slow precession, large } \omega \text{, } \tau \perp L]}$$
+$$\Omega = \frac{\tau}{L} = \frac{F_g\, r}{I\,\omega} \qquad \text{[DERIVED FORMULA UNDER ASSUMPTIONS: steady slow precession, large } \omega \text{, } \tau \perp L\text{]}$$
 
 $$\frac{d\mathbf{L}}{dt} = \boldsymbol{\tau}_{\mathrm{ext}} \qquad \text{[FUNDAMENTAL LAW: the governing equation of precession — } \tau \text{ turns } \mathbf{L}\text{ rather than changing it]}$$
 

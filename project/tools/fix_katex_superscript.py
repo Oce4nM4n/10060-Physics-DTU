@@ -17,6 +17,9 @@ thin space still in front of it.  The rendered result is identical to
 WHAT IT TOUCHES
 ---------------
   * ``project/docs/hard-questions/*.json`` — the question set.
+  * ``project/docs/topics/*.md`` — the topic briefs, which are the source the
+    exercise index is built from, so a defect here reaches
+    ``project/docs/exercise-data.json``.
   * the hand-built pages under ``project/web``.
 
 The generated pages (``project/web/hard-questions/index.html`` and
@@ -42,6 +45,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HQ = ROOT / "project" / "docs" / "hard-questions"
+BRIEFS = ROOT / "project" / "docs" / "topics"
 WEB = ROOT / "project" / "web"
 
 # A spacing command (thin space, negative thin space, thick space, medium
@@ -86,6 +90,19 @@ def main() -> int:
                 tmp = path.with_suffix(path.suffix + ".tmp")
                 tmp.write_text(text, encoding="utf-8")
                 os.replace(tmp, path)
+
+    for path in sorted(BRIEFS.glob("*.md")):
+        raw = path.read_text(encoding="utf-8")
+        fixed, n = fix_text(raw)
+        if not n:
+            continue
+        total += n
+        print("%-34s %d superscript(s) repaired"
+              % (path.relative_to(ROOT), n))
+        if not args.check:
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_text(fixed, encoding="utf-8")
+            os.replace(tmp, path)
 
     for path in html_targets():
         raw = path.read_text(encoding="utf-8")

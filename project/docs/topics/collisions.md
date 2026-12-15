@@ -83,7 +83,7 @@ $$K = \frac{p^2}{2m} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — valid f
 $$\sum \vec F = \frac{\mathrm d\vec p}{\mathrm dt} \qquad \text{(FUNDAMENTAL LAW — Newton's second law in momentum form)}$$
 $$\vec J = \int_{t_1}^{t_2}\vec F(t)\,\mathrm dt = \Delta\vec p = \vec p_2 - \vec p_1 \qquad \text{(FUNDAMENTAL LAW — impulse–momentum theorem)}$$
 $$\vec F_{\text{av}}\,\Delta t = \Delta\vec p \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — the average force is defined as } \vec F_{\text{av}} = \frac{1}{\Delta t}\int\vec F\,\mathrm dt \text{)}$$
-$$\Delta\vec p = \int_{x_1}^{x_2}\vec F(x)\,\mathrm dx = \Delta K \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — work–energy theorem, used to contrast } \Delta\vec p \text{ with } \Delta K)}$$
+$$\Delta\vec p = \int_{x_1}^{x_2}\vec F(x)\,\mathrm dx = \Delta K \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — work–energy theorem, used to contrast } \Delta\vec p \text{ with } \Delta K\text{)}$$
 
 **Definitions.**
 
