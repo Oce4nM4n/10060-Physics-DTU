@@ -192,6 +192,12 @@ def main() -> int:
     ap.add_argument("--slugs-only", action="store_true",
                     help="print the topics that have at least one confirmed "
                          "finding, one per line, and write nothing")
+    ap.add_argument("--accumulate", action="store_true",
+                    help="keep the findings of an earlier run in "
+                         "findings.json and _summary.md, so the two artefacts "
+                         "describe every run of the pipeline and not only the "
+                         "last one.  A topic that this run also critiqued "
+                         "replaces its earlier entry.")
     args = ap.parse_args()
 
     run_dir = Path(args.run_dir).expanduser().resolve()
@@ -274,6 +280,31 @@ def main() -> int:
         return 0
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # An earlier run's confirmed findings, when the caller asks for them to
+    # be kept.  The pipeline critiques a few topics at a time, so by the end
+    # there have been several runs, and the two artefacts are more useful
+    # when they describe all of them rather than only the last one.
+    earlier: dict[str, list[dict]] = {}
+    earlier_runs: list[str] = []
+    prev_path = OUT_DIR / "findings.json"
+    if args.accumulate and prev_path.exists():
+        try:
+            prev = json.loads(prev_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            prev = {}
+        for f in (prev.get("findings") or []):
+            if isinstance(f, dict) and f.get("slug"):
+                earlier.setdefault(f["slug"], []).append(f)
+        earlier_runs = [str(r) for r in (prev.get("runs") or [])]
+        if prev.get("runDir"):
+            earlier_runs.append(str(prev["runDir"]))
+
+    merged: dict[str, list[dict]] = dict(earlier)
+    merged.update(all_findings)
+    all_findings = merged
+    total = sum(len(v) for v in all_findings.values())
+
     written = 0
     for slug in sorted(all_findings):
         text = render_brief(slug, all_findings[slug], critiques.get(slug))
@@ -282,8 +313,15 @@ def main() -> int:
         print("wrote %s  (%d finding(s))"
               % ((OUT_DIR / (slug + ".md")).relative_to(ROOT), len(all_findings[slug])))
 
+    runs = earlier_runs + [str(run_dir)]
+    # The same run directory can appear twice - once as the old "runDir" key
+    # and once as the current run - so the list is de-duplicated, keeping
+    # the order.
+    seen: set[str] = set()
+    runs = [r for r in runs if not (r in seen or seen.add(r))]
     payload = {
         "runDir": str(run_dir),
+        "runs": runs,
         "topicsCritiqued": sorted(critiques),
         "totalConfirmed": total,
         "bySlug": {k: len(v) for k, v in sorted(all_findings.items())},
@@ -294,10 +332,13 @@ def main() -> int:
     print("wrote %s" % (OUT_DIR / "findings.json").relative_to(ROOT))
 
     lines = ["# Hard-questions critique — run summary", "",
-             "*Run directory:* `%s`" % run_dir, "",
-             "*Topics critiqued:* %d" % len(critiques), "",
-             "*Confirmed findings:* %d" % total, "",
-             "| Topic | Confirmed findings |", "|---|---|"]
+             "*Run directories:*"]
+    for r in runs:
+        lines.append("  * `%s`" % r)
+    lines += ["",
+              "*Topics critiqued in this run:* %d" % len(critiques), "",
+              "*Confirmed findings (all runs):* %d" % total, "",
+              "| Topic | Confirmed findings |", "|---|---|"]
     for slug in sorted(all_findings):
         lines.append("| `%s` | %d |" % (slug, len(all_findings[slug])))
     lines.append("")

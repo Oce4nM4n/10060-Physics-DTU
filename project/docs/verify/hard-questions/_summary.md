@@ -1,10 +1,11 @@
 # Hard-questions critique — run summary
 
-*Run directory:* `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_ec786c1f-5be`
+*Run directories:*
+  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_ec786c1f-5be`
 
-*Topics critiqued:* 4
+*Topics critiqued in this run:* 4
 
-*Confirmed findings:* 8
+*Confirmed findings (all runs):* 8
 
 | Topic | Confirmed findings |
 |---|---|

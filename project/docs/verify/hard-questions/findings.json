@@ -1,5 +1,8 @@
 {
   "runDir": "/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_ec786c1f-5be",
+  "runs": [
+    "/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_ec786c1f-5be"
+  ],
   "topicsCritiqued": [
     "equations-of-motion",
     "forces",
