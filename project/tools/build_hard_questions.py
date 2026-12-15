@@ -405,7 +405,30 @@ def slug_anchor(slug: str) -> str:
     return "topic-" + slug
 
 
-def card_html(slug: str, q: dict, index: int) -> str:
+def search_haystack(slug: str, q: dict, topic_title: str = "") -> str:
+    """What the page's search box matches a question against.
+
+    The field is labelled "Search problems, concepts and answers", so all
+    three have to be in here; the topic's own name has to be too.  A student
+    who types "induction" is looking for the electromagnetic-induction
+    questions, and those questions talk about emf, Faraday's law and Lenz's
+    law without ever using the word "induction" - so without the topic name
+    the search returns nothing at all.  The slug is added with and without
+    its hyphens, because a student may type either.
+    """
+    concepts = q.get("concepts") or []
+    return " ".join([
+        str(q.get("title") or ""),
+        " ".join(str(c) for c in concepts),
+        md_to_text(str(q.get("problem") or "")),
+        md_to_text(str(q.get("answer") or "")),
+        topic_title,
+        slug,
+        slug.replace("-", " "),
+    ]).lower()
+
+
+def card_html(slug: str, q: dict, index: int, topic_title: str = "") -> str:
     qid = str(q.get("id") or ("%s/HQ-%d" % (slug, index)))
     anchor = qid.replace("/", "-").lower()
     concepts = q.get("concepts") or []
@@ -415,8 +438,7 @@ def card_html(slug: str, q: dict, index: int) -> str:
     if exam:
         exam_html = ('<p class="hq-exam"><strong>Exam link.</strong> %s</p>'
                      % _md_inline(str(exam)))
-    search = " ".join([str(q.get("title") or ""), " ".join(str(c) for c in concepts),
-                       md_to_text(str(q.get("problem") or ""))]).lower()
+    search = search_haystack(slug, q, topic_title)
 
     return """
       <article class="hq-card" id="{anchor}" data-topic="{slug}" data-search="{search}">
@@ -565,7 +587,7 @@ def build_page(topics: dict) -> str:
     sections = []
     for s in order:
         t = topics[s]
-        cards = "".join(card_html(s, q, i + 1)
+        cards = "".join(card_html(s, q, i + 1, t["title"])
                         for i, q in enumerate(t["questions"]))
         sections.append("""
       <section class="hq-section" id="{anchor}" data-topic="{slug}">
@@ -881,6 +903,34 @@ def build_readme(topics: dict) -> str:
     return "\n".join(out)
 
 
+_CARD_RE = re.compile(
+    r'<article class="hq-card" id="([^"]*)" data-topic="([^"]*)" '
+    r'data-search="([^"]*)">')
+
+
+def check_search(page: str) -> list[str]:
+    """Every card must be findable by searching its own topic name.
+
+    This is checked on the RENDERED page, not on the function that builds
+    the haystack, so it is an independent guard: if someone later edits the
+    haystack and drops the topic name, this still fails.  The card's topic
+    has to be searchable both as the slug and with the hyphens turned into
+    spaces, because a student may type either.
+    """
+    problems = []
+    cards = _CARD_RE.findall(page)
+    for anchor, slug, raw in cards:
+        hay = html.unescape(raw).lower()
+        if slug.lower() not in hay:
+            problems.append("%s: the search text does not contain the topic "
+                            "name %r, so searching for the topic finds "
+                            "nothing" % (anchor, slug))
+        elif slug.lower().replace("-", " ") not in hay:
+            problems.append("%s: the search text does not contain %r"
+                            % (anchor, slug.lower().replace("-", " ")))
+    return problems
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true",
@@ -914,6 +964,15 @@ def main() -> int:
         return 1
 
     if args.check:
+        # The page is rendered in memory (nothing is written) so that the
+        # search check can look at what the student will actually get.
+        page_problems = check_search(build_page(topics))
+        if page_problems:
+            print("PAGE PROBLEMS (%d):" % len(page_problems))
+            for p in page_problems:
+                print("  -", p)
+            return 1
+        print("search check: every card is findable by its topic name")
         return 0
 
     page = build_page(topics)
