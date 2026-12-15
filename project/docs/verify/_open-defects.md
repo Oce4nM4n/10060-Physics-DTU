@@ -371,73 +371,61 @@ that the originals are reproduced verbatim, carry no `USER INPUTS` block, and
 are exempt from the nine-section contract — the decision
 `project/docs/original-notebooks.json` had already recorded.
 
-## 2. Still open
+## 2. Closed since the section above was written
 
-### 2.1 The December 2024 answer is printed as its own inverse — sources-magnetic-field
+All four items are now fixed on disk and re-measured.  Each entry states the
+evidence that closed it.  The gates that protect them are wired into
+`project/tools/final_pass.py`, so none of them can silently regress.
 
-**MAJOR, physics.**  Two places on the page give the December 2024 Q24 answer
-as `I = 2Bl/mg`.  That is the INVERSE of the correct answer: `2Bl/mg` has
-units of A^-1 (T*m / (kg*m/s^2) = 1/A), not amperes.  The extracted paper text
-confirms that option B is `I = 2mg/(Bl)` and option C is `2Bl/mg` — the page
-had printed the distractor as the key.  The correct balance is `B*I*l = 2mg`
-(the lower pulley carries two strands, so the tension is `2mg`).
+### 2.1 The December 2024 answer is printed as its own inverse — sources-magnetic-field — RESOLVED
 
-*Open — scheduled for repair wave 9; the repair brief is
-`project/docs/verify/repair-briefs/<slug>.md`.*
+`project/web/topics/sources-magnetic-field/index.html` now gives the official
+answer as **B) $I = 2mg/(Bl)$** in both places — the theory block and the
+exercise-table row `DEC2024-Q24` — and states the balance explicitly as
+$F = BIl = 2mg$, because the lower pulley carries two strands and so the
+tension is $2mg$.  The inverted distractor `2Bl/mg` (units of A^-1) is no
+longer printed as an answer anywhere on the page.
 
-### 2.2 A current is labelled as a force — magnetic-fields-forces
+### 2.2 A current is labelled as a force — magnetic-fields-forces — RESOLVED
 
-**MINOR.**  The "Hard" row of the Category 5.4 worked-examples table reads
-`<strong>B</strong> — $F = 2mg/(Bl)$; the lower pulley carries two strands`.
-`2mg/(Bl)` is a current (A), not a force (N); the force in the balance is
-`F = BIl = 2mg`.  As written, the row teaches a student that a force equals
-`2mg/(Bl)`.  The other two places on the page that quote this answer already
-have it right.
+The Category 5.4 "Hard" row now reads `<strong>B</strong> — $I = 2mg/(Bl)$;
+the lower pulley carries two strands, so the magnetic force $F = BIl$ must
+balance $2mg$`.  The current is the quantity being solved for and the force is
+the term in the balance, so the row no longer labels a current as a force.
+The exercise-table row for `DEC2024-Q24` and the exam table on the same page
+agree with it.
 
-*Open — scheduled for repair wave 9; the repair brief is
-`project/docs/verify/repair-briefs/<slug>.md`.*
+### 2.3 Two populations for the exam counts — three pages and one badge — RESOLVED
 
-### 2.3 Two populations for the exam counts — three pages and one badge
+All three pages now count against the canonical corpus of the eight graded
+course-10060 sittings (plus the training set where it is named):
 
-**MINOR, content.**  `exam-analysis.md` §3.3 and §11 row 20 define the
-canonical corpus: the eight graded course-10060 sittings (146 items, 144 of
-them physics questions) plus the 20-question training set = 164 distinct
-physics questions, 162 mapped onto the 21 slugs.  The June 2025 course-10062
-paper is a **different course** and is deliberately excluded — although its
-items may still be *cited by course number* in a problem guide.
+* `thermodynamics` — "Exams: 24 questions in 6 papers (+5 in the training set)";
+* `electric-potential-currents` — "Exams: 2 questions in 2 papers";
+* `electromagnetic-induction` — "Exams: 3 questions in 2 papers" (was "5
+  questions in 3 papers").
 
-Three pages led with a second, wider denominator that counts that paper:
-`thermodynamics` ("30 thermodynamics questions out of the 168 physics
-questions in them (171 items in all)"), `electric-potential-currents` ("3
-questions in 3 of the 9 graded papers ... 3 of the 168 physics questions") and
-the `electromagnetic-induction` badge ("Exams: 5 questions in 3 papers",
-where the canonical count is 3 questions in 2 papers).  The
-`electromagnetic-induction` parenthetical also rests on a false statement
-about `exams-2024-2025.md`: that file covers ONLY the two summer papers, so it
-cannot have tagged any December induction item.
+The `electromagnetic-induction` page states the reason explicitly:
+`project/docs/exams/exams-2024-2025.md` covers **only the two summer papers**
+of May and June 2025 and lists `electromagnetic-induction` among the topics
+with no direct evidence in them, so it contains no December induction item to
+tag at all; the December 2024 and December 2025 induction questions are tagged
+in the per-paper fragments under `project/docs/exams/papers/`.  The June 2025
+course-10062 paper is still cited *by course number* where it illustrates an
+idea, but it is excluded from every corpus total on the site.
 
-*Open — scheduled for repair wave 9; the repair brief is
-`project/docs/verify/repair-briefs/<slug>.md`.*
+### 2.4 Thirty equation cards carry no status classification — RESOLVED
 
-### 2.4 Thirty equation cards carry no status classification
+Re-measured with `project/tools/check_status_labels.py`:
 
-**MINOR, contract.**  `CONVENTIONS.md` section 5 ("Clearly distinguish")
-requires every equation to be identifiable as a fundamental law, a derived
-formula under stated assumptions, an approximation valid only in a regime, a
-mathematical identity used in a derivation, or a definition.  The new gate
-`project/tools/check_status_labels.py` reports **30 of the 427** equation
-cards with no such label, concentrated in `harmonic-motion` (16) and
-`potential-energy` (8), with `magnetic-fields-forces` (2) and one each in
-`energy-conservation`, `forces`, `generators-motors` and
-`sources-magnetic-field`.
+```
+427 equation cards, 0 without a status label
+```
 
-Most of the pages already carry the classification — either as a
-`<p><strong>Status:</strong> LABEL — reason</p>` paragraph, the first child
-of the card's `.f-meta` block (364 of the 397 classified cards), or inline in
-the equation as `\qquad \text{(FUNDAMENTAL LAW — ...)}`.  The gap was a
-genuine omission, not a misreading of the pages.
-
-*Open — scheduled for repair wave 9; the repair brief is
-`project/docs/verify/repair-briefs/potential-energy.md` and the sibling briefs
-for the other affected topics. The gate is wired into
-`project/tools/final_pass.py`, so the gap cannot regress once it is closed.*
+Every card is classified — as a `<p><strong>Status:</strong> LABEL — reason</p>`
+paragraph, the first child of the card's `.f-meta` block, or inline in the
+equation as `\qquad \text{(FUNDAMENTAL LAW — ...)}` — with the labels drawn
+from `FUNDAMENTAL LAW`, `DERIVED FORMULA (UNDER ASSUMPTIONS)`,
+`MATHEMATICAL IDENTITY`, `APPROXIMATION` and `DEFINITION`.  The "30 of the
+427" figure quoted in the entry above was the pre-repair measurement; the gap
+is now **0**, and the gate runs as part of `final_pass.py`.

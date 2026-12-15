@@ -2,6 +2,18 @@
   "tool": "project/tools/runtime_check.js",
   "page": "project/web/_qa/runtime_audit.html",
   "method": "every topic page is loaded in a same-origin iframe, its calculators are solved on their defaults and on an out-of-range input, its simulation controls are perturbed, its canvases are sampled for painted pixels, its KaTeX is counted and its exercise ids are counted",
+  "run": {
+    "date": "2026-12-15",
+    "served": "project/tools/serve.py on http://127.0.0.1:8791 (the port is arbitrary; the audit only needs the site to be same-origin with the checker)",
+    "driver": "the checker was driven from the browser automation channel; because that channel suspends the page when it is not being driven, the 21 pages were audited in five consecutive chunks (4 + 5 + 5 + 4 + 3) inside one awaited evaluation each, so every page really did receive animation frames",
+    "chunkResults": [
+      { "slugs": "0..3", "pages": 4, "clean": 4, "problems": 0 },
+      { "slugs": "4..8", "pages": 5, "clean": 5, "problems": 0 },
+      { "slugs": "9..13", "pages": 5, "clean": 5, "problems": 0 },
+      { "slugs": "14..17", "pages": 4, "clean": 4, "problems": 0 },
+      { "slugs": "18..20", "pages": 3, "clean": 3, "problems": 0 }
+    ]
+  },
   "pages": 21,
   "clean": 21,
   "problems": 0,

@@ -68,6 +68,7 @@
       <li><a href="#graph">Topic connections</a></li>
       <li><a href="knowledge-graph.html">Knowledge graph</a></li>
       <li><a href="#exams">Exam preparation</a></li>
+      <li><a href="hard-questions/index.html">Hard questions</a></li>
       <li><a href="tools/index.html">Tools & utilities</a></li>
       <li><a href="#method">How to use this</a></li>
     </ul>
@@ -140,6 +141,7 @@
         </div>
         <div class="pill-row" style="margin-top:1rem">
           <a class="btn btn-primary" href="exercises/index.html">Exercise index</a>
+          <a class="btn" href="hard-questions/index.html">Hard questions</a>
           <a class="btn" href="tools/index.html">Tools & utilities</a>
         </div>
         <p class="small muted">
@@ -401,7 +403,8 @@
     ["Calculators", st.calculators || 0],
     ["Simulations", st.simulations || 0],
     ["Notebooks", st.notebooks || 0],
-    ["Formula blocks", st.formulas || 0]
+    ["Formula blocks", st.formulas || 0],
+    ["Hard questions", st.hardQuestions || 0]
   ];
   $("#stats").innerHTML = stats.map(([l, n]) =>
     '<div class="stat"><div class="stat-n">' + n + '</div><div class="stat-l">' + l + '</div></div>'

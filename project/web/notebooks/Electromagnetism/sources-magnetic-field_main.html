@@ -7992,7 +7992,7 @@ opposite charge there.</p>
 <span class="c1"># ---------------------------------------------------------------------------</span>
 <span class="n">MU0</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">1e-7</span>      <span class="c1"># vacuum permeability          [T m / A]</span>
 <span class="n">E_CHARGE</span> <span class="o">=</span> <span class="mf">1.602e-19</span>         <span class="c1"># elementary charge             [C]</span>
-<span class="n">MU0_SYMBOLIC</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">1e7</span>   <span class="c1"># mu0 for the symbolic work      [T m / A]</span>
+<span class="n">MU0_SYMBOLIC</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">1e-7</span>   <span class="c1"># mu0 for the symbolic work      [T m / A]</span>
 
 <span class="c1"># ---------------------------------------------------------------------------</span>
 <span class="c1"># Small formatting / reporting helpers</span>
@@ -8866,7 +8866,7 @@ work of the external agent, W = 2 mu B      = 1.97e-09 J  official 1.97e-09 J
                           <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">integrate</span><span class="p">(</span><span class="n">loop_integrand</span><span class="p">,</span> <span class="p">(</span><span class="n">phi_sym</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span><span class="p">)))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"B(loop, axis) ="</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">B_loop_sym</span><span class="p">))</span>
 <span class="n">dipole_coefficient</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="n">B_loop_sym</span> <span class="o">*</span> <span class="n">y_sym</span><span class="o">**</span><span class="mi">3</span><span class="p">,</span> <span class="n">y_sym</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">oo</span><span class="p">))</span>
-<span class="n">expected_coefficient</span> <span class="o">=</span> <span class="n">MU0_SYMBOLIC</span> <span class="o">*</span> <span class="n">current_sym</span> <span class="o">*</span> <span class="n">R_sym</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="n">expected_coefficient</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">1e-7</span> <span class="o">*</span> <span class="n">current_sym</span> <span class="o">*</span> <span class="n">R_sym</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">2</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"far-field coefficient (lim y-&gt;inf of B y^3) ="</span><span class="p">,</span> <span class="n">dipole_coefficient</span><span class="p">,</span>
       <span class="s2">"  equals mu0 I R^2 / 2?"</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">dipole_coefficient</span> <span class="o">-</span> <span class="n">expected_coefficient</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
@@ -8882,8 +8882,8 @@ work of the external agent, W = 2 mu B      = 1.97e-09 J  official 1.97e-09 J
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>d/dx[x/(r sqrt(x^2+r^2))] - r/(x^2+r^2)^{3/2} = 0 (must be 0)
-B(wire) = 5.0e-8*I*L/(r*sqrt(L**2 + r**2))
-limit L -&gt; infinity : I/(20000000*r) (expected mu0 I /(2 pi r))
+B(wire) = 2.0e-7*I*L/(r*sqrt(L**2 + r**2))
+limit L -&gt; infinity : I/(5000000*r) (expected mu0 I /(2 pi r))
 </pre>
 </div>
 </div>
@@ -8891,8 +8891,8 @@ limit L -&gt; infinity : I/(20000000*r) (expected mu0 I /(2 pi r))
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>numeric integral at r = 0.02 m, L = 1 m : 99.98000599800069  symbolic: 99.98000599800069
-B(loop, axis) = 5.0e-8*pi*I*R**2/(R**2 + y**2)**(3/2)
-far-field coefficient (lim y-&gt;inf of B y^3) = pi*I*R**2/20000000   equals mu0 I R^2 / 2? True
+B(loop, axis) = 2.0e-7*pi*I*R**2/(R**2 + y**2)**(3/2)
+far-field coefficient (lim y-&gt;inf of B y^3) = pi*I*R**2/5000000   equals mu0 I R^2 / 2? True
 </pre>
 </div>
 </div>
@@ -9130,7 +9130,7 @@ far-field coefficient (lim y-&gt;inf of B y^3) = pi*I*R**2/20000000   equals mu0
        <span class="n">fmt</span><span class="p">(</span><span class="n">n_silicon</span><span class="p">,</span> <span class="s2">"1/m^3"</span><span class="p">))</span>
 
 <span class="c1"># 19. the symbolic derivation agrees with the analytic formula</span>
-<span class="n">symbolic_matches</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">B_wire_sym</span> <span class="o">-</span> <span class="n">MU0_SYMBOLIC</span> <span class="o">*</span> <span class="n">current_sym</span> <span class="o">*</span> <span class="n">L_sym</span>
+<span class="n">symbolic_matches</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">B_wire_sym</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">1e-7</span> <span class="o">*</span> <span class="n">current_sym</span> <span class="o">*</span> <span class="n">L_sym</span>
                                 <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">r_sym</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">L_sym</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">r_sym</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span> <span class="o">==</span> <span class="mi">0</span>
 <span class="n">record</span><span class="p">(</span><span class="s2">"sympy long-wire result = mu0 I L /(2 pi r sqrt(L^2+r^2))"</span><span class="p">,</span>
        <span class="nb">bool</span><span class="p">(</span><span class="n">symbolic_matches</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">B_wire_sym</span><span class="p">))</span>
@@ -9174,7 +9174,7 @@ far-field coefficient (lim y-&gt;inf of B y^3) = pi*I*R**2/20000000   equals mu0
 [PASS] WPS 2026-11-18 Ex. 28.45(c): I = 582 A in the solenoid  (582 A)
 [PASS] WPS 2026-11-11 Ex. 27.46: n = 3.7e+28 electrons per m^3  (3.71e+28 1/m^3)
 [PASS] NOTE10-EXD: doped silicon has holes, n = 2.5e+21 m^-3, v_d = 1.0 m/s  (2.5e+21 1/m^3)
-[PASS] sympy long-wire result = mu0 I L /(2 pi r sqrt(L^2+r^2))  (5.0e-8*I*L/(r*sqrt(L**2 + r**2)))
+[PASS] sympy long-wire result = mu0 I L /(2 pi r sqrt(L^2+r^2))  (2.0e-7*I*L/(r*sqrt(L**2 + r**2)))
 [PASS] the ODE conserves the energy I w^2 /2 - mu B cos(theta)  (spread 4.36e-20 J)
 [PASS] the smallest push that flips the loop carries exactly 2 mu B  (1.97e-09 J)
 [PASS] the agent's work W = integral mu B sin(theta) dtheta = 2 mu B  (1.97e-09 J)

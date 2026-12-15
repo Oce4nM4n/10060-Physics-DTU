@@ -5577,7 +5577,7 @@
    "concept": "2.5",
    "equations": "$F = NIB\\ell$",
    "method": "Vary the length of wire inside the gap",
-   "answer": "Bending the bottom so that more of the wire sits inside the gap increases the lifting force, because only the in-gap length counts",
+   "answer": "Bending the bottom so that more of the wire sits inside the gap increases the lifting force, because only the horizontal extent of the wire inside the gap (the component of $L_{AB}$ perpendicular to $B$) contributes - the extra wire length itself does not.",
    "source": "…dex9…_html.txt (no printed solution)",
    "topic": "magnetic-fields-forces",
    "sourceRef": "…dex9…_html.txt (no printed solution)",

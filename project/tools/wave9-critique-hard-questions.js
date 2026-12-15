@@ -1,0 +1,421 @@
+export const meta = {
+  name: 'physics-hard-questions-critique',
+  description: 'Independent critique of the hard-questions set: one critic per topic plus a global and a completeness critic, then adversarial verification of every finding',
+  phases: [
+    { title: 'Critique', detail: 'one independent critic per topic, three topics at a time' },
+    { title: 'Verify', detail: 'adversarial verification: try to refute every finding' },
+  ],
+}
+
+const ROOT = '/Users/ayushman/02-Resources/Physics'
+const DOCS = `${ROOT}/project/docs`
+const HQ = `${DOCS}/hard-questions`
+
+const TOPICS = [
+  ['kinematics-1d', 'Kinematics in One Dimension'],
+  ['kinematics-2d', 'Kinematics in Two Dimensions'],
+  ['forces', "Forces and Newton's Laws"],
+  ['equations-of-motion', 'Equations of Motion and Numerical Simulation'],
+  ['work-and-energy', 'Work, Energy and Power'],
+  ['potential-energy', 'Potential Energy and Conservative Forces'],
+  ['energy-conservation', 'Energy Conservation'],
+  ['collisions', 'Collisions and Momentum'],
+  ['rotation', 'Rotation, Torque and Angular Momentum'],
+  ['harmonic-motion', 'Harmonic Motion and Oscillations'],
+  ['gravitation', 'Gravitation'],
+  ['thermodynamics', 'Thermodynamics'],
+  ['heat-pumps', 'Heat Pumps and Refrigerators'],
+  ['sustainability-flywheels', 'Sustainability and Flywheel Energy Storage'],
+  ['electric-charges-fields', 'Electric Charges and Fields'],
+  ['electric-potential-currents', 'Electric Potential and Currents'],
+  ['magnetic-fields-forces', 'Magnetic Fields and Forces'],
+  ['sources-magnetic-field', 'Sources of Magnetic Fields'],
+  ['electromagnetic-induction', 'Electromagnetic Induction'],
+  ['generators-motors', 'Generators and Electric Motors'],
+  ['uncertainties', 'Uncertainties and Experimental Method'],
+]
+
+// How many agents may run at the same time.  The upstream provider that
+// serves this workflow has repeatedly died when more than three ran
+// concurrently, so the batches are deliberately small.
+const BATCH = 3
+
+const FINDING = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['severity', 'category', 'questionId', 'location', 'problem', 'fix'],
+  properties: {
+    severity: { type: 'string', enum: ['MAJOR', 'MINOR', 'NIT'] },
+    category: {
+      type: 'string',
+      enum: ['physics', 'arithmetic', 'hardness', 'originality', 'exam-link',
+             'consistency', 'rendering', 'scope', 'format'],
+    },
+    questionId: { type: 'string', description: 'e.g. forces/HQ-2, or "all" for a file-wide defect' },
+    location: { type: 'string', description: 'the JSON field, or the quoted phrase, the defect is in' },
+    problem: { type: 'string' },
+    fix: { type: 'string' },
+  },
+}
+
+const CRITIQUE_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['slug', 'questionsChecked', 'hardestTitle', 'findings', 'verdict', 'notes'],
+  properties: {
+    slug: { type: 'string' },
+    questionsChecked: { type: 'number' },
+    hardestTitle: { type: 'string' },
+    findings: { type: 'array', items: FINDING },
+    verdict: { type: 'string', enum: ['PASS', 'PASS_WITH_MINOR', 'FAIL'] },
+    notes: { type: 'string' },
+  },
+}
+
+const VERDICT_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['slug', 'findingIndex', 'refuted', 'reason'],
+  properties: {
+    slug: { type: 'string' },
+    findingIndex: { type: 'number' },
+    refuted: { type: 'boolean' },
+    reason: { type: 'string' },
+  },
+}
+
+const GLOBAL_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['scope', 'topicsWithFile', 'totalQuestions', 'findings', 'verdict', 'notes'],
+  properties: {
+    scope: { type: 'string' },
+    topicsWithFile: { type: 'number' },
+    totalQuestions: { type: 'number' },
+    findings: { type: 'array', items: FINDING },
+    verdict: { type: 'string', enum: ['PASS', 'PASS_WITH_MINOR', 'FAIL'] },
+    notes: { type: 'string' },
+  },
+}
+
+/* ------------------------------------------------------------------ prompts */
+
+const COMMON = `
+THE CONTRACT (read it first, it is the specification):
+  ${DOCS}/HARD-QUESTIONS-BRIEF.md
+THE PHYSICS RULES (non-negotiable):
+  ${DOCS}/CONVENTIONS.md
+
+HARD RULES FOR YOU:
+  * NEVER open a PDF.  Do not call Read on any .pdf file.  The course material is
+    available as text under ${ROOT}/project/extracted/text/*.txt and as
+    transcripts under ${ROOT}/project/extracted/text/opgave-transcripts/*.md.
+  * You are a READ-ONLY reviewer.  Do NOT modify, create or delete any file in
+    ${ROOT}.  Report what is wrong; a separate repair wave will fix it.
+  * You may run Python to check arithmetic:
+        cd ${ROOT} && .venv/bin/python -I -c "..."
+    (numpy, scipy, sympy, matplotlib are installed; do not install anything)
+  * A finding you can PROVE is worth more than praise.  Do not invent findings.
+    If you cannot check something, say so in \`notes\` instead of guessing.
+`
+
+const CRITIQUE_PROMPT = `You are an INDEPENDENT CRITIC of the hard-questions set for
+\${DOCS}/hard-questions/<SLUG>.json  (topic: \${TITLE}).
+
+You did not write these questions.  Your job is to find what is wrong with
+them, not to praise them.  Be adversarial, but be honest: a false finding costs
+more than a missed nit.
+
+READ:
+  1. ${HQ}/<SLUG>.json                     - the set under test
+  2. ${DOCS}/HARD-QUESTIONS-BRIEF.md        - the contract every question must meet
+  3. ${DOCS}/CONVENTIONS.md                - the physics rules
+  4. ${DOCS}/topics/<SLUG>.md              - the topic brief, for the syllabus context
+  5. ${DOCS}/exams/exam-analysis.md and ${DOCS}/exams/papers/*.md - the exam analyses
+  6. ${ROOT}/project/extracted/text/*.txt  - the course sources, as TEXT (never a PDF)
+
+CHECK EVERY QUESTION IN THE FILE against all of these:
+
+A. PHYSICS CORRECTNESS (highest priority).
+   For every question, re-derive the result independently in Python and check
+   the physics itself, not just the arithmetic:
+     * the model chosen is the right one, and the assumptions the solution
+       states are the ones the problem needs;
+     * the sign convention is stated wherever a sign matters, and the signs in
+       the answer are consistent with it;
+     * every number in the solution is correct to at least 3 significant
+       figures, with the units shown;
+     * every quantity used is the course's (g = 9.81 m/s^2 unless the problem
+       says otherwise; k = 8.99e9; e = 1.602e-19; c = 2.998e8; G = 6.67e-11);
+     * the validity conditions of any formula used are stated;
+     * where the algebra has more than one root, the solution shows all the
+       roots and says which one is physical;
+     * the final "answer" field agrees with the last line of the solution.
+   A wrong number or a wrong physics is a MAJOR finding.
+
+B. HARDNESS.  Could a student answer this in under 60 seconds by dropping a
+   value into one formula?  Does it really need a model, a multi-body
+   conservation law, a transient, a regime change, a limit, an uncertainty, or
+   a graph interpretation?  A question that is merely tedious is a MINOR
+   finding; one that is not hard at all is MAJOR (the brief rejects it).
+
+C. ORIGINALITY.  Is any part of this question a transcription of a course
+   exercise, a solution sheet or an exam paper?  Search the extracted text.
+   The brief forbids reproducing the original documents.  A question that
+   copies an exercise statement verbatim is a MAJOR finding; one that merely
+   happens to cover the same idea as a course exercise is NOT a finding.
+
+D. EXAM LINK.  If \`examLink\` is not null, check that the named paper and
+   question really exist in ${DOCS}/exams/ and really test what the question
+   tests, and that the official key agrees with the answer given here.  A wrong
+   or invented exam reference is a MAJOR finding.  An \`examLink\` of null is
+   fine.
+
+E. SELF-CONTAINMENT.  Does the problem statement give every datum a student
+   needs?  Is anything defined only by reference to a figure that is not
+   there?  Is a symbol used without being defined?  A problem that cannot be
+   solved from the page alone is a MAJOR finding.
+
+F. RENDERING.  Check the LaTeX: are all the $...$ and $$...$$ delimiters
+   balanced and paired?  Is there a stray "$"?  Does any expression use a
+   macro the vendored KaTeX does not support?  Is any \\\\left / \\\\right
+   unmatched?  A rendering defect is a MAJOR finding (the student sees the
+   LaTeX source instead of the formula) and a NIT for a style problem.
+
+G. INTERNAL CONSISTENCY.  Does the \`answer\` field carry units?  Does the
+   \`commonTrap\` name a path that the question really punishes, and is the
+   trap real (not a strawman)?  Is \`difficulty\` exactly "hard"?  Does the
+   \`id\` start with "<SLUG>/"?  Does the file have between 2 and 5 questions?
+
+Report a finding only where you can state the defect AND the fix.  Use
+severity MAJOR for anything that makes a student learn the wrong physics or
+makes the page look broken, MINOR for something that weakens the question
+without breaking it, NIT for style.  Put the defect in \`problem\` and the
+concrete repair in \`fix\`; the fix must be specific enough that an editor can
+apply it without re-deriving the physics.
+
+Also record:
+  * questionsChecked - how many questions you actually checked;
+  * hardestTitle - the title of the hardest question in the file;
+  * notes - what you could not check and why, and anything the repair wave
+    must know.
+
+Return the structured payload.  The \`findings\` array may be empty if the set
+is clean.`
+
+const VERIFY_PROMPT = `You are an ADVERSARIAL VERIFIER.  Another agent reviewed the
+hard-questions set for the topic "\${SLUG}" and reported the finding below.
+Your job is to REFUTE it.  Read the relevant file yourself and check.
+
+Finding \${INDEX}:
+  severity : \${SEVERITY}
+  category : \${CATEGORY}
+  question : \${QID}
+  location : \${LOCATION}
+  problem   : \${PROBLEM}
+  fix       : \${FIX}
+
+The file under test: \${HQ}/\${SLUG}.json
+The contract: ${DOCS}/HARD-QUESTIONS-BRIEF.md
+The physics rules: ${DOCS}/CONVENTIONS.md
+
+Decide whether the finding is REAL.  Refute it if:
+  * the quoted text does not actually appear where the finding says it does;
+  * the physics or arithmetic is actually correct and the reviewer misread it;
+  * the "defect" is a matter of taste, or the reviewer is applying a rule the
+    brief does not impose;
+  * the fix would make the question worse or break the JSON schema;
+  * the finding is a duplicate of another finding in the same file.
+Verify any arithmetic yourself in Python:
+    cd ${ROOT} && .venv/bin/python -I -c "..."
+Default to refuted=true if you are uncertain - a false finding costs more than
+a missed nit.  But if the finding is unambiguously real, set refuted=false and
+say exactly what proves it.
+
+Never open a PDF.  Do not modify any file.
+
+Return the structured payload: refuted, and a reason that cites the evidence
+you actually looked at.`
+
+const GLOBAL_PROMPT = `You are the GLOBAL CRITIC of the hard-questions set for the
+DTU 10060 Physics (PG) ecosystem at ${ROOT}.
+
+READ:
+  1. ${DOCS}/HARD-QUESTIONS-BRIEF.md        - the contract
+  2. ${DOCS}/CONVENTIONS.md                - the physics rules
+  3. every file in ${HQ}/*.json            - the sets (${TOPICS.length} topics)
+  4. ${DOCS}/exams/exam-analysis.md        - the canonical exam analysis
+  5. ${DOCS}/CURRICULUM.md                 - the topic list and priorities
+  6. ${ROOT}/project/extracted/text/*.txt  - the course sources, as TEXT (never a PDF)
+
+CHECK THE SET AS A WHOLE, not the individual questions (other critics do those):
+
+  * COVERAGE.  Which of the ${TOPICS.length} topic slugs has a file?  Which does
+    not?  Does every file hold at least 2 and at most 5 questions?  Which
+    topics are thin - the ones the course leans on hardest in the exam
+    analysis (thermodynamics, rotation, collisions, work-and-energy,
+    electric-potential-currents, magnetic-fields-forces) should not be thinner
+    than the rest.  A missing topic file is a MAJOR finding.
+  * THE EXAM-LINK CLAIMS IN AGGREGATE.  Do the \`examLink\` strings across all
+    the files name papers and question numbers that actually exist in
+    ${DOCS}/exams/?  Spot-check at least eight of them against the per-paper
+    fragments in ${DOCS}/exams/papers/.  An exam reference that names a paper
+    or a question number that does not exist is a MAJOR finding.
+  * OVERLAP.  Do two topics ask the *same* question with different numbers?
+    (For instance a projectile problem appearing under both kinematics-2d and
+    work-and-energy.)  Near-duplicates are a MINOR finding.
+  * THE SITE.  Run
+        cd ${ROOT} && .venv/bin/python -I project/tools/build_hard_questions.py --check
+    and report every warning it prints.  Also check that
+    project/web/hard-questions/index.html exists, that its counts agree with
+    the files, and that the page is reachable from project/web/index.html.
+  * THE CLAIMED COUNTS.  Any place in the site (homepage stats, the coverage
+    table, the README) that states a number of questions or topics must match
+    the files.
+
+You are READ-ONLY: do not modify, create or delete any file.  Never open a
+PDF.  Report only what you can prove.
+
+Return the structured payload.`
+
+/* ------------------------------------------------------------------- script */
+
+function parseArgObject(raw) {
+  if (!raw) return {}
+  if (typeof raw === 'object') return raw
+  const s = String(raw).trim()
+  if (s.startsWith('"') && s.endsWith('"')) {
+    try { const p = JSON.parse(s); if (p && typeof p === 'object') return p } catch (e) {}
+  }
+  if (s.startsWith('{')) {
+    try { const p = JSON.parse(s); if (p && typeof p === 'object') return p } catch (e) {}
+  }
+  return {}
+}
+
+function collectStrings(v, out) {
+  if (v == null) return out
+  if (Array.isArray(v)) { v.forEach(x => collectStrings(x, out)); return out }
+  if (typeof v === 'object') {
+    Object.keys(v).forEach(k => {
+      if (k === 'item') { collectStrings(v[k], out); return }
+      if (typeof v[k] === 'string' || typeof v[k] === 'number') out.push(String(v[k]))
+      else collectStrings(v[k], out)
+    })
+    return out
+  }
+  String(v).split(',').forEach(s => { const t = s.trim(); if (t) out.push(t) })
+  return out
+}
+
+const ARGS = parseArgObject(args)
+const WANT = new Set(collectStrings(ARGS.only, []))
+const SKIP = new Set(collectStrings(ARGS.skip, []))
+const RUN_GLOBAL = String(ARGS.skipGlobal || '') !== 'true'
+
+let SELECTED = TOPICS.slice()
+if (WANT.size) SELECTED = SELECTED.filter(t => WANT.has(t[0]))
+if (SKIP.size) SELECTED = SELECTED.filter(t => !SKIP.has(t[0]))
+
+log(`hard-questions critique: ${SELECTED.length} topic(s)`
+    + (RUN_GLOBAL ? ' + global critic' : ' (global skipped)'))
+
+phase('Critique')
+
+const ALL_FINDINGS = []
+
+async function critiqueTopic([slug, title]) {
+  const prompt = CRITIQUE_PROMPT.replace(/<SLUG>/g, slug).replace(/\$\{TITLE\}/g, title)
+  const crit = await agent(prompt, {
+    label: `critique:${slug}`,
+    phase: 'Critique',
+    schema: CRITIQUE_SCHEMA,
+  })
+  if (!crit) return { slug, title, critique: null, verdicts: [], confirmed: [] }
+
+  const findings = Array.isArray(crit.findings) ? crit.findings : []
+  const verdicts = []
+  for (let j = 0; j < findings.length; j += BATCH) {
+    const chunk = findings.slice(j, j + BATCH)
+    const got = await parallel(chunk.map((f, k) => () => agent(
+      VERIFY_PROMPT
+        .replace(/\$\{SLUG\}/g, slug)
+        .replace(/\$\{INDEX\}/g, String(j + k))
+        .replace(/\$\{SEVERITY\}/g, f.severity)
+        .replace(/\$\{CATEGORY\}/g, f.category)
+        .replace(/\$\{QID\}/g, f.questionId)
+        .replace(/\$\{LOCATION\}/g, f.location)
+        .replace(/\$\{PROBLEM\}/g, f.problem)
+        .replace(/\$\{FIX\}/g, f.fix),
+      { label: `verify:${slug}:${j + k}`, phase: 'Verify', schema: VERDICT_SCHEMA },
+    )))
+    verdicts.push(...got.filter(Boolean))
+  }
+
+  const confirmed = []
+  findings.forEach((f, i) => {
+    const v = verdicts.find(v => v.findingIndex === i)
+    if (v && v.refuted === false) confirmed.push({ ...f, verdict: 'CONFIRMED', reason: v.reason })
+  })
+
+  return { slug, title, critique: crit, verdicts, confirmed }
+}
+
+const results = []
+for (let i = 0; i < SELECTED.length; i += BATCH) {
+  const chunk = SELECTED.slice(i, i + BATCH)
+  const got = await parallel(chunk.map(t => () => critiqueTopic(t)))
+  results.push(...got.filter(Boolean))
+  log(`critique+verify: ${Math.min(i + BATCH, SELECTED.length)}/${SELECTED.length} topics`)
+}
+
+let global = null
+if (RUN_GLOBAL) {
+  global = await agent(GLOBAL_PROMPT, {
+    label: 'critique:global',
+    phase: 'Critique',
+    schema: GLOBAL_SCHEMA,
+  })
+}
+
+results.forEach(r => {
+  (r.confirmed || []).forEach(f => ALL_FINDINGS.push({ ...f, slug: r.slug }))
+})
+
+const bySlug = {}
+ALL_FINDINGS.forEach(f => {
+  if (!bySlug[f.slug]) bySlug[f.slug] = []
+  bySlug[f.slug].push(f)
+})
+
+const globalConfirmed = []
+if (global && Array.isArray(global.findings)) {
+  global.findings.forEach(f => globalConfirmed.push({ ...f, slug: 'global' }))
+}
+
+const summary = {
+  topicsCritiqued: results.filter(r => r.critique).length,
+  topicsAttempted: results.length,
+  totalConfirmed: ALL_FINDINGS.length + globalConfirmed.length,
+  bySlug: Object.fromEntries(Object.entries(bySlug).map(([k, v]) => [k, v.length])),
+  globalConfirmed: globalConfirmed.length,
+  globalVerdict: global ? global.verdict : 'SKIPPED',
+  topicsWithNoFile: global ? global.notes : '',
+}
+
+log(`confirmed findings: ${summary.totalConfirmed} (global ${summary.globalConfirmed})`)
+
+return {
+  summary,
+  findings: ALL_FINDINGS.concat(globalConfirmed),
+  globalNotes: global ? global.notes : '',
+  perTopic: results.map(r => ({
+    slug: r.slug,
+    verdict: r.critique ? r.critique.verdict : 'AGENT_FAILED',
+    questionsChecked: r.critique ? r.critique.questionsChecked : 0,
+    hardestTitle: r.critique ? r.critique.hardestTitle : '',
+    confirmed: (r.confirmed || []).length,
+    rejected: (r.verdicts || []).filter(v => v.refuted).length,
+    notes: r.critique ? r.critique.notes : 'the critic agent did not return',
+  })),
+}

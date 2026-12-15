@@ -12,7 +12,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 22,
-      "bytes": 290730,
+      "bytes": 297591,
       "related": [
         "work-and-energy",
         "rotation",
@@ -33,7 +33,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 32,
-      "bytes": 302992,
+      "bytes": 306095,
       "related": [
         "electric-potential-currents",
         "magnetic-fields-forces"
@@ -51,7 +51,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 35,
-      "bytes": 277860,
+      "bytes": 277967,
       "related": [
         "electric-charges-fields",
         "magnetic-fields-forces",
@@ -72,7 +72,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 46,
-      "bytes": 258945,
+      "bytes": 263227,
       "related": [
         "sources-magnetic-field",
         "magnetic-fields-forces",
@@ -93,7 +93,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 36,
-      "bytes": 316154,
+      "bytes": 317445,
       "related": [
         "work-and-energy",
         "potential-energy",
@@ -115,7 +115,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 26,
-      "bytes": 359433,
+      "bytes": 360651,
       "related": [
         "kinematics-1d",
         "forces",
@@ -137,7 +137,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 35,
-      "bytes": 304339,
+      "bytes": 306025,
       "related": [
         "kinematics-1d",
         "kinematics-2d",
@@ -159,7 +159,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 41,
-      "bytes": 293573,
+      "bytes": 294598,
       "related": [
         "electromagnetic-induction",
         "magnetic-fields-forces",
@@ -180,7 +180,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 32,
-      "bytes": 323781,
+      "bytes": 334187,
       "related": [
         "forces",
         "kinematics-2d",
@@ -201,7 +201,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 22,
-      "bytes": 282537,
+      "bytes": 285899,
       "related": [
         "equations-of-motion",
         "rotation",
@@ -222,7 +222,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 29,
-      "bytes": 267456,
+      "bytes": 269179,
       "related": [
         "thermodynamics",
         "sustainability-flywheels",
@@ -243,7 +243,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 25,
-      "bytes": 297772,
+      "bytes": 299452,
       "related": [
         "kinematics-2d",
         "uncertainties",
@@ -263,7 +263,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 28,
-      "bytes": 280809,
+      "bytes": 282016,
       "related": [
         "kinematics-1d",
         "forces",
@@ -286,7 +286,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 31,
-      "bytes": 279536,
+      "bytes": 281930,
       "related": [
         "electric-charges-fields",
         "sources-magnetic-field",
@@ -307,7 +307,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 25,
-      "bytes": 286444,
+      "bytes": 289024,
       "related": [
         "work-and-energy",
         "energy-conservation",
@@ -329,7 +329,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 38,
-      "bytes": 294123,
+      "bytes": 295465,
       "related": [
         "collisions",
         "work-and-energy",
@@ -351,7 +351,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 29,
-      "bytes": 326211,
+      "bytes": 326990,
       "related": [
         "magnetic-fields-forces",
         "electric-potential-currents",
@@ -372,7 +372,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 21,
-      "bytes": 231430,
+      "bytes": 233101,
       "related": [
         "work-and-energy",
         "rotation",
@@ -396,7 +396,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 61,
-      "bytes": 355419,
+      "bytes": 356896,
       "related": [
         "work-and-energy",
         "equations-of-motion",
@@ -420,7 +420,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 28,
-      "bytes": 286225,
+      "bytes": 286419,
       "related": [
         "equations-of-motion",
         "forces",
@@ -440,7 +440,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 23,
-      "bytes": 273862,
+      "bytes": 275936,
       "related": [
         "forces",
         "potential-energy",
@@ -1000,6 +1000,7 @@ window.ECOSYSTEM = {
     "notebooks": 48,
     "calculators": 105,
     "simulations": 63,
-    "formulas": 665
+    "formulas": 665,
+    "hardQuestions": 37
   }
 };

@@ -5,7 +5,7 @@
   "details": [
     {
       "file": "project/web/topics/collisions/index.html",
-      "bytes": 297550,
+      "bytes": 297591,
       "sections": [
         "calculators",
         "exercises",
@@ -125,7 +125,7 @@
     },
     {
       "file": "project/web/topics/generators-motors/index.html",
-      "bytes": 293809,
+      "bytes": 294598,
       "sections": [
         "calculators",
         "exercises",
@@ -142,7 +142,7 @@
     },
     {
       "file": "project/web/topics/gravitation/index.html",
-      "bytes": 333523,
+      "bytes": 334187,
       "sections": [
         "calculators",
         "exercises",
@@ -176,7 +176,7 @@
     },
     {
       "file": "project/web/topics/heat-pumps/index.html",
-      "bytes": 268581,
+      "bytes": 269179,
       "sections": [
         "calculators",
         "exercises",
@@ -227,7 +227,7 @@
     },
     {
       "file": "project/web/topics/magnetic-fields-forces/index.html",
-      "bytes": 281804,
+      "bytes": 281930,
       "sections": [
         "calculators",
         "exercises",
@@ -278,7 +278,7 @@
     },
     {
       "file": "project/web/topics/sources-magnetic-field/index.html",
-      "bytes": 326539,
+      "bytes": 326990,
       "sections": [
         "calculators",
         "exercises",
@@ -312,7 +312,7 @@
     },
     {
       "file": "project/web/topics/thermodynamics/index.html",
-      "bytes": 356274,
+      "bytes": 356896,
       "sections": [
         "calculators",
         "exercises",
@@ -363,7 +363,7 @@
     },
     {
       "file": "project/web/index.html",
-      "bytes": 27469,
+      "bytes": 27663,
       "sections": [
         "curriculum",
         "exams",
@@ -379,7 +379,7 @@
     },
     {
       "file": "project/web/exercises/index.html",
-      "bytes": 674046,
+      "bytes": 674327,
       "sections": [
         "counts",
         "electromagnetism",
@@ -395,7 +395,7 @@
     },
     {
       "file": "project/web/exams/index.html",
-      "bytes": 134592,
+      "bytes": 134629,
       "sections": [
         "format",
         "frequency",
@@ -411,7 +411,7 @@
     },
     {
       "file": "project/web/notebooks/index.html",
-      "bytes": 232981,
+      "bytes": 232977,
       "sections": [
         "course-originals",
         "electromagnetism",

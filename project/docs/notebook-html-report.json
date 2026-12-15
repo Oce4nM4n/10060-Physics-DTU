@@ -1,21 +1,30 @@
 {
   "results": [
     {
-      "notebook": "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
-      "html": "project/web/notebooks/Electromagnetism/generators-motors_exercises.html",
-      "ipynb_copy": "project/web/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
+      "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb",
       "figuresCopied": 0,
       "status": "PASS",
-      "seconds": 7.2,
+      "seconds": 10.3,
       "errors": []
     },
     {
-      "notebook": "project/notebooks/Electromagnetism/generators-motors_main.ipynb",
-      "html": "project/web/notebooks/Electromagnetism/generators-motors_main.html",
-      "ipynb_copy": "project/web/notebooks/Electromagnetism/generators-motors_main.ipynb",
+      "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb",
       "figuresCopied": 0,
       "status": "PASS",
-      "seconds": 11.6,
+      "seconds": 6.4,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_main.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/sources-magnetic-field_main.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/sources-magnetic-field_main.ipynb",
+      "figuresCopied": 0,
+      "status": "PASS",
+      "seconds": 9.0,
       "errors": []
     }
   ]

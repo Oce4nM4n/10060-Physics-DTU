@@ -3063,9 +3063,9 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
               <div class="hint" id="s3-ell-val">2 R⊕</div>
             </div>
             <div class="field">
-              <label for="s3-exag">Visual exaggeration <span class="unit">(×)</span></label>
+              <label for="s3-exag">Visual exaggeration <span class="unit">(×10⁶)</span></label>
               <input id="s3-exag" type="range" min="1" max="200" step="1" value="40">
-              <div class="hint" id="s3-exag-val">40× (display only)</div>
+              <div class="hint" id="s3-exag-val">40×10⁶ (display only)</div>
             </div>
             <div class="field">
               <label for="s3-rot">Central-body rotation</label>
@@ -3083,7 +3083,8 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             exaggerated); small circle = perturber; <span
             style="color:#0b6bcb">blue</span> = gravitational pull
             $g(r)$ at three radii; <span style="color:#c2410c">orange</span> =
-            the <em>difference</em> $\Delta g$, drawn exaggerated; dashed
+            the <em>difference</em> $\Delta g$; its arrow is scaled to
+            $\Delta g/g_{\rm near}$ (700 px = 100 %); dashed
             line = the Earth–perturber axis.
           </div>
 
@@ -5843,11 +5844,17 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
         stage.label(a.label + "  g = " + Phys.fmt(a.g, 3) + " m/s²", X + len + 4, Y - 4, "#0b6bcb", "left");
       });
 
-      /* exaggerated difference arrow */
-      const dgLen = Math.max(24, Math.min(70, 70 * Math.abs(dgExact / (dgExact || 1))));
+      /* Difference arrow.  Its LENGTH carries information: it is the tidal
+         difference measured against the local field, on a linear scale where
+         700 px = 100 %.  (The old expression dgExact/dgExact was identically
+         1, so the arrow was a fixed 70 px whatever the parameters were.) */
+      const dgRel = Math.abs(dgExact) / Math.abs(gNear.g);
+      const dgLen = Math.max(24, Math.min(70, 700 * dgRel));
       const dX = stage.X(-s.ell / 2), dY = stage.Y(0);
       stage.arrow(dX, dY, dX - dgLen, dY, "#c2410c", 3);
-      stage.label("Δg (exaggerated)", dX - dgLen - 6, dY + 16, "#c2410c", "right");
+      stage.label("Δg = " + Phys.fmt(dgExact, 3) + " m/s² (" +
+        Phys.fmt(100 * dgRel, 3) + " % of g_near)",
+        dX - dgLen - 6, dY + 16, "#c2410c", "right");
 
       stage.label("tidal bulge drawn " + Phys.fmt(drawn, 3) + " R⊕ wider than the globe " +
         "(" + Phys.fmt(s.exag, 3) + "×10⁶ exaggerated)", stage.X(0), stage.Y(bound) + 18, th.faint, "center");
@@ -5863,7 +5870,9 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
         line += "Δg ≈ 2GMℓ/r³ = " + Phys.fmt(dgApprox, 4) + " m/s²   (relative error " +
           Phys.fmt(relErr, 3) + " %)\n";
         line += "Δg/g₀ (Earth's own field) = " + Phys.fmt(stretch, 3) +
-          "  →  the bulge is drawn " + Phys.fmt(s.exag * 1e6, 3) + "×10⁶ times larger than reality";
+          "  →  the bulge is drawn " + Phys.fmt(exagUsed, 3) + "×10⁶ = " +
+          Phys.fmt(exagUsed * 1e6, 3) + " times larger than reality" +
+          (capped ? " (capped to fit the picture)" : "");
         /* Moon vs Sun ratio at the actual distances. */
         const moon = PERT.moon, sun = PERT.sun;
         const rMoon = moon.d * R_EARTH, rSun = sun.d * R_EARTH;

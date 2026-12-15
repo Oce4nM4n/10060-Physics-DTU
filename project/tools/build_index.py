@@ -132,6 +132,23 @@ def count_formulas(html: str) -> int:
     return len(re.findall(r"class=[\"']formula[\"']", html))
 
 
+def count_hard_questions() -> int:
+    """How many hard questions the question files hold in total."""
+    import json
+
+    src = ROOT / "project" / "docs" / "hard-questions"
+    total = 0
+    for path in sorted(src.glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        questions = data.get("questions")
+        if isinstance(questions, list):
+            total += len(questions)
+    return total
+
+
 def scan_topics() -> list[dict]:
     topics = []
     tdir = WEB / "topics"
@@ -240,6 +257,7 @@ def main() -> int:
             "calculators": sum(t["calculators"] for t in topics),
             "simulations": sum(t["simulations"] for t in topics),
             "formulas": sum(t["formulas"] for t in topics),
+            "hardQuestions": count_hard_questions(),
         },
     }
 

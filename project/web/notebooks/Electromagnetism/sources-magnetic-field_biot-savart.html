@@ -7891,7 +7891,7 @@ observation point already supplies 95 % of the infinite-wire field (note 10, Fig
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">quad</span>
 
 <span class="n">MU0</span> <span class="o">=</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">1e-7</span>      <span class="c1"># vacuum permeability          [T m / A]</span>
-<span class="n">MU0_SYMBOLIC</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mf">1e7</span>   <span class="c1"># mu0 for the symbolic work      [T m / A]</span>
+<span class="n">MU0_SYMBOLIC</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">1e-7</span>   <span class="c1"># mu0 for the symbolic work      [T m / A]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">digits</span><span class="o">=</span><span class="mi">3</span><span class="p">):</span>
@@ -8251,9 +8251,15 @@ log-log slope of B(r) for an infinite wire = -1.00000 (expected -1.00000)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>B(x0, y) = 2.5e-8*I*((L - x0)*sqrt(y**2 + (L + x0)**2) + (L + x0)*sqrt(y**2 + (L - x0)**2))/(y*sqrt(y**2 + (L - x0)**2)*sqrt(y**2 + (L + x0)**2))
-on the axis (x0 = 0): 5.0e-8*I*L/(y*sqrt(L**2 + y**2))
-limit L -&gt; infinity : I/(20000000*y) (expected mu0 I /(2 pi y))
+<pre>B(x0, y) = 1.0e-7*I*((L - x0)*sqrt(y**2 + (L + x0)**2) + (L + x0)*sqrt(y**2 + (L - x0)**2))/(y*sqrt(y**2 + (L - x0)**2)*sqrt(y**2 + (L + x0)**2))
+on the axis (x0 = 0): 2.0e-7*I*L/(y*sqrt(L**2 + y**2))
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>limit L -&gt; infinity : I/(5000000*y) (expected mu0 I /(2 pi y))
 </pre>
 </div>
 </div>
@@ -8320,7 +8326,7 @@ limit L -&gt; infinity : I/(20000000*y) (expected mu0 I /(2 pi y))
 
 <span class="c1"># 4. the symbolic result agrees with the analytic formula</span>
 <span class="n">symbolic_matches</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span>
-    <span class="n">B_symbolic</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">x0_sym</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="n">MU0_SYMBOLIC</span> <span class="o">*</span> <span class="n">current_sym</span> <span class="o">*</span> <span class="n">L_sym</span>
+    <span class="n">B_symbolic</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">x0_sym</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mf">1e-7</span> <span class="o">*</span> <span class="n">current_sym</span> <span class="o">*</span> <span class="n">L_sym</span>
     <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">y_sym</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">L_sym</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">y_sym</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span> <span class="o">==</span> <span class="mi">0</span>
 <span class="n">record</span><span class="p">(</span><span class="s2">"sympy result on the axis = mu0 I L /(2 pi y sqrt(L^2+y^2))"</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">symbolic_matches</span><span class="p">),</span>
        <span class="nb">str</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">B_symbolic</span><span class="o">.</span><span class="n">subs</span><span class="p">(</span><span class="n">x0_sym</span><span class="p">,</span> <span class="mi">0</span><span class="p">))))</span>
@@ -8350,7 +8356,7 @@ limit L -&gt; infinity : I/(20000000*y) (expected mu0 I /(2 pi y))
 [PASS] scaling the whole geometry by 2 halves the field  (ratio = 0.50000000)
 [PASS] the infinite-wire field falls as 1/r (log-log slope = -1.00 +/- 0.01)  (slope = -1.00000)
 [PASS] a single element falls as 1/r^2 (doubling r quarters the contribution)  (ratio = 0.250000)
-[PASS] sympy result on the axis = mu0 I L /(2 pi y sqrt(L^2+y^2))  (5.0e-8*I*L/(y*sqrt(L**2 + y**2)))
+[PASS] sympy result on the axis = mu0 I L /(2 pi y sqrt(L^2+y^2))  (2.0e-7*I*L/(y*sqrt(L**2 + y**2)))
 
 SELF-CHECK SUMMARY: 10 of 10 checks passed
 [PASS] all self-checks passed

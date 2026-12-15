@@ -82,6 +82,40 @@
     });
   }
 
+  /* Wait until a predicate holds, or until the timeout expires.  The poll
+     rides the iframe's own animation frames, so it advances exactly as fast
+     as the simulation it is watching. */
+  function waitForFrames(win, predicate, timeoutMs) {
+    var limit = timeoutMs || 6000;
+    return new Promise(function (resolve) {
+      var deadline = Date.now() + limit;
+      var timer = setTimeout(function () { resolve(predicate()); }, limit + 500);
+      function poll() {
+        var v = predicate();
+        if (v) { clearTimeout(timer); return resolve(v); }
+        if (Date.now() > deadline) { clearTimeout(timer); return resolve(v); }
+        win.requestAnimationFrame(poll);
+      }
+      win.requestAnimationFrame(poll);
+    });
+  }
+
+  /* How many animation frames the iframe actually gets in 400 ms.  A page
+     whose frames do not run cannot be judged: its simulation would be
+     reported as broken when in fact the browser simply did not render it. */
+  function frameCount(win) {
+    return new Promise(function (resolve) {
+      var n = 0, t0 = Date.now();
+      function tick() {
+        n++;
+        if (Date.now() - t0 >= 400) return resolve(n);
+        win.requestAnimationFrame(tick);
+      }
+      win.requestAnimationFrame(tick);
+      setTimeout(function () { resolve(n); }, 2000);
+    });
+  }
+
   /* ---------------------------------------------------------- one page */
 
   function auditPage(slug, base) {
@@ -119,7 +153,7 @@
     });
   }
 
-  function audit(win, doc, problems) {
+  async function audit(win, doc, problems) {
     var i, el, txt;
 
     /* --- 1. meta tags */
@@ -158,9 +192,17 @@
     /* --- 5. simulations */
     var sims = doc.querySelectorAll("#simulations .sim");
     if (!sims.length) problems.push("no .sim panel in #simulations");
+    /* If the browser is not giving the page any animation frames the
+       simulations cannot be judged at all.  Say so instead of blaming the
+       page for a read-out that has not had a chance to fill. */
+    var live = await frameCount(win);
+    if (live < 3)
+      problems.push("the browser ran only " + live + " animation frame(s) for this page, so its simulations could not be judged");
     var simJobs = [];
-    for (i = 0; i < sims.length; i++) {
-      simJobs.push(checkSimulation(win, sims[i], i, problems));
+    if (live >= 3) {
+      for (i = 0; i < sims.length; i++) {
+        simJobs.push(checkSimulation(win, sims[i], i, problems));
+      }
     }
 
     /* --- 6. exercises.  The topic pages use four different markup shapes
@@ -269,10 +311,10 @@
     solveBtn.click();
   }
 
-  function checkSimulation(win, sim, index, problems) {
+  async function checkSimulation(win, sim, index, problems) {
     var sid = sim.id || ("sim" + index);
     var canvases = sim.querySelectorAll("canvas");
-    if (!canvases.length) { problems.push(sid + ": no canvas"); return Promise.resolve(); }
+    if (!canvases.length) { problems.push(sid + ": no canvas"); return; }
     var painted = 0;
     for (var c = 0; c < canvases.length; c++) {
       try {
@@ -289,15 +331,21 @@
     if (!painted) problems.push(sid + ": no canvas has anything drawn on it");
 
     var readout = sim.querySelector(".sim-readout");
-    if (!readout) { problems.push(sid + ": no .sim-readout"); return Promise.resolve(); }
-    var readTxt = textOf(readout);
+    if (!readout) { problems.push(sid + ": no .sim-readout"); return; }
+    /* A simulation paints its read-out from its animation loop, so the first
+       number appears only after a frame.  Wait for the number, riding the
+       page's own frames, instead of reporting a failure that is only a
+       timing artefact. */
+    var readTxt = await waitForFrames(win, function () {
+      return /\d/.test(textOf(readout)) ? textOf(readout) : false;
+    }, 6000);
     if (!/\d/.test(readTxt)) problems.push(sid + ": the read-out prints no number");
     /* a simulation whose script throws shows the error instead of the physics */
     if (/simulation error|uncaught|is not defined|is not a function/i.test(readTxt))
       problems.push(sid + ": the read-out shows a script error: " + readTxt.slice(0, 120));
 
     var controls = sim.querySelectorAll("input, select, button");
-    if (!controls.length) { problems.push(sid + ": no adjustable control"); return Promise.resolve(); }
+    if (!controls.length) { problems.push(sid + ": no adjustable control"); return; }
 
     /* the first adjustable control must actually change the read-out or a canvas */
     var target = null;
@@ -307,7 +355,7 @@
       target = controls[q];
       break;
     }
-    if (!target) return Promise.resolve();
+    if (!target) return;
 
     var sigBefore = readTxt + "|" + canvasSig(canvases);
     if (target.type === "range") {
@@ -331,11 +379,12 @@
     target.dispatchEvent(new win.Event("input", { bubbles: true }));
     target.dispatchEvent(new win.Event("change", { bubbles: true }));
 
-    return frames(win, 6).then(function () {
-      var sigAfter = textOf(readout) + "|" + canvasSig(canvases);
-      if (sigBefore === sigAfter)
-        problems.push(sid + ": changing " + (target.id || target.tagName) + " changed nothing");
-    });
+    await waitForFrames(win, function () {
+      return (textOf(readout) + "|" + canvasSig(canvases)) !== sigBefore;
+    }, 4000);
+    var sigAfter = textOf(readout) + "|" + canvasSig(canvases);
+    if (sigBefore === sigAfter)
+      problems.push(sid + ": changing " + (target.id || target.tagName) + " changed nothing");
   }
 
   function canvasSig(canvases) {
