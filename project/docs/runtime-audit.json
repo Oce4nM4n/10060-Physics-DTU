@@ -1,43 +1,141 @@
 {
-  "tool": "project/tools/runtime_check.js",
-  "page": "project/web/_qa/runtime_audit.html",
-  "method": "every topic page is loaded in a same-origin iframe, its calculators are solved on their defaults and on an out-of-range input, its simulation controls are perturbed, its canvases are sampled for painted pixels, its KaTeX is counted and its exercise ids are counted",
-  "run": {
-    "date": "2026-12-15",
-    "served": "project/tools/serve.py on http://127.0.0.1:8791 (the port is arbitrary; the audit only needs the site to be same-origin with the checker)",
-    "driver": "the checker was driven from the browser automation channel; because that channel suspends the page when it is not being driven, the 21 pages were audited in five consecutive chunks (4 + 5 + 5 + 4 + 3) inside one awaited evaluation each, so every page really did receive animation frames",
-    "chunkResults": [
-      { "slugs": "0..3", "pages": 4, "clean": 4, "problems": 0 },
-      { "slugs": "4..8", "pages": 5, "clean": 5, "problems": 0 },
-      { "slugs": "9..13", "pages": 5, "clean": 5, "problems": 0 },
-      { "slugs": "14..17", "pages": 4, "clean": 4, "problems": 0 },
-      { "slugs": "18..20", "pages": 3, "clean": 3, "problems": 0 }
-    ]
+ "tool": "project/tools/runtime_check.js",
+ "page": "project/web/_qa/runtime_audit.html",
+ "method": "every topic page is opened as the top-level document, its calculators are solved on their defaults and on an out-of-range input, its simulation controls are perturbed, its canvases are sampled for painted pixels, its KaTeX is counted and its exercise ids are counted",
+ "run": {
+  "date": "2026-12-15",
+  "driver": "headless Chromium driven by project/tools/run_runtime_audit.py; the site is served by an http.server thread inside the same process (the sandbox blocks cross-process loopback).  Each topic page is the top-level document, because a hidden iframe is not painted and therefore gets no animation frames - the simulations are painted from an animation loop and could not be judged inside one.",
+  "frames": "the number of animation frames the browser actually delivered to the page in 400 ms; the simulation checks are only run when this is at least 3"
+ },
+ "pages": 21,
+ "clean": 21,
+ "problems": 0,
+ "detail": [
+  {
+   "slug": "kinematics-1d",
+   "frames": 22,
+   "problems": [],
+   "seconds": 1.6
   },
-  "pages": 21,
-  "clean": 21,
-  "problems": 0,
-  "detail": [
-    { "slug": "kinematics-1d", "problems": [] },
-    { "slug": "kinematics-2d", "problems": [] },
-    { "slug": "uncertainties", "problems": [] },
-    { "slug": "forces", "problems": [] },
-    { "slug": "equations-of-motion", "problems": [] },
-    { "slug": "work-and-energy", "problems": [] },
-    { "slug": "potential-energy", "problems": [] },
-    { "slug": "energy-conservation", "problems": [] },
-    { "slug": "collisions", "problems": [] },
-    { "slug": "rotation", "problems": [] },
-    { "slug": "harmonic-motion", "problems": [] },
-    { "slug": "gravitation", "problems": [] },
-    { "slug": "thermodynamics", "problems": [] },
-    { "slug": "heat-pumps", "problems": [] },
-    { "slug": "sustainability-flywheels", "problems": [] },
-    { "slug": "electric-charges-fields", "problems": [] },
-    { "slug": "electric-potential-currents", "problems": [] },
-    { "slug": "magnetic-fields-forces", "problems": [] },
-    { "slug": "sources-magnetic-field", "problems": [] },
-    { "slug": "electromagnetic-induction", "problems": [] },
-    { "slug": "generators-motors", "problems": [] }
-  ]
+  {
+   "slug": "kinematics-2d",
+   "frames": 17,
+   "problems": [],
+   "seconds": 2.1
+  },
+  {
+   "slug": "uncertainties",
+   "frames": 23,
+   "problems": [],
+   "seconds": 1.5
+  },
+  {
+   "slug": "forces",
+   "frames": 24,
+   "problems": [],
+   "seconds": 1.6
+  },
+  {
+   "slug": "equations-of-motion",
+   "frames": 15,
+   "problems": [],
+   "seconds": 2.3
+  },
+  {
+   "slug": "work-and-energy",
+   "frames": 10,
+   "problems": [],
+   "seconds": 2.7
+  },
+  {
+   "slug": "potential-energy",
+   "frames": 23,
+   "problems": [],
+   "seconds": 1.7
+  },
+  {
+   "slug": "energy-conservation",
+   "frames": 23,
+   "problems": [],
+   "seconds": 1.7
+  },
+  {
+   "slug": "collisions",
+   "frames": 22,
+   "problems": [],
+   "seconds": 1.6
+  },
+  {
+   "slug": "rotation",
+   "frames": 24,
+   "problems": [],
+   "seconds": 1.5
+  },
+  {
+   "slug": "harmonic-motion",
+   "frames": 24,
+   "problems": [],
+   "seconds": 1.5
+  },
+  {
+   "slug": "gravitation",
+   "frames": 23,
+   "problems": [],
+   "seconds": 1.7
+  },
+  {
+   "slug": "thermodynamics",
+   "frames": 23,
+   "problems": [],
+   "seconds": 1.4
+  },
+  {
+   "slug": "heat-pumps",
+   "frames": 21,
+   "problems": [],
+   "seconds": 1.6
+  },
+  {
+   "slug": "sustainability-flywheels",
+   "frames": 24,
+   "problems": [],
+   "seconds": 1.4
+  },
+  {
+   "slug": "electric-charges-fields",
+   "frames": 23,
+   "problems": [],
+   "seconds": 1.7
+  },
+  {
+   "slug": "electric-potential-currents",
+   "frames": 24,
+   "problems": [],
+   "seconds": 1.5
+  },
+  {
+   "slug": "magnetic-fields-forces",
+   "frames": 21,
+   "problems": [],
+   "seconds": 1.8
+  },
+  {
+   "slug": "sources-magnetic-field",
+   "frames": 23,
+   "problems": [],
+   "seconds": 1.7
+  },
+  {
+   "slug": "electromagnetic-induction",
+   "frames": 24,
+   "problems": [],
+   "seconds": 1.5
+  },
+  {
+   "slug": "generators-motors",
+   "frames": 23,
+   "problems": [],
+   "seconds": 1.6
+  }
+ ]
 }

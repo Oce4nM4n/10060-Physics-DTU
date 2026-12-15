@@ -4,7 +4,7 @@
     {
       "notebook": "project/notebooks/Course Originals/Data-analysis-notebook.ipynb",
       "status": "FAIL",
-      "seconds": 4.1,
+      "seconds": 4.6,
       "errors": [
         "cell 29: FileNotFoundError: the measurement file '20230802-125155_Wheel.csv' is not in this repository - it belongs to the course material.  Put it in a 'data' folder beside this notebook (or in springContent/, fallContent/ or content/ at the top of the project) and run the cell again.",
         "cell 30: FileNotFoundError: the measurement file '20230802-125155_Wheel.csv' is not in this repository - it belongs to the course material.  Put it in a 'data' folder beside this notebook (or in springContent/, fallContent/ or content/ at the top of the project) and run the cell again.",
@@ -20,7 +20,7 @@
     {
       "notebook": "project/notebooks/Course Originals/Graphs-notebook.ipynb",
       "status": "PASS",
-      "seconds": 3.2,
+      "seconds": 3.3,
       "errors": []
     },
     {
@@ -32,7 +32,7 @@
     {
       "notebook": "project/notebooks/Course Originals/Kinematics-2D-notebook.ipynb",
       "status": "PASS",
-      "seconds": 4.0,
+      "seconds": 4.3,
       "errors": []
     },
     {
@@ -44,7 +44,7 @@
     {
       "notebook": "project/notebooks/Course Originals/Newtons-laws-notebook.ipynb",
       "status": "PASS",
-      "seconds": 3.6,
+      "seconds": 3.5,
       "errors": []
     },
     {
@@ -68,19 +68,19 @@
     {
       "notebook": "project/notebooks/Course Originals/Problems-in-uncertainty.ipynb",
       "status": "PASS",
-      "seconds": 2.6,
+      "seconds": 2.7,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Course Originals/Simulation-notebook.ipynb",
       "status": "PASS",
-      "seconds": 50.0,
+      "seconds": 49.2,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Course Originals/Uncertainties-notebook.ipynb",
       "status": "PASS",
-      "seconds": 3.6,
+      "seconds": 3.7,
       "errors": []
     },
     {
@@ -98,7 +98,7 @@
     {
       "notebook": "project/notebooks/Course Originals/mynotebook.ipynb",
       "status": "PASS",
-      "seconds": 3.7,
+      "seconds": 3.6,
       "errors": []
     },
     {
@@ -110,13 +110,13 @@
     {
       "notebook": "project/notebooks/Course Originals/physics_python_cheatsheet.ipynb",
       "status": "PASS",
-      "seconds": 6.4,
+      "seconds": 6.6,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.ipynb",
       "status": "PASS",
-      "seconds": 4.5,
+      "seconds": 4.4,
       "errors": []
     }
   ]

@@ -40,7 +40,7 @@
     },
     {
       "file": "project/web/topics/electric-potential-currents/index.html",
-      "bytes": 277967,
+      "bytes": 277979,
       "sections": [
         "calculators",
         "exercises",
@@ -74,7 +74,7 @@
     },
     {
       "file": "project/web/topics/energy-conservation/index.html",
-      "bytes": 317445,
+      "bytes": 317447,
       "sections": [
         "calculators",
         "exercises",
@@ -125,7 +125,7 @@
     },
     {
       "file": "project/web/topics/generators-motors/index.html",
-      "bytes": 294598,
+      "bytes": 294602,
       "sections": [
         "calculators",
         "exercises",
@@ -176,7 +176,7 @@
     },
     {
       "file": "project/web/topics/heat-pumps/index.html",
-      "bytes": 269179,
+      "bytes": 269245,
       "sections": [
         "calculators",
         "exercises",
@@ -244,7 +244,7 @@
     },
     {
       "file": "project/web/topics/potential-energy/index.html",
-      "bytes": 289024,
+      "bytes": 289144,
       "sections": [
         "calculators",
         "exercises",
@@ -312,7 +312,7 @@
     },
     {
       "file": "project/web/topics/thermodynamics/index.html",
-      "bytes": 356896,
+      "bytes": 356902,
       "sections": [
         "calculators",
         "exercises",
@@ -329,7 +329,7 @@
     },
     {
       "file": "project/web/topics/uncertainties/index.html",
-      "bytes": 286419,
+      "bytes": 286429,
       "sections": [
         "calculators",
         "exercises",
@@ -379,7 +379,7 @@
     },
     {
       "file": "project/web/exercises/index.html",
-      "bytes": 674327,
+      "bytes": 674329,
       "sections": [
         "counts",
         "electromagnetism",

@@ -139,7 +139,7 @@
         var problems = [];
         frames(win, 30)
           .then(function () { return audit(win, doc, problems); })
-          .then(function () { done({ slug: slug, problems: problems }); })
+          .then(function (res) { done({ slug: slug, frames: res.frames, problems: problems }); })
           .catch(function (err) {
             done({ slug: slug, problems: problems.concat(["audit threw: " + err]) });
           });
@@ -213,7 +213,8 @@
     var exCount = Math.max(exIds, exTableRows);
     if (exCount < 5) problems.push("#exercises shows only " + exCount + " exercise id(s)");
 
-    return Promise.all(simJobs);
+    await Promise.all(simJobs);
+    return { frames: live, problems: problems };
   }
 
   /* A field that carries no unit span must at least say in its label that it
@@ -403,6 +404,33 @@
 
   /* ---------------------------------------------------------- the driver */
 
+  /* Audit the page that is ALREADY open, instead of loading the topic into a
+     hidden iframe.
+
+     WHY THERE ARE TWO MODES
+     -----------------------
+     A hidden iframe is not painted, and a browser that does not paint a
+     frame does not hand it animation frames.  The simulations are painted
+     from an animation loop, so inside a hidden iframe they cannot be
+     judged at all - the checker would report a working page as broken.
+     When the topic page is the top-level document it really is rendered,
+     and the simulation checks mean what they say.  The headless driver
+     (project/tools/run_runtime_audit.py) therefore uses this mode, one
+     topic page at a time. */
+  async function auditCurrent() {
+    var problems = [];
+    var win = global;
+    var doc = global.document;
+    await frames(win, 30);
+    var res = await audit(win, doc, problems);
+    var meta = doc.querySelector('meta[name="topic-slug"]');
+    return {
+      slug: meta ? (meta.getAttribute("content") || "").trim() : "",
+      frames: res.frames,
+      problems: problems
+    };
+  }
+
   function run(slugs, base) {
     var list = slugs && slugs.length ? slugs : SLUGS;
     var root = base || (location.origin + "/");
@@ -423,5 +451,5 @@
     });
   }
 
-  global.RUNTIME_CHECK = { run: run, SLUGS: SLUGS };
+  global.RUNTIME_CHECK = { run: run, auditCurrent: auditCurrent, SLUGS: SLUGS };
 })(window);
