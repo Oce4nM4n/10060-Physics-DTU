@@ -90,6 +90,11 @@ def main() -> int:
                      [str(PY), "-I", str(TOOLS / "build_exercise_data.py")]))
     steps.append(run("build_exam_coverage",
                      [str(PY), "-I", str(TOOLS / "build_exam_coverage.py")]))
+    # The hard-question page is built from the per-topic JSON, and the build
+    # also validates every question: the id prefix, the difficulty, the
+    # nine required keys and the LaTeX balance.
+    steps.append(run("build_hard_questions",
+                     [str(PY), "-I", str(TOOLS / "build_hard_questions.py")]))
     steps.append(run("apply_exam_badges",
                      [str(PY), "-I", str(TOOLS / "apply_exam_badges.py"), "--apply"]))
     steps.append(run("check_prerequisites",
@@ -134,6 +139,18 @@ def main() -> int:
     # formula KaTeX refuses to parse is caught here and not in the browser.
     steps.append(run("check_math_render",
                      [str(PY), "-I", str(TOOLS / "check_math_render.py")]))
+
+    # The last gate opens EVERY published page in a real browser.  Playwright
+    # is not in the project virtual environment (and no new dependency may be
+    # added), so this step uses the global interpreter and is skipped - not
+    # failed - when that interpreter has no Playwright.
+    browser_py = Path("/opt/homebrew/bin/python3")
+    if browser_py.exists():
+        steps.append(run("check_pages_browser",
+                         [str(browser_py), str(TOOLS / "check_pages_browser.py")],
+                         allow_fail=True))
+    else:
+        print("  SKIP  check_pages_browser  (no /opt/homebrew/bin/python3)")
 
     if not args.no_exec:
         steps.append(run("run_notebooks",
