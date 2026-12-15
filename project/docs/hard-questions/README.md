@@ -40,7 +40,7 @@ An automated warehouse robot has to carry a load along a straight corridor, star
 
 **(a)** Find the shortest time the robot can take to traverse the corridor, together with the peak speed and the duration of each phase of the run.
 
-**(b)** Find the shortest corridor length for which the $12.0\ \mathrm{m/s}$ top speed actually binds, i.e. for which the robot must spend a non-zero time cruising at the top speed.
+**(b)** Find the critical corridor length at which the $12.0\ \mathrm{m/s}$ top speed first becomes reachable, i.e. the value above which the robot spends a non-zero time cruising at the top speed.
 
 **(c)** Show that no motion allowed by the specifications can cover $24.0\ \mathrm{m}$ in less time than your answer to (a).
 
@@ -58,7 +58,7 @@ Hence $v_p^2 = 64.0\ \mathrm{m^2/s^2}$ and $v_p = 8.00\ \mathrm{m/s}$, which is 
 
 **Step 3 - the times.** $t_1 = 8.00/2.0 = 4.00\ \mathrm{s}$, $t_2 = 8.00/4.0 = 2.00\ \mathrm{s}$, so $T = 6.00\ \mathrm{s}$.
 
-**Step 4 - (b) when the limit binds.** The limit binds when the triangular peak reaches $12.0\ \mathrm{m/s}$, i.e. when $\tfrac38 v_{\max}^2 = \tfrac38 \times 144 = 54.0\ \mathrm{m}$. For exactly $54.0\ \mathrm{m}$ the cruise phase has zero duration; above that length it is positive.
+**Step 4 - (b) the critical length.** The top speed first becomes reachable when the triangular peak equals $12.0\ \mathrm{m/s}$, i.e. when $\tfrac38 v_{\max}^2 = \tfrac38 \times 144 = 54.0\ \mathrm{m}$. So the critical length is $54.0\ \mathrm{m}$: the peak speed just touches $12.0\ \mathrm{m/s}$ there, the cruise phase has zero duration at exactly $54.0\ \mathrm{m}$, and a non-zero cruise phase appears only for $L > 54.0\ \mathrm{m}$.
 
 **Step 5 - (c) the optimality proof.** Let any admissible run last $T$ s. At time $t$ its speed cannot exceed $a t$ (it started from rest and can accelerate at most at $a$) and cannot exceed $b(T-t)$ (it must still be able to stop at $b$). So $v(t) \le \min\{at,\, b(T-t)\}$ and therefore
 
@@ -72,9 +72,9 @@ The profile of steps 2-3 has $v(t) = \min\{2t,\, 4(6.0-t)\}$ exactly, so it atta
 
 *Checks.* The area under the $v$-$t$ graph is $\tfrac12 \times 8.00 \times 4.00 + \tfrac12 \times 8.00 \times 2.00 = 16.0 + 8.0 = 24.0\ \mathrm{m}$ ✓, and the phase ratio $t_1/t_2 = b/a = 2.00$ is reproduced by $4.00/2.00$ ✓. Units: $[v_p] = \sqrt{\mathrm{m^2/s^2}} = \mathrm{m/s}$ ✓.
 
-**Final answer.** (a) $T_{\min} = 6.00\ \mathrm{s}$: 4.00 s accelerating to a peak of $8.00\ \mathrm{m/s}$, then 2.00 s braking, with no cruise phase; (b) $54.0\ \mathrm{m}$; (c) every admissible motion satisfies $T \ge 6.00\ \mathrm{s}$.
+**Final answer.** (a) $T_{\min} = 6.00\ \mathrm{s}$: 4.00 s accelerating to a peak of $8.00\ \mathrm{m/s}$, then 2.00 s braking, with no cruise phase; (b) the critical length is $54.0\ \mathrm{m}$; the cruise phase has non-zero duration only for $L > 54.0\ \mathrm{m}$ (it is exactly zero at $L = 54.0\ \mathrm{m}$); (c) every admissible motion satisfies $T \ge 6.00\ \mathrm{s}$.
 
-**The trap.** Applying the course's trapezoidal result $L = v_{\max}T - \tfrac34 v_{\max}^2/a$ with $v_{\max} = 12.0\ \mathrm{m/s}$ gives $T = 6.50\ \mathrm{s}$. That expression assumes a non-zero cruise phase, which needs $54.0\ \mathrm{m}$ of track; in $24.0\ \mathrm{m}$ the robot never reaches $12.0\ \mathrm{m/s}$ (reaching it alone would need $36.0\ \mathrm{m}$), so the cruise term must be dropped.
+**The trap.** Applying the course's trapezoidal result $L = v_{\max}T - \tfrac34 v_{\max}^2/a$ with $v_{\max} = 12.0\ \mathrm{m/s}$ gives $T = 6.50\ \mathrm{s}$. That expression assumes a cruise phase, which needs at least the critical length $54.0\ \mathrm{m}$ of track (and a non-zero cruise phase needs strictly more than that); in $24.0\ \mathrm{m}$ the robot never reaches $12.0\ \mathrm{m/s}$ (reaching it alone would need $36.0\ \mathrm{m}$), so the cruise term must be dropped.
 
 </details>
 
@@ -188,11 +188,11 @@ $$a = \frac{dv}{dt} = \frac{dv}{dx}\frac{dx}{dt} = v\frac{dv}{dx} \quad\Longrigh
 
 with $x$ measured from the centre along the tunnel. The stone moves in the $-x$ direction, so $v < 0$ and $a = -\frac{g}{R}x$.
 
-**Step 1 - (a) the speed at the centre.** Integrate from the surface ($x = R$, $v = 0$) to the centre ($x = 0$, $v = v_c$):
+**Step 1 - (a) the speed at the centre.** Let $v_s$ be the *speed* at the centre; the velocity there is $-v_s$, because the stone moves towards the centre in the $-x$ direction. Integrate from the surface ($x = R$, $v = 0$) to the centre ($x = 0$, $v = -v_s$):
 
-$$\int_R^0 -\frac{g}{R}x\,dx = \int_0^{v_c} v\,dv \quad\Longrightarrow\quad -\frac{g}{R}\left[\frac{x^2}{2}\right]_R^0 = \frac{v_c^2}{2} \quad\Longrightarrow\quad \frac{gR}{2} = \frac{v_c^2}{2}.$$
+$$\int_R^0 -\frac{g}{R}x\,dx = \int_0^{-v_s} v\,dv \quad\Longrightarrow\quad -\frac{g}{R}\left[\frac{x^2}{2}\right]_R^0 = \frac{(-v_s)^2}{2} = \frac{v_s^2}{2} \quad\Longrightarrow\quad \frac{gR}{2} = \frac{v_s^2}{2}.$$
 
-So $v_c = \sqrt{gR} = \sqrt{9.81 \times 6.37 \times 10^6} = 7.905 \times 10^3\ \mathrm{m/s} = 7.91\ \mathrm{km/s}$.
+So $v_s = \sqrt{gR} = \sqrt{9.81 \times 6.37 \times 10^6} = 7.905 \times 10^3\ \mathrm{m/s} = 7.91\ \mathrm{km/s}$, i.e. a velocity of $-7.905 \times 10^3\ \mathrm{m/s}$ in the $-x$ direction. The equation $v^2 = gR$ has the two algebraic roots $v = \pm\sqrt{gR}$; only the negative one is physical here, because the stone is heading for the centre.
 
 **Step 2 - the speed at depth.** The same integral, left with $x$ free, gives
 
@@ -626,7 +626,7 @@ An ideal (massless, frictionless) pulley at the top of a rough incline carries a
 
 **(c)** If it moves, find the acceleration of both blocks and the tension in the rope.
 
-**(d)** For which value of the hanging mass $m$ would the system be exactly on the threshold of slipping?
+**(d)** For which values of the hanging mass $m$ would the system be exactly on the threshold of slipping, and over what range of $m$ would it stay at rest?
 
 <details><summary>Worked solution</summary>
 
@@ -650,15 +650,23 @@ $$a = g\,\frac{m - M\sin\theta - \mu_k M\cos\theta}{M+m} = 9.81\,\frac{3.5 - 2.0
 
 The tension follows from the hanging block, $T = m(g-a) = 3.5(9.81 - 0.829) = 31.43\,\mathrm{N}$, and the incline block agrees: $Ma + Mg\sin\theta + f_k = 3.32 + 19.62 + 8.50 = 31.43\,\mathrm{N}$. Note $T < mg$, the signature of a body accelerating downwards.
 
-**(d)** At the threshold the system is in static equilibrium with the friction at its maximum and directed down the slope:
+**(d) There are two thresholds, because the friction can point either way.** The static condition is an inequality: the hanging block at rest needs $T = mg$, so the incline block needs $f_s = mg - Mg\sin\theta$ of friction (down the slope when $mg > Mg\sin\theta$, up the slope when $mg < Mg\sin\theta$), and static friction can only supply $|f_s| \le \mu_s Mg\cos\theta$. The system therefore stays at rest exactly when
 
-$$mg = Mg\sin\theta + \mu_s Mg\cos\theta \;\Longrightarrow\; m = M(\sin\theta + \mu_s\cos\theta) = 4.0(0.5 + 0.35\times 0.86603) = 3.212\,\mathrm{kg}.$$
+$$|mg - Mg\sin\theta| \le \mu_s Mg\cos\theta \;\Longrightarrow\; M(\sin\theta - \mu_s\cos\theta) \le m \le M(\sin\theta + \mu_s\cos\theta),$$
 
-Check: $m_c g = 31.51\,\mathrm{N}$, so the friction needed is $31.51 - 19.62 = 11.89\,\mathrm{N} = \mu_s Mg\cos\theta$ exactly.
+i.e. for $0.788\,\mathrm{kg} \le m \le 3.212\,\mathrm{kg}$. The two edges of that window are the two thresholds:
 
-**Final answer.** (a) A static state would need $T = 34.34\,\mathrm{N}$ and $f_s = 14.72\,\mathrm{N}$ down the slope, but only $\mu_s n = 11.89\,\mathrm{N}$ is available, so the system moves. (b) $m$ descends and $M$ is dragged up the slope. (c) $a = 0.829\,\mathrm{m/s^2}$ and $T = 31.4\,\mathrm{N}$. (d) $m = 3.21\,\mathrm{kg}$.
+$$m_{\text{crit}} = M(\sin\theta + \mu_s\cos\theta) = 4.0(0.5 + 0.35\times 0.86603) = 3.212\,\mathrm{kg},$$
 
-**The trap.** Reading the picture and assuming that the block on the incline slides *down* the slope, so that the kinetic friction acts up the slope. Friction follows the *relative* sliding, and here the hanging mass is heavy enough to drag the incline block upwards. A second trap is to skip the static-friction check and then use the maximum static friction $f = \mu_s n$ during the motion instead of $f_k = \mu_k n$: the acceleration then comes out as $0.376\,\mathrm{m/s^2}$ and the tension as $33.0\,\mathrm{N}$ instead of $31.4\,\mathrm{N}$.
+with the friction at its maximum and directed *down* the slope (the hanging mass is about to descend), and
+
+$$m_{\text{low}} = M(\sin\theta - \mu_s\cos\theta) = 4.0(0.5 - 0.35\times 0.86603) = 0.788\,\mathrm{kg},$$
+
+with the friction at its maximum and directed *up* the slope (the incline block is about to slide down). Both edges are physical, not artefacts of the algebra: the lower one exists because $\tan 30^\circ = 0.577 > \mu_s = 0.35$, so once the rope is too light the incline block slides down unaided. The edge that answers this question is the upper one, $m = 3.212\,\mathrm{kg}$, because the given $m = 3.5\,\mathrm{kg}$ lies above the static window and the hanging mass descends, exactly as found in (b). Check: with the critical mass $m_{\text{crit}} = 3.212\,\mathrm{kg}$, $m_{\text{crit}}\,g = 31.51\,\mathrm{N}$, so the friction needed is $31.51 - 19.62 = 11.89\,\mathrm{N} = \mu_s Mg\cos\theta$ exactly.
+
+**Final answer.** (a) A static state would need $T = 34.34\,\mathrm{N}$ and $f_s = 14.72\,\mathrm{N}$ down the slope, but only $\mu_s n = 11.89\,\mathrm{N}$ is available, so the system moves. (b) $m$ descends and $M$ is dragged up the slope. (c) $a = 0.829\,\mathrm{m/s^2}$ and $T = 31.4\,\mathrm{N}$. (d) The thresholds are $m = 3.212\,\mathrm{kg}$ (friction down the slope, hanging mass about to descend, the edge that applies to the given $m = 3.5\,\mathrm{kg}$) and $m = 0.788\,\mathrm{kg}$ (friction up the slope, incline block about to slide down); the system stays at rest only for $0.788\,\mathrm{kg} \le m \le 3.212\,\mathrm{kg}$.
+
+**The trap.** Reading the picture and assuming that the block on the incline slides *down* the slope, so that the kinetic friction acts up the slope. Friction follows the *relative* sliding, and here the hanging mass is heavy enough to drag the incline block upwards. A second trap is to skip the static-friction check and then use the maximum static friction $f = \mu_s n$ during the motion instead of $f_k = \mu_k n$: the acceleration then comes out as $0.376\,\mathrm{m/s^2}$ and the tension as $33.0\,\mathrm{N}$ instead of $31.4\,\mathrm{N}$. A third trap is to solve only the branch $mg = Mg\sin\theta + \mu_s Mg\cos\theta$ in (d) and report a single threshold, missing that the static window has two edges: $0.788\,\mathrm{kg}$, where the incline block is about to slide down, and $3.212\,\mathrm{kg}$, where the hanging mass is about to descend.
 
 </details>
 
@@ -856,9 +864,9 @@ $$\Delta t_{\max} = 1.99\times10^{-4}\ \mathrm{s}\quad(\text{about } 50\,000\ \t
 
 Checks: at $\Delta t = 2.0\times10^{-4}\ \mathrm{s}$, $f = 1.01005$; at $\Delta t = 1.0\times10^{-4}\ \mathrm{s}$, $f = 1.005013$ — halving the step halves the error, as a first-order method must.
 
-**(d) Numerical frequency.** The eigenvalues have argument $\arctan(\omega_0\Delta t)$, so the scheme advances the phase by $\arctan(\omega_0\Delta t)$ per step instead of $\omega_0\Delta t$. The numerical angular frequency is therefore
+**(d) Numerical frequency.** The eigenvalues have argument $\arctan(\omega_0\Delta t)$, so the scheme advances the phase by $\arctan(\omega_0\Delta t)$ per step instead of $\omega_0\Delta t$; here $\omega_0\Delta t = 3.1622777\times0.0100 = 0.031622777$. The numerical angular frequency is therefore
 
-$$\omega_{\mathrm{num}} = \frac{\arctan(\omega_0\Delta t)}{\Delta t} = \frac{\arctan(0.1)}{0.01} = 3.161224\ \mathrm{rad/s},$$
+$$\omega_{\mathrm{num}} = \frac{\arctan(\omega_0\Delta t)}{\Delta t} = \frac{\arctan(0.031622777)}{0.01} = 3.161224\ \mathrm{rad/s},$$
 
 i.e. 0.033 % below $\omega_0 = 3.162278\ \mathrm{rad/s}$ (numerical period 1.987580 s against the exact 1.986918 s; the period measured from the descending zero crossings of the Euler orbit is 1.987580 s). Because the turning points of the discrete orbit do not fall exactly on the sample instants, the sampled $\max|x| = 0.164334\ \mathrm{m}$ falls 0.30 % short of the envelope $0.164831\ \mathrm{m}$.
 
@@ -924,7 +932,7 @@ more launch speed.
 
 **Final answer.** $v_0 = 16.738\ \mathrm{m/s}$ at $35.0^\circ$ (flight time $2.0778\ \mathrm{s}$), with $\beta = 9.4248\times10^{-3}\ \mathrm{m^{-1}}$ and $v_\infty = 32.26\ \mathrm{m/s}$; drag demands $9.37\ \%$ more launch speed than the vacuum value $15.305\ \mathrm{m/s}$.
 
-**The trap.** Writing the vertical drag term with the *horizontal* speed, $\dot v_y = -g-\beta v v_x$, instead of the vertical one: the drag force is $-\tfrac{1}{2}\rho Ac\,v\,\vec v$, so both components get the same factor $\beta v$ built from the total speed, and the wrong version underestimates the drag (it lands at 22.69 m instead of 25.00 m). A second trap is forgetting that the ball must land on the ground at $y=0$, not at the launch height $y_0 = 2.00\ \mathrm{m}$ — the latter gives a smaller $v_0$ and a shorter flight.
+**The trap.** Writing the vertical drag term with the *horizontal* speed, $\dot v_y = -g-\beta v v_x$, instead of the vertical one: the drag force is $-\tfrac{1}{2}\rho Ac\,v\,\vec v$, so both components get the same factor $\beta v$ built from the total speed, and the wrong version over-drags the ascent (on the way up $v_x > v_y$, so the vertical drag term is too large) while removing the upward drag on the descent (the term $-\beta v v_x$ always points downward), so the flight is cut short: it lands at 22.69 m instead of 25.00 m and needs $v_0 = 17.94\ \mathrm{m/s}$, 7.2 % too fast. A second trap is forgetting that the ball must land on the ground at $y=0$, not at the launch height $y_0 = 2.00\ \mathrm{m}$ — the latter gives a smaller $v_0$ and a shorter flight.
 
 </details>
 
@@ -962,9 +970,9 @@ The homogeneous solution carries the factor $e^{-\gamma t}$, so the transient ti
 
 **(b) Steady state.** Put $x = \hat A\cos(\omega t-\delta)$ into $m\ddot x + b\dot x + kx = F_0\cos\omega t$. With $\omega_0^2 = k/m$ and $\gamma = b/(2m)$ the equation reads $\ddot x + 2\gamma\dot x + \omega_0^2 x = (F_0/m)\cos\omega t$, and matching the coefficients of $\cos(\omega t-\delta)$ and $\sin(\omega t-\delta)$ gives
 
-$$\hat A\cos\delta = \frac{F_0/m}{\omega_0^2-\omega^2},\qquad \hat A\sin\delta = \frac{F_0/m}{2\gamma\omega} = \frac{F_0/m}{(b/m)\omega},$$
+$$\frac{F_0}{m}\cos\delta = \hat A\,(\omega_0^2-\omega^2),\qquad \frac{F_0}{m}\sin\delta = \hat A\,2\gamma\omega = \hat A\,\frac{b}{m}\omega,$$
 
-so
+Squaring and adding gives $\hat A = \frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(2\gamma\omega)^2}}$, while dividing gives $\tan\delta = \frac{2\gamma\omega}{\omega_0^2-\omega^2}$, so
 
 $$\hat A(\omega) = \frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2 + (b\omega/m)^2}},\qquad \delta(\omega) = \operatorname{atan2}\!\left(\frac{b\omega}{m},\,\omega_0^2-\omega^2\right).$$
 
@@ -1034,9 +1042,11 @@ $$x(t_*) = \frac{v_0 - V\ln(1+v_0/V)}{u} = \frac{12.0 - 8.175\times0.9033635}{1.
 
 **(c) Return to the launch level.** Solving $x(t) = 0$, i.e. $\frac{v_0+V}{u}(1-e^{-ut}) = Vt$, has no elementary closed form (it is a Lambert-type equation); a Newton or bisection iteration on $f(t) = \frac{v_0+V}{u}(1-e^{-ut}) - Vt$ gives
 
-$$t_{\mathrm{return}} = 1.8269468\ \mathrm{s},$$
+$$t_{\mathrm{return}} = 1.8269468\ \mathrm{s}.$$
 
-so the descent takes $1.8269468-0.7528029 = 1.0741439\ \mathrm{s}$ while the ascent took only $0.7528029\ \mathrm{s}$. The two halves are not symmetric because the drag is asymmetric in time: on the way up the body is moving at up to 12.0 m/s, far above the 8.175 m/s terminal speed, so the drag is strong and the upward velocity is killed quickly; on the way down the body never exceeds the terminal speed, so the drag is weak and the fall back is slower than the rise.
+The equation has two roots: the trivial $t = 0$ (the release instant) and the physical $t_{\mathrm{return}} = 1.8269468\ \mathrm{s}$. Since $f'(t) = (v_0+V)e^{-ut} - V$ and $f'(0) = v_0 = 12.0\ \mathrm{m/s} > 0$, $f$ is positive just after $t = 0$; indeed $f'(t) = 0$ only at $t = 0.7528\ \mathrm{s}$, where $f = x = 3.84584\ \mathrm{m} > 0$, so $f$ rises to that single maximum and then falls, vanishing again only at the return. The physical root is therefore the one bracketed on $t\in[1.5, 2.5]\ \mathrm{s}$, where $f$ changes sign (from $+1.77\ \mathrm{m}$ to $-4.46\ \mathrm{m}$); the root $t = 0$ is discarded because the body has not moved yet. The two roots also come out of the closed form: with $z = -\frac{v_0+V}{V}e^{-(v_0+V)/V}$ the principal Lambert-$W$ branch $W_0$ gives $t = 1.8269468\ \mathrm{s}$ and the branch $W_{-1}$ gives $t = 0$.
+
+The descent therefore takes $1.8269468-0.7528029 = 1.0741439\ \mathrm{s}$ while the ascent took only $0.7528029\ \mathrm{s}$. The two halves are not symmetric because the drag is asymmetric in time: on the way up the body is moving at up to 12.0 m/s, far above the 8.175 m/s terminal speed, so the drag is strong and the upward velocity is killed quickly; on the way down the body never exceeds the terminal speed, so the drag is weak and the fall back is slower than the rise.
 
 **(d) The bound, and the deliberate mistake.** Without drag the apex would be $v_0^2/(2g) = 144/19.62 = 7.33945\ \mathrm{m}$, and drag can only remove energy, so the true apex must be smaller: $3.84584\ \mathrm{m} = 52.4\ \%$ of the vacuum value. Consistent.
 
@@ -1094,7 +1104,7 @@ The curvature is $U''(R) = 26R^{-14} - 7R^{-8}$; using $R_{\mathrm{eq}}^{-6} = 1
 
 $$\omega_{\mathrm{LJ}} = \sqrt{U''(R_{\mathrm{eq}})} = 1.5430818,\qquad T_{\mathrm{LJ}} = \frac{2\pi}{\omega_{\mathrm{LJ}}} = 4.0718419 .$$
 
-**(c) Period at $R_0 = 2.0$.** I integrated $\ddot R = 2R^{-13} - R^{-7}$ from $(R,\dot R) = (2.0, 0)$ with `solve_ivp` (DOP853), $\texttt{atol} = \texttt{rtol}$ as in the table and a step cap $\texttt{max\_step}$. The period is measured from the *inner* turning points: a non-terminal event on $\dot R = 0$ with $\texttt{direction} = +1$ (the crossings from inward to outward motion, which are spaced by exactly one period) fires at $T/2,\,3T/2,\,\ldots$, and the period is the mean spacing of those event times over $T\in[0,4000]$ (162 turning points, i.e. about 160 cycles). The inner turning points are used deliberately: the event function $\dot R = 0$ is also satisfied at $t=0$, where the atom is released from rest, so a *terminal* event with $\texttt{direction} = -1$ stops the integration immediately and reports a zero period. The convergence table reads
+**(c) Period at $R_0 = 2.0$.** I integrated $\ddot R = 2R^{-13} - R^{-7}$ from $(R,\dot R) = (2.0, 0)$ with `solve_ivp` (DOP853), $\texttt{atol} = \texttt{rtol}$ as in the table and a step cap $\texttt{max\_step}$. The period is measured from the *inner* turning points: a non-terminal event on $\dot R = 0$ with $\texttt{direction} = +1$ (the crossings from inward to outward motion, which are spaced by exactly one period) fires at $T/2,\,3T/2,\,\ldots$, and the period is the mean spacing of those event times over $T\in[0,4000]$ (163 inner turning points, i.e. 162 measured periods over 4000 time units). The inner turning points are used deliberately: the event function $\dot R = 0$ is also satisfied at $t=0$, where the atom is released from rest, so a *terminal* event with $\texttt{direction} = -1$ stops the integration immediately and reports a zero period. The convergence table reads
 
 | tol | max_step 1.0 | 0.5 | 0.1 |
 |---|---|---|---|
