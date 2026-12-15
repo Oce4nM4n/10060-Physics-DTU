@@ -35,10 +35,24 @@ const TOPICS = [
   ['uncertainties', 'Uncertainties and Experimental Method'],
 ]
 
-// How many agents may run at the same time.  The upstream provider that
-// serves this workflow has repeatedly died when more than three ran
-// concurrently, so the batches are deliberately small.
-const BATCH = 3
+// How many agents may run at the same time.
+//
+// THE CAP: the user allows at most FIVE subagents in parallel, across every
+// mechanism.  The workflow therefore has to keep its own peak below that,
+// and the peak is not just the number of critics: while one topic is being
+// verified the other topics of the same batch are still being critiqued, so
+// the worst case is
+//
+//     OUTER_BATCH (critics still running) + OUTER_BATCH x VERIFY_BATCH
+//
+// With OUTER_BATCH = 2 and VERIFY_BATCH = 2 that worst case is 4 agents,
+// which is inside the cap with room to spare.  The earlier run of this
+// workflow used 3 and 3 and peaked at EIGHT concurrent agents, which broke
+// the cap - and the upstream provider has also been seen to die when more
+// than about three agents run at once, so the smaller numbers are safer as
+// well as compliant.
+const OUTER_BATCH = 2
+const VERIFY_BATCH = 2
 
 const FINDING = {
   type: 'object',
@@ -335,8 +349,8 @@ async function critiqueTopic([slug, title]) {
 
   const findings = Array.isArray(crit.findings) ? crit.findings : []
   const verdicts = []
-  for (let j = 0; j < findings.length; j += BATCH) {
-    const chunk = findings.slice(j, j + BATCH)
+  for (let j = 0; j < findings.length; j += VERIFY_BATCH) {
+    const chunk = findings.slice(j, j + VERIFY_BATCH)
     const got = await parallel(chunk.map((f, k) => () => agent(
       VERIFY_PROMPT
         .replace(/\$\{SLUG\}/g, slug)
@@ -362,11 +376,11 @@ async function critiqueTopic([slug, title]) {
 }
 
 const results = []
-for (let i = 0; i < SELECTED.length; i += BATCH) {
-  const chunk = SELECTED.slice(i, i + BATCH)
+for (let i = 0; i < SELECTED.length; i += OUTER_BATCH) {
+  const chunk = SELECTED.slice(i, i + OUTER_BATCH)
   const got = await parallel(chunk.map(t => () => critiqueTopic(t)))
   results.push(...got.filter(Boolean))
-  log(`critique+verify: ${Math.min(i + BATCH, SELECTED.length)}/${SELECTED.length} topics`)
+  log(`critique+verify: ${Math.min(i + OUTER_BATCH, SELECTED.length)}/${SELECTED.length} topics`)
 }
 
 let global = null

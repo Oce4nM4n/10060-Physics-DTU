@@ -101,6 +101,23 @@ def structured_payloads(run_dir: Path) -> dict[str, dict]:
     return out
 
 
+def payload_times(run_dir: Path) -> dict[str, float]:
+    """agentId -> when that agent's transcript was last written.
+
+    A workflow that is resumed re-runs some agents, so the same finding can
+    have been verified twice.  The later verdict is the one that counts, and
+    the transcript's mtime is what orders them.
+    """
+    out: dict[str, float] = {}
+    for path in run_dir.glob("agent-*.jsonl"):
+        agent_id = path.name[len("agent-"):-len(".jsonl")]
+        try:
+            out[agent_id] = path.stat().st_mtime
+        except OSError:
+            continue
+    return out
+
+
 def slug_from_label(label: str, payload: dict) -> str:
     slug = (payload.get("slug") or "").strip()
     if slug:
@@ -165,6 +182,7 @@ def main() -> int:
 
     labels = load_journal(run_dir)
     payloads = structured_payloads(run_dir)
+    times = payload_times(run_dir)
     if not payloads:
         print("no StructuredOutput payload found in %s" % run_dir, file=sys.stderr)
         return 1
@@ -180,7 +198,7 @@ def main() -> int:
             continue
         if label.startswith("verify:"):
             slug = (payload.get("slug") or "").strip()
-            verdicts.setdefault(slug, []).append(payload)
+            verdicts.setdefault(slug, []).append(dict(payload, _mtime=times.get(agent_id, 0.0)))
             continue
         slug = slug_from_label(label, payload)
         if not slug or "/" in slug:
@@ -188,13 +206,18 @@ def main() -> int:
         critiques[slug] = payload
 
     # The verifier payload carries the index of the finding it checked; the
-    # critic's own findings array is the canonical order.
+    # critic's own findings array is the canonical order.  A resumed workflow
+    # can verify the same finding twice; the later verdict is the one that
+    # counts.
     all_findings: dict[str, list[dict]] = {}
     for slug, crit in critiques.items():
-        vs = verdicts.get(slug, [])
+        vs = sorted(verdicts.get(slug, []), key=lambda x: x.get("_mtime", 0.0))
         confirmed = []
         for i, f in enumerate(crit.get("findings") or []):
-            v = next((x for x in vs if x.get("findingIndex") == i), None)
+            v = None
+            for x in vs:
+                if x.get("findingIndex") == i:
+                    v = x
             if v is not None and v.get("refuted") is False:
                 f = dict(f)
                 f["reason"] = v.get("reason", "")
