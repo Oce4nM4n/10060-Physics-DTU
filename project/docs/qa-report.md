@@ -964,6 +964,162 @@ measurement.  It is now a measurement.
   looked.  See §5.8 for the full account and for the one notebook that still
   fails, with the reason.
 
+### 7.6 The hard-questions wave, and what extending the gates found
+
+**Status: the question set is built and every gate on it is green. The
+critique-and-repair pass over it is §7.7.**
+
+#### 7.6.1 The question set
+
+`project/tools/build_hard_questions.py` turns 21 per-topic JSON files in
+`project/docs/hard-questions/` into one page,
+`project/web/hard-questions/index.html`, plus the companion
+`project/docs/hard-questions/README.md`. The set holds **92 questions over 21
+topics, 3–5 per topic** — inside the 2–5 the brief asked for, and every one
+of them is marked `hard`; there is no "medium" filler.
+
+| Topic | Questions | | Topic | Questions |
+|---|---|---|---|---|
+| `collisions` | 4 | | `magnetic-fields-forces` | 4 |
+| `electric-charges-fields` | 4 | | `potential-energy` | 5 |
+| `electric-potential-currents` | 4 | | `rotation` | 5 |
+| `electromagnetic-induction` | 4 | | `sources-magnetic-field` | 5 |
+| `energy-conservation` | 4 | | `sustainability-flywheels` | 4 |
+| `equations-of-motion` | 5 | | `thermodynamics` | 5 |
+| `forces` | 5 | | `uncertainties` | 4 |
+| `generators-motors` | 3 | | `work-and-energy` | 5 |
+| `gravitation` | 4 | | `heat-pumps` | 4 |
+| `harmonic-motion` | 5 | | `kinematics-1d` | 5 |
+| `kinematics-2d` | 4 | | | |
+
+The build is a gate, not a formatter. Each question must carry all ten of
+`id`, `title`, `difficulty`, `concepts`, `examLink`, `problem`, `solution`,
+`answer`, `commonTrap`; `difficulty` must be exactly `hard`; `id` must be
+namespaced to its topic; `problem` and `solution` must be non-empty; and every
+`$` in the four prose fields must be paired. `examLink` may be `null` — that
+is the honest way to say "this one is not from a past paper" — but it may not
+be a broken or invented reference. `build_hard_questions.py --check` reports
+**21 files OK, 92 questions**.
+
+`project/tools/build_index.py` counts the same files into
+`project/web/assets/js/ecosystem-data.js`, so the homepage badge and the
+topic cards cannot drift from the set that is actually published.
+
+#### 7.6.2 The maths gate, extended from the pages to their sources
+
+`project/tools/check_math_render.py` renders every maths span on the site with
+the KaTeX build that actually ships, so a formula KaTeX refuses is caught on
+the command line rather than in the browser. It originally scanned the built
+HTML and the question set. It now also scans the **two sources those pages are
+built from**:
+
+* `project/docs/topics/*.md` — the 21 topic briefs;
+* `project/docs/exercise-data.json` — the exercise index, which is generated
+  from the briefs.
+
+That extension was not a precaution; it found five real defects in the briefs
+(§7.6.3). The current run reports **68 095 maths spans checked, 0 render
+failures** across all four sources.
+
+One subtlety had to be handled to make the briefs scannable: a brief quotes
+its calculator's JavaScript in inline code, and that JavaScript holds template
+placeholders such as `${v0}`. Pairing those dollars would manufacture
+nonsense maths spans — three false positives on the first run. The scanner now
+strips fenced blocks and inline code from Markdown, exactly as it already did
+for `<code>` and `<pre>` in HTML.
+
+#### 7.6.3 Five defects in the briefs, and nine superscripts
+
+The briefs are the source of truth for the exercise index, so a formula that
+KaTeX refuses in a brief reaches `exercise-data.json` and then the exercise
+index page. That is not hypothetical: `check_exercise_index` was already
+reporting **one** difference — the heat-pumps answer row read
+`84\,^\circ\mathrm{c}` on the page and `84\,{}^\circ\mathrm{c}` in the data.
+Repairing the *page* would have been the wrong fix; the brief was repaired and
+the data regenerated from it, and the check now reports **525 exercise rows,
+525 JSON records, 0 differences**.
+
+The extended maths gate then found five more defects in the briefs, all of the
+same family, all of them invisible on the built page because the page had
+already been repaired by hand at some earlier point:
+
+| Brief | Defect | Repair |
+|---|---|---|
+| `collisions.md` | a `\text{...}` closed too early, so the annotation was parsed as maths | close the `\text` group properly |
+| `rotation.md` | the same defect in the precession formula | close the `\text` group properly |
+| `heat-pumps.md` | a `\boxed{...}` was never closed | close the box |
+| `work-and-energy.md` | `\to` inside `\text{...}` — KaTeX runs `\text` in **text** mode, where `\to` does not exist | move `\to` out of the text group |
+| `uncertainties.md` | a stray `$` where the closing `\)` was meant: `\(a$` | restore the `\)` |
+
+The fifth is the dangerous kind, and it is the reason the gate earns its
+place: one mistyped delimiter left the inline maths open and swallowed the
+whole of the next display equation, so a reader saw an unrendered blob where
+a formula should have been. The count of `\(` against `\)` in that file was
+1122 against 1121 — the imbalance is what located it.
+
+`project/tools/fix_brief_maths.py` applies exactly these five repairs. It is
+guarded: every replacement must match its line **exactly once**, and the
+script aborts rather than half-repair a file; running it a second time
+reports "already repaired" instead of failing. The repairs are made with a
+temporary file and a single `os.replace`, so a file is never seen half-written.
+
+Separately, `project/tools/fix_katex_superscript.py` repairs the one form
+KaTeX refuses and LaTeX accepts — a superscript whose base is a spacing
+command:
+
+```
+84\,^\circ\mathrm{C}      ->  KaTeX: "Got group of unknown type: 'internal'"
+84\,{}^\circ\mathrm{C}     ->  renders
+```
+
+The empty group gives the superscript a zero-width base, so the degree sign
+is drawn in the same place as before. Nine such superscripts were repaired in
+`heat-pumps.md`; the tool is idempotent and the maths gate now proves the
+result.
+
+#### 7.6.4 The runtime audit, rewritten as one reproducible command
+
+§7.4 records the runtime audit as it was run then: through the browser
+automation channel, in five chunks, with the page kept awake for the whole of
+each chunk. That was a real run, but it was not reproducible from the
+repository, and the chunking was a workaround for a browser behaviour rather
+than a property of the pages.
+
+The root cause of the chunking was found and removed. The audit page loads
+every topic into a **hidden iframe** (`opacity:0; pointer-events:none;
+z-index:-1`), and a browser does not hand animation frames to a frame it is
+not painting. The topic simulations paint their read-out from an animation
+loop, so inside a hidden iframe they could never be judged at all. The
+original headless attempt ran for 900 s and timed out for exactly this
+reason.
+
+The fix was to stop hiding the pages. `project/tools/runtime_check.js` gained
+an `auditCurrent()` mode that audits the document that is already open, and
+the new driver `project/tools/run_runtime_audit.py` opens **one topic page at
+a time as the top-level document**. The driver also replicates the `/tools/`
+→ `project/tools/` mapping that `project/tools/serve.py` performs, because
+the audit page loads its checker from `../../tools/runtime_check.js` and that
+only resolves under the same mapping.
+
+The result is a single command:
+
+```
+/opt/homebrew/bin/python3 project/tools/run_runtime_audit.py
+```
+
+which reports **21 pages, 21 clean, 0 problems**, with each page receiving
+10–24 real animation frames in the 400 ms window and taking about 1.6 s to
+audit. The per-page result is written to `project/docs/runtime-audit.json`.
+The four Chromium flags that disable background timer throttling, occluded
+window backgrounding, renderer backgrounding and native occlusion are set, so
+the run does not depend on the browser's mood.
+
+**A separate finding came out of writing that driver.** The audit page's
+checker script 404s when only `project/web` is served, because `/tools/` is
+mapped by `serve.py` and not by the directory layout. The symptom surfaced as
+`TypeError: Cannot read properties of undefined (reading 'SLUGS')` — an error
+in the audit harness, not in the pages. It is recorded here because it is the
+kind of thing that is easy to misread as a site defect.
 
 ---
 
