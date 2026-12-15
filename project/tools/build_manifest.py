@@ -255,6 +255,8 @@ def main() -> int:
         ("collect_hq_critique.py", "unpack the critique transcript into repair briefs"),
         ("wave10-fix-hard-questions.js", "Workflow: one repair agent per topic applies the confirmed findings"),
         ("check_pages_browser.py", "open every published page in headless Chromium and report what it does"),
+        ("check_hard_questions_ui.py", "drive the hard-question page's search, filter and solution switch in a browser"),
+        ("add_hard_question_links.py", "link every topic page to that topic's hard questions"),
         ("fix_notebook_table_pipes.py", "repair the markdown tables whose maths contains a pipe"),
         ("final_pass.py", "run the whole repair → rebuild → verify pipeline in one go"),
         ("build_manifest.py", "regenerate this manifest"),

@@ -149,6 +149,11 @@ def main() -> int:
         steps.append(run("check_pages_browser",
                          [str(browser_py), str(TOOLS / "check_pages_browser.py")],
                          allow_fail=True))
+        # The hard-question page is the only page with its own controls, so
+        # it gets a check that actually uses them.
+        steps.append(run("check_hard_questions_ui",
+                         [str(browser_py), str(TOOLS / "check_hard_questions_ui.py")],
+                         allow_fail=True))
     else:
         print("  SKIP  check_pages_browser  (no /opt/homebrew/bin/python3)")
 
