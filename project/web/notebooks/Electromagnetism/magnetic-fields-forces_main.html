@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>magnetic-fields-forces_main.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>magnetic-fields-forces_main.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7808,7 +7797,7 @@ E26 09 (4 November 2026). The reading list (pensum) is OpenStax <em>University P
 vol. 2, sections 11.1-11.5; the note itself says explicitly that it is not the
 reading list, so every formula quoted here is written from scratch and checked
 against the note's own worked solutions.</p>
-<p>Topic website: <a href="../../web/topics/magnetic-fields-forces/index.html">Magnetic Fields and Forces</a></p>
+<p>Topic website: <a href="../../topics/magnetic-fields-forces/index.html">Magnetic Fields and Forces</a></p>
 <h2 id="What-you-should-be-able-to-do-after-this-notebook">What you should be able to do after this notebook<a class="anchor-link" href="#What-you-should-be-able-to-do-after-this-notebook">¶</a></h2><p>The four learning objectives of lecture E26 09 are the syllabus:</p>
 <ol>
 <li>Draw and interpret the magnetic field of a magnet (field lines, tesla vs. gauss).</li>
@@ -7822,14 +7811,47 @@ conductor.</li>
 and the pitch of a charged particle in a uniform field; explain why the field cannot
 change the particle's speed; compute the magnetic dipole moment, the torque and the
 potential energy of a current loop; explain how an electric motor turns.</p>
-<h2 id="The-six-key-equations">The six key equations<a class="anchor-link" href="#The-six-key-equations">¶</a></h2><p>| equation | what it gives | validity |
-|---|---|---|
-| $F = q\,v B\sin\theta$ | magnitude of the magnetic force on one charge | point charge, non-relativistic, $\theta$ between $\vec v$ and $\vec B$ |
-| $r = \dfrac{m v_\perp}{|q| B}$ | radius of the circular part of the orbit | uniform static field, $v_\perp = v\sin\theta$ |
-| $T = \dfrac{2\pi m}{|q| B}$ | cyclotron period | uniform static field; independent of speed |
-| $F = I \ell B\sin\theta$ | force on a straight current segment | steady current, uniform field over the segment |
-| $\vec\tau = \vec\mu \times \vec B$ | torque on a current loop | rigid loop, constant current, uniform field |
-| $U = -\vec\mu \cdot \vec B$ | potential energy of a dipole | same assumptions; $U$ is defined up to a constant |</p>
+<h2 id="The-six-key-equations">The six key equations<a class="anchor-link" href="#The-six-key-equations">¶</a></h2><table>
+<thead>
+<tr>
+<th>equation</th>
+<th>what it gives</th>
+<th>validity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$F = q\,v B\sin\theta$</td>
+<td>magnitude of the magnetic force on one charge</td>
+<td>point charge, non-relativistic, $\theta$ between $\vec v$ and $\vec B$</td>
+</tr>
+<tr>
+<td>$r = \dfrac{m v_\perp}{\lvert{}q\rvert B}$</td>
+<td>radius of the circular part of the orbit</td>
+<td>uniform static field, $v_\perp = v\sin\theta$</td>
+</tr>
+<tr>
+<td>$T = \dfrac{2\pi m}{\lvert{}q\rvert B}$</td>
+<td>cyclotron period</td>
+<td>uniform static field; independent of speed</td>
+</tr>
+<tr>
+<td>$F = I \ell B\sin\theta$</td>
+<td>force on a straight current segment</td>
+<td>steady current, uniform field over the segment</td>
+</tr>
+<tr>
+<td>$\vec\tau = \vec\mu \times \vec B$</td>
+<td>torque on a current loop</td>
+<td>rigid loop, constant current, uniform field</td>
+</tr>
+<tr>
+<td>$U = -\vec\mu \cdot \vec B$</td>
+<td>potential energy of a dipole</td>
+<td>same assumptions; $U$ is defined up to a constant</td>
+</tr>
+</tbody>
+</table>
 <h2 id="Related-course-material">Related course material<a class="anchor-link" href="#Related-course-material">¶</a></h2><ul>
 <li>Exercises: EM week 3 sheet (exercises 1-6) and EM week 4 sheet (exercises 1-6),
 both with official solution files.</li>
@@ -9289,7 +9311,7 @@ and <code>20261111__Opgaver_fra_forelsningen-1.md</code> (weekly problem sets),<
 <li><code>project/docs/exams/papers/dec2024.md</code> (December 2024 exam paper).</li>
 </ul>
 <p>The same questions are worked through on the topic website
-<a href="../../web/topics/magnetic-fields-forces/index.html">Magnetic Fields and Forces</a>, where
+<a href="../../topics/magnetic-fields-forces/index.html">Magnetic Fields and Forces</a>, where
 the calculators <code>magnetic-force-on-charge</code>, <code>cyclotron-orbit</code>, <code>force-on-current-wire</code>,
 <code>loop-torque-and-energy</code> and <code>velocity-selector-and-hall</code> solve them interactively.</p>
 </div>

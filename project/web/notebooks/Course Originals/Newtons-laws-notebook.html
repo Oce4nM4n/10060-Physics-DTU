@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Newtons-laws-notebook</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Newtons-laws-notebook</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7807,7 +7796,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8a3388e8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7ab8af8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7831,7 +7820,7 @@ There should be the same number of equations and unknowns.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cf3f3cea">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=05d9c63d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8189,7 +8178,7 @@ Here we add equations for the parameters with values.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=763f4968">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d20ab1b5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8199,7 +8188,7 @@ Here we add equations for the parameters with values.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7878c844">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=862f5073">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8289,13 +8278,13 @@ $\displaystyle 1.78545454545455$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ff06a6c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c02c6151">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Problem">Problem<a class="anchor-link" href="#Problem">¶</a></h4><p>Two boxes with masses $M$ and $m$ stand on a floor.
+<h4 id="Problem-2">Problem<a class="anchor-link" href="#Problem">¶</a></h4><p>Two boxes with masses $M$ and $m$ stand on a floor.
 The left box is pushed by a constant, horizontal force, $F$.
 The floor surface is smooth.</p>
 <blockquote>
@@ -8313,7 +8302,7 @@ The floor surface is smooth.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2a0fd10">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f4eddcff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8349,7 +8338,7 @@ The floor surface is smooth.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e14afad">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5c3faff3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8411,7 +8400,7 @@ $\displaystyle \frac{F}{M + m}$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3fa76a6f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a3b4be32">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8504,13 +8493,13 @@ $\displaystyle \frac{F m}{M + m}$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=492b09a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ef78bc42">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Problem">Problem<a class="anchor-link" href="#Problem">¶</a></h4><p>A box is placed on an inclined plane. The mass of the box is $m$, the acceleration along the inclined plane is $a$,
+<h4 id="Problem-3">Problem<a class="anchor-link" href="#Problem">¶</a></h4><p>A box is placed on an inclined plane. The mass of the box is $m$, the acceleration along the inclined plane is $a$,
 the angle of the inclined plan with respect to horizontalis $\theta$,
 the kinematic coefficient of friction is $\mu_k$,
 the static coefficient of friction is $\mu_s$, and
@@ -8527,7 +8516,7 @@ $g$ is the acceleration of gravity.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68fbb377">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=97e7a3c1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8566,7 +8555,7 @@ $g$ is the acceleration of gravity.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8379e694">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b9c330e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8643,7 +8632,7 @@ $\displaystyle g m \cos{\left(\theta \right)}$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=37bded00">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=67aa9c9d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8737,7 +8726,7 @@ $\displaystyle \mu_{s} \geq \frac{\sin{\left(\theta \right)}}{\cos{\left(\theta 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=77169ea3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eeaa7e43">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

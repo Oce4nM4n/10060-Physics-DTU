@@ -2,10 +2,10 @@
  "generatedBy": "project/tools/build_knowledge_graph.py",
  "inputs": {
   "topic-sources.json": 21834,
-  "exercise-data.json": 314212,
+  "exercise-data.json": 314424,
   "exam-coverage.json": 23594,
   "interactive-counts.json": 8144,
-  "ecosystem-data.js": 36033
+  "ecosystem-data.js": 36058
  },
  "stats": {
   "nodes": {
@@ -147,7 +147,7 @@
    "formulas": 28,
    "exercises": 20,
    "examItems": 7,
-   "pageBytes": 286419
+   "pageBytes": 286429
   },
   "forces": {
    "title": "Forces and Newton's Laws",
@@ -185,7 +185,7 @@
    "formulas": 35,
    "exercises": 15,
    "examItems": 24,
-   "pageBytes": 305667
+   "pageBytes": 306025
   },
   "equations-of-motion": {
    "title": "Equations of Motion and Numerical Simulation",
@@ -275,10 +275,10 @@
     "potential-energy-two-blocks-spring"
    ],
    "simulations": 3,
-   "formulas": 25,
+   "formulas": 35,
    "exercises": 25,
    "examItems": 1,
-   "pageBytes": 287570
+   "pageBytes": 289144
   },
   "energy-conservation": {
    "title": "Energy Conservation",
@@ -306,7 +306,7 @@
    "formulas": 36,
    "exercises": 24,
    "examItems": 2,
-   "pageBytes": 316966
+   "pageBytes": 317447
   },
   "collisions": {
    "title": "Collisions and Momentum",
@@ -335,7 +335,7 @@
    "formulas": 24,
    "exercises": 21,
    "examItems": 10,
-   "pageBytes": 297550
+   "pageBytes": 297591
   },
   "rotation": {
    "title": "Rotation, Torque and Angular Momentum",
@@ -371,7 +371,7 @@
    "formulas": 43,
    "exercises": 13,
    "examItems": 17,
-   "pageBytes": 294123
+   "pageBytes": 295465
   },
   "harmonic-motion": {
    "title": "Harmonic Motion and Oscillations",
@@ -400,7 +400,7 @@
    "formulas": 22,
    "exercises": 21,
    "examItems": 2,
-   "pageBytes": 282764
+   "pageBytes": 285899
   },
   "gravitation": {
    "title": "Gravitation",
@@ -430,7 +430,7 @@
    "formulas": 60,
    "exercises": 22,
    "examItems": 3,
-   "pageBytes": 323781
+   "pageBytes": 334187
   },
   "thermodynamics": {
    "title": "Thermodynamics",
@@ -474,7 +474,7 @@
    "formulas": 64,
    "exercises": 51,
    "examItems": 29,
-   "pageBytes": 355419
+   "pageBytes": 356902
   },
   "heat-pumps": {
    "title": "Heat Pumps and Refrigerators",
@@ -503,7 +503,7 @@
    "formulas": 29,
    "exercises": 25,
    "examItems": 5,
-   "pageBytes": 267456
+   "pageBytes": 269245
   },
   "sustainability-flywheels": {
    "title": "Sustainability and Flywheel Energy Storage",
@@ -535,7 +535,7 @@
    "formulas": 21,
    "exercises": 8,
    "examItems": 0,
-   "pageBytes": 231430
+   "pageBytes": 233101
   },
   "electric-charges-fields": {
    "title": "Electric Charges and Fields",
@@ -567,7 +567,7 @@
    "formulas": 32,
    "exercises": 31,
    "examItems": 4,
-   "pageBytes": 302992
+   "pageBytes": 306095
   },
   "electric-potential-currents": {
    "title": "Electric Potential and Currents",
@@ -597,7 +597,7 @@
    "formulas": 35,
    "exercises": 21,
    "examItems": 2,
-   "pageBytes": 277860
+   "pageBytes": 277979
   },
   "magnetic-fields-forces": {
    "title": "Magnetic Fields and Forces",
@@ -628,7 +628,7 @@
    "formulas": 31,
    "exercises": 42,
    "examItems": 8,
-   "pageBytes": 279536
+   "pageBytes": 281930
   },
   "sources-magnetic-field": {
    "title": "Sources of Magnetic Fields",
@@ -657,7 +657,7 @@
    "formulas": 56,
    "exercises": 35,
    "examItems": 2,
-   "pageBytes": 326211
+   "pageBytes": 326990
   },
   "electromagnetic-induction": {
    "title": "Electromagnetic Induction",
@@ -684,7 +684,7 @@
    "formulas": 47,
    "exercises": 19,
    "examItems": 3,
-   "pageBytes": 258945
+   "pageBytes": 263227
   },
   "generators-motors": {
    "title": "Generators and Electric Motors",
@@ -709,7 +709,7 @@
    "formulas": 46,
    "exercises": 32,
    "examItems": 0,
-   "pageBytes": 293573
+   "pageBytes": 294602
   }
  },
  "concepts": {
@@ -1448,7 +1448,7 @@
    "priority": "HIGH",
    "exercises": 25,
    "examItems": 1,
-   "formulas": 25,
+   "formulas": 35,
    "calculators": 5,
    "simulations": 3,
    "sources": 4,

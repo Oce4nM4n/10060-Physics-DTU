@@ -70,6 +70,14 @@ PLACEHOLDERS = [
 # fired 1159 false positives on correct pages.
 DISPLAY_MATH = re.compile(r"\$\$.*?\$\$", re.S)
 
+# A published page must not need the network: every script and stylesheet it
+# loads has to be vendored.  An ordinary external hyperlink in prose is fine -
+# a student may want to read the Wikipedia article - but a <script src> or a
+# <link href> pointing at a CDN means the page breaks offline.
+CDN_ASSET_RE = re.compile(
+    r"""<(?:script|link)\b[^>]*\b(?:src|href)\s*=\s*["'](https?://[^"']+)["']""",
+    re.I)
+
 HREF_RE = re.compile(r"""(?:href|src)\s*=\s*["']([^"']+)["']""", re.I)
 ID_RE = re.compile(r"""\bid\s*=\s*["']([^"']+)["']""", re.I)
 META_RE = re.compile(r"""<meta\s+name\s*=\s*["']([^"']+)["']\s+content\s*=\s*["']([^"']*)["']""", re.I)
@@ -148,8 +156,15 @@ def find_stray_lt(raw: str) -> list[int]:
     return out
 
 
-def check_common(path: Path, errors: list[str], warnings: list[str]) -> dict:
+def check_common(path: Path, errors: list[str], warnings: list[str], *,
+                 prose: bool = True) -> dict:
     """Checks that apply to EVERY page of the site, topic or central.
+
+    ``prose`` is False for pages that legitimately contain source code - the
+    rendered notebooks, whose code cells hold Python.  A '<' in a code cell
+    and a '$' in a shell command are correct there, so the prose-only checks
+    (stray '<', placeholder words, unpaired '$') are skipped; the structural
+    checks (link targets, anchors, duplicate ids) always run.
 
     Returns the ids and the runtime ids so a caller can add its own
     page-specific checks.
@@ -163,7 +178,7 @@ def check_common(path: Path, errors: list[str], warnings: list[str]) -> dict:
     # A '<' followed by a letter starts a TAG in HTML, so "$v_2<v_3<v_1$"
     # is parsed as an unknown element and swallows the rest of the line.
     # The comparison operator has to be written as an HTML entity.
-    strays = find_stray_lt(raw)
+    strays = find_stray_lt(raw) if prose else []
     if strays:
         sample = raw[max(0, strays[0] - 40):strays[0] + 40].replace("\n", " ")
         # "&" + "lt;" so that this source line itself never contains a bare
@@ -214,22 +229,30 @@ def check_common(path: Path, errors: list[str], warnings: list[str]) -> dict:
             errors.append(f"{rel}: missing link target does not exist: {target}")
 
     # ---- content smells ----------------------------------------------------
-    text = strip_tags(raw)
-    low = text.lower()
-    for p in PLACEHOLDERS:
-        if re.search(rf"\b{re.escape(p)}\b", low):
-            warnings.append(f"{rel}: possible placeholder text {p!r}")
-    # Unpaired $ delimiters are the real rendering failure.  Remove the
-    # well-formed display-math regions first, then look for a stray '$'.
-    residual = DISPLAY_MATH.sub(" ", text)
-    residual = re.sub(r"\\\[.*?\\\]", " ", residual, flags=re.S)
-    residual = re.sub(r"\\\(.*?\\\)", " ", residual, flags=re.S)
-    stray = residual.count("$")
-    if stray % 2 == 1:
-        warnings.append(f"{rel}: odd number of unpaired '$' delimiters ({stray}) "
-                        f"- some math will not render")
-    if "\\frac" in text and "katex" not in raw.lower():
-        warnings.append(f"{rel}: literal \\frac with no KaTeX")
+    if prose:
+        text = strip_tags(raw)
+        low = text.lower()
+        for p in PLACEHOLDERS:
+            if re.search(rf"\b{re.escape(p)}\b", low):
+                warnings.append(f"{rel}: possible placeholder text {p!r}")
+        # Unpaired $ delimiters are the real rendering failure.  Remove the
+        # well-formed display-math regions first, then look for a stray '$'.
+        residual = DISPLAY_MATH.sub(" ", text)
+        residual = re.sub(r"\\\[.*?\\\]", " ", residual, flags=re.S)
+        residual = re.sub(r"\\\(.*?\\\)", " ", residual, flags=re.S)
+        stray = residual.count("$")
+        if stray % 2 == 1:
+            warnings.append(f"{rel}: odd number of unpaired '$' delimiters ({stray}) "
+                            f"- some math will not render")
+        if "\\frac" in text and "katex" not in raw.lower():
+            warnings.append(f"{rel}: literal \\frac with no KaTeX")
+
+    # ---- the page must not need the network --------------------------------
+    for m in CDN_ASSET_RE.finditer(raw):
+        errors.append(
+            f"{rel}: loads {m.group(1)} from the network - every script and "
+            f"stylesheet has to be vendored so the page works offline"
+        )
 
     # ---- duplicate ids -----------------------------------------------------
     # Two elements with the same id make every link to that id jump to the
@@ -354,6 +377,26 @@ def main() -> int:
             warnings.append(f"project/web/{rel_path}: no KaTeX reference")
         info["kind"] = "central"
         pages.append(info)
+
+    # ---- the rendered notebooks --------------------------------------------
+    # These were invisible to the checker until now, and that is how 53
+    # notebook -> topic links were broken for months without anybody
+    # noticing: the sweep stopped at the 26 pages above.  A rendered notebook
+    # is prose AND source code, so the prose-only checks are skipped, but the
+    # link targets, the anchors, the duplicate ids and the offline rule all
+    # apply.  The notebook hub itself is already in the list above.
+    nbdir = WEB / "notebooks"
+    if nbdir.is_dir():
+        for p in sorted(nbdir.rglob("*.html")):
+            if p.parent == nbdir:
+                # project/web/notebooks/index.html - the hub, already checked.
+                continue
+            info = check_common(p, errors, warnings, prose=False)
+            raw = p.read_text(encoding="utf-8", errors="replace")
+            if "katex" not in raw.lower():
+                errors.append(f"{p.relative_to(ROOT)}: no KaTeX reference")
+            info["kind"] = "notebook"
+            pages.append(info)
 
     report = {
         "pages": len(pages),

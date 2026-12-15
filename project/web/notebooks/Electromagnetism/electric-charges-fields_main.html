@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>electric-charges-fields_main.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>electric-charges-fields_main.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7803,7 +7792,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Electric-Charges-and-Fields">Electric Charges and Fields<a class="anchor-link" href="#Electric-Charges-and-Fields">¶</a></h1><p><strong>DTU 10060 Physics (PG) — Electromagnetism, week 7 of 13 (autumn block, E26)</strong></p>
-<p>Topic website: <a href="../../web/topics/electric-charges-fields/index.html">Electric Charges and Fields</a></p>
+<p>Topic website: <a href="../../topics/electric-charges-fields/index.html">Electric Charges and Fields</a></p>
 <p>This notebook is the computational companion to the topic page. Everything in it is
 <strong>electrostatics</strong>: the charges are at rest, or move slowly enough that the magnetic
 force $q\vec v\times\vec B$ can be ignored, and every charge is treated as a point
@@ -7845,20 +7834,77 @@ assemble a system of charges.</li>
 charges, lines, rings, disks, infinite sheets and parallel plates; and the motion
 of a charged particle in a uniform field.</li>
 </ol>
-<h2 id="Key-equations-used-in-this-notebook">Key equations used in this notebook<a class="anchor-link" href="#Key-equations-used-in-this-notebook">¶</a></h2><p>| Quantity | Formula | Validity condition |
-|---|---|---|
-| Coulomb force | $\vec F_{12}=k\,\dfrac{q_1q_2}{r_{12}^2}\hat r_{12}$ | point charges (or $r\gg R$), static, vacuum |
-| Coulomb constant | $k=1/(4\pi\epsilon_0)=8.99\times10^{9}$ | $\epsilon_0=8.85\times10^{-12}$ |
-| Electric field | $\vec E=\vec F/q_{\rm test}$, $q_{\rm test}&gt;0$ | test charge small enough not to disturb the source |
-| Force on a charge | $\vec F=q\vec E$ | sign of $q$ flips the force direction |
-| Field of a point charge | $E=k|q|/r^2$ | static point charge, vacuum |
-| Field of an infinite sheet | $E=|\sigma|/(2\epsilon_0)$ | infinite, uniform; independent of distance |
-| Two parallel plates | $E=\sigma/\epsilon_0$ between, $0$ outside | infinite plates, away from the edges |
-| Acceleration in a uniform field | $a=qE/m$ | uniform $\vec E$, non-relativistic, no other force |
-| Pair potential energy | $U=kq_1q_2/r$ with $U(\infty)=0$ | point charges |
-| Energy of $N$ charges | $U=\sum_{i&lt;j}k\,q_iq_j/r_{ij}$ | each pair counted exactly once |
-| Work done by the field | $W_{\rm felt}=-\Delta U$ | electrostatic field is conservative |
-| Energy conservation | $\tfrac12mv_1^2+U_1=\tfrac12mv_2^2+U_2$ | only electric forces act; count both bodies |</p>
+<h2 id="Key-equations-used-in-this-notebook">Key equations used in this notebook<a class="anchor-link" href="#Key-equations-used-in-this-notebook">¶</a></h2><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coulomb force</td>
+<td>$\vec F_{12}=k\,\dfrac{q_1q_2}{r_{12}^2}\hat r_{12}$</td>
+<td>point charges (or $r\gg R$), static, vacuum</td>
+</tr>
+<tr>
+<td>Coulomb constant</td>
+<td>$k=1/(4\pi\epsilon_0)=8.99\times10^{9}$</td>
+<td>$\epsilon_0=8.85\times10^{-12}$</td>
+</tr>
+<tr>
+<td>Electric field</td>
+<td>$\vec E=\vec F/q_{\rm test}$, $q_{\rm test}&gt;0$</td>
+<td>test charge small enough not to disturb the source</td>
+</tr>
+<tr>
+<td>Force on a charge</td>
+<td>$\vec F=q\vec E$</td>
+<td>sign of $q$ flips the force direction</td>
+</tr>
+<tr>
+<td>Field of a point charge</td>
+<td>$E=k\lvert{}q\rvert/r^2$</td>
+<td>static point charge, vacuum</td>
+</tr>
+<tr>
+<td>Field of an infinite sheet</td>
+<td>$E=\lvert\sigma\rvert/(2\epsilon_0)$</td>
+<td>infinite, uniform; independent of distance</td>
+</tr>
+<tr>
+<td>Two parallel plates</td>
+<td>$E=\sigma/\epsilon_0$ between, $0$ outside</td>
+<td>infinite plates, away from the edges</td>
+</tr>
+<tr>
+<td>Acceleration in a uniform field</td>
+<td>$a=qE/m$</td>
+<td>uniform $\vec E$, non-relativistic, no other force</td>
+</tr>
+<tr>
+<td>Pair potential energy</td>
+<td>$U=kq_1q_2/r$ with $U(\infty)=0$</td>
+<td>point charges</td>
+</tr>
+<tr>
+<td>Energy of $N$ charges</td>
+<td>$U=\sum_{i&lt;j}k\,q_iq_j/r_{ij}$</td>
+<td>each pair counted exactly once</td>
+</tr>
+<tr>
+<td>Work done by the field</td>
+<td>$W_{\rm felt}=-\Delta U$</td>
+<td>electrostatic field is conservative</td>
+</tr>
+<tr>
+<td>Energy conservation</td>
+<td>$\tfrac12mv_1^2+U_1=\tfrac12mv_2^2+U_2$</td>
+<td>only electric forces act; count both bodies</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Unit reminders (the note's own table).</strong> $1\,\mathrm{nC}=10^{-9}\,\mathrm{C}$,
 $1\,\mu\mathrm{C}=10^{-6}\,\mathrm{C}$, $1\,\mathrm{cm}=0.01\,\mathrm{m}$,
 $1\,\mathrm{pJ}=10^{-12}\,\mathrm{J}$.</p>
@@ -7916,14 +7962,47 @@ element.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.5-Fields-of-continuous-charge-distributions">1.5 Fields of continuous charge distributions<a class="anchor-link" href="#1.5-Fields-of-continuous-charge-distributions">¶</a></h3><p>| Distribution | Field on the symmetry axis / bisector | Validity |
-|---|---|---|
-| Infinite line, density $\lambda$ | $E=\dfrac{2k|\lambda|}{r}=\dfrac{|\lambda|}{2\pi\epsilon_0 r}$ | infinite, thin, uniform |
-| Finite line, length $L$, on the perpendicular bisector at distance $z$ | $E=\dfrac{k\lambda Lz}{z\sqrt{z^2+L^2/4}}$ | uniform $\lambda$; bisector only |
-| Ring, radius $R$, total charge $Q$, on the axis at $z$ | $E=\dfrac{kQz}{(z^2+R^2)^{3/2}}$ | thin uniform ring; axis only |
-| Disk, radius $R$, density $\sigma$, on the axis at $z$ | $E=\dfrac{|\sigma|}{2\epsilon_0}\left(1-\dfrac{z}{\sqrt{R^2+z^2}}\right)$ | uniform $\sigma$; axis only |
-| Infinite plane, density $\sigma$ | $E=\dfrac{|\sigma|}{2\epsilon_0}$ | infinite, uniform; independent of distance |
-| Two parallel plates $\pm\sigma$ | $E=\dfrac{\sigma}{\epsilon_0}$ between, $0$ outside | infinite plates, away from the edges |</p>
+<h3 id="1.5-Fields-of-continuous-charge-distributions">1.5 Fields of continuous charge distributions<a class="anchor-link" href="#1.5-Fields-of-continuous-charge-distributions">¶</a></h3><table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Field on the symmetry axis / bisector</th>
+<th>Validity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infinite line, density $\lambda$</td>
+<td>$E=\dfrac{2k\lvert\lambda\rvert}{r}=\dfrac{\lvert\lambda\rvert}{2\pi\epsilon_0 r}$</td>
+<td>infinite, thin, uniform</td>
+</tr>
+<tr>
+<td>Finite line, length $L$, on the perpendicular bisector at distance $z$</td>
+<td>$E=\dfrac{k\lambda L}{z\sqrt{z^2+L^2/4}}$</td>
+<td>uniform $\lambda$; bisector only</td>
+</tr>
+<tr>
+<td>Ring, radius $R$, total charge $Q$, on the axis at $z$</td>
+<td>$E=\dfrac{kQz}{(z^2+R^2)^{3/2}}$</td>
+<td>thin uniform ring; axis only</td>
+</tr>
+<tr>
+<td>Disk, radius $R$, density $\sigma$, on the axis at $z$</td>
+<td>$E=\dfrac{\lvert\sigma\rvert}{2\epsilon_0}\left(1-\dfrac{z}{\sqrt{R^2+z^2}}\right)$</td>
+<td>uniform $\sigma$; axis only</td>
+</tr>
+<tr>
+<td>Infinite plane, density $\sigma$</td>
+<td>$E=\dfrac{\lvert\sigma\rvert}{2\epsilon_0}$</td>
+<td>infinite, uniform; independent of distance</td>
+</tr>
+<tr>
+<td>Two parallel plates $\pm\sigma$</td>
+<td>$E=\dfrac{\sigma}{\epsilon_0}$ between, $0$ outside</td>
+<td>infinite plates, away from the edges</td>
+</tr>
+</tbody>
+</table>
 <p>Two limits worth memorizing: a ring or disk far away ($z\gg R$) behaves like a point
 charge $kQ/z^2$, and a very long line ($L\to\infty$) behaves like an infinite line.</p>
 <h3 id="1.6-A-charged-particle-in-a-uniform-field">1.6 A charged particle in a uniform field<a class="anchor-link" href="#1.6-A-charged-particle-in-a-uniform-field">¶</a></h3><p>With $\vec a=q\vec E/m$ constant, the motion is exactly the projectile motion of
@@ -8264,7 +8343,7 @@ g        = 9.81 m/s^2
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.</span><span class="si">{</span><span class="n">digits</span><span class="si">}</span><span class="s2">g</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">unit</span><span class="si">}</span><span class="s2">"</span>
 
 
-<span class="c1"># ---------------------------------------------------------------</span>
+<span class="c1"># ============================================================</span>
 <span class="c1"># 4. USER INPUTS  — edit these values and re-run this cell</span>
 <span class="c1"># ---------------------------------------------------------------</span>
 <span class="n">q1</span> <span class="o">=</span> <span class="mf">2.00e-9</span>           <span class="c1"># charge 1                 [C]</span>
@@ -9058,7 +9137,7 @@ plane at $d = 1.0$ cm and the apex of the free parabola at 1.5 cm.</li>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[15]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;matplotlib.legend.Legend at 0x114b3dbe0&gt;</pre>
+<pre>&lt;matplotlib.legend.Legend at 0x112adf620&gt;</pre>
 </div>
 </div>
 </div>
@@ -9552,8 +9631,8 @@ test charge flips.</li>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="9.-Exercise-applications">9. Exercise applications<a class="anchor-link" href="#9.-Exercise-applications">¶</a></h2><p>Representative course exercises with short original solutions. The complete list, with
 links to the individual calculators, is on the topic page under
-<a href="../../web/topics/electric-charges-fields/index.html#exercises">Exercises</a> and
-<a href="../../web/topics/electric-charges-fields/index.html#calculators">Calculators</a>.</p>
+<a href="../../topics/electric-charges-fields/index.html#exercises">Exercises</a> and
+<a href="../../topics/electric-charges-fields/index.html#calculators">Calculators</a>.</p>
 <p><strong>Sources.</strong> <em>Exercises EM week 1</em> (with the official solutions and the course answer
 key <code>Exercises_EM_week1_correct_answers</code>), and note 7 of 12,
 <code>noter-07-ladning-og-felt</code>, section 9 "Opgaveeksempler". The official answer key is

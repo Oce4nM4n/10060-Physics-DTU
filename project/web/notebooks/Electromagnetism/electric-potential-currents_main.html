@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>electric-potential-currents_main.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>electric-potential-currents_main.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7804,7 +7793,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Electric-Potential-and-Currents">Electric Potential and Currents<a class="anchor-link" href="#Electric-Potential-and-Currents">¶</a></h1><p><em>DTU 10060 Physics (PG) — computational notebook for the slug <code>electric-potential-currents</code></em></p>
 <h2 id="Introduction">Introduction<a class="anchor-link" href="#Introduction">¶</a></h2><p>This notebook is the numerical companion to the topic page
-<a href="../../web/topics/electric-potential-currents/index.html">Electric Potential and Currents</a>.
+<a href="../../topics/electric-potential-currents/index.html">Electric Potential and Currents</a>.
 It treats three questions as one story:</p>
 <ol>
 <li><strong>How much energy does a charge carry per unit charge at a point?</strong> — the electric potential <code>V</code>.</li>
@@ -8508,7 +8497,13 @@ relative difference            : 2.55e-08
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>4.5  Field from the potential: numerical -grad V against the analytic field
-    numerical  |E| at r = 0.10 m :     9000.0 V/m
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>    numerical  |E| at r = 0.10 m :     9000.0 V/m
     analytic   k Q / r^2                 :     8990.0 V/m
     relative difference                   : 0.111 %
 
@@ -9840,7 +9835,7 @@ ALL SELF-CHECKS PASSED
 | <code>wire_temperature_steady(V, R0, alpha, T0, h, T_amb)</code> | closed-form steady state of the thermal balance |
 | <code>check_value(label, computed, expected, ...)</code> | prints PASS or FAIL for one check |</p>
 <p><strong>Where to go next.</strong> The topic page
-<a href="../../web/topics/electric-potential-currents/index.html">Electric Potential and Currents</a>
+<a href="../../topics/electric-potential-currents/index.html">Electric Potential and Currents</a>
 carries the five calculators, the three interactive models, the formula cheatsheet and the
 full exercise index with the method for each item.</p>
 </div>

@@ -127,6 +127,22 @@ def slug_from_label(label: str, payload: dict) -> str:
     return label.strip()
 
 
+def verdicts_from_payload(payload: dict) -> list[dict]:
+    """The verdicts one verifier agent produced.
+
+    Two shapes have to be understood.  The first version of the workflow
+    spawned one verifier per finding, and that agent answered with a single
+    verdict object.  The current version gives one verifier the whole finding
+    list and it answers with an array of verdicts.  A transcript may hold
+    either, so both are unpacked here into the same flat list.
+    """
+    if isinstance(payload.get("verdicts"), list):
+        return [v for v in payload["verdicts"] if isinstance(v, dict)]
+    if "refuted" in payload:
+        return [payload]
+    return []
+
+
 def render_brief(slug: str, findings: list[dict], critic: dict | None) -> str:
     lines = [f"# Hard questions — repair brief: {slug}", ""]
     if critic:
@@ -198,7 +214,9 @@ def main() -> int:
             continue
         if label.startswith("verify:"):
             slug = (payload.get("slug") or "").strip()
-            verdicts.setdefault(slug, []).append(dict(payload, _mtime=times.get(agent_id, 0.0)))
+            mtime = times.get(agent_id, 0.0)
+            for v in verdicts_from_payload(payload):
+                verdicts.setdefault(slug, []).append(dict(v, slug=slug, _mtime=mtime))
             continue
         slug = slug_from_label(label, payload)
         if not slug or "/" in slug:

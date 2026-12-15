@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>electromagnetic-induction_main.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>electromagnetic-induction_main.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7803,7 +7792,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Electromagnetic-Induction">Electromagnetic Induction<a class="anchor-link" href="#Electromagnetic-Induction">¶</a></h1><p><strong>DTU 10060 Physics (PG) — worked learning notebook</strong>  ·  slug <code>electromagnetic-induction</code></p>
-<p>Topic website: <a href="../../web/topics/electromagnetic-induction/index.html">Electromagnetic Induction</a></p>
+<p>Topic website: <a href="../../topics/electromagnetic-induction/index.html">Electromagnetic Induction</a></p>
 <h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><p>A static magnetic field does no work on a charge, so it can never push a current around a
 closed loop. What does is a <strong>changing magnetic flux</strong>: whenever the flux through a
 conducting loop changes, an electromotive force (emf) appears around the loop, and an
@@ -9152,7 +9141,13 @@ Jun2025-Q24: the external field therefore points INTO the page and grows (offici
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Jun2025-Q25: the induced current grows with the falling speed: I(0) = 0.000 A, I(2 s) = 248.044 A  (statement D)
+<pre>Jun2025-Q25: the induced current grows with the falling speed: I(0) = 0.000 A, I(2 s) = 248.044 A  (statement D)</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
 Jun2025-Q25: the acceleration is always below g: a = 3.6180 m/s^2 &lt; g = 9.81 m/s^2  (statement B)
 Jun2025-Q25: the magnetic force acts upwards, so the loop falls slower than in free fall (free fall would give 19.620 m, the loop falls 14.436 m)
 </pre>
@@ -9717,8 +9712,9 @@ statements inside one multiple-choice question of a four-hour paper that covers 
 whole course (December 2024, December 2025 and the June 2025 paper of course 10062).</p>
 <p><strong>Source files.</strong> Every quoted number comes from the course material below; the prose,
 the worked examples and the plots in this notebook are original. The text extractions
-live in <code>project/extracted/text/</code>, the exam documentation in
-<code>project/docs/exams/papers/</code>.</p>
+live in <code>project/extracted/text/</code> (the weekly problem sets only as transcripts, in
+<code>project/extracted/text/opgave-transcripts/</code>, because their PDF text extraction is empty),
+the exam documentation in <code>project/docs/exams/papers/</code>.</p>
 <table>
 <thead>
 <tr>
@@ -9740,12 +9736,20 @@ live in <code>project/extracted/text/</code>, the exam documentation in
 <td><code>allSlides_E26_11_elektromagneter_og_induktion_10060_alec_pdf.txt</code></td>
 </tr>
 <tr>
-<td>WPS-20261118-29.2, -29.22</td>
-<td><code>allSlides_20261118_Opgaver_fra_forel_sningen_pdf.txt</code></td>
+<td>WPS-20261118-29.2</td>
+<td><code>opgave-transcripts/20261118__Opgaver_fra_forelsningen-2.md</code> (transcript; the PDF text extraction <code>allSlides_20261118_Opgaver_fra_forel_sningen_pdf.txt</code> is empty)</td>
 </tr>
 <tr>
-<td>WPS-20261126-29.24, -29.36</td>
-<td><code>allSlides_20261126_Opgaver_fra_forel_sningen_pdf.txt</code></td>
+<td>WPS-20261118-29.22</td>
+<td><code>opgave-transcripts/20261118__Opgaver_fra_forelsningen-3.md</code> (transcript; the PDF text extraction <code>allSlides_20261118_Opgaver_fra_forel_sningen_pdf.txt</code> is empty)</td>
+</tr>
+<tr>
+<td>WPS-20261126-29.24</td>
+<td><code>opgave-transcripts/20261126__Opgaver_fra_forelsningen-1.md</code> (transcript; the PDF text extraction <code>allSlides_20261126_Opgaver_fra_forel_sningen_pdf.txt</code> is empty)</td>
+</tr>
+<tr>
+<td>WPS-20261126-29.36</td>
+<td><code>opgave-transcripts/20261126__Opgaver_fra_forelsningen-2.md</code> (transcript; the PDF text extraction <code>allSlides_20261126_Opgaver_fra_forel_sningen_pdf.txt</code> is empty)</td>
 </tr>
 <tr>
 <td>EMW5-EX3, EMW5-EX4</td>

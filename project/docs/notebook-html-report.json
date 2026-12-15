@@ -1,12 +1,423 @@
 {
   "results": [
     {
+      "notebook": "project/notebooks/Collisions/collisions_main.ipynb",
+      "html": "project/web/notebooks/Collisions/collisions_main.html",
+      "ipynb_copy": "project/web/notebooks/Collisions/collisions_main.ipynb",
+      "figuresCopied": 8,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 2,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 9.3,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Data-analysis-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Data-analysis-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Data-analysis-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.2,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Experiments-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Experiments-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Experiments-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.0,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Graphs-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Graphs-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Graphs-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.2,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Gravitation-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Gravitation-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Gravitation-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 1
+      },
+      "status": "PASS",
+      "seconds": 2.3,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Kinematics-2D-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Kinematics-2D-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Kinematics-2D-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.1,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Kinematics1D-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Kinematics1D-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Kinematics1D-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.1,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Newtons-laws-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Newtons-laws-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Newtons-laws-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.1,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Numpy-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Numpy-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Numpy-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.1,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.ipynb",
+      "html": "project/web/notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.0,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Problems-in-uncertainty-Solutions.ipynb",
+      "html": "project/web/notebooks/Course Originals/Problems-in-uncertainty-Solutions.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Problems-in-uncertainty-Solutions.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.1,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Problems-in-uncertainty.ipynb",
+      "html": "project/web/notebooks/Course Originals/Problems-in-uncertainty.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Problems-in-uncertainty.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.0,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Simulation-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Simulation-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Simulation-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.3,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Uncertainties-notebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/Uncertainties-notebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Uncertainties-notebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.1,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/Work-and-Energy.ipynb",
+      "html": "project/web/notebooks/Course Originals/Work-and-Energy.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/Work-and-Energy.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.2,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/exam.ipynb",
+      "html": "project/web/notebooks/Course Originals/exam.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/exam.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.0,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/mynotebook.ipynb",
+      "html": "project/web/notebooks/Course Originals/mynotebook.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/mynotebook.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.0,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/new.ipynb",
+      "html": "project/web/notebooks/Course Originals/new.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/new.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.0,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/physics_python_cheatsheet.ipynb",
+      "html": "project/web/notebooks/Course Originals/physics_python_cheatsheet.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/physics_python_cheatsheet.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.5,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.ipynb",
+      "html": "project/web/notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.html",
+      "ipynb_copy": "project/web/notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 0,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 2.3,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/electric-charges-fields_exercises.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/electric-charges-fields_exercises.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/electric-charges-fields_exercises.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 1,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 6.8,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/electric-charges-fields_main.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/electric-charges-fields_main.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/electric-charges-fields_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 3,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.9,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/electric-potential-currents_main.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/electric-potential-currents_main.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/electric-potential-currents_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 2,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 8.4,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/electromagnetic-induction_main.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/electromagnetic-induction_main.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/electromagnetic-induction_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 1,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.7,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/generators-motors_exercises.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 2,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.0,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/generators-motors_main.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/generators-motors_main.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/generators-motors_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 2,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 11.6,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Electromagnetism/magnetic-fields-forces_main.ipynb",
+      "html": "project/web/notebooks/Electromagnetism/magnetic-fields-forces_main.html",
+      "ipynb_copy": "project/web/notebooks/Electromagnetism/magnetic-fields-forces_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 2,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 16.6,
+      "errors": []
+    },
+    {
       "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb",
       "html": "project/web/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.html",
       "ipynb_copy": "project/web/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb",
       "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 1,
+        "externalAssetsRemoved": 0
+      },
       "status": "PASS",
-      "seconds": 10.3,
+      "seconds": 9.8,
       "errors": []
     },
     {
@@ -14,6 +425,12 @@
       "html": "project/web/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.html",
       "ipynb_copy": "project/web/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb",
       "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 1,
+        "externalAssetsRemoved": 0
+      },
       "status": "PASS",
       "seconds": 6.4,
       "errors": []
@@ -23,8 +440,284 @@
       "html": "project/web/notebooks/Electromagnetism/sources-magnetic-field_main.html",
       "ipynb_copy": "project/web/notebooks/Electromagnetism/sources-magnetic-field_main.ipynb",
       "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 2,
+        "externalAssetsRemoved": 0
+      },
       "status": "PASS",
       "seconds": 9.0,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Energy Conservation/energy-conservation_main.ipynb",
+      "html": "project/web/notebooks/Energy Conservation/energy-conservation_main.html",
+      "ipynb_copy": "project/web/notebooks/Energy Conservation/energy-conservation_main.ipynb",
+      "figuresCopied": 8,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 2,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.4,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Equations of Motion/equations-of-motion_main.ipynb",
+      "html": "project/web/notebooks/Equations of Motion/equations-of-motion_main.html",
+      "ipynb_copy": "project/web/notebooks/Equations of Motion/equations-of-motion_main.ipynb",
+      "figuresCopied": 18,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 11,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 64.1,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Forces/forces_main.ipynb",
+      "html": "project/web/notebooks/Forces/forces_main.html",
+      "ipynb_copy": "project/web/notebooks/Forces/forces_main.ipynb",
+      "figuresCopied": 7,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 5,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.4,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Gravitation/gravitation_main.ipynb",
+      "html": "project/web/notebooks/Gravitation/gravitation_main.html",
+      "ipynb_copy": "project/web/notebooks/Gravitation/gravitation_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 4,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.8,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Gravitation/gravitation_orbits.ipynb",
+      "html": "project/web/notebooks/Gravitation/gravitation_orbits.html",
+      "ipynb_copy": "project/web/notebooks/Gravitation/gravitation_orbits.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 3,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 6.4,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Harmonic Motion/harmonic-motion_main.ipynb",
+      "html": "project/web/notebooks/Harmonic Motion/harmonic-motion_main.html",
+      "ipynb_copy": "project/web/notebooks/Harmonic Motion/harmonic-motion_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 21,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 13.2,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb",
+      "html": "project/web/notebooks/Harmonic Motion/harmonic-motion_resonance.html",
+      "ipynb_copy": "project/web/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 12,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 38.5,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Kinematics/kinematics-1d_exercises.ipynb",
+      "html": "project/web/notebooks/Kinematics/kinematics-1d_exercises.html",
+      "ipynb_copy": "project/web/notebooks/Kinematics/kinematics-1d_exercises.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 7,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 6.8,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Kinematics/kinematics-1d_main.ipynb",
+      "html": "project/web/notebooks/Kinematics/kinematics-1d_main.html",
+      "ipynb_copy": "project/web/notebooks/Kinematics/kinematics-1d_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 6,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.4,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Kinematics/kinematics-1d_numpy_primer.ipynb",
+      "html": "project/web/notebooks/Kinematics/kinematics-1d_numpy_primer.html",
+      "ipynb_copy": "project/web/notebooks/Kinematics/kinematics-1d_numpy_primer.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 7,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 6.1,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Kinematics/kinematics-2d_main.ipynb",
+      "html": "project/web/notebooks/Kinematics/kinematics-2d_main.html",
+      "ipynb_copy": "project/web/notebooks/Kinematics/kinematics-2d_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 1,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.8,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Rotation/rotation_main.ipynb",
+      "html": "project/web/notebooks/Rotation/rotation_main.html",
+      "ipynb_copy": "project/web/notebooks/Rotation/rotation_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 3,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.5,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Sustainability/sustainability-flywheels_main.ipynb",
+      "html": "project/web/notebooks/Sustainability/sustainability-flywheels_main.html",
+      "ipynb_copy": "project/web/notebooks/Sustainability/sustainability-flywheels_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 2,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 10.7,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Thermodynamics/heat-pumps_main.ipynb",
+      "html": "project/web/notebooks/Thermodynamics/heat-pumps_main.html",
+      "ipynb_copy": "project/web/notebooks/Thermodynamics/heat-pumps_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 10,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.6,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Thermodynamics/thermodynamics_main.ipynb",
+      "html": "project/web/notebooks/Thermodynamics/thermodynamics_main.html",
+      "ipynb_copy": "project/web/notebooks/Thermodynamics/thermodynamics_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 5,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.8,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Uncertainties/uncertainties_main.ipynb",
+      "html": "project/web/notebooks/Uncertainties/uncertainties_main.html",
+      "ipynb_copy": "project/web/notebooks/Uncertainties/uncertainties_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 4,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 7.3,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Work and Energy/potential-energy_main.ipynb",
+      "html": "project/web/notebooks/Work and Energy/potential-energy_main.html",
+      "ipynb_copy": "project/web/notebooks/Work and Energy/potential-energy_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 1,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 9.2,
+      "errors": []
+    },
+    {
+      "notebook": "project/notebooks/Work and Energy/work-and-energy_main.ipynb",
+      "html": "project/web/notebooks/Work and Energy/work-and-energy_main.html",
+      "ipynb_copy": "project/web/notebooks/Work and Energy/work-and-energy_main.ipynb",
+      "figuresCopied": 0,
+      "postprocessed": {
+        "katex": 1,
+        "requireRemoved": 1,
+        "linksFixed": 5,
+        "externalAssetsRemoved": 0
+      },
+      "status": "PASS",
+      "seconds": 9.5,
       "errors": []
     }
   ]

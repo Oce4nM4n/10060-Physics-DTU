@@ -14,8 +14,11 @@ const BRIEFS = `${DOCS}/verify/hard-questions`
 
 /* How many agents may run at the same time.  The upstream provider that
    serves this workflow has repeatedly died when more than three ran
-   concurrently, so the batches are deliberately small. */
-const BATCH = 3
+   concurrently, so the batches are deliberately small.  The coordinator can
+   lower it with args.batch when another wave is running at the same time:
+   the user's cap is five subagents in parallel across EVERY mechanism, so
+   a critique wave that is already using three leaves room for two. */
+const BATCH_DEFAULT = 3
 
 const REPORT_SCHEMA = {
   type: 'object',
@@ -159,6 +162,7 @@ function parseArgObject(raw) {
 
 const ARGS = parseArgObject(args)
 const WANT = Array.isArray(ARGS.slugs) ? ARGS.slugs.map(s => String(s)) : []
+const BATCH = Math.max(1, parseInt(String(ARGS.batch || BATCH_DEFAULT), 10) || BATCH_DEFAULT)
 
 /* A workflow script has no filesystem access, so the coordinator cannot ask
    "which topics have a brief?" from here.  The slugs are therefore passed in

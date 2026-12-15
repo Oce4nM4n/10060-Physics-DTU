@@ -45,7 +45,7 @@ The 21 topics in three blocks, with the prerequisite edges of `project/docs/CURR
 | `forces` | Mechanics | HIGH | `kinematics-2d` | `kinematics-1d`, `kinematics-2d`, `gravitation`, `work-and-energy` | 15 | 24 | 35 | 5 | 3 | 12 |
 | `equations-of-motion` | Mechanics | HIGH | `uncertainties` | `kinematics-1d`, `forces`, `harmonic-motion`, `uncertainties` | 21 | 0 | 61 | 5 | 3 | 4 |
 | `work-and-energy` | Mechanics | HIGH | `forces` | `forces`, `potential-energy`, `energy-conservation`, `collisions` | 32 | 2 | 25 | 5 | 3 | 8 |
-| `potential-energy` | Mechanics | HIGH | `work-and-energy` | `work-and-energy`, `energy-conservation`, `harmonic-motion`, `gravitation` | 25 | 1 | 25 | 5 | 3 | 4 |
+| `potential-energy` | Mechanics | HIGH | `work-and-energy` | `work-and-energy`, `energy-conservation`, `harmonic-motion`, `gravitation` | 25 | 1 | 35 | 5 | 3 | 4 |
 | `energy-conservation` | Mechanics | MEDIUM | `potential-energy` | `work-and-energy`, `potential-energy`, `collisions`, `rotation` | 24 | 2 | 36 | 5 | 3 | 6 |
 | `collisions` | Mechanics | HIGH | `forces` | `work-and-energy`, `rotation`, `energy-conservation` | 21 | 10 | 24 | 5 | 3 | 7 |
 | `rotation` | Mechanics | HIGH | `energy-conservation`, `equations-of-motion` | `collisions`, `work-and-energy`, `harmonic-motion` | 13 | 17 | 43 | 5 | 3 | 14 |
@@ -205,7 +205,7 @@ A concept is a body of physics that more than one topic teaches. The footprint i
 | `forces` | 12 | 3 | 1 | 5 | 3 | 35 |
 | `equations-of-motion` | 4 | 5 | 1 | 5 | 3 | 61 |
 | `work-and-energy` | 8 | 2 | 1 | 5 | 3 | 25 |
-| `potential-energy` | 4 | 1 | 1 | 5 | 3 | 25 |
+| `potential-energy` | 4 | 1 | 1 | 5 | 3 | 35 |
 | `energy-conservation` | 6 | 0 | 1 | 5 | 3 | 36 |
 | `collisions` | 7 | 0 | 1 | 5 | 3 | 24 |
 | `rotation` | 14 | 0 | 1 | 5 | 3 | 43 |

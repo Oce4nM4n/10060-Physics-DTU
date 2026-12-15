@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>forces_main.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>forces_main.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7804,7 +7793,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Forces-and-Newton's-Laws">Forces and Newton's Laws<a class="anchor-link" href="#Forces-and-Newton's-Laws">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) -- Lecture 5 (<em>Newtons love</em>) and Lecture 6 (<em>Anvendelse af Newtons lov</em>)
 <strong>Textbook:</strong> University Physics Vol. 1, Chapters 5-6
-<strong>Topic website:</strong> <a href="../../web/topics/forces/index.html">Forces and Newton's Laws</a></p>
+<strong>Topic website:</strong> <a href="../../topics/forces/index.html">Forces and Newton's Laws</a></p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to</p>
 <ol>
 <li>draw a correct <strong>free-body diagram</strong> and translate it into component equations;</li>
@@ -7918,7 +7907,7 @@ net force</strong>, never an extra arrow in the free-body diagram.</li>
 <h2 id="Related-material">Related material<a class="anchor-link" href="#Related-material">¶</a></h2><ul>
 <li>Course slide decks: <code>Slides/</code> and <code>allSlides/</code> (Lectures 5 and 6).</li>
 <li>Exercise sheets and official solutions: <code>Exercises and Solutions/</code> and the index in section 9 of this notebook.</li>
-<li>Topic website with the five calculators and three simulations: <a href="../../web/topics/forces/index.html">Forces and Newton's Laws</a>.</li>
+<li>Topic website with the five calculators and three simulations: <a href="../../topics/forces/index.html">Forces and Newton's Laws</a>.</li>
 </ul>
 </div>
 </div>
@@ -7973,8 +7962,8 @@ $v_T \propto \sqrt m$.</p>
 <h3 id="Numerical-method-used-here">Numerical method used here<a class="anchor-link" href="#Numerical-method-used-here">¶</a></h3><ul>
 <li>Closed-form algebra with <strong>sympy</strong> (<code>solve</code>, <code>dict=True</code>, <code>set=True</code>) for the textbook systems.</li>
 <li><strong>numpy</strong> for vector algebra and for building the plotted curves.</li>
-<li><strong>scipy.integrate.solve_ivp</strong> for the motion with quadratic drag, where no elementary closed form
-exists; the numerical result is compared with the analytic terminal speed in section 10.</li>
+<li><strong>scipy.integrate.solve_ivp</strong> for the motion with quadratic drag, whose exact elementary solution
+$v(t) = v_T\tanh(g\,t/v_T)$ (derived below) is used to check the numerical result in section 10.</li>
 <li>Every analytic result that the numerical code reproduces is asserted in the self-check section.</li>
 </ul>
 </div>
@@ -9008,7 +8997,7 @@ $\tan\theta_{\text{bank}} = v^2/(Rg)$ when no friction is needed.</li>
 $T_{\text{crit}} = 2\pi\sqrt{R/(2\mu_s g)}$ -- note the factor 2, because the coin orbits at
 radius $R/2$.</li>
 <li><strong>Spring in circular motion.</strong> Hooke's law plus the centripetal condition gives the unstretched
-length $x_0 = R - 4\pi^2 m/(kT^2)$ (Chapter 6, Problem 6).</li>
+length $x_0 = R - 4\pi^2 mR/(kT^2) = R\left(1 - 4\pi^2 m/(kT^2)\right)$ (Chapter 6, Problem 6).</li>
 </ul>
 </div>
 </div>
@@ -9120,11 +9109,12 @@ check: T sin(beta) = 4.5000 N must equal m v^2 / R = 4.5000 N
 
 <span class="c1"># --- spring in circular motion (Chapter 6, Problem 6) -----------------------</span>
 <span class="n">MASS_SPRING</span><span class="p">,</span> <span class="n">STIFFNESS</span><span class="p">,</span> <span class="n">ORBIT_RADIUS</span><span class="p">,</span> <span class="n">PERIOD_SPRING</span> <span class="o">=</span> <span class="mf">0.200</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">3.14</span>
-<span class="n">unstretched</span> <span class="o">=</span> <span class="n">ORBIT_RADIUS</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">MASS_SPRING</span> <span class="o">/</span> <span class="p">(</span><span class="n">STIFFNESS</span> <span class="o">*</span> <span class="n">PERIOD_SPRING</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="c1"># Hooke: k(R - x_0) = m v^2/R with v = 2 pi R/T  =&gt;  x_0 = R - 4 pi^2 m R / (k T^2).</span>
+<span class="n">unstretched</span> <span class="o">=</span> <span class="n">ORBIT_RADIUS</span> <span class="o">-</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">MASS_SPRING</span> <span class="o">*</span> <span class="n">ORBIT_RADIUS</span> <span class="o">/</span> <span class="p">(</span><span class="n">STIFFNESS</span> <span class="o">*</span> <span class="n">PERIOD_SPRING</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Spring: m = </span><span class="si">%.3f</span><span class="s2"> kg, k = </span><span class="si">%.1f</span><span class="s2"> N/m, R = </span><span class="si">%.1f</span><span class="s2"> m, T = </span><span class="si">%.2f</span><span class="s2"> s (gravity neglected)"</span>
       <span class="o">%</span> <span class="p">(</span><span class="n">MASS_SPRING</span><span class="p">,</span> <span class="n">STIFFNESS</span><span class="p">,</span> <span class="n">ORBIT_RADIUS</span><span class="p">,</span> <span class="n">PERIOD_SPRING</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"unstretched length x_0 = R - 4 pi^2 m / (k T^2) = </span><span class="si">%.4f</span><span class="s2"> m (official: 0.84 m)"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"unstretched length x_0 = R - 4 pi^2 m R / (k T^2) = </span><span class="si">%.4f</span><span class="s2"> m (official: 0.84 m)"</span>
       <span class="o">%</span> <span class="n">unstretched</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"extension = </span><span class="si">%.4f</span><span class="s2"> m, spring force = </span><span class="si">%.4f</span><span class="s2"> N"</span>
       <span class="o">%</span> <span class="p">(</span><span class="n">ORBIT_RADIUS</span> <span class="o">-</span> <span class="n">unstretched</span><span class="p">,</span>
@@ -9152,7 +9142,7 @@ at T = 2.00 s the coin needs f_s = 0.00987 N, the limit is mu_s m g = 0.03928 N
 the coin co-rotates without slipping: True
 
 Spring: m = 0.200 kg, k = 5.0 N/m, R = 1.0 m, T = 3.14 s (gravity neglected)
-unstretched length x_0 = R - 4 pi^2 m / (k T^2) = 0.8398 m (official: 0.84 m)
+unstretched length x_0 = R - 4 pi^2 m R / (k T^2) = 0.8398 m (official: 0.84 m)
 extension = 0.1602 m, spring force = 0.8008 N
 </pre>
 </div>
@@ -10079,8 +10069,13 @@ PASS drag always opposes the velocity
 <span class="n">check_true</span><span class="p">(</span><span class="s2">"the disk-period helper reproduces the closed form 2 pi sqrt(R / (2 mu_s g))"</span><span class="p">,</span>
            <span class="nb">abs</span><span class="p">(</span><span class="n">critical_disk_period</span><span class="p">(</span><span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">9.82</span><span class="p">)</span>
                <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">0.20</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="mf">0.40</span> <span class="o">*</span> <span class="mf">9.82</span><span class="p">)))</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">)</span>
+<span class="c1"># x_0 = R - 4 pi^2 m R / (k T^2): the R factor is what makes the formula dimensionally</span>
+<span class="c1"># a length.  The R = 1.0 m case reproduces the official answer (option C); the R = 2.0 m</span>
+<span class="c1"># case is added so that this check cannot pass with the R factor accidentally dropped.</span>
 <span class="n">check_true</span><span class="p">(</span><span class="s2">"Chapter 6 P6: unstretched spring length = 0.840 m (official option C)"</span><span class="p">,</span>
-           <span class="nb">abs</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.200</span> <span class="o">/</span> <span class="p">(</span><span class="mf">5.0</span> <span class="o">*</span> <span class="mf">3.14</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.840</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">5e-4</span><span class="p">)</span>
+           <span class="nb">abs</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.200</span> <span class="o">*</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">5.0</span> <span class="o">*</span> <span class="mf">3.14</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.840</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">5e-4</span><span class="p">)</span>
+<span class="n">check_true</span><span class="p">(</span><span class="s2">"Chapter 6 P6: the same spring at R = 2.0 m gives x_0 = 1.680 m (the R factor matters)"</span><span class="p">,</span>
+           <span class="nb">abs</span><span class="p">(</span><span class="mf">2.0</span> <span class="o">-</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="mf">0.200</span> <span class="o">*</span> <span class="mf">2.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">5.0</span> <span class="o">*</span> <span class="mf">3.14</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.680</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">5e-4</span><span class="p">)</span>
 <span class="n">check_true</span><span class="p">(</span><span class="s2">"Chapter 6 P8: the coin starts to slide at T = 1.0026 s"</span><span class="p">,</span>
            <span class="nb">abs</span><span class="p">(</span><span class="n">critical_disk_period</span><span class="p">(</span><span class="mf">0.20</span><span class="p">,</span> <span class="mf">0.40</span><span class="p">,</span> <span class="mf">9.82</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1.0026</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-3</span><span class="p">)</span>
 <span class="n">beta_numeric</span> <span class="o">=</span> <span class="n">conical_pendulum_angle</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">9.82</span><span class="p">)</span>
@@ -10139,6 +10134,7 @@ PASS centripetal force m v^2 / r = 50.0 N
 PASS banked curve angle = arctan(v^2 / (r g))
 PASS the disk-period helper reproduces the closed form 2 pi sqrt(R / (2 mu_s g))
 PASS Chapter 6 P6: unstretched spring length = 0.840 m (official option C)
+PASS Chapter 6 P6: the same spring at R = 2.0 m gives x_0 = 1.680 m (the R factor matters)
 PASS Chapter 6 P8: the coin starts to slide at T = 1.0026 s
 PASS conical pendulum: vertical balance T cos(beta) = m g
 PASS conical pendulum: radial balance T sin(beta) = m v^2 / R
@@ -10202,7 +10198,7 @@ PASS pulley: F d = w h with d = n h
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>
 ======================================================================
-SELF-CHECK SUMMARY: 47 checks, 47 passed, 0 failed
+SELF-CHECK SUMMARY: 48 checks, 48 passed, 0 failed
 ======================================================================
 ALL SELF-CHECKS PASSED
 </pre>
@@ -10219,7 +10215,7 @@ ALL SELF-CHECKS PASSED
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="11.-Exam-quick-reference">11. Exam quick-reference<a class="anchor-link" href="#11.-Exam-quick-reference">¶</a></h2><h3 id="The-nine-step-recipe-(Lecture-6,-slide-4)">The nine-step recipe (Lecture 6, slide 4)<a class="anchor-link" href="#The-nine-step-recipe-(Lecture-6,-slide-4)">¶</a></h3><ol>
 <li><strong>Define the system</strong> -- one body, or a system of bodies (then the internal tensions cancel).</li>
-<li><strong>Draw the free-body diagram</strong> of that system: only the forces acting <em>on</em> it, each labelled.</li>
+<li><strong>Draw the free-body diagram</strong> of that system: only forces acting <em>on</em> it, each labelled.</li>
 <li><strong>Choose axes</strong> and state the sign convention.</li>
 <li><strong>Write Newton's second law</strong> component by component.</li>
 <li><strong>Add</strong> the equations that contain the unknown you want.</li>
@@ -10343,7 +10339,7 @@ ALL SELF-CHECKS PASSED
 <td>coin at radius $R$, or already sliding</td>
 </tr>
 <tr>
-<td>$x_0 = R - 4\pi^2m/(kT^2)$</td>
+<td>$x_0 = R - 4\pi^2mR/(kT^2)$</td>
 <td>spring, gravity and friction neglected</td>
 <td>gravity not negligible</td>
 </tr>
@@ -10363,7 +10359,7 @@ as a distractor.</li>
 is $a = -3.82\ \mathrm{m/s^2}$: the 30 N pull is far weaker than the 49.1 N weight.</li>
 <li><strong>The coin on the disk orbits at $R/2$.</strong> Forgetting the factor 2 in
 $T = 2\pi\sqrt{R/(2\mu_s g)}$ is the intended error.</li>
-<li><strong>Terminal speed scales as $\sqrt m$,</strong> not as $m$, $1/m$ or $m^{1/3}$ (those are the distractors
+<li><strong>Terminal speed scales as $\sqrt m$,</strong> not as $m$, $1/m$ or $1/\sqrt m$ (those are the distractors
 in the parachute question).</li>
 <li><strong>$F = ma$ needs a constant mass.</strong> For a varying mass the momentum form $F = dp/dt$ is the
 correct starting point.</li>
@@ -10415,9 +10411,9 @@ sliding is why the graph is discontinuous.</li>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="13.-Exercise-applications">13. Exercise applications<a class="anchor-link" href="#13.-Exercise-applications">¶</a></h2><p>The full index (with source files and official answers) is on the topic website:
-<a href="../../web/topics/forces/index.html#exercises">Forces and Newton's Laws -- exercise index</a>.
-The calculators live in the <a href="../../web/topics/forces/index.html#calculators">calculator section</a>
-and the simulations in the <a href="../../web/topics/forces/index.html#sim-atwood-machine">simulation section</a>.</p>
+<a href="../../topics/forces/index.html#exercises">Forces and Newton's Laws -- exercise index</a>.
+The calculators live in the <a href="../../topics/forces/index.html#calculators">calculator section</a>
+and the simulations in the <a href="../../topics/forces/index.html#sim-atwood-machine">simulation section</a>.</p>
 <table>
 <thead>
 <tr>

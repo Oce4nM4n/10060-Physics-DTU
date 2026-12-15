@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>kinematics-1d_numpy_primer.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>kinematics-1d_numpy_primer.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7803,7 +7792,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Kinematics-in-One-Dimension-%E2%80%94-Numpy-Primer">Kinematics in One Dimension — Numpy Primer<a class="anchor-link" href="#Kinematics-in-One-Dimension-%E2%80%94-Numpy-Primer">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) / 10018 Physics 1
-<strong>Topic website:</strong> <a href="../../web/topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
+<strong>Topic website:</strong> <a href="../../topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
 <strong>Main notebook:</strong> <a href="kinematics-1d_main.ipynb">kinematics-1d_main.ipynb</a>
 <strong>Worked exercises:</strong> <a href="kinematics-1d_exercises.ipynb">kinematics-1d_exercises.ipynb</a></p>
 <p>This is the course's <em>Numpy</em> notebook, kept as a shared primer and given a topic-specific name. It
@@ -8742,12 +8731,12 @@ the symbolic result agrees with the array result to 1e-12
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="9.-Exercise-applications">9. Exercise applications<a class="anchor-link" href="#9.-Exercise-applications">¶</a></h2><ul>
-<li><strong>Topic page:</strong> <a href="../../web/topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
-— theory at <a href="../../web/topics/kinematics-1d/index.html#theory"><code>#theory</code></a>, the formula table at
-<a href="../../web/topics/kinematics-1d/index.html#formulas"><code>#formulas</code></a>, the official problems at
-<a href="../../web/topics/kinematics-1d/index.html#problems"><code>#problems</code></a>, the calculators at
-<a href="../../web/topics/kinematics-1d/index.html#calculators"><code>#calculators</code></a> and the simulations at
-<a href="../../web/topics/kinematics-1d/index.html#simulations"><code>#simulations</code></a>.</li>
+<li><strong>Topic page:</strong> <a href="../../topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
+— theory at <a href="../../topics/kinematics-1d/index.html#theory"><code>#theory</code></a>, the formula table at
+<a href="../../topics/kinematics-1d/index.html#formulas"><code>#formulas</code></a>, the official problems at
+<a href="../../topics/kinematics-1d/index.html#problems"><code>#problems</code></a>, the calculators at
+<a href="../../topics/kinematics-1d/index.html#calculators"><code>#calculators</code></a> and the simulations at
+<a href="../../topics/kinematics-1d/index.html#simulations"><code>#simulations</code></a>.</li>
 <li><strong>Main notebook:</strong> <a href="kinematics-1d_main.ipynb">kinematics-1d_main.ipynb</a> — the full theory, the
 official answers and the 15-point self-check.</li>
 <li><strong>Worked exercises:</strong> <a href="kinematics-1d_exercises.ipynb">kinematics-1d_exercises.ipynb</a> — the

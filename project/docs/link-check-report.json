@@ -1,5 +1,5 @@
 {
-  "pages": 26,
+  "pages": 74,
   "errors": [],
   "warnings": [],
   "details": [
@@ -379,7 +379,7 @@
     },
     {
       "file": "project/web/exercises/index.html",
-      "bytes": 674329,
+      "bytes": 674714,
       "sections": [
         "counts",
         "electromagnetism",
@@ -425,7 +425,7 @@
     },
     {
       "file": "project/web/tools/index.html",
-      "bytes": 86090,
+      "bytes": 86462,
       "sections": [
         "api",
         "boundaries",
@@ -440,6 +440,390 @@
       "ids": 14,
       "runtime_ids": 0,
       "kind": "central"
+    },
+    {
+      "file": "project/web/notebooks/Collisions/collisions_main.html",
+      "bytes": 694853,
+      "sections": [],
+      "ids": 80,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Data-analysis-notebook.html",
+      "bytes": 872997,
+      "sections": [],
+      "ids": 13,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Experiments-notebook.html",
+      "bytes": 329204,
+      "sections": [],
+      "ids": 6,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Graphs-notebook.html",
+      "bytes": 1473576,
+      "sections": [],
+      "ids": 53,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Gravitation-notebook.html",
+      "bytes": 9292271,
+      "sections": [],
+      "ids": 23,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Kinematics-2D-notebook.html",
+      "bytes": 355405,
+      "sections": [],
+      "ids": 13,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Kinematics1D-notebook.html",
+      "bytes": 503435,
+      "sections": [],
+      "ids": 20,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Newtons-laws-notebook.html",
+      "bytes": 386897,
+      "sections": [],
+      "ids": 26,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Numpy-notebook.html",
+      "bytes": 412997,
+      "sections": [],
+      "ids": 6,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.html",
+      "bytes": 580077,
+      "sections": [],
+      "ids": 0,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Problems-in-uncertainty-Solutions.html",
+      "bytes": 329479,
+      "sections": [],
+      "ids": 38,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Problems-in-uncertainty.html",
+      "bytes": 288952,
+      "sections": [],
+      "ids": 20,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Simulation-notebook.html",
+      "bytes": 2006013,
+      "sections": [],
+      "ids": 44,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Uncertainties-notebook.html",
+      "bytes": 481378,
+      "sections": [],
+      "ids": 61,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Work-and-Energy.html",
+      "bytes": 658631,
+      "sections": [],
+      "ids": 10,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/exam.html",
+      "bytes": 280910,
+      "sections": [],
+      "ids": 2,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/mynotebook.html",
+      "bytes": 287581,
+      "sections": [],
+      "ids": 4,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/new.html",
+      "bytes": 284753,
+      "sections": [],
+      "ids": 3,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/physics_python_cheatsheet.html",
+      "bytes": 456703,
+      "sections": [],
+      "ids": 56,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.html",
+      "bytes": 400118,
+      "sections": [],
+      "ids": 40,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/electric-charges-fields_exercises.html",
+      "bytes": 663709,
+      "sections": [],
+      "ids": 30,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/electric-charges-fields_main.html",
+      "bytes": 1340488,
+      "sections": [],
+      "ids": 60,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/electric-potential-currents_main.html",
+      "bytes": 1211521,
+      "sections": [],
+      "ids": 53,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/electromagnetic-induction_main.html",
+      "bytes": 1131086,
+      "sections": [],
+      "ids": 66,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/generators-motors_exercises.html",
+      "bytes": 744144,
+      "sections": [],
+      "ids": 35,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/generators-motors_main.html",
+      "bytes": 1746016,
+      "sections": [],
+      "ids": 60,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/magnetic-fields-forces_main.html",
+      "bytes": 1390994,
+      "sections": [],
+      "ids": 56,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.html",
+      "bytes": 723757,
+      "sections": [],
+      "ids": 34,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.html",
+      "bytes": 586179,
+      "sections": [],
+      "ids": 33,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Electromagnetism/sources-magnetic-field_main.html",
+      "bytes": 951930,
+      "sections": [],
+      "ids": 59,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Energy Conservation/energy-conservation_main.html",
+      "bytes": 544569,
+      "sections": [],
+      "ids": 60,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Equations of Motion/equations-of-motion_main.html",
+      "bytes": 753610,
+      "sections": [],
+      "ids": 125,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Forces/forces_main.html",
+      "bytes": 1051777,
+      "sections": [],
+      "ids": 73,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Gravitation/gravitation_main.html",
+      "bytes": 963950,
+      "sections": [],
+      "ids": 52,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Gravitation/gravitation_orbits.html",
+      "bytes": 581308,
+      "sections": [],
+      "ids": 35,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Harmonic Motion/harmonic-motion_main.html",
+      "bytes": 552925,
+      "sections": [],
+      "ids": 61,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Harmonic Motion/harmonic-motion_resonance.html",
+      "bytes": 568874,
+      "sections": [],
+      "ids": 55,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Kinematics/kinematics-1d_exercises.html",
+      "bytes": 618324,
+      "sections": [],
+      "ids": 41,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Kinematics/kinematics-1d_main.html",
+      "bytes": 862608,
+      "sections": [],
+      "ids": 64,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Kinematics/kinematics-1d_numpy_primer.html",
+      "bytes": 524031,
+      "sections": [],
+      "ids": 55,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Kinematics/kinematics-2d_main.html",
+      "bytes": 1116297,
+      "sections": [],
+      "ids": 71,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Rotation/rotation_main.html",
+      "bytes": 631868,
+      "sections": [],
+      "ids": 67,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Sustainability/sustainability-flywheels_main.html",
+      "bytes": 1193003,
+      "sections": [],
+      "ids": 58,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Thermodynamics/heat-pumps_main.html",
+      "bytes": 1093632,
+      "sections": [],
+      "ids": 61,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Thermodynamics/thermodynamics_main.html",
+      "bytes": 1080557,
+      "sections": [],
+      "ids": 82,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Uncertainties/uncertainties_main.html",
+      "bytes": 923935,
+      "sections": [],
+      "ids": 67,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Work and Energy/potential-energy_main.html",
+      "bytes": 1564346,
+      "sections": [],
+      "ids": 82,
+      "runtime_ids": 0,
+      "kind": "notebook"
+    },
+    {
+      "file": "project/web/notebooks/Work and Energy/work-and-energy_main.html",
+      "bytes": 1489640,
+      "sections": [],
+      "ids": 79,
+      "runtime_ids": 0,
+      "kind": "notebook"
     }
   ]
 }

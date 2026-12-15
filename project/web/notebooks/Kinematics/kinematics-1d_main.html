@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>kinematics-1d_main.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>kinematics-1d_main.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7804,7 +7793,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Kinematics-in-One-Dimension">Kinematics in One Dimension<a class="anchor-link" href="#Kinematics-in-One-Dimension">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) / 10018 Physics 1 — Chapter 3, <em>Motion Along a Straight Line</em>
 (lecture of 05/02/2026, "Bevægelse i 1D"; the F2026 deck dates the kinematics block to 19/02).</p>
-<p><strong>Topic website:</strong> <a href="../../web/topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
+<p><strong>Topic website:</strong> <a href="../../topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
 <strong>Numpy primer:</strong> <a href="kinematics-1d_numpy_primer.ipynb">kinematics-1d_numpy_primer.ipynb</a> — the numpy operations used here, and how they implement the kinematics helpers.
 <strong>Worked exercises:</strong> <a href="kinematics-1d_exercises.ipynb">kinematics-1d_exercises.ipynb</a> — the course's three problems solved step by step with <code>sympy</code> and <code>scipy.integrate</code>.</p>
 <p>This notebook is the computational companion to the topic site for <strong>Kinematics in One Dimension</strong>.
@@ -7854,23 +7843,92 @@ surface, in vacuum, over a height $h \ll R_\oplus$.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><p>| # | Equation | Validity condition |
-|---|---|---|
-| E1 | $\Delta x = x_2-x_1$, $d = |\Delta x|$ | any 1-D motion |
-| E3 | $v_{\text{av}} = \dfrac{\Delta x}{\Delta t}$ | any 1-D motion |
-| E4 | $v = \dfrac{\mathrm{d}x}{\mathrm{d}t}$ | $x(t)$ differentiable |
-| E7 | $a = \dfrac{\mathrm{d}v}{\mathrm{d}t} = \dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}$ | $v(t)$ differentiable |
-| E8 | $v = v_0 + a\,t$ | <strong>$a$ constant</strong> over the interval |
-| E9 | $x = x_0 + v_0 t + \tfrac12 a t^2$ | <strong>$a$ constant</strong> |
-| E10 | $x = x_0 + v t - \tfrac12 a t^2$ | <strong>$a$ constant</strong>, $v$ at the <em>end</em> of the interval |
-| E11 | $v^2 = v_0^2 + 2a\,\Delta x$ | <strong>$a$ constant</strong> (no $t$) |
-| E12 | $\Delta x = \tfrac12(v_0+v)\,t$ | <strong>$a$ constant</strong> |
-| E14 | $\Delta x = \displaystyle\int v\,\mathrm{d}t$ | any $v(t)$ — the <em>signed</em> area |
-| E16 | $a = -g$ (upward axis) | near-surface, vacuum, $h \ll R_\oplus$ |
-| E17 | $y = y_0 + v_0 t - \tfrac12 g t^2$ | $a=-g$ constant |
-| E19 | $t_{\text{fall}} = \sqrt{2h/g}$ | $a=-g$, $v_0=0$ |
-| E21 | $g = 2h/t^2$ | $a=-g$, released from rest |
-| E24 | $v_{AB} = v_A - v_B$ | 1-D, inertial frames (bridge) |</p>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Equation</th>
+<th>Validity condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>$\Delta x = x_2-x_1$, $d = \lvert\Delta x\rvert$</td>
+<td>any 1-D motion</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>$v_{\text{av}} = \dfrac{\Delta x}{\Delta t}$</td>
+<td>any 1-D motion</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>$v = \dfrac{\mathrm{d}x}{\mathrm{d}t}$</td>
+<td>$x(t)$ differentiable</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>$a = \dfrac{\mathrm{d}v}{\mathrm{d}t} = \dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}$</td>
+<td>$v(t)$ differentiable</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>$v = v_0 + a\,t$</td>
+<td><strong>$a$ constant</strong> over the interval</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>$x = x_0 + v_0 t + \tfrac12 a t^2$</td>
+<td><strong>$a$ constant</strong></td>
+</tr>
+<tr>
+<td>E10</td>
+<td>$x = x_0 + v t - \tfrac12 a t^2$</td>
+<td><strong>$a$ constant</strong>, $v$ at the <em>end</em> of the interval</td>
+</tr>
+<tr>
+<td>E11</td>
+<td>$v^2 = v_0^2 + 2a\,\Delta x$</td>
+<td><strong>$a$ constant</strong> (no $t$)</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>$\Delta x = \tfrac12(v_0+v)\,t$</td>
+<td><strong>$a$ constant</strong></td>
+</tr>
+<tr>
+<td>E14</td>
+<td>$\Delta x = \displaystyle\int v\,\mathrm{d}t$</td>
+<td>any $v(t)$ — the <em>signed</em> area</td>
+</tr>
+<tr>
+<td>E16</td>
+<td>$a = -g$ (upward axis)</td>
+<td>near-surface, vacuum, $h \ll R_\oplus$</td>
+</tr>
+<tr>
+<td>E17</td>
+<td>$y = y_0 + v_0 t - \tfrac12 g t^2$</td>
+<td>$a=-g$ constant</td>
+</tr>
+<tr>
+<td>E19</td>
+<td>$t_{\text{fall}} = \sqrt{2h/g}$</td>
+<td>$a=-g$, $v_0=0$</td>
+</tr>
+<tr>
+<td>E21</td>
+<td>$g = 2h/t^2$</td>
+<td>$a=-g$, released from rest</td>
+</tr>
+<tr>
+<td>E24</td>
+<td>$v_{AB} = v_A - v_B$</td>
+<td>1-D, inertial frames (bridge)</td>
+</tr>
+</tbody>
+</table>
 <h2 id="Related-lectures,-exercises-and-exam-items">Related lectures, exercises and exam items<a class="anchor-link" href="#Related-lectures,-exercises-and-exam-items">¶</a></h2><ul>
 <li>Course exercise set: <code>content/Kinematics_1d/Problems_in_chapter_3_Physics.pdf</code> (12 problems,
 official solutions alongside) — the notebook applies itself to K3-P04, P06, P09, P10, P11 and P12b.</li>
@@ -8565,7 +8623,7 @@ RC car: L = 500.0 m, v_max = 10.0 m/s, a_acc = 1.00, a_brake = 2.00 m/s^2
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=12e8c5f5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=368d552d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8646,7 +8704,7 @@ closed form L/vmax + 1/2 vmax(1/a_acc + 1/a_brake) = 57.5000 s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b96281ad">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e371cd7f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9031,7 +9089,7 @@ different integral. Problem 7 of the course sheet makes exactly this distinction
 <p><strong>When the model breaks.</strong> All of the above assume a rigid point body, a constant acceleration over
 the interval, and (for free fall) a constant $g$. They fail for: long falls where $g$ changes
 appreciably ($h \gtrsim R_\oplus$), motion with significant drag, rotations, and any problem in
-more than one dimension — for those, see <a href="../../web/topics/kinematics-2d/index.html">kinematics-2d</a>.</p>
+more than one dimension — for those, see <a href="../../topics/kinematics-2d/index.html">kinematics-2d</a>.</p>
 </div>
 </div>
 </div>
@@ -9215,7 +9273,7 @@ answer PDFs of the Summer Test 2024 and the Summer Test 2025.</p>
 <td>K3-P04</td>
 <td>two cars braking towards each other</td>
 <td>no crash; 37.3 m braking distance; 10.4 m apart when stopped</td>
-<td><a href="../../web/topics/kinematics-1d/index.html#problems"><code>#problems</code></a></td>
+<td><a href="../../topics/kinematics-1d/index.html#problems"><code>#problems</code></a></td>
 <td>braking distance, closing gap</td>
 </tr>
 <tr>
@@ -9262,9 +9320,9 @@ answer PDFs of the Summer Test 2024 and the Summer Test 2025.</p>
 </tr>
 </tbody>
 </table>
-<p>Full page: <a href="../../web/topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
-— calculators at <a href="../../web/topics/kinematics-1d/index.html#calculators"><code>#calculators</code></a>,
-simulations at <a href="../../web/topics/kinematics-1d/index.html#simulations"><code>#simulations</code></a>.</p>
+<p>Full page: <a href="../../topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
+— calculators at <a href="../../topics/kinematics-1d/index.html#calculators"><code>#calculators</code></a>,
+simulations at <a href="../../topics/kinematics-1d/index.html#simulations"><code>#simulations</code></a>.</p>
 </div>
 </div>
 </div>
@@ -9513,7 +9571,7 @@ official: v = sqrt(g R) at the centre; the brief quotes 7.91e3 m/s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1aa567cb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c87d706a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9665,7 +9723,7 @@ meeting height: 80.380 m  -&gt; official key I) 80.4 m
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f698f304">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8f3a7ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9805,7 +9863,7 @@ Self-check inputs
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=50cc0a2b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0f9f4b66">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10098,7 +10156,7 @@ landing time from sqrt(2h/g)   : 1.609097480 s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23aefae6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5efb2796">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

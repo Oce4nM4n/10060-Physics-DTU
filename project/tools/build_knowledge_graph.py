@@ -432,6 +432,10 @@ def write_html(path: Path, slugs, topic_meta, concept_cov, concepts, coverage,
       'cross-topic concept map, the exam coverage matrix and the evidence '
       'behind every concept claim for the DTU 10060 Physics (PG) ecosystem.">')
     A('<link rel="stylesheet" href="assets/css/physics.css">')
+    # The knowledge graph quotes the formulas that link one topic to the
+    # next, so it needs KaTeX.  The CSS link has to come before the page's
+    # own <style> block so that the page's rules win any conflict.
+    A('<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">')
     A("<style>")
     A("body.kg .kg-svg { display: block; height: auto; max-width: 100%; }")
     A("body.kg .kg-wrap { overflow-x: auto; border: 1px solid var(--border);"
@@ -649,6 +653,8 @@ def write_html(path: Path, slugs, topic_meta, concept_cov, concepts, coverage,
     A("    </div>")
     A("  </main>")
     A("</div>")
+    A('<script src="assets/vendor/katex/katex.min.js"></script>')
+    A('<script src="assets/vendor/katex/auto-render.min.js"></script>')
     A('<script src="assets/js/physics.js"></script>')
     A("<script>")
     A('(function () { "use strict";')

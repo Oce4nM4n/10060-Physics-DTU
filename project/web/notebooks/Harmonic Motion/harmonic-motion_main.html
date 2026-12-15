@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>harmonic-motion_main.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>harmonic-motion_main.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7803,13 +7792,13 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Harmonic-Motion-and-Oscillations">Harmonic Motion and Oscillations<a class="anchor-link" href="#Harmonic-Motion-and-Oscillations">¶</a></h1><p><strong>DTU 10060 Physics (PG) - oscillations, pendulums and driven oscillators.</strong></p>
-<p>Topic website: <a href="../../web/topics/harmonic-motion/index.html">Harmonic Motion and Oscillations</a>
-(theory: <a href="../../web/topics/harmonic-motion/index.html#theory">theory</a>,
-formulas: <a href="../../web/topics/harmonic-motion/index.html#formulas">formulas</a>,
-problems: <a href="../../web/topics/harmonic-motion/index.html#problems">problems</a>,
-calculators: <a href="../../web/topics/harmonic-motion/index.html#calculators">calculators</a>,
-simulations: <a href="../../web/topics/harmonic-motion/index.html#simulations">simulations</a>,
-exercises: <a href="../../web/topics/harmonic-motion/index.html#exercises">exercises</a>).</p>
+<p>Topic website: <a href="../../topics/harmonic-motion/index.html">Harmonic Motion and Oscillations</a>
+(theory: <a href="../../topics/harmonic-motion/index.html#theory">theory</a>,
+formulas: <a href="../../topics/harmonic-motion/index.html#formulas">formulas</a>,
+problems: <a href="../../topics/harmonic-motion/index.html#problems">problems</a>,
+calculators: <a href="../../topics/harmonic-motion/index.html#calculators">calculators</a>,
+simulations: <a href="../../topics/harmonic-motion/index.html#simulations">simulations</a>,
+exercises: <a href="../../topics/harmonic-motion/index.html#exercises">exercises</a>).</p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>After working through this notebook you should be able to</p>
 <ol>
 <li><strong>derive</strong> the oscillator equation $m\ddot x+kx=0$ from Newton's second law and Hooke's law,
@@ -7844,21 +7833,82 @@ period grows with amplitude. The exam loves this trap (December 2024, Q4).</li>
 <li><strong>Damping</strong> removes energy ($\dot E=-b\dot x^2$) and lowers the oscillation frequency; a <strong>periodic
 drive</strong> at a frequency near the natural one produces a large steady-state amplitude - resonance.</li>
 </ul>
-<h2 id="Key-equations-used-in-this-notebook">Key equations used in this notebook<a class="anchor-link" href="#Key-equations-used-in-this-notebook">¶</a></h2><p>| Quantity | Formula | Validity |
-|---|---|---|
-| Oscillator equation | $m\ddot x+kx=0$ | linear spring, undamped, unforced |
-| Natural angular frequency | $\omega_0=\sqrt{k/m}$ | same |
-| Period / frequency | $T=2\pi\sqrt{m/k}$, $f=1/T$ | same |
-| Solution | $x(t)=A\cos(\omega_0t+\phi)$ | same |
-| Amplitude from the state | $A=\sqrt{x_0^2+(v_0/\omega_0)^2}$ | same |
-| Total energy | $E=\tfrac12mv^2+\tfrac12kx^2=\tfrac12kA^2$ | same |
-| Speed from displacement | $|v|=\sqrt{\frac{k}{m}(A^2-x^2)}$ | same (two branches) |
-| Pendulum | $\ddot\theta=-\frac{g}{L}\sin\theta$ | massless string, point bob, fixed pivot |
-| Small-angle period | $T_0=2\pi\sqrt{L/g}$ | $|\theta_0|\lesssim15^\circ$ |
-| Finite-amplitude period | $T=T_0[1+\frac14s^2+\frac{9}{64}s^4+\frac{25}{256}s^6]$, $s=\sin(\theta_0/2)$ | $&lt;60^\circ$ excellent, $90^\circ$ within $0.7\%$ |
-| Physical pendulum | $T=2\pi\sqrt{I/(mgd)}$ | small angle, rigid body, fixed axis |
-| Damped oscillator | $m\ddot x+b\dot x+kx=0$, $\alpha=b/2m$ | linear viscous drag $F=-bv$ |
-| Driven oscillator | $A(\omega)=\frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}}$ | steady state, linear system |</p>
+<h2 id="Key-equations-used-in-this-notebook">Key equations used in this notebook<a class="anchor-link" href="#Key-equations-used-in-this-notebook">¶</a></h2><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oscillator equation</td>
+<td>$m\ddot x+kx=0$</td>
+<td>linear spring, undamped, unforced</td>
+</tr>
+<tr>
+<td>Natural angular frequency</td>
+<td>$\omega_0=\sqrt{k/m}$</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Period / frequency</td>
+<td>$T=2\pi\sqrt{m/k}$, $f=1/T$</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td>$x(t)=A\cos(\omega_0t+\phi)$</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Amplitude from the state</td>
+<td>$A=\sqrt{x_0^2+(v_0/\omega_0)^2}$</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Total energy</td>
+<td>$E=\tfrac12mv^2+\tfrac12kx^2=\tfrac12kA^2$</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Speed from displacement</td>
+<td>$\lvert{}v\rvert=\sqrt{\frac{k}{m}(A^2-x^2)}$</td>
+<td>same (two branches)</td>
+</tr>
+<tr>
+<td>Pendulum</td>
+<td>$\ddot\theta=-\frac{g}{L}\sin\theta$</td>
+<td>massless string, point bob, fixed pivot</td>
+</tr>
+<tr>
+<td>Small-angle period</td>
+<td>$T_0=2\pi\sqrt{L/g}$</td>
+<td>$\lvert\theta_0\rvert\lesssim15^\circ$</td>
+</tr>
+<tr>
+<td>Finite-amplitude period</td>
+<td>$T=T_0[1+\frac14s^2+\frac{9}{64}s^4+\frac{25}{256}s^6]$, $s=\sin(\theta_0/2)$</td>
+<td>$&lt;60^\circ$ excellent, $90^\circ$ within $0.7\%$</td>
+</tr>
+<tr>
+<td>Physical pendulum</td>
+<td>$T=2\pi\sqrt{I/(mgd)}$</td>
+<td>small angle, rigid body, fixed axis</td>
+</tr>
+<tr>
+<td>Damped oscillator</td>
+<td>$m\ddot x+b\dot x+kx=0$, $\alpha=b/2m$</td>
+<td>linear viscous drag $F=-bv$</td>
+</tr>
+<tr>
+<td>Driven oscillator</td>
+<td>$A(\omega)=\frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}}$</td>
+<td>steady state, linear system</td>
+</tr>
+</tbody>
+</table>
 <h2 id="Related-course-material">Related course material<a class="anchor-link" href="#Related-course-material">¶</a></h2><ul>
 <li>Lecture 7 ("Simulation of Motion"): Euler's method, Euler-Cromer's method, <code>solve_ivp</code>, event
 functions, the damped/forced oscillator.</li>
@@ -7973,7 +8023,7 @@ $x_{n+1}=x_n+v_{n+1}\Delta t$. The energy error is now bounded and oscillatory i
                      <span class="s2">"axes.titlesize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span> <span class="s2">"legend.fontsize"</span><span class="p">:</span> <span class="mi">9</span><span class="p">})</span>
 
 <span class="n">G_DEFAULT</span> <span class="o">=</span> <span class="mf">9.81</span>   <span class="c1"># m/s^2  - the value used throughout this notebook</span>
-<span class="n">G_SOURCE</span> <span class="o">=</span> <span class="mf">9.82</span>    <span class="c1"># m/s^2  - the value printed in the chapter-8 solutions and the Dec-2024 exam</span>
+<span class="n">G_SOURCE</span> <span class="o">=</span> <span class="mf">9.82</span>    <span class="c1"># m/s^2  - the value printed in the Dec-2024 exam; the chapter-8 solutions print no value of g</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"numpy      "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"matplotlib "</span><span class="p">,</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
@@ -8670,7 +8720,7 @@ the finite-amplitude curve.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/385795426.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/385795426.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8714,7 +8764,7 @@ the finite-amplitude curve.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/1958360972.py:17: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/1958360972.py:17: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8757,7 +8807,7 @@ the finite-amplitude curve.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/3898751192.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/3898751192.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8818,7 +8868,7 @@ the finite-amplitude curve.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/3862936424.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/3862936424.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9003,7 +9053,7 @@ the restoring force vanishes at x = sqrt(k1/k3) = 1.644 m
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/1638549372.py:31: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/1638549372.py:31: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9080,9 +9130,9 @@ the nonlinear period is LONGER: at large extension the restoring force is weaker
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/2522077276.py:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/2522077276.py:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
-/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/2522077276.py:35: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/2522077276.py:35: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9149,7 +9199,7 @@ T_dimless = 2*pi/omega  = 4.0718   (course value 4.0718)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/3097607471.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/3097607471.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9214,7 +9264,7 @@ official answers: small amplitudes look like ellipses, r0 = 2.0 is 'far from sin
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71142/3395203583.py:21: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69706/3395203583.py:21: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9243,44 +9293,44 @@ topic website and to the calculator that solves the same problem.</p>
 <tr>
 <td>CH8-P5 - weight dropped onto a vertical spring</td>
 <td>energy + quadratic</td>
-<td><a href="../../web/topics/harmonic-motion/index.html#problems">problems</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#problems">problems</a></td>
 <td>-</td>
 </tr>
 <tr>
 <td>CH8-P7 - pendulum: speed and string tension</td>
 <td>pendulum energy + radial Newton</td>
-<td><a href="../../web/topics/harmonic-motion/index.html#problems">problems</a></td>
-<td><a href="../../web/topics/harmonic-motion/index.html#calculators">pendulum-period</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#problems">problems</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#calculators">pendulum-period</a></td>
 </tr>
 <tr>
 <td>CH8-P8 - pendulum hitting a nail</td>
 <td>energy + radial Newton</td>
-<td><a href="../../web/topics/harmonic-motion/index.html#problems">problems</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#problems">problems</a></td>
 <td>-</td>
 </tr>
 <tr>
 <td>EX-2019-Q10 - mass between two springs</td>
 <td>SHM energy</td>
-<td><a href="../../web/topics/harmonic-motion/index.html#exercises">exercises</a></td>
-<td><a href="../../web/topics/harmonic-motion/index.html#calculators">shm-velocity</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#exercises">exercises</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#calculators">shm-velocity</a></td>
 </tr>
 <tr>
 <td>EX-2025-Q3 - oscillation time as a power law</td>
 <td>$T\propto k^{\alpha}$</td>
-<td><a href="../../web/topics/harmonic-motion/index.html#exercises">exercises</a></td>
-<td><a href="../../web/topics/harmonic-motion/index.html#calculators">sho-period</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#exercises">exercises</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#calculators">sho-period</a></td>
 </tr>
 <tr>
 <td>EX-2017-Q8/Q9 - physical pendulum (shared stem)</td>
 <td>$I$, parallel-axis theorem</td>
-<td><a href="../../web/topics/harmonic-motion/index.html#exercises">exercises</a></td>
-<td><a href="../../web/topics/harmonic-motion/index.html#calculators">physical-pendulum-period</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#exercises">exercises</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#calculators">physical-pendulum-period</a></td>
 </tr>
 <tr>
 <td>EX-2024D-Q4 - a 1.00 m ruler at 45 degrees</td>
 <td>finite-amplitude correction</td>
-<td><a href="../../web/topics/harmonic-motion/index.html#exercises">exercises</a></td>
-<td><a href="../../web/topics/harmonic-motion/index.html#calculators">physical-pendulum-period</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#exercises">exercises</a></td>
+<td><a href="../../topics/harmonic-motion/index.html#calculators">physical-pendulum-period</a></td>
 </tr>
 </tbody>
 </table>
@@ -9299,12 +9349,13 @@ topic website and to the calculator that solves the same problem.</p>
 <span class="c1"># CH8-P5  A 1.20 kg weight dropped from 0.80 m onto a vertical spring,</span>
 <span class="c1">#          k = 1600 N/m.  Find the maximum compression d.</span>
 <span class="c1">#          Source: Exercises and Solutions, Problems in chapter 8, Problem 5</span>
-<span class="c1">#          (official solution: d = 0.12 m; that solution prints g = 9.82 m/s^2)</span>
+<span class="c1">#          (official solution: d = 0.12 m; that solution prints no value of g,</span>
+<span class="c1">#           so g = 9.82 is used here as the course default)</span>
 <span class="c1"># =========================================================================</span>
 <span class="n">mass_ch8</span> <span class="o">=</span> <span class="mf">1.20</span>       <span class="c1"># kg</span>
 <span class="n">height_ch8</span> <span class="o">=</span> <span class="mf">0.80</span>     <span class="c1"># m, fall above the contact point</span>
 <span class="n">k_ch8</span> <span class="o">=</span> <span class="mf">1600.0</span>        <span class="c1"># N/m</span>
-<span class="n">g_ch8</span> <span class="o">=</span> <span class="n">G_SOURCE</span>      <span class="c1"># m/s^2, the value printed in the official solution</span>
+<span class="n">g_ch8</span> <span class="o">=</span> <span class="n">G_SOURCE</span>      <span class="c1"># m/s^2, course default (the official solution prints no g value)</span>
 
 <span class="c1"># Energy conservation (1) -&gt; (2):  m g (h + d) = 1/2 k d^2</span>
 <span class="c1"># i.e. the quadratic  k d^2 - 2 m g d - 2 m g h = 0</span>
@@ -9885,10 +9936,10 @@ fall as $\Delta t$; only the per-step energy increment is $O(\Delta t^2)$.)</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Where-to-go-next">Where to go next<a class="anchor-link" href="#Where-to-go-next">¶</a></h2><ul>
-<li><strong>Topic website</strong> - <a href="../../web/topics/harmonic-motion/index.html">Harmonic Motion and Oscillations</a>:
+<li><strong>Topic website</strong> - <a href="../../topics/harmonic-motion/index.html">Harmonic Motion and Oscillations</a>:
 theory, formula cheatsheet, problem-solving guides, calculators, simulations and the exercise index.</li>
 <li><strong>Calculators</strong> - <code>sho-period</code>, <code>pendulum-period</code>, <code>physical-pendulum-period</code>, <code>shm-velocity</code> and
-<code>driven-oscillator-amplitude</code> (see the <a href="../../web/topics/harmonic-motion/index.html#calculators">calculators section</a>).</li>
+<code>driven-oscillator-amplitude</code> (see the <a href="../../topics/harmonic-motion/index.html#calculators">calculators section</a>).</li>
 <li><strong>Companion notebook</strong> - <code>harmonic-motion_resonance.ipynb</code> sweeps the driving frequency, measures the
 resonance peak and reads the bandwidth and the quality factor off the curve.</li>
 <li><strong>Course sources</strong> - Lecture 7 slides and <code>content/SimulatingMotion/Simulation notebook.ipynb</code>

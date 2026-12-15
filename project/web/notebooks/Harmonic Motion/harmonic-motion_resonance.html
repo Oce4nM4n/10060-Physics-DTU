@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>harmonic-motion_resonance.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>harmonic-motion_resonance.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7805,13 +7794,13 @@ a.anchor-link {
 <h1 id="Driven,-damped-oscillations-and-the-resonance-curve">Driven, damped oscillations and the resonance curve<a class="anchor-link" href="#Driven,-damped-oscillations-and-the-resonance-curve">¶</a></h1><p><strong>DTU 10060 Physics (PG) - the forced oscillator and its resonance.</strong></p>
 <p>Companion notebook to <a href="harmonic-motion_main.ipynb"><code>harmonic-motion_main.ipynb</code></a>, which covers the
 undamped oscillator, the energy ellipse, the pendulums and the numerical integrators.</p>
-<p>Topic website: <a href="../../web/topics/harmonic-motion/index.html">Harmonic Motion and Oscillations</a>
-(theory: <a href="../../web/topics/harmonic-motion/index.html#theory">theory</a>,
-formulas: <a href="../../web/topics/harmonic-motion/index.html#formulas">formulas</a>,
-problems: <a href="../../web/topics/harmonic-motion/index.html#problems">problems</a>,
-calculators: <a href="../../web/topics/harmonic-motion/index.html#calculators">calculators</a>,
-simulations: <a href="../../web/topics/harmonic-motion/index.html#simulations">simulations</a>,
-exercises: <a href="../../web/topics/harmonic-motion/index.html#exercises">exercises</a>).</p>
+<p>Topic website: <a href="../../topics/harmonic-motion/index.html">Harmonic Motion and Oscillations</a>
+(theory: <a href="../../topics/harmonic-motion/index.html#theory">theory</a>,
+formulas: <a href="../../topics/harmonic-motion/index.html#formulas">formulas</a>,
+problems: <a href="../../topics/harmonic-motion/index.html#problems">problems</a>,
+calculators: <a href="../../topics/harmonic-motion/index.html#calculators">calculators</a>,
+simulations: <a href="../../topics/harmonic-motion/index.html#simulations">simulations</a>,
+exercises: <a href="../../topics/harmonic-motion/index.html#exercises">exercises</a>).</p>
 <h2 id="What-this-notebook-does">What this notebook does<a class="anchor-link" href="#What-this-notebook-does">¶</a></h2><p>A mass on a spring that is being <strong>pushed</strong> by a periodic force does not simply oscillate at its
 own natural frequency. This notebook simulates</p>
 <p>$$m\ddot x + b\dot x + k x = F_0\sin(\omega t)$$</p>
@@ -7911,12 +7900,12 @@ $\alpha=b/(2m)$; this is the regime of a visible resonance peak;</li>
 <li>$b^2=4mk$ - <strong>critically damped</strong>: fastest return to equilibrium, no oscillation, no resonance peak;</li>
 <li>$b^2&gt;4mk$ - <strong>overdamped</strong>: no oscillation at all.</li>
 </ul>
-<h3 id="2.2-The-steady-state">2.2 The steady state<a class="anchor-link" href="#2.2-The-steady-state">¶</a></h3><p>Write the driving force as the real part of a complex exponential, $F_0\sin(\omega t)=\Re\{F_0e^{i\omega t}\}$
-(up to a constant phase). Then $x(t)=\Re\{Xe^{i\omega t}\}$ and</p>
+<h3 id="2.2-The-steady-state">2.2 The steady state<a class="anchor-link" href="#2.2-The-steady-state">¶</a></h3><p>Write the driving force as the imaginary part of a complex exponential,
+$F_0\sin(\omega t)=\Im\{F_0e^{i\omega t}\}$. Then $x(t)=\Im\{Xe^{i\omega t}\}$ and</p>
 <p>$$\left(k-m\omega^2+ib\omega\right)X=F_0
 \qquad\Longrightarrow\qquad
-X=\frac{F_0}{k-m\omega^2+ib\omega}.$$</p>
-<p>Writing $X=Ae^{-i\phi}$ gives the two formulas used everywhere in this topic:</p>
+X=\frac{F_0}{k-m\omega^2+ib\omega}=Ae^{-i\phi}.$$</p>
+<p>Taking the modulus and the argument of $X$ gives the two formulas used everywhere in this topic:</p>
 <p>$$\boxed{A(\omega)=\frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}}},
 \qquad
 \boxed{\phi(\omega)=\operatorname{atan2}\!\left(b\omega,\;m(\omega_0^2-\omega^2)\right)}.$$</p>
@@ -7929,15 +7918,20 @@ loses the quadrant above resonance.</li>
 </ul>
 <h3 id="2.3-Resonance:-where-the-peak-is,-how-high,-how-wide">2.3 Resonance: where the peak is, how high, how wide<a class="anchor-link" href="#2.3-Resonance:-where-the-peak-is,-how-high,-how-wide">¶</a></h3><p>Minimising the denominator $D(\omega)=m^2(\omega^2-\omega_0^2)^2+b^2\omega^2$ gives the exact
 frequency of the maximum of the <strong>displacement</strong> amplitude:</p>
-<p>$$\omega_{\rm peak}=\sqrt{\omega_0^2-\frac{b^2}{2m^2}}=\sqrt{\omega_0^2-2\alpha^2}
-\quad (the radicand must be positive; this is the underdamped case),$$</p>
+<p>$$\omega_{\rm peak}=\sqrt{\omega_0^2-\frac{b^2}{2m^2}}=\sqrt{\omega_0^2-2\alpha^2}$$
+(the radicand must be positive, i.e. $b^2&lt;2mk$; this is stricter than the underdamped
+condition $b^2&lt;4mk$ - between the two the free system still oscillates but $A(\omega)$ has no
+maximum),</p>
 <p>and at that frequency $A_{\max}=F_0/(b\omega_d)$, with $\omega_d=\sqrt{\omega_0^2-\alpha^2}$.</p>
-<p><strong>A note on the course formula.</strong> Lecture 7 (slide 47) and the website calculator quote
-$\omega_r=\sqrt{\omega_0^2-b^2/(4m^2)}=\omega_d$, the <em>damped natural frequency</em>. That is the
-<strong>weak-damping approximation</strong>: the exact peak sits slightly <em>below</em> $\omega_d$, by
+<p><strong>A note on $\omega_r$.</strong> The website's formula list (F15) and its
+<code>driven-oscillator-amplitude</code> calculator quote the <em>exact</em> displacement peak</p>
+<p>$$\omega_r=\sqrt{\omega_0^2-\frac{b^2}{2m^2}}=4.4699\ {\rm rad/s},$$</p>
+<p>whereas the <strong>damped natural frequency</strong></p>
+<p>$$\omega_d=\sqrt{\omega_0^2-\frac{b^2}{4m^2}}=4.4710\ {\rm rad/s}$$</p>
+<p>is the <em>weak-damping approximation</em> to it. The exact peak sits slightly <em>below</em> $\omega_d$, by
 $(\omega_d-\omega_{\rm peak})/\omega_0=b^2/(8m^2\omega_0^2)$, which for the parameters of this
 notebook is about $0.025\%$ - invisible on a lecture slide, but it is the reason the measured peak
-does not sit exactly on the quoted $\omega_r$. Both numbers are computed and compared below.</p>
+does not sit exactly on $\omega_d$. Both numbers are computed and compared below.</p>
 <p><strong>Bandwidth and quality factor.</strong> The half-power points of the resonance curve are the frequencies
 where the amplitude has dropped to $A_{\max}/\sqrt2$ (equivalently, where the <em>power</em> delivered to
 the oscillator has dropped to half its maximum). For weak damping,</p>
@@ -7986,10 +7980,10 @@ transient <em>analytically</em> instead of waiting for it, and this is verified 
 
 <span class="c1"># Gravitational acceleration of the course.  The driven oscillator studied here is *horizontal*,</span>
 <span class="c1"># so gravity does not enter the equation of motion at all; the constants are listed only so that</span>
-<span class="c1"># the convention of the topic (g = 9.81 m/s^2; the chapter-8 solutions and the Dec-2024 exam</span>
-<span class="c1"># use 9.82 m/s^2) is visible and identical in every notebook of this topic.</span>
+<span class="c1"># the convention of the topic (g = 9.81 m/s^2; the Dec-2024 exam uses 9.82 m/s^2) is visible</span>
+<span class="c1"># and identical in every notebook of this topic.</span>
 <span class="n">G_DEFAULT</span> <span class="o">=</span> <span class="mf">9.81</span>     <span class="c1"># m/s^2  - course default</span>
-<span class="n">G_SOURCE</span> <span class="o">=</span> <span class="mf">9.82</span>      <span class="c1"># m/s^2  - value used by the chapter-8 solutions and the Dec-2024 exam</span>
+<span class="n">G_SOURCE</span> <span class="o">=</span> <span class="mf">9.82</span>      <span class="c1"># m/s^2  - value used by the Dec-2024 exam</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
     <span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span>
@@ -8051,9 +8045,10 @@ transient <em>analytically</em> instead of waiting for it, and this is verified 
 <span class="k">def</span><span class="w"> </span><span class="nf">fit_steady_state</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">omega</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">omega_d</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">'''Separate the steady state from the decaying transient by least squares.</span>
 
-<span class="sd">    Model:  x(t) = A cos(omega t - phi) + e^{-alpha t} [ P cos(omega_d t) + Q sin(omega_d t) ]</span>
-<span class="sd">    The drive frequency omega, the damping rate alpha and the damped natural frequency omega_d</span>
-<span class="sd">    are known from the model; the four amplitudes (A cos phi, -A sin phi, P, Q) are fitted from</span>
+<span class="sd">    Model:  x(t) = A sin(omega t - phi) + e^{-alpha t} [ P cos(omega_d t) + Q sin(omega_d t) ]</span>
+<span class="sd">    so that the fitted coefficients of cos(omega t) and sin(omega t) are -A sin(phi) and</span>
+<span class="sd">    A cos(phi).  The drive frequency omega, the damping rate alpha and the damped natural</span>
+<span class="sd">    frequency omega_d are known from the model; the four amplitudes are fitted from</span>
 <span class="sd">    the simulated data.  The transient therefore does not have to die away before the amplitude</span>
 <span class="sd">    can be measured - it is fitted and removed instead.</span>
 <span class="sd">    '''</span>
@@ -8231,17 +8226,15 @@ $b=0.1$ kg/s, $F_0=1$ N, which give $\omega_0=4.472$ rad/s and $Q=22.4$.</p>
 <span class="n">alpha</span> <span class="o">=</span> <span class="n">b</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">m</span><span class="p">)</span>                         <span class="c1"># damping rate                   [1/s]</span>
 <span class="n">omega_d</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">omega0</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">alpha</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>     <span class="c1"># damped natural frequency       [rad/s]</span>
 <span class="n">Q_factor</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">omega0</span> <span class="o">/</span> <span class="n">b</span>                     <span class="c1"># quality factor                 [-]</span>
-<span class="n">omega_r_course</span> <span class="o">=</span> <span class="n">omega_d</span>                      <span class="c1"># course formula sqrt(w0^2 - b^2/4m^2)</span>
 <span class="n">omega_peak</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">omega0</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">b</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">m</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># exact peak of A(omega)  [rad/s]</span>
 <span class="n">A_max_theory</span> <span class="o">=</span> <span class="n">F0</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">omega_d</span><span class="p">)</span>             <span class="c1"># exact peak amplitude            [m]</span>
 <span class="n">bandwidth_theory</span> <span class="o">=</span> <span class="n">b</span> <span class="o">/</span> <span class="n">m</span>                     <span class="c1"># half-power bandwidth (weak damping) [rad/s]</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"omega_0            = </span><span class="si">{</span><span class="n">omega0</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (natural frequency)"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"alpha              = </span><span class="si">{</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> 1/s         (damping rate; 1/alpha = </span><span class="si">{</span><span class="mi">1</span><span class="o">/</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> s)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"omega_d            = </span><span class="si">{</span><span class="n">omega_d</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (damped natural frequency)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"course omega_r     = </span><span class="si">{</span><span class="n">omega_r_course</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (sqrt(w0^2 - b^2/4m^2), slide 47)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"exact peak         = </span><span class="si">{</span><span class="n">omega_peak</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (sqrt(w0^2 - b^2/2m^2)); "</span>
-      <span class="sa">f</span><span class="s2">"shift below omega_r = </span><span class="si">{</span><span class="p">(</span><span class="n">omega_r_course</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">omega_peak</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">omega0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"omega_d            = </span><span class="si">{</span><span class="n">omega_d</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (damped natural frequency, sqrt(w0^2 - b^2/4m^2))"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"omega_r (website)  = </span><span class="si">{</span><span class="n">omega_peak</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (exact displacement peak, sqrt(w0^2 - b^2/2m^2))"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"                     shift below omega_d = </span><span class="si">{</span><span class="p">(</span><span class="n">omega_d</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">omega_peak</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">omega0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> %"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"A_max (theory)     = </span><span class="si">{</span><span class="n">A_max_theory</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> m         (F0/(b omega_d))"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Q                  = </span><span class="si">{</span><span class="n">Q_factor</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">              (m omega_0 / b)"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"half-power width   = </span><span class="si">{</span><span class="n">bandwidth_theory</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (b/m, weak-damping form)"</span><span class="p">)</span>
@@ -8261,9 +8254,9 @@ $b=0.1$ kg/s, $F_0=1$ N, which give $\omega_0=4.472$ rad/s and $Q=22.4$.</p>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>omega_0            = 4.4721 rad/s      (natural frequency)
 alpha              = 0.1000 1/s         (damping rate; 1/alpha = 10.0 s)
-omega_d            = 4.4710 rad/s      (damped natural frequency)
-course omega_r     = 4.4710 rad/s      (sqrt(w0^2 - b^2/4m^2), slide 47)
-exact peak         = 4.4699 rad/s      (sqrt(w0^2 - b^2/2m^2)); shift below omega_r = 0.025 %
+omega_d            = 4.4710 rad/s      (damped natural frequency, sqrt(w0^2 - b^2/4m^2))
+omega_r (website)  = 4.4699 rad/s      (exact displacement peak, sqrt(w0^2 - b^2/2m^2))
+                     shift below omega_d = 0.025 %
 A_max (theory)     = 2.23663 m         (F0/(b omega_d))
 Q                  = 22.361              (m omega_0 / b)
 half-power width   = 0.2000 rad/s      (b/m, weak-damping form)
@@ -8366,7 +8359,7 @@ section 5.6.</p>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"stationary points of D:"</span><span class="p">,</span> <span class="n">roots</span><span class="p">)</span>
 <span class="n">omega_peak_symbolic</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">k_s</span> <span class="o">/</span> <span class="n">m_s</span> <span class="o">-</span> <span class="n">b_s</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">m_s</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"peak of A(omega)  (displacement resonance): omega_peak ="</span><span class="p">,</span> <span class="n">omega_peak_symbolic</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"course formula (slide 47)                  : omega_r    ="</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">k_s</span> <span class="o">/</span> <span class="n">m_s</span> <span class="o">-</span> <span class="n">b_s</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">m_s</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"weak-damping approximation (omega_d)        : omega_d    ="</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">k_s</span> <span class="o">/</span> <span class="n">m_s</span> <span class="o">-</span> <span class="n">b_s</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">m_s</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"peak height  A_max = F0/(b omega_d)         :"</span><span class="p">,</span> <span class="n">sp</span><span class="o">.</span><span class="n">simplify</span><span class="p">(</span><span class="n">F_s</span> <span class="o">/</span> <span class="p">(</span><span class="n">b_s</span> <span class="o">*</span> <span class="n">sp</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">k_s</span> <span class="o">/</span> <span class="n">m_s</span> <span class="o">-</span> <span class="n">b_s</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">m_s</span><span class="o">**</span><span class="mi">2</span><span class="p">)))))</span>
 
 <span class="c1"># numerical comparison with the values from the USER INPUTS cell</span>
@@ -8401,7 +8394,7 @@ phase lag phi(omega) = atan2(b*omega, m*(k/m - omega**2))
 dD/domega = 2*omega*(b**2 - 2*k*m + 2*m**2*omega**2)
 stationary points of D: [sqrt(-b**2/2 + k*m)/m]
 peak of A(omega)  (displacement resonance): omega_peak = sqrt(-2*b**2 + 4*k*m)/(2*m)
-course formula (slide 47)                  : omega_r    = sqrt(-b**2/(4*m**2) + k/m)
+weak-damping approximation (omega_d)        : omega_d    = sqrt(-b**2/(4*m**2) + k/m)
 peak height  A_max = F0/(b omega_d)         : 2*F0*m/(b*sqrt(-b**2 + 4*k*m))
 
 at omega = omega_0 = 4.4721 rad/s:
@@ -8580,14 +8573,11 @@ the sweep in section 5.4 uses only t_settle = 30 s per point, so the transient M
 <span class="n">phases</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">omega_sweep</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
 <span class="n">residuals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">omega_sweep</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
 <span class="n">raw_peak_to_peak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">omega_sweep</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
-<span class="n">raw_peak_to_peak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">omega_sweep</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">omega_i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">omega_sweep</span><span class="p">):</span>
     <span class="n">t_i</span><span class="p">,</span> <span class="n">x_i</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">simulate_forced</span><span class="p">(</span><span class="n">omega_i</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">F0</span><span class="p">,</span> <span class="n">t_settle</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">)</span>
     <span class="n">a_i</span><span class="p">,</span> <span class="n">p_i</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">r_i</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fit_steady_state</span><span class="p">(</span><span class="n">t_i</span><span class="p">,</span> <span class="n">x_i</span><span class="p">,</span> <span class="n">omega_i</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">omega_d</span><span class="p">)</span>
     <span class="n">amplitudes</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">phases</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">residuals</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">a_i</span><span class="p">,</span> <span class="n">p_i</span><span class="p">,</span> <span class="n">r_i</span>
-    <span class="n">recent_i</span> <span class="o">=</span> <span class="n">t_i</span> <span class="o">&gt;</span> <span class="n">t_i</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">4.0</span>
-    <span class="n">raw_peak_to_peak</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">peak_to_peak</span><span class="p">(</span><span class="n">x_i</span><span class="p">[</span><span class="n">recent_i</span><span class="p">])</span> <span class="o">/</span> <span class="mf">2.0</span>
     <span class="n">recent_i</span> <span class="o">=</span> <span class="n">t_i</span> <span class="o">&gt;</span> <span class="n">t_i</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">4.0</span>
     <span class="n">raw_peak_to_peak</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">peak_to_peak</span><span class="p">(</span><span class="n">x_i</span><span class="p">[</span><span class="n">recent_i</span><span class="p">])</span> <span class="o">/</span> <span class="mf">2.0</span>
 
@@ -8621,9 +8611,6 @@ the sweep in section 5.4 uses only t_settle = 30 s per point, so the transient M
 <span class="n">raw_error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">raw_peak_to_peak</span> <span class="o">-</span> <span class="n">amplitudes</span><span class="p">)</span> <span class="o">/</span> <span class="n">amplitudes</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"raw peak-to-peak measurement of the last 4 s: largest relative error "</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">raw_error</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> at omega = </span><span class="si">{</span><span class="n">omega_sweep</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">raw_error</span><span class="p">))]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad/s"</span><span class="p">)</span>
-<span class="n">raw_error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">raw_peak_to_peak</span> <span class="o">-</span> <span class="n">amplitudes</span><span class="p">)</span> <span class="o">/</span> <span class="n">amplitudes</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"raw peak-to-peak measurement of the last 4 s: largest relative error "</span>
-      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">raw_error</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2"> at omega = </span><span class="si">{</span><span class="n">omega_sweep</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">raw_error</span><span class="p">))]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad/s"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"   omega [rad/s]   A measured [m]    A theory [m]    rel. error     phase meas [deg]  phase theory [deg]"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">omega_sweep</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="mi">25</span><span class="p">):</span>
@@ -8646,7 +8633,6 @@ largest relative amplitude error : 4.09e-07 at omega = 4.460 rad/s
 largest absolute phase error     : 2.97e-07 rad
 largest least-squares residual   : 3.06e-07 m
 coarse peak at omega = 4.460 rad/s, A = 2.22578 m
-raw peak-to-peak measurement of the last 4 s: largest relative error 9.44e-02 at omega = 7.000 rad/s
 raw peak-to-peak measurement of the last 4 s: largest relative error 9.44e-02 at omega = 7.000 rad/s
 
    omega [rad/s]   A measured [m]    A theory [m]    rel. error     phase meas [deg]  phase theory [deg]
@@ -8709,8 +8695,8 @@ raw peak-to-peak measurement of the last 4 s: largest relative error 9.44e-02 at
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"measured peak      : omega = </span><span class="si">{</span><span class="n">omega_peak_measured</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s, A = </span><span class="si">{</span><span class="n">A_peak_measured</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> m"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  exact formula     : omega_peak  = </span><span class="si">{</span><span class="n">omega_peak</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s "</span>
       <span class="sa">f</span><span class="s2">"(difference </span><span class="si">{</span><span class="p">(</span><span class="n">omega_peak_measured</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">omega_peak</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">omega0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> % of omega_0)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  course formula    : omega_r     = </span><span class="si">{</span><span class="n">omega_r_course</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s "</span>
-      <span class="sa">f</span><span class="s2">"(difference </span><span class="si">{</span><span class="p">(</span><span class="n">omega_peak_measured</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">omega_r_course</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">omega0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> % of omega_0)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  weak-damping form : omega_d     = </span><span class="si">{</span><span class="n">omega_d</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s "</span>
+      <span class="sa">f</span><span class="s2">"(difference </span><span class="si">{</span><span class="p">(</span><span class="n">omega_peak_measured</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">omega_d</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">omega0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2"> % of omega_0)"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"measured half-power width : </span><span class="si">{</span><span class="n">bandwidth_measured</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> rad/s  "</span>
       <span class="sa">f</span><span class="s2">"(points </span><span class="si">{</span><span class="n">omega_low</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">omega_high</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s)"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  weak-damping form b/m   : </span><span class="si">{</span><span class="n">bandwidth_theory</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> rad/s  "</span>
@@ -8732,7 +8718,7 @@ raw peak-to-peak measurement of the last 4 s: largest relative error 9.44e-02 at
 <pre>fine sweep: 121 points, step 0.0050 rad/s, from 4.160 to 4.760 rad/s
 measured peak      : omega = 4.4700 rad/s, A = 2.23663 m
   exact formula     : omega_peak  = 4.4699 rad/s (difference +0.002 % of omega_0)
-  course formula    : omega_r     = 4.4710 rad/s (difference -0.023 % of omega_0)
+  weak-damping form : omega_d     = 4.4710 rad/s (difference -0.023 % of omega_0)
 measured half-power width : 0.20012 rad/s  (points 4.3687 and 4.5688 rad/s)
   weak-damping form b/m   : 0.20000 rad/s  (difference +0.06 %)
 measured Q = omega_peak / bandwidth = 22.336  (theory m omega_0 / b = 22.361)
@@ -8858,7 +8844,7 @@ half-power bandwidth marked;</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71194/1457071051.py:19: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69751/1457071051.py:19: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8910,7 +8896,7 @@ half-power bandwidth marked;</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71194/2127902394.py:25: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69751/2127902394.py:25: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8953,7 +8939,7 @@ half-power bandwidth marked;</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71194/3542431094.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69751/3542431094.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8996,7 +8982,7 @@ half-power bandwidth marked;</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71194/384359702.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69751/384359702.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9021,10 +9007,11 @@ agrees with the theory to $3\times10^{-9}$ and the phase lag to four digits, eve
 transient envelope was still 2.2 % of the steady-state amplitude at the end of the 30 s run (it had
 decayed to 5 % of its own initial size).</p>
 <p><strong>The resonance peak.</strong> The measured peak sits at $\omega_{\rm peak}=4.4700$ rad/s, which is
-$0.05\%$ <em>below</em> the natural frequency $\omega_0=4.4721$ rad/s and $0.02\%$ below the course's
-quoted $\omega_r=\sqrt{\omega_0^2-b^2/(4m^2)}=4.4710$ rad/s. The exact peak of the displacement
-amplitude is $\sqrt{\omega_0^2-b^2/(2m^2)}=4.4699$ rad/s - the difference between the two
-expressions is second order in the damping and is invisible on a lecture slide.</p>
+$0.05\%$ <em>below</em> the natural frequency $\omega_0=4.4721$ rad/s and $0.02\%$ below the damped
+natural frequency $\omega_d=\sqrt{\omega_0^2-b^2/(4m^2)}=4.4710$ rad/s. The exact peak of the
+displacement amplitude - the one the website quotes as $\omega_r$ - is
+$\sqrt{\omega_0^2-b^2/(2m^2)}=4.4699$ rad/s; the difference between the two expressions is
+second order in the damping and is invisible on a lecture slide.</p>
 <p>The peak amplitude is $A_{\max}=2.2366$ m. The <em>static</em> displacement under the same force would
 be $F_0/k=0.100$ m, so the oscillator is amplified by a factor of 22.4 - which is exactly $Q$.
 The physical reading: at resonance the drive pushes in step with the motion, so each cycle adds
@@ -9048,8 +9035,9 @@ delivers exactly this power in the steady state - which is the definition of the
 <p><strong>Validity.</strong> Everything above assumes a linear spring, linear viscous drag, a sinusoidal drive and
 small excursions. The formulas for $A(\omega)$ and $\phi(\omega)$ describe the <strong>steady state</strong>;
 they say nothing about the transient. The formulas for $\omega_{\rm peak}$ and $A_{\max}$ require
-the underdamped regime ($b^2&lt;2mk$; here $0.01&lt;10$), and the closed forms for the half-power width
-and $Q$ require weak damping ($Q\gg1$; here $Q=22$).</p>
+$b^2&lt;2mk$ (here $0.01&lt;10$), which is stricter than the underdamped condition $b^2&lt;4mk$ - between
+the two the free system still oscillates but $A(\omega)$ has no maximum; and the closed forms for
+the half-power width and $Q$ require weak damping ($Q\gg1$; here $Q=22$).</p>
 </div>
 </div>
 </div>
@@ -9245,7 +9233,7 @@ for the strongly damped case b = 1.0 they are no longer accurate.
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71194/2482189115.py:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69751/2482189115.py:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9357,7 +9345,7 @@ exact half-power width of the POWER resonance: 0.200000 rad/s (b/m = 0.200000 ra
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_71194/974803938.py:49: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_69751/974803938.py:49: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9399,8 +9387,8 @@ oscillator is examinable as a derivation. Do not expect a resonance question on 
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ---------------------------------------------------------------------------</span>
-<span class="c1"># 9.1 The course's own numbers (Lecture 7 slides 41-47) and the free damped</span>
-<span class="c1">#      envelope that the slide quotes: A(t)/A(0) = exp(-alpha t).</span>
+<span class="c1"># 9.1 The course's own parameters (Lecture 7 slides 41-47) and the free damped</span>
+<span class="c1">#      envelope used in the worked example: A(t)/A(0) = exp(-alpha t).</span>
 <span class="c1"># ---------------------------------------------------------------------------</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">rhs_damped_free</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
     <span class="n">x</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">y</span>
@@ -9425,17 +9413,18 @@ oscillator is examinable as a derivation. Do not expect a resonance question on 
 <span class="n">ratio_theory</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">period_damped</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the ratio of two successive peaks is </span><span class="si">{</span><span class="n">ratio_measured</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">; the theory gives "</span>
       <span class="sa">f</span><span class="s2">"exp(-alpha T_d) = exp(-</span><span class="si">{</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> * </span><span class="si">{</span><span class="n">period_damped</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">ratio_theory</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the slide's number A(5)/A(0) = exp(-0.1*5) = </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">alpha</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">5.0</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> "</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the worked-example number A(5)/A(0) = exp(-0.1*5) = </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">alpha</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">5.0</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> "</span>
       <span class="sa">f</span><span class="s2">"-&gt; </span><span class="si">{</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">alpha</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">5.0</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> % of the amplitude is lost in 5 s"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Lecture 7 slide 47, checked against this notebook:"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   omega_0 = sqrt(k/m)                = </span><span class="si">{</span><span class="n">omega0</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (slide: 4.472)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   alpha = b/(2m)                     = </span><span class="si">{</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> 1/s         (slide: 0.100)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   omega_d = sqrt(w0^2 - alpha^2)     = </span><span class="si">{</span><span class="n">omega_d</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (slide: 4.4709)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Q = m omega_0 / b                  = </span><span class="si">{</span><span class="n">Q_factor</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">              (slide: 22.36)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   bandwidth b/m                      = </span><span class="si">{</span><span class="n">bandwidth_theory</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad/s      (slide: 0.2)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   omega_r (slide) vs measured peak   = </span><span class="si">{</span><span class="n">omega_r_course</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">omega_peak_measured</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   peak amplitude (slide: F0/(b w_r)) = </span><span class="si">{</span><span class="n">F0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega_r_course</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> m "</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lecture 7 slide 47 (k = 10 N/m, m = 0.5 kg, b = 0.1 and 1.0 kg/s) and the"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"website calculator 'driven-oscillator-amplitude', checked against this notebook:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   omega_0 = sqrt(k/m)                = </span><span class="si">{</span><span class="n">omega0</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (slide: sqrt(20) = 4.47)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   alpha = b/(2m)                     = </span><span class="si">{</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> 1/s         (from the slide's b = 0.1)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   omega_d = sqrt(w0^2 - alpha^2)     = </span><span class="si">{</span><span class="n">omega_d</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s      (weak-damping form, F15)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Q = m omega_0 / b                  = </span><span class="si">{</span><span class="n">Q_factor</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">              (website calculator)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   bandwidth b/m                      = </span><span class="si">{</span><span class="n">bandwidth_theory</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad/s      (website calculator)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   omega_r (website, exact) vs measured peak = </span><span class="si">{</span><span class="n">omega_peak</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> vs </span><span class="si">{</span><span class="n">omega_peak_measured</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   peak amplitude F0/(b omega_d)      = </span><span class="si">{</span><span class="n">F0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega_d</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> m "</span>
       <span class="sa">f</span><span class="s2">"(measured </span><span class="si">{</span><span class="n">A_peak_measured</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> m)"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   for b = 1.0: alpha = </span><span class="si">{</span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">, Q = </span><span class="si">{</span><span class="n">m</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">omega0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1.0</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, "</span>
       <span class="sa">f</span><span class="s2">"bandwidth b/m = </span><span class="si">{</span><span class="mf">1.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">m</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> rad/s (slide 47, second curve) - "</span>
@@ -9463,16 +9452,17 @@ the envelope of the decaying oscillation is A(0) exp(-alpha t)
     7.027       0.495267       0.495246             1.000041
     8.432       0.430336       0.430331             1.000011
 the ratio of two successive peaks is 0.868896; the theory gives exp(-alpha T_d) = exp(-0.100 * 1.4053) = 0.868896
-the slide's number A(5)/A(0) = exp(-0.1*5) = 0.6065 -&gt; 39.3 % of the amplitude is lost in 5 s
+the worked-example number A(5)/A(0) = exp(-0.1*5) = 0.6065 -&gt; 39.3 % of the amplitude is lost in 5 s
 
-Lecture 7 slide 47, checked against this notebook:
-   omega_0 = sqrt(k/m)                = 4.4721 rad/s      (slide: 4.472)
-   alpha = b/(2m)                     = 0.1000 1/s         (slide: 0.100)
-   omega_d = sqrt(w0^2 - alpha^2)     = 4.4710 rad/s      (slide: 4.4709)
-   Q = m omega_0 / b                  = 22.36              (slide: 22.36)
-   bandwidth b/m                      = 0.200 rad/s      (slide: 0.2)
-   omega_r (slide) vs measured peak   = 4.4710 vs 4.4700 rad/s
-   peak amplitude (slide: F0/(b w_r)) = 2.2366 m (measured 2.2366 m)
+Lecture 7 slide 47 (k = 10 N/m, m = 0.5 kg, b = 0.1 and 1.0 kg/s) and the
+website calculator 'driven-oscillator-amplitude', checked against this notebook:
+   omega_0 = sqrt(k/m)                = 4.4721 rad/s      (slide: sqrt(20) = 4.47)
+   alpha = b/(2m)                     = 0.1000 1/s         (from the slide's b = 0.1)
+   omega_d = sqrt(w0^2 - alpha^2)     = 4.4710 rad/s      (weak-damping form, F15)
+   Q = m omega_0 / b                  = 22.36              (website calculator)
+   bandwidth b/m                      = 0.200 rad/s      (website calculator)
+   omega_r (website, exact) vs measured peak = 4.4699 vs 4.4700 rad/s
+   peak amplitude F0/(b omega_d)      = 2.2366 m (measured 2.2366 m)
    for b = 1.0: alpha = 1.0, Q = 2.24, bandwidth b/m = 2.0 rad/s (slide 47, second curve) - the simulation of section 8.1 gives a peak of 4.250 rad/s with A = 0.2294 m
 </pre>
 </div>
@@ -9502,8 +9492,8 @@ Lecture 7 slide 47, checked against this notebook:
       <span class="sa">f</span><span class="s2">"(calculator documentation: 2.2361 m)"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   phase lag : measured </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">lag_calc</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> deg, analytic "</span>
       <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">lag_calc_theory</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> deg (documentation: 89.92 deg)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Q = </span><span class="si">{</span><span class="n">Q_factor</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, omega_r = </span><span class="si">{</span><span class="n">omega_r_course</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s, "</span>
-      <span class="sa">f</span><span class="s2">"bandwidth = </span><span class="si">{</span><span class="n">bandwidth_theory</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad/s (documentation: 22.36 / 4.4710 / 0.200)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Q = </span><span class="si">{</span><span class="n">Q_factor</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, omega_r = </span><span class="si">{</span><span class="n">omega_peak</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> rad/s, "</span>
+      <span class="sa">f</span><span class="s2">"bandwidth = </span><span class="si">{</span><span class="n">bandwidth_theory</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> rad/s (documentation: 22.36 / 4.4699 / 0.200)"</span><span class="p">)</span>
 
 <span class="c1"># --- the course notebook's stored output for the forced oscillator ---------</span>
 <span class="n">m_c</span><span class="p">,</span> <span class="n">k_c</span><span class="p">,</span> <span class="n">b_c</span><span class="p">,</span> <span class="n">F0_c</span><span class="p">,</span> <span class="n">omega_c</span> <span class="o">=</span> <span class="mf">0.100</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.050</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">4.5</span>
@@ -9533,7 +9523,7 @@ Lecture 7 slide 47, checked against this notebook:
 <pre>calculator test case, omega = 4.472 rad/s:
    amplitude : measured 2.2361 m, analytic 2.2361 m (calculator documentation: 2.2361 m)
    phase lag : measured 89.92 deg, analytic 89.92 deg (documentation: 89.92 deg)
-   Q = 22.36, omega_r = 4.4710 rad/s, bandwidth = 0.200 rad/s (documentation: 22.36 / 4.4710 / 0.200)
+   Q = 22.36, omega_r = 4.4699 rad/s, bandwidth = 0.200 rad/s (documentation: 22.36 / 4.4699 / 0.200)
 
 course notebook (content/SimulatingMotion/Simulation notebook.ipynb), stored maxima
 for m = 0.1 kg, b = 0.05 kg/s, k = 10 N/m, F0 = 0.5 N, omega = 4.5 rad/s:
@@ -9576,8 +9566,7 @@ maxima.</p>
 <div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Self-check, part 1a: the two checks of the topic brief plus the resonance data.</span>
-<span class="c1"># Self-check, part 1: the two checks of the topic brief plus the resonance data.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Self-check, part 1: the two checks of the topic brief plus the resonance data.</span>
 <span class="c1"># ---------------------------------------------------------------------------</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">report_check</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">condition</span><span class="p">,</span> <span class="n">detail</span><span class="p">):</span>
     <span class="n">status</span> <span class="o">=</span> <span class="s2">"PASS"</span> <span class="k">if</span> <span class="n">condition</span> <span class="k">else</span> <span class="s2">"FAIL"</span>
@@ -9587,12 +9576,14 @@ maxima.</p>
 
 <span class="n">checks</span> <span class="o">=</span> <span class="p">[]</span>
 
-<span class="c1"># 8 - the resonance peak found by sweeping is within 2 % of omega_r</span>
-<span class="n">rel_peak</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">omega_peak_measured</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">omega0</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">b</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">m</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="n">omega0</span>
+<span class="c1"># 8 - the resonance peak found by sweeping is within 2 % of the displacement-peak</span>
+<span class="c1">#     frequency omega_r = sqrt(omega_0^2 - b^2/(2m^2)), which is NOT the damped</span>
+<span class="c1">#     natural frequency sqrt(omega_0^2 - b^2/(4m^2))</span>
+<span class="n">rel_peak</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">omega_peak_measured</span> <span class="o">-</span> <span class="n">omega_peak</span><span class="p">)</span> <span class="o">/</span> <span class="n">omega0</span>
 <span class="n">checks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rel_peak</span> <span class="o">&lt;</span> <span class="mf">0.02</span><span class="p">)</span>
-<span class="n">report_check</span><span class="p">(</span><span class="s2">"the swept resonance peak is within 2 </span><span class="si">% o</span><span class="s2">f sqrt(omega_0^2 - (b/2m)^2)"</span><span class="p">,</span>
+<span class="n">report_check</span><span class="p">(</span><span class="s2">"the swept resonance peak is within 2 </span><span class="si">% o</span><span class="s2">f sqrt(omega_0^2 - b^2/2m^2)"</span><span class="p">,</span>
              <span class="n">rel_peak</span> <span class="o">&lt;</span> <span class="mf">0.02</span><span class="p">,</span>
-             <span class="sa">f</span><span class="s2">"measured </span><span class="si">{</span><span class="n">omega_peak_measured</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> rad/s vs </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">omega0</span><span class="o">**</span><span class="mi">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> rad/s "</span>
+             <span class="sa">f</span><span class="s2">"measured </span><span class="si">{</span><span class="n">omega_peak_measured</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> rad/s vs </span><span class="si">{</span><span class="n">omega_peak</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> rad/s "</span>
              <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">rel_peak</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> %)"</span><span class="p">)</span>
 
 <span class="c1"># 9 - with b = 0 the solve_ivp energy is constant to within 1e-8 relative</span>
@@ -9644,7 +9635,7 @@ maxima.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[PASS] the swept resonance peak is within 2 % of sqrt(omega_0^2 - (b/2m)^2): measured 4.47000 rad/s vs 4.47102 rad/s (0.023 %)
+<pre>[PASS] the swept resonance peak is within 2 % of sqrt(omega_0^2 - b^2/2m^2): measured 4.47000 rad/s vs 4.46990 rad/s (0.002 %)
 </pre>
 </div>
 </div>
@@ -9802,12 +9793,12 @@ maxima.</p>
 <li><a href="harmonic-motion_main.ipynb"><code>harmonic-motion_main.ipynb</code></a> - the undamped oscillator, the energy
 ellipse, the pendulums (including the 45 deg finite-amplitude correction that the December 2024
 exam asks for) and the comparison of Euler, Euler-Cromer and <code>solve_ivp</code>.</li>
-<li>The website page of this topic: <a href="../../web/topics/harmonic-motion/index.html#theory">theory</a>,
-<a href="../../web/topics/harmonic-motion/index.html#formulas">formulas</a>,
-<a href="../../web/topics/harmonic-motion/index.html#calculators">calculators</a> (use
+<li>The website page of this topic: <a href="../../topics/harmonic-motion/index.html#theory">theory</a>,
+<a href="../../topics/harmonic-motion/index.html#formulas">formulas</a>,
+<a href="../../topics/harmonic-motion/index.html#calculators">calculators</a> (use
 <code>driven-oscillator-amplitude</code> to check any numbers you invent),
-<a href="../../web/topics/harmonic-motion/index.html#simulations">simulations</a> (the interactive
-<code>driven-resonance</code> simulation) and <a href="../../web/topics/harmonic-motion/index.html#exercises">exercises</a>.</li>
+<a href="../../topics/harmonic-motion/index.html#simulations">simulations</a> (the interactive
+<code>driven-resonance</code> simulation) and <a href="../../topics/harmonic-motion/index.html#exercises">exercises</a>.</li>
 <li>The course material: Lecture 7 "Simulation of Motion" slides 41-47 (transient, steady state,
 resonance curve) and the course's own notebook <code>content/SimulatingMotion/Simulation notebook.ipynb</code>.</li>
 </ul>

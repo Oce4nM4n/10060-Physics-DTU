@@ -663,6 +663,12 @@ PY</pre>
 <script>
 (function () {
   "use strict";
+  /* The theme, the mobile navigation AND the maths.  KaTeX's auto-render
+     script only DEFINES renderMathInElement; it does not render anything by
+     itself.  physics.js calls it from initChrome(), so without this call the
+     page shows its formulas as raw source: "$m_1$" instead of a typeset
+     m subscript 1. */
+  Phys.initChrome({ themeKey: "phys-theme" });
   var search = document.getElementById("fnSearch");
   var section = document.getElementById("fnSection");
   var reset = document.getElementById("fnReset");

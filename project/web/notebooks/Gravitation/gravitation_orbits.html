@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>gravitation_orbits.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>gravitation_orbits.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7802,7 +7791,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Gravitation-%E2%80%94-non-dimensional-orbits-(companion-notebook)">Gravitation — non-dimensional orbits (companion notebook)<a class="anchor-link" href="#Gravitation-%E2%80%94-non-dimensional-orbits-(companion-notebook)">¶</a></h1><p><strong>Topic website:</strong> <a href="../../web/topics/gravitation/index.html">../../web/topics/gravitation/index.html</a>
+<h1 id="Gravitation-%E2%80%94-non-dimensional-orbits-(companion-notebook)">Gravitation — non-dimensional orbits (companion notebook)<a class="anchor-link" href="#Gravitation-%E2%80%94-non-dimensional-orbits-(companion-notebook)">¶</a></h1><p><strong>Topic website:</strong> <a href="../../topics/gravitation/index.html">../../web/topics/gravitation/index.html</a>
 <strong>Main notebook:</strong> <a href="gravitation_main.ipynb">gravitation_main.ipynb</a></p>
 <p>This notebook is the numerical companion to
 <a href="gravitation_main.ipynb"><code>gravitation_main.ipynb</code></a>. There we used the gravitational
@@ -8446,8 +8435,8 @@ the Hint 2 formula would give V_Y = 0.400 -- plainly wrong
 <li><strong>E5</strong> (course exercise 5, <code>Solutions in Gravitation.ipynb</code>): for which initial
 $V_Y$ does the body escape? Answer: <strong>$V_Y &gt; 1$</strong>; the circular orbit needs
 $V_Y = 1/\sqrt{2} \approx 0.707$. Links: the topic website
-<a href="../../web/topics/gravitation/index.html#problems">problems</a> and
-<a href="../../web/topics/gravitation/index.html#simulations">simulations</a>.</li>
+<a href="../../topics/gravitation/index.html#problems">problems</a> and
+<a href="../../topics/gravitation/index.html#simulations">simulations</a>.</li>
 <li><strong>E7</strong> (course exercise 7, <code>Unfilled Notebooks/Gravitation notebook.ipynb</code>): simulate
 a satellite from $x = 2R$ with $v_y = 7000$ m/s and find the period.
 Answer: <strong>50375.47 s = 839.59 min = 13.99 h</strong>.</li>

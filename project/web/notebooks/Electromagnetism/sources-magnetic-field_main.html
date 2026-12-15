@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>sources-magnetic-field_main.executed</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>sources-magnetic-field_main.executed</title>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7291,40 +7291,29 @@ a.anchor-link {
   }
 }
 </style>
-<!-- Load mathjax -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-AMS_CHTML-full,Safe"> </script>
-<!-- MathJax configuration -->
-<script type="text/x-mathjax-config">
-    init_mathjax = function() {
-        if (window.MathJax) {
-        // MathJax loaded
-            MathJax.Hub.Config({
-                TeX: {
-                    equationNumbers: {
-                    autoNumber: "AMS",
-                    useLabelIds: true
-                    }
-                },
-                tex2jax: {
-                    inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-                    displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-                    processEscapes: true,
-                    processEnvironments: true
-                },
-                displayAlign: 'center',
-                messageStyle: 'none',
-                CommonHTML: {
-                    linebreaks: {
-                    automatic: true
-                    }
-                }
-            });
-
-            MathJax.Hub.Queue(["Typeset", MathJax.Hub]);
-        }
-    }
-    init_mathjax();
-    </script>
+<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<script defer src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
 <!-- End of mathjax configuration --><script type="module">
   document.addEventListener("DOMContentLoaded", async () => {
     const diagrams = document.querySelectorAll(".jp-Mermaid > pre.mermaid");
@@ -7803,7 +7792,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Sources-of-Magnetic-Fields-%E2%80%94-DTU-10060-Physics-(PG)">Sources of Magnetic Fields — DTU 10060 Physics (PG)<a class="anchor-link" href="#Sources-of-Magnetic-Fields-%E2%80%94-DTU-10060-Physics-(PG)">¶</a></h1><p><em>Electromagnetism block · topic notebook · slug <code>sources-magnetic-field</code></em></p>
-<p><strong>Topic website:</strong> <a href="../../web/topics/sources-magnetic-field/index.html">Sources of Magnetic Fields</a></p>
+<p><strong>Topic website:</strong> <a href="../../topics/sources-magnetic-field/index.html">Sources of Magnetic Fields</a></p>
 <hr/>
 <h2 id="What-this-topic-is-about">What this topic is about<a class="anchor-link" href="#What-this-topic-is-about">¶</a></h2><p>The previous topic, <em>magnetic-fields-forces</em>, taught what a magnetic field <strong>does</strong>: the Lorentz force
 $\vec F_B = q\,\vec v\times\vec B$, the force on a current-carrying conductor $\vec F = I\vec l\times\vec B$,
@@ -7824,17 +7813,72 @@ turn a magnetic dipole through $180^\circ$.</li>
 <li><strong>Use the Hall effect</strong> to measure an unknown magnetic field, a carrier density, and the sign of the
 carriers (electrons or holes).</li>
 </ol>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><p>| Quantity | Formula | SI unit | Validity |
-|---|---|---|---|
-| Field of one current element | $\mathrm dB = \dfrac{\mu_0}{4\pi}\dfrac{I\,\mathrm dl\,\sin\theta}{r^2}$ | T | magnetostatics, thin wire |
-| Long straight wire | $B = \dfrac{\mu_0 I}{2\pi r}$ | T | $L\gg r$, thin wire |
-| Finite segment (on the bisector) | $B = \dfrac{\mu_0 I}{2\pi r}\dfrac{L}{\sqrt{L^2+r^2}}$ | T | point on the perpendicular bisector |
-| Field on the axis of a loop | $B(y) = \dfrac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}$ | T | point on the axis |
-| Magnetic moment | $\vec\mu = I\,\pi R^2\,\hat n$ | A·m² | planar loop, uniform $I$ |
-| Force per length, parallel currents | $\dfrac{F}{\ell} = \dfrac{\mu_0 I_1I_2}{2\pi r}$ | N/m | long, parallel, thin wires |
-| Long solenoid | $B = \mu_0 n I = \mu_0\dfrac{NI}{L}$ | T | $L \gg 2R$ |
-| Toroid | $B = \dfrac{\mu_0 NI}{2\pi r}$ | T | $r$ inside the winding |
-| Hall voltage | $V_H = \dfrac{IB}{n\,|q|\,t}$ | V | one carrier species, $\vec B\perp\vec I$ |</p>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>SI unit</th>
+<th>Validity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field of one current element</td>
+<td>$\mathrm dB = \dfrac{\mu_0}{4\pi}\dfrac{I\,\mathrm dl\,\sin\theta}{r^2}$</td>
+<td>T</td>
+<td>magnetostatics, thin wire</td>
+</tr>
+<tr>
+<td>Long straight wire</td>
+<td>$B = \dfrac{\mu_0 I}{2\pi r}$</td>
+<td>T</td>
+<td>$L\gg r$, thin wire</td>
+</tr>
+<tr>
+<td>Finite segment (on the bisector)</td>
+<td>$B = \dfrac{\mu_0 I}{2\pi r}\dfrac{L}{\sqrt{L^2+r^2}}$</td>
+<td>T</td>
+<td>point on the perpendicular bisector</td>
+</tr>
+<tr>
+<td>Field on the axis of a loop</td>
+<td>$B(y) = \dfrac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}$</td>
+<td>T</td>
+<td>point on the axis</td>
+</tr>
+<tr>
+<td>Magnetic moment</td>
+<td>$\vec\mu = I\,\pi R^2\,\hat n$</td>
+<td>A·m²</td>
+<td>planar loop, uniform $I$</td>
+</tr>
+<tr>
+<td>Force per length, parallel currents</td>
+<td>$\dfrac{F}{\ell} = \dfrac{\mu_0 I_1I_2}{2\pi r}$</td>
+<td>N/m</td>
+<td>long, parallel, thin wires</td>
+</tr>
+<tr>
+<td>Long solenoid</td>
+<td>$B = \mu_0 n I = \mu_0\dfrac{NI}{L}$</td>
+<td>T</td>
+<td>$L \gg 2R$</td>
+</tr>
+<tr>
+<td>Toroid</td>
+<td>$B = \dfrac{\mu_0 NI}{2\pi r}$</td>
+<td>T</td>
+<td>$r$ inside the winding</td>
+</tr>
+<tr>
+<td>Hall voltage</td>
+<td>$V_H = \dfrac{IB}{n\,\lvert{}q\rvert\,t}$</td>
+<td>V</td>
+<td>one carrier species, $\vec B\perp\vec I$</td>
+</tr>
+</tbody>
+</table>
 <p>Constants: $\mu_0 = 4\pi\times10^{-7}\,\mathrm{T\,m/A}$ (since the 2019 SI redefinition a <em>measured</em>
 constant, within $10^{-9}$ of this value) and $e = 1.602\times10^{-19}\,\mathrm{C}$ (exact by definition).</p>
 <h2 id="Course-material-this-notebook-follows">Course material this notebook follows<a class="anchor-link" href="#Course-material-this-notebook-follows">¶</a></h2><ul>
@@ -9710,7 +9754,7 @@ Hall probe: a measured V_H of 12.5 mV means B = 0.04 T
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="7.-Exercise-applications">7. Exercise applications<a class="anchor-link" href="#7.-Exercise-applications">¶</a></h2><p>The table lists the representative course exercises, the calculator on the topic website that solves them,
 and the answer obtained in this notebook. The website is at
-<a href="../../web/topics/sources-magnetic-field/index.html">Sources of Magnetic Fields</a>; the calculators are
+<a href="../../topics/sources-magnetic-field/index.html">Sources of Magnetic Fields</a>; the calculators are
 <code>biot-savart-element</code>, <code>long-straight-wire-field</code>, <code>parallel-wires-force</code>, <code>current-loop-axis-field</code>
 and <code>hall-potential</code>.</p>
 <table>

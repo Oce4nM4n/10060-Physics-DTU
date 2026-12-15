@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -35,6 +36,173 @@ REPORT = ROOT / "project" / "docs" / "notebook-html-report.json"
 # reference course data files that do not live in this repository, and their
 # original outputs are the thing worth preserving.
 ORIGINAL_DIR = NBDIR / "Course Originals"
+
+# --------------------------------------------------------------------------
+# Post-processing of the HTML nbconvert writes.
+#
+# Two things are wrong with nbconvert's output as it stands.
+#
+# 1. IT DEPENDS ON A CDN.  The template pulls MathJax 2.7.7 and require.js
+#    from cdnjs.cloudflare.com.  Every other page of this site is
+#    self-contained - it works from file:// with no network - so the notebook
+#    pages would be the odd ones out.  KaTeX is already vendored for the rest
+#    of the site, and KaTeX can render everything in these notebooks, so the
+#    MathJax block is replaced with the vendored KaTeX.
+#
+#    require.js is only needed for ipywidgets, and no notebook here uses a
+#    widget, so its script tag is removed as well.
+#
+# 2. ITS LINKS ARE WRONG FOR THE PUBLISHED LOCATION.  A notebook lives at
+#    project/notebooks/<topic>/ and links to the topic website as
+#    "../../web/topics/<slug>/index.html", which is correct there.  The
+#    published page lives one level up, at project/web/notebooks/<topic>/,
+#    where the same path resolves to project/web/web/topics/... - a 404.
+#    The published copy gets the "web/" segment dropped.
+# --------------------------------------------------------------------------
+
+MATHJAX_BLOCK = re.compile(
+    r"<!-- Load mathjax -->.*?<!-- End of mathjax configuration -->", re.S)
+
+REQUIRE_TAG = re.compile(
+    r'<script src="https://cdnjs\.cloudflare\.com/ajax/libs/require\.js/'
+    r'[^"]*"></script>')
+
+# Only href attributes are rewritten: the text of a link is prose and must
+# not be touched.
+HREF_WEB_PREFIX = re.compile(r'(href=")(\.\./\.\./web/)')
+
+# The preserved course notebooks carry their stored outputs, and one of them
+# (Gravitation) contains an HTML widget that pulls the Font Awesome icon font
+# from a CDN.  The notebook itself is the student's archive and is left
+# exactly as it is; but the PUBLISHED page has to work offline like every
+# other page of this site, so the external asset tags are stripped from the
+# rendered HTML.  The icon glyphs are the only thing that is lost, and the
+# page is perfectly readable without them.
+EXTERNAL_SCRIPT = re.compile(
+    r"""<script\b[^>]*\bsrc\s*=\s*["']https?://[^"']*["'][^>]*>\s*</script>""",
+    re.I)
+EXTERNAL_LINK = re.compile(
+    r"""<link\b[^>]*\bhref\s*=\s*["']https?://[^"']*["'][^>]*>""",
+    re.I)
+
+# A heading, with the id attribute first (the shape nbconvert writes) and the
+# "anchor-link" paragraph mark it puts inside the heading.
+HEADING_RE = re.compile(
+    r'(?P<pre><h(?P<level>[1-6])\s+id=")'
+    r'(?P<id>[^"]+)'
+    r'(?P<post>"[^>]*>)'
+    r'(?P<text>(?:(?!</h(?P=level)>).)*?)'
+    r'(?P<anchor>(?P<apre><a[^>]*?href=")#(?P<anchorid>[^"]+)(?P<apost>"))?'
+    r'</h(?P=level)>',
+    re.S)
+
+KATEX_BLOCK = r"""<!-- Maths is rendered with the vendored KaTeX.
+     nbconvert's template pulls MathJax from a CDN, which would make the
+     notebook pages the only pages on this site that need a network
+     connection to be readable.  KaTeX is already vendored for the rest of
+     the site, so the notebook pages use it too. -->
+<link rel="stylesheet" href="@@REL@@/assets/vendor/katex/katex.min.css">
+<script defer src="@@REL@@/assets/vendor/katex/katex.min.js"></script>
+<script defer src="@@REL@@/assets/vendor/katex/auto-render.min.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (typeof renderMathInElement !== "function") return;
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre",
+                    "code", "option"]
+    });
+  });
+</script>
+<!-- End of mathjax configuration -->"""
+
+
+def dedupe_heading_ids(raw: str) -> tuple[str, int]:
+    """Make every heading id on the page unique.
+
+    nbconvert turns a markdown heading into
+
+        <h4 id="Problem">Problem<a class="anchor-link" href="#Problem">¶</a></h4>
+
+    and the preserved course notebooks have several headings with the same
+    text ("Problem", "Solution"), so the published page carries the same id
+    several times.  An id must be unique in a document: a link to it can only
+    reach the first element that carries it, so every link to the second
+    "Problem" silently lands on the first one.
+
+    The first occurrence keeps its id; later ones become "Problem-2",
+    "Problem-3" and so on.  Each heading's own anchor link is moved with it,
+    so the paragraph mark still points at its own heading.
+    """
+    counts: dict[str, int] = {}
+    renamed = 0
+
+    def repl(m: re.Match) -> str:
+        nonlocal renamed
+        old = m.group("id")
+        counts[old] = counts.get(old, 0) + 1
+        n = counts[old]
+        new = old if n == 1 else "%s-%d" % (old, n)
+        if n > 1:
+            renamed += 1
+        out = m.group("pre") + new + m.group("post") + m.group("text")
+        if m.group("anchorid"):
+            out += (m.group("apre") + "#" + new + m.group("apost"))
+        out += "</h%s>" % m.group("level")
+        return out
+
+    out = HEADING_RE.sub(repl, raw)
+    return out, renamed
+
+
+def postprocess(out: Path) -> dict:
+    """Make one converted notebook page self-contained and correctly linked.
+
+    Returns a small report so the caller can fail loudly if a replacement
+    did not happen: a page that still points at the CDN would look fine in
+    a diff and still break offline.
+    """
+    raw = out.read_text(encoding="utf-8")
+
+    # The site root is project/web; the page is somewhere below
+    # project/web/notebooks, so the relative prefix is computed rather than
+    # assumed.
+    rel = os.path.relpath(ROOT / "project" / "web", out.parent)
+    rel = rel.replace(os.sep, "/")
+
+    # The replacement is passed as a function, not as a string: re.sub
+    # interprets backslash escapes in a string replacement, so the "\\[" and
+    # "\\(" in the delimiter list would arrive in the page as "\[" and "(" -
+    # and a plain "(" delimiter turns every parenthesised phrase in the
+    # notebooks into a piece of broken mathematics.
+    block = KATEX_BLOCK.replace("@@REL@@", rel)
+    new, n_math = MATHJAX_BLOCK.subn(lambda _m: block, raw)
+    new, n_require = REQUIRE_TAG.subn("", new)
+    new, n_links = HREF_WEB_PREFIX.subn(r"\1../../", new)
+    new, n_ext_script = EXTERNAL_SCRIPT.subn("", new)
+    new, n_ext_link = EXTERNAL_LINK.subn("", new)
+    new, n_dup = dedupe_heading_ids(new)
+
+    if n_math != 1:
+        raise ValueError("%s: expected exactly one MathJax block, found %d"
+                         % (out.name, n_math))
+    if new != raw:
+        tmp = out.with_suffix(out.suffix + ".tmp")
+        tmp.write_text(new, encoding="utf-8")
+        os.replace(tmp, out)
+
+    return {
+        "katex": n_math,
+        "requireRemoved": n_require,
+        "linksFixed": n_links,
+        "externalAssetsRemoved": n_ext_script + n_ext_link,
+        "duplicateIdsFixed": n_dup,
+    }
 
 
 def convert(nb: Path, out: Path, execute: bool, timeout: int) -> dict:
@@ -115,11 +283,22 @@ def convert(nb: Path, out: Path, execute: bool, timeout: int) -> dict:
         except subprocess.TimeoutExpired:
             errors.append("html conversion timed out")
 
+    # Make the page self-contained and correctly linked.  This runs on the
+    # file nbconvert wrote, so a failure here is a failure of the build.
+    post = {"katex": 0, "requireRemoved": 0, "linksFixed": 0,
+            "externalAssetsRemoved": 0, "duplicateIdsFixed": 0}
+    if out.exists() and not errors:
+        try:
+            post = postprocess(out)
+        except Exception as exc:  # noqa: BLE001
+            errors.append("post-processing failed: %s" % exc)
+
     return {
         "notebook": str(nb.relative_to(ROOT)),
         "html": str(out.relative_to(ROOT)) if out.exists() else None,
         "ipynb_copy": str(ipynb_copy.relative_to(ROOT)),
         "figuresCopied": figures_copied,
+        "postprocessed": post,
         "status": "PASS" if not errors and out.exists() else "FAIL",
         "seconds": round(time.time() - t0, 1),
         "errors": errors,
@@ -161,9 +340,17 @@ def main() -> int:
 
     npass = sum(1 for r in results if r["status"] == "PASS")
     print(f"\n{npass}/{len(results)} notebooks converted")
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps({"results": results}, indent=2), encoding="utf-8")
-    print("report -> " + str(REPORT.relative_to(ROOT)))
+
+    # A --slug run is a repair of one notebook, not a survey of the corpus, so
+    # it writes its own report and leaves the aggregate alone - otherwise the
+    # 48-notebook summary would silently shrink to the one page that was
+    # rebuilt.
+    report_path = REPORT
+    if args.slug:
+        report_path = REPORT.with_name("notebook-html-report.%s.json" % args.slug)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps({"results": results}, indent=2), encoding="utf-8")
+    print("report -> " + str(report_path.relative_to(ROOT)))
     return 0 if npass == len(results) else 1
 
 

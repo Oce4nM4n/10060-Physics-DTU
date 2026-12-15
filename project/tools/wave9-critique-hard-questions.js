@@ -38,21 +38,33 @@ const TOPICS = [
 // How many agents may run at the same time.
 //
 // THE CAP: the user allows at most FIVE subagents in parallel, across every
-// mechanism.  The workflow therefore has to keep its own peak below that,
-// and the peak is not just the number of critics: while one topic is being
-// verified the other topics of the same batch are still being critiqued, so
-// the worst case is
+// mechanism.  The workflow therefore has to keep its own peak below that.
 //
-//     OUTER_BATCH (critics still running) + OUTER_BATCH x VERIFY_BATCH
+// ONE VERIFIER PER TOPIC, NOT ONE PER FINDING
+// --------------------------------------------
+// The first version of this workflow spawned a separate verifier agent for
+// every finding a critic reported.  A critic typically finds seven or eight
+// findings, so that design cost EIGHT agents per topic: twenty-one topics
+// would have meant a hundred and seventy agents, and the upstream provider
+// has been seen to die when more than about three agents run at once.  The
+// first run of it managed four topics in three and a half hours before three
+// agents stalled and never came back.
 //
-// With OUTER_BATCH = 2 and VERIFY_BATCH = 2 that worst case is 4 agents,
-// which is inside the cap with room to spare.  The earlier run of this
-// workflow used 3 and 3 and peaked at EIGHT concurrent agents, which broke
-// the cap - and the upstream provider has also been seen to die when more
-// than about three agents run at once, so the smaller numbers are safer as
-// well as compliant.
-const OUTER_BATCH = 2
-const VERIFY_BATCH = 2
+// A verifier that receives the whole finding list at once does exactly the
+// same work - read the file, re-derive the arithmetic, try to refute each
+// claim - for one agent instead of eight.  The critic is additionally asked
+// to PROVE each finding before reporting it, so the verifier's job starts
+// from a much shorter list.
+//
+// The peak is now
+//
+//     OUTER_BATCH (critics still running) + OUTER_BATCH (verifiers)
+//
+// With OUTER_BATCH = 3 that worst case is 6 concurrent agents, which breaks
+// the cap, so the critic batch and the verifier batch are separated in time:
+// three critics run, then their three verifiers run.  The peak is 3.
+const OUTER_BATCH = 3
+const VERIFY_BATCH = 1
 
 const FINDING = {
   type: 'object',
@@ -89,12 +101,22 @@ const CRITIQUE_SCHEMA = {
 const VERDICT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['slug', 'findingIndex', 'refuted', 'reason'],
+  required: ['slug', 'verdicts'],
   properties: {
     slug: { type: 'string' },
-    findingIndex: { type: 'number' },
-    refuted: { type: 'boolean' },
-    reason: { type: 'string' },
+    verdicts: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['findingIndex', 'refuted', 'reason'],
+        properties: {
+          findingIndex: { type: 'number' },
+          refuted: { type: 'boolean' },
+          reason: { type: 'string' },
+        },
+      },
+    },
   },
 }
 
@@ -208,6 +230,17 @@ without breaking it, NIT for style.  Put the defect in \`problem\` and the
 concrete repair in \`fix\`; the fix must be specific enough that an editor can
 apply it without re-deriving the physics.
 
+PROVE EVERY FINDING BEFORE YOU REPORT IT.  An independent verifier agent will
+try to refute each finding you report, and it defaults to refuted when it is
+unsure, so a finding you cannot prove is a finding you will lose.  Before
+writing a finding down:
+  * re-read the exact string you are quoting out of the JSON file;
+  * re-run the arithmetic in Python and make sure the printed value really is
+    the value the expression produces;
+  * check that the defect is one the brief actually forbids.
+Drop anything you cannot prove.  A short list of proven findings is worth more
+than a long list of suspicions.
+
 Also record:
   * questionsChecked - how many questions you actually checked;
   * hardestTitle - the title of the hardest question in the file;
@@ -218,22 +251,19 @@ Return the structured payload.  The \`findings\` array may be empty if the set
 is clean.`
 
 const VERIFY_PROMPT = `You are an ADVERSARIAL VERIFIER.  Another agent reviewed the
-hard-questions set for the topic "\${SLUG}" and reported the finding below.
-Your job is to REFUTE it.  Read the relevant file yourself and check.
+hard-questions set for the topic "\${SLUG}" and reported the findings below.
+Your job is to REFUTE them.  Read the relevant file yourself and check.
 
-Finding \${INDEX}:
-  severity : \${SEVERITY}
-  category : \${CATEGORY}
-  question : \${QID}
-  location : \${LOCATION}
-  problem   : \${PROBLEM}
-  fix       : \${FIX}
+THE FINDINGS (a JSON array, in this exact order; the index of each entry is
+its \`findingIndex\`):
+
+__FINDINGS__
 
 The file under test: \${HQ}/\${SLUG}.json
 The contract: ${DOCS}/HARD-QUESTIONS-BRIEF.md
 The physics rules: ${DOCS}/CONVENTIONS.md
 
-Decide whether the finding is REAL.  Refute it if:
+Work through EVERY finding and decide whether it is REAL.  Refute it if:
   * the quoted text does not actually appear where the finding says it does;
   * the physics or arithmetic is actually correct and the reviewer misread it;
   * the "defect" is a matter of taste, or the reviewer is applying a rule the
@@ -243,13 +273,17 @@ Decide whether the finding is REAL.  Refute it if:
 Verify any arithmetic yourself in Python:
     cd ${ROOT} && .venv/bin/python -I -c "..."
 Default to refuted=true if you are uncertain - a false finding costs more than
-a missed nit.  But if the finding is unambiguously real, set refuted=false and
+a missed nit.  But if a finding is unambiguously real, set refuted=false and
 say exactly what proves it.
+
+Return ONE verdict per finding - no finding may be skipped, and no finding may
+appear twice.  The verdict array must be in the same order as the findings
+array, with \`findingIndex\` counting from 0.
 
 Never open a PDF.  Do not modify any file.
 
-Return the structured payload: refuted, and a reason that cites the evidence
-you actually looked at.`
+Return the structured payload: the \`verdicts\` array, each with findingIndex,
+refuted and a reason that cites the evidence you actually looked at.`
 
 const GLOBAL_PROMPT = `You are the GLOBAL CRITIC of the hard-questions set for the
 DTU 10060 Physics (PG) ecosystem at ${ROOT}.
@@ -339,32 +373,32 @@ phase('Critique')
 const ALL_FINDINGS = []
 
 async function critiqueTopic([slug, title]) {
-  const prompt = CRITIQUE_PROMPT.replace(/<SLUG>/g, slug).replace(/\$\{TITLE\}/g, title)
-  const crit = await agent(prompt, {
-    label: `critique:${slug}`,
-    phase: 'Critique',
-    schema: CRITIQUE_SCHEMA,
-  })
+  // Kept as the single-topic entry point so the workflow can also be run
+  // for one topic at a time (args.only = ["<slug>"]).
+  const crit = await agent(
+    CRITIQUE_PROMPT.replace(/<SLUG>/g, slug).replace(/\$\{TITLE\}/g, title),
+    { label: `critique:${slug}`, phase: 'Critique', schema: CRITIQUE_SCHEMA })
   if (!crit) return { slug, title, critique: null, verdicts: [], confirmed: [] }
 
   const findings = Array.isArray(crit.findings) ? crit.findings : []
-  const verdicts = []
-  for (let j = 0; j < findings.length; j += VERIFY_BATCH) {
-    const chunk = findings.slice(j, j + VERIFY_BATCH)
-    const got = await parallel(chunk.map((f, k) => () => agent(
-      VERIFY_PROMPT
-        .replace(/\$\{SLUG\}/g, slug)
-        .replace(/\$\{INDEX\}/g, String(j + k))
-        .replace(/\$\{SEVERITY\}/g, f.severity)
-        .replace(/\$\{CATEGORY\}/g, f.category)
-        .replace(/\$\{QID\}/g, f.questionId)
-        .replace(/\$\{LOCATION\}/g, f.location)
-        .replace(/\$\{PROBLEM\}/g, f.problem)
-        .replace(/\$\{FIX\}/g, f.fix),
-      { label: `verify:${slug}:${j + k}`, phase: 'Verify', schema: VERDICT_SCHEMA },
-    )))
-    verdicts.push(...got.filter(Boolean))
+  if (!findings.length) {
+    return { slug, title, critique: crit, verdicts: [], confirmed: [] }
   }
+
+  // ONE verifier for the whole list.  The findings are handed over as JSON
+  // so the verifier reads exactly what the critic claimed.
+  const vprompt = VERIFY_PROMPT
+    .replace(/\$\{SLUG\}/g, slug)
+    .replace('__FINDINGS__', JSON.stringify(findings, null, 2))
+
+  const verdictPayload = await agent(vprompt, {
+    label: `verify:${slug}`,
+    phase: 'Verify',
+    schema: VERDICT_SCHEMA,
+  })
+
+  const verdicts = (verdictPayload && Array.isArray(verdictPayload.verdicts))
+    ? verdictPayload.verdicts : []
 
   const confirmed = []
   findings.forEach((f, i) => {
@@ -378,7 +412,41 @@ async function critiqueTopic([slug, title]) {
 const results = []
 for (let i = 0; i < SELECTED.length; i += OUTER_BATCH) {
   const chunk = SELECTED.slice(i, i + OUTER_BATCH)
-  const got = await parallel(chunk.map(t => () => critiqueTopic(t)))
+
+  // The critics of a batch run first, and only then their verifiers.  That
+  // keeps the number of live agents at OUTER_BATCH instead of
+  // OUTER_BATCH x (1 + VERIFY_BATCH).
+  const critiques = await parallel(chunk.map(t => () => agent(
+    CRITIQUE_PROMPT.replace(/<SLUG>/g, t[0]).replace(/\$\{TITLE\}/g, t[1]),
+    { label: `critique:${t[0]}`, phase: 'Critique', schema: CRITIQUE_SCHEMA },
+  )))
+
+  const got = await parallel(chunk.map((t, k) => () => (async () => {
+    const crit = critiques[k]
+    if (!crit) return { slug: t[0], title: t[1], critique: null, verdicts: [], confirmed: [] }
+    const findings = Array.isArray(crit.findings) ? crit.findings : []
+    if (!findings.length) {
+      return { slug: t[0], title: t[1], critique: crit, verdicts: [], confirmed: [] }
+    }
+    const vprompt = VERIFY_PROMPT
+      .replace(/\$\{SLUG\}/g, t[0])
+      .replace('__FINDINGS__', JSON.stringify(findings, null, 2))
+    const vp = await agent(vprompt, {
+      label: `verify:${t[0]}`,
+      phase: 'Verify',
+      schema: VERDICT_SCHEMA,
+    })
+    const verdicts = (vp && Array.isArray(vp.verdicts)) ? vp.verdicts : []
+    const confirmed = []
+    findings.forEach((f, i) => {
+      const v = verdicts.find(v => v.findingIndex === i)
+      if (v && v.refuted === false) {
+        confirmed.push({ ...f, verdict: 'CONFIRMED', reason: v.reason })
+      }
+    })
+    return { slug: t[0], title: t[1], critique: crit, verdicts, confirmed }
+  })()))
+
   results.push(...got.filter(Boolean))
   log(`critique+verify: ${Math.min(i + OUTER_BATCH, SELECTED.length)}/${SELECTED.length} topics`)
 }
