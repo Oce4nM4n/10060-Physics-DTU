@@ -331,12 +331,17 @@ Return the structured payload.`
 function parseArgObject(raw) {
   if (!raw) return {}
   if (typeof raw === 'object') return raw
-  const s = String(raw).trim()
-  if (s.startsWith('"') && s.endsWith('"')) {
-    try { const p = JSON.parse(s); if (p && typeof p === 'object') return p } catch (e) {}
-  }
-  if (s.startsWith('{')) {
-    try { const p = JSON.parse(s); if (p && typeof p === 'object') return p } catch (e) {}
+  /* The coordinator's arguments can arrive as a JSON string, or as a JSON
+     string inside a JSON string.  Unwrap until an object comes out - a wave
+     that silently receives no topics critiques nothing and still looks like
+     a successful run. */
+  let s = String(raw).trim()
+  for (let i = 0; i < 3; i++) {
+    if (!s.startsWith('"') && !s.startsWith('{')) return {}
+    try { s = JSON.parse(s) } catch (e) { return {} }
+    if (s && typeof s === 'object' && !Array.isArray(s)) return s
+    if (typeof s !== 'string') return {}
+    s = s.trim()
   }
   return {}
 }

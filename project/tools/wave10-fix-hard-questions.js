@@ -150,19 +150,50 @@ what you can prove.  Return the structured payload.`
 function parseArgObject(raw) {
   if (!raw) return {}
   if (typeof raw === 'object') return raw
-  const s = String(raw).trim()
-  if (s.startsWith('"') && s.endsWith('"')) {
-    try { const p = JSON.parse(s); if (p && typeof p === 'object') return p } catch (e) {}
-  }
-  if (s.startsWith('{')) {
-    try { const p = JSON.parse(s); if (p && typeof p === 'object') return p } catch (e) {}
+  /* The coordinator's arguments can arrive as a JSON string, or as a JSON
+     string inside a JSON string.  Unwrap until an object comes out - a wave
+     that silently receives no topics runs its global check and nothing
+     else, which looks like a successful run and repairs nothing. */
+  let s = String(raw).trim()
+  for (let i = 0; i < 3; i++) {
+    if (!s.startsWith('"') && !s.startsWith('{')) return {}
+    try { s = JSON.parse(s) } catch (e) { return {} }
+    if (s && typeof s === 'object' && !Array.isArray(s)) return s
+    if (typeof s !== 'string') return {}
+    s = s.trim()
   }
   return {}
 }
 
+/* Flatten the slug list.  The coordinator may pass a plain array, an array
+   of arrays, or one comma-separated string; all three mean the same thing
+   here, and all three have to name the same topics. */
+function collectStrings(v, out) {
+  if (v == null) return out
+  if (Array.isArray(v)) { v.forEach(x => collectStrings(x, out)); return out }
+  if (typeof v === 'object') {
+    Object.keys(v).forEach(k => {
+      if (k === 'item') { collectStrings(v[k], out); return }
+      if (typeof v[k] === 'string' || typeof v[k] === 'number') out.push(String(v[k]))
+      else collectStrings(v[k], out)
+    })
+    return out
+  }
+  String(v).split(',').forEach(s => { const t = s.trim(); if (t) out.push(t) })
+  return out
+}
+
 const ARGS = parseArgObject(args)
-const WANT = Array.isArray(ARGS.slugs) ? ARGS.slugs.map(s => String(s)) : []
+const WANT = collectStrings(ARGS.slugs, [])
 const BATCH = Math.max(1, parseInt(String(ARGS.batch || BATCH_DEFAULT), 10) || BATCH_DEFAULT)
+
+/* If the coordinator named topics and none of them survived the parsing,
+   that is a bug in the hand-over, not a request to skip the repairs: a wave
+   that repairs nothing still looks like a successful run. */
+if (ARGS.slugs != null && !WANT.length) {
+  throw new Error('args.slugs was given but no topic could be read out of it: '
+                  + JSON.stringify(ARGS.slugs))
+}
 
 /* A workflow script has no filesystem access, so the coordinator cannot ask
    "which topics have a brief?" from here.  The slugs are therefore passed in

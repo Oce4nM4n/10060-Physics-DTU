@@ -670,7 +670,14 @@ cd /Users/ayushman/02-Resources/Physics
 node --version
 
 # 1. deterministic structure / link check
+#    (expect: pages 74, errors 0, warnings 0 - the sweep covers the 21 topic
+#     pages, the 5 central pages AND all 48 published notebook pages)
 .venv/bin/python -I project/tools/check_links.py
+
+# 1b. every published page opened in a real browser
+#     (expect: pages 76, clean 76, problems 0; report -> project/docs/page-browser-check.json)
+#     Playwright is NOT in the project venv; use the global interpreter:
+/opt/homebrew/bin/python3 project/tools/check_pages_browser.py
 
 # 2. calculators, every topic (expect: 5 calculators captured, 0 failed per page)
 for s in kinematics-1d kinematics-2d uncertainties forces equations-of-motion \
@@ -750,6 +757,22 @@ sed -n '438,468p' project/docs/CURRICULUM.md      # section 7, the eight gaps
 .venv/bin/python -I project/tools/check_calculator_defaults.py
 .venv/bin/python -I project/tools/check_script_errors.py
 .venv/bin/python -I project/tools/count_interactives.py
+
+# 10. the hard-questions critique-and-repair pipeline (§7.7)
+#
+#   critique : one independent critic per topic, then one adversarial
+#              verifier per topic, then a global critic.  Runs in the
+#              Workflow tool with the script in project/tools/.
+#   collect  : unpack the transcript into repair briefs
+#   repair   : one repair agent per topic applies the confirmed findings
+#
+#   The slugs are named by the coordinator, because a workflow script has no
+#   filesystem access and cannot discover them for itself:
+#     Workflow({scriptPath: ".../wave9-critique-hard-questions.js",
+#               args: {only: [["collisions", "rotation", ...]]}})
+#     .venv/bin/python -I project/tools/collect_hq_critique.py <run_dir>
+#     Workflow({scriptPath: ".../wave10-fix-hard-questions.js",
+#               args: {slugs: [["collisions", "rotation", ...]], batch: 3}})
 ```
 
 ### 6.1 Reproducing the one defect by hand
@@ -1120,6 +1143,206 @@ mapped by `serve.py` and not by the directory layout. The symptom surfaced as
 `TypeError: Cannot read properties of undefined (reading 'SLUGS')` — an error
 in the audit harness, not in the pages. It is recorded here because it is the
 kind of thing that is easy to misread as a site defect.
+
+### 7.7 The critique-and-repair pipeline, and the gates it exposed
+
+**Status: the pipeline exists and runs; the first four topics have been
+critiqued, verified and are being repaired. Two new gates were added because
+the pipeline found things the old gates could not see.**
+
+#### 7.7.1 What was built
+
+Three scripts, and the chain they form:
+
+| Script | Role |
+|---|---|
+| `project/tools/wave9-critique-hard-questions.js` | one **independent critic** per topic, then one **adversarial verifier** per topic, then a global critic and a completeness critic |
+| `project/tools/collect_hq_critique.py` | unpacks the workflow transcript into repair briefs |
+| `project/tools/wave10-fix-hard-questions.js` | one **repair agent** per topic applies the confirmed findings; a final global agent re-checks the whole set |
+
+The critic is read-only and adversarial by construction: it is told to find
+what is wrong, not to praise what is right, and it is told that a finding it
+cannot prove is a finding it will lose. The verifier's job is to **refute**
+every finding the critic reported, and it defaults to *refuted* when it is
+unsure — a false finding costs more than a missed nit. Only a finding that
+survived that pass reaches a repair brief, and only a repair brief reaches a
+repair agent.
+
+The briefs live in `project/docs/verify/hard-questions/`. They are what the
+repair agents read, and each carries, for every surviving finding: the
+severity, the category, the question it applies to, the quoted location, what
+is wrong, the concrete repair, and the verifier's reason. The machine-
+readable form is `findings.json`; the run summary is `_summary.md`.
+
+The verifier is a separate agent on purpose. A critic that both reports and
+confirms its own findings tends to report the findings it found most
+interesting, not the ones that were real; a second agent that is told to
+refute them is a genuinely different reading of the same file.
+
+#### 7.7.2 What the critique found
+
+The first run covered `kinematics-1d`, `kinematics-2d`, `forces` and
+`equations-of-motion`. **Eight findings survived verification**, and one of
+them is the kind of defect that no amount of reading catches:
+
+> In `equations-of-motion`, question HQ-1 part (d), the solution prints
+> `ω_num = arctan(ω₀Δt)/Δt = arctan(0.1)/0.01 = 3.161224 rad/s`. But
+> ω₀Δt = √10 × 0.0100 = 0.0316228, **not** 0.1, so the middle expression
+> evaluates to 9.97 rad/s while the number printed beside it is 3.161224
+> rad/s. The printed *value* is right — `arctan(0.0316228)/0.01 = 3.1612242`
+> — so only the argument is wrong, and the chain asserts a false equality.
+
+That is the only self-contradictory number in the set, and it was found by an
+agent that re-derived the result in Python instead of reading it. The other
+seven findings are spread over `equations-of-motion` (5), `kinematics-1d` (2)
+and `forces` (1); `kinematics-2d` came back clean — every finding its critic
+reported was refuted.
+
+#### 7.7.3 The workflow was restructured, because it was too slow to finish
+
+The first version spawned **one verifier agent per finding**. A critic
+typically reports seven or eight findings, so that design cost eight agents
+per topic: twenty-one topics would have meant a hundred and seventy agents,
+and the upstream provider has been seen to die when more than about three run
+at once. The first run managed four topics in three and a half hours before
+three agents stalled and never came back — their transcripts end with
+`[Request interrupted by user]`, and the workflow waited on them indefinitely.
+
+The restructure keeps the independence and drops the multiplication:
+
+* the critic is now asked to **prove every finding before reporting it**, so
+  the verifier's list starts short;
+* **one verifier handles the whole finding list** of its topic and returns one
+  verdict per finding. It does exactly the same work — read the file,
+  re-derive the arithmetic, try to refute each claim — for a quarter of the
+  agents;
+* the critics of a batch run first and only then their verifiers, so the
+  number of live agents is the batch size rather than the batch size times
+  the number of phases.
+
+The peak is now **three** agents, inside the user's five-subagent cap with
+room to spare. The repair wave's batch size is settable from the coordinator
+(`args.batch`), so a repair wave can run beside a critique wave — three
+critics plus two repairs is five — without either breaking the cap.
+
+`collect_hq_critique.py` reads both verdict shapes, so the briefs from the
+old run and from the new one are collected by the same command.
+
+#### 7.7.4 A gate that reported success while doing nothing
+
+The first launch of the repair wave **repaired nothing and still looked like
+a successful run**: the journal showed only the global re-check, and the log
+line said the wave was running with no topics. The cause was the hand-over
+of the coordinator's arguments, not the wave's logic.
+
+The coordinator passes its topic list as JSON, and the workflow runtime can
+hand it over as a JSON *string* — or as a JSON string inside a JSON string.
+The old parser unwrapped one level, and when the payload arrived double-
+encoded, the unwrap produced a string rather than an object, the parse
+failed, and the wave silently ran with an empty topic list.
+
+The parser now unwraps until an object comes out, the topic list is
+flattened so that a plain array, an array of arrays and one comma-separated
+string all mean the same thing, and **a wave that is given topics but reads
+none of them now throws** instead of quietly repairing nothing. A gate that
+cannot fail is not a gate; this one could.
+
+#### 7.7.5 The notebook pages were the only pages that needed the network
+
+nbconvert's template pulls **MathJax 2.7.7** and **require.js** from
+cdnjs, and one of the preserved course notebooks carried a stored widget
+output that links the Font Awesome stylesheet from `maxcdn`. The rendered
+notebook pages were therefore the only pages of the site that could not be
+read offline — and every other page of the site is built to work from
+`file://` with no network at all.
+
+KaTeX is already vendored for the rest of the site, and a scan of all
+**2996** maths spans in the notebooks found exactly **one** that KaTeX
+cannot render (a display equation with a nested `$…$` inside it), which was
+repaired. So the MathJax block is now replaced with the vendored KaTeX, the
+require.js tag is removed (no notebook in this project uses ipywidgets), and
+the external stylesheet tags are stripped from the published HTML. The
+notebook archive itself is untouched.
+
+**The delimiter bug that this work uncovered is worth recording, because it
+was invisible in the source and visible only in the browser.**
+`re.sub` interprets backslash escapes in its **replacement string**, so the
+`\\[` and `\\(` of the KaTeX delimiter list arrived in the page as `\[` and
+`(`. A plain `(` delimiter turns every parenthesised phrase in the notebooks
+into a piece of broken mathematics, and a plain `[`/`]` **display** delimiter
+matches every markdown link `[text](url)` and renders the link text as
+display mathematics — so the bug was destroying the links as well as the
+equations. The symptom was a page with 196 rendered formulae and 34 display
+blocks; after the fix it has 169 and 9.
+
+The fix is to pass the replacement as a **function** rather than as a
+string, because a function replacement is used literally. The same trap is
+why `build_notebook_html.py` uses a `@@REL@@` placeholder and `.replace()`
+instead of `str.format()` — the JavaScript in the block is full of braces,
+and `format()` reads them as format fields.
+
+Two more defects were found in the same pass:
+
+* the published notebook pages linked to `../../web/topics/…`, which is the
+  right path from `project/notebooks/` but resolves to `project/web/web/…`
+  from the published location — **53 broken links**, invisible to every
+  gate, because the link checker only looked at 26 pages (§7.7.6);
+* nbconvert gives every heading an id taken from its text, so a notebook
+  with three "Problem" headings had three elements with `id="Problem"` and a
+  link to the second one landed on the first. The published pages now
+  de-duplicate the ids and move each heading's own anchor link with it —
+  **11 duplicate ids over 4 pages**.
+
+#### 7.7.6 The link checker was looking at a quarter of the site
+
+`check_links.py` scanned **26 pages**: the homepage, the central pages and
+the 21 topic pages. The **48 published notebook pages** were not in the
+sweep, which is exactly why 53 broken notebook→topic links survived. The
+checker now walks `project/web/notebooks/` as well and reports **74 pages,
+0 errors, 0 warnings**.
+
+Two changes were needed to make that possible:
+
+* a rendered notebook is prose **and source code**, so the prose-only checks
+  (stray `<`, placeholder words, unpaired `$`) are skipped for it — a `<` in
+  a code cell and a `$` in a shell command are correct there — while the
+  structural checks (link targets, anchors, duplicate ids) always run;
+* a published page must not need the network, so a `<script src>` or
+  `<link href>` pointing at a CDN is now an **error** rather than something
+  nobody looked at. That rule is what would have caught the MathJax and
+  Font Awesome tags on their own.
+
+#### 7.7.7 A new gate: every page, opened in a real browser
+
+`project/tools/check_pages_browser.py` opens **every** published page in
+headless Chromium and reports what the browser actually does: JavaScript
+errors, 404s, maths that was never rendered, broken images, empty
+structural sections and leftover placeholder text. The `http.server` thread
+runs inside the same process that drives the browser, because the sandbox
+blocks loopback connections between processes.
+
+Its first run reported **52 problems on 76 pages**. Most of them were false
+positives, and they were false positives in an instructive way: the probe
+read `body.innerText`, which includes the content of **code cells**, so a
+`{` in a Python f-string looked like an unfilled `{{` placeholder and a
+LaTeX string inside a code cell looked like unrendered mathematics. The text
+walk now classifies every node by its nearest enclosing `code`, `pre`,
+`script`, `style`, `annotation` or `textarea` ancestor — `closest()`, not
+the immediate parent — and the placeholder check is run over the prose only.
+
+With that corrected, the remaining problems were real, and they were the
+MathJax/delimiter damage of §7.7.5. The current state is:
+
+```
+pages   : 76
+clean   : 76
+problems: 0
+```
+
+The report is written to `project/docs/page-browser-check.json`. It is a
+**sweep, not a crawl**: it does not follow `<a href>` targets, so the
+cross-page links are still the link checker's job. The two gates cover
+different failures and both are needed.
 
 ---
 
