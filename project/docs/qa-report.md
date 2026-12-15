@@ -646,6 +646,14 @@ authoritative full-run report is never overwritten.
   file is the student's own wheel-rotation measurement and is not reproducible
   from the repository, so this limitation is documented rather than papered
   over.
+* **Side effect of the audit.** Running the notebooks writes files into their
+  own folder: `physics_python_cheatsheet.ipynb` saves its lab table as
+  `pendulum_data.csv` next to itself.  The table is synthesised inside the
+  notebook from hard-coded numbers, not read from the course material, but it
+  is still a generated artefact rather than source, so the file is not tracked
+  (`.gitignore` names it explicitly) and the notebook recreates it on every
+  run — the run that writes it also reads it back, so nothing depends on it
+  being committed.
 
 ---
 
