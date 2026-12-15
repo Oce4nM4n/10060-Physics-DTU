@@ -139,6 +139,11 @@ def main() -> int:
     # formula KaTeX refuses to parse is caught here and not in the browser.
     steps.append(run("check_math_render",
                      [str(PY), "-I", str(TOOLS / "check_math_render.py")]))
+    # Every exam link in the hard-questions set has to name a paper and a
+    # question that exist.  The checker reads the item tables out of the
+    # paper fragments themselves, so it cannot drift away from the analysis.
+    steps.append(run("check_exam_links",
+                     [str(PY), "-I", str(TOOLS / "check_exam_links.py")]))
 
     # The last gate opens EVERY published page in a real browser.  Playwright
     # is not in the project virtual environment (and no new dependency may be

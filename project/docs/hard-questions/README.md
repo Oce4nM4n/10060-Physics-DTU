@@ -168,7 +168,7 @@ Both series converge, because the ratio ($0.64$ for the heights, $0.80$ for the 
 
 Concepts: position-dependent acceleration; chain rule a dx = v dv; integration of a non-constant acceleration; comparison with a constant-g model
 
-**Exam link.** May 2017 Q3 - a planet's radius from a free-fall timing over a known drop height
+**Exam link.** May 2017 Q3 - a gravitation item that asks for a planet's radius from its known mass plus a free-fall timing over a known drop height; the same inversion of a free fall, here with the gravity weakening linearly towards the centre
 
 A uniform spherical body of radius $R = 6.37 \times 10^{6}\ \mathrm{m}$ has a surface gravitational acceleration $g = 9.81\ \mathrm{m/s^2}$. Inside it, the gravitational acceleration points towards the centre and has magnitude $(g/R)\,x$, where $x$ is the distance from the centre. A stone is released from rest at the surface and falls down an evacuated tunnel that runs along a diameter.
 
@@ -381,7 +381,7 @@ directed $73.1^\circ$ below the horizontal. Independent check with the speed-hei
 
 Concepts: non-uniform circular motion; tangential and radial acceleration; vector sum of perpendicular components; constant tangential deceleration
 
-**Exam link.** Summer 2024 Q4 — the kinematic criterion for a car to turn (the acceleration must have a component perpendicular to the velocity)
+**Exam link.** Summer 2024 Q4 - a kinematics item that asks in which of six panels a car turns (the acceleration must have a component perpendicular to the velocity); here the bend is explicit and the braking is tangential
 
 A car drives at $20.0\ \mathrm{m/s}$ around a circular bend of radius $R = 50.0\ \mathrm{m}$ on a level road. The driver then brakes with a **constant tangential deceleration** of $4.00\ \mathrm{m/s^2}$: the brakes slow the car along its path, and the path stays circular. No value of $g$ is needed for this problem.
 
@@ -1342,7 +1342,7 @@ A trolley of mass $m_1 = 12.0\ \mathrm{kg}$ stands on a long rough horizontal fl
 
 Concepts: splitting a path into a conservative stage and a dissipative stage; the spring stores energy while kinetic friction removes it during the same motion; a quadratic with two algebraic roots and only one physical; checking that the body actually reaches the spring before solving for the compression
 
-**Exam link.** December 2024 training Q6 — the thermal energy generated when a mechanical energy budget is closed with a loss channel
+**Exam link.** Training set (December 2024) Q6 - an energy-conservation item: the thermal energy generated when a mechanical energy budget is closed with a loss channel; the same budget, here with a spring that stores the energy that friction removes
 
 A crate of mass $m = 4.00\ \mathrm{kg}$ is released from rest at the top of a **smooth** (frictionless) ramp whose foot is a height $H = 1.50\ \mathrm{m}$ above the floor. The floor is horizontal and rough, with kinetic friction coefficient $\mu_k = 0.300$, for the first $L = 4.00\ \mathrm{m}$ of its length. A **horizontal** spring of spring constant $k = 250\ \mathrm{N/m}$ lies on the floor at the end of that rough section, its far end fixed to a wall, so the crate compresses the spring while it is still sliding on the rough floor. Use $g = 9.81\ \mathrm{m/s^2}$.
 
@@ -1402,7 +1402,7 @@ Budget: $8.67 + 50.19 = 58.86\ \mathrm{J} = mgH$ ✓. Note that $E = K + U$ is *
 
 Concepts: an impulsive constraint change does no work when the impulse is perpendicular to the velocity; energy conservation about a moving pivot; the radial equation for circular motion and the condition that a string cannot push; a constraint that becomes active only when the tension would be negative
 
-**Exam link.** May 2019 Q11 — the minimum speed for a pendulum bob to complete a vertical circle with a taut string (keyed answer D)
+**Exam link.** May 2019 Q11 - a collisions item that asks for the minimum incoming speed so that an equal-mass elastic collision lets a pendulum bob complete a vertical circle (keyed answer D); the same circular-motion condition, here reached through the potential-energy argument
 
 A simple pendulum consists of a bob of mass $m = 0.500\ \mathrm{kg}$ on a massless, inextensible string of length $L = 1.00\ \mathrm{m}$ hanging from a fixed pivot. A small nail is fixed on the vertical line through the pivot, a distance $d$ **below** it. The bob is released from rest with the string horizontal. As it swings down, the string catches on the nail and the bob then swings about the nail on a circle of radius $L - d$. Use $g = 9.81\ \mathrm{m/s^2}$.
 
@@ -1520,7 +1520,7 @@ Note that this is *larger* than the $17.2\ \mathrm{m/s}$ at the moment the rope 
 
 Concepts: a potential energy exists only for conservative forces, and it is defined up to a constant; the equilibrium is a minimum of the total potential, not of one contribution to it; a friction-modified turning point that is a quadratic with two algebraic roots; path independence: the net work of a conservative force around a closed path is zero
 
-**Exam link.** December 2025 Q8 — the work of a non-conservative force (the wind) found from a mechanical-energy budget
+**Exam link.** December 2025 Q8 - a work-and-energy item: the work of a non-conservative force (the wind) found from a mechanical-energy budget; the same budget, here used to test whether the force is conservative
 
 A block of mass $m = 2.00\ \mathrm{kg}$ moves on a straight horizontal track. A spring of constant $k = 200\ \mathrm{N/m}$ connects the block to a wall at $x = 0$; at $x = 0$ the spring is unstretched, and for $x > 0$ it pulls the block back towards $x = 0$. A constant horizontal force of magnitude $F_0 = 25.0\ \mathrm{N}$ acts on the block in the $-x$ direction (for instance the pull of a cable whose tension is kept constant). The track is rough, with kinetic friction coefficient $\mu_k = 0.150$ and $N = mg$. The block is given an initial speed $v_0 = 3.00\ \mathrm{m/s}$ in the $+x$ direction at $x = 0$. Use $g = 9.81\ \mathrm{m/s^2}$.
 
@@ -1582,7 +1582,7 @@ Over the **closed** trip $0 \to x_t \to 0$ the conservative forces do exactly **
 
 Concepts: the total potential is the sum of two contributions, and the equilibrium is a minimum of the sum; the turning points of a quadratic potential are symmetric about the equilibrium, not about the natural length; the largest speed is where the potential is smallest; shifting the zero of potential energy shifts U and E but changes no observable
 
-**Exam link.** May 2019 Q10 — the speed of a mass released between two springs (keyed answer C, $v = \sqrt{(k_1+k_2)(A^2-x^2)/m}$)
+**Exam link.** May 2019 Q10 - an energy-conservation item: the speed of a mass released between two springs (keyed answer C, $v = \sqrt{(k_1+k_2)(A^2-x^2)/m}$); the same spring-energy bookkeeping, here for one spring with the equilibrium found by minimising the total potential
 
 A mass $m = 0.800\ \mathrm{kg}$ hangs from a vertical spring of constant $k = 150\ \mathrm{N/m}$. Let $x$ be the extension of the spring measured **downwards** from its unstretched length ($x = 0$ is the unstretched length; $x > 0$ is stretched, $x < 0$ compressed). The mass is pulled up so that the spring is compressed by $d_0 = 0.060\ \mathrm{m}$, and released from rest. Use $g = 9.81\ \mathrm{m/s^2}$.
 
@@ -1650,7 +1650,7 @@ But $K = E - U$ is unchanged ($2.033 - 1.087 = 0.946\ \mathrm{J}$), and the turn
 
 Concepts: potential-energy landscape; turning points and barriers; stable and unstable equilibrium; separatrix and asymptotic approach; force from a height profile
 
-**Exam link.** Exam training 2025 Q7 — reading the four energy curves of a bungee jump (keys A, E, H, L)
+**Exam link.** Training set (December 2024) Q7 - a potential-energy item that asks which of the four energy curves of a bungee jump is which (keys A, E, H, L); the same reading of a potential-energy graph, here for a bead on a wire
 
 A small bead of mass $m = 0.500\ \mathrm{kg}$ slides without friction on a thin wire that lies in a vertical plane. Let $x$ be the horizontal coordinate along the wire, with $x = 0$ at the centre, and put the zero of gravitational potential energy at the lowest point of the wire. The height of the wire above that point is
 
@@ -1706,7 +1706,7 @@ directed along $+x$, that is down the wire towards the right-hand valley. The be
 
 Concepts: work done by kinetic friction; loop-the-loop contact condition; loss of contact; projectile motion from a moving release point; minimum launch speed
 
-**Exam link.** May 2019 Q11 — the speed a pendulum bob needs to stay in contact round a vertical circle
+**Exam link.** May 2019 Q11 - a collisions item that asks for the minimum incoming speed so that an equal-mass elastic collision lets a pendulum bob complete a vertical circle (keyed answer D); the same circular-motion condition, here reached through the energy budget of a rough strip
 
 A small block slides along a horizontal track. The first part of the track is rough, with kinetic friction coefficient $\mu_k = 0.250$, and is $L = 1.20\ \mathrm{m}$ long. At its right-hand end the track continues smoothly into a vertical circular loop of radius $R = 0.400\ \mathrm{m}$, whose lowest point lies at the level of the horizontal track and whose centre is directly above that point; the block runs along the inner side of the loop. Beyond the loop the track is smooth. The block is launched to the right along the rough strip with speed $v_0 = 4.00\ \mathrm{m/s}$ from its left-hand end. Use $g = 9.81\ \mathrm{m/s^2}$ and treat the block as a particle.
 
@@ -3362,7 +3362,7 @@ $$t = \frac{v_0 - v}{|a|} = \frac{14.5 - 14.0}{6.81\times10^{-3}} = 70.1\,\mathr
 
 Concepts: infinite charged sheet; uniform electric field; constant-acceleration kinematics; force direction on a negative charge
 
-**Exam link.** June 2025 Q20 - a charged particle released above a charged floor (infinite-sheet field plus uniform-field kinematics)
+**Exam link.** course-10062 June 2025 Q20 - a charged particle released above a charged floor (infinite-sheet field plus uniform-field kinematics)
 
 A small polystyrene sphere of mass $m = 2.5	imes10^{-9}\,\mathrm{kg}$ carries charge $q = -3.0\,\mathrm{nC}$. It is released from rest at height $h_0 = 12\,\mathrm{cm}$ above a large horizontal insulating sheet carrying uniform surface charge density $\sigma = -4.0\,\mu\mathrm{C/m^2}$. The sheet is large enough to treat as an infinite plane; treat air as vacuum and take $g = 9.81\,\mathrm{m/s^2}$. Use the upward vertical direction as the positive direction.
 
