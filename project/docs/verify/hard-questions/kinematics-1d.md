@@ -4,6 +4,8 @@
 
 Every finding below survived an adversarial verification pass: a second agent tried to refute it and could not. Each entry states where the defect is, what is wrong, and the concrete repair.
 
+A finding here may ALREADY have been applied by an earlier repair wave.  Open the question and check that the defect is still there before you change anything; if it is gone, say so instead of repairing it again.
+
 The file under repair is `project/docs/hard-questions/kinematics-1d.json`.
 
 ## F1 — MINOR

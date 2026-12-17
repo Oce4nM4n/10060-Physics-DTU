@@ -4,6 +4,8 @@
 
 Every finding below survived an adversarial verification pass: a second agent tried to refute it and could not. Each entry states where the defect is, what is wrong, and the concrete repair.
 
+A finding here may ALREADY have been applied by an earlier repair wave.  Open the question and check that the defect is still there before you change anything; if it is gone, say so instead of repairing it again.
+
 The file under repair is `project/docs/hard-questions/equations-of-motion.json`.
 
 ## F1 — MAJOR
@@ -94,6 +96,18 @@ The fix in the report is therefore valid and should be applied, with the LaTeX d
 
 ## F5 — NIT
 
+* **Category:** format
+* **Question:** `equations-of-motion/HQ-5`
+* **Where:** commonTrap: "a third trap is confusing the time-unit conversion 1/k_t = sqrt(24) = 4.899 with the dimensionless frequency omega_LJ = 1.54308"
+
+**Problem.** Dimensionally incomplete: 1/k_t = sqrt(24*epsilon/(m*sigma^2)) = sqrt(24)*sqrt(epsilon/(m*sigma^2)), so the bare "= 4.899" holds only in units where sqrt(m*sigma^2/epsilon) = 1. The topic brief section 4.11 writes the same quantity correctly as "1/k_t = sqrt(24*epsilon/(m*sigma^2)) = sqrt(24)*sqrt(epsilon/(m*sigma^2))", so the hard-questions file contradicts the brief.
+
+**Fix.** Write: "a third trap is confusing the time-unit conversion 1/k_t = sqrt(24)*sqrt(epsilon/(m*sigma^2)) (i.e. sqrt(24) = 4.899 in units where sqrt(m*sigma^2/epsilon) = 1) with the dimensionless frequency omega_LJ = 1.54308".
+
+*Verified by:* CONFIRMED - real, NIT-level dimensional error. The quoted text `commonTrap: "a third trap is confusing the time-unit conversion 1/k_t = sqrt(24) = 4.899 with the dimensionless frequency omega_LJ = 1.54308"` does appear verbatim in HQ-5's commonTrap in /Users/ayushman/02-Resources/Physics/project/docs/hard-questions/equations-of-motion.json (raw line 88; exact-substring test on the decoded JSON returns True, and the string `\sqrt{24} = 4.899` occurs exactly once in the whole file). What the file actually says about it: HQ-5's own solution, part (a), states the same quantity correctly - "The time unit is $1/k_t = \sqrt{24\epsilon/(m\sigma^2)}$" (raw line 86) - and the topic brief section 4.11 (project/docs/topics/equations-of-motion.md line 927) writes it as "Since $1/k_t = \sqrt{24\epsilon/(m\sigma^2)} = \sqrt{24}\sqrt{\epsilon/(m\sigma^2)}$". Since epsilon/(m sigma^2) has units 1/s^2, sqrt(24*epsilon/(m sigma^2)) is a time while sqrt(24) = 4.8989795 is a pure number; the chain "1/k_t = sqrt(24) = 4.899" therefore equates a dimensionful time with a dimensionless number and holds only in units where sqrt(m sigma^2/epsilon) = 1, and it drops the factor sqrt(epsilon/(m sigma^2)) that both the file's own solution and the brief carry. That is a genuine dimensional incompleteness and an inconsistency with the file's own solution, and it breaches HARD-QUESTIONS-BRIEF.md section 2 rule 4 ("Keep units on every number") and CONVENTIONS.md section 9 rule 1 ("Every number you publish must be computable"). Note that the number 4.899 is itself correct as sqrt(24), and the trap's intent - do not mistake the time-unit conversion factor for the dimensionless frequency omega_LJ = 1.54308 - survives the fix (which only restores the missing factor and the unit condition).
+
+## F6 — NIT
+
 * **Category:** consistency
 * **Question:** `equations-of-motion/HQ-5`
 * **Where:** solution, part (c): "the period is the mean spacing of those event times over T in [0,4000] (162 turning points, i.e. about 160 cycles)"
@@ -103,3 +117,52 @@ The fix in the report is therefore valid and should be applied, with the LaTeX d
 **Fix.** Change "(162 turning points, i.e. about 160 cycles)" to "(163 inner turning points, i.e. 162 measured periods over 4000 time units)".
 
 *Verified by:* REAL — could not be refuted. (1) The quoted text is present verbatim in /Users/ayushman/02-Resources/Physics/project/docs/hard-questions/equations-of-motion.json at raw line 86, inside the `solution` string of equations-of-motion/HQ-5, part (c): "...the period is the mean spacing of those event times over $T\in[0,4000]$ (162 turning points, i.e. about 160 cycles)." The substring "162 turning points" occurs exactly once in the file. (2) Independent recomputation with the procedure the solution itself describes (scipy solve_ivp, DOP853, atol=rtol, non-terminal event on dot R = 0 with direction=+1, window [0,4000], initial state (R, Rdot) = (2.0, 0)) yields 163 events in ALL nine tolerance/max_step combinations, first at 12.3066029 (= P/2) and last at 3999.6459 (= 162.5*P); 163.5*P = 4024.26 lies outside the window, so no 164th event. 163 events give 162 spacings, mean spacing 24.6132058 (tol 1e-12, max_step 0.5) / 24.6132059 (tol 1e-13). So 162 is the number of measured periods, not of turning points — the claim is off by exactly one, and the reviewer's numbers (163 events, 162 spacings, mean period 24.6132059) are confirmed. (3) The rest of the solution is consistent, so this is an isolated count slip and not a misdescribed method: my run reproduces the printed convergence table (24.6131983 at 1e-10/1.0, 24.6132053 at 1e-10/0.1, 24.6132058 at 1e-12, 24.6132059 at 1e-13; the 1e-10/0.5 cell prints 24.6132085 vs my 24.6132083, a 2e-7 last-digit difference that is immaterial and not part of this finding), and 4000/P = 162.514 cycles. Other HQ-5 numbers independently check out (R_eq = 2^(1/6) = 1.122462, U_min = -1/24, omega = 1.5430818, T_LJ = 4.0718419, R_min = (64/63)^(1/6) = 1.0026282, 6.04x ratio, and the direction=-1 terminal-event trap at t=0). (4) The contract imposes the rule: HARD-QUESTIONS-BRIEF.md §2.5 "Every number in a solution must be checkable. Recompute it." A miscounted event total violates it; this is a countable factual claim, not a matter of taste. (5) The fix is safe and strictly improves the text: "(163 inner turning points, i.e. 162 measured periods over 4000 time units)" is accurate, leaves the `answer` field (24.6132) untouched, cannot break the JSON schema since it is plain text inside an existing string, and reinforces the solution's own point that the period is a spacing between turning points. Minor caveat that does not rescue the finding: "about 160 cycles" is a defensible rounding of 162.5, so only the "162 turning points" half is at fault — which is exactly what the finding targets.
+
+
+---
+
+# Round 2 - cross-topic overlap findings (global critic, adversarially verified)
+
+The findings in this section come from a GLOBAL pass over the whole set: the critic looked for
+questions in different topics that test the same physics, so that practising one prepares the
+student for the other.  Each finding was then put to a SECOND agent whose job was to REFUTE it.
+The verdicts below are the ones that survived, and they carry the verifier's own rewrite
+instructions.  They are NOT the critic's proposal: where the critic's proposal is defective the
+verifier says so, and the repair below follows the verifier instead.
+
+A fifth pair (energy-conservation/HQ-4 against work-and-energy/HQ-5) was also checked and REFUTED
+by the verifier, so nothing changes there.
+
+Every finding in this section must be applied to the file named above, and every number in the
+rewritten question must be re-derived in Python before it is written.  If a finding is already
+gone, count it in `findingsRejected` and say why.
+
+## R2-F1 - MAJOR
+
+* **Category:** overlap (cross-topic duplication)
+* **Question:** `equations-of-motion/HQ-3`
+* **Where:** part (b) asks the student to SHOW that $x = A(\omega)\cos(\omega t - \delta)$ and to DERIVE $A(\omega)$ and $\delta(\omega)$; part (c) asks for the drive frequency of the largest steady-state amplitude, the largest amplitude, the frequency at which the phase lag is exactly $\pi/2$, and the comparison of the two frequencies - which is precisely what `harmonic-motion/HQ-1` parts (a) and (b) ask for.
+
+**Problem.** `harmonic-motion/HQ-1` asks for exactly those four outputs (peak frequency and amplitude, the 90-degree-lag frequency, the phase lag at the peak) on the same algebra - $A(\omega) = F_0/\sqrt{m^2(\omega^2-\omega_0^2)^2 + b^2\omega^2}$, $\delta = \operatorname{atan2}(b\omega/m,\ \omega_0^2-\omega^2)$, $\omega_r = \sqrt{\omega_0^2 - b^2/(2m^2)} \ne \omega_0$, $A_{\max} = F_0/(b\omega_d)$ - and carries the same trap (putting the resonance at $\omega_0$).  Practising `harmonic-motion/HQ-1` prepares the student for this part.  The critic's description of the pair was materially wrong - the shared algebra is closed-form in BOTH questions; the simulation in this question is a CHECK of the closed form, not the route - so the fix must not be "move the question out of its topic" either: part (a) and part (d) ARE the equations-of-motion-specific content, and this question carries the only link the `equations-of-motion` topic has (Course quiz 9, "the only place in the whole ecosystem where it is tested").  The topic brief already states the ownership rule: `project/docs/topics/equations-of-motion.md` line 41 - "Not the analytic solution of the damped and driven oscillator, the resonance curve, Q-factor ... That is the harmonic-motion topic; this topic only *simulates* those systems and uses their closed forms as validation references."  This question breaches its own topic's scope by asking the student to re-derive and re-maximise the closed form.
+
+**Fix.** Rewrite this question so the closed forms are GIVEN as the validation reference and the scored content is what only the simulation can give.  Keep the Course quiz 9 link, keep the simulation thesis, keep it hard.
+
+* **(a)** the first-order state form of the system and what the integrator is asked to do; the transient time constant $1/\gamma = 2m/b$ and why the transient is dead after about $5/\gamma$;
+* **(b)** the TRANSIENT versus the STEADY STATE: at a drive frequency below $\omega_d$, the beating between the transient at $\omega_d$ and the steady state at $\omega$, with the beat period $1/|\omega - \omega_d|$; and why the steady-state amplitude cannot be read off the first second of the run;
+* **(c)** extracting the amplitude and the phase from a LATE WINDOW, against a TOO-SHORT run, and the $\operatorname{atan2}$ quadrant branch as it is actually seen in the integrated signal (the plain $\arctan$ cannot express a lag above $\pi/2$);
+* **(d)** the error budget for the numerically located peak of $A(\omega)$: the grid resolution $0.025\ \mathrm{rad/s}$ on a $\Delta\omega = 0.05\ \mathrm{rad/s}$ grid against the integrator tolerance, and the refined value.
+
+It must NOT ask the student to derive $A(\omega)$ or $\delta(\omega)$, and it must NOT ask the student to maximise them analytically.  It must also NOT absorb `harmonic-motion/HQ-1`'s mean-power maximum (its part (c), the third peak frequency at $\omega_0$) or its exact asymmetric half-power frequencies (its part (d)) - that energy-and-bandwidth content stays in `harmonic-motion`.
+
+Recommended numbers (the existing system's, already re-derived; keep them):
+
+* $m = 1.00\ \mathrm{kg}$, $k = 40.0\ \mathrm{N/m}$, $b = 2.00\ \mathrm{kg/s}$, so $\omega_0 = \sqrt{40} = 6.3246\ \mathrm{rad/s}$, $\gamma = b/(2m) = 1.000\ \mathrm{s^{-1}}$, $\omega_d = \sqrt{\omega_0^2-\gamma^2} = \sqrt{39} = 6.2450\ \mathrm{rad/s}$, $1/\gamma = 1.00\ \mathrm{s}$ (and $5/\gamma = 5.00\ \mathrm{s}$).
+* At $\omega = 4.00\ \mathrm{rad/s}$ the beat period is $1/|4.00 - 6.2450| = 0.4454\ \mathrm{s}$.
+* The numerically located peak of $A(\omega)$ is $6.1644\ \mathrm{rad/s}$ (the closed form gives $\sqrt{38} = 6.1644$), to be found on the grid with the stated $0.025\ \mathrm{rad/s}$ resolution and then refined.
+* The closed forms are handed to the student as the validation reference:
+  $A(\omega) = F_0/\sqrt{m^2(\omega_0^2-\omega^2)^2 + b^2\omega^2}$ and
+  $\tan\delta = b\omega/[m(\omega_0^2-\omega^2)]$ with the lag taken in the correct quadrant.
+
+Keep: `difficulty` exactly "hard", the nine-key schema, the `id` prefix `equations-of-motion/`, the `examLink` to Course quiz 9 (a rewrite must not drop it - it is the topic's only assessment), the answer line with units, a trap, and the file's count of five questions (rewrite in place; do not add a sixth).
+
+*Verified by:* REAL, with the action fixed to rewrite-in-A.  The adversarial verifier read both questions in full, established that the shared algebra is closed-form in both (so the critic's "numerical versus analytic route" framing is false), established that `harmonic-motion/HQ-1`'s parts (c) and (d) are content this question does not have, and established that this question's parts (a) and (d) are content `harmonic-motion/HQ-1` does not have.  It confirmed that the critic's two proposed branches both fail (moving the question out of its topic breaks the Course quiz 9 link and leaves the topic with no assessment; making `harmonic-motion/HQ-1` ask for the half-power bandwidth repeats content that question already has) and that the topic brief's scope line is the ownership rule.  Its prescribed content - transient build-up, the beat, the late-window extraction, the atan2 branch and the grid error budget - is what this brief specifies.

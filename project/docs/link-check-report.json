@@ -395,7 +395,7 @@
     },
     {
       "file": "project/web/exams/index.html",
-      "bytes": 134629,
+      "bytes": 136770,
       "sections": [
         "format",
         "frequency",
@@ -619,7 +619,7 @@
     },
     {
       "file": "project/web/notebooks/Electromagnetism/electric-potential-currents_main.html",
-      "bytes": 1211521,
+      "bytes": 1211312,
       "sections": [],
       "ids": 53,
       "runtime_ids": 0,
@@ -627,7 +627,7 @@
     },
     {
       "file": "project/web/notebooks/Electromagnetism/electromagnetic-induction_main.html",
-      "bytes": 1131086,
+      "bytes": 1130877,
       "sections": [],
       "ids": 66,
       "runtime_ids": 0,
@@ -675,7 +675,7 @@
     },
     {
       "file": "project/web/notebooks/Electromagnetism/sources-magnetic-field_main.html",
-      "bytes": 951930,
+      "bytes": 952139,
       "sections": [],
       "ids": 59,
       "runtime_ids": 0,
@@ -691,7 +691,7 @@
     },
     {
       "file": "project/web/notebooks/Equations of Motion/equations-of-motion_main.html",
-      "bytes": 753610,
+      "bytes": 753401,
       "sections": [],
       "ids": 125,
       "runtime_ids": 0,
@@ -771,7 +771,7 @@
     },
     {
       "file": "project/web/notebooks/Rotation/rotation_main.html",
-      "bytes": 631868,
+      "bytes": 632077,
       "sections": [],
       "ids": 67,
       "runtime_ids": 0,
@@ -779,7 +779,7 @@
     },
     {
       "file": "project/web/notebooks/Sustainability/sustainability-flywheels_main.html",
-      "bytes": 1193003,
+      "bytes": 1193212,
       "sections": [],
       "ids": 58,
       "runtime_ids": 0,
@@ -811,7 +811,7 @@
     },
     {
       "file": "project/web/notebooks/Work and Energy/potential-energy_main.html",
-      "bytes": 1564346,
+      "bytes": 1563928,
       "sections": [],
       "ids": 82,
       "runtime_ids": 0,

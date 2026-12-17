@@ -2,7 +2,7 @@
  "tool": "project/tools/check_pages_browser.py",
  "method": "every published page under project/web is opened in headless Chromium; the console, the network, the rendered maths, the images and the structural sections are checked",
  "run": {
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "driver": "headless Chromium driven by project/tools/check_pages_browser.py; the site is served by an http.server thread inside the same process (the sandbox blocks cross-process loopback)"
  },
  "pages": 76,
@@ -28,7 +28,7 @@
   {
    "page": "hard-questions/index.html",
    "title": "Hard Questions \u2014 DTU 10060 Physics",
-   "katex": 4635,
+   "katex": 5676,
    "katexErrors": 0,
    "images": 0,
    "problems": []

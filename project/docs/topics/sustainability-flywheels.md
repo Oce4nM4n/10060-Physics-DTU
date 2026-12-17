@@ -48,7 +48,7 @@ It also carries the course's **sustainability framing**: the deck's own slide "B
 - **Deck's worked numbers** (Lecture 13, "Power Banks versus flywheel" slide):
   - Structural steel: $E/V \le 125\ \mathrm{J/cm^3} = 125\ \mathrm{MJ/m^3}$, density $7.8\ \mathrm{g/cm^3}$ ⇒ **16 J/g**.
   - Carbon fibre: $E/V \le 800\ \mathrm{J/cm^3} = 800\ \mathrm{MJ/m^3}$, density $1.75\ \mathrm{g/cm^3}$ ⇒ **460 J/g**.
-  - A power bank: $0.137\ \mathrm{MJ} / 220\ \mathrm{g} = 610\ \mathrm{J/g}$ (and price 189 kr).
+  - A power bank: $0.137\ \mathrm{MJ} / 220\ \mathrm{g} = 623\ \mathrm{J/g} = 173\ \mathrm{Wh/kg}$ exactly; the deck rounds this to **620 J/g** (and price 189 kr).
   - Energy prices quoted on the slide: lithium $15 000$ /kg, steel $22$ /kg, carbon fibre $30$ /kg.
 - **Real flywheels**: friction in the bearings and air drag; a 2-metre-diameter carbon-fibre flywheel with superconducting bearings (Furukawa).
 
@@ -1042,13 +1042,13 @@ Three canvas simulations, implemented with `Phys.canvasStage(canvas, opts)` and 
   | allowable stress of the selected material | $10^{4}$ – $5\times10^{9}$ Pa (editable per material) | from the table |
   | density of the selected material | 100 – 30000 kg/m³ (editable per material) | from the table |
   | reference battery band | 0 – 500 Wh/kg, step 10 | 150 – 300 Wh/kg |
-  | power-bank reference point | 0 – 2000 J/g, step 10 | 610 J/g |
+  | power-bank reference point | 0 – 2000 J/g, step 10 | 620 J/g |
   | show volumetric view | toggle | off (gravimetric shown) |
 
 - **What is drawn on the canvas.**
   - **Bar chart, y-axis in Wh/kg** (0 – 500), one bar per material, each labelled with the material name, the value in Wh/kg *and* in J/g, and the $\sigma$ and $\rho$ used underneath.
   - A **shaded horizontal band** across the chart marking the Li-ion battery range (150–300 Wh/kg), labelled "Li-ion cells (typical)".
-  - A **horizontal dashed line** at the power-bank value (610 J/g = 167 Wh/kg), labelled "Power bank (0.137 MJ / 220 g)".
+  - A **horizontal dashed line** at the power-bank value (620 J/g = 172 Wh/kg), labelled "Power bank (0.137 MJ / 220 g)".
   - A **second chart (toggle)** with y-axis in J/cm³ (= MJ/m³), the same four materials, with the deck's own quoted values annotated ("Structural steel ≤ 125 MJ/m³", "Carbon fibre ≤ 800 MJ/m³").
   - Legend for the band, the line and the bars.
 

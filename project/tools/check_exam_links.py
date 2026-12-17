@@ -110,7 +110,14 @@ ALIASES: list[tuple[str, str]] = [
 
 TRAINING_RE = re.compile(r"training|straening|træning", re.IGNORECASE)
 QUIZ_RE = re.compile(r"course\s+quiz\s+(\d+)", re.IGNORECASE)
-EXERCISE_RE = re.compile(r"exercise[-\s]?5\s+problem\s+(\d+)", re.IGNORECASE)
+# The course exercise may be cited as "Exercise-5 Problem 3" or, in the
+# explicit wording the note below asks for, as "Course exercise 5
+# (Lecture 5), Problem 3" — the parenthetical and the comma are
+# optional, and the number after "Problem" is what is checked.
+EXERCISE_RE = re.compile(
+    r"(?:course\s+)?exercise[-\s]?5\b(?:\s*\([^)]*\))?\s*[,\-\u2013\u2014]?\s*problem\s+(\d+)",
+    re.IGNORECASE,
+)
 EXCLUDED_RE = re.compile(r"\bjune\s+2025\b", re.IGNORECASE)
 SLUG_RE = re.compile(r"`([a-z0-9][a-z0-9\-]*)`")
 
@@ -266,7 +273,7 @@ def cited_numbers(kind: str, head: str) -> list[int]:
 
     A paper writes them as "Q6"; a course quiz is named by its number
     ("Course quiz 9"); a course exercise by its problem number
-    ("Exercise-5 Problem 3").
+    ("Exercise-5 Problem 3", "Course exercise 5 (Lecture 5), Problem 3").
     """
     if kind == "quiz":
         match = QUIZ_RE.search(head)

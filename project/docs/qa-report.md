@@ -1152,13 +1152,14 @@ the pipeline found things the old gates could not see.**
 
 #### 7.7.1 What was built
 
-Three scripts, and the chain they form:
+Four scripts, and the chain they form:
 
 | Script | Role |
 |---|---|
 | `project/tools/wave9-critique-hard-questions.js` | one **independent critic** per topic, then one **adversarial verifier** per topic, then a **global critic** that also carries the coverage and completeness checks |
 | `project/tools/collect_hq_critique.py` | unpacks the workflow transcript into repair briefs |
 | `project/tools/wave10-fix-hard-questions.js` | one **repair agent** per topic applies the confirmed findings; a final global agent re-checks the whole set |
+| `project/tools/wave11-adjudicate-hard-questions.js` | a **fresh adjudicator** per topic decides the findings whose verifier verdict contradicts its own reason, or that never got a verdict at all |
 
 The critic is read-only and adversarial by construction: it is told to find
 what is wrong, not to praise what is right, and it is told that a finding it
@@ -1344,7 +1345,798 @@ The report is written to `project/docs/page-browser-check.json`. It is a
 cross-page links are still the link checker's job. The two gates cover
 different failures and both are needed.
 
+### 7.8 The second critique round: 39 confirmed findings, and three ways a pipeline can report a topic as clean
+
+**Status: the critique-and-repair loop has been run over the whole question
+set. Thirty-nine findings survived verification across sixteen topics and
+have been repaired; the last five topics are in flight. Three silent failure
+modes were found in the pipeline itself while it was running, and three new
+gates were built because the critique showed the old ones could not see what
+they needed to see.**
+
+#### 7.8.1 What the second round covered, and what it found
+
+§7.7 recorded the first round: four topics, eight surviving findings. The
+second round took the restructured pipeline over **all twenty-one topics**.
+
+At the time this section was written, sixteen topics have a complete
+verdict set and five (`magnetic-fields-forces`, `sources-magnetic-field`,
+`electromagnetic-induction`, `generators-motors`, `uncertainties`) are still
+being critiqued. The confirmed findings stand at **39 over sixteen topics**,
+with **2 awaiting a verdict** and **0 undecided**:
+
+| Topic | Findings | | Topic | Findings |
+|---|---|---|---|---|
+| `collisions` | 3 | | `heat-pumps` | 5 |
+| `electric-charges-fields` | 1 | | `kinematics-1d` | 2 |
+| `electric-potential-currents` | 1 | | `kinematics-2d` | 0 |
+| `energy-conservation` | 1 | | `potential-energy` | 2 |
+| `equations-of-motion` | 5 | | `rotation` | 2 |
+| `forces` | 1 | | `sustainability-flywheels` | 3 |
+| `gravitation` | 4 | | `thermodynamics` | 1 |
+| `harmonic-motion` | 3 | | `work-and-energy` | 5 |
+
+By category the findings split **18 physics, 9 arithmetic, 6 consistency, 2
+rendering, 2 format, 1 exam-link, 1 originality**; by severity **11 MAJOR,
+16 MINOR, 12 NIT**. `kinematics-2d` came back clean for the second time: every
+finding its critic reported was refuted.
+
+The physics findings are the ones worth reading, because they are the class
+a self-check cannot catch. Three examples:
+
+* **`energy-conservation/HQ-1`** published a "tangential force on the bead"
+  as $-mg\,\mathrm{d}h/\mathrm{d}x$. That is the **generalised force
+  conjugate to the horizontal coordinate** — the quantity that appears in
+  the $x$-equation of motion — and not the component of the weight along
+  the wire. The true tangential component is
+  $F_s = -mg\,\mathrm{d}h/\mathrm{d}s = -mg\,h'/\sqrt{1+h'^2}$, so the
+  published value is too large by exactly $\sqrt{1+h'^2}$ (6.8 % at the
+  point in question).
+* **`thermodynamics/HQ-5`** checked the adiabatic relation with
+  $p_2V_2^\gamma/(p_1V_1^\gamma) = 2^{1-\gamma}$. With $p_2 = p_1/2$ and
+  $V_2 = 2V_1$ the ratio is $(1/2)\cdot 2^\gamma = 2^{\gamma-1}$ — the
+  printed expression is the reciprocal of the ratio actually written, and
+  the printed number with it.
+* **`sustainability-flywheels/HQ-2`** concluded that aluminium beats steel
+  because "its lower density cancels most of its lower strength". Aluminium's
+  yield strength (414 MPa) is **higher** than steel's (250 MPa) — both
+  numbers are printed in that very question's part (a) — so the stated
+  mechanism is false.
+
+The arithmetic findings are smaller but of exactly the kind that erodes a
+student's trust in a set: a power printed as 0.427 W that is 0.428 W
+(`electric-potential-currents/HQ-4`); a printed division
+$10000/1.41 = 7080$ where the quotient is 7092 (`heat-pumps/HQ-4`); three
+rounded friction losses that do not add to the total printed beside them
+(`work-and-energy/HQ-3`); and an eccentricity intermediate printed to five
+significant figures where the sixth digit is wrong (`gravitation/HQ-2`).
+
+One finding was about **originality**: `potential-energy/HQ-2` reproduced the
+course's own Chapter 8 Problem 8 almost verbatim. That is precisely what the
+brief forbids, and it is now a different question about the same physics at
+a different threshold (see §7.8.3).
+
+#### 7.8.2 Three ways the pipeline could report a topic as clean without looking at it
+
+This is the part of the round worth carrying forward. Every one of the
+following was a **silent** failure: no error, no warning, a topic that simply
+had no findings and therefore needed no repair.
+
+**(a) The wrong key.** `collect_hq_critique.py` filed each agent's payload
+under a topic. It used the payload's own `slug` field — which the *agent*
+wrote. One verifier answered with `slug = "rotation-hard-questions-
+adversarial-verification"`, a description of its own job rather than the
+topic, and the collector keyed the verdicts on it. Every finding of that
+topic was then filed under a name that matches no topic, and **the topic
+looked clean**. The fix (`slug_from_label()`) is to treat the **label**
+as authoritative: the label is written by the workflow script, which always
+knows the topic, and the payload is used only when the label carries no
+topic at all.
+
+**(b) A verdict that contradicts itself.** The verifier writes a prose
+reason and a structured boolean, and the two have to agree. One verifier
+opened two of its reasons with "REFUTED." — and then explained at length
+why the finding did not hold — while setting the structured field to
+`refuted=false`, which means "the finding survives". The collector read the
+boolean, called the finding confirmed, and wrote a repair brief that
+**ordered a repair of a defect the verifier had just rejected**. The fix
+(`verdict_conflict()`) is to read the reason as well: when the reason opens
+with a verdict word that disagrees with the boolean, the finding is neither
+confirmed nor refuted, and it goes to an **adjudication** wave instead of
+to a repair brief or a dismissal.
+
+**(c) A stale index.** The adjudication wave is handed a `findingIndex` for
+each conflict. That index is the position of the finding in *one critic's*
+findings array, and that array is **not stable between runs** — a later
+critique of the same topic can insert a finding in front of it. One of the
+two `heat-pumps` adjudications carried index 3 for the consistency finding,
+which the newer critic run lists at index 4; applied by index, it would have
+settled the wrong finding and left the real one undecided. The fix
+(`assign_adjudications()`) is to match on **text**, because the verdict's
+reason quotes the finding's own text: the finding's quoted snippet appearing
+verbatim in the reason scores 2.0, plus the share of the finding's words the
+reason repeats; the best, unambiguous match above `MATCH_FLOOR = 0.5` wins
+and the number is only a tie-break. On the two real cases the scores were
+decisive — 2.8 against 0.15, and 0.875 against 0.45 — so the match is not a
+guess.
+
+A fourth, milder problem was that the collector could read only **one** run
+directory, while the critique, the verification and the adjudication live in
+three different workflow runs. `run_dir` is now `nargs="*"` and the label,
+payload and time tables are merged across directories.
+
+The collector now carries a self-test (`--self-test`) with **eight cases**
+covering the two real `heat-pumps` conflicts — one matched by a verbatim
+snippet, one by word overlap — plus the "an unmatched verdict must settle
+nothing" case. It reports `collector self-test: 8 case(s) OK`.
+
+#### 7.8.3 The repairs, and how they were checked
+
+Repairs run one agent per topic, and each agent **owns exactly one file** —
+`project/docs/hard-questions/<slug>.json` — and is told "Fix any warning
+that names your file." That ownership rule is what makes it safe to run a
+critique wave and a repair wave at the same time: two agents editing the
+same JSON would lose one of the edits, but no two agents in these waves ever
+edit the same file.
+
+Three repair waves have run (A: `potential-energy`, `work-and-energy`,
+`energy-conservation`; B: `collisions`, `harmonic-motion`; C: `gravitation`,
+`heat-pumps`, `thermodynamics`, `rotation`, `electric-charges-fields`,
+`electric-potential-currents`, `sustainability-flywheels`).
+
+**Every number in a repaired file was re-derived in Python rather than taken
+from the repair agent's report.** That is the only check worth having here,
+because a repair agent that says "the answer is now 0.400 J" is making the
+same kind of claim the critic was auditing. Every number in `collisions` (both
+questions) and in `harmonic-motion` (all five questions) was recomputed from
+the problem statement and matched.
+
+Three repairs changed the physics rather than the typography:
+
+* **`collisions/HQ-3`** no longer states an "inverse-mass rule" and gets its
+  mechanism wrong. The question is now answered entirely in the centre-of-mass
+  frame: $V_{\mathrm{cm},n} = 2.189\ \mathrm{m/s}$, the normal momenta are
+  $\pm 1.094\ \mathrm{kg\,m/s}$, the kinetic energies are $K_A^* = 2.99\ \mathrm{J}$
+  (71.4 %) and $K_B^* = 1.20\ \mathrm{J}$ (28.6 %), and the cross terms are
+  $\mp 2.40\ \mathrm{J}$. The lighter ball takes the larger share, and the
+  question now says why.
+* **`collisions/HQ-2`** states its sign convention, and its energy budget was
+  rewritten. The belt is a **slipping** contact, not a grip: the frictional
+  heat is $\tfrac12 mU^2 = 0.400\ \mathrm{J}$, the motor's work is
+  $mU^2 = 0.800\ \mathrm{J}$, and the total destroyed is
+  $mgh + \tfrac12 mU^2 = 2.362\ \mathrm{J}$, against a budget of 2.762 J in
+  and 2.762 J out. The old version had no dissipation channel at all.
+* **`potential-energy/HQ-2`** now releases the pendulum from **60°** to the
+  downward vertical instead of reproducing the course exercise. The
+  taut-string condition for a nail at depth $d$ is
+  $d \ge L(3 + 2\cos\theta_0)/5$, so the threshold is $4L/5 = 0.800\ \mathrm{m}$
+  at 60° against $3L/5$ at 90°, and the question now says explicitly that the
+  energy-only condition $3L/4 = 0.750\ \mathrm{m}$ is **not** enough. It is
+  the taut string that binds, and that is the point of the question.
+
+#### 7.8.4 Three new gates the critique forced into existence
+
+**1. Every topic page links to its own hard questions**
+(`project/tools/add_hard_question_links.py`). The hard-question set was
+reachable from the homepage and from the exercise index but from **no topic
+page at all** — a student working through "Forces" had no pointer to the
+five hardest questions on that topic. The script inserts one callout at the
+top of the exercises section of every topic page, linking to the topic's own
+anchor on the hard-question page (`#topic-<slug>`). The anchor exists
+because `build_hard_questions.py` writes one section per topic with exactly
+that id, so the link lands on the right section. All **21** topic pages carry
+the link.
+
+**2. The hard-question page's controls are exercised**
+(`project/tools/check_hard_questions_ui.py`). That page is the only page of
+the site with its own controls: a free-text search, a topic filter, a "show
+every solution" switch and a reset button. `check_pages_browser.py` opens
+every page and looks at the console, the network, the maths and the structure
+— it does not *use* the controls. A control that silently does nothing passes
+every other gate, and a student who types "friction" and gets all 92
+questions back has no way to know that the search is broken. The new gate
+opens the page in headless Chromium and exercises every control, checking the
+DOM after each step:
+
+```
+20 step(s), 0 problem(s)
+```
+
+The steps are: the initial state (every question visible, every topic section
+visible, the status line agreeing with the DOM, every solution closed);
+search for "friction" (narrows the set, the status agrees, the hidden
+sections go with it); a search with no hit (everything hidden, the empty
+state appears); the topic filter (only that topic is shown, the status
+agrees); search by topic name (finds that topic); "show every solution"
+(every solution opens, and unchecking closes them again); reset (every
+question visible, every solution closed, the search box empty, the filter
+back to "all"); every topic page's `#topic-<slug>` anchor exists; and no
+console error.
+
+**3. Every exam link is checked against the paper it names**
+(`project/tools/check_exam_links.py`). Each of the 92 questions carries an
+`examLink` that may point at a past paper. The gate reads the item tables
+**out of the paper fragments** (`project/docs/exams/papers/*.md` and
+`project/docs/exams/exams-2024-2025.md`), so it cannot drift from the
+analysis the fragments came from, and it checks the question number against
+the extracted paper text where the fragment does not carry the full item.
+The current state is:
+
+```
+hard questions: 92, with a link: 61, without: 31
+errors: 0, warnings: 0, notes: 21
+```
+
+The 31 questions without a link are the honest case the brief allows: they
+are not from a past paper. The **21 notes** are all of one kind and are
+information rather than failures — the cited item is filed under a
+*different* topic in the master table, so the link marks it as a **related**
+item rather than a same-topic item (`work-and-energy/HQ-2` cites the May
+2020 conveyor-belt item, which is filed under `forces`). One note carries a
+different warning: the link to the **course-10062 June 2025** paper is
+outside the exam-analysis counts, and its question number is checked against
+the paper text itself.
+
+Both new browser gates and the exam-link gate are wired into
+`project/tools/final_pass.py`, so a run of that one command now covers them.
+
+#### 7.8.5 What is still open
+
+The last five topics are being critiqued now; their findings will be
+collected, repaired and independently re-derived in the same way. The
+two `equations-of-motion` findings that are *awaiting a verdict* are in the
+same state the adjudications were in before §7.8.2(b) was fixed — a
+self-contradicting verdict, which now goes to adjudication rather than
+being silently resolved. The final pass over the whole set — global critic,
+global re-check, rebuild, every gate, and the browser sweep — runs once the
+last repairs land.
+
+### 7.9 The third pass: 59 confirmed findings, and a collector that was quietly deleting them
+
+The second round ended with the whole set critiqued and **59 confirmed
+findings** across the twenty-one topics (up from 39 across sixteen), with
+**0 awaiting a verdict** and **0 undecided**. Getting there exposed a fourth
+silent failure mode — this time in the collector itself — and the repairs it
+enabled exposed defects that the critics had missed, because a critic reads
+the file as it was and a repair changes it.
+
+#### 7.9.1 The collector was overwriting the critic with the repair agent
+
+**Symptom.** Adding the repair-wave run directories to the collector's input
+made the confirmed-finding count go **down**, from 51 to 42. The repaired
+topics had fewer findings than the untouched ones.
+
+**Root cause.** The collector filed every agent's payload under a topic and
+chose which table it belonged to from the *shape* of the payload. A repair
+agent's payload is `{slug, findingsFixed, findingsRejected, notes, checksRun,
+questionsChanged, briefRead}` — it carries a `slug` and no `findings` key. It
+was therefore routed into the **critique** table, and the assignment
+`critiques[slug] = payload` **overwrote the real critic's payload for that
+topic**. The topic's confirmed findings did not fail a check; they were
+replaced, without a word, by a repair report.
+
+**Fix.** The **label** decides, not the shape of the payload. `payload_role()`
+maps `critique:global` → global, `adjudicate:` → adjudication,
+`verify:` → verdict, `critique:` → critique (and only when the payload
+actually carries a `findings` array), and everything else → *other*, which
+the collector drops. A payload with no label at all is accepted as a critique
+only if it carries `findings`. Ten role cases were added to the self-test.
+
+The self-test had a second, quieter defect: it printed `8 case(s) OK` while
+running **23** assertions, because only the eight verdict-conflict cases were
+counted. It now counts every assertion and reports
+`collector self-test: 23 case(s) OK`.
+
+#### 7.9.2 The driven-oscillator phase convention, on the markdown side
+
+The web twin of the driven oscillator was correct and the markdown twin was
+not: `project/docs/topics/harmonic-motion.md` wrote the steady state as
+$x(t) = A\sin(\omega t - \phi)$ in one place and as $A\cos(\omega t + \phi)$
+in another, and called the same symbol the **lag** in both. With a sine
+drive $F_0\sin\omega t$ the displacement lags the drive by $\phi$ with
+$\tan\phi = b\omega/m(\omega_0^2 - \omega^2)$; with a cosine response the
+displacement *leads* by $\pi/2 + \phi$, so the two forms cannot share one
+symbol. Three sites in the markdown were corrected: the governing-equations
+block, the §4.7 derivation (rewritten around the complex-amplitude route,
+with the same imaginary-part convention on both sides and the quadrant taken
+from `atan2`), and the formula cheatsheet row. The remaining
+$A\cos(\omega t + \phi)$ uses in that file are the **undamped, unforced**
+solution and are correct.
+
+#### 7.9.3 Four defects the repairs themselves created or left behind
+
+**`gravitation/HQ-2`, the altitude, factor of a thousand.** The repair wave
+changed "$2.06$ km against $9.35$ km" into "$2.06\times10^{3}$ km against
+$9.35$ km" — fixing only the first number. The real apoapsis altitude is
+$r_a - R_\oplus = 9.345\times10^{6}$ m = 9345 km, and the flat-Earth
+prediction is 2064 km, so the ratio 9345/2064 = 4.53 is the "4.5 times" the
+step claims. The sentence now reads "$2.06\times10^{3}$ km predicted against
+$9.345\times10^{3}$ km actual".
+
+**`gravitation/HQ-2`, the flat-Earth impact speed.** The step attributed the
+student's $11.0\ \mathrm{km/s}$ to $\sqrt{v_0^2 + 2gh}$ "which assumes the
+horizontal velocity component never changes". That attribution is false: the
+correct flat-Earth model also conserves energy between the launch and landing
+heights and gives **exactly $9.00\ \mathrm{km/s}$** — the same as the true
+answer, because the projectile returns to the launch radius. The number
+$11.0\ \mathrm{km/s}$ comes from $\sqrt{v_0^2 + 2gh}$ treating the flat-Earth
+rise as a fall *into* the landing point. The step and the trap now say that,
+and note that the student's speed is wrong **twice over**.
+
+**`sources-magnetic-field/HQ-3`, the direction of every force.** This is the
+serious one. The question's own route says the wire's field at the loop is
+"out of the page **above the wire**", so the loop sits above a wire carrying
+current to the right; but the solution then says the near side carries
+current *parallel* to the wire. With a **clockwise** loop current above the
+wire the near side carries current in the *opposite* direction, so it is
+repelled, the far side is attracted, and the net force is **away from the
+wire** — the published answer had every direction inverted. Re-deriving the
+force by integrating $i\,\mathrm{d}\vec l\times\vec B$ over the four sides
+(400 000 segments per side) gives the near side $+106.67\ \mu\mathrm{N}$
+upward, the far side $-24.62\ \mu\mathrm{N}$ downward and the net
+$+82.05\ \mu\mathrm{N}$ **away** — the file's own magnitudes, with the sign
+flipped.
+
+The repair follows the **source**, not the arithmetic. The training paper's
+Question 19 (extracted text, `Exam_training_Physics_PF_10060_2025_Copy_pdf.txt`)
+says "The square loop is placed above the wire in the plane of the paper",
+and the official solution states that "the magnetic force on the lower
+section of the loop is directed downwards, while the force on the upper
+section is directed upwards and is smaller" and that "the magnetic force on
+the vertical sections of the loop are opposite (towards the left for the left
+section, and towards the right for the right section)". For the field to be
+out of the page above the wire the wire current must be to the right, and for
+the lower section to be attracted its current must also be to the right — so
+the exam's loop runs **counter-clockwise**, and the exam's answer is
+"9.45 · 10⁻⁶ N, down". The hard question now says *above the wire* and
+*counter-clockwise*, which makes every published direction correct; the
+short sides, previously described only in words although part (a) asks for
+all four sides, now carry their value
+$i\dfrac{\mu_0 I_1}{2\pi}\ln(h_2/h_1) = 1.17\times10^{-5}\,\mathrm{N}$ each
+and the reason they cancel.
+
+**`magnetic-fields-forces/HQ-3`, a ratio named backwards.** The question asked
+for "the charge-to-mass ratio $m/q$". $m/q$ is the **mass**-to-charge ratio
+($5.0\times10^{-8}\,\mathrm{kg/C}$); the charge-to-mass ratio is
+$q/m = 2.0\times10^{7}\,\mathrm{C/kg}$. Only the name was wrong — the
+solution and the answer field used $m/q$ consistently — so the question now
+says "mass-to-charge" and gives the reciprocal in brackets.
+
+#### 7.9.4 A false alarm that was nearly a false repair
+
+A scan for the two-character sequence `\n` in the hard-question files
+reported **21 stray-newline artifacts across nine files**, and the repair
+agent that worked on `magnetic-fields-forces.json` repeated the same count in
+its report. The 21 were **LaTeX**: `\neq`, `\nabla` and `\ne` all begin with
+a backslash and an *n*.
+The detector that tells a real stray from a command is the character after
+the *n*: `\n` not followed by a letter is a stray, `\neq` is not. With that
+test the current tree has **0** genuine artifacts, and `HEAD`'s
+`magnetic-fields-forces.json` had **5** genuine ones (all correctly converted
+by the repair wave) alongside **17** LaTeX commands (all correctly left
+alone). A second detector, `\\n(?!eq)`, was also wrong — it excluded `\neq`
+but not `\nabla` — and it reported four "artifacts" that were `\nabla` and
+`\ne`. The lesson worth keeping: a defect detector needs a test that can
+fail, and the test has to be the *specific* thing, not a prefix of it.
+
+#### 7.9.5 What the third pass still leaves open
+
+The repair waves now run one agent per topic over the confirmed findings,
+and each agent **owns exactly one file**. An agent that finds the defect
+already absent reports it as **rejected**, not as fixed — the `rotation`
+agent rejected both of its findings as already applied by an earlier wave
+and re-derived all five of its questions' numbers instead. Where a repair
+changed a number, the number was re-derived in Python rather than taken from
+the repair agent's report.
+
+The remaining sequence is the one §7.8.5 describes: re-collect every run
+directory with the fixed collector, run the **global critic** over the whole
+set, run the **global re-check**, rebuild the hard-question page (the built
+HTML still carries the pre-repair text of every repaired topic), re-run every
+gate and the browser sweep, and commit.
+
+### 7.10 The fourth pass: a builder bug that the question set had been hiding
+
+The third pass ended with **59 confirmed findings** across the twenty-one
+topics, **0 awaiting a verdict** and **0 undecided**. This pass closed the
+loop that §7.9.5 left open — the global critic, the global re-check, the
+rebuild, the gates and the commit — and it turned up a defect that was not in
+any question at all: a bug in the **builder** that had been mis-rendering
+eleven emphasised spans of the published page.
+
+#### 7.10.1 The builder could not emphasise across a formula
+
+**Symptom.** On the published hard-questions page, several solutions showed
+their emphasis markers literally:
+
+> \*\*Step 1 - the state at $t = 1.00\ \mathrm{s}$, when B is launched.\*\* For A: ...
+
+The reader saw `**Step 1 - …**` as plain text where a bold step heading was
+intended. The same happened in ten other places, including two `*italic*`
+trap notes.
+
+**Root cause.** `_md_inline` in `project/tools/build_hard_questions.py`
+splits a field into alternating *text* and *math* segments and then applies
+the emphasis regexes **to each text segment separately**. A `**bold**` span
+that contains an inline formula is therefore cut in two: its opening `**`
+sits in one segment and its closing `**` sits in another, and neither segment
+matches the pattern. The markers were emitted literally. The same held for
+`*italic*`.
+
+The rule this produced — "never put a formula inside an emphasised span" —
+was a workaround, not a law of Markdown. It had been applied by hand in most
+places and forgotten in eleven.
+
+**Scale.** A scan of the built page for visible asterisk runs, after removing
+math spans and HTML tags, found **22 runs / 42 asterisk characters** before
+the fix and **0 runs / 0 characters** after. The eleven spans sat in **six**
+of the twenty-one files: `equations-of-motion` (3), `kinematics-2d` (4),
+`kinematics-1d` (2), `sustainability-flywheels` (1) and `generators-motors`
+(1).
+
+**Fix.** `_md_inline` now lifts the math segments out into placeholders
+first, applies the emphasis regexes to the contiguous string, and puts the
+formulas back **inside** the `<strong>`/`<em>` element they belong to:
+
+```python
+math_tokens: list[str] = []
+parts = []
+for kind, seg in _scan_math(text):
+    if kind == "math":
+        math_tokens.append(html.escape(seg, quote=False))
+        parts.append("\x01%d\x01" % (len(math_tokens) - 1))
+    else:
+        parts.append(seg)
+out = _inline("".join(parts))
+return re.sub("\x01(\\d+)\x01", lambda m: math_tokens[int(m.group(1))], out)
+```
+
+The diff of the rebuilt page against the previous one contains **nothing but**
+the eleven fixes: every changed line is a line whose `**…**` became
+`<strong>…</strong>` or whose `*…*` became `<em>…</em>`. No other byte of
+the page moved, and the built page now contains **zero** literal asterisks
+outside mathematics.
+
+#### 7.10.2 The last two defects in `equations-of-motion`
+
+Two of the six confirmed findings for `equations-of-motion` survived to the
+end of the pipeline and were repaired by hand, each with its own
+re-derivation.
+
+**`HQ-2`, the trap had the sign backwards.** The question throws a ball from
+$y_0 = 2.00\ \mathrm{m}$ at $35.0^\circ$ and asks for the speed at which it
+*lands on the ground* 25.00 m away. The `commonTrap` field warned about a
+student who "forgets that the ball must land on the ground at $y=0$, not at
+the launch height $y_0 = 2.00\ \mathrm{m}$ — the latter gives a **smaller**
+$v_0$ and a shorter flight." That is backwards. Solving the wrong target
+(the ball back at launch height when it has travelled 25.00 m) gives
+
+$$v_0 = 17.673478\ \mathrm{m/s},\qquad t = 1.967216\ \mathrm{s},$$
+
+against the correct
+
+$$v_0 = 16.737854\ \mathrm{m/s},\qquad t = 2.077804\ \mathrm{s},$$
+
+— a launch speed **5.59 % too fast**, which lands the ball at
+$x = 27.19\ \mathrm{m}$ instead of 25.00 m. The direction is not an artefact
+of drag: in a vacuum the same wrong target also needs the larger speed
+(16.155 m/s against 15.305 m/s). The trap now says *larger*, quotes the
+numbers, and the answer field is untouched.
+
+**`HQ-5`, one cell of the convergence table.** The table of the dimensionless
+period against the integrator tolerance and the step cap printed
+`24.6132085` in the cell for `atol = rtol = 10^{-10}`, `max_step = 0.5`. The
+procedure the solution describes — `solve_ivp` with DOP853, a non-terminal
+event on $\dot R = 0$ with `direction = +1`, the window $[0,4000]$, 163 inner
+turning points and 162 measured spacings — gives **24.6132083**. The other
+eight cells reproduce exactly:
+
+| tol | max_step 1.0 | 0.5 | 0.1 |
+|---|---|---|---|
+| $10^{-10}$ | 24.6131983 | 24.6132083 | 24.6132053 |
+| $10^{-12}$ | 24.6132058 | 24.6132058 | 24.6132059 |
+| $10^{-13}$ | 24.6132059 | 24.6132059 | 24.6132059 |
+
+The first attempt to reproduce this table failed, and the failure was in the
+reproduction, not in the file. The right-hand side had been written as a
+one-component function for a two-component state, so the integrator was
+solving the wrong system: the trajectory spiralled into the stable
+equilibrium at $R = 2^{1/6}$ and never crossed the turning point a second
+time — no events at all, and an `IndexError` when the script tried to read
+the event list. With the state vector written correctly, $(\dot R,\ddot R)$,
+the table reproduces to every printed digit.
+
+#### 7.10.3 Five cross-topic overlaps, four of them real
+
+The global critic's second pass does something no per-topic agent can do: it
+reads the whole set at once and looks for **two questions in two different
+topics that test the same physics**. It reported five such pairs, all of them
+between two questions that had passed their own topic's verification — which
+is the point: each question can be correct in isolation and still be
+redundant across the set.
+
+The five pairs were handed to five **adversarial verifiers**, one per pair,
+each instructed to *refute* the finding rather than to confirm it, and each
+free to read the whole pair, the contract, the topic briefs and the exam
+fragments before deciding. Every verifier recomputed the published numbers of
+both questions in the pair, so a verdict could not rest on a misreading.
+
+| Finding | Pair | Verdict | Action |
+|---|---|---|---|
+| `G-overlap-heat-pumps-thermodynamics` | `heat-pumps/HQ-1` vs `thermodynamics/HQ-3` | **REAL** | rewrite-in-B |
+| `G-overlap-driven-oscillator` | `equations-of-motion/HQ-3` vs `harmonic-motion/HQ-1` | **REAL** | rewrite-in-A |
+| `G-overlap-loaded-generator` | `electromagnetic-induction/HQ-4` vs `generators-motors/HQ-2` | **REAL** | rewrite-both |
+| `G-overlap-rough-route` | `energy-conservation/HQ-3` vs `work-and-energy/HQ-3` | **REAL** | rewrite-in-B |
+| `G-overlap-tension-work` | `energy-conservation/HQ-4` vs `work-and-energy/HQ-5` | **REFUTED** | no action |
+
+**`G-overlap-heat-pumps-thermodynamics` — REAL, and the defence failed.** The
+critic's claim was that both questions ask for the same four things: the COP
+of a real machine, the duality $K_{HP} = K_{ref} + 1$, the Carnot ceiling on
+that COP and the lost-work (exergy) check, in the same four-part order, with
+the same trap and both filed as "hard". The natural defence — *they are
+different exam items* — does not survive contact with the paper: **both**
+anchors are December 2024 items, and `dec2024.md` files **both Q13 and Q17
+under the `heat-pumps` slug**. Each hard question is a superset of the two
+items, so a student who can do the hard question has done both exam items.
+
+The repair keeps the fuller, thermodynamically framed question as
+`thermodynamics/HQ-3` and re-cuts it away from the heat-pump-as-refrigerator
+framing entirely: it is now **two heat engines in cascade** between three
+reservoirs ($T_h = 1000\ \mathrm{K}$, $T_m = 450\ \mathrm{K}$,
+$T_c = 250\ \mathrm{K}$), asking for the total work over the total heat
+input, the entropy generated in the cascade, and the reversible ceiling on the
+combined efficiency — anchored on **December 2024 Q16**, with the trap now
+being the addition of two individual efficiencies instead of a proper
+composition rule. `heat-pumps/HQ-1` is unchanged and keeps the machine
+framing.
+
+**`G-overlap-driven-oscillator` — REAL, but not for the reason the critic gave.**
+The critic said `equations-of-motion/HQ-3` reaches the shared content *by
+numerical simulation* while `harmonic-motion/HQ-1` reaches it analytically,
+so the physics is identical and only the route differs. The verifier
+disagreed with the reading — `equations-of-motion/HQ-3` (b) explicitly asks
+the student to **derive** $A(\omega)$ and $\delta$ and to show
+$x = A(\omega)\cos(\omega t - \delta)$ — but confirmed the overlap itself:
+the two questions ask the *same four outputs* (the frequency of the largest
+steady-state amplitude, the amplitude there, the frequency at which the lag is
+exactly $90^\circ$, and the lag at the peak), they rest on the same algebra
+including the $\operatorname{atan2}$ branch, and their `commonTrap` fields
+name the same trap (putting the resonance at $\omega_0$). The two questions
+also share $\omega_0 = \sqrt{40} = 6.3246\ \mathrm{rad/s}$ by coincidence of
+the chosen $m$ and $k$, though their damping regimes differ deliberately
+($Q = 3.16$ against $Q = 1.58$).
+
+The repair therefore goes into `equations-of-motion/HQ-3`, and it changes what
+the question *is*: the closed-form steady-state results are now **handed to
+the student as a validation reference and may not be derived**, and the
+question is about what the simulation shows that the closed form does not —
+the decaying transient and its time constant, the beat between the transient
+and the steady state, the failure of the first second of a run to reveal the
+steady-state amplitude (the first second overshoots it by $24\,\%$, and a
+least-squares fit on the first second returns $\delta = 48.74^\circ$ instead
+of $18.435^\circ$), the $\operatorname{atan2}$ trap above $\omega_0$, and the
+accuracy limit on a *measured* resonance peak. `harmonic-motion/HQ-1` keeps
+the analytic steady-state treatment.
+
+**`G-overlap-loaded-generator` — REAL, rewrite both.** Both questions model a
+coil rotating in a uniform field with a resistive load and run the identical
+chain $\Phi = BA\cos\omega t \to \varepsilon = NBA\omega\sin\omega t \to
+I = \varepsilon/R \to I_{rms} = I_0/\sqrt2 \to P_{avg} = \varepsilon_0^2/2R
+\to \tau_{avg}\omega = P_{avg}$, and both ask for the same four quantities.
+The verifier checked that what survives the accounting is only the
+peak-versus-rms trap and the energy balance — both of which appear in both
+questions — so the two must be re-cut.
+
+The split is along the boundary the critic proposed.
+`electromagnetic-induction/HQ-4` becomes **"Rotating-coil emf: flux, phase,
+scaling and the motional-emf route"**: the emf law, the phase of the induced
+emf against the flux, how the emf scales with $N$, $A$, $B$ and $\omega$, and
+the motional-emf ($\vec v \times \vec B$) route to the same result — with no
+resistive load, no rms current and no power. `generators-motors/HQ-2` keeps
+the machine half: the loaded hand generator with the emf **given**, and the
+questions are about rms power, the mean braking torque and the work per turn.
+Both questions' `examLink` fields are now `null` for the rewritten halves,
+which is the honest citation: `generators-motors` has **zero** items in any
+examined paper (`exam-analysis.md:347`), so a new question there cannot
+honestly claim one.
+
+**`G-overlap-rough-route` — REAL, and both anchors are the same item.** Both
+questions pose a multi-stage rough-slope route, both ask for the speed at the
+foot of each incline, the point at which the motion stops and the mechanical
+energy that became heat, both use
+$W_{fric} = -\mu_k mg\cos\theta\,x$ with $x$ the distance **along** the
+slope, and both name the same two traps. The decisive evidence is that the
+two `examLink` fields point at literally the **same exam item** — the training
+paper Q6 — because `examstraening2024.md` and `examstraening2025.md` are
+analyses of byte-identical PDFs.
+
+The repair keeps the route bookkeeping in `energy-conservation/HQ-3` (the
+multi-stage up-slope / across-floor / back-down-and-stop route, which is the
+conservation-law statement) and re-cuts `work-and-energy/HQ-3` into a
+question the route cannot answer: **"A skier with a tailwind: finding an
+unknown distance from the energy budget"**. A skier descends a smooth slope
+of unknown shape from $h_1 = 12.0\ \mathrm{m}$, crosses a horizontal strip of
+rough crusted snow of **unknown** length $L$ ($\mu_k = 0.500$) while being
+pushed by a constant $100\ \mathrm{N}$ tailwind, and coasts up a second
+smooth slope of unknown shape to rest at $h_2 = 3.00\ \mathrm{m}$. Because
+the shape of both slopes is unknown, the endpoint method is the only route:
+the non-conservative work is **positive** (the tailwind adds energy), so
+$L = 6180.3/243.65 \approx 25.36\ \mathrm{m}$ falls out of the energy budget
+directly instead of from a stage-by-stage ledger.
+
+**`G-overlap-tension-work` — REFUTED, and the critic had misread the file.**
+The critic described `energy-conservation/HQ-4` as "a falling box spinning a
+massive pulley, where the constraint splits energy between translation and
+rotation ($\omega \propto \sqrt{y}$)" — but that is the text of its
+`examLink`, i.e. the *exam item*, not the question. The question's own
+problem statement says the opposite: a light, inextensible string ties a
+$2.00\ \mathrm{kg}$ block on a rough table to a $4.00\ \mathrm{kg}$ hanging
+block over a **frictionless, massless** pulley, with no rotation, no $\omega$
+and no $\sqrt{y}$ anywhere in it. The verifier then enumerated all the
+questions in the set and found that the load-bearing idea of
+`energy-conservation/HQ-4` — that the energy the tension hands to the block
+on the table ends up **entirely** as heat over the two-stage history
+($Q = |W_{T,B}|$ exactly) — appears in no other question; only
+`work-and-energy/HQ-5` shares the topology, and there the tension is one of
+three forces whose works are computed and compared. A question was left
+unchanged.
+
+**The repair wave.** The four surviving findings were then dispatched to six
+agents, each owning exactly one file and nothing else, under the same rule as
+every earlier wave: an agent that finds the defect already absent reports it
+as **rejected**, not as fixed. The wave reported **12 findings fixed, 13
+rejected and 7 questions changed**:
+
+| File | Fixed | Rejected | Questions changed |
+|---|---|---|---|
+| `equations-of-motion.json` | 7 | 0 | 1 |
+| `generators-motors.json` | 1 | 3 | 2 |
+| `electromagnetic-induction.json` | 1 | 3 | 1 |
+| `work-and-energy.json` | 1 | 5 | 1 |
+| `thermodynamics.json` | 1 | 1 | 1 |
+| `energy-conservation.json` | 1 | 1 | 1 |
+
+The thirteen rejections are the point of the column: they are defects that an
+earlier wave had already repaired, and the repair agents confirmed the
+absence by re-deriving the numbers rather than re-editing the file. The
+`equations-of-motion` agent fixed seven findings in one question — the
+rejection count of zero there is not a sign that nothing was wrong, but that
+nothing had been fixed before it.
+
+#### 7.10.4 The global re-check, and the two caveats it left
+
+After the repair wave, a single read-only agent re-read the whole set from
+disk — all 21 topic files, 95 questions — against the brief, the conventions,
+all 21 repair briefs and the extracted course text. Its remit was explicit:
+open no PDF, write nothing except the one permitted
+`build_hard_questions.py` run, and treat a defect it could not reproduce as
+absent. It returned **PASS**, with **0 problems**, over **21 topics and 95
+questions**.
+
+What it actually checked, and what it found:
+
+* **Structure.** Every file's `topic` field equals its own slug; every topic
+  carries 2–5 questions (4 for ten topics, 5 for the other eleven); every `id`
+  matches `^<own-slug>/HQ-\d+$`; all nine schema keys are present and
+  non-empty; `difficulty` is `"hard"` on all 95.
+* **The build.** `build_hard_questions.py --check` printed zero warnings. The
+  agent noticed the published page was **stale** — it had been built at 15:22
+  while `generators-motors.json` was written at 17:31 — checked first that no
+  other build process was running, and then ran the single permitted write
+  build, producing a page of 809 486 characters and a README of 518 429
+  characters, both of which post-date every JSON file and carry all 95 ids
+  (95 `<article>` cards, 95 ids).
+* **The 59 confirmed findings.** 75 literal probes of the old defective text
+  quoted in the 21 briefs were run fresh against the files on disk. 50 are
+  gone outright; the 25 that still match are all the *repaired* forms, each
+  adjudicated against the brief's own Fix clause.
+* **The five round-2 cross-topic rewrites.** All five are in place
+  (`thermodynamics/HQ-3`, `work-and-energy/HQ-3`, `generators-motors/HQ-2`,
+  `electromagnetic-induction/HQ-4`, `equations-of-motion/HQ-3`) and all
+  remain multi-idea: 4–8 sub-part markers, 5–6 concepts each, 582–1130-word
+  solutions. Across the whole set every question has at least two sub-part
+  markers, 3–6 concepts and a 175–1130-word solution; none has collapsed into
+  a one-formula substitution.
+* **Answer against solution.** A numeric coverage pass at 2 % tolerance
+  flagged 12 of 95; all 12 are notation or unit differences (4.50 µN against
+  4.50 × 10⁻⁶ N, 1.31 × 10⁷ kg against 1.31 × 10⁴ tonnes) or values restated
+  from the problem statement, not contradictions.
+* **The exam links.** All 64 non-null `examLink` fields are traceable, and
+  their descriptions match the cited item. 58 name an explicit paper and
+  question number and each resolves to a real row in the matching table in
+  `project/docs/exams/papers/`; the other 6 name course sources (course quiz
+  9 = `equations-of-motion`, course quiz 6 = `work-and-energy`, course
+  exercise 5 problems 2/3/4). The 31 null links are of two kinds: questions
+  in topics with no analysed item at all — `generators-motors` has **zero**
+  exam items in the corpus, which is why all four of its hard questions are
+  unlinked, and `sustainability-flywheels` is unlinked for the same reason —
+  and individual questions deliberately unlinked because they extend past
+  the exam item they grew from, such as `electromagnetic-induction/HQ-4`,
+  whose emf half was split off from `generators-motors/HQ-2` to break the
+  cross-topic overlap.
+* **Physics.** `equations-of-motion/HQ-3` was re-simulated from scratch
+  (`solve_ivp`, RK45, `atol = rtol = 10⁻¹⁰`) and every published number
+  reproduces to the printed digits, including the 24 % first-second overshoot
+  ($0.049071\ \mathrm{m}$ at $t = 0.949\ \mathrm{s}$ against
+  $A = 0.0395285\ \mathrm{m}$), the beat period $2.7987\ \mathrm{s}$, the
+  late-window fit ($\delta = 0.321751\ \mathrm{rad} = 18.435^\circ$ against
+  `arctan`'s wrong $-33.69^\circ$ at $\omega = 8$), and the located peak at
+  $\omega = 6.1642\ \mathrm{rad/s}$ against the closed form $6.1644$. Seven
+  more questions were hand-recomputed: `collisions/HQ-3`,
+  `work-and-energy/HQ-1`, `gravitation/HQ-4`, `thermodynamics/HQ-3`,
+  `work-and-energy/HQ-3`, `generators-motors/HQ-2` and
+  `electromagnetic-induction/HQ-4` — all check out.
+
+**Caveat 1 — a real regression the agent mis-attributed.** The re-check
+reported that a mid-session read of `generators-motors/HQ-2` had surfaced a
+sentence claiming *"the braking torque is maximal where the emf passes through
+zero … so the peak braking and the largest current draw are a quarter of a
+turn apart"*, and concluded that *"the earlier read served a stale copy; the
+defect is not in the delivered set"*. The conclusion about the delivered set
+was right; the explanation was not. `git show HEAD:` showed that the
+committed (wave-11) version of the file had **no** such sentence at all, so
+the defect had been **introduced by the wave-12 repair** of this very
+question — and it contradicted the same solution's own line $\tau \propto
+I\sin\theta$, $I \propto \sin\theta$, under which $\tau$, the emf, the load
+current and the delivered power all peak together at $\omega t = \pi/2$. A
+numerical sweep confirmed it: at $\theta = 90^\circ$ the emf is
+$5.0265\ \mathrm{V}$, the current $0.6283\ \mathrm{A}$, the torque
+$0.125664\ \mathrm{N\,m}$ and the power $3.1583\ \mathrm{W}$, while at
+$\theta = 0^\circ$ and $180^\circ$ all four are zero. The sentence was
+replaced with the in-phase statement, and a grep for the defective phrase now
+returns **0 hits** in the JSON and in both built outputs. This is the second
+time in this project that a *repair* introduced a defect; the first is in
+§7.9.3. Both were caught only because a later agent re-derived the numbers
+instead of trusting the file.
+
+**Caveat 2 — the training-paper labels.** The agent noted that the same paper
+was cited under five different labels (*"Training set (December 2024) Q7"*,
+*"December 2024 training Q7"*, *"Dec 2024 training set Q8"*, *"Dec 2024
+training set Q13"*, …). The inconsistency is real, and its cause is a filing
+problem in the workspace: `papers/examstraening2024.md` and
+`papers/examstraening2025.md` are analyses of the **same** two PDFs — the
+Danish paper whose header reads *"Eksamenstræning Fysik PG December 2024"*,
+filed twice under filenames that say 2025 in three different places — while
+`papers/examtraining2025.md` is a genuinely **different**, English training
+paper with its own solution file. A link that says "2025" therefore does not
+say which of the two papers it means. All twelve links to the December-2024
+paper were therefore rewritten to the single canonical form
+**`Training set (December 2024) Q n`**, and a check over the set now reports
+`training links total: 12, non-canonical: 0`.
+
+**The final pass.** With those two items closed, the whole deterministic
+pipeline was re-run end to end — repairs, rebuilds, then the verification
+gates — and **30 of 30 steps passed** with exit code 0:
+
+| Group | Steps | Result |
+|---|---|---|
+| Repairs | `fix_asset_paths`, `fix_lt_entities`, `fix_exercise_anchors` | 3/3 pass |
+| Rebuilds | `count_interactives`, `build_index`, `build_exercise_data`, `build_exam_coverage`, `build_hard_questions`, `apply_exam_badges`, `check_prerequisites`, `build_source_manifest`, `check_exam_crosscheck`, `build_tools_page`, `build_manifest`, `build_knowledge_graph` | 12/12 pass |
+| Gates | `check_links`, `check_script_errors`, `check_calculator_defaults`, `check_notebooks`, `check_exercise_index`, `check_topic_exercises`, `check_topic_structure`, `check_status_labels`, `check_math_render`, `check_exam_links` | 10/10 pass |
+| Browser | `check_pages_browser` (76 pages), `check_hard_questions_ui` (20 steps) | 2/2 pass |
+| Notebooks | `run_notebooks` (29 notebooks, 257.9 s), `build_notebook_html` (373.3 s), `check_links` again | 3/3 pass |
+
+The numbers behind those passes: **76 of 76 pages** open in headless Chromium
+with **0 problems** (console, network, rendered maths, images and structural
+sections all clean); the hard-question page passes its **20-step** control
+exercise with **0 problems**; **29 of 29** project notebooks execute to
+completion and **18 of 19** preserved course originals do — the single
+failure is `Data-analysis-notebook.ipynb`, which needs the course's
+`20230802-125155_Wheel.csv` measurement file, and which now fails with a
+message that says exactly that instead of a `FileNotFoundError` traceback;
+**21 of 21** topic briefs pass; the link check covers **74 pages** with **0
+errors and 0 warnings**; the script check covers **77 pages** with **0 with
+errors**; and the KaTeX render check parses every maths span on the site.
+
+The hard-question set closes at **21 topics, 95 questions, 64 of them linked
+to a specific exam item and 31 unlinked**, and the page is rebuilt at
+**809 564 characters** (810 211 bytes) with the README at **518 507
+characters** (519 089 bytes). The repository contains **93 changed paths**,
+every one of them under `project/`, and `git add -A --dry-run` lists **no PDF,
+no extracted text and no source-material directory** — no slide, no exercise
+document, no exam paper, no formula booklet.
+
 ---
 
-*End of report. No project file other than this report was modified. No PDF was
-opened.*
+*End of report. No PDF was opened at any point in this work; every source was
+read from `project/extracted/text/*.txt` or from the repository itself.*

@@ -33,7 +33,7 @@
     },
     {
       "slug": "equations-of-motion",
-      "lines": 2250,
+      "lines": 2251,
       "display_equations": 21,
       "id_fields": 1,
       "status": "ok"
@@ -145,7 +145,7 @@
     },
     {
       "slug": "generators-motors",
-      "lines": 1732,
+      "lines": 1734,
       "display_equations": 15,
       "id_fields": 1,
       "status": "ok"

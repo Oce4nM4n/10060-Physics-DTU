@@ -8904,7 +8904,13 @@ For omega2 = 0.60 omega1 the added inertia must be I2 = 0.166667 kg m^2
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>L(t) = I omega(t)
+<pre>L(t) = I omega(t)</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
 dL/dt = I*Derivative(omega(t), t)
 Setting dL/dt = tau_ext and solving for d omega/dt gives
    alpha = d omega/dt = tau/I
@@ -8974,17 +8980,17 @@ Limiting case I -&gt; 0 : alpha -&gt; infinity for a fixed torque (nothing resis
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Symbolic solution of the Newton pair:
-   a = M*R**2*g*sin(theta)/(I + M*R**2)
-   f = I*M*g*sin(theta)/(I + M*R**2)  (the friction that makes the body roll)
-Target expression a = g sin(theta)/(1 + I/(M R^2)):
-</pre>
+<pre>Symbolic solution of the Newton pair:</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>   a = M*R**2*g*sin(theta)/(I + M*R**2)
+<pre>
+   a = M*R**2*g*sin(theta)/(I + M*R**2)
+   f = I*M*g*sin(theta)/(I + M*R**2)  (the friction that makes the body roll)
+Target expression a = g sin(theta)/(1 + I/(M R^2)):
+   a = M*R**2*g*sin(theta)/(I + M*R**2)
 The two expressions agree : True
 With I = c M R^2 (same shape, any mass):
    a = g*sin(theta)/(c + 1)
@@ -9055,7 +9061,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_70536/3061668658.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/3061668658.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9106,7 +9112,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_70536/2435528941.py:24: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/2435528941.py:24: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9165,7 +9171,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_70536/2502962464.py:32: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/2502962464.py:32: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9240,7 +9246,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_70536/3782019269.py:48: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/3782019269.py:48: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9352,7 +9358,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_70536/3060890179.py:25: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/3060890179.py:25: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>

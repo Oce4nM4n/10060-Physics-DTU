@@ -204,8 +204,8 @@ $$Q = \frac{m\omega_0}{b} = \frac{\sqrt{km}}{b} \qquad \text{(DERIVED FORMULA UN
 **Governing equations.**
 
 $$m\ddot x + b\dot x + kx = F_0\sin(\omega t) \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — the course's general oscillator equation)}$$
-$$x(t) = A\cos(\omega t + \phi)\quad\text{(steady state)},\qquad A = \frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2 + b^2\omega^2}} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS)}$$
-$$\tan\phi = \frac{b\omega}{m(\omega_0^2-\omega^2)} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — phase lag of displacement behind the drive)}$$
+$$x(t) = A\sin(\omega t - \phi)\quad\text{(steady state)},\qquad A = \frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2 + b^2\omega^2}} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS)}$$
+$$\tan\phi = \frac{b\omega}{m(\omega_0^2-\omega^2)} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — phase lag of displacement behind the drive; take the quadrant from }\operatorname{atan2}\!\left(b\omega,\,m(\omega_0^2-\omega^2)\right)\text{: }0<\phi<\tfrac{\pi}{2}\text{ for }\omega<\omega_0,\ \phi=\tfrac{\pi}{2}\text{ at }\omega=\omega_0,\ \tfrac{\pi}{2}<\phi<\pi\text{ for }\omega>\omega_0\text{)}$$
 $$\omega_d = \sqrt{\omega_0^2 - \left(\frac{b}{2m}\right)^2} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — damped natural frequency of the free oscillator, §2.5)}$$
 $$\omega_r = \sqrt{\omega_0^2 - \frac{b^2}{2m^2}} = \omega_0\sqrt{1 - \frac{1}{2Q^2}} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS — displacement-peak resonance frequency; a peak exists only while } b^2 < 2mk\text{)}$$
 $$A_{\max} = \frac{F_0}{b\omega_d}\quad\text{(at }\omega_r\text{)},\qquad A\Big|_{\omega_0} = \frac{F_0}{b\omega_0} = \frac{F_0 Q}{m\omega_0^2} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS)}$$
@@ -468,16 +468,16 @@ Their sum is \(\tfrac12 kA^2[\cos^2+\sin^2] = \tfrac12 kA^2\), constant.
 
 **Step-by-step algebra (complex-amplitude method).**
 1. Write the forcing as the imaginary part of a complex exponential: \(F_0\sin(\omega t) = \Im\{F_0 e^{i\omega t}\}\).
-2. Seek a steady-state solution \(x(t) = \Re\{\tilde A e^{i\omega t}\}\) with a complex amplitude \(\tilde A = A e^{i\phi}\).
-3. Then \(\dot x = \Re\{i\omega\tilde A e^{i\omega t}\}\) and \(\ddot x = \Re\{-\omega^2\tilde A e^{i\omega t}\}\).
+2. Seek a steady-state solution with the **same** convention: \(x(t) = \Im\{\tilde A e^{i\omega t}\}\), with a complex amplitude \(\tilde A = A e^{-i\phi}\).
+3. Then \(\dot x = \Im\{i\omega\tilde A e^{i\omega t}\}\) and \(\ddot x = \Im\{-\omega^2\tilde A e^{i\omega t}\}\).
 4. Substitute and equate the complex amplitudes:
 \(-m\omega^2\tilde A + ib\omega\tilde A + k\tilde A = F_0\), i.e. \(\tilde A (k - m\omega^2 + ib\omega) = F_0\).
 5. Therefore \(\tilde A = \dfrac{F_0}{k - m\omega^2 + ib\omega}\).
 6. The magnitude is \(A = \dfrac{F_0}{\sqrt{(k-m\omega^2)^2 + b^2\omega^2}} = \dfrac{F_0}{\sqrt{m^2(\omega_0^2-\omega^2)^2 + b^2\omega^2}}\).
-7. The phase is the argument: \(\phi = \arg(k-m\omega^2+ib\omega)\), giving \(\tan\phi = \dfrac{b\omega}{m(\omega_0^2-\omega^2)}\) (careful with the quadrant: for \(\omega<\omega_0\) the displacement *lags* the drive by \(0<\phi<\pi/2\); at \(\omega=\omega_0\), \(\phi = \pi/2\); for \(\omega>\omega_0\), \(\phi>\pi/2\)).
-8. The general solution adds the homogeneous (transient) part: \(x(t) = A\cos(\omega t+\phi) + A_0 e^{-\alpha t}\cos(\omega_d t + \phi_0)\). With \(b>0\) the transient dies out, leaving the steady state.
+7. The phase: writing \(k-m\omega^2+ib\omega = |\,k-m\omega^2+ib\omega\,|\,e^{i\phi}\) gives \(\tilde A = A e^{-i\phi}\), hence \(x(t) = A\sin(\omega t-\phi)\). So \(\phi = \arg(k-m\omega^2+ib\omega)\) is the **lag** of the displacement behind the drive, and \(\tan\phi = \dfrac{b\omega}{m(\omega_0^2-\omega^2)}\) (careful with the quadrant: for \(\omega<\omega_0\) the lag is \(0<\phi<\pi/2\); at \(\omega=\omega_0\), \(\phi = \pi/2\); for \(\omega>\omega_0\), \(\pi/2<\phi<\pi\)).
+8. The general solution adds the homogeneous (transient) part: \(x(t) = A\sin(\omega t-\phi) + A_0 e^{-\alpha t}\cos(\omega_d t + \phi_0)\). With \(b>0\) the transient dies out, leaving the steady state.
 
-**Final expression.** \(A = \dfrac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}}\), \(\tan\phi = \dfrac{b\omega}{m(\omega_0^2-\omega^2)}\).
+**Final expression.** \(A = \dfrac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}}\), \(\phi = \operatorname{atan2}\!\left(b\omega,\,m(\omega_0^2-\omega^2)\right)\) (the lag), \(x_{\rm ss}(t) = A\sin(\omega t-\phi)\).
 
 **Physical interpretation.** The steady-state amplitude is set by a *dynamic* impedance: the denominator is the magnitude of the complex combination of inertia (\(m\omega^2\)), restoring force (\(k\)) and damping (\(b\omega\)). Small denominator → large amplitude → resonance.
 
@@ -962,7 +962,7 @@ Three canvas simulations, implemented with `Phys.canvasStage(canvas, opts)` and 
 |---|---|
 | **id** | `driven-resonance` |
 | **purpose** | Show the two regimes the course teaches (Lecture 7 slides 42–47): a **transient** at the natural frequency that damping removes, and a **steady state** at the driving frequency; and then sweep the driving frequency to reproduce the **resonance curve** and compare it with the analytic amplitude \(A(\omega)=F_0/\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}\). |
-| **governing equations** | \(m\ddot x + b\dot x + kx = F_0\sin(\omega t)\). Steady state: \(x_{\rm ss}(t)=A\cos(\omega t+\phi)\), \(A=\frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}}\), \(\tan\phi=\frac{b\omega}{m(\omega_0^2-\omega^2)}\). Natural frequency \(\omega_0=\sqrt{k/m}\); damped natural frequency \(\omega_d=\sqrt{\omega_0^2-b^2/(4m^2)}\); displacement-peak resonance \(\omega_r=\sqrt{\omega_0^2-b^2/(2m^2)}\), which exists only while \(b^2<2mk\); peak height \(A_{\max}=F_0/(b\omega_d)\); quality factor \(Q=m\omega_0/b\); bandwidth \(\Delta\omega=b/m\). |
+| **governing equations** | \(m\ddot x + b\dot x + kx = F_0\sin(\omega t)\). Steady state: \(x_{\rm ss}(t)=A\sin(\omega t-\phi)\), \(A=\frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}}\), \(\tan\phi=\frac{b\omega}{m(\omega_0^2-\omega^2)}\), with \(\phi\) the lag of the displacement behind the drive (\(\phi=\pi/2\) at \(\omega=\omega_0\)). Natural frequency \(\omega_0=\sqrt{k/m}\); damped natural frequency \(\omega_d=\sqrt{\omega_0^2-b^2/(4m^2)}\); displacement-peak resonance \(\omega_r=\sqrt{\omega_0^2-b^2/(2m^2)}\), which exists only while \(b^2<2mk\); peak height \(A_{\max}=F_0/(b\omega_d)\); quality factor \(Q=m\omega_0/b\); bandwidth \(\Delta\omega=b/m\). |
 | **model assumptions** | Linear spring, linear viscous drag \(F=-bv\), sinusoidal drive; the transient is the only memory of the initial conditions. The simulation must be run long enough (or started with the steady state) for the comparison to be fair. |
 | **adjustable parameters and ranges** | `m` 0.1–5.0 kg, default 0.5; `k` 1–50 N/m, default 10; `b` 0–5 kg/s, default 0.1 (b = 0 allowed but the simulator must then warn that the response grows without bound at \(\omega=\omega_0\)); `F0` 0–10 N, default 1; `ω` (driving frequency) 0.1–15 rad/s, default 4.47, with a *sweep* mode that steps \(\omega\) over the range and records the measured steady-state amplitude; `damping on/off`. |
 | **what is drawn on the canvas** | Top panel: the mass on the spring as in 8.1, plus the driving-force arrow \(F_0\sin(\omega t)\) drawn in a different colour and labelled, so the student sees the phase lag between the force and the displacement. Bottom panel (second canvas): the **amplitude-versus-frequency** curve — measured points from the sweep overlaid on the analytic curve — with the natural frequency \(\omega_0\) and the displacement-peak resonance frequency \(\omega_r = \sqrt{\omega_0^2-b^2/(2m^2)}\) marked as vertical lines (they nearly coincide for weak damping), and the half-power bandwidth \(\Delta\omega = b/m\) drawn as a horizontal bracket at \(A_{\max}/\sqrt2\), centred on \(\omega_0\) to first order (the half-power points are \(\omega_0 \pm b/(2m)\)). A third small panel shows the phase lag \(\phi(\omega)\) against the analytic \(\tan\phi\) relation. Legends on each panel; axes labelled \(x\) [m], \(t\) [s], \(A\) [m], \(\omega\) [rad/s], \(\phi\) [deg]. |

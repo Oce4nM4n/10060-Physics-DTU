@@ -68,7 +68,7 @@
    "formulas": 41,
    "exercises": 25,
    "examItems": 16,
-   "pageBytes": 299452
+   "pageBytes": 300038
   },
   "kinematics-2d": {
    "title": "Kinematics in Two Dimensions",
@@ -100,7 +100,7 @@
    "formulas": 35,
    "exercises": 22,
    "examItems": 10,
-   "pageBytes": 282016
+   "pageBytes": 282603
   },
   "uncertainties": {
    "title": "Uncertainties and Experimental Method",
@@ -147,7 +147,7 @@
    "formulas": 28,
    "exercises": 20,
    "examItems": 7,
-   "pageBytes": 286429
+   "pageBytes": 287025
   },
   "forces": {
    "title": "Forces and Newton's Laws",
@@ -185,7 +185,7 @@
    "formulas": 35,
    "exercises": 15,
    "examItems": 24,
-   "pageBytes": 306025
+   "pageBytes": 306594
   },
   "equations-of-motion": {
    "title": "Equations of Motion and Numerical Simulation",
@@ -217,7 +217,7 @@
    "formulas": 61,
    "exercises": 21,
    "examItems": 0,
-   "pageBytes": 360651
+   "pageBytes": 361266
   },
   "work-and-energy": {
    "title": "Work, Energy and Power",
@@ -250,7 +250,7 @@
    "formulas": 25,
    "exercises": 32,
    "examItems": 2,
-   "pageBytes": 275936
+   "pageBytes": 276521
   },
   "potential-energy": {
    "title": "Potential Energy and Conservative Forces",
@@ -278,7 +278,7 @@
    "formulas": 35,
    "exercises": 25,
    "examItems": 1,
-   "pageBytes": 289144
+   "pageBytes": 289749
   },
   "energy-conservation": {
    "title": "Energy Conservation",
@@ -306,7 +306,7 @@
    "formulas": 36,
    "exercises": 24,
    "examItems": 2,
-   "pageBytes": 317447
+   "pageBytes": 318037
   },
   "collisions": {
    "title": "Collisions and Momentum",
@@ -335,7 +335,7 @@
    "formulas": 24,
    "exercises": 21,
    "examItems": 10,
-   "pageBytes": 297591
+   "pageBytes": 298167
   },
   "rotation": {
    "title": "Rotation, Torque and Angular Momentum",
@@ -371,7 +371,7 @@
    "formulas": 43,
    "exercises": 13,
    "examItems": 17,
-   "pageBytes": 295465
+   "pageBytes": 296051
   },
   "harmonic-motion": {
    "title": "Harmonic Motion and Oscillations",
@@ -400,7 +400,7 @@
    "formulas": 22,
    "exercises": 21,
    "examItems": 2,
-   "pageBytes": 285899
+   "pageBytes": 286494
   },
   "gravitation": {
    "title": "Gravitation",
@@ -430,7 +430,7 @@
    "formulas": 60,
    "exercises": 22,
    "examItems": 3,
-   "pageBytes": 334187
+   "pageBytes": 334753
   },
   "thermodynamics": {
    "title": "Thermodynamics",
@@ -474,7 +474,7 @@
    "formulas": 64,
    "exercises": 51,
    "examItems": 29,
-   "pageBytes": 356902
+   "pageBytes": 357477
   },
   "heat-pumps": {
    "title": "Heat Pumps and Refrigerators",
@@ -503,7 +503,7 @@
    "formulas": 29,
    "exercises": 25,
    "examItems": 5,
-   "pageBytes": 269245
+   "pageBytes": 269826
   },
   "sustainability-flywheels": {
    "title": "Sustainability and Flywheel Energy Storage",
@@ -535,7 +535,7 @@
    "formulas": 21,
    "exercises": 8,
    "examItems": 0,
-   "pageBytes": 233101
+   "pageBytes": 233724
   },
   "electric-charges-fields": {
    "title": "Electric Charges and Fields",
@@ -567,7 +567,7 @@
    "formulas": 32,
    "exercises": 31,
    "examItems": 4,
-   "pageBytes": 306095
+   "pageBytes": 306701
   },
   "electric-potential-currents": {
    "title": "Electric Potential and Currents",
@@ -597,7 +597,7 @@
    "formulas": 35,
    "exercises": 21,
    "examItems": 2,
-   "pageBytes": 277979
+   "pageBytes": 278597
   },
   "magnetic-fields-forces": {
    "title": "Magnetic Fields and Forces",
@@ -628,7 +628,7 @@
    "formulas": 31,
    "exercises": 42,
    "examItems": 8,
-   "pageBytes": 281930
+   "pageBytes": 282533
   },
   "sources-magnetic-field": {
    "title": "Sources of Magnetic Fields",
@@ -657,7 +657,7 @@
    "formulas": 56,
    "exercises": 35,
    "examItems": 2,
-   "pageBytes": 326990
+   "pageBytes": 327593
   },
   "electromagnetic-induction": {
    "title": "Electromagnetic Induction",
@@ -684,7 +684,7 @@
    "formulas": 47,
    "exercises": 19,
    "examItems": 3,
-   "pageBytes": 263227
+   "pageBytes": 263835
   },
   "generators-motors": {
    "title": "Generators and Electric Motors",
@@ -709,7 +709,7 @@
    "formulas": 46,
    "exercises": 32,
    "examItems": 0,
-   "pageBytes": 294602
+   "pageBytes": 295199
   }
  },
  "concepts": {

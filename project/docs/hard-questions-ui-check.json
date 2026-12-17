@@ -2,14 +2,14 @@
  "tool": "project/tools/check_hard_questions_ui.py",
  "method": "the hard-question page is opened in headless Chromium and every control is exercised; the DOM is read back after each step and compared with what the status line claims",
  "run": {
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "driver": "headless Chromium driven by project/tools/check_hard_questions_ui.py"
  },
  "steps": [
   {
    "step": "initial: every question visible",
    "ok": true,
-   "detail": "92 of 92 cards visible"
+   "detail": "95 of 95 cards visible"
   },
   {
    "step": "initial: every topic section visible",
@@ -19,22 +19,22 @@
   {
    "step": "initial: status agrees with the DOM",
    "ok": true,
-   "detail": "status says 'Showing 92 of 92 hard questions across 21 topics.'"
+   "detail": "status says 'Showing 95 of 95 hard questions across 21 topics.'"
   },
   {
    "step": "initial: every solution closed",
    "ok": true,
-   "detail": "0 of 92 solutions open"
+   "detail": "0 of 95 solutions open"
   },
   {
    "step": "search 'friction': narrows the set",
    "ok": true,
-   "detail": "31 of 92 cards visible"
+   "detail": "34 of 95 cards visible"
   },
   {
    "step": "search 'friction': status agrees with the DOM",
    "ok": true,
-   "detail": "status says 'Showing 31 of 92 hard questions across 11 topics.'"
+   "detail": "status says 'Showing 34 of 95 hard questions across 11 topics.'"
   },
   {
    "step": "search 'friction': the hidden sections go with it",
@@ -59,7 +59,7 @@
   {
    "step": "topic filter: the status agrees with the DOM",
    "ok": true,
-   "detail": "status says 'Showing 5 of 92 hard questions across 1 topic.'"
+   "detail": "status says 'Showing 5 of 95 hard questions across 1 topic.'"
   },
   {
    "step": "search by topic name: finds that topic",
@@ -69,7 +69,7 @@
   {
    "step": "show every solution: every solution opens",
    "ok": true,
-   "detail": "92 of 92 solutions open"
+   "detail": "95 of 95 solutions open"
   },
   {
    "step": "show every solution: unchecking closes them again",
@@ -79,7 +79,7 @@
   {
    "step": "reset: every question is visible again",
    "ok": true,
-   "detail": "92 of 92 cards visible"
+   "detail": "95 of 95 cards visible"
   },
   {
    "step": "reset: every solution is closed again",

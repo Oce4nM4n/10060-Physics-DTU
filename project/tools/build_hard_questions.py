@@ -69,6 +69,18 @@ SLUGS = [
     "uncertainties",
 ]
 
+# A control character in a decoded string is never intentional: JSON turns
+# "\\t", "\\b", "\\f", "\\r" and "\\u00xx" into control characters, so a
+# LaTeX command written with a single backslash ("\\times", "\\theta",
+# "\\text", "\\tan") is silently destroyed before the page is built.  The
+# page must never show that damage.
+_CTRL = re.compile(r"[\x00-\x09\x0b-\x1f\x7f]")
+
+# In the JSON *source* a literal backslash must be doubled.  These are the
+# escapes JSON itself defines; anything else after a single backslash is a
+# malformed escape (and a strict JSON parser would reject the file).
+_VALID_JSON_ESCAPES = re.compile(r'["\\/bfnrt]|u[0-9a-fA-F]{4}')
+
 REQUIRED = ("id", "title", "difficulty", "concepts", "examLink", "problem",
             "solution", "answer", "commonTrap")
 
@@ -156,14 +168,25 @@ def _inline(text: str, depth: int = 0) -> str:
 
 
 def _md_inline(text: str) -> str:
-    """Inline Markdown including math (the public entry point)."""
+    """Inline Markdown including math (the public entry point).
+
+    Math is lifted out into placeholders first, so that emphasis markers
+    (``**bold**`` / ``*italic*``) may safely *span* an inline formula: the
+    emphasis regexes then see one contiguous string and the formula is put
+    back inside the <strong>/<em> element it belongs to.  Splitting on math
+    first (the old behaviour) left the markers of an emphasised span that
+    contained a formula stranded in the HTML as literal asterisks.
+    """
+    math_tokens: list[str] = []
     parts = []
     for kind, seg in _scan_math(text):
         if kind == "math":
-            parts.append(html.escape(seg, quote=False))
+            math_tokens.append(html.escape(seg, quote=False))
+            parts.append("\x01%d\x01" % (len(math_tokens) - 1))
         else:
-            parts.append(_inline(seg))
-    return "".join(parts)
+            parts.append(seg)
+    out = _inline("".join(parts))
+    return re.sub("\x01(\\d+)\x01", lambda m: math_tokens[int(m.group(1))], out)
 
 
 _UL = re.compile(r"^\s*[-*+]\s+(.*)$")
@@ -329,6 +352,33 @@ def md_to_text(md: str) -> str:
 # Data
 # --------------------------------------------------------------------------
 
+def _lone_backslash(raw: str) -> tuple[int, str] | None:
+    """The first lone backslash in a JSON source, if there is one.
+
+    A literal backslash inside a JSON string has to be written ``\\``.  A
+    single backslash that is not one of JSON's own escapes is a malformed
+    escape; a single backslash that *is* one of them (``\\t``, ``\\b``,
+    ``\\f``, ``\\r``, ``\\u00xx``) is even worse, because it decodes to a
+    control character that silently destroys the LaTeX command it belonged to.
+    """
+    for i, ch in enumerate(raw):
+        if ch != "\\":
+            continue
+        if i and raw[i - 1] == "\\":
+            continue
+        if _VALID_JSON_ESCAPES.match(raw, i + 1):
+            # A valid JSON escape.  It is still worth reporting when it is one
+            # of the ones that produces a control character, because that is
+            # how a LaTeX command gets destroyed.
+            if raw[i + 1] in "bfrt":
+                return i, raw[max(0, i - 30):i + 30]
+            if raw[i + 1] == "u" and int(raw[i + 2:i + 6], 16) < 0x20:
+                return i, raw[max(0, i - 30):i + 30]
+            continue
+        return i, raw[max(0, i - 30):i + 30]
+    return None
+
+
 def load_topics() -> tuple[dict, list[str], list[str]]:
     """Load and validate every question file.
 
@@ -345,8 +395,17 @@ def load_topics() -> tuple[dict, list[str], list[str]]:
 
     for path in sorted(SRC_DIR.glob("*.json")):
         slug = path.stem
+        raw = path.read_text(encoding="utf-8")
+        lone = _lone_backslash(raw)
+        if lone:
+            problems.append("%s: a LaTeX command is written with a single "
+                            "backslash at byte %d (near %r); in JSON a literal "
+                            "backslash must be doubled, otherwise json.loads "
+                            "turns it into a control character"
+                            % (path.name, lone[0], lone[1]))
+            continue
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(raw)
         except Exception as exc:  # pragma: no cover - defensive
             problems.append("%s: unreadable JSON (%s)" % (path.name, exc))
             continue
@@ -387,6 +446,16 @@ def load_topics() -> tuple[dict, list[str], list[str]]:
             if not str(q.get("solution") or "").strip():
                 problems.append("%s: question %d has an empty solution"
                                 % (path.name, k))
+            for field, value in q.items():
+                if not isinstance(value, str):
+                    continue
+                bad = _CTRL.search(value)
+                if bad:
+                    problems.append("%s: %s %s contains the control character "
+                                    "%r at offset %d - a JSON escape has turned "
+                                    "a LaTeX command into a control character"
+                                    % (path.name, q.get("id"), field,
+                                       bad.group(0), bad.start()))
             for field in ("problem", "solution", "answer", "commonTrap"):
                 for ctx in unmatched_math(str(q.get(field) or "")):
                     warnings.append("%s: %s %s has an unmatched '$' near ...%s..."

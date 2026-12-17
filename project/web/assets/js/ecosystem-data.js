@@ -1001,6 +1001,6 @@ window.ECOSYSTEM = {
     "calculators": 105,
     "simulations": 63,
     "formulas": 665,
-    "hardQuestions": 92
+    "hardQuestions": 95
   }
 };

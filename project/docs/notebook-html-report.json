@@ -9,10 +9,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 2,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 9.3,
+      "seconds": 9.4,
       "errors": []
     },
     {
@@ -24,7 +25,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.2,
@@ -39,7 +41,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.0,
@@ -54,7 +57,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.2,
@@ -69,10 +73,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 1
+        "externalAssetsRemoved": 1,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 2.3,
+      "seconds": 2.2,
       "errors": []
     },
     {
@@ -84,7 +89,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 1
       },
       "status": "PASS",
       "seconds": 2.1,
@@ -99,7 +105,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 2
       },
       "status": "PASS",
       "seconds": 2.1,
@@ -114,7 +121,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 2
       },
       "status": "PASS",
       "seconds": 2.1,
@@ -129,7 +137,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.1,
@@ -144,7 +153,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.0,
@@ -159,7 +169,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 6
       },
       "status": "PASS",
       "seconds": 2.1,
@@ -174,7 +185,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.0,
@@ -189,7 +201,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.3,
@@ -204,7 +217,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.1,
@@ -219,7 +233,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.2,
@@ -234,7 +249,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.0,
@@ -249,7 +265,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.0,
@@ -264,7 +281,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.0,
@@ -279,7 +297,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.5,
@@ -294,7 +313,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 0,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 2.3,
@@ -309,7 +329,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 1,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 6.8,
@@ -324,7 +345,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 3,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 7.9,
@@ -339,7 +361,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 2,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 8.4,
@@ -354,10 +377,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 1,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 7.7,
+      "seconds": 7.6,
       "errors": []
     },
     {
@@ -369,7 +393,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 2,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 7.0,
@@ -384,10 +409,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 2,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 11.6,
+      "seconds": 11.5,
       "errors": []
     },
     {
@@ -399,10 +425,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 2,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 16.6,
+      "seconds": 16.4,
       "errors": []
     },
     {
@@ -414,10 +441,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 1,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 9.8,
+      "seconds": 9.7,
       "errors": []
     },
     {
@@ -429,10 +457,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 1,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 6.4,
+      "seconds": 6.2,
       "errors": []
     },
     {
@@ -444,10 +473,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 2,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 9.0,
+      "seconds": 8.9,
       "errors": []
     },
     {
@@ -459,7 +489,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 2,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 7.4,
@@ -474,10 +505,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 11,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 64.1,
+      "seconds": 64.8,
       "errors": []
     },
     {
@@ -489,7 +521,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 5,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 7.4,
@@ -504,10 +537,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 4,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 7.8,
+      "seconds": 7.9,
       "errors": []
     },
     {
@@ -519,10 +553,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 3,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 6.4,
+      "seconds": 6.5,
       "errors": []
     },
     {
@@ -534,10 +569,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 21,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 13.2,
+      "seconds": 13.0,
       "errors": []
     },
     {
@@ -549,10 +585,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 12,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 38.5,
+      "seconds": 38.3,
       "errors": []
     },
     {
@@ -564,10 +601,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 7,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 6.8,
+      "seconds": 6.6,
       "errors": []
     },
     {
@@ -579,7 +617,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 6,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 7.4,
@@ -594,7 +633,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 7,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 6.1,
@@ -609,10 +649,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 1,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 7.8,
+      "seconds": 7.7,
       "errors": []
     },
     {
@@ -624,7 +665,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 3,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 7.5,
@@ -639,10 +681,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 2,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 10.7,
+      "seconds": 10.6,
       "errors": []
     },
     {
@@ -654,10 +697,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 10,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 7.6,
+      "seconds": 7.5,
       "errors": []
     },
     {
@@ -669,10 +713,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 5,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 7.8,
+      "seconds": 7.7,
       "errors": []
     },
     {
@@ -684,10 +729,11 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 4,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
-      "seconds": 7.3,
+      "seconds": 7.4,
       "errors": []
     },
     {
@@ -699,7 +745,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 1,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 9.2,
@@ -714,7 +761,8 @@
         "katex": 1,
         "requireRemoved": 1,
         "linksFixed": 5,
-        "externalAssetsRemoved": 0
+        "externalAssetsRemoved": 0,
+        "duplicateIdsFixed": 0
       },
       "status": "PASS",
       "seconds": 9.5,

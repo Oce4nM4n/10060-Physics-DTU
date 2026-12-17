@@ -1,0 +1,33 @@
+# Hard questions — repair brief: magnetic-fields-forces
+
+*Critic verdict:* PASS_WITH_MINOR &nbsp;&nbsp; *questions checked:* 4 &nbsp;&nbsp; *hardest question:* An electron held in orbit by a nucleus and a magnet together
+
+Every finding below survived an adversarial verification pass: a second agent tried to refute it and could not. Each entry states where the defect is, what is wrong, and the concrete repair.
+
+A finding here may ALREADY have been applied by an earlier repair wave.  Open the question and check that the defect is still there before you change anything; if it is gone, say so instead of repairing it again.
+
+The file under repair is `project/docs/hard-questions/magnetic-fields-forces.json`.
+
+## F1 — MINOR
+
+* **Category:** consistency
+* **Question:** `magnetic-fields-forces/HQ-2`
+* **Where:** problem: "The electron circulates counter-clockwise (viewed from the side the field points out of) at speed $v = 2.0\times 10^6\,\mathrm{m/s}$."
+
+**Problem.** The circulation sense is fixed relative to the very field direction that part (a) asks for, so the definition is self-referential. Read literally it makes the scenario impossible: for a negative charge, a counter-clockwise circulation seen from the side the field emerges always gives an INWARD magnetic force (B = +B z with the electron moving counter-clockwise as seen from +z gives F = q v x B = -evB x-hat, inward; and if B points into the page the 'side the field points out of' is the -z side, where counter-clockwise means the electron moves in -y at the rightmost point, and F = q v x B is again inward - both cases verified numerically). Part (a) needs the magnetic force OUTWARD, because keQ/R^2 = 8.64e-17 N exceeds mv^2/R = 7.29e-17 N, so the literal reading admits no solution at all. The solution instead silently assumes a fixed +z view ("At the rightmost point of the orbit the velocity points upward"), which is the intended reading (and the same sense as the Dec 2024 Q21 figure), but the problem never says so.
+
+**Fix.** Restate the sense relative to the axes in the HQ-2 `problem` field: replace "The electron circulates counter-clockwise (viewed from the side the field points out of)" with "The electron circulates counter-clockwise in the xy-plane as seen from +z (x to the right, y up), so its velocity at the rightmost point of the orbit points in +y", and in the `solution` part (a) keep "At the rightmost point of the orbit the velocity points upward" as the explicit statement of that convention. Then state in (c) that the sense is the one fixed in (a).
+
+*Verified by:* REAL. The quote appears in the HQ-2 `problem` (line 32): 'The electron circulates counter-clockwise (viewed from the side the field points out of) at speed $v = 2.0\\times 10^6\\,\\mathrm{m/s}$.' The physics is as the reviewer states. 'Counter-clockwise seen from the side the field emerges' forces the angular velocity vector parallel to B; then F_B = q(v x B) = q(omega x r) x B is along +r-hat for q>0 and therefore always INWARD for the electron. I verified this numerically for all three configurations (B=+z with CCW seen from +z; B=-z with CCW seen from +z; B=-z with CCW seen from -z): in each case the dot product of F with the inward direction is positive. Since Fe=8.638e-17 N > mv^2/R=7.288e-17 N, the magnetic force must be OUTWARD, so the literal reading admits no B whatsoever - the scenario is impossible as written. The solution instead silently uses a fixed page view ('At the rightmost point of the orbit the velocity points upward', i.e. CCW with x right/y up, giving B = -4.21e-5 T into the page), a convention the problem never states. The course's own house convention ties circulation to the fixed page view, not to the field direction (project/docs/topics/magnetic-fields-forces.md line 519: 'in a field into the page, a positive charge circulates anticlockwise - starting to the right, the tangent must point up'; §5.10 lines 683-684), so the parenthetical contradicts both the solution and the course's usage.
+
+## F2 — MINOR
+
+* **Category:** consistency
+* **Question:** `magnetic-fields-forces/HQ-2`
+* **Where:** solution, part (c): "Clockwise: $\frac{m}{R}v^2 - (eB)v - \frac{keQ}{R^2} = 0$, giving $v = 2.37\times 10^6\,\mathrm{m/s}$ (the other root is negative and unphysical)."
+
+**Problem.** The problem statement explicitly asks "Show both algebraic roots of each quadratic and say which ones are physical", and CONVENTIONS.md §9.7 / brief §2 rule 4 require every root to be shown and then classified. The counter-clockwise quadratic is given both roots, but the clockwise quadratic is given only one: the second root is merely asserted to be "negative and unphysical" without its value. The missing root is $v = -2.00\times 10^6\,\mathrm{m/s}$ (verified: with $B = 4.2144\times 10^{-5}$ T the clockwise roots are $+2.3706\times 10^6$ and $-2.0000\times 10^6$ m/s), and it is the algebraic shadow of the counter-clockwise solution, so the "unphysical" remark is asserted rather than demonstrated.
+
+**Fix.** Replace the clockwise sentence in the `solution` field of HQ-2 with: "Clockwise: $\frac{m}{R}v^2 - (eB)v - \frac{keQ}{R^2} = 0$, whose roots are $v = 2.37\times 10^6\,\mathrm{m/s}$ and $v = -2.00\times 10^6\,\mathrm{m/s}$; the negative root is not a speed - it is the algebraic shadow of the counter-clockwise solution." Optionally add the same second root to the `answer` field (currently it mentions only $-2.37\times 10^6$).
+
+*Verified by:* REAL. The quoted sentence appears verbatim in the HQ-2 `solution` (magnetic-fields-forces.json line 33): 'Clockwise: $\\frac{m}{R}v^2 - (eB)v - \\frac{keQ}{R^2} = 0$, giving $v = 2.37\\times 10^6\\,\\mathrm{m/s}$ (the other root is negative and unphysical).' The rule is explicit, not taste: CONVENTIONS.md line 650 (§9 item 7) 'Multiple roots: show all algebraic roots, then say which is physical', HARD-QUESTIONS-BRIEF.md §2 rule 4, and the question's own part (c) 'Show both algebraic roots of each quadratic and say which ones are physical'. The counter-clockwise quadratic is given both roots; the clockwise one gives one root and asserts the other. I recomputed with the file's own numbers (e=1.602e-19, m=9.11e-31, k=8.987e9, Q=0.15e-9, R=0.05, v=2.0e6): Fe=8.638e-17 N, mv^2/R=7.288e-17 N, B=4.21443e-5 T; the clockwise quadratic (m/R)v^2-(eB)v-keQ/R^2=0 has roots +2.37056e6 and -2.0000e6 m/s (with the file's rounded B=4.21e-5: +2.3700e6 and -2.0001e6). A grep of the whole file shows '-2.00' never appears - the second root's value is nowhere, so it is asserted, not shown. The answer field compounds it by naming only '-2.37e6' as 'the negative root'.

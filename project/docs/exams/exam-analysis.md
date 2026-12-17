@@ -37,7 +37,7 @@ document.**
 | Paper fragment | `papers/201905.md` | May 2019 sitting (19 questions) |
 | Paper fragment | `papers/202005.md` | May 2020 sitting (18 questions) |
 | Paper fragment | `papers/summer2024.md` | Summer 2024 sitting (14 questions) |
-| Paper, no fragment | `project/extracted/text/10060_Physics_Polytechnical_Foundation_Spring_2026_12102026_601_PM_202506_Exam_Copy_pdf.txt` | The **course-10062** paper sat on 2 June 2025 (4 h, 25 questions) with a full key in the sibling `_202506_Answers_pdf.txt`. Not one of the nine counted sources in §4; see §2.2. Its Q2–Q13 are identical to the course-10060 paper, Q14–Q19 are thermodynamics and Q20–Q25 electromagnetism. |
+| Paper fragment (not counted) | `papers/course-10062-june2025.md` | The **course-10062** paper sat on 2 June 2025 (4 h, 25 items = 24 physics questions) with a full key in the sibling `_202506_Answers_pdf.txt`; the fragment analyses all 24, working item by item against the key. Not one of the nine counted sources in §4; see §2.2. Its Q2–Q13 are identical to the course-10060 paper, Q14–Q19 are thermodynamics and Q20–Q25 electromagnetism. |
 | Paper fragment | `papers/dec2024.md` | December 2024 sitting (26 questions) |
 | Paper fragment | `papers/dec2025.md` | December 2025 sitting (24 items) |
 | Paper fragment | `papers/examprep.md` | Lecture 13 exam-prep deck (not a paper) |
@@ -185,6 +185,18 @@ one of them, so no figure in this document changes. Its items are nevertheless r
 are cited directly, with the course number, in the topic briefs that they concern (`thermodynamics`
 §11.2 counts six of them; `generators-motors` §12 cites Q24–Q25). Any citation of "2025-06 Q16" or
 higher therefore means the **course-10062** paper.
+
+**The course-10062 paper now has a fragment.** `papers/course-10062-june2025.md` analyses all 24 of
+its physics questions item by item against the answer key: the format (4 h, 25 blocks with Q1 a
+language selector, **no negative marking**, 7 multi-answer items carrying 40 keyed letters in
+total), the topic distribution (thermodynamics 6, electric-charges-fields 3, kinematics-1d 3, then
+two each for kinematics-2d, collisions, forces and electromagnetic-induction, and one each for
+uncertainties, harmonic-motion, rotation and magnetic-fields-forces), and the six items whose
+figures the text extraction drops (Q6, Q9, Q10, Q21, Q22, Q24). Every independently derivable answer
+was reproduced from the stem text and checked against the key; the fragment also records the two
+honest discrepancies — the key's header says "10060" although the paper is course 10062, and Q20's
+surface charge density is printed with the wrong unit prefix (mC where nC is meant) — and states
+plainly that Q15's printed values are self-consistent. The fragment is **not** counted in §4.
 
 Notes on the two rows that changed most:
 

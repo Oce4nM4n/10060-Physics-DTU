@@ -27,7 +27,7 @@
     {
       "name": "count_interactives",
       "ok": true,
-      "seconds": 3.7,
+      "seconds": 3.6,
       "tail": [
         "report -> project/docs/interactive-counts.json"
       ]
@@ -57,11 +57,51 @@
       ]
     },
     {
+      "name": "build_hard_questions",
+      "ok": true,
+      "seconds": 0.3,
+      "tail": [
+        "wrote  project/docs/hard-questions/README.md (518507 chars)"
+      ]
+    },
+    {
       "name": "apply_exam_badges",
       "ok": true,
       "seconds": 0.1,
       "tail": [
         "20 badge(s) in 0 page(s) rewritten"
+      ]
+    },
+    {
+      "name": "check_prerequisites",
+      "ok": true,
+      "seconds": 0.0,
+      "tail": [
+        "report -> project/docs/prerequisite-check-report.json"
+      ]
+    },
+    {
+      "name": "build_source_manifest",
+      "ok": true,
+      "seconds": 0.0,
+      "tail": [
+        "413 files | extracted 410 | partial 3 | failed 0 | pptx 3"
+      ]
+    },
+    {
+      "name": "check_exam_crosscheck",
+      "ok": true,
+      "seconds": 0.0,
+      "tail": [
+        "report -> project/docs/verify/exam-crosscheck.json"
+      ]
+    },
+    {
+      "name": "build_tools_page",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "functions: 81 | constants: 12 | cross-check: 28/28"
       ]
     },
     {
@@ -73,9 +113,17 @@
       ]
     },
     {
+      "name": "build_knowledge_graph",
+      "ok": true,
+      "seconds": 0.4,
+      "tail": [
+        "  -> project/web/knowledge-graph.html"
+      ]
+    },
+    {
       "name": "check_links",
       "ok": true,
-      "seconds": 2.0,
+      "seconds": 5.4,
       "tail": [
         "report -> project/docs/link-check-report.json"
       ]
@@ -83,7 +131,7 @@
     {
       "name": "check_script_errors",
       "ok": true,
-      "seconds": 9.1,
+      "seconds": 9.4,
       "tail": [
         "report -> project/docs/script-error-report.json"
       ]
@@ -91,7 +139,7 @@
     {
       "name": "check_calculator_defaults",
       "ok": true,
-      "seconds": 3.7,
+      "seconds": 3.6,
       "tail": [
         "report -> project/docs/calculator-defaults-report.json"
       ]
@@ -121,9 +169,57 @@
       ]
     },
     {
+      "name": "check_topic_structure",
+      "ok": true,
+      "seconds": 2.4,
+      "tail": [
+        "report -> project/docs/topic-structure-report.json"
+      ]
+    },
+    {
+      "name": "check_status_labels",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "427 equation cards, 0 without a status label"
+      ]
+    },
+    {
+      "name": "check_math_render",
+      "ok": true,
+      "seconds": 5.5,
+      "tail": [
+        "render failures     : 0"
+      ]
+    },
+    {
+      "name": "check_exam_links",
+      "ok": true,
+      "seconds": 0.1,
+      "tail": [
+        "    note: the cited item is filed under forces; the link marks it as a related item"
+      ]
+    },
+    {
+      "name": "check_pages_browser",
+      "ok": true,
+      "seconds": 60.4,
+      "tail": [
+        "report -> project/docs/page-browser-check.json"
+      ]
+    },
+    {
+      "name": "check_hard_questions_ui",
+      "ok": true,
+      "seconds": 8.1,
+      "tail": [
+        "report -> project/docs/hard-questions-ui-check.json"
+      ]
+    },
+    {
       "name": "run_notebooks",
       "ok": true,
-      "seconds": 264.9,
+      "seconds": 257.9,
       "tail": [
         "report -> project/docs/notebook-test-report.json"
       ]
@@ -131,7 +227,7 @@
     {
       "name": "build_notebook_html",
       "ok": true,
-      "seconds": 396.3,
+      "seconds": 373.3,
       "tail": [
         "report -> project/docs/notebook-html-report.json"
       ]
@@ -139,7 +235,7 @@
     {
       "name": "check_links (after render)",
       "ok": true,
-      "seconds": 2.1,
+      "seconds": 5.5,
       "tail": [
         "report -> project/docs/link-check-report.json"
       ]

@@ -830,13 +830,14 @@ m\ddot x + b\dot x + kx = A\sin\omega t .
    \]
 4. Writing the right-hand side in the same rotated frame, \(\sin\omega t = \sin(\omega t-\delta)\cos\delta + \cos(\omega t-\delta)\sin\delta\), and equating coefficients gives
    \[
-   \hat A\cos\delta = \frac{A/m}{\omega_0^2-\omega^2},\qquad
-   \hat A\sin\delta = \frac{A/m}{2\gamma\omega} .
+   \frac{A}{m}\cos\delta = \hat A(\omega_0^2-\omega^2),\qquad
+   \frac{A}{m}\sin\delta = \hat A\,2\gamma\omega .
    \]
 5. Square and add:
    \[
-   \hat A^2 = \left(\frac{A/m}{\omega_0^2-\omega^2}\right)^2 + \left(\frac{A/m}{2\gamma\omega}\right)^2
-   = \frac{(A/m)^2}{(\omega_0^2-\omega^2)^2 + (2\gamma\omega)^2} .
+   \hat A^2\left[(\omega_0^2-\omega^2)^2 + (2\gamma\omega)^2\right] = (A/m)^2
+   \quad\Longrightarrow\quad
+   \hat A^2 = \frac{(A/m)^2}{(\omega_0^2-\omega^2)^2 + (2\gamma\omega)^2} .
    \]
    Since \(2\gamma = b/m\):
    \[

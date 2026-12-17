@@ -9,11 +9,11 @@
       "perTopic": {
         "rotation": 4,
         "thermodynamics": 3,
-        "forces": 2,
-        "collisions": 2,
         "kinematics-1d": 2,
-        "gravitation": 1,
-        "harmonic-motion": 1
+        "collisions": 2,
+        "forces": 2,
+        "harmonic-motion": 1,
+        "gravitation": 1
       },
       "questions": [
         {
@@ -87,11 +87,11 @@
       "perTopic": {
         "rotation": 3,
         "thermodynamics": 3,
-        "forces": 2,
-        "collisions": 2,
         "kinematics-1d": 2,
-        "heat-pumps": 1,
+        "collisions": 2,
+        "forces": 2,
         "kinematics-2d": 1,
+        "heat-pumps": 1,
         "other": 1
       },
       "questions": [
@@ -169,9 +169,9 @@
         "collisions": 3,
         "rotation": 2,
         "forces": 2,
+        "energy-conservation": 1,
         "work-and-energy": 1,
         "kinematics-2d": 1,
-        "energy-conservation": 1,
         "other": 1
       },
       "questions": [
@@ -264,8 +264,8 @@
         "kinematics-2d": 5,
         "thermodynamics": 4,
         "rotation": 1,
-        "collisions": 1,
-        "kinematics-1d": 1
+        "kinematics-1d": 1,
+        "collisions": 1
       },
       "questions": [
         {
@@ -424,12 +424,12 @@
       "perTopic": {
         "kinematics-1d": 3,
         "rotation": 2,
-        "forces": 2,
         "harmonic-motion": 2,
         "collisions": 2,
+        "forces": 2,
+        "uncertainties": 1,
         "work-and-energy": 1,
         "kinematics-2d": 1,
-        "uncertainties": 1,
         "other": 1
       },
       "questions": []
@@ -444,17 +444,17 @@
         "thermodynamics": 6,
         "magnetic-fields-forces": 4,
         "forces": 3,
-        "heat-pumps": 2,
         "uncertainties": 2,
+        "heat-pumps": 2,
         "rotation": 1,
-        "electromagnetic-induction": 1,
-        "gravitation": 1,
-        "harmonic-motion": 1,
-        "electric-potential-currents": 1,
-        "collisions": 1,
-        "electric-charges-fields": 1,
+        "sources-magnetic-field": 1,
         "kinematics-1d": 1,
-        "sources-magnetic-field": 1
+        "electric-charges-fields": 1,
+        "harmonic-motion": 1,
+        "collisions": 1,
+        "electric-potential-currents": 1,
+        "gravitation": 1,
+        "electromagnetic-induction": 1
       },
       "questions": [
         {
@@ -571,18 +571,18 @@
       "countedTotal": 24,
       "perTopic": {
         "thermodynamics": 4,
-        "electromagnetic-induction": 2,
-        "forces": 2,
-        "heat-pumps": 2,
-        "electric-charges-fields": 2,
-        "magnetic-fields-forces": 2,
         "kinematics-1d": 2,
+        "electric-charges-fields": 2,
         "uncertainties": 2,
+        "forces": 2,
+        "electromagnetic-induction": 2,
+        "magnetic-fields-forces": 2,
+        "heat-pumps": 2,
         "rotation": 1,
+        "sources-magnetic-field": 1,
         "work-and-energy": 1,
         "kinematics-2d": 1,
         "electric-potential-currents": 1,
-        "sources-magnetic-field": 1,
         "other": 1
       },
       "questions": [
@@ -694,14 +694,14 @@
         "thermodynamics": 5,
         "forces": 3,
         "rotation": 2,
-        "magnetic-fields-forces": 2,
         "kinematics-1d": 2,
-        "gravitation": 1,
-        "kinematics-2d": 1,
+        "magnetic-fields-forces": 2,
         "electric-charges-fields": 1,
-        "energy-conservation": 1,
         "uncertainties": 1,
-        "potential-energy": 1
+        "energy-conservation": 1,
+        "potential-energy": 1,
+        "kinematics-2d": 1,
+        "gravitation": 1
       },
       "questions": [
         {
