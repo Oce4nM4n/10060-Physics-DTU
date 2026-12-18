@@ -89,6 +89,16 @@ These are hard requirements, not style preferences.
    extraction — reconstruct the intended meaning from context and flag anything you are
    not certain about. A clean, correct reconstruction is the goal; honesty about
    residual uncertainty is required.
+8. **Correct errors in the source material.** The formula booklets and the course notes
+   are student-compiled and do contain genuine mistakes — a mislabelled formula, a
+   wrong constant, a missing condition. (Example: Formula Booklet 6 labels the
+   instantaneous *acceleration* formula "instant velocity".) When you find one:
+   - **give the correct version** in your explanation, with the physics right;
+   - **say plainly that the source says otherwise** and what the correction is;
+   - **flag it under Uncertainties** so the student knows the source is wrong, not
+     that they misread it.
+   Never silently repeat an error you have spotted, and never let it pass as your own
+   statement of the physics.
 
 ## 4. Copyright
 
