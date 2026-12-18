@@ -34,38 +34,38 @@ that material with the conventions it fixed in its first explanation.
 
 | # | Chapter | Thread | Status |
 |---|---|---|---|
-| 1 | Temperature and Heat | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A8825d4b4-0495-4832-a561-d1453496304b) | running |
-| 2 | The Kinetic Theory of Gases | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Aef1e3e0f-2613-4696-9cd5-817b9152bb12) | running |
-| 3 | The First Law of Thermodynamics | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A753f8cc4-c9dc-4eca-9285-6b0be429b3c3) | running |
-| 4 | The Second Law of Thermodynamics | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A4bc5c192-a996-4aaa-8780-1cc0c2119cf6) | running |
-| 5 | Electric Charges and Fields | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Ab73f67fd-00ea-498f-a5da-c2ece2e8baa5) | running |
-| 6 | Gauss's Law | - | not started |
-| 7 | Electric Potential | - | not started |
-| 8 | Capacitance | - | not started |
-| 9 | Current and Resistance | - | not started |
-| 10 | Direct-Current Circuits | - | not started |
-| 11 | Magnetic Forces and Fields | - | not started |
-| 12 | Sources of Magnetic Fields | - | not started |
-| 13 | Electromagnetic Induction | - | not started |
-| 14 | Inductance | - | not started |
-| 15 | Alternating-Current Circuits | - | not started |
-| 16 | Electromagnetic Waves | - | not started |
+| 1 | Temperature and Heat | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A8825d4b4-0495-4832-a561-d1453496304b) | completed |
+| 2 | The Kinetic Theory of Gases | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Aef1e3e0f-2613-4696-9cd5-817b9152bb12) | completed |
+| 3 | The First Law of Thermodynamics | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A753f8cc4-c9dc-4eca-9285-6b0be429b3c3) | completed |
+| 4 | The Second Law of Thermodynamics | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A4bc5c192-a996-4aaa-8780-1cc0c2119cf6) | completed |
+| 5 | Electric Charges and Fields | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Ab73f67fd-00ea-498f-a5da-c2ece2e8baa5) | completed |
+| 6 | Gauss's Law | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A70e37192-9175-4332-be14-887561cfcb8f) | completed |
+| 7 | Electric Potential | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Aa6dcfb3d-d090-4bec-a4d3-81eb2cd0340c) | completed |
+| 8 | Capacitance | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Ab46c90e7-fb1e-4f18-aacb-401935baeb94) | running |
+| 9 | Current and Resistance | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A5531d135-6017-4332-af4b-c1107319cb0d) | completed |
+| 10 | Direct-Current Circuits | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A783fff61-2bd4-4792-b984-cb354aaf6f43) | completed |
+| 11 | Magnetic Forces and Fields | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A88b89d60-dd2b-4d73-bd62-3b06beef10c9) | completed |
+| 12 | Sources of Magnetic Fields | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Aed440d09-b805-4e9a-8654-236921141ad7) | completed |
+| 13 | Electromagnetic Induction | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A25c015f0-ccc9-412d-86f0-12b0c03702a2) | completed |
+| 14 | Inductance | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A9910355b-43a0-47fc-8088-541ece7a5ade) | completed |
+| 15 | Alternating-Current Circuits | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A7a6f4339-737f-48dd-b963-14c27fad0657) | completed |
+| 16 | Electromagnetic Waves | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A9183ed1e-dcfb-4b79-9304-1282d45e5efd) | completed |
 
 ## Fundamentals of Physics (Halliday)
 
 | # | Chapter | Thread | Status |
 |---|---|---|---|
-| 1 | Measurement | - | not started |
-| 2 | Motion Along a Straight Line | - | not started |
-| 3 | Vectors | - | not started |
-| 4 | Motion in Two and Three Dimensions | - | not started |
-| 5 | Force and Motion—I | - | not started |
-| 6 | Force and Motion—II | - | not started |
-| 7 | Kinetic Energy and Work | - | not started |
-| 8 | Potential Energy and Conservation of Energy | - | not started |
-| 9 | Center of Mass and Linear Momentum | - | not started |
-| 10 | Rotation | - | not started |
-| 11 | Rolling, Torque, and Angular Momentum | - | not started |
+| 1 | Measurement | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A27ee9b9c-ab3d-4ed0-a468-28e682f4c709) | completed |
+| 2 | Motion Along a Straight Line | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Ac6b88e86-8de8-4858-b33e-0e25aa9f454f) | completed |
+| 3 | Vectors | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A605c9e12-8b87-41b9-bcaf-f24cb1ff1473) | completed |
+| 4 | Motion in Two and Three Dimensions | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Ae37d0590-6aea-46a0-bc91-5c302dd4d4e0) | completed |
+| 5 | Force and Motion—I | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A0f2f9046-c5aa-40f2-98b2-e4b358dec219) | completed |
+| 6 | Force and Motion—II | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A7c4afeea-0370-438c-8756-309578b8c743) | running |
+| 7 | Kinetic Energy and Work | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A3619e384-5fba-4f06-8897-be50f340e024) | completed |
+| 8 | Potential Energy and Conservation of Energy | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Af4e98f2e-11da-40f2-bd6b-048191f6d203) | completed |
+| 9 | Center of Mass and Linear Momentum | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A9315b083-6716-43e4-bbd9-c7cf6689c20b) | running |
+| 10 | Rotation | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A543cb8e5-41ec-4772-8dcf-2c00fea3f6b1) | running |
+| 11 | Rolling, Torque, and Angular Momentum | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Ac6e9f07d-0091-45a1-a090-3e836af7d6b3) | running |
 | 12 | Equilibrium and Elasticity | - | not started |
 | 13 | Gravitation | - | not started |
 | 14 | Fluids | - | not started |
