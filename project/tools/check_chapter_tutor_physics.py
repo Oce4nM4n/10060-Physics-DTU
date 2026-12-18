@@ -57,53 +57,108 @@ def load(name):
 
 qa = load("qa_chapter_threads")
 
-# A value of g that is neither 9.81 nor 9.82, used as an assignment - the
-# only context that puts it into a calculation.  The value must not be
-# followed by "/" or a digit: "g = 10.02/9.81" is a fraction, not an
-# assignment of g.
-OTHER_G = re.compile(
+# Every value of g that the answer puts into a calculation.  The number must
+# not be followed by "/" or a digit, so a fraction such as "g = 10.02/9.81"
+# is not read as an assignment of g; and it must not be preceded by one
+# either, so the second half of a fraction is not read as one either.
+G_ASSIGN = re.compile(
     r"(?<![\d.])(?:g\s*=\s*|g\s+is\s+|use\s+g\s*=\s*|with\s+g\s*=\s*|"
-    r"=\s*g\s*=\s*)"
-    r"(9\.7\d|9\.8[0345679]|9\.9\d|10\.0\d?|9\.6\d)(?![/\d])")
-G_BEFORE = re.compile(
-    r"(?<![\d.])(9\.7\d|9\.8[0345679]|9\.9\d|10\.0\d?|9\.6\d)(?![/\d])"
-    r"\s*=\s*g\b")
+    r"=\s*g\s*=\s*|g\s*\^?2?\s*=\s*)"
+    r"(9\.\d{1,2}|10\.\d{1,2})(?![/\d])")
+G_ASSIGN_REV = re.compile(
+    r"(?<![\d./])(9\.\d{1,2}|10\.\d{1,2})(?![/\d])\s*=\s*g\b")
 
 # A value the thread attributes to its source is a quotation, not a
 # calculation: an agent that names the textbook's own g has followed the
 # rule about correcting the source material rather than repeating it
-# silently.
-SOURCE = re.compile(r"(?i)\b(textbook|openstax|the book|book's|chapter's own"
-                    r"|table \d+-\d+)\b")
+# silently.  The attribution is looked for in the whole answer, not in a
+# window around the use: a thread normally declares the convention once, in
+# the orientation section, and then applies it throughout the chapter.
+#
+# The words have to name the source document, not the answer itself: "the
+# textbook prints g = 9.8" attributes the value, "use it throughout the
+# chapter" does not.
+SOURCE_WORDS = (
+    r"textbook|openstax|this book|the book|the text|book's|source|"
+    r"chapter's own|this chapter|the booklet|formula booklet|the notes|"
+    r"our notes|course notes|handout|halliday|resnick|krane|"
+    r"the author|the edition|the course|table \d+-\d+"
+)
+ATTRIBUTED = re.compile(
+    r"(?i)(?:" + SOURCE_WORDS + r")[^.\n]{0,220}?"
+    r"(9\.\d{1,2}|10\.\d{1,2})"
+    r"|(9\.\d{1,2}|10\.\d{1,2})[^.\n]{0,220}?"
+    r"(?:" + SOURCE_WORDS + r")")
+
+# The two values the course itself uses.
+COURSE_G = {"9.81", "9.82"}
 
 # Phrases that assert an exam statistic.  A number in a chapter explanation is
-# only a statistic if it is counted against an exam paper.
+# only a statistic if it is counted against an exam paper.  The rule in
+# chapter-tutors.md names two kinds: a claim that a question type recurs,
+# and a claim about what it is worth.
 STAT = re.compile(
-    r"(?i)(\d+\s*(?:of\s+\d+|out of\s+\d+)\s+(?:questions|problems|parts|marks)"
+    r"(?i)(\d+\s*(?:of\s+(?:the\s+)?\d+|out of\s+(?:the\s+)?\d+)\s+"
+    r"(?:questions|problems|parts|marks|points)"
     r"|\d+\s*%\s*of\s+(?:the\s+)?(?:exam|paper|questions)"
-    r"|(?:appeared|comes? up|asked)\s+\d+\s+times"
+    r"|(?:appear(?:s|ed)?|comes? up|asked)\s+(?:every\s+(?:year|time)"
+    r"|\d+\s+times)"
     r"|\d+\s+times\s+(?:in|across)\s+(?:the\s+|all\s+)?(?:exam|paper)s)")
 
 EXAM_CONTEXT = re.compile(r"(?i)\b(exam|paper|question sheet|test)\b")
 
+# The agents are careful enough to record their own compliance in the
+# uncertainties section - "I have made no claim about how often a type
+# 'appears every year'" - so a negated mention has to be read as the
+# disclaimer it is and not as the forbidden claim.  A disclaimer needs a
+# negation and a noun about claiming, quoting or stating; "this type does
+# not appear every year" is a claim of its own and is not excused.
+DISCLAIMER = re.compile(
+    r"(?i)\b(?:no|not|never)\b[^.\n]{0,160}?"
+    r"\b(?:claim\w*|assert\w*|quot\w*|attribut\w*|statistic\w*|"
+    r"frequenc\w*|point\s+value\w*|weighting|beyond\s+what)\b"
+    r"|\bdoes\s+not\s+(?:state|specify)\b")
+
+
+def is_disclaimer(text, start):
+    """True when the sentence before the match disclaims the claim."""
+    head = text[max(0, start - 600):start]
+    cut = max(head.rfind("."), head.rfind("\n"), head.rfind(";"))
+    clause = head[cut + 1:]
+    # The agents write their disclaimers with the emphasis markers inline -
+    # "does **not** specify" - and the markers would hide the negation from
+    # the pattern.
+    clause = clause.replace("*", "").replace("_", "")
+    return bool(DISCLAIMER.search(clause))
+
 
 def g_values(text):
-    """Every value of g that is put into a calculation.
-
-    A value attributed to the source is a quotation, not a calculation: an
-    agent that names the textbook's own g, or that works through a textbook
-    example with the book's g, has followed the rule about correcting the
-    source material rather than repeating it silently.  The window is wide
-    because the attribution often sits a paragraph or two away.
-    """
+    """Every value of g that the answer puts into a calculation."""
     found = set()
-    for rx in (OTHER_G, G_BEFORE):
+    for rx in (G_ASSIGN, G_ASSIGN_REV):
         for m in rx.finditer(text):
-            ctx = text[max(0, m.start() - 700):m.end() + 700]
-            if SOURCE.search(ctx):
-                continue          # a quotation of the source's own value
             found.add(m.group(1))
     return found
+
+
+def unattributed_g(text):
+    """The values of g that are neither the course's own nor the source's.
+
+    A value the thread attributes to its source is a quotation, not a
+    calculation: an agent that names the textbook's own g, or that works
+    through a textbook example with the book's g, has followed the rule
+    about correcting the source material rather than repeating it silently.
+    The rule says "If the source material you are working from specifies a
+    value, that value wins", so an attributed value is allowed - what is not
+    allowed is a third value that nobody claims.
+    """
+    bad = set()
+    for value in g_values(text):
+        if value in COURSE_G:
+            continue
+        if not ATTRIBUTED.search(text):
+            bad.add(value)
+    return bad
 
 
 def check(text):
@@ -117,14 +172,17 @@ def check(text):
         issues.append("mentions 9.81 but never 9.82")
     if has_982 and not has_981:
         issues.append("mentions 9.82 but never 9.81")
-    bad = g_values(text)
+    bad = unattributed_g(text)
     if bad:
         issues.append("uses g = " + ", ".join(sorted(bad)))
     for m in STAT.finditer(text):
         ctx = text[max(0, m.start() - 400):m.end() + 400]
-        if EXAM_CONTEXT.search(ctx):
-            issues.append("exam statistic: " + m.group(0).strip())
-            break
+        if not EXAM_CONTEXT.search(ctx):
+            continue
+        if is_disclaimer(text, m.start()):
+            continue
+        issues.append("exam statistic: " + m.group(0).strip())
+        break
     return issues
 
 

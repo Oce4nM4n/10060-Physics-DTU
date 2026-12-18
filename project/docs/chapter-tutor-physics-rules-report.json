@@ -1,0 +1,106 @@
+{
+  "cases": 20,
+  "failures": 0,
+  "results": [
+    {
+      "case": "an answer that never mentions g is clean",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "an answer that uses 9.81 must also cover 9.82",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "an answer that uses 9.82 must also cover 9.81",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "an answer that covers both course values is clean",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "an unclaimed third value of g is flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a bare 9.8 that nobody claims is flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a value the textbook prints is allowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a value 'this book' prints is allowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "an attribution far from the use is still an attribution",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a fraction is not an assignment of g",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "the reverse form '9.81 = g' is read as an assignment",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "an empty answer is reported",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "an invented exam statistic is flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a counted question count next to the word exam is flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a number near the word exam that is not a statistic is allowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "the course material saying a statistic is not specified is allowed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a disclaimer about the claim is not the claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a disclaimer that says 'not asserting' is not the claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a negative frequency claim is still a claim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "a disclaimer with inline emphasis is still a disclaimer",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
