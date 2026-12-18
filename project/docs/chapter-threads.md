@@ -76,29 +76,29 @@ that material with the conventions it fixed in its first explanation.
 | 19 | The Kinetic Theory of Gases | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A9670f96c-1a36-452e-96f1-0de440bfdd52) | completed |
 | 20 | Entropy and the Second Law of Thermodynamics | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A1db16435-12e9-4f7c-85dd-e84e8a9ebf39) | completed |
 | 21 | Coulomb’s Law | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A04fedadd-f3d8-4356-abfe-cda83e6a8cfd) | completed |
-| 22 | Electric Fields | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A493d399d-24d1-4c2c-afc9-a6c27e9ce906) | running |
+| 22 | Electric Fields | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A493d399d-24d1-4c2c-afc9-a6c27e9ce906) | completed |
 | 23 | Gauss’ Law | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A83dea694-387a-4771-bad9-424e8a6b3cbc) | completed |
 | 24 | Electric Potential | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A3d02ac31-b5ee-4988-abb8-e632136f0d74) | completed |
 | 25 | Capacitance | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Adbfd921c-e8ec-4580-bf21-ccea41225bf1) | completed |
 | 26 | Current and Resistance | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A5be3c2bc-7d63-443f-b299-c09530e0dd60) | completed |
-| 27 | Circuits | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A3ccd7cec-9332-4fd1-8ce1-d5756b13a398) | running |
-| 28 | Magnetic Fields | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A0c82d3f4-8a5d-4d0f-8dac-9d75a34c5dd5) | running |
-| 29 | Magnetic Fields Due to Currents | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A46bffc03-60c5-4b4d-89e3-b1363608f804) | running |
-| 30 | Induction and Inductance | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Aeecf5e2e-bddd-457f-a6aa-71840c72604b) | running |
-| 31 | Electromagnetic Oscillations and Alternating | - | not started |
-| 32 | Maxwell’s Equations; Magnetism of Matter | - | not started |
-| 33 | Electromagnetic Waves | - | not started |
-| 34 | Images | - | not started |
-| 35 | Interference | - | not started |
-| 36 | Diffraction | - | not started |
-| 37 | Relativity | - | not started |
-| 38 | Photons and Matter Waves | - | not started |
-| 39 | More About Matter Waves | - | not started |
-| 40 | All About Atoms | - | not started |
-| 41 | Conduction of Electricity in Solids | - | not started |
-| 42 | Nuclear Physics | - | not started |
-| 43 | Energy from the Nucleus | - | not started |
-| 44 | Quarks, Leptons, and the Big Bang | - | not started |
+| 27 | Circuits | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A3ccd7cec-9332-4fd1-8ce1-d5756b13a398) | completed |
+| 28 | Magnetic Fields | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A0c82d3f4-8a5d-4d0f-8dac-9d75a34c5dd5) | completed |
+| 29 | Magnetic Fields Due to Currents | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A46bffc03-60c5-4b4d-89e3-b1363608f804) | completed |
+| 30 | Induction and Inductance | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Aeecf5e2e-bddd-457f-a6aa-71840c72604b) | completed |
+| 31 | Electromagnetic Oscillations and Alternating | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Ab6523a43-a5db-4ae5-b344-1fcad026c9fb) | completed |
+| 32 | Maxwell’s Equations; Magnetism of Matter | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A3b4e9a1f-a941-4950-b04f-6fb061a42555) | completed |
+| 33 | Electromagnetic Waves | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A3a529f75-9789-41ee-872c-ed6c1faa5282) | completed |
+| 34 | Images | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A73c2843f-4445-4634-adb5-43ee5b1e8af1) | completed |
+| 35 | Interference | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A6a9032d6-5e10-458d-a61a-c86fc6e40620) | completed |
+| 36 | Diffraction | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A9385c338-09a5-4e1c-9210-d376529e5c02) | completed |
+| 37 | Relativity | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Acf8d3864-5218-4d7c-8d59-e007efb8bfb7) | running |
+| 38 | Photons and Matter Waves | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A2a473580-c377-4e16-afdc-87f55f63e090) | completed |
+| 39 | More About Matter Waves | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Ac3ecca94-3424-46b4-99df-9a770f3d8a72) | completed |
+| 40 | All About Atoms | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A6f56238d-f92a-4412-975d-25043fec69d1) | completed |
+| 41 | Conduction of Electricity in Solids | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A0ff96c39-82fd-4572-b510-0989ef12ce95) | running |
+| 42 | Nuclear Physics | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Abb073c5c-b3fb-4eae-8552-96c45cd5a4a3) | running |
+| 43 | Energy from the Nucleus | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3A85fd2d3c-89cc-4f4d-bc66-2142d439f3e6) | running |
+| 44 | Quarks, Leptons, and the Big Bang | [open](https://app.t3.codes/threads/3b7f68ed-5a45-41f9-8323-62e52bead69d/mcp%3Aa3cceb7b-03a1-43df-baa6-de75a2929c64) | running |
 
 ## 10060 Physics Summary
 
