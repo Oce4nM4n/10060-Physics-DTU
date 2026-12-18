@@ -67,6 +67,20 @@ REQUIRED_SECTIONS = [
     "Uncertainties",
 ]
 
+# The required answer shape also asks for 3-5 worked examples.  A chapter can
+# carry every heading and still be thin in the worked examples - FOP Chapter 22
+# (Electric Fields) shipped with two - so the repair path checks for it too.
+MIN_WORKED_EXAMPLES = 3
+
+# How the agents label a worked example: "### Worked Example 1",
+# "### Example 2", "### WE-3", "### Problem 4".  The level varies: an agent
+# that splits its answer over two messages can carry the second half of the
+# examples at level 2, and FOP Chapter 22 does.  A heading that continues an
+# earlier example ("## Example 2 (continued)") is not a new example.
+WORKED_EXAMPLE_HEADING = (
+    r"^#{2,6}\s*(?:Worked\s+)?(?:Example|Problem|Exercise|WE[-\s]?\d+)\b"
+    r"(?![^\n]*\bcontinued\b)")
+
 START_ARGS = [
     "--provider", PROVIDER,
     "--model", MODEL,
@@ -195,6 +209,78 @@ def missing_sections(text):
     return [name for name, n in section_counts(text).items() if n == 0]
 
 
+def required_sections(text):
+    """Every required-section heading in the answer, in text order.
+
+    Returns a list of (start, level, name).  The heading has to carry the
+    section name right after its number, so a stray '### 2.4 Traps to avoid'
+    is not mistaken for the 'Traps' section.
+    """
+    hits = []
+    for name in REQUIRED_SECTIONS:
+        pat = (r"^(?!#+\s*Chapter\b)(#{1,6})\s*(?:\d+[.)]\s*)?"
+               + re.escape(name) + r"\b")
+        for m in re.finditer(pat, text, re.M | re.I):
+            hits.append((m.start(), len(m.group(1)), name))
+    hits.sort()
+    return hits
+
+
+def section_body(text, title):
+    """The body of the thread's current 'N. <title>' section.
+
+    The section ends where the next required section begins - not at the next
+    heading of any kind.  An answer is often split over several assistant
+    messages, and the split can fall inside a section: FOP Chapter 22
+    continues '## Example 2 (continued)' at the top of its second message,
+    which is a level-2 heading that would otherwise look like the end of the
+    'Worked examples' section and hide examples 3, 4 and 5.
+
+    When a section appears more than once - a later message replacing an
+    earlier one - the last version wins: that is the thread's current one.
+    """
+    hits = required_sections(text)
+    idx = [i for i, h in enumerate(hits) if h[2] == title]
+    if not idx:
+        return None
+    i = idx[-1]
+    nl = text.find("\n", hits[i][0])
+    start = len(text) if nl < 0 else nl + 1
+    end = hits[i + 1][0] if i + 1 < len(hits) else len(text)
+    return text[start:end]
+
+
+def worked_example_count(text):
+    """How many worked examples the answer carries.
+
+    Only the examples inside the 'Worked examples' section count: an agent
+    that explains a concept with a worked illustration in section 2 has not
+    delivered the 3-5 worked examples the answer shape asks for.
+    """
+    body = section_body(text, "Worked examples")
+    if body is None:
+        return 0
+    return len(re.findall(WORKED_EXAMPLE_HEADING, body, re.M | re.I))
+
+
+def shape_problems(text):
+    """Everything wrong with the answer's shape.
+
+    Missing sections and too few worked examples are both defects against
+    project/docs/chapter-tutors.md, so both have to be repaired - a thread
+    that carries all seven headings can still be too thin to study from.
+    """
+    problems = []
+    for name in missing_sections(text):
+        problems.append("the section '" + name + "' is missing")
+    n = worked_example_count(text)
+    if n < MIN_WORKED_EXAMPLES:
+        problems.append(
+            "the 'Worked examples' section has only %d example(s); it needs "
+            "at least %d" % (n, MIN_WORKED_EXAMPLES))
+    return problems
+
+
 def record_from(data, spec, extra=None):
     thread = data.get("thread") if isinstance(data.get("thread"), dict) else {}
     rec = {
@@ -265,17 +351,37 @@ def retry_thread(rec, spec):
                                     "retries": (rec.get("retries") or 0) + 1})
 
 
-def repair_thread(rec, spec, missing):
-    """Ask a thread that finished early to write the sections it did not reach."""
+def repair_thread(rec, spec, problems):
+    """Ask a thread whose answer does not meet the required shape to fix it.
+
+    Each kind of problem needs its own instruction, because the agent cannot
+    fix a section that is missing and a section that is too thin in the same
+    way: a missing section is written on, while a thin section is replaced.
+    """
     tid = rec.get("threadId")
-    msg = (
-        "Your answer stopped before the explanation was complete. The following "
-        "required sections are still missing: " + ", ".join(missing) + ". "
-        "Continue from where you left off and write those sections now - do not "
-        "rewrite the sections you have already written. Follow the required "
-        "answer shape in project/docs/chapter-tutors.md, and then stop. "
-        "Do not ask any question of the student."
-    )
+    parts = [
+        "Your answer does not yet meet the required answer shape. The "
+        "following problems remain: " + "; ".join(problems) + ".",
+    ]
+    if any("is missing" in p for p in problems):
+        parts.append(
+            "To supply the missing sections, continue from where you left "
+            "off and write those sections now - do not rewrite the sections "
+            "you have already written.")
+    if any("Worked examples" in p for p in problems):
+        parts.append(
+            "To supply the missing worked examples, send one message that "
+            "replaces the thread's whole 'Worked examples' section: begin it "
+            "with the heading '## 4. Worked examples' and then give every "
+            "worked example the section needs - the ones you already wrote, "
+            "restated in full, plus the new one or ones - each with its "
+            "setup, the algebra, the answer and a sanity check. Write "
+            "nothing else in that message, and do not repeat the other "
+            "sections of the chapter.")
+    parts.append(
+        "Follow the required answer shape in project/docs/chapter-tutors.md, "
+        "and then stop. Do not ask any question of the student.")
+    msg = " ".join(parts)
     rc, out, err = t3_run(["thread", "send", tid, msg, "--wait", "--json"],
                           timeout=3600)
     data = {}
@@ -533,31 +639,38 @@ def main():
     def audit_one(item):
         title, rec = item
         try:
-            return title, rec, missing_sections(answer_text(rec["threadId"]))
+            return title, rec, shape_problems(answer_text(rec["threadId"]))
         except Exception:
             return title, rec, []
 
     def audit_complete():
-        """Find threads that finished early and still need the sections they
-        never wrote.  A run can end without an error and still stop mid-answer."""
+        """Find threads whose finished answer still falls short of the
+        required shape.  A run can end without an error and still stop
+        mid-answer, or finish with all seven headings but too little worked
+        material to study from."""
         with lock:
+            # A thread whose repair turn is still running is mid-flight: its
+            # answer is about to change, so judging it now would report the
+            # very problem the repair is fixing.
+            in_flight = set(own)
             targets = [
                 (title, rec) for title, rec in ledger["threads"].items()
                 if rec.get("threadId") and rec.get("status") == "completed"
                 and (rec.get("repairs") or 0) < MAX_REPAIRS
                 and title not in repair_queue
+                and title not in in_flight
             ]
         if not targets:
             return
         with ThreadPoolExecutor(max_workers=8) as pool:
             found = list(pool.map(audit_one, targets))
-        for title, rec, miss in found:
-            if not miss:
+        for title, rec, probs in found:
+            if not probs:
                 continue
             with lock:
-                rec["missing"] = miss
+                rec["problems"] = probs
                 repair_queue.append(title)
-            log(f"  '{title}' is missing {', '.join(miss)}; queued for repair")
+            log(f"  '{title}' needs work: {'; '.join(probs)}; queued for repair")
         with lock:
             save_ledger(ledger)
 
@@ -587,7 +700,7 @@ def main():
         title = spec["thread_title"]
         try:
             if kind == "repair":
-                rec = repair_thread(rec, spec, rec.get("missing") or ["Uncertainties"])
+                rec = repair_thread(rec, spec, rec.get("problems") or ["Uncertainties"])
             elif rec is None:
                 rec = start_thread(spec)
             else:
@@ -610,19 +723,19 @@ def main():
             # of `own` so it keeps counting against the concurrency cap.
             with lock:
                 own.discard(title)
-        # A run can finish without error and still stop early: check that the
-        # answer really carries every required section, and queue a repair if
-        # it does not.
+        # A run can finish without error and still stop early, or stop with
+        # all seven headings but too little worked material: check the answer
+        # really matches the required shape, and queue a repair if it does not.
         try:
-            miss = missing_sections(answer_text(rec["threadId"]))
+            probs = shape_problems(answer_text(rec["threadId"]))
         except Exception:
-            miss = []
-        if miss:
-            rec["missing"] = miss
+            probs = []
+        if probs:
+            rec["problems"] = probs
             with lock:
                 if (rec.get("repairs") or 0) < MAX_REPAIRS and title not in repair_queue:
                     repair_queue.append(title)
-            log(f"  '{title}' is missing {', '.join(miss)}; queued for repair")
+            log(f"  '{title}' needs work: {'; '.join(probs)}; queued for repair")
         with lock:
             ledger["threads"][spec_key(spec)] = rec
             if title not in ledger["done"]:

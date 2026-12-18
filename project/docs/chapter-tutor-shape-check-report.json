@@ -1,0 +1,136 @@
+{
+  "cases": 26,
+  "failures": 0,
+  "results": [
+    {
+      "case": "h2-then-h1 answer is complete",
+      "ok": true,
+      "detail": "expected no missing sections, got []"
+    },
+    {
+      "case": "all-h2 answer is complete",
+      "ok": true,
+      "detail": "expected no missing sections, got []"
+    },
+    {
+      "case": "truncated answer reports the three missing sections",
+      "ok": true,
+      "detail": "expected ['Traps', 'Self-check', 'Uncertainties'], got ['Traps', 'Self-check', 'Uncertainties']"
+    },
+    {
+      "case": "each section is counted once",
+      "ok": true,
+      "detail": "expected each section once, got {}"
+    },
+    {
+      "case": "the chapter title line is not a section",
+      "ok": true,
+      "detail": "the chapter title was read as a section: {}"
+    },
+    {
+      "case": "QA accepts the complete answer",
+      "ok": true,
+      "detail": "expected no issues, got []"
+    },
+    {
+      "case": "QA flags the truncated answer",
+      "ok": true,
+      "detail": "expected a missing-section issue, got ['missing section: Traps and common mistakes', 'missing section: Self-check', 'missing section: Uncertainties', 'self-check has 0 questions (need 5-8)', 'uncertainties section is empty or trivial']"
+    },
+    {
+      "case": "a complete answer has no shape problems",
+      "ok": true,
+      "detail": "expected no shape problems, got []"
+    },
+    {
+      "case": "the truncated answer reports its missing sections",
+      "ok": true,
+      "detail": "expected the missing sections in \"the section 'Traps' is missing; the section 'Self-check' is missing; the section 'Uncertainties' is missing\""
+    },
+    {
+      "case": "an answer with two worked examples is flagged",
+      "ok": true,
+      "detail": "expected a worked-example problem, got [\"the 'Worked examples' section has only 2 example(s); it needs at least 3\"]"
+    },
+    {
+      "case": "the worked examples of a complete answer are counted",
+      "ok": true,
+      "detail": "expected 3 worked examples, got 3"
+    },
+    {
+      "case": "a split answer keeps all of its worked examples",
+      "ok": true,
+      "detail": "expected 3 worked examples across the split, got 3"
+    },
+    {
+      "case": "a split answer is not flagged",
+      "ok": true,
+      "detail": "expected no shape problems, got []"
+    },
+    {
+      "case": "a replacement section wins over the one it replaces",
+      "ok": true,
+      "detail": "expected the replacement's 3 examples, got 3"
+    },
+    {
+      "case": "QA accepts the split answer",
+      "ok": true,
+      "detail": "expected no worked-example issue, got []"
+    },
+    {
+      "case": "examples at level 2 are counted",
+      "ok": true,
+      "detail": "expected 3 worked examples, got 3"
+    },
+    {
+      "case": "a continuation heading is not a new example",
+      "ok": true,
+      "detail": "expected 3 worked examples, got 3"
+    },
+    {
+      "case": "mixed heading levels are not flagged",
+      "ok": true,
+      "detail": "expected no shape problems, got []"
+    },
+    {
+      "case": "self-check layout: italic line under each question",
+      "ok": true,
+      "detail": "expected no answer issues, got []"
+    },
+    {
+      "case": "self-check layout: sub block under each question",
+      "ok": true,
+      "detail": "expected no answer issues, got []"
+    },
+    {
+      "case": "self-check layout: bold arrow under each question",
+      "ok": true,
+      "detail": "expected no answer issues, got []"
+    },
+    {
+      "case": "self-check layout: arrow on the question line",
+      "ok": true,
+      "detail": "expected no answer issues, got []"
+    },
+    {
+      "case": "self-check layout: dash and bold on the question line",
+      "ok": true,
+      "detail": "expected no answer issues, got []"
+    },
+    {
+      "case": "self-check layout: plain answer line under each question",
+      "ok": true,
+      "detail": "expected no answer issues, got []"
+    },
+    {
+      "case": "self-check layout: a separate answer key block",
+      "ok": true,
+      "detail": "expected no answer issues, got []"
+    },
+    {
+      "case": "self-check layout: a key block keyed by question label",
+      "ok": true,
+      "detail": "expected no answer issues, got []"
+    }
+  ]
+}

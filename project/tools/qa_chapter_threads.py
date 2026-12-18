@@ -45,6 +45,20 @@ SECTIONS = [
     "Uncertainties",
 ]
 
+# The section names as the agents write them in their headings.  These mark
+# where one section ends and the next begins, so they are matched strictly:
+# the name has to follow the heading number, otherwise a stray "### 2.4 Traps
+# to avoid" would cut the section it sits in short.
+BOUNDARY_SECTIONS = [
+    "What this chapter is about",
+    "Core ideas",
+    "Key formulas",
+    "Worked examples",
+    "Traps",
+    "Self-check",
+    "Uncertainties",
+]
+
 # A question start.  Three observed habits: a bold "Q1." label, a plain
 # numbered line, a bullet.  Bullets that look like multiple-choice options
 # ("- (A) ...") are options, not questions.
@@ -58,10 +72,13 @@ Q_STYLES = {
 # any of the inline habits.
 A_ANY = (r"^\s*(?:\*\*\s*(?:Q|Question|A|Answer)\s*\d+|\d+[.)]\s+\S"
          r"|(?:\*\*)?(?:<sub>|Answer|→|->|\*[^*\s]))")
-# Some threads put the answer on the question's own line, after a dash or an
-# arrow: "1. <question> - **the answer**" or "1. <question> -> $answer$".
-# Only applied to a line already identified as a question.
-A_SAMELINE = r"\s(?:[—–]|→)\s+"
+# Some threads put the answer on the question's own line, after an arrow or a
+# dash: "1. <question> -> $answer$" or "1. <question> - **the answer**".
+# An arrow is unambiguous on its own.  A dash can also appear inside a
+# question ("the x - y component"), so after a dash the answer must start
+# with a marker or a capital letter.
+A_SAMELINE = (r"(?:\s(?:→|->)\s+"
+              r"|\s(?:[—–]|-)\s+(?:\*\*|\$|\*|<sub>|[A-Z0-9]))")
 
 
 def live_threads():
@@ -96,23 +113,45 @@ def full_answer(thread_id):
     return "\n\n".join(parts)
 
 
-def section_of(text, title):
-    """The body of the 'N. <title>' section, down to the next heading of the
-    same or a shallower level (sub-headings belong to the section).
+def section_bodies(text, title):
+    """Every required-section heading in the answer, in text order.
 
-    The agents write sections 1-4 at '##' and sections 5-7 at '#', so any
-    heading level 1-6 counts; the chapter-title line never does.
+    Returns a list of (start, level, name).  The heading has to carry the
+    section name right after its number, so a stray '### 2.4 Traps to avoid'
+    is not mistaken for the 'Traps' section.
     """
-    m = re.search(r"^(?!#+\s*Chapter\b)(#{1,6})\s*(?:\d+[.)]\s*)?[^\n]*?"
-                  + re.escape(title), text, re.M | re.I)
-    if not m:
+    hits = []
+    for name in BOUNDARY_SECTIONS:
+        pat = (r"^(?!#+\s*Chapter\b)(#{1,6})\s*(?:\d+[.)]\s*)?"
+               + re.escape(name) + r"\b")
+        for m in re.finditer(pat, text, re.M | re.I):
+            hits.append((m.start(), len(m.group(1)), name))
+    hits.sort()
+    return hits
+
+
+def section_of(text, title):
+    """The body of the thread's current 'N. <title>' section.
+
+    The section ends where the next required section begins - not at the next
+    heading of any kind.  An answer is often split over several assistant
+    messages, and the split can fall inside a section: FOP Chapter 22
+    continues '## Example 2 (continued)' at the top of its second message,
+    which is a level-2 heading that would otherwise look like the end of the
+    'Worked examples' section and hide examples 3, 4 and 5.
+
+    When a section appears more than once - a later message replacing an
+    earlier one - the last version wins: that is the thread's current one.
+    """
+    hits = section_bodies(text, title)
+    idx = [i for i, h in enumerate(hits) if h[2] == title]
+    if not idx:
         return None
-    level = len(m.group(1))
-    start = m.end()
-    for hm in re.finditer(r"^(#{1,6})\s", text[start:], re.M):
-        if len(hm.group(1)) <= level:
-            return text[start:start + hm.start()]
-    return text[start:]
+    i = idx[-1]
+    nl = text.find("\n", hits[i][0])
+    start = len(text) if nl < 0 else nl + 1
+    end = hits[i + 1][0] if i + 1 < len(hits) else len(text)
+    return text[start:end]
 
 
 def count_lines(text, pattern):
@@ -203,7 +242,8 @@ def check(title, text):
     # 2. worked examples
     ex = section_of(text, "Worked examples") or ""
     n_ex = len(re.findall(
-        r"^#{3,6}\s*(?:Worked\s+)?(?:Example|Problem|Exercise|WE[-\s]?\d+)\b",
+        r"^#{2,6}\s*(?:Worked\s+)?(?:Example|Problem|Exercise|WE[-\s]?\d+)\b"
+        r"(?![^\n]*\bcontinued\b)",
         ex, re.M | re.I))
     if n_ex < 3:
         issues.append(f"only {n_ex} worked examples (need 3-5)")
