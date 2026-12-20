@@ -86,8 +86,8 @@
   <div class="table-wrap">
     <table>
       <caption>Formula flash for 3 key relations</caption>
-      <thead><tr><th>Formula</th><th>What it means</th></tr></thead>
-      <tbody><tr><td class="f-eq">\(COP_{heating} = \frac{Q_h}{W}\)</td><td>Heating coefficient of performance.</td></tr><tr><td class="f-eq">\(COP_{cooling} = \frac{Q_c}{W}\)</td><td>Cooling coefficient of performance.</td></tr><tr><td class="f-eq">\(COP_{heating} = COP_{cooling} + 1\)</td><td>Relation between heating and cooling COP.</td></tr></tbody>
+      <thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+      <tbody><tr><td class="f-eq">\(COP_{heating} = \frac{Q_h}{W}\)</td><td>Heating coefficient of performance.</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY / DEFINITION</span></td></tr><tr><td class="f-eq">\(COP_{cooling} = \frac{Q_c}{W}\)</td><td>Cooling coefficient of performance.</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY / DEFINITION</span></td></tr><tr><td class="f-eq">\(COP_{heating} = COP_{cooling} + 1\)</td><td>Relation between heating and cooling COP.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr></tbody>
     </table>
   </div>
 </section><section id="traps">
@@ -120,7 +120,7 @@
 <script>
 (function () {
   Phys.initChrome({ themeKey: "phys-theme" });
-  var root = document.getElementById("recap");
+  var root = document.getElementById("flash");
   if (root && global.renderMathInElement) renderMath(root);
 })();
 </script>

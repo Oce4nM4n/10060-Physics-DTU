@@ -7804,6 +7804,26 @@ a.anchor-link {
 <li><strong>Transform velocities between reference frames</strong> with the Galilean transformation, and use it for the crosswind (plane) problem.</li>
 <li><strong>Propagate uncertainties</strong> through the range formula and identify which input dominates.</li>
 </ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Position, velocity, acceleration in 2-D</strong>: $\vec r=x\,\hat\imath+y\,\hat\jmath$, $\vec v=\mathrm d\vec r/\mathrm dt$, $\vec a=\mathrm d\vec v/\mathrm dt$; motion in the plane is two independent coordinate motions.</li>
+<li><strong>Projectile motion</strong>: $x$ has constant velocity, $y$ has constant acceleration $-g$; the components are independent (no drag, flat non-rotating Earth).</li>
+<li><strong>Range, height, time of flight</strong>: $R=v_0^2\sin2\theta/g$, $H=y_0+v_0^2\sin^2\theta/(2g)$, $T=2v_0\sin\theta/g$ — the simple forms require launch and landing at equal heights.</li>
+<li><strong>Circular motion</strong>: centripetal acceleration $a_c=v^2/r=\omega^2r$ points to the centre; non-uniform circular motion adds a tangential part.</li>
+<li><strong>Relative motion</strong>: velocities transform by Galilean addition $\vec v_{P/A}=\vec v_{P/B}+\vec v_{B/A}$; accelerations agree only between inertial frames.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Position vector in the plane</td><td>$\vec r=x\,\hat\imath+y\,\hat\jmath$</td><td>any fixed inertial frame</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Projectile position</td><td>$x=x_0+v_{0x}t$, $y=y_0+v_{0y}t-\tfrac12gt^2$</td><td>point mass, no drag, constant $g$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Range (equal heights)</td><td>$R=\dfrac{v_0^2\sin2\theta}{g}$</td><td>launch and landing at equal heights</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Time of flight</td><td>$T=\dfrac{2v_0\sin\theta}{g}$</td><td>equal heights</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Centripetal acceleration</td><td>$a_c=\dfrac{v^2}{r}=\omega^2r$</td><td>constant $r$, uniform circular motion</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Galilean velocity transform</td><td>$\vec v_{P/A}=\vec v_{P/B}+\vec v_{B/A}$</td><td>velocity: any frames; acceleration: inertial frames only</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
+</tbody>
+</table>
 <h2 id="Key-equations-(all-derived-in-this-notebook)">Key equations (all derived in this notebook)<a class="anchor-link" href="#Key-equations-(all-derived-in-this-notebook)">¶</a></h2><table>
 <thead>
 <tr>
@@ -7888,7 +7908,7 @@ a.anchor-link {
 <h3 id="explainer-kinematics-2d-why">Why it matters</h3>
 <p>Projectile and two-dimensional motion describe thrown balls, kicked sports projectiles, water jets, launched spacecraft and navigation. It is the first step beyond one dimension and introduces vectors, components and the idea that perpendicular motions are independent — a theme that returns in fields and circuits.</p>
 <h3 id="explainer-kinematics-2d-basics">Basics — a worked numeric example</h3>
-<p>A projectile launches at $v_0=20$ m/s at $\theta=30^\circ$ above horizontal. Take $g=9.8$ m/s² and neglect air resistance. Find time of flight, range and maximum height.</p>
+<p>A projectile launches at $v_0=20$ m/s at $\theta=30^\circ$ above horizontal. Take $g=9.81$ m/s² and neglect air resistance. Find time of flight, range and maximum height.</p>
 <p>Components: $v_{0x}=v_0\cos\theta=20\cos30^\circ=17.3$ m/s, $v_{0y}=v_0\sin\theta=20\sin30^\circ=10.0$ m/s.</p>
 <p>Time of flight (up and back to launch height): $t=2v_{0y}/g=2(10.0)/9.8=2.04$ s.</p>
 <p>Range: $R=v_{0x}t=(17.3)(2.04)=35.3$ m (equivalently $R=v_0^2\sin60^\circ/g=400\times0.866/9.8=35.3$ m).</p>

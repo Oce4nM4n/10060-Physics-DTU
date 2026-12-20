@@ -86,8 +86,8 @@
   <div class="table-wrap">
     <table>
       <caption>Formula flash for 3 key relations</caption>
-      <thead><tr><th>Formula</th><th>What it means</th></tr></thead>
-      <tbody><tr><td class="f-eq">\(\vec F_{net} = m\vec a\)</td><td>Newton&#x27;s second law — net force equals mass times acceleration.</td></tr><tr><td class="f-eq">\(\vec F_1 = -\vec F_2\)</td><td>Newton&#x27;s third law — equal and opposite forces on different bodies.</td></tr><tr><td class="f-eq">\(f \le \mu N\)</td><td>Friction: static limit f_s ≤ μ_sN, kinetic f_k = μ_kN.</td></tr></tbody>
+      <thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+      <tbody><tr><td class="f-eq">\(\vec F_{net} = m\vec a\)</td><td>Newton&#x27;s second law — net force equals mass times acceleration.</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td></tr><tr><td class="f-eq">\(\vec F_1 = -\vec F_2\)</td><td>Newton&#x27;s third law — equal and opposite forces on different bodies.</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td></tr><tr><td class="f-eq">\(f \le \mu N\)</td><td>Friction: static limit f_s ≤ μ_sN, kinetic f_k = μ_kN.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr></tbody>
     </table>
   </div>
 </section><section id="traps">
@@ -120,7 +120,7 @@
 <script>
 (function () {
   Phys.initChrome({ themeKey: "phys-theme" });
-  var root = document.getElementById("recap");
+  var root = document.getElementById("flash");
   if (root && global.renderMathInElement) renderMath(root);
 })();
 </script>

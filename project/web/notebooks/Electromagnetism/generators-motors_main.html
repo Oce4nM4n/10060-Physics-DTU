@@ -7902,6 +7902,43 @@ competition <em>Turneringen: Elektrisk minigolf</em>.</p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=insert-generators-motors-sections">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
+<ol>
+<li>Compute the peak and instantaneous EMF of a rotating coil: $\mathcal E_0=NBA\omega$, $\mathcal E=NBA\omega\sin(\omega t)$.</li>
+<li>Compute the torque on a current-carrying coil, $\vec\tau=NI\vec A\times\vec B$ ($\tau=NIAB\sin\theta$).</li>
+<li>Explain back EMF and the motor current $I=(V-\mathcal E_{\text{back}})/R$, including the large startup current.</li>
+<li>Distinguish generator (mechanical to electrical) from motor (electrical to mechanical), and AC from DC/commutation.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Generator</strong>: a coil rotated in a magnetic field has changing flux $\Phi_B=NBA\cos(\omega t)$, so Faraday's law gives $\mathcal E=-\mathrm d\Phi_B/\mathrm dt=NBA\omega\sin(\omega t)$.</li>
+<li><strong>Motor</strong>: a current-carrying coil in a field feels a torque $\vec\tau=NI\vec A\times\vec B$ that spins the shaft.</li>
+<li><strong>Back EMF</strong>: as the motor spins it generates an emf opposing the applied voltage, so the current settles to $I=(V-\mathcal E_{\text{back}})/R$; at startup $\mathcal E_{\text{back}}=0$ and the current is large.</li>
+<li><strong>AC versus DC</strong>: a plain rotating coil gives AC; a commutator rectifies it (grid power is AC).</li>
+<li><strong>Energy</strong>: mechanical input becomes electrical output plus losses ($I^2R$, friction, magnetics), so efficiency is below 100%.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Flux through a rotating coil</td><td>$\Phi_B=NBA\cos(\omega t)$</td><td>uniform $\mathbf B$, steady rotation</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Generator EMF</td><td>$\mathcal E=NBA\omega\sin(\omega t)$, peak $\mathcal E_0=NBA\omega$</td><td>uniform $\mathbf B$, constant angular speed</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Torque on a current coil</td><td>$\tau=NIAB\sin\theta$</td><td>$N$-turn coil in uniform $\mathbf B$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Motor current with back EMF</td><td>$I=(V-\mathcal E_{\text{back}})/R$</td><td>motor with coil resistance $R$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>RMS AC EMF</td><td>$\mathcal E_{\text{rms}}=\mathcal E_0/\sqrt2$</td><td>sinusoidal AC</td><td><strong>[MATHEMATICAL IDENTITY]</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df195cb7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

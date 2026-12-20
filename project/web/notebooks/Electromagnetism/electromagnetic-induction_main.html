@@ -7873,6 +7873,49 @@ full index with official answers is in section 9 of this notebook.</p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=insert-electromagnetic-induction-sections">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
+<ol>
+<li>Compute the magnetic flux $\Phi_m=\int \mathbf B\cdot\hat{\mathbf n}\,\mathrm dA$ and use $\Phi_m=BA\cos\theta$ for a planar surface.</li>
+<li>Apply Faraday's law $\varepsilon=-N\,\mathrm d\Phi_m/\mathrm dt$ (and its average form) to a prescribed field or flux history, and recover $I=\varepsilon/R$.</li>
+<li>Apply Lenz's law with the right-hand rule to find the direction of the induced current.</li>
+<li>Derive the motional emf $\varepsilon=B\ell v$ from the Lorentz force and from Faraday's law, and close $Fv=I\varepsilon=I^2R$.</li>
+<li>Compute the non-conservative induced electric field $E(r)$ inside and outside a region of changing field.</li>
+<li>Explain eddy-current braking and the rotating-coil generator, including $\varepsilon_0=NBA\omega$.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Magnetic flux</strong> $\Phi_m=\int\mathbf B\cdot\hat{\mathbf n}\,\mathrm dA$ is the signed flux through a surface; for uniform $\mathbf B$, $\Phi_m=BA\cos\theta$.</li>
+<li><strong>Faraday's law</strong> $\varepsilon=-N\,\mathrm d\Phi_m/\mathrm dt$: a changing flux induces an emf around a closed path; the minus sign is Lenz's law.</li>
+<li><strong>Lenz's law</strong>: the induced current flows in the direction that opposes the change producing it.</li>
+<li><strong>Motional emf</strong> $\varepsilon=B\ell v$ when $\mathbf v\perp\mathbf B\perp\boldsymbol\ell$; it is the magnetic part of the Lorentz force doing work.</li>
+<li><strong>Induced electric field</strong>: a changing $\mathbf B$ creates a non-conservative $\mathbf E$ with $\oint\mathbf E\cdot\mathrm d\boldsymbol\ell=-\mathrm d\Phi_m/\mathrm dt$.</li>
+<li><strong>Eddy currents and the generator</strong>: induced currents cause Joule heating/braking; a rotating coil gives $\varepsilon(t)=NBA\omega\sin\omega t$.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Magnetic flux</td><td>$\Phi_m=\displaystyle\int\mathbf B\cdot\hat{\mathbf n}\,\mathrm dA=BA\cos\theta$</td><td>uniform $\mathbf B$, planar surface</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Faraday's law</td><td>$\varepsilon=-N\,\dfrac{\mathrm d\Phi_m}{\mathrm dt}$</td><td>closed path, differentiable $\Phi_m(t)$</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
+<tr><td>Average emf</td><td>$|\varepsilon_{\text{avg}}|=N\dfrac{|\Delta\Phi_m|}{\Delta t}$</td><td>$\Phi_m$ linear in $t$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Induced current</td><td>$I=\dfrac{\varepsilon}{R}$</td><td>ohmic circuit, self-inductance neglected</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Motional emf</td><td>$\varepsilon=B\ell v$</td><td>$\mathbf v\perp\mathbf B\perp\boldsymbol\ell$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Induced electric field</td><td>$E(r)=\dfrac r2\left|\dfrac{\mathrm dB}{\mathrm dt}\right|$ (inside), $E(r)=\dfrac{a^2}{2r}\left|\dfrac{\mathrm dB}{\mathrm dt}\right|$ (outside)</td><td>axial symmetry, $B$ uniform inside $r<a$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Generator emf</td><td>$\varepsilon(t)=NBA\omega\sin\omega t$</td><td>rotating coil in uniform $\mathbf B$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Energy balance</td><td>$Fv=I\varepsilon=I^2R$</td><td>ohmic circuit</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-electromagnetic-induction-001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

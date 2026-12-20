@@ -86,8 +86,8 @@
   <div class="table-wrap">
     <table>
       <caption>Formula flash for 3 key relations</caption>
-      <thead><tr><th>Formula</th><th>What it means</th></tr></thead>
-      <tbody><tr><td class="f-eq">\(v_x = v_0\cos\theta,\quad v_y = v_0\sin\theta - gt\)</td><td>Projectile velocity components.</td></tr><tr><td class="f-eq">\(x = v_0\cos\theta\,t,\quad y = v_0\sin\theta\,t - \frac12 gt^2\)</td><td>Projectile position as a function of time.</td></tr><tr><td class="f-eq">\(R = \frac{v_0^2\sin(2\theta)}{g}\)</td><td>Level-ground projectile range.</td></tr></tbody>
+      <thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+      <tbody><tr><td class="f-eq">\(v_x = v_0\cos\theta,\quad v_y = v_0\sin\theta - gt\)</td><td>Projectile velocity components.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr><tr><td class="f-eq">\(x = v_0\cos\theta\,t,\quad y = v_0\sin\theta\,t - \frac12 gt^2\)</td><td>Projectile position as a function of time.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr><tr><td class="f-eq">\(R = \frac{v_0^2\sin(2\theta)}{g}\)</td><td>Level-ground projectile range.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr></tbody>
     </table>
   </div>
 </section><section id="traps">
@@ -120,7 +120,7 @@
 <script>
 (function () {
   Phys.initChrome({ themeKey: "phys-theme" });
-  var root = document.getElementById("recap");
+  var root = document.getElementById("flash");
   if (root && global.renderMathInElement) renderMath(root);
 })();
 </script>

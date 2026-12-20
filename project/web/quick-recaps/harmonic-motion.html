@@ -86,8 +86,8 @@
   <div class="table-wrap">
     <table>
       <caption>Formula flash for 3 key relations</caption>
-      <thead><tr><th>Formula</th><th>What it means</th></tr></thead>
-      <tbody><tr><td class="f-eq">\(x = A\cos(\omega t + \phi)\)</td><td>Simple harmonic motion displacement.</td></tr><tr><td class="f-eq">\(\omega = \sqrt{k/m}\)</td><td>Angular frequency of a mass–spring oscillator.</td></tr><tr><td class="f-eq">\(T = 2\pi\sqrt{L/g}\)</td><td>Period of a simple pendulum.</td></tr></tbody>
+      <thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+      <tbody><tr><td class="f-eq">\(x = A\cos(\omega t + \phi)\)</td><td>Simple harmonic motion displacement.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr><tr><td class="f-eq">\(\omega = \sqrt{k/m}\)</td><td>Angular frequency of a mass–spring oscillator.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr><tr><td class="f-eq">\(T = 2\pi\sqrt{L/g}\)</td><td>Period of a simple pendulum.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr></tbody>
     </table>
   </div>
 </section><section id="traps">
@@ -120,7 +120,7 @@
 <script>
 (function () {
   Phys.initChrome({ themeKey: "phys-theme" });
-  var root = document.getElementById("recap");
+  var root = document.getElementById("flash");
   if (root && global.renderMathInElement) renderMath(root);
 })();
 </script>

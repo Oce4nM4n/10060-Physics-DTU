@@ -7801,6 +7801,25 @@ a.anchor-link {
 <li><strong>simulate</strong> a physical system with <code>scipy.integrate.solve_ivp</code>, including tolerances, event functions and event direction flags;</li>
 <li><strong>interpret</strong> a numerical solution with phase-space portraits, energy bookkeeping and tolerance studies.</li>
 </ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>State and dynamics</strong>: the state of a particle is fixed by position and velocity; forces determine how velocity changes, velocity determines how position changes.</li>
+<li><strong>Newton's second law</strong> $m\ddot x=F(x,v,t)$ is a second-order differential equation; it is rewritten as a coupled first-order system $\dot x=v,\ \dot v=F/m$.</li>
+<li><strong>Numerical integration</strong> (Euler, Euler-Cromer, `solve_ivp`) handles forces that block analytic integration; a time step introduces approximation error.</li>
+<li><strong>Oscillators and drag</strong>: the harmonic oscillator $\ddot x+\omega_0^2x=0$ needs Hooke's law and no damping; linear drag $-kv$ and quadratic drag $-\propto v^2$ are models valid in their respective regimes.</li>
+<li><strong>Energy bookkeeping</strong>: kinetic $K=\tfrac12mv^2$ and potential $U$ trade off; numerical drift in total energy flags integration error.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Newton's second law</td><td>$m\ddot x=F(x,v,t)$</td><td>point mass/rigid body, negligible rotation, Newtonian frame</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
+<tr><td>First-order split</td><td>$\dot x=v,\quad \dot v=F/m$</td><td>$F$ smooth in $(t,x,v)$</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Explicit Euler step</td><td>$x_{n+1}=x_n+v_nh,\quad v_{n+1}=v_n+a_nh$</td><td>$h$ small; global error $O(h)$</td><td><strong>[APPROXIMATION]</strong></td></tr>
+<tr><td>Harmonic oscillator</td><td>$\ddot x+\omega_0^2x=0$</td><td>Hooke's law, small amplitude, no damping</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Linear drag</td><td>$m\dot v=-kv-mg$</td><td>drag proportional to speed; constant $g$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+</tbody>
+</table>
 <h2 id="The-physical-idea-in-one-sentence">The physical idea in one sentence<a class="anchor-link" href="#The-physical-idea-in-one-sentence">¶</a></h2><p>In Newtonian mechanics the <strong>state</strong> of a particle is fixed by its position and
 velocity; the <strong>dynamics</strong> tell it how that state changes. Velocity determines
 how position changes, force determines how velocity changes - and together
@@ -7899,10 +7918,10 @@ in section 9, <em>Exercise applications</em>.</li>
 <h3 id="explainer-equations-of-motion-why">Why it matters</h3>
 <p>Constant-acceleration equations handle idealized textbook problems (free fall, braking distance). Numerical simulation handles the real world: rocket launches, planetary orbits, bouncing balls with drag, and projectiles with wind. It is the tool engineers use whenever forces depend on position or velocity in a way that blocks analytic integration.</p>
 <h3 id="explainer-equations-of-motion-basics">Basics — a worked numeric example</h3>
-<p>A ball is dropped from rest from a height $H=45$ m. Take $g=9.8$ m/s² downward positive. Find the fall time and impact speed using the constant-acceleration equations.</p>
-<p>$v_0=0$, $a=g=9.8$ m/s², $\Delta x=H=45$ m.</p>
-<p>From $\Delta x=v_0t+\tfrac12at^2$: $45=0+\tfrac12(9.8)t^2$, so $t^2=90/9.8=9.18$ and $t=3.03$ s.</p>
-<p>Impact speed: $v=v_0+at=0+(9.8)(3.03)=29.7$ m/s.</p>
+<p>A ball is dropped from rest from a height $H=45$ m. Take $g=9.81$ m/s² downward positive. Find the fall time and impact speed using the constant-acceleration equations.</p>
+<p>$v_0=0$, $a=g=9.81$ m/s², $\Delta x=H=45$ m.</p>
+<p>From $\Delta x=v_0t+\tfrac12at^2$: $45=0+\tfrac12(9.81)t^2$, so $t^2=90/9.81=9.17$ and $t=3.03$ s.</p>
+<p>Impact speed: $v=v_0+at=0+(9.81)(3.03)=29.7$ m/s.</p>
 <p>Cross-check with $v^2=v_0^2+2a\Delta x$: $v^2=0+2(9.8)(45)=882$, so $v=\sqrt{882}=29.7$ m/s — agrees.</p>
 <h3 id="explainer-equations-of-motion-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
 <ul>

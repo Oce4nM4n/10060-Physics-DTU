@@ -86,8 +86,8 @@
   <div class="table-wrap">
     <table>
       <caption>Formula flash for 3 key relations</caption>
-      <thead><tr><th>Formula</th><th>What it means</th></tr></thead>
-      <tbody><tr><td class="f-eq">\(\tau_{net} = I\alpha\)</td><td>Rotational Newton&#x27;s second law.</td></tr><tr><td class="f-eq">\(K_{rot} = \frac12 I\omega^2\)</td><td>Rotational kinetic energy.</td></tr><tr><td class="f-eq">\(L = I\omega\)</td><td>Angular momentum of a rigid body.</td></tr></tbody>
+      <thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+      <tbody><tr><td class="f-eq">\(\tau_{net} = I\alpha\)</td><td>Rotational Newton&#x27;s second law.</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td></tr><tr><td class="f-eq">\(K_{rot} = \frac12 I\omega^2\)</td><td>Rotational kinetic energy.</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY / DEFINITION</span></td></tr><tr><td class="f-eq">\(L = I\omega\)</td><td>Angular momentum of a rigid body.</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY / DEFINITION</span></td></tr></tbody>
     </table>
   </div>
 </section><section id="traps">
@@ -120,7 +120,7 @@
 <script>
 (function () {
   Phys.initChrome({ themeKey: "phys-theme" });
-  var root = document.getElementById("recap");
+  var root = document.getElementById("flash");
   if (root && global.renderMathInElement) renderMath(root);
 })();
 </script>

@@ -7814,6 +7814,25 @@ is valid (isolated system) and when it is not;</li>
 two-body collision from masses, velocities and (for real collisions) the coefficient of
 restitution.</li>
 </ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Momentum and impulse</strong>: $\vec p=m\vec v$; impulse $\vec J=\int\vec F\,\mathrm dt=\Delta\vec p$ is the area under a force–time graph.</li>
+<li><strong>Momentum conservation</strong>: for an isolated system (net external force zero), total momentum is constant — interaction forces are internal and cancel by Newton's third law.</li>
+<li><strong>Collision types</strong>: elastic (kinetic energy conserved), inelastic (kinetic energy lost), perfectly sticking (maximum kinetic-energy loss consistent with momentum conservation).</li>
+<li><strong>Coefficient of restitution</strong> $e=-(v_{A2}-v_{B2})/(v_{A1}-v_{B1})$: $e=1$ elastic, $e=0$ perfectly sticking, $0<e<1$ inelastic.</li>
+<li><strong>Centre-of-mass frame</strong>: total momentum is zero there, which simplifies two-body collision algebra.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Momentum</td><td>$\vec p=m\vec v$</td><td>classical, non-relativistic</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Impulse</td><td>$\vec J=\displaystyle\int\vec F\,\mathrm dt=\Delta\vec p$</td><td>force history over the collision interval</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Momentum conservation</td><td>$\sum\vec p_{\text{before}}=\sum\vec p_{\text{after}}$</td><td>isolated system, net external force zero</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
+<tr><td>Kinetic energy</td><td>$K=\tfrac12mv^2$</td><td>classical, non-relativistic</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Coefficient of restitution</td><td>$e=-\dfrac{v_{A2}-v_{B2}}{v_{A1}-v_{B1}}$</td><td>one-dimensional collision</td><td><strong>[DEFINITION]</strong></td></tr>
+</tbody>
+</table>
 <h2 id="Sources-used">Sources used<a class="anchor-link" href="#Sources-used">¶</a></h2><ul>
 <li>Lecture 10 deck (<code>content/Collisions</code>, 10060) and the F2026 impulse deck
 <code>allSlides/Efter_10060_Impuls_F10</code> for the notation (<code>p₁</code> before, <code>p₂</code> after; bodies

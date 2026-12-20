@@ -7811,6 +7811,25 @@ $\frac{\mu_0 I}{2\pi r}$ for $L\gg r$. A wire reaching $3r$ to each side already
 <li>Use the finite-length factor to judge when a wire may be treated as infinite.</li>
 <li>Reproduce the official answers of note 10 Example 5 and of the weekly problem set of 2026-11-11, Exercise 28.12.</li>
 </ul>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Biot–Savart law</strong> $\mathrm d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,\mathrm d\vec l\times\hat{\mathbf r}}{r^2}$: the field of a current element; superpose (vector-add) contributions over the whole wire.</li>
+<li><strong>Direction</strong>: $\mathrm d\vec B$ is perpendicular to both the current element and the displacement to the field point (right-hand rule); the field circles the wire.</li>
+<li><strong>Scaling</strong>: doubling every length of the geometry halves the field, $B\propto 1/r$ — a wire's field falls as $1/r$, not $1/r^2$.</li>
+<li><strong>Finite wire</strong>: $B=\dfrac{\mu_0 I}{2\pi r}\dfrac{L}{\sqrt{L^2+r^2}}$, tending to $\mu_0 I/(2\pi r)$ for $L\gg r$.</li>
+<li><strong>Current loop</strong> at its centre: $B=\mu_0 I/(2R)$; the loop is a magnetic dipole $\vec\mu=I\vec A$.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Biot–Savart field of an element</td><td>$\mathrm d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,\mathrm d\vec l\times\hat{\mathbf r}}{r^2}$</td><td>magnetostatics, thin wire, steady current</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
+<tr><td>Infinite straight wire</td><td>$B=\dfrac{\mu_0 I}{2\pi r}$</td><td>thin wire, $L\gg r$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Finite segment on the bisector</td><td>$B=\dfrac{\mu_0 I}{2\pi r}\dfrac{L}{\sqrt{L^2+r^2}}$</td><td>point on the perpendicular bisector</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Field at centre of a loop</td><td>$B=\dfrac{\mu_0 I}{2R}$</td><td>centre of a circular loop</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Length scaling</td><td>$B\propto 1/r$</td><td>all lengths of the geometry scaled together</td><td><strong>[MATHEMATICAL IDENTITY]</strong></td></tr>
+</tbody>
+</table>
 <h2 id="Course-material">Course material<a class="anchor-link" href="#Course-material">¶</a></h2><ul>
 <li>Lecture 10 (A. S. Thrysøe): the Biot–Savart law and the field of a long straight wire.</li>
 <li>Note 10 (the Danish note, <em>Magnetfeltet fra en strøm</em>): equations (10.5) and (10.6), Examples 4 and 5,

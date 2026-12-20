@@ -7837,6 +7837,52 @@ weekly problem sets and the EM week 2/3 sheets carry the official answer sheets.
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=insert-electric-potential-currents-sections">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
+<ol>
+<li>Evaluate the potential of point charges with $V=k\sum_i Q_i/r_i$ and use the closed forms for a ring and a disk.</li>
+<li>Obtain the electric field from a potential, numerically ($-\nabla V$ on a grid) and analytically, and confirm they agree.</li>
+<li>Convert a potential difference into kinetic energy for a charge (electron) with the correct sign.</li>
+<li>Compute carrier density, drift velocity and scattering time from the Drude model, separating drift from signal speed.</li>
+<li>Size a wire with $R=\rho L/A$, apply $R(T)=R_0[1+\alpha(T-T_0)]$, and use $P=IV=I^2R=V^2/R$.</li>
+<li>Propagate uncertainties through $R=\rho L/A$ and check a thermal steady state with an ODE.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Electric potential</strong> $V=U/q$ is potential energy per unit charge (volts); only differences $\Delta V$ matter, and the field does work $W=-q\Delta V$.</li>
+<li><strong>Point charge</strong> $V=kQ/r$ is a scalar: potentials add with sign. Closed forms exist for a ring and a disk on their axes.</li>
+<li><strong>Field from potential</strong>: $\vec E=-\nabla V$, so the field points from high to low potential.</li>
+<li><strong>Current</strong> $I=\mathrm{d}Q/\mathrm{d}t$ is charge flow rate; current density $\vec J=\vec I/A$ and the drift relation $\vec J=nq\vec v_d$.</li>
+<li><strong>Drude model</strong>: $\sigma_{\text{el}}=ne^2\tau/m_e$, giving Ohm's law $\vec J=\sigma_{\text{el}}\vec E$ or $V=IR$ for ohmic materials at fixed temperature.</li>
+<li><strong>Resistance</strong> $R=\rho L/A$ for a uniform wire, with the linear temperature correction $R(T)=R_0[1+\alpha(T-T_0)]$.</li>
+<li><strong>Power</strong> $P=IV=I^2R=V^2/R$ is the rate at which electrical energy becomes heat.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Electric potential</td><td>$V=\dfrac{U}{q}$</td><td>electrostatics; reference point arbitrary</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Potential of a point charge</td><td>$V=\dfrac{kQ}{r}$</td><td>point charge or spherical distribution, vacuum, static</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Field from potential</td><td>$\vec E=-\nabla V$</td><td>electrostatic (conservative) field</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Potential-energy change</td><td>$\Delta U=q\,\Delta V$</td><td>electrostatics</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Current</td><td>$I=\dfrac{\mathrm{d}Q}{\mathrm{d}t}$</td><td>charge crossing a surface per unit time</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Current density (drift)</td><td>$\vec J=nq\,\vec v_d$</td><td>one carrier species, uniform $n$ and $\vec v_d$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Drude conductivity</td><td>$\sigma_{\text{el}}=\dfrac{ne^2\tau}{m_e}$</td><td>Drude model, constant scattering time $\tau$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Ohm's law</td><td>$V=IR$, $\vec J=\sigma_{\text{el}}\vec E$</td><td>ohmic material at fixed temperature</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
+<tr><td>Resistance</td><td>$R=\rho\dfrac{L}{A}$</td><td>uniform wire, fixed temperature</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Electrical power</td><td>$P=IV=I^2R=\dfrac{V^2}{R}$</td><td>ohmic component</td><td><strong>[MATHEMATICAL IDENTITY]</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-electric-potential-currents-001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

@@ -7814,6 +7814,25 @@ re-run the notebook to solve the same three problems with your own values.</p>
 <li>Forstå hvad acceleration er (= ændring i hastighed).</li>
 <li>Løse problemer for objekter der bevæger sig med konstant acceleration, f.eks. frit fald.</li>
 </ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Constant-acceleration kinematics</strong>: $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$, $v^2=v_0^2+2a\Delta x$ apply only while $a$ is constant.</li>
+<li><strong>Free fall</strong>: $a=-g$ with upward positive, $g=9.81$ m/s², valid near Earth's surface in vacuum (air resistance neglected).</li>
+<li><strong>Displacement as an integral</strong>: $\Delta x=\displaystyle\int v\,\mathrm dt$ holds for any velocity history; it is the signed area under the $v$–$t$ curve.</li>
+<li><strong>Piecewise motion</strong>: when velocity changes definition (cyclist example), treat each interval separately and match position at the joins.</li>
+<li><strong>Two-body meeting problems</strong>: set the two position functions equal and solve for the meeting time, then substitute back for the place.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Velocity at constant acceleration</td><td>$v=v_0+at$</td><td>$a$ constant over the interval</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Position at constant acceleration</td><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>$a$ constant over the interval</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Velocity-displacement relation</td><td>$v^2=v_0^2+2a\Delta x$</td><td>$a$ constant, no time needed</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr><td>Displacement from velocity</td><td>$\Delta x=\displaystyle\int v\,\mathrm dt$</td><td>any $v(t)$; signed area under the $v$–$t$ curve</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Free-fall acceleration</td><td>$a=-g$ (upward axis)</td><td>near-surface, vacuum, $h\ll R_\oplus$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+</tbody>
+</table>
 <h2 id="The-method-used-throughout">The method used throughout<a class="anchor-link" href="#The-method-used-throughout">¶</a></h2><p>The course notebook's own discipline, kept here:</p>
 <blockquote>
 <p>For each problem we set up one or more symbolic equations in a general form, then substitute

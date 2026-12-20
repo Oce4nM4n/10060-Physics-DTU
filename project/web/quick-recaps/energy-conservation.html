@@ -86,8 +86,8 @@
   <div class="table-wrap">
     <table>
       <caption>Formula flash for 3 key relations</caption>
-      <thead><tr><th>Formula</th><th>What it means</th></tr></thead>
-      <tbody><tr><td class="f-eq">\(\Delta E_{mech} = W_{nc}\)</td><td>Change in mechanical energy equals non-conservative work.</td></tr><tr><td class="f-eq">\(K_i + U_i = K_f + U_f\)</td><td>Mechanical energy conservation (conservative forces only).</td></tr><tr><td class="f-eq">\(E_{total} = \text{constant}\)</td><td>Total energy of an isolated system.</td></tr></tbody>
+      <thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+      <tbody><tr><td class="f-eq">\(\Delta E_{mech} = W_{nc}\)</td><td>Change in mechanical energy equals non-conservative work.</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr><tr><td class="f-eq">\(K_i + U_i = K_f + U_f\)</td><td>Mechanical energy conservation (conservative forces only).</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td></tr><tr><td class="f-eq">\(E_{total} = \text{constant}\)</td><td>Total energy of an isolated system.</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td></tr></tbody>
     </table>
   </div>
 </section><section id="traps">
@@ -120,7 +120,7 @@
 <script>
 (function () {
   Phys.initChrome({ themeKey: "phys-theme" });
-  var root = document.getElementById("recap");
+  var root = document.getElementById("flash");
   if (root && global.renderMathInElement) renderMath(root);
 })();
 </script>

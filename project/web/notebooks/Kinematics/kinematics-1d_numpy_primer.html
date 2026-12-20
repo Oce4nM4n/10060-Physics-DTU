@@ -7821,6 +7821,34 @@ notebook deliberately does not repeat it.</p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=insert-kinematics-1d-numpy-sections">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Vectorized arrays</strong>: a NumPy array holds the whole time history and arithmetic applies element-wise, mirroring $v(t)=v_0+at$ and $x(t)=x_0+v_0t+\tfrac12at^2$ at every instant.</li>
+<li><strong>Displacement from velocity</strong>: $\Delta x=\int v\,\mathrm dt$ is the signed area under the $v$–$t$ curve, computed numerically with `np.trapezoid`.</li>
+<li><strong>Interval selection</strong>: indexing, slicing and boolean masks pick out time windows (e.g. the free-fall portion of a trajectory).</li>
+<li><strong>Reproducibility</strong>: seeding the random generator makes stochastic helpers (noise, jitter) repeatable between runs.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead>
+<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+</thead>
+<tbody>
+<tr><td>Velocity array</td><td>$v=v_0+at$ (element-wise)</td><td>constant $a$, same-shaped time arrays</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Position array</td><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>constant $a$</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr><td>Displacement by integration</td><td>$\Delta x\approx\mathrm{np.trapezoid}(v,t)$</td><td>sampled $v(t)$ on a uniform time grid</td><td><strong>[APPROXIMATION]</strong></td></tr>
+<tr><td>Acceleration from finite difference</td><td>$a\approx\Delta v/\Delta t$</td><td>sampled $v(t)$, small time step</td><td><strong>[APPROXIMATION]</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-kinematics-1d-numpy-001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

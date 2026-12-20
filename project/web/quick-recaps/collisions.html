@@ -86,8 +86,8 @@
   <div class="table-wrap">
     <table>
       <caption>Formula flash for 3 key relations</caption>
-      <thead><tr><th>Formula</th><th>What it means</th></tr></thead>
-      <tbody><tr><td class="f-eq">\(\vec p = m\vec v\)</td><td>Momentum: mass × velocity.</td></tr><tr><td class="f-eq">\(m_1\vec v_{1i} + m_2\vec v_{2i} = m_1\vec v_{1f} + m_2\vec v_{2f}\)</td><td>Momentum conservation (isolated system).</td></tr><tr><td class="f-eq">\(\frac12 m_1 v_{1i}^2 + \frac12 m_2 v_{2i}^2 = \frac12 m_1 v_{1f}^2 + \frac12 m_2 v_{2f}^2\)</td><td>Kinetic energy conserved — elastic only.</td></tr></tbody>
+      <thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+      <tbody><tr><td class="f-eq">\(\vec p = m\vec v\)</td><td>Momentum: mass × velocity.</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY / DEFINITION</span></td></tr><tr><td class="f-eq">\(m_1\vec v_{1i} + m_2\vec v_{2i} = m_1\vec v_{1f} + m_2\vec v_{2f}\)</td><td>Momentum conservation (isolated system).</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td></tr><tr><td class="f-eq">\(\frac12 m_1 v_{1i}^2 + \frac12 m_2 v_{2i}^2 = \frac12 m_1 v_{1f}^2 + \frac12 m_2 v_{2f}^2\)</td><td>Kinetic energy conserved — elastic only.</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td></tr></tbody>
     </table>
   </div>
 </section><section id="traps">
@@ -120,7 +120,7 @@
 <script>
 (function () {
   Phys.initChrome({ themeKey: "phys-theme" });
-  var root = document.getElementById("recap");
+  var root = document.getElementById("flash");
   if (root && global.renderMathInElement) renderMath(root);
 })();
 </script>

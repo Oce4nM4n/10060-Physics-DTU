@@ -7833,7 +7833,7 @@ period grows with amplitude. The exam loves this trap (December 2024, Q4).</li>
 <li><strong>Damping</strong> removes energy ($\dot E=-b\dot x^2$) and lowers the oscillation frequency; a <strong>periodic
 drive</strong> at a frequency near the natural one produces a large steady-state amplitude - resonance.</li>
 </ul>
-<h2 id="Key-equations-used-in-this-notebook">Key equations used in this notebook<a class="anchor-link" href="#Key-equations-used-in-this-notebook">¶</a></h2><table>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
 <tr>
 <th>Quantity</th>
@@ -7843,6 +7843,12 @@ drive</strong> at a frequency near the natural one produces a large steady-state
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Hooke's law</td>
+<td>$F=-kx$</td>
+<td>linear spring, within the elastic limit</td>
+<td>FUNDAMENTAL LAW</td>
+</tr>
 <tr>
 <td>Oscillator equation</td>
 <td>$m\ddot x+kx=0$</td>
@@ -8083,7 +8089,7 @@ $x_{n+1}=x_n+v_{n+1}\Delta t$. The energy error is now bounded and oscillatory i
                      <span class="s2">"axes.titlesize"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span> <span class="s2">"legend.fontsize"</span><span class="p">:</span> <span class="mi">9</span><span class="p">})</span>
 
 <span class="n">G_DEFAULT</span> <span class="o">=</span> <span class="mf">9.81</span>   <span class="c1"># m/s^2  - the value used throughout this notebook</span>
-<span class="n">G_SOURCE</span> <span class="o">=</span> <span class="mf">9.82</span>    <span class="c1"># m/s^2  - the value printed in the Dec-2024 exam; the chapter-8 solutions print no value of g</span>
+<span class="n">G_SOURCE</span> <span class="o">=</span> <span class="mf">9.82</span>    <span class="c1"># m/s^2  - Dec-2024 exam value, NOT the course standard (9.81); the chapter-8 solutions print no value of g</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"numpy      "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"matplotlib "</span><span class="p">,</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">__version__</span><span class="p">)</span>
@@ -9410,12 +9416,12 @@ topic website and to the calculator that solves the same problem.</p>
 <span class="c1">#          k = 1600 N/m.  Find the maximum compression d.</span>
 <span class="c1">#          Source: Exercises and Solutions, Problems in chapter 8, Problem 5</span>
 <span class="c1">#          (official solution: d = 0.12 m; that solution prints no value of g,</span>
-<span class="c1">#           so g = 9.82 is used here as the course default)</span>
+<span class="c1">#           so g = 9.82 is used here as the Dec-2024 exam value, not the course standard (9.81))</span>
 <span class="c1"># =========================================================================</span>
 <span class="n">mass_ch8</span> <span class="o">=</span> <span class="mf">1.20</span>       <span class="c1"># kg</span>
 <span class="n">height_ch8</span> <span class="o">=</span> <span class="mf">0.80</span>     <span class="c1"># m, fall above the contact point</span>
 <span class="n">k_ch8</span> <span class="o">=</span> <span class="mf">1600.0</span>        <span class="c1"># N/m</span>
-<span class="n">g_ch8</span> <span class="o">=</span> <span class="n">G_SOURCE</span>      <span class="c1"># m/s^2, course default (the official solution prints no g value)</span>
+<span class="n">g_ch8</span> <span class="o">=</span> <span class="n">G_SOURCE</span>      <span class="c1"># m/s^2, Dec-2024 exam value; not the course standard (the official solution prints no g value)</span>
 
 <span class="c1"># Energy conservation (1) -&gt; (2):  m g (h + d) = 1/2 k d^2</span>
 <span class="c1"># i.e. the quadratic  k d^2 - 2 m g d - 2 m g h = 0</span>
