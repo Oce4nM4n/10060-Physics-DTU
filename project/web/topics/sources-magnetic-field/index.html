@@ -305,6 +305,20 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             \qquad \text{(FUNDAMENTAL LAW: Biot–Savart)}$$</div>
           <div class="f-eq">$$B = \frac{\mu_0}{4\pi}\int_{\text{wire}}\frac{I\,\mathrm dl\,\sin\theta}{r^2}
             \qquad \text{(MAGNITUDE FORM)}$$</div>
+          <dl>
+            <dt>\(\mathrm d\vec B\)</dt><dd>field contribution of one current element [T] \([M T^{-2} I^{-1}]\)</dd>
+            <dt>\(\mu_0\)</dt><dd>vacuum permeability \(4\pi\times10^{-7}\) [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
+            <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
+            <dt>\(\mathrm d\vec l\)</dt><dd>current-element vector along the current [m] \([L]\)</dd>
+            <dt>\(\hat r\)</dt><dd>unit vector from the element to the field point [—] \([1]\)</dd>
+            <dt>\(r\)</dt><dd>distance from the element to the field point [m] \([L]\)</dd>
+            <dt>\(\theta\)</dt><dd>angle between \(\mathrm d\vec l\) and \(\hat r\) [rad] \([1]\)</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> Each short piece of wire acts as a point source of magnetic field; \(\mathrm d\vec l\times\hat r\) makes the contribution perpendicular to both the current and the line to the observation point, so the field circles the wire and its lines close on themselves.</p>
+            <p><strong>Assumptions:</strong> Steady current; thin wire with known current distribution; magnetostatics only (no time-varying fields, no displacement current); vacuum (\(\mu_0\)); a single element is legitimate only when short compared with its distance to $P$.</p>
+            <p><strong>When to use:</strong> Whenever the statement gives a piece of wire rather than a symmetric whole circuit, or whenever the direction of the field is asked for.</p>
+          </div>
         </div>
 
         <p><strong>Definitions.</strong> $\mu_0 = 4\pi\times10^{-7}\,\mathrm{T\,m/A}$ is the
@@ -365,6 +379,19 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             \qquad \text{(DERIVED FORMULA: straight segment of total length }2L\text{ (}L\text{ = half-length), point on the perpendicular bisector)}$$</div>
           <div class="f-eq">$$B_{\text{segment}} = \frac{\mu_0 I}{4\pi r}\left(\sin\alpha_1 + \sin\alpha_2\right)
             \qquad \text{(DERIVED FORMULA: segment with end angles }\alpha_1,\alpha_2\text{)}$$</div>
+          <dl>
+            <dt>\(B\)</dt><dd>magnetic field magnitude [T] \([M T^{-2} I^{-1}]\)</dd>
+            <dt>\(\mu_0\)</dt><dd>vacuum permeability \(4\pi\times10^{-7}\) [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
+            <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
+            <dt>\(r\)</dt><dd>perpendicular distance from the wire [m] \([L]\)</dd>
+            <dt>\(L\)</dt><dd>half-length of a finite segment, measured from the closest point [m] \([L]\)</dd>
+            <dt>\(\alpha_{1,2}\)</dt><dd>angles subtended by the two ends at the field point, measured from the perpendicular [rad] \([1]\)</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> The field circles the wire, falls off as $1/r$ for a long wire, and is independent of the wire's material; for a finite segment the geometric factor accounts for the missing distant parts of the wire.</p>
+            <p><strong>Assumptions:</strong> Straight, thin wire carrying a steady current; the observation point is at perpendicular distance $r$; for the infinite-wire form the wire must be long compared with $r$ (a wire reaching $3r$ to each side already gives 95 %); material affects only the current, not the field of a given current.</p>
+            <p><strong>When to use:</strong> Long straight wires, straight segments (use the end-angle or bisector form), and compass-deflection calculations next to a wire.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -464,6 +491,21 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             \qquad \text{(DERIVED FORMULA: two opposite parallel wires, point on the line of the two)}$$</div>
           <div class="f-eq">$$B_{\text{cable}} \simeq \frac{\mu_0 I s}{2\pi r^2}
             \qquad \text{(APPROXIMATION: }r \gg s,\ \text{far field of a two-wire cable, }s=\text{separation)}$$</div>
+          <dl>
+            <dt>\(\vec B_{\text{total}}\)</dt><dd>total magnetic field at the point [T] \([M T^{-2} I^{-1}]\)</dd>
+            <dt>\(\vec B_i\)</dt><dd>field of current element or wire $i$ [T] \([M T^{-2} I^{-1}]\)</dd>
+            <dt>\(B_{\text{cable}}\)</dt><dd>net field magnitude of a two-conductor cable [T] \([M T^{-2} I^{-1}]\)</dd>
+            <dt>\(\mu_0\)</dt><dd>vacuum permeability \(4\pi\times10^{-7}\) [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
+            <dt>\(I\)</dt><dd>current magnitude in each conductor [A] \([I]\)</dd>
+            <dt>\(r_1, r_2\)</dt><dd>distances from the point to the two conductors [m] \([L]\)</dd>
+            <dt>\(s\)</dt><dd>separation of the two conductors [m] \([L]\)</dd>
+            <dt>\(r\)</dt><dd>distance from the cable in the far field [m] \([L]\)</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> Fields from different currents add as vectors, so a two-core cable carrying equal and opposite currents nearly cancels far away — the cable's external field falls as $1/r^2$ instead of $1/r$.</p>
+            <p><strong>Assumptions:</strong> Long, thin, parallel conductors with steady currents; equal and opposite currents in the cable; the far-field form needs $r \gg s$.</p>
+            <p><strong>When to use:</strong> Several nearby wires (add contributions component by component), and two-conductor cables where near-cancellation makes the external field tiny.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -545,6 +587,21 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             \qquad \text{(force on a segment of length }\ell\text{)}$$</div>
           <div class="f-eq">$$\vec F = I\,\vec l \times \vec B
             \qquad \text{(FUNDAMENTAL LAW, from Magnetic Fields \& Forces)}$$</div>
+          <dl>
+            <dt>\(F/\ell\)</dt><dd>magnetic force per unit length between the wires [N/m] \([M T^{-2}]\)</dd>
+            <dt>\(\mu_0\)</dt><dd>vacuum permeability \(4\pi\times10^{-7}\) [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
+            <dt>\(I_1, I_2\)</dt><dd>currents in the two wires [A] \([I]\)</dd>
+            <dt>\(r\)</dt><dd>centre-to-centre separation of the wires [m] \([L]\)</dd>
+            <dt>\(F\)</dt><dd>force on a segment of length $\ell$ [N] \([M L T^{-2}]\)</dd>
+            <dt>\(\ell\)</dt><dd>length of the wire segment [m] \([L]\)</dd>
+            <dt>\(\vec l\)</dt><dd>segment vector along the current [m] \([L]\)</dd>
+            <dt>\(\vec B\)</dt><dd>magnetic field at the segment [T] \([M T^{-2} I^{-1}]\)</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> Parallel currents attract and opposite currents repel — the opposite of like charges — and the force per metre is what the pre-2019 ampere was defined from.</p>
+            <p><strong>Assumptions:</strong> Two long, straight, thin, parallel wires; steady currents; separation $r$ measured centre to centre; wire 1's field treated as uniform across wire 2's cross-section.</p>
+            <p><strong>When to use:</strong> Force between parallel conductors, lamp cables, and fault-current forces; the segment form $F = \mu_0 I_1 I_2\ell/(2\pi r)$ for a finite stretch.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -646,6 +703,22 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             \qquad \text{(APPROXIMATION: }y \gg R,\ \text{dipole far field)}$$</div>
           <div class="f-eq">$$B_{\text{flat coil}} = \frac{\mu_0 n I}{2R}
             \qquad \text{(DERIVED FORMULA: } n \text{ turns of radius } R \text{ in one plane)}$$</div>
+          <dl>
+            <dt>\(\vec\mu\)</dt><dd>magnetic dipole moment [A·m²] \([L^2 I]\)</dd>
+            <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
+            <dt>\(A\)</dt><dd>loop area [m²] \([L^2]\), with \(A = \pi R^2\)</dd>
+            <dt>\(\hat n\)</dt><dd>loop normal by the right-hand rule [—] \([1]\)</dd>
+            <dt>\(R\)</dt><dd>loop radius [m] \([L]\)</dd>
+            <dt>\(y\)</dt><dd>axial distance from the loop centre [m] \([L]\)</dd>
+            <dt>\(\mu\)</dt><dd>moment magnitude $|\vec\mu|$ [A·m²] \([L^2 I]\)</dd>
+            <dt>\(n\)</dt><dd>number of coplanar turns [—] \([1]\)</dd>
+            <dt>\(B\)</dt><dd>magnetic field magnitude [T] \([M T^{-2} I^{-1}]\)</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> A current loop is a magnetic dipole: on its axis the field points along $\vec\mu$ on both sides, and far away the loop is indistinguishable from a tiny bar magnet of moment $\mu$.</p>
+            <p><strong>Assumptions:</strong> Circular, planar, thin loop with uniform, quasi-static current; the observation point on the axis for the axial formula; the far-field form needs $y \gg R$.</p>
+            <p><strong>When to use:</strong> Field on the axis of a loop or flat coil, the centre field $\mu_0 I/(2R)$, and the point-dipole far field $1/y^3$.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -763,6 +836,22 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             \qquad \text{(DERIVED FORMULA: toroid, at radius } r \text{ inside the winding)}$$</div>
           <div class="f-eq">$$B_{\text{flat coil}} = \frac{\mu_0 n I}{2R}
             \qquad \text{(DERIVED FORMULA: } n \text{ coplanar turns of radius } R\text{)}$$</div>
+          <dl>
+            <dt>\(\oint \vec B\cdot\mathrm d\vec l\)</dt><dd>circulation of $\vec B$ around an Amperian loop [T·m] \([M L T^{-2} I^{-1}]\)</dd>
+            <dt>\(\mu_0\)</dt><dd>vacuum permeability \(4\pi\times10^{-7}\) [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
+            <dt>\(I_{\text{enc}}\)</dt><dd>steady current enclosed by the loop [A] \([I]\)</dd>
+            <dt>\(n\)</dt><dd>turns per unit length [m⁻¹] \([L^{-1}]\)</dd>
+            <dt>\(N\)</dt><dd>total number of turns [—] \([1]\)</dd>
+            <dt>\(L\)</dt><dd>solenoid length [m] \([L]\)</dd>
+            <dt>\(r\)</dt><dd>radius inside a toroid winding [m] \([L]\)</dd>
+            <dt>\(R\)</dt><dd>coil radius [m] \([L]\)</dd>
+            <dt>\(B\)</dt><dd>magnetic field magnitude [T] \([M T^{-2} I^{-1}]\)</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> Ampère's law turns the Biot–Savart integral into a one-line result whenever symmetry makes the circulation trivial; a long solenoid's interior field is uniform and nearly zero outside.</p>
+            <p><strong>Assumptions:</strong> Steady currents only; long solenoid ($L \gg$ diameter) with end effects neglected and exterior field approximately zero; tightly wound toroid with $r$ between inner and outer winding radii.</p>
+            <p><strong>When to use:</strong> Solenoids and toroids with enough symmetry for Ampère's law; note that Ampère's law always holds for steady currents — it is the symmetry that makes the integral easy.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -858,6 +947,25 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             \qquad \text{(DERIVED FORMULA: Hall potential)}$$</div>
           <div class="f-eq">$$V_H = \frac{I B l}{n\,e\,A}
             \qquad \text{(equivalent form used in Lecture 10, with } A = l\,t\text{)}$$</div>
+          <dl>
+            <dt>\(E_H\)</dt><dd>Hall electric field [V/m] \([M L T^{-3} I^{-1}]\)</dd>
+            <dt>\(v_d\)</dt><dd>drift velocity of the carriers [m/s] \([L T^{-1}]\)</dd>
+            <dt>\(B\)</dt><dd>magnetic field [T] \([M T^{-2} I^{-1}]\)</dd>
+            <dt>\(|q|\)</dt><dd>carrier charge magnitude [C] \([I T]\)</dd>
+            <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
+            <dt>\(n\)</dt><dd>carrier density [m⁻³] \([L^{-3}]\)</dd>
+            <dt>\(A\)</dt><dd>cross-section perpendicular to the current [m²] \([L^2]\)</dd>
+            <dt>\(V_H\)</dt><dd>Hall voltage [V] \([M L^2 T^{-3} I^{-1}]\)</dd>
+            <dt>\(w\)</dt><dd>width across which the Hall voltage is measured [m] \([L]\)</dd>
+            <dt>\(t\)</dt><dd>thickness along $\vec B$ [m] \([L]\)</dd>
+            <dt>\(l\)</dt><dd>width across the Hall voltage in Lecture 10's notation [m] \([L]\)</dd>
+            <dt>\(e\)</dt><dd>elementary charge [C] \([I T]\)</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> The Hall voltage measures $B$ directly (a Hall probe), and its sign identifies the carrier type because both $q$ and $v_d$ flip sign together, pushing electrons and holes to the same edge.</p>
+            <p><strong>Assumptions:</strong> One dominant carrier species; uniform $\vec B$ perpendicular to the current; steady state reached (Hall field fully balances the magnetic force); classical conduction (no quantum Hall effects).</p>
+            <p><strong>When to use:</strong> Hall-probe measurements of $B$, carrier-density and carrier-sign determination, and Hall voltages in sensors.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -954,6 +1062,18 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             \qquad \text{(DERIVED FORMULA: potential energy of a magnetic dipole in a field)}$$</div>
           <div class="f-eq">$$W = \Delta E_{\text{pot}} = 2\mu B
             \qquad \text{(external work to turn a dipole by }180^\circ\text{)}$$</div>
+          <dl>
+            <dt>\(E_{\text{pot}}\)</dt><dd>potential energy of the dipole in the field [J] \([M L^2 T^{-2}]\)</dd>
+            <dt>\(\vec\mu\)</dt><dd>magnetic dipole moment [A·m²] \([L^2 I]\)</dd>
+            <dt>\(\vec B\)</dt><dd>external magnetic field [T] \([M T^{-2} I^{-1}]\)</dd>
+            <dt>\(W\)</dt><dd>external work to turn the dipole [J] \([M L^2 T^{-2}]\)</dd>
+            <dt>\(\mu\)</dt><dd>moment magnitude $|\vec\mu|$ [A·m²] \([L^2 I]\)</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> The energy is lowest when the dipole is parallel to the field and highest when antiparallel; turning the dipole by $180^\circ$ costs $2\mu B$.</p>
+            <p><strong>Assumptions:</strong> Uniform external field; the dipole's moment is fixed in magnitude (a rigid current loop or permanent dipole); no induced effects.</p>
+            <p><strong>When to use:</strong> Orientation energy of a loop or magnet in a field, and the work of rotating it through $180^\circ$.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -1062,13 +1182,13 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(\theta\)</dt><dd>angle between \(\mathrm d\vec l\) and \(\hat r\) [rad] \([1]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> Each short piece of wire acts as a point source
+            <p><strong>Interpretation:</strong> Each short piece of wire acts as a point source
                of magnetic field. The direction is \(\mathrm d\vec l\times\hat r\), so it is
                perpendicular to both the current and the line to the observation point.</p>
-            <p><strong>Assumptions.</strong> Steady current; thin wire with known current
+            <p><strong>Assumptions:</strong> Steady current; thin wire with known current
                distribution; magnetostatics only; for a single-element answer the element must
                be short compared with \(r\).</p>
-            <p><strong>When to use.</strong> Whenever the statement gives a <em>piece</em> of
+            <p><strong>When to use:</strong> Whenever the statement gives a <em>piece</em> of
                wire rather than a complete symmetric circuit, and whenever you need the
                <em>direction</em> of a field — the direction rule is used on its own far more
                often than the magnitude.</p>
@@ -1108,13 +1228,13 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(\alpha_{1,2}\)</dt><dd>angles subtended by the two ends at the field point, measured from the perpendicular [rad] \([1]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The field of a straight wire circles the wire and
+            <p><strong>Interpretation:</strong> The field of a straight wire circles the wire and
                falls as \(1/r\). The finite-length factor \(L/\sqrt{L^2+r^2}\) is the geometric
                "shortening": it is 0.95 at \(L = 3r\), so a wire running \(3r\) to each side
                already supplies 95 % of the infinite-wire value.</p>
-            <p><strong>Assumptions.</strong> Long wire: \(L \gg r\); wire thin compared with
+            <p><strong>Assumptions:</strong> Long wire: \(L \gg r\); wire thin compared with
                \(r\); steady current; vacuum.</p>
-            <p><strong>When to use.</strong> Any "long straight wire" or "long thin wire"
+            <p><strong>When to use:</strong> Any "long straight wire" or "long thin wire"
                statement. Use the finite factor when a length is given or when the wire is not
                long compared with \(r\).</p>
             <p><strong>Rearrangements.</strong> \(I = \dfrac{2\pi r B}{\mu_0}\) (weekly problem set
@@ -1140,11 +1260,11 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(\vec B_{\text{total}}\)</dt><dd>sum of all contributions at the field point [T] \([M T^{-2} I^{-1}]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The magnetic field at a point is the vector sum
+            <p><strong>Interpretation:</strong> The magnetic field at a point is the vector sum
                of the fields of the individual currents, because magnetostatics is linear.</p>
-            <p><strong>Assumptions.</strong> Always valid in linear magnetostatics; the
+            <p><strong>Assumptions:</strong> Always valid in linear magnetostatics; the
                individual fields must be computed with the same \(\mu_0\), i.e. vacuum.</p>
-            <p><strong>When to use.</strong> Any problem with more than one current, and any
+            <p><strong>When to use:</strong> Any problem with more than one current, and any
                "find the current that makes the field zero" problem.</p>
             <p><strong>Rearrangements.</strong> \(\vec B_4 = -(\vec B_1+\vec B_2+\vec B_3)\) for
                the zero-field condition (December 2025 Q20).</p>
@@ -1165,7 +1285,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F4 -->
         <div class="formula">
           <div class="f-eq">$$B_{\text{cable}} = \frac{\mu_0 I}{2\pi}\left(\frac{1}{r_1}-\frac{1}{r_2}\right)
-            \qquad\text{DERIVED FORMULA: two opposite parallel wires, point on their line}$$</div>
+            \qquad\text{DERIVED FORMULA: two opposite parallel wires, point on their line} \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: force between two parallel current-carrying cables}$$</div>
           <div class="f-eq">$$B_{\text{cable}} \simeq \frac{\mu_0 I s}{2\pi r^2}
             \qquad\text{APPROXIMATION: far field of a two-wire cable, } r \gg s$$</div>
           <dl>
@@ -1175,12 +1295,12 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(I\)</dt><dd>magnitude of the (equal and opposite) currents [A] \([I]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The two contributions are equal in magnitude and
+            <p><strong>Interpretation:</strong> The two contributions are equal in magnitude and
                opposite in direction, so far from the cable they nearly cancel; the residual
                field is the dipole field of the pair and falls as \(1/r^2\), not \(1/r\).</p>
-            <p><strong>Assumptions.</strong> Long wires; equal and opposite currents; the far-field
+            <p><strong>Assumptions:</strong> Long wires; equal and opposite currents; the far-field
                form needs \(r \gg s\).</p>
-            <p><strong>When to use.</strong> Any "cable", "two-core" or "mains lead" question, and
+            <p><strong>When to use:</strong> Any "cable", "two-core" or "mains lead" question, and
                any question about why cables are quiet or are twisted.</p>
             <p><strong>Rearrangements.</strong> \(B \simeq \dfrac{\mu_0 I s}{2\pi r^2}\) gives
                \(s \simeq \dfrac{2\pi r^2 B}{\mu_0 I}\) — the separation needed for a given
@@ -1209,13 +1329,13 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(r\)</dt><dd>distance between the wire axes [m] \([L]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The force per unit length is independent of the
+            <p><strong>Interpretation:</strong> The force per unit length is independent of the
                wire's material and of the segment's own length. <strong>Co-directed currents
                attract; counter-directed currents repel</strong> — the opposite of two like
                charges.</p>
-            <p><strong>Assumptions.</strong> Long, straight, thin parallel wires; the field of
+            <p><strong>Assumptions:</strong> Long, straight, thin parallel wires; the field of
                wire 1 uniform across wire 2; steady currents.</p>
-            <p><strong>When to use.</strong> Any "force between two wires" statement, and any
+            <p><strong>When to use:</strong> Any "force between two wires" statement, and any
                problem about a cable flying apart under fault current.</p>
             <p><strong>Rearrangements.</strong> \(I_2 = \dfrac{2\pi r (F/\ell)}{\mu_0 I_1}\)
                (weekly problem set 2026-11-11, Ex. 28.30).</p>
@@ -1234,7 +1354,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F6 -->
         <div class="formula">
           <div class="f-eq">$$F = \frac{\mu_0 i I a}{2\pi}\left(\frac{1}{h}-\frac{1}{h+a}\right)
-            \qquad\text{DERIVED FORMULA: net force on a square loop of side } a \text{ at height } h$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: net force on a square loop of side } a \text{ at height } h$$</div>
           <dl>
             <dt>\(F\)</dt><dd>net magnetic force on the loop [N] \([M L T^{-2}]\)</dd>
             <dt>\(i\)</dt><dd>current in the loop [A] \([I]\)</dd>
@@ -1243,15 +1363,15 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(h\)</dt><dd>distance from the wire to the near side of the loop [m] \([L]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The two sides parallel to the wire lie in the
+            <p><strong>Interpretation:</strong> The two sides parallel to the wire lie in the
                out-of-the-paper field of the wire, so they feel horizontal forces (perpendicular
                to the wire) that are equal and opposite and cancel; the near and far
                perpendicular sides feel forces towards and away from the wire, and the near one
                wins. The net force is towards the wire.</p>
-            <p><strong>Assumptions.</strong> Long straight thin wire; the loop is small compared
+            <p><strong>Assumptions:</strong> Long straight thin wire; the loop is small compared
                with the wire distances, so the field is essentially uniform across each horizontal
                side; the loop's plane contains the wire.</p>
-            <p><strong>When to use.</strong> Whenever a loop or a coil is placed next to a
+            <p><strong>When to use:</strong> Whenever a loop or a coil is placed next to a
                straight wire in the plane of the page.</p>
             <p><strong>Rearrangements.</strong> \(F = i a(B_{\text{near}}-B_{\text{far}})\),
                which is the form to quote in a solution because it shows the cancellation.</p>
@@ -1273,7 +1393,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F7 -->
         <div class="formula">
           <div class="f-eq">$$\vec\mu = I\,\pi R^2\,\hat n
-            \qquad\text{DERIVED FORMULA: magnetic moment of a planar loop}$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: magnetic moment of a planar loop}$$</div>
           <dl>
             <dt>\(\vec\mu\)</dt><dd>magnetic dipole moment [A·m² = J/T] \([I L^2]\)</dd>
             <dt>\(I\)</dt><dd>current in the loop [A] \([I]\)</dd>
@@ -1281,12 +1401,12 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(\hat n\)</dt><dd>unit normal, given by the right-hand rule [—] \([1]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> A current loop is a magnetic dipole: the moment
+            <p><strong>Interpretation:</strong> A current loop is a magnetic dipole: the moment
                points along the right-hand-rule normal and has magnitude equal to the current
                times the enclosed area.</p>
-            <p><strong>Assumptions.</strong> Planar loop with uniform current; the current is
+            <p><strong>Assumptions:</strong> Planar loop with uniform current; the current is
                held constant by an external source.</p>
-            <p><strong>When to use.</strong> Whenever a loop's field is compared with a bar
+            <p><strong>When to use:</strong> Whenever a loop's field is compared with a bar
                magnet, and whenever the work of turning a loop is asked.</p>
             <p><strong>Rearrangements.</strong> \(\mu = \pi a^2 I\) (EM week 5, Ex. 5);
                \(I = \mu/(\pi R^2)\); \(A = \mu/I\).</p>
@@ -1304,7 +1424,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F8 -->
         <div class="formula">
           <div class="f-eq">$$B_{\text{axis}}(y) = \frac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}
-            \qquad\text{DERIVED FORMULA: circular loop, point on the axis}$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: circular loop, point on the axis}$$</div>
           <div class="f-eq">$$B_{\text{centre}} = \frac{\mu_0 I}{2R}\qquad (y = 0)$$</div>
           <div class="f-eq">$$B_{\text{axis}}(y) \simeq \frac{\mu_0 I R^2}{2y^3} = \frac{\mu_0}{4\pi}\frac{2\mu}{y^3}
             \qquad\text{APPROXIMATION: } y \gg R$$</div>
@@ -1316,13 +1436,13 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(\mu\)</dt><dd>magnetic moment [A·m²] \([I L^2]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The field of a loop on its axis is even in \(y\)
+            <p><strong>Interpretation:</strong> The field of a loop on its axis is even in \(y\)
                and does <strong>not</strong> reverse when the probe crosses the loop; its
                direction is set by the current sense. Far away the loop behaves as a point
                dipole and the axial field falls as \(1/y^3\).</p>
-            <p><strong>Assumptions.</strong> Thin circular loop, quasi-static current,
+            <p><strong>Assumptions:</strong> Thin circular loop, quasi-static current,
                observation point on the axis; the far-field form needs \(y \gg R\).</p>
-            <p><strong>When to use.</strong> Any "field on the axis of a loop" statement, and any
+            <p><strong>When to use:</strong> Any "field on the axis of a loop" statement, and any
                "field at the centre of a loop" statement (set \(y = 0\)).</p>
             <p><strong>Rearrangements.</strong> \(I = \dfrac{2RB}{N\mu_0}\) for an \(N\)-turn
                coil at its centre (weekly problem set 2026-11-18, Opg. 28.45(b));
@@ -1346,7 +1466,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F9 -->
         <div class="formula">
           <div class="f-eq">$$B_{\text{flat coil}} = \frac{\mu_0 n I}{2R}
-            \qquad\text{DERIVED FORMULA: } n \text{ coplanar turns of radius } R$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: } n \text{ coplanar turns of radius } R$$</div>
           <dl>
             <dt>\(n\)</dt><dd>number of turns in the flat coil (dimensionless) \([1]\)</dd>
             <dt>\(I\)</dt><dd>current in each turn [A] \([I]\)</dd>
@@ -1354,11 +1474,11 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(B\)</dt><dd>field at the centre of the coil [T] \([M T^{-2} I^{-1}]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> Coplanar turns act as independent loops whose
+            <p><strong>Interpretation:</strong> Coplanar turns act as independent loops whose
                fields add exactly at the common centre.</p>
-            <p><strong>Assumptions.</strong> All turns in one plane, same radius, same current
+            <p><strong>Assumptions:</strong> All turns in one plane, same radius, same current
                sense.</p>
-            <p><strong>When to use.</strong> "A flat coil of \(n\) turns" or "a pancake coil".</p>
+            <p><strong>When to use:</strong> "A flat coil of \(n\) turns" or "a pancake coil".</p>
             <p><strong>Rearrangements.</strong> \(I = \dfrac{2RB}{n\mu_0}\); \(n = \dfrac{2RB}{\mu_0 I}\).</p>
             <p><strong>Worked example.</strong> \(n = 100\), \(I = 1.00\,\mathrm{A}\),
                \(R = 0.0200\,\mathrm{m}\):
@@ -1378,11 +1498,11 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(I_{\text{enc}}\)</dt><dd>current threading the surface bounded by the loop [A] \([I]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The field lines that thread the surface are
+            <p><strong>Interpretation:</strong> The field lines that thread the surface are
                counted once; the law converts Biot–Savart's integral into a line integral
                whenever the symmetry makes the latter trivial.</p>
-            <p><strong>Assumptions.</strong> Steady currents, magnetostatics, vacuum.</p>
-            <p><strong>When to use.</strong> Whenever the geometry has enough symmetry —
+            <p><strong>Assumptions:</strong> Steady currents, magnetostatics, vacuum.</p>
+            <p><strong>When to use:</strong> Whenever the geometry has enough symmetry —
                solenoid, toroid, infinite sheet, long wire — that the field is constant in
                magnitude and known in direction along a convenient closed path.</p>
             <p><strong>Rearrangements.</strong> \(B\,\ell_{\text{eff}} = \mu_0 I_{\text{enc}}\)
@@ -1399,7 +1519,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F11 -->
         <div class="formula">
           <div class="f-eq">$$B_{\text{solenoid}} = \mu_0 n I = \mu_0\frac{N I}{L}
-            \qquad\text{DERIVED FORMULA: interior field of a long solenoid}$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: interior field of a long solenoid}$$</div>
           <dl>
             <dt>\(n\)</dt><dd>turns per unit length [m⁻¹] \([L^{-1}]\)</dd>
             <dt>\(N\)</dt><dd>total number of turns [—] \([1]\)</dd>
@@ -1408,12 +1528,12 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(B\)</dt><dd>interior field [T] \([M T^{-2} I^{-1}]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> A long solenoid produces a uniform interior
+            <p><strong>Interpretation:</strong> A long solenoid produces a uniform interior
                field and a negligible exterior field; it is the practical way of making a
                strong field from modest currents.</p>
-            <p><strong>Assumptions.</strong> \(L \gg 2R\) (long solenoid), so end effects are
+            <p><strong>Assumptions:</strong> \(L \gg 2R\) (long solenoid), so end effects are
                negligible; steady current; vacuum.</p>
-            <p><strong>When to use.</strong> "A long solenoid", "a coil of \(N\) turns and
+            <p><strong>When to use:</strong> "A long solenoid", "a coil of \(N\) turns and
                length \(L\)", and any question asking for the current that produces a given
                field inside a coil.</p>
             <p><strong>Rearrangements.</strong> \(I = \dfrac{BL}{\mu_0 N}\) (weekly problem set
@@ -1433,7 +1553,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F12 -->
         <div class="formula">
           <div class="f-eq">$$B_{\text{toroid}} = \frac{\mu_0 N I}{2\pi r}
-            \qquad\text{DERIVED FORMULA: field inside a toroid}$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: field inside a toroid}$$</div>
           <dl>
             <dt>\(N\)</dt><dd>total number of turns in the toroid [—] \([1]\)</dd>
             <dt>\(I\)</dt><dd>current in each turn [A] \([I]\)</dd>
@@ -1441,11 +1561,11 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(B\)</dt><dd>field inside the winding [T] \([M T^{-2} I^{-1}]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The toroid is a solenoid bent into a ring; the
+            <p><strong>Interpretation:</strong> The toroid is a solenoid bent into a ring; the
                field is confined to the ring and falls as \(1/r\) inside it.</p>
-            <p><strong>Assumptions.</strong> Tightly wound toroid; \(r\) between the inner and
+            <p><strong>Assumptions:</strong> Tightly wound toroid; \(r\) between the inner and
                outer winding radius; steady current.</p>
-            <p><strong>When to use.</strong> "A toroid of \(N\) turns and mean radius \(r\)".</p>
+            <p><strong>When to use:</strong> "A toroid of \(N\) turns and mean radius \(r\)".</p>
             <p><strong>Rearrangements.</strong> \(I = \dfrac{2\pi r B}{\mu_0 N}\);
                \(N = \dfrac{2\pi r B}{\mu_0 I}\).</p>
             <p><strong>Worked example.</strong> \(N = 400\), \(I = 3.00\,\mathrm{A}\),
@@ -1461,7 +1581,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F13 -->
         <div class="formula">
           <div class="f-eq">$$E_{\text{pot}} = -\vec\mu\cdot\vec B
-            \qquad\text{DERIVED FORMULA: potential energy of a magnetic dipole}$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: potential energy of a magnetic dipole}$$</div>
           <div class="f-eq">$$W = \Delta E_{\text{pot}} = 2\mu B
             \qquad\text{(external work to turn a dipole by }180^\circ\text{)}$$</div>
           <dl>
@@ -1471,12 +1591,12 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(W\)</dt><dd>external work [J] \([M L^2 T^{-2}]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The dipole's minimum-energy orientation is
+            <p><strong>Interpretation:</strong> The dipole's minimum-energy orientation is
                parallel to the field; turning it through \(180^\circ\) costs \(2\mu B\).</p>
-            <p><strong>Assumptions.</strong> The external field is uniform over the loop
+            <p><strong>Assumptions:</strong> The external field is uniform over the loop
                (equivalently, the loop is small compared with the field's variation length);
                the current is held constant by an external source.</p>
-            <p><strong>When to use.</strong> Whenever a loop's orientation relative to a field is
+            <p><strong>When to use:</strong> Whenever a loop's orientation relative to a field is
                changed, or the energy difference between two orientations is asked.</p>
             <p><strong>Rearrangements.</strong> \(\mu = \dfrac{W}{2B}\);
                \(B = \dfrac{W}{2\mu}\); \(\theta = \arccos\!\left(-\dfrac{U}{\mu B}\right)\).</p>
@@ -1508,12 +1628,12 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> Charge piles up on one side of the conductor until
+            <p><strong>Interpretation:</strong> Charge piles up on one side of the conductor until
                the electrostatic force it creates exactly cancels the magnetic force on the moving
                carriers. This is the equilibrium that produces the measurable Hall voltage.</p>
-            <p><strong>Assumptions.</strong> One dominant carrier species; \(\vec B\) uniform and
+            <p><strong>Assumptions:</strong> One dominant carrier species; \(\vec B\) uniform and
                perpendicular to the current; steady state; classical model.</p>
-            <p><strong>When to use.</strong> Any Hall-probe, Hall-plate or carrier-density
+            <p><strong>When to use:</strong> Any Hall-probe, Hall-plate or carrier-density
                problem, and any problem that needs the drift velocity of the carriers.</p>
             <p><strong>Rearrangements.</strong> \(E_H = v_d B\); \(v_d = \dfrac{I}{n|q|wt}\);
                \(B = \dfrac{E_H}{v_d}\).</p>
@@ -1536,7 +1656,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F15 -->
         <div class="formula">
           <div class="f-eq">$$V_H = E_H w = v_d B w = \frac{I B}{n\,|q|\,t}
-            \qquad\text{DERIVED FORMULA: Hall potential}$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: Hall potential}$$</div>
           <div class="f-eq">$$V_H = \frac{I B l}{n\,e\,A}\qquad\text{(Lecture 10 form, } A = l\,t\text{)}$$</div>
           <dl>
             <dt>\(V_H\)</dt><dd>Hall voltage across the ribbon [V] \([M L^2 T^{-3} I^{-1}]\)</dd>
@@ -1548,12 +1668,12 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(|q|\)</dt><dd>carrier charge magnitude [C] \([I T]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The Hall voltage is proportional to the field,
+            <p><strong>Interpretation:</strong> The Hall voltage is proportional to the field,
                to the current and to \(1/t\), and independent of the width. A Hall plate is
                therefore a direct field probe.</p>
-            <p><strong>Assumptions.</strong> One carrier type; \(\vec B \perp \vec I\); steady
+            <p><strong>Assumptions:</strong> One carrier type; \(\vec B \perp \vec I\); steady
                state; classical model; thin ribbon.</p>
-            <p><strong>When to use.</strong> Any Hall measurement; the bridge to the mass
+            <p><strong>When to use:</strong> Any Hall measurement; the bridge to the mass
                spectrometer and the brushless-motor position sensor.</p>
             <p><strong>Rearrangements.</strong> \(n = \dfrac{I B}{e\,t\,|V_H|}\);
                \(B = \dfrac{n\,e\,t\,V_H}{I}\); \(t = \dfrac{I B}{n|q|V_H}\).</p>
@@ -1575,7 +1695,7 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F16 -->
         <div class="formula">
           <div class="f-eq">$$n = \frac{I B}{e\,t\,|V_H|}
-            \qquad\text{DERIVED FORMULA: carrier density from a Hall measurement}$$</div>
+            \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: carrier density from a Hall measurement}$$</div>
           <div class="f-eq">$$B = \frac{n\,e\,t\,V_H}{I}
             \qquad\text{DERIVED FORMULA: field from a Hall measurement (Hall probe)}$$</div>
           <dl>
@@ -1587,12 +1707,12 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             <dt>\(B\)</dt><dd>perpendicular field [T] \([M T^{-2} I^{-1}]\)</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The same measurement yields either the carrier
+            <p><strong>Interpretation:</strong> The same measurement yields either the carrier
                density (if the field is known) or the field (if the material is known). This is
                the inverse of Biot–Savart: it <em>measures</em> a field instead of producing one.</p>
-            <p><strong>Assumptions.</strong> As for the Hall potential above; the ribbon's
+            <p><strong>Assumptions:</strong> As for the Hall potential above; the ribbon's
                calibration (its \(n\) and \(t\)) must be known for the field mode.</p>
-            <p><strong>When to use.</strong> Hall-probe calibration and carrier-density
+            <p><strong>When to use:</strong> Hall-probe calibration and carrier-density
                measurement.</p>
             <p><strong>Rearrangements.</strong> \(I = \dfrac{n\,e\,t\,V_H}{B}\);
                \(t = \dfrac{I B}{n\,e\,|V_H|}\).</p>
@@ -1622,12 +1742,12 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
           </dl>
           <div class="f-meta">
             <p><strong>Status:</strong> DERIVED FORMULA UNDER ASSUMPTIONS (the undeflected speed in uniform crossed fields, imported from `magnetic-fields-forces`; it needs the field to be uniform and the two forces to cancel exactly).</p>
-            <p><strong>Interpretation.</strong> A particle with \(qE = qvB\) feels no net
+            <p><strong>Interpretation:</strong> A particle with \(qE = qvB\) feels no net
                transverse force and passes undeflected; a particle in a uniform field follows a
                circle of radius \(r = mv/(|q|B_0)\).</p>
-            <p><strong>Assumptions.</strong> Fields uniform and mutually perpendicular;
+            <p><strong>Assumptions:</strong> Fields uniform and mutually perpendicular;
                non-relativistic; the particle's own field negligible.</p>
-            <p><strong>When to use.</strong> Listed here for continuity only — these belong to
+            <p><strong>When to use:</strong> Listed here for continuity only — these belong to
                <a href="../magnetic-fields-forces/index.html">Magnetic Fields & Forces</a>.</p>
             <p><strong>Rearrangements.</strong> \(E = vB\); \(v = |q|B_0 r/m\);
                \(\Delta r = r\,\dfrac{\Delta m}{m}\) (note 10, Exercise C).</p>
@@ -1644,17 +1764,19 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
         <!-- F18 -->
         <div class="formula">
           <div class="f-eq">$$\mu_0 = 4\pi\times10^{-7}\,\mathrm{T\,m/A},\qquad
-            e = 1.602\times10^{-19}\,\mathrm{C},\qquad u = 1.661\times10^{-27}\,\mathrm{kg}$$</div>
+            e = 1.602\times10^{-19}\,\mathrm{C},\qquad u = 1.661\times10^{-27}\,\mathrm{kg} \qquad\text{DEFINITION: vacuum permeability and elementary charge}$$</div>
           <dl>
             <dt>\(\mu_0\)</dt><dd>vacuum permeability [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
             <dt>\(e\)</dt><dd>elementary charge [C] \([I T]\) — exact by definition since SI 2019</dd>
             <dt>\(u\)</dt><dd>atomic mass unit [kg] \([M]\) — approximate</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Interpretation.</strong> The three constants used throughout this topic.
+            <p><strong>Interpretation:</strong> The three constants used throughout this topic.
                Since the 2019 SI redefinition \(\mu_0\) is a <em>measured</em> constant, within
                \(10^{-9}\) of \(4\pi\times10^{-7}\,\mathrm{T\,m/A}\); all calculations here use
                that value, which is accurate to that bound for the significant figures involved.</p>
+            <p><strong>Assumptions:</strong> Exact SI values of the constants; non-relativistic regime.</p>
+            <p><strong>When to use:</strong> Whenever these constants enter a calculation — throughout electromagnetism.</p>
             <p><strong>Dimensional check.</strong> \([\mu_0] = \mathrm{T\,m/A} = \mathrm{kg\,m\,s^{-2}\,A^{-2}}\),
                so \([\mu_0 I/(2\pi r)] = \mathrm{kg\,s^{-2}A^{-1}} = \mathrm{T}\) ✓,
                \([\mu_0 I_1I_2/(2\pi r)] = \mathrm{kg\,m\,s^{-2}} = \mathrm{N/m}\) ✓,
@@ -2481,11 +2603,11 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
           </ul>
         </div>
 
-        <div id="calc-slot-1"></div>
-        <div id="calc-slot-2"></div>
-        <div id="calc-slot-3"></div>
-        <div id="calc-slot-4"></div>
-        <div id="calc-slot-5"></div>
+        <div id="biot-savart-element"><div id="calc-slot-1"></div></div>
+        <div id="long-straight-wire-field"><div id="calc-slot-2"></div></div>
+        <div id="parallel-wires-force"><div id="calc-slot-3"></div></div>
+        <div id="current-loop-axis-field"><div id="calc-slot-4"></div></div>
+        <div id="hall-potential"><div id="calc-slot-5"></div></div>
 
         <script>
         (function () {
@@ -2905,6 +3027,24 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
               \qquad r_k^2=x_k^2+r^2,\qquad \sin\theta_k=\frac{r}{\sqrt{x_k^2+r^2}}\]
               \[B_{\mathrm{analytic}}=\frac{\mu_0 I}{2\pi r}\cdot\frac{L}{\sqrt{L^2+r^2}}\;\xrightarrow{\,L\gg r\,}\;\frac{\mu_0 I}{2\pi r}\]
             </div>
+            <dl>
+              <dt>\(B_{\mathrm{num}}\)</dt><dd>field from the discrete element sum [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(\mu_0\)</dt><dd>vacuum permeability \(4\pi\times10^{-7}\) [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
+              <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
+              <dt>\(\Delta l\)</dt><dd>length of one element [m] \([L]\)</dd>
+              <dt>\(\theta_k\)</dt><dd>angle between element $k$ and the line to $P$ [rad] \([1]\)</dd>
+              <dt>\(r_k\)</dt><dd>distance from element $k$ to $P$ [m] \([L]\)</dd>
+              <dt>\(x_k\)</dt><dd>position of element $k$ along the wire [m] \([L]\)</dd>
+              <dt>\(B_{\mathrm{analytic}}\)</dt><dd>analytic field of the straight wire [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(L\)</dt><dd>half-length of the wire [m] \([L]\)</dd>
+              <dt>\(r\)</dt><dd>perpendicular distance from the wire to $P$ [m] \([L]\)</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS (Biot–Savart sum over wire elements; the analytic limit is the long thin straight wire in vacuum).</p>
+              <p><strong>Interpretation:</strong> The field is the sum of $1/r^2$ element contributions; doubling the distance halves each contribution but doubles the number of elements that count, so the total falls as $1/r$.</p>
+              <p><strong>Assumptions:</strong> Straight, thin wire; steady current; vacuum ($\mu_0$); every element's contribution points the same way (observation point in the perpendicular bisector plane), so magnitudes may be added; the element sum approaches the integral as the number of elements grows.</p>
+              <p><strong>When to use:</strong> Building the field of a wire from elements, and checking the $1/r$ law against its $1/r^2$ element law.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2985,6 +3125,24 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
               \qquad \vec B=\vec B_1+\vec B_2\]
               \[\frac{F}{\ell}=\frac{\mu_0 I_1I_2}{2\pi s},
               \qquad B_{\mathrm{far}}=\frac{\mu_0 I s}{2\pi r^2}\quad(\text{net current zero: } I\text{ out, }-I\text{ back, separation }s)\]
+            </div>
+            <dl>
+              <dt>\(\vec B_i(\vec r)\)</dt><dd>field of wire $i$ at the observation point [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(\mu_0\)</dt><dd>vacuum permeability \(4\pi\times10^{-7}\) [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
+              <dt>\(I_i\)</dt><dd>current in wire $i$ [A] \([I]\)</dd>
+              <dt>\(\vec r_i\)</dt><dd>position of wire $i$ [m] \([L]\)</dd>
+              <dt>\(\hat z_i\)</dt><dd>current direction of wire $i$ [—] \([1]\)</dd>
+              <dt>\(\vec B\)</dt><dd>total field, the vector sum \(\vec B_1+\vec B_2\) [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(F/\ell\)</dt><dd>magnetic force per unit length between the wires [N/m] \([M T^{-2}]\)</dd>
+              <dt>\(s\)</dt><dd>wire separation [m] \([L]\)</dd>
+              <dt>\(B_{\mathrm{far}}\)</dt><dd>far-field magnitude of a two-conductor cable [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(r\)</dt><dd>observation distance from the cable [m] \([L]\)</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS (long straight wires in vacuum; the cable far field is the $r \gg s$ approximation of two equal and opposite currents).</p>
+              <p><strong>Interpretation:</strong> Fields from the two wires add as vectors; co-directed currents attract, opposite currents repel, and a cable carrying out and back nearly cancels far away.</p>
+              <p><strong>Assumptions:</strong> Infinitely long, straight, thin wires with steady currents; vacuum; the compass needle follows the local field; Earth's field uniform and horizontal when switched on.</p>
+              <p><strong>When to use:</strong> Two parallel wires, attraction/repulsion of conductors, and the near-cancellation of a two-core cable.</p>
             </div>
           </div>
           <div class="callout assumption">
@@ -3078,6 +3236,24 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
               \qquad B_{\mathrm{loop}}(y)=\frac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}\]
               \[B_{\mathrm{dipole}}(y)=\frac{\mu_0 I R^2}{2y^3},\qquad
               B_{\mathrm{sol}}(y)=\frac{\mu_0 n I}{2}\left[\frac{y+L/2}{\sqrt{R^2+(y+L/2)^2}}-\frac{y-L/2}{\sqrt{R^2+(y-L/2)^2}}\right]\]
+            </div>
+            <dl>
+              <dt>\(B_{\mathrm{num}}(y)\)</dt><dd>numerical on-axis field from the element sum [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(\mu_0\)</dt><dd>vacuum permeability \(4\pi\times10^{-7}\) [T·m/A] \([M L T^{-2} I^{-2}]\)</dd>
+              <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
+              <dt>\(R\)</dt><dd>loop or coil radius [m] \([L]\)</dd>
+              <dt>\(y\)</dt><dd>axial distance from the centre [m] \([L]\)</dd>
+              <dt>\(B_{\mathrm{loop}}(y)\)</dt><dd>exact on-axis field of a circular loop [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(B_{\mathrm{dipole}}(y)\)</dt><dd>point-dipole far field of the loop [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(B_{\mathrm{sol}}(y)\)</dt><dd>on-axis field of a finite solenoid [T] \([M T^{-2} I^{-1}]\)</dd>
+              <dt>\(n\)</dt><dd>turns per unit length [m⁻¹] \([L^{-1}]\)</dd>
+              <dt>\(L\)</dt><dd>solenoid length [m] \([L]\)</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS (exact on-axis loop and solenoid fields; the dipole form is the $y \gg R$ approximation).</p>
+              <p><strong>Interpretation:</strong> A loop on its axis is a point dipole far away ($1/y^3$ fall-off), while a finite solenoid's axial field is the sum of its turn contributions.</p>
+              <p><strong>Assumptions:</strong> Perfectly circular turns of negligible wire thickness; vacuum, no magnetic material; steady currents; observation point on the axis; the dipole form needs $y \gg R$.</p>
+              <p><strong>When to use:</strong> Loop and coil fields on the axis, the point-dipole far field, and finite-solenoid fields.</p>
             </div>
           </div>
           <div class="callout assumption">
@@ -4382,40 +4558,40 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
             </thead>
             <tbody>
               <tr><td><code>EMW5-EX1</code></td><td>Which statements about $\vec B$ on the axis of a circular loop are correct (options A–H)?</td><td>2.5</td><td>$B_x = \mu_0 I R^2/2(x^2+R^2)^{3/2}$</td><td>Right-hand rule for the direction; evaluate $B(0)$ and the far-field limit</td><td><strong>A and E</strong> are correct (B, C, D, F, G wrong)</td><td><code>Exercises_and_Solutions_Exercises_EM_week5_pdf.txt</code> + <code>..._solutions_pdf.txt</code></td></tr>
-              <tr><td><code>EMW5-EX2</code></td><td>Energy difference between two orientations of a proton dipole in a long coil (500 turns per metre, 12.0 A)</td><td>2.6, 2.5</td><td>$B=\mu_0 nI$; $E=-\vec\mu\cdot\vec B$</td><td>Compute $B$, then $E_A-E_B = 2\mu_p B$</td><td><strong>A)</strong> $E_A-E_B = 2.13\times10^{-28}$ J</td><td>EM week 5 + solutions</td></tr>
-              <tr><td><code>EMW5-EX3</code></td><td>Induced current in a circular conductor of radius 20.0 cm in a growing field $B(t)=B_0(1-e^{-t/t_0})$</td><td>2.6 + induction</td><td>$\varepsilon = \mathrm d\Phi/\mathrm dt$; $I=\varepsilon/R_0$</td><td>Faraday + Lenz; $I(t)=\pi a^2B_0 e^{-t/t_0}/(R_0 t_0)$</td><td>Clockwise for increasing $B$; $I(0)=0.628$ A for $a=20.0$ cm, $B_0=0.1$ T, $t_0=2.00$ ms, $R_0=10.0$ Ω</td><td>EM week 5 + solutions</td></tr>
-              <tr><td><code>EMW5-EX4</code></td><td>Induced emf and current in a small loop at the centre of a loop carrying $I_0\cos\omega t$</td><td>2.5, 2.6</td><td>$\varepsilon=-\mathrm d\Phi/\mathrm dt$; $B=\mu_0 I/2R$</td><td>Two derivatives, then compare $B_i$ with $B_{\text{outer}}$</td><td>$\varepsilon = \pi r^2\mu_0 I_0\omega\sin\omega t/(2R)$; ratio $\pi r\mu_0\omega/R_0 \approx 1.24\times10^{-4}$</td><td>EM week 5 + solutions</td></tr>
+              <tr><td><span class="ex-id" id="EMW5-EX2">EMW5-EX2</span></td><td>Energy difference between two orientations of a proton dipole in a long coil (500 turns per metre, 12.0 A)</td><td>2.6, 2.5</td><td>$B=\mu_0 nI$; $E=-\vec\mu\cdot\vec B$</td><td>Compute $B$, then $E_A-E_B = 2\mu_p B$</td><td><strong>A)</strong> $E_A-E_B = 2.13\times10^{-28}$ J</td><td>EM week 5 + solutions</td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-EMW5-EX3">EMW5-EX3</span></td><td>Induced current in a circular conductor of radius 20.0 cm in a growing field $B(t)=B_0(1-e^{-t/t_0})$</td><td>2.6 + induction</td><td>$\varepsilon = \mathrm d\Phi/\mathrm dt$; $I=\varepsilon/R_0$</td><td>Faraday + Lenz; $I(t)=\pi a^2B_0 e^{-t/t_0}/(R_0 t_0)$</td><td>Clockwise for increasing $B$; $I(0)=0.628$ A for $a=20.0$ cm, $B_0=0.1$ T, $t_0=2.00$ ms, $R_0=10.0$ Ω</td><td>EM week 5 + solutions</td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-EMW5-EX4">EMW5-EX4</span></td><td>Induced emf and current in a small loop at the centre of a loop carrying $I_0\cos\omega t$</td><td>2.5, 2.6</td><td>$\varepsilon=-\mathrm d\Phi/\mathrm dt$; $B=\mu_0 I/2R$</td><td>Two derivatives, then compare $B_i$ with $B_{\text{outer}}$</td><td>$\varepsilon = \pi r^2\mu_0 I_0\omega\sin\omega t/(2R)$; ratio $\pi r\mu_0\omega/R_0 \approx 1.24\times10^{-4}$</td><td>EM week 5 + solutions</td></tr>
               <tr><td><code>EMW5-EX5</code></td><td>Work needed to rotate a small inner loop by 180° inside a big outer loop</td><td>2.5 dipole</td><td>$W = 2\mu B$; $B=\mu_0 I_1/2b$; $\mu=\pi a^2 I_2$</td><td>Energy difference between the parallel and the antiparallel orientation</td><td><strong>F)</strong> $W = 1.97$ nJ</td><td>EM week 5 + solutions</td></tr>
-              <tr><td><code>WPS-20261111-2746</code></td><td>Carrier density of free electrons from a measured Hall voltage</td><td>2.7</td><td>$n = IB/(|q|\,t\,|V_H|)$</td><td>Rearrange the Hall formula</td><td>$n = 3.7\times10^{28}$ electrons/m³ (from $I=78$ A, $B=2.29$ T, $V_H=131$ µV, $t=0.23$ mm)</td><td><code>opgave-transcripts/20261111__Opgaver_fra_forelsningen-1.md</code> — <em>weekly problem set (statement reconstructed)</em></td></tr>
+              <tr><td><span class="ex-id" id="WPS-20261111-2746">WPS-20261111-2746</span></td><td>Carrier density of free electrons from a measured Hall voltage</td><td>2.7</td><td>$n = IB/(|q|\,t\,|V_H|)$</td><td>Rearrange the Hall formula</td><td>$n = 3.7\times10^{28}$ electrons/m³ (from $I=78$ A, $B=2.29$ T, $V_H=131$ µV, $t=0.23$ mm)</td><td><code>opgave-transcripts/20261111__Opgaver_fra_forelsningen-1.md</code> — <em>weekly problem set (statement reconstructed)</em></td></tr>
               <tr><td><code>WPS-20261111-2812</code></td><td>Field contribution of a short wire element, and of a second, heavier wire</td><td>2.1</td><td>$\mathrm dB = \mu_0 I \mathrm dl\sin\theta/(4\pi r^2)$</td><td>Single-element formula, then double the current and add</td><td>$\mathrm dB_1 = 1.02\times10^{-7}$ T; total $B = 3.06\times10^{-7}$ T</td><td><code>opgave-transcripts/20261111__Opgaver_fra_forelsningen-2.md</code> — <em>weekly problem set (statement reconstructed)</em></td></tr>
-              <tr><td><code>WPS-20261111-2830</code></td><td>Unknown current in a second wire given the force per unit length</td><td>2.4</td><td>$F/\ell = \mu_0 I_1I_2/(2\pi r)$</td><td>Invert for $I_2$; the sign gives the direction</td><td>$I_2 = 8.33$ A; the wires <strong>repel</strong>, so the currents are opposite</td><td><code>opgave-transcripts/20261111__Opgaver_fra_forelsningen-3.md</code> — <em>weekly problem set (statement reconstructed)</em></td></tr>
+              <tr><td><span class="ex-id" id="WPS-20261111-2830">WPS-20261111-2830</span></td><td>Unknown current in a second wire given the force per unit length</td><td>2.4</td><td>$F/\ell = \mu_0 I_1I_2/(2\pi r)$</td><td>Invert for $I_2$; the sign gives the direction</td><td>$I_2 = 8.33$ A; the wires <strong>repel</strong>, so the currents are opposite</td><td><code>opgave-transcripts/20261111__Opgaver_fra_forelsningen-3.md</code> — <em>weekly problem set (statement reconstructed)</em></td></tr>
               <tr><td><code>WPS-20261118-2845</code></td><td>Given $B=91.4$ T, find $I$ in (a) a long wire, (b) a 100-turn loop, (c) a solenoid</td><td>2.2, 2.5, 2.6</td><td>$B=\mu_0 I/2\pi r$; $B=\mu_0 NI/2R$; $B=\mu_0 NI/L$</td><td>Three inversions of the same physics</td><td>(a) $9.14\times10^{6}$ A; (b) $6.11\times10^{5}$ A; (c) $582$ A</td><td><code>opgave-transcripts/20261118__Opgaver_fra_forelsningen-1.md</code> — <em>weekly problem set (statement reconstructed)</em></td></tr>
-              <tr><td><code>NOTE10-EX1</code></td><td>Where do chlorine isotopes land in a mass spectrometer?</td><td>adjacent (2.7 bridge)</td><td>$r = mE/(|q|BB_0)$; landing distance $2r$</td><td>Circular motion + energy</td><td>$r_{35} = 0.1813$ m, $r_{37} = 0.1917$ m; separation $2.1$ cm; 75.8 % / 24.2 %; $\bar m = 35.45$ u</td><td><code>allSlides_noter_10_magnetfeltet_fra_en_stroem_v2_html.txt</code></td></tr>
-              <tr><td><code>NOTE10-EX2</code></td><td>Cyclotron at Risø: frequency, energy, radius, number of turns</td><td>adjacent</td><td>$f = |q|B/(2\pi m)$; $K_{\max}=q^2B^2R^2/2m$</td><td>Relate $r = mv/qB$ to $K$</td><td>$f = 27.4$ MHz at 1.8 T; $K = 2.643\times10^{-12}$ J; $R = 0.326$ m; $v = 5.6\times10^{7}$ m/s; $N = 236$ turns; $T = 36.5$ ns; $NT = 8.6$ µs</td><td>note 10</td></tr>
-              <tr><td><code>NOTE10-EX3</code></td><td>Hall voltage of a Hall sensor in a brushless motor</td><td>2.7</td><td>$|V_H| = IB/(net)$</td><td>Direct substitution</td><td>$12.5$ mV at 40 mT; $16$ µV in the Earth's 50 µT field</td><td>note 10</td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EX1">NOTE10-EX1</span></td><td>Where do chlorine isotopes land in a mass spectrometer?</td><td>adjacent (2.7 bridge)</td><td>$r = mE/(|q|BB_0)$; landing distance $2r$</td><td>Circular motion + energy</td><td>$r_{35} = 0.1813$ m, $r_{37} = 0.1917$ m; separation $2.1$ cm; 75.8 % / 24.2 %; $\bar m = 35.45$ u</td><td><code>allSlides_noter_10_magnetfeltet_fra_en_stroem_v2_html.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EX2">NOTE10-EX2</span></td><td>Cyclotron at Risø: frequency, energy, radius, number of turns</td><td>adjacent</td><td>$f = |q|B/(2\pi m)$; $K_{\max}=q^2B^2R^2/2m$</td><td>Relate $r = mv/qB$ to $K$</td><td>$f = 27.4$ MHz at 1.8 T; $K = 2.643\times10^{-12}$ J; $R = 0.326$ m; $v = 5.6\times10^{7}$ m/s; $N = 236$ turns; $T = 36.5$ ns; $NT = 8.6$ µs</td><td>note 10</td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EX3">NOTE10-EX3</span></td><td>Hall voltage of a Hall sensor in a brushless motor</td><td>2.7</td><td>$|V_H| = IB/(net)$</td><td>Direct substitution</td><td>$12.5$ mV at 40 mT; $16$ µV in the Earth's 50 µT field</td><td>note 10</td></tr>
               <tr><td><code>NOTE10-EX4</code></td><td>Compass deflection next to a 2.0 A wire</td><td>2.2</td><td>$B=\mu_0 I/2\pi r$; compass as a dipole</td><td>Vector sum with the Earth's field</td><td>$B = 40$ µT at 1.0 cm; the needle deflects 67°</td><td>note 10</td></tr>
-              <tr><td><code>NOTE10-EX5</code></td><td>Field of a 2.0 mm piece of a 2.0 A wire at 3.0 cm</td><td>2.1</td><td>$\mathrm dB = \mu_0 I\mathrm dl\sin\theta/(4\pi r^2)$</td><td>Single element, $\theta = 30^\circ$</td><td>$\mathrm dB = 2.2\times10^{-7}$ T $= 0.22$ µT, into the page</td><td>note 10</td></tr>
-              <tr><td><code>NOTE10-EX6</code></td><td>Force between the two conductors of a lamp cable</td><td>2.4</td><td>$F/\ell = \mu_0 I_1I_2/2\pi r$</td><td>Insert values; compare with the weight of 1 m of copper</td><td>$F/\ell = 2.0\times10^{-4}$ N/m, <strong>repulsive</strong>; $0.088$ N/m is the weight ($g=9.82$ m/s²); $50$ N/m at 1.0 kA</td><td>note 10</td></tr>
-              <tr><td><code>NOTE10-EXA</code></td><td>How sharp is the velocity filter?</td><td>adjacent</td><td>$v=E/B$; transverse acceleration</td><td>Uniform transverse acceleration over the plate length</td><td>A 5.0 % excess is deflected $2.2$ mm and misses a 2.0 mm slit; ≈2 % passes</td><td>note 10</td></tr>
-              <tr><td><code>NOTE10-EXB</code></td><td>Deuterons in a cyclotron</td><td>adjacent</td><td>$f = qB/2\pi m$; $K=q^2B^2R^2/2m$</td><td>As NOTE10-EX2</td><td>$K = 8.3$ MeV; $f = 13.7$ MHz</td><td>note 10</td></tr>
-              <tr><td><code>NOTE10-EXC</code></td><td>Resolving CO and N₂ in the Rosetta mass spectrometer</td><td>adjacent</td><td>$2r = 2mv/(|q|B_0)$; $2\Delta r = 2\Delta m\, v/(|q|B_0)$</td><td>Compare the two masses</td><td>$\Delta r = 3.87\times10^{-5}$ m; $2\Delta r = 77$ µm; $\Delta m/m = 0.040$ %</td><td>note 10</td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EX5">NOTE10-EX5</span></td><td>Field of a 2.0 mm piece of a 2.0 A wire at 3.0 cm</td><td>2.1</td><td>$\mathrm dB = \mu_0 I\mathrm dl\sin\theta/(4\pi r^2)$</td><td>Single element, $\theta = 30^\circ$</td><td>$\mathrm dB = 2.2\times10^{-7}$ T $= 0.22$ µT, into the page</td><td>note 10</td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EX6">NOTE10-EX6</span></td><td>Force between the two conductors of a lamp cable</td><td>2.4</td><td>$F/\ell = \mu_0 I_1I_2/2\pi r$</td><td>Insert values; compare with the weight of 1 m of copper</td><td>$F/\ell = 2.0\times10^{-4}$ N/m, <strong>repulsive</strong>; $0.088$ N/m is the weight ($g=9.82$ m/s²); $50$ N/m at 1.0 kA</td><td>note 10</td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EXA">NOTE10-EXA</span></td><td>How sharp is the velocity filter?</td><td>adjacent</td><td>$v=E/B$; transverse acceleration</td><td>Uniform transverse acceleration over the plate length</td><td>A 5.0 % excess is deflected $2.2$ mm and misses a 2.0 mm slit; ≈2 % passes</td><td>note 10</td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EXB">NOTE10-EXB</span></td><td>Deuterons in a cyclotron</td><td>adjacent</td><td>$f = qB/2\pi m$; $K=q^2B^2R^2/2m$</td><td>As NOTE10-EX2</td><td>$K = 8.3$ MeV; $f = 13.7$ MHz</td><td>note 10</td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EXC">NOTE10-EXC</span></td><td>Resolving CO and N₂ in the Rosetta mass spectrometer</td><td>adjacent</td><td>$2r = 2mv/(|q|B_0)$; $2\Delta r = 2\Delta m\, v/(|q|B_0)$</td><td>Compare the two masses</td><td>$\Delta r = 3.87\times10^{-5}$ m; $2\Delta r = 77$ µm; $\Delta m/m = 0.040$ %</td><td>note 10</td></tr>
               <tr><td><code>NOTE10-EXD</code></td><td>Doped silicon: carriers, density, drift velocity, Hall field</td><td>2.7</td><td>$|V_H| = IB/(net)$; $v_d = I/(newt)$</td><td>Direction test first, then density</td><td>Carriers are <strong>holes</strong> ($V_{\text{top}}-V_{\text{bottom}}=-2.5$ mV); $n = 2.5\times10^{21}$ m⁻³; $v_d = 1.0$ m/s; $E_H = 0.50$ V/m</td><td>note 10</td></tr>
-              <tr><td><code>NOTE10-EXE</code></td><td>Magnetic field of the auroral electrojet</td><td>2.2</td><td>$B=\mu_0 I/2\pi r$</td><td>Long-wire formula at two distances</td><td>910 nT directly below; 438 nT at $r = 228$ km (211 nT horizontal, 384 nT vertical)</td><td>note 10</td></tr>
+              <tr><td><span class="ex-id" id="NOTE10-EXE">NOTE10-EXE</span></td><td>Magnetic field of the auroral electrojet</td><td>2.2</td><td>$B=\mu_0 I/2\pi r$</td><td>Long-wire formula at two distances</td><td>910 nT directly below; 438 nT at $r = 228$ km (211 nT horizontal, 384 nT vertical)</td><td>note 10</td></tr>
               <tr><td><code>NOTE10-EXF</code></td><td>Field of a lamp cable at 1 m</td><td>2.3</td><td>$\vec B = \vec B_1+\vec B_2$</td><td>Near-cancellation of a 2 A out / 2 A back pair</td><td>1.6 nT from the cable against 400 nT from a single conductor</td><td>note 10</td></tr>
               <tr><td><code>TRAIN-2025-Q19</code></td><td>Net force on a square loop near a long straight wire</td><td>2.4, 2.2</td><td>$F = ia\,(B_{\text{near}}-B_{\text{far}})$</td><td>Near and far sides differ; the side legs cancel</td><td><strong>D)</strong> $F = 9.45\times10^{-6}$ N, downward</td><td><code>examTraining_Exam_training_Physics_PF_10062_2025_solutions_pdf.txt</code> (also <code>project/docs/exams/papers/examstraening2025.md</code>)</td></tr>
-              <tr><td><code>TRAIN-2025-Q20</code></td><td>A Cl⁻ ion in a 1 T field</td><td>adjacent</td><td>circular motion, $r = mv/(|q|B)$</td><td>Radius from the force balance</td><td>See the paper's solution; the topic page for the magnetic force covers the method</td><td><code>examTraining_Exam_training_Physics_PF_10060_2025_pdf.txt</code></td></tr>
-              <tr><td><code>DEC2024-Q21</code></td><td>Electron in circular motion (multiple answers)</td><td>adjacent</td><td>$r = mv/(|q|B)$</td><td>Identify which field can supply the centripetal force</td><td><strong>B, F</strong></td><td>December 2024 exam + answer sheet (also <code>project/docs/exams/papers/dec2024.md</code>)</td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-TRAIN-2025-Q20">TRAIN-2025-Q20</span></td><td>A Cl⁻ ion in a 1 T field</td><td>adjacent</td><td>circular motion, $r = mv/(|q|B)$</td><td>Radius from the force balance</td><td>See the paper's solution; the topic page for the magnetic force covers the method</td><td><code>examTraining_Exam_training_Physics_PF_10060_2025_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-DEC2024-Q21">DEC2024-Q21</span></td><td>Electron in circular motion (multiple answers)</td><td>adjacent</td><td>$r = mv/(|q|B)$</td><td>Identify which field can supply the centripetal force</td><td><strong>B, F</strong></td><td>December 2024 exam + answer sheet (also <code>project/docs/exams/papers/dec2024.md</code>)</td></tr>
               <tr><td><code>DEC2024-Q22</code></td><td>Field at the midpoint between two solenoids</td><td>2.6</td><td>$B=\mu_0 nI$</td><td>Superpose the two solenoid fields as signed quantities</td><td><strong>E</strong> — the direction of the total field depends on the ratio $I_1/I_2$</td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
-              <tr><td><code>DEC2024-Q23</code></td><td>Proton through a velocity selector</td><td>adjacent</td><td>$v = E/B$</td><td>Balance the electric and magnetic transverse forces</td><td><strong>D)</strong> $B = 0.577$ T</td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
-              <tr><td><code>DEC2024-Q24</code></td><td>Current loop on pulleys in a field (equilibrium)</td><td>2.4, 2.5</td><td>$F = BIl$</td><td>Balance the magnetic and the gravitational torque</td><td><strong>B)</strong> $I = 2mg/(Bl)$</td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
-              <tr><td><code>DEC2024-Q25</code></td><td>Electron spiralling in a varying field</td><td>adjacent</td><td>$r = mv/(|q|B)$</td><td>A shrinking radius at constant speed means a growing field</td><td><strong>D, G</strong></td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
-              <tr><td><code>DEC2024-Q26</code></td><td>Induced current at the points A, B, C</td><td>adjacent</td><td>Lenz's law</td><td>Read the change of flux at each point</td><td><strong>C, E, G</strong></td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
-              <tr><td><code>JUN2025-10062-Q23</code></td><td>Electron travelling parallel to a current-carrying wire</td><td>2.2 + adjacent</td><td>$F/\ell = \mu_0 I_1I_2/(2\pi r)$; $F=qvB$</td><td>Wire field, then the Lorentz force with the electron's sign</td><td><strong>D</strong></td><td><code>..._202506_Exam_Copy_pdf.txt</code> + <code>..._202506_Answers_pdf.txt</code></td></tr>
-              <tr><td><code>JUN2025-10062-Q24</code></td><td>Conductive ring in a varying field</td><td>adjacent</td><td>$I = \varepsilon/R$</td><td>Faraday, then Ohm's law for the induced current</td><td><strong>B, E, H</strong></td><td><code>..._202506_Exam_Copy_pdf.txt</code> + <code>..._202506_Answers_pdf.txt</code></td></tr>
-              <tr><td><code>JUN2025-10062-Q25</code></td><td>Rectangle falling in an inhomogeneous field</td><td>adjacent + 2.4</td><td>$F = ILaB$</td><td>Force on the two horizontal sides, then the difference</td><td><strong>B, D</strong></td><td><code>..._202506_Exam_Copy_pdf.txt</code> + <code>..._202506_Answers_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-DEC2024-Q23">DEC2024-Q23</span></td><td>Proton through a velocity selector</td><td>adjacent</td><td>$v = E/B$</td><td>Balance the electric and magnetic transverse forces</td><td><strong>D)</strong> $B = 0.577$ T</td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-DEC2024-Q24">DEC2024-Q24</span></td><td>Current loop on pulleys in a field (equilibrium)</td><td>2.4, 2.5</td><td>$F = BIl$</td><td>Balance the magnetic and the gravitational torque</td><td><strong>B)</strong> $I = 2mg/(Bl)$</td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-DEC2024-Q25">DEC2024-Q25</span></td><td>Electron spiralling in a varying field</td><td>adjacent</td><td>$r = mv/(|q|B)$</td><td>A shrinking radius at constant speed means a growing field</td><td><strong>D, G</strong></td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-DEC2024-Q26">DEC2024-Q26</span></td><td>Induced current at the points A, B, C</td><td>adjacent</td><td>Lenz's law</td><td>Read the change of flux at each point</td><td><strong>C, E, G</strong></td><td><code>..._202412_Exam_pdf.txt</code> + <code>..._202412_Answers_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-JUN2025-10062-Q23">JUN2025-10062-Q23</span></td><td>Electron travelling parallel to a current-carrying wire</td><td>2.2 + adjacent</td><td>$F/\ell = \mu_0 I_1I_2/(2\pi r)$; $F=qvB$</td><td>Wire field, then the Lorentz force with the electron's sign</td><td><strong>D</strong></td><td><code>..._202506_Exam_Copy_pdf.txt</code> + <code>..._202506_Answers_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-JUN2025-10062-Q24">JUN2025-10062-Q24</span></td><td>Conductive ring in a varying field</td><td>adjacent</td><td>$I = \varepsilon/R$</td><td>Faraday, then Ohm's law for the induced current</td><td><strong>B, E, H</strong></td><td><code>..._202506_Exam_Copy_pdf.txt</code> + <code>..._202506_Answers_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-JUN2025-10062-Q25">JUN2025-10062-Q25</span></td><td>Rectangle falling in an inhomogeneous field</td><td>adjacent + 2.4</td><td>$F = ILaB$</td><td>Force on the two horizontal sides, then the difference</td><td><strong>B, D</strong></td><td><code>..._202506_Exam_Copy_pdf.txt</code> + <code>..._202506_Answers_pdf.txt</code></td></tr>
               <tr><td><code>DEC2025-Q20</code></td><td>Four long wires in a square: find the current in wire 4 so that $\vec B = 0$ at the centre</td><td>2.3</td><td>$B=\mu_0 I/2\pi r$; vector sum</td><td>Two component equations along the two diagonals</td><td>Options 1 A, 3 A, 5 A or 8 A, to the right or to the left; <strong>no answer key in the workspace</strong>, and the figure does not survive the text extraction</td><td><code>..._10060_Fysik_PG_Physics_PF_20251222_pdf.txt</code> (also <code>project/docs/exams/papers/dec2025.md</code>)</td></tr>
-              <tr><td><code>DEC2025-Q21</code></td><td>Charged particle through two field regions</td><td>adjacent</td><td>circular motion</td><td>Compare the radii and the sense of the bends</td><td>No official key in the workspace; the reading in <code>dec2025.md</code> fixes the sign of the charge from the curvature of the drawn path</td><td><code>..._10060_Fysik_PG_Physics_PF_20251222_pdf.txt</code></td></tr>
-              <tr><td><code>DEC2025-Q23</code></td><td>Induced emf in a loop with $B(t) = (0.21$ T$)(2+\omega t)$</td><td>adjacent</td><td>$\varepsilon = -\mathrm d\Phi/\mathrm dt$</td><td>Differentiate $B(t)$ and multiply by the area</td><td>No official key in the workspace; the reading in <code>dec2025.md</code> gives $\mathrm dB/\mathrm dt = 0.21\,\omega$ T/s, an emf of $12.6$ mV for $A=0.0100$ m², and $I=360$ mA for $R=35.0$ mΩ</td><td><code>..._10060_Fysik_PG_Physics_PF_20251222_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-DEC2025-Q21">DEC2025-Q21</span></td><td>Charged particle through two field regions</td><td>adjacent</td><td>circular motion</td><td>Compare the radii and the sense of the bends</td><td>No official key in the workspace; the reading in <code>dec2025.md</code> fixes the sign of the charge from the curvature of the drawn path</td><td><code>..._10060_Fysik_PG_Physics_PF_20251222_pdf.txt</code></td></tr>
+              <tr><td><span class="ex-id" id="sources-magnetic-field-DEC2025-Q23">DEC2025-Q23</span></td><td>Induced emf in a loop with $B(t) = (0.21$ T$)(2+\omega t)$</td><td>adjacent</td><td>$\varepsilon = -\mathrm d\Phi/\mathrm dt$</td><td>Differentiate $B(t)$ and multiply by the area</td><td>No official key in the workspace; the reading in <code>dec2025.md</code> gives $\mathrm dB/\mathrm dt = 0.21\,\omega$ T/s, an emf of $12.6$ mV for $A=0.0100$ m², and $I=360$ mA for $R=35.0$ mΩ</td><td><code>..._10060_Fysik_PG_Physics_PF_20251222_pdf.txt</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -4446,8 +4622,8 @@ body.topic-sources-magnetic-field .formula .f-eq { overflow-x: auto; }
 
         <div class="callout note">
           <div class="co-title">Items without an official key</div>
-          <p>Three rows — <code>TRAIN-2025-Q20</code>, <code>DEC2025-Q21</code> and
-             <code>DEC2025-Q23</code> — come from papers whose answer key is not in this
+          <p>Three rows — <span class="ex-id" id="TRAIN-2025-Q20-a">TRAIN-2025-Q20-a</span>, <span class="ex-id" id="DEC2025-Q21-a">DEC2025-Q21-a</span> and
+             <span class="ex-id" id="DEC2025-Q23-a">DEC2025-Q23-a</span> — come from papers whose answer key is not in this
              workspace, and <code>DEC2025-Q20</code> also depends on a figure that the text
              extraction did not preserve. Those rows give the method and, where the exam
              notes in <code>project/docs/exams/papers/</code> contain a reading, the reading

@@ -300,6 +300,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$dA$</dt><dd>area element [m²]</dd>
             <dt>$\mathbf B$</dt><dd>magnetic flux density [T] $[M T^{-2} I^{-1}]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the signed magnetic flux through a surface; the sign belongs to the chosen normal $\hat{\mathbf n}$, not to the field itself.</p>
+            <p><strong>Assumptions:</strong> a well-defined surface with a chosen unit normal; valid for any field, uniform or not, flat or curved.</p>
+            <p><strong>When to use:</strong> the general form — use it whenever the surface is curved or the field is non-uniform. It reduces to $\Phi_m = BA\cos\theta$ for a uniform field on a planar surface.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -308,6 +313,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$A$</dt><dd>surface area [m²] $[L^2]$</dd>
             <dt>$\theta$</dt><dd>angle between $\mathbf B$ and $\hat{\mathbf n}$ [rad] [–]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the flux through a flat surface in a uniform field; only the normal component $B\cos\theta$ contributes.</p>
+            <p><strong>Assumptions:</strong> $\mathbf B$ uniform over the whole surface, the surface planar, and $\theta$ measured from the normal $\hat{\mathbf n}$.</p>
+            <p><strong>When to use:</strong> uniform-field, planar-loop problems — the standard exam case; reach for the integral form for anything else.</p>
+          </div>
         </div>
 
         <p>For a circular loop of radius $r$ with the field normal to the loop,
@@ -358,6 +368,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$N$</dt><dd>number of turns [–] (integer)</dd>
             <dt>$t$</dt><dd>time [s] $[T]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the induced emf equals minus the rate of change of flux linkage; the minus sign is Lenz's law.</p>
+            <p><strong>Assumptions:</strong> a closed circuit whose flux is differentiable in time, with all N turns linking the same flux.</p>
+            <p><strong>When to use:</strong> the operating law of every induction problem — a changing flux always produces an emf.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -366,6 +381,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$\Delta\Phi_m$</dt><dd>change of flux per turn over the interval [Wb] $[M L^2 T^{-2} I^{-1}]$</dd>
             <dt>$\Delta t$</dt><dd>length of the time interval [s] $[T]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the average emf over an interval equals the flux change per unit time, in magnitude.</p>
+            <p><strong>Assumptions:</strong> $\Phi_m$ linear in $t$ across the interval, or only two end states are known; otherwise integrate or differentiate the flux function.</p>
+            <p><strong>When to use:</strong> exam questions handing you two end states and a time interval, for example a $B(t)$ graph.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -374,6 +394,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$I$</dt><dd>induced current [A] $[I]$</dd>
             <dt>$R$</dt><dd>total circuit resistance [Ω] $[M L^2 T^{-3} I^{-2}]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> Ohm's law for the induced current; the emf acts like a voltage source driving current through resistance R.</p>
+            <p><strong>Assumptions:</strong> an ohmic conductor, self-inductance neglected, and total resistance R constant.</p>
+            <p><strong>When to use:</strong> once the emf is known, to get the current — and then the force and power.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -462,6 +487,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$\mu_0$</dt><dd>vacuum permeability, $4\pi\times10^{-7}\,\mathrm{H/m}$ $[M L T^{-2} I^{-2}]$</dd>
             <dt>$R$</dt><dd>loop radius [m] $[L]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the magnetic field at the centre of a single circular loop carrying current I.</p>
+            <p><strong>Assumptions:</strong> a single circular loop of radius R, air core, evaluated at the centre.</p>
+            <p><strong>When to use:</strong> the loop's own field in Lenz-law direction problems; the solenoid field $B = \mu_0 n I$ is built from it.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -529,6 +559,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$q$</dt><dd>charge [C] $[M L^2 T^{-2} I^{-1}]$</dd>
             <dt>$\mathbf v$</dt><dd>velocity of the charge [m/s] $[L T^{-1}]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the magnetic force on a moving charge; perpendicular to both v and B, so it does no work and only deflects the charge.</p>
+            <p><strong>Assumptions:</strong> the charge velocity and the local field are known; non-relativistic speeds.</p>
+            <p><strong>When to use:</strong> charge separation in a moving conductor — the microscopic origin of motional emf.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -538,6 +573,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$\ell$</dt><dd>length of the rod perpendicular to $\mathbf v$ and $\mathbf B$ [m] $[L]$</dd>
             <dt>$v$</dt><dd>speed of the conductor relative to the field [m/s] $[L T^{-1}]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> charge separation in a rod moving through a static field creates a balancing electric field and a motional emf across its ends.</p>
+            <p><strong>Assumptions:</strong> $\mathbf v$, $\mathbf B$ and $\boldsymbol{\ell}$ mutually perpendicular, uniform field, steady state reached.</p>
+            <p><strong>When to use:</strong> a straight conductor sliding on rails or moving through a field.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -545,6 +585,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
           <dl>
             <dt>$F_{\text{mag}}$</dt><dd>magnetic force on the rod, opposing the motion [N] $[M L T^{-2}]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the current and magnetic braking force on a rod in a closed circuit; the mechanical power supplied becomes heat in the resistor.</p>
+            <p><strong>Assumptions:</strong> uniform B, constant R, closed circuit, steady state; self-inductance neglected.</p>
+            <p><strong>When to use:</strong> rail problems and terminal-speed / braking-force calculations.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -629,6 +674,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$\mathbf E$</dt><dd>induced electric field [V/m] $[M L T^{-3} I^{-1}]$</dd>
             <dt>$d\boldsymbol{\ell}$</dt><dd>path element along $C$ [m]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the circulation of the induced electric field equals minus the flux-change rate; the field exists even without a conductor.</p>
+            <p><strong>Assumptions:</strong> the path C fixed in time, with the flux taken through any surface bounded by C.</p>
+            <p><strong>When to use:</strong> the induced electric field of a changing magnetic field; non-conservative circulation problems.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -637,6 +687,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$a$</dt><dd>radius of the circular region in which $B$ changes [m] $[L]$</dd>
             <dt>$r$</dt><dd>radius of the concentric circle on which $E$ is evaluated [m] $[L]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the induced field grows linearly with r inside the changing region ($r \le a$) and falls as 1/r outside ($r > a$); continuous at the boundary.</p>
+            <p><strong>Assumptions:</strong> axial symmetry, uniform $dB/dt$ inside the region, zero field outside it, concentric circular path.</p>
+            <p><strong>When to use:</strong> a circular region or solenoid with a changing field, evaluated on a concentric circle.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -727,6 +782,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$P_{\text{heat}}$</dt><dd>Joule heating power [W] $[M L^2 T^{-3}]$</dd>
             <dt>$P_{\text{mech}}$</dt><dd>mechanical power removed from the moving body [W] $[M L^2 T^{-3}]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> Joule heat equals the mechanical power removed by magnetic braking — energy is conserved, nothing is created.</p>
+            <p><strong>Assumptions:</strong> ohmic conductor, constant resistance, quasi-static field.</p>
+            <p><strong>When to use:</strong> energy-balance and terminal-speed problems for eddy-current braking.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -735,6 +795,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$v_{\text{terminal}}$</dt><dd>terminal speed of a falling magnet [m/s] $[L T^{-1}]$</dd>
             <dt>$m$</dt><dd>mass of the falling body [kg] $[M]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> terminal speed where the magnetic braking force balances the weight of the falling body.</p>
+            <p><strong>Assumptions:</strong> an effective eddy-current loop of resistance R, with B and $\ell$ constant over the motion.</p>
+            <p><strong>When to use:</strong> a magnet falling in a tube or a rod sliding on rails approaching terminal speed.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -789,6 +854,18 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
 
         <div class="formula">
           <div class="f-eq">$$\Phi_m = BA\cos(\omega t) \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS: uniform field, rigid coil)}$$</div>
+          <dl>
+            <dt>$\Phi_m$</dt><dd>flux through one turn [Wb] $[M L^2 T^{-2} I^{-1}]$</dd>
+            <dt>$B$</dt><dd>magnetic flux density [T] $[M T^{-2} I^{-1}]$</dd>
+            <dt>$A$</dt><dd>coil area [m²] $[L^2]$</dd>
+            <dt>$\omega$</dt><dd>angular speed [rad/s] $[T^{-1}]$</dd>
+            <dt>$t$</dt><dd>time [s] $[T]$</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the flux through a rotating coil varies sinusoidally as the coil normal turns through the field.</p>
+            <p><strong>Assumptions:</strong> uniform field, rigid coil, constant angular speed $\omega$, angle $\theta = \omega t$.</p>
+            <p><strong>When to use:</strong> the first step of the rotating-coil generator — differentiate it to obtain the emf.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -798,6 +875,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$\varepsilon_0$</dt><dd>emf amplitude [V] $[M L^2 T^{-3} I^{-1}]$</dd>
             <dt>$T$</dt><dd>period, $T = 1/f$ [s] $[T]$</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the sinusoidal emf of a rotating coil; its amplitude grows with turns, area, field and angular speed.</p>
+            <p><strong>Assumptions:</strong> rigid planar coil, uniform field, constant $\omega$, zero initial angle, no self-inductance.</p>
+            <p><strong>When to use:</strong> rotating-coil generator output; $\varepsilon_0 = NBA\omega$ sets the amplitude.</p>
+          </div>
         </div>
 
         <div class="formula">
@@ -806,6 +888,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
             <dt>$\tau$</dt><dd>torque on the coil [N·m] $[M L^2 T^{-2}]$</dd>
             <dt>$\theta$</dt><dd>angle between the coil normal and $\mathbf B$ [rad]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the magnetic torque on a current-carrying coil; zero at the flux extrema and largest where the flux crosses zero fastest.</p>
+            <p><strong>Assumptions:</strong> a flat N-turn coil of area A in a uniform field, carrying current I.</p>
+            <p><strong>When to use:</strong> generator torque and the mechanical power needed to keep the coil turning.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -2133,11 +2220,11 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
              "method" note under each result states which law was used and under what assumptions;
              the course convention that self-inductance is neglected is assumed throughout.</p>
         </div>
-        <div id="calc-slot-1"></div>
-        <div id="calc-slot-2"></div>
-        <div id="calc-slot-3"></div>
-        <div id="calc-slot-4"></div>
-        <div id="calc-slot-5"></div>
+        <div id="faraday-emf-flux-change"><div id="calc-slot-1"></div></div>
+        <div id="motional-emf-moving-rod"><div id="calc-slot-2"></div></div>
+        <div id="lenz-braking-terminal-speed"><div id="calc-slot-3"></div></div>
+        <div id="solenoid-induced-efield"><div id="calc-slot-4"></div></div>
+        <div id="generator-emf-and-torque"><div id="calc-slot-5"></div></div>
       </section>
 
       <!-- ================================================================ -->
@@ -2160,8 +2247,27 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
              current over two revolutions; the second graph shows the torque.</p>
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
-            <div class="f-eq">$$\Phi_m(t)=BA\cos(\omega t),\qquad \varepsilon(t)=-N\frac{d\Phi_m}{dt}=NBA\omega\sin(\omega t)=\varepsilon_0\sin\omega t,\qquad I(t)=\frac{\varepsilon(t)}{R_0}$$</div>
-            <div class="f-eq">$$\tau_z(t)=N|IAB\sin\theta|=\frac{N^2\pi^2r^4B^2\omega}{R_0}\sin^2(\omega t)$$</div>
+            <div class="f-eq">$$\Phi_m(t)=BA\cos(\omega t),\qquad \varepsilon(t)=-N\frac{d\Phi_m}{dt}=NBA\omega\sin(\omega t)=\varepsilon_0\sin\omega t,\qquad I(t)=\frac{\varepsilon(t)}{R_0} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS: rigid coil, uniform field)}$$</div>
+            <div class="f-eq">$$\tau_z(t)=N|IAB\sin\theta|=\frac{N^2\pi^2r^4B^2\omega}{R_0}\sin^2(\omega t) \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS: torque on a current loop)}$$</div>
+            <dl>
+              <dt>$\Phi_m$</dt><dd>flux through one turn [Wb]</dd>
+              <dt>$B$</dt><dd>magnetic flux density [T]</dd>
+              <dt>$A$</dt><dd>coil area, $A = \pi r^2$ [m²]</dd>
+              <dt>$\omega$</dt><dd>angular speed [rad/s]</dd>
+              <dt>$t$</dt><dd>time [s]</dd>
+              <dt>$\varepsilon_0$</dt><dd>emf amplitude [V]</dd>
+              <dt>$R_0$</dt><dd>total circuit resistance [Ω]</dd>
+              <dt>$I$</dt><dd>induced current [A]</dd>
+              <dt>$\tau_z$</dt><dd>torque about the rotation axis [N·m]</dd>
+              <dt>$\theta$</dt><dd>angle between coil normal and $\mathbf B$ [rad]</dd>
+              <dt>$r$</dt><dd>coil radius [m]</dd>
+              <dt>$N$</dt><dd>number of turns [–]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> a rotating coil in a uniform field makes a sinusoidal flux and emf; the current follows Ohm's law and the torque follows $\sin^2\omega t$, so it never changes sign.</p>
+              <p><strong>Assumptions:</strong> uniform $\mathbf B$, rigid planar coil, constant angular speed, no self-inductance, resistance $R_0$ only.</p>
+              <p><strong>When to use:</strong> the hand-driven rotating-coil generator model and its emf, current and torque output.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2254,7 +2360,22 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
              <em>opposite</em> to the motion.</p>
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
-            <div class="f-eq">$$\varepsilon=B\ell v,\qquad I=\frac{B\ell v}{R},\qquad F=I\ell B=\frac{B^2\ell^2v}{R},\qquad P=Fv=I\varepsilon=I^2R$$</div>
+            <div class="f-eq">$$\varepsilon=B\ell v,\qquad I=\frac{B\ell v}{R},\qquad F=I\ell B=\frac{B^2\ell^2v}{R},\qquad P=Fv=I\varepsilon=I^2R \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS: motional emf rail circuit)}$$</div>
+            <dl>
+              <dt>$\varepsilon$</dt><dd>motional emf [V]</dd>
+              <dt>$B$</dt><dd>magnetic flux density [T]</dd>
+              <dt>$\ell$</dt><dd>rod length [m]</dd>
+              <dt>$v$</dt><dd>rod speed [m/s]</dd>
+              <dt>$I$</dt><dd>circuit current [A]</dd>
+              <dt>$R$</dt><dd>circuit resistance [Ω]</dd>
+              <dt>$F$</dt><dd>magnetic braking force [N]</dd>
+              <dt>$P$</dt><dd>power [W]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> motional emf, current, braking force and power balance for a rod on rails — the mechanical power supplied becomes heat in the resistor.</p>
+              <p><strong>Assumptions:</strong> uniform $\mathbf B$ perpendicular to the rails, rigid rod, constant R, steady state, with v, B and $\ell$ mutually perpendicular.</p>
+              <p><strong>When to use:</strong> motional-emf rail problems, terminal speed and braking force.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2346,7 +2467,26 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
              speed, so the magnet settles at a terminal speed instead of stopping.</p>
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
-            <div class="f-eq">$$\varepsilon=-\frac{d\Phi_m}{dt},\qquad I=\frac{\varepsilon}{R},\qquad F_{\text{brake}}=\frac{B^2\ell^2v}{R},\qquad mg-F_{\text{brake}}=m\frac{dv}{dt},\qquad P=I\varepsilon=I^2R$$</div>
+            <div class="f-eq">$$\varepsilon=-\frac{d\Phi_m}{dt},\qquad I=\frac{\varepsilon}{R},\qquad F_{\text{brake}}=\frac{B^2\ell^2v}{R},\qquad mg-F_{\text{brake}}=m\frac{dv}{dt},\qquad P=I\varepsilon=I^2R \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS: effective single-loop eddy-current model)}$$</div>
+            <dl>
+              <dt>$\varepsilon$</dt><dd>induced emf [V]</dd>
+              <dt>$\Phi_m$</dt><dd>flux through one effective turn [Wb]</dd>
+              <dt>$t$</dt><dd>time [s]</dd>
+              <dt>$I$</dt><dd>eddy current [A]</dd>
+              <dt>$R$</dt><dd>effective loop resistance [Ω]</dd>
+              <dt>$F_{\text{brake}}$</dt><dd>magnetic braking force [N]</dd>
+              <dt>$B$</dt><dd>axial field at the wall [T]</dd>
+              <dt>$\ell$</dt><dd>effective loop circumference [m]</dd>
+              <dt>$v$</dt><dd>magnet speed [m/s]</dd>
+              <dt>$m$</dt><dd>magnet mass [kg]</dd>
+              <dt>$g$</dt><dd>gravitational field strength, $9.81\,\mathrm{m/s^2}$ [m/s²]</dd>
+              <dt>$P$</dt><dd>power [W]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> Faraday's emf drives an eddy current whose magnetic force brakes the falling magnet; mechanical power becomes Joule heat, and $g = 9.81\,\mathrm{m/s^2}$ governs the free-fall limit.</p>
+              <p><strong>Assumptions:</strong> point-dipole magnet, tube modelled as one effective current loop, constant circumference $\ell$ and resistance R, air drag neglected.</p>
+              <p><strong>When to use:</strong> magnet-in-a-tube terminal speed and braking-force models.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2474,7 +2614,7 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="EMW5-EX3">EMW5-EX3</span>
+              <span class="ex-id" id="electromagnetic-induction-EMW5-EX3">electromagnetic-induction-EMW5-EX3</span>
               <span class="ex-title">Induced current in a circular conductor ($a = 20.0\,\mathrm{cm}$,
                 $R_0 = 10.0\,\Omega$) in a field growing as $B(t) = B_0(1-e^{-t/t_0})$</span>
             </div>
@@ -2510,7 +2650,7 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="EMW5-EX4">EMW5-EX4</span>
+              <span class="ex-id" id="electromagnetic-induction-EMW5-EX4">electromagnetic-induction-EMW5-EX4</span>
               <span class="ex-title">Induced emf and current in a small loop ($r = 1.00\,\mathrm{cm}$)
                 at the centre of a loop ($R = 1.00\,\mathrm{m}$) carrying $I_0\cos\omega t$</span>
             </div>
@@ -2861,7 +3001,7 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="DEC2024-Q26">DEC2024-Q26</span>
+              <span class="ex-id" id="electromagnetic-induction-DEC2024-Q26">electromagnetic-induction-DEC2024-Q26</span>
               <span class="ex-title">Induced current at three marked points of a loop in a
                 perpendicular, time-varying field</span>
             </div>
@@ -2881,7 +3021,7 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="DEC2025-Q23">DEC2025-Q23</span>
+              <span class="ex-id" id="electromagnetic-induction-DEC2025-Q23">electromagnetic-induction-DEC2025-Q23</span>
               <span class="ex-title">Square loop in a growing field: direction of the current,
                 scaling of the emf with the side length, effect of changing the resistance</span>
             </div>
@@ -2927,7 +3067,7 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="JUN2025-10062-Q24">JUN2025-10062-Q24</span>
+              <span class="ex-id" id="electromagnetic-induction-JUN2025-10062-Q24">electromagnetic-induction-JUN2025-10062-Q24</span>
               <span class="ex-title">Conductive ring in a spatially uniform but time-varying field:
                 shape of $I(t)$ and direction of the field</span>
             </div>
@@ -2947,7 +3087,7 @@ body.topic-electromagnetic-induction .swatch { display: inline-block; width: .8e
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="JUN2025-10062-Q25">JUN2025-10062-Q25</span>
+              <span class="ex-id" id="electromagnetic-induction-JUN2025-10062-Q25">electromagnetic-induction-JUN2025-10062-Q25</span>
               <span class="ex-title">Conducting rectangle falling in an inhomogeneous field</span>
             </div>
             <div class="ex-body">

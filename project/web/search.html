@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search — DTU 10060 Physics</title>
+<meta name="description" site-wide search across every topic, exercise, formula, calculator, simulation, tool, notebook, exam, hard question and knowledge-graph node on the DTU 10060 Physics site.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/physics.css">
+<style>
+  /* Search-page-scoped tweaks. */
+  body.search-page .search-form { margin: 0 0 1.1rem; }
+  body.search-page #search-input {
+    width: 100%; font: inherit; font-size: 1.08rem;
+    padding: .75rem 1rem .75rem 2.9rem; border: 1px solid var(--border-strong);
+    border-radius: var(--radius); background: var(--bg); color: var(--text);
+  }
+  body.search-page #search-input:focus {
+    border-color: var(--accent); outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  body.search-page .search-icon {
+    position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+    color: var(--text-faint); font-size: 1.15rem;
+  }
+  body.search-page .search-hint { font-size: .8rem; color: var(--text-faint); margin-top: .35rem; }
+  body.search-page .search-key {
+    font-family: var(--mono); font-size: .78rem; background: var(--bg-sunk);
+    border: 1px solid var(--border); border-radius: 4px; padding: 0 .25rem;
+  }
+  body.search-page .search-eq {
+    display: block; font-family: var(--mono); font-size: .9rem;
+    background: var(--bg-sunk); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: .45rem .7rem; margin: .5rem 0;
+    overflow-x: auto; color: var(--text);
+  }
+  body.search-page .search-expl {
+    font-size: .86rem; color: var(--text-soft);
+    border-top: 1px solid var(--border); margin-top: .45rem; padding-top: .45rem;
+  }
+</style>
+</head>
+<body class="search-page">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Search — DTU 10060 Physics</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Site navigation">
+    <a class="sidebar-brand" href="index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Search</h5>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#topics">All topics</a></li>
+      <li><a href="exercises/index.html">Exercise index</a></li>
+      <li><a href="hard-questions/index.html">Hard questions</a></li>
+      <li><a href="tools/index.html">Tools &amp; utilities</a></li>
+      <li><a href="exams/index.html">Exams</a></li>
+      <li><a href="notebooks/index.html">Notebooks</a></li>
+      <li><a href="knowledge-graph.html">Knowledge graph</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Searches every topic, exercise, formula, calculator, simulation,
+         tool, notebook, exam, hard question and knowledge-graph node on the
+         site — 2,400+ records in all.</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Search the site</h1>
+        <p class="lede">
+          One search box for everything on the DTU 10060 Physics site: theory
+          pages, derivations, formula cheatsheets, calculators, simulations,
+          exercises, worked problem guides, Python notebooks, exam papers, hard
+          questions and the knowledge graph.
+        </p>
+      </div>
+
+      <div class="search-form">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="search-input" placeholder="Search everything…"
+               aria-label="Search the whole site">
+        <div class="search-hint">
+          Press <span class="search-key">⌘K</span> / <span class="search-key">Ctrl+K</span>
+          to focus, or <span class="search-key">/</span>. Navigate results with
+          <span class="search-key">↑/↓</span>, open with <span class="search-key">Enter</span>.
+        </div>
+      </div>
+
+      <div class="search-count" id="search-count"></div>
+      <div id="search-results"></div>
+      <div class="search-show-more" id="search-show-more" style="display:none"></div>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="index.html">Home</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script src="assets/js/physics.js"></script>
+<script src="assets/js/search.js"></script>
+<script>
+(function () {
+  var input = document.getElementById("search-input");
+  PhysicsSearch.init({
+    input: input,
+    results: document.getElementById("search-results"),
+    count: document.getElementById("search-count"),
+    showMore: document.getElementById("search-show-more"),
+    indexUrl: "search-index.json"
+  });
+  Phys.initChrome({ themeKey: "phys-theme" });
+})();
+</script>
+</body>
+</html>

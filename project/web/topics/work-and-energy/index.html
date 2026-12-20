@@ -2045,11 +2045,11 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
         <p>The defaults on each face are the ones that reproduce the official course answer;
            the worked test case under each calculator shows the numbers to expect.</p>
 
-        <div id="calc-slot-speed"></div>
-        <div id="calc-slot-spring"></div>
-        <div id="calc-slot-power"></div>
-        <div id="calc-slot-friction-power"></div>
-        <div id="calc-slot-gravity"></div>
+        <div id="work-energy-speed-after-displacement"><div id="calc-slot-speed"></div></div>
+        <div id="work-energy-spring-compression"><div id="calc-slot-spring"></div></div>
+        <div id="power-constant-force"><div id="calc-slot-power"></div></div>
+        <div id="friction-deceleration-power"><div id="calc-slot-friction-power"></div></div>
+        <div id="work-gravity-height-change"><div id="calc-slot-gravity"></div></div>
       </section>
       <!-- ================================================================ -->
       <section id="simulations">
@@ -2070,6 +2070,21 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$a=\frac{F}{m},\qquad v(t)=\frac{F}{m}t,\qquad P(t)=Fv(t)=\frac{F^2}{m}\,t,\qquad W(t)=\tfrac12\frac{F^2}{m}t^2$$</div>
+            <dl>
+              <dt>\(a\)</dt><dd>acceleration of the block [m/s²] [\(LT^{-2}\)]</dd>
+              <dt>\(F\)</dt><dd>constant applied force [N] [\(MLT^{-2}\)]</dd>
+              <dt>\(m\)</dt><dd>mass of the block [kg] [\(M\)]</dd>
+              <dt>\(t\)</dt><dd>time since the force started acting [s] [\(T\)]</dd>
+              <dt>\(v(t)\)</dt><dd>speed at time \(t\) [m/s] [\(LT^{-1}\)]</dd>
+              <dt>\(P(t)\)</dt><dd>instantaneous power delivered by the force [W] [\(ML^2T^{-3}\)]</dd>
+              <dt>\(W(t)\)</dt><dd>work delivered by the force up to time \(t\) [J] [\(ML^2T^{-2}\)]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> DERIVED FORMULA UNDER ASSUMPTIONS — follows from Newton's second law for a constant force on a point mass.</p>
+              <p><strong>Interpretation:</strong> acceleration is constant, so speed grows linearly in time; power is force times speed and therefore also grows linearly; work grows quadratically.</p>
+              <p><strong>Assumptions:</strong> constant force in magnitude and direction; smooth table (no friction); block starts at rest; point mass, no drag or rotation; inertial frame.</p>
+              <p><strong>When to use:</strong> whenever a constant force accelerates a block from rest along a straight line and you need speed, power or work as a function of time.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2141,6 +2156,24 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
           <div class="formula">
             <div class="f-eq">$$F_{\mathrm{spring}}=-kx,\qquad W_{\mathrm{spring}}=\int F\,dx=-\tfrac12 kx^2,$$</div>
             <div class="f-eq">$$\tfrac12 m v^2=\tfrac12 k x_0^2-\mu_k m g L\ \Longrightarrow\ v=x_0\sqrt{\tfrac{k}{m}}\quad(\mu_k=0),\qquad E=\tfrac12 kx^2$$</div>
+            <dl>
+              <dt>\(k\)</dt><dd>spring constant [N/m] [\(MT^{-2}\)]</dd>
+              <dt>\(x\)</dt><dd>spring displacement from natural length, negative in compression [m] [\(L\)]</dd>
+              <dt>\(W_{\mathrm{spring}}\)</dt><dd>work done by the spring [J] [\(ML^2T^{-2}\)]</dd>
+              <dt>\(m\)</dt><dd>block mass [kg] [\(M\)]</dd>
+              <dt>\(v\)</dt><dd>block launch speed [m/s] [\(LT^{-1}\)]</dd>
+              <dt>\(x_0\)</dt><dd>initial compression magnitude [m] [\(L\)]</dd>
+              <dt>\(\mu_k\)</dt><dd>kinetic friction coefficient of the rough run-up [1] [dimensionless]</dd>
+              <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [\(LT^{-2}\)] — course value \(g = 9.81\) m/s²</dd>
+              <dt>\(L\)</dt><dd>length of the rough run-up [m] [\(L\)]</dd>
+              <dt>\(E\)</dt><dd>spring potential energy [J] [\(ML^2T^{-2}\)]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> DERIVED FORMULA UNDER ASSUMPTIONS — Hooke's law plus the work–energy theorem.</p>
+              <p><strong>Interpretation:</strong> the spring's stored energy \(\tfrac12 kx_0^2\) becomes kinetic energy, minus the work \(\mu_k mgL\) lost to friction on the rough run-up.</p>
+              <p><strong>Assumptions:</strong> ideal massless spring obeying Hooke's law over the whole compression; constant \(\mu_k\) on the run-up, smooth patch under the spring; no drag, no rolling, rigid point block; \(g = 9.81\) m/s².</p>
+              <p><strong>When to use:</strong> to predict the launch speed of a spring-launched block, with or without a rough run-up.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2228,6 +2261,26 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
           <div class="formula">
             <div class="f-eq">$$W_{\mathrm{grav}}=mgh,\qquad W_{\mathrm{fric}}=-\mu_k m g s,\qquad \Delta K=\sum W,$$</div>
             <div class="f-eq">$$\tfrac12 m v_3^2=\tfrac12 m v_2^2-\mu_k m g l,\qquad \tfrac12 k d^2+\mu_k m g d=\tfrac12 m v_3^2$$</div>
+            <dl>
+              <dt>\(h\)</dt><dd>vertical height dropped [m] [\(L\)]</dd>
+              <dt>\(W_{\mathrm{grav}}\)</dt><dd>work done by gravity [J] [\(ML^2T^{-2}\)]</dd>
+              <dt>\(W_{\mathrm{fric}}\)</dt><dd>work done by friction [J] [\(ML^2T^{-2}\)]</dd>
+              <dt>\(\mu_k\)</dt><dd>kinetic friction coefficient [1] [dimensionless]</dd>
+              <dt>\(m\)</dt><dd>block mass [kg] [\(M\)]</dd>
+              <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [\(LT^{-2}\)] — course value \(g = 9.81\) m/s²</dd>
+              <dt>\(s\)</dt><dd>distance slid along the rough surface [m] [\(L\)]</dd>
+              <dt>\(\Delta K\)</dt><dd>change of kinetic energy [J] [\(ML^2T^{-2}\)]</dd>
+              <dt>\(v_2, v_3\)</dt><dd>speeds before and after the rough run [m/s] [\(LT^{-1}\)]</dd>
+              <dt>\(l\)</dt><dd>length of the rough run [m] [\(L\)]</dd>
+              <dt>\(k\)</dt><dd>spring constant [N/m] [\(MT^{-2}\)]</dd>
+              <dt>\(d\)</dt><dd>maximum spring compression [m] [\(L\)]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> DERIVED FORMULA UNDER ASSUMPTIONS — the work–energy theorem with gravity, friction and a spring.</p>
+              <p><strong>Interpretation:</strong> gravity does positive work \(mgh\) on the descent, friction removes \(\mu_k mgs\), and the remainder shows up as kinetic energy or spring energy.</p>
+              <p><strong>Assumptions:</strong> piecewise-straight track, constant \(\mu_k\), ideal spring, no drag or rolling resistance; the descent is characterised by its end speeds rather than recomputed from the incline angle; \(g = 9.81\) m/s².</p>
+              <p><strong>When to use:</strong> to build the energy ledger of a block sliding down a slope, across a rough patch and into a spring.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2361,7 +2414,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p1">
             <div class="ex-head">
-              <span class="ex-id">ch7-p1</span>
+              <span class="ex-id" id="ch7-p1">ch7-p1</span>
               <span class="ex-title">A block at rest on a smooth table is pushed by a constant
                 horizontal force: which of the six graphs shows the power delivered versus time?</span>
             </div>
@@ -2382,7 +2435,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p2a">
             <div class="ex-head">
-              <span class="ex-id">ch7-p2a</span>
+              <span class="ex-id" id="ch7-p2a">ch7-p2a</span>
               <span class="ex-title">A block is pulled from rest at an angle $\theta$ over a smooth
                 floor: find the speed after a horizontal distance $L$.</span>
             </div>
@@ -2401,7 +2454,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p2b">
             <div class="ex-head">
-              <span class="ex-id">ch7-p2b</span>
+              <span class="ex-id" id="ch7-p2b">ch7-p2b</span>
               <span class="ex-title">The same angled pull, but over a rough floor with kinetic
                 friction coefficient $\mu_k$.</span>
             </div>
@@ -2424,7 +2477,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p3a">
             <div class="ex-head">
-              <span class="ex-id">ch7-p3a</span>
+              <span class="ex-id" id="ch7-p3a">ch7-p3a</span>
               <span class="ex-title">A table block and a hanging block joined by a string over a
                 pulley move at <em>constant speed</em>: find the work of tension and of friction on
                 the table block over a distance $d$.</span>
@@ -2445,7 +2498,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p3b">
             <div class="ex-head">
-              <span class="ex-id">ch7-p3b</span>
+              <span class="ex-id" id="ch7-p3b">ch7-p3b</span>
               <span class="ex-title">The work of the tension and of gravity on the hanging block over
                 the same distance $d$.</span>
             </div>
@@ -2467,7 +2520,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p4a">
             <div class="ex-head">
-              <span class="ex-id">ch7-p4a</span>
+              <span class="ex-id" id="ch7-p4a">ch7-p4a</span>
               <span class="ex-title">A block crosses hilly terrain between two horizontal surfaces
                 (drop $h = 12.0$ m, $v_1 = 5.00$ m/s to $v_2 = 10.0$ m/s): find the work done by
                 friction on the way down.</span>
@@ -2490,7 +2543,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p4b">
             <div class="ex-head">
-              <span class="ex-id">ch7-p4b</span>
+              <span class="ex-id" id="ch7-p4b">ch7-p4b</span>
               <span class="ex-title">The speed $v_3$ just before the block reaches a spring, after a
                 rough horizontal run of length $l = 9.50$ m ($\mu_k = 0.350$).</span>
             </div>
@@ -2510,7 +2563,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p4c">
             <div class="ex-head">
-              <span class="ex-id">ch7-p4c</span>
+              <span class="ex-id" id="ch7-p4c">ch7-p4c</span>
               <span class="ex-title">The maximum compression $d$ of the spring ($k = 1000$ N/m) reached
                 by the block from Problem 4.</span>
             </div>
@@ -2530,7 +2583,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p5a">
             <div class="ex-head">
-              <span class="ex-id">ch7-p5a</span>
+              <span class="ex-id" id="ch7-p5a">ch7-p5a</span>
               <span class="ex-title">A person lowers a hanging block at constant acceleration
                 $a=g/4$: find the tension in the cord.</span>
             </div>
@@ -2542,14 +2595,14 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
                  $T=\tfrac34 mg$.</p>
               <p><strong>Official answer:</strong> option <strong>F</strong>, $T=\tfrac34 mg$.
                  <strong>Source:</strong> answers file (Problem 5a) and solutions file. The same
-                 question is reused verbatim in the May 2019 exam (<code>exam-2019-q6</code>).</p>
+                 question is reused verbatim in the May 2019 exam (<span class="ex-id" id="exam-2019-q6-b">exam-2019-q6-b</span>).</p>
               <p class="pill-row"><a class="badge badge-info" href="#work-gravity-height-change">Calculator: work of gravity and the residual</a></p>
             </div>
           </li>
 
           <li id="ch7-p5b">
             <div class="ex-head">
-              <span class="ex-id">ch7-p5b</span>
+              <span class="ex-id" id="ch7-p5b">ch7-p5b</span>
               <span class="ex-title">The work the person does on the block while lowering it through
                 distance $h$.</span>
             </div>
@@ -2562,14 +2615,14 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
                  is removing energy from the block's fall while still controlling it.</p>
               <p><strong>Official answer:</strong> option <strong>D</strong>, $W=-\tfrac34 mgh$.
                  <strong>Source:</strong> answers file (Problem 5b) and solutions file. Reused
-                 verbatim in the May 2019 exam (<code>exam-2019-q7</code>).</p>
+                 verbatim in the May 2019 exam (<span class="ex-id" id="exam-2019-q7-b">exam-2019-q7-b</span>).</p>
               <p class="pill-row"><a class="badge badge-info" href="#work-gravity-height-change">Calculator: work of gravity and the residual</a></p>
             </div>
           </li>
 
           <li id="ch7-p5c">
             <div class="ex-head">
-              <span class="ex-id">ch7-p5c</span>
+              <span class="ex-id" id="ch7-p5c">ch7-p5c</span>
               <span class="ex-title">The speed of the block at the end of the lowering.</span>
             </div>
             <div class="ex-body">
@@ -2587,7 +2640,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p6">
             <div class="ex-head">
-              <span class="ex-id">ch7-p6</span>
+              <span class="ex-id" id="ch7-p6">ch7-p6</span>
               <span class="ex-title">The average power delivered <em>by friction</em> to a 20.0 kg block
                 moving at 8.00 m/s over a rough floor with $\mu_k=0.200$.</span>
             </div>
@@ -2607,7 +2660,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p7a">
             <div class="ex-head">
-              <span class="ex-id">ch7-p7a</span>
+              <span class="ex-id" id="ch7-p7a">ch7-p7a</span>
               <span class="ex-title">Shot put: a 7.0 kg ball lands $L=20$ m from a release point
                 $h=2.2$ m above the ground, launched at $43^\circ$. Find the launch speed.</span>
             </div>
@@ -2627,7 +2680,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p7b">
             <div class="ex-head">
-              <span class="ex-id">ch7-p7b</span>
+              <span class="ex-id" id="ch7-p7b">ch7-p7b</span>
               <span class="ex-title">The work the shot putter does on the ball.</span>
             </div>
             <div class="ex-body">
@@ -2645,7 +2698,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="ch7-p8">
             <div class="ex-head">
-              <span class="ex-id">ch7-p8</span>
+              <span class="ex-id" id="ch7-p8">ch7-p8</span>
               <span class="ex-title">A table block and a hanging block on a rough table are released
                 from rest: find the common speed after the distance $l$ (symbolic, no numbers).</span>
             </div>
@@ -2674,7 +2727,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="vevox-ab-three-boxes">
             <div class="ex-head">
-              <span class="ex-id">vevox-ab-three-boxes</span>
+              <span class="ex-id" id="vevox-ab-three-boxes">vevox-ab-three-boxes</span>
               <span class="ex-title">Three boxes A, B and C are connected by ropes: what is the sign of
                 gravity's work on each after every box has moved a distance $d$?</span>
             </div>
@@ -2694,7 +2747,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="vevox-ab-iceboats">
             <div class="ex-head">
-              <span class="ex-id">vevox-ab-iceboats</span>
+              <span class="ex-id" id="vevox-ab-iceboats">vevox-ab-iceboats</span>
               <span class="ex-title">Two ice boats of mass $m$ and $2m$ carry equal sails and feel the
                 same wind force: compare their kinetic energies at the finish line.</span>
             </div>
@@ -2713,7 +2766,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="vevox-ab-two-boxes">
             <div class="ex-head">
-              <span class="ex-id">vevox-ab-two-boxes</span>
+              <span class="ex-id" id="vevox-ab-two-boxes">vevox-ab-two-boxes</span>
               <span class="ex-title">A 6.00-kg box and an 8.00-kg box are coupled on a frictionless
                 table: compare the <em>total</em> work done on each after a common displacement of
                 2.00 m.</span>
@@ -2736,7 +2789,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="vevox-ab-spring">
             <div class="ex-head">
-              <span class="ex-id">vevox-ab-spring</span>
+              <span class="ex-id" id="vevox-ab-spring">vevox-ab-spring</span>
               <span class="ex-title">A steel ball of mass 0.075 kg is released by a massless spring of
                 stiffness 1460 N/m compressed by 4.35 cm: what is its speed?</span>
             </div>
@@ -2756,7 +2809,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="vevox-2026-iceboats-who-first">
             <div class="ex-head">
-              <span class="ex-id">vevox-2026-iceboats-who-first</span>
+              <span class="ex-id" id="vevox-2026-iceboats-who-first">vevox-2026-iceboats-who-first</span>
               <span class="ex-title">Two ice boats feel the same wind force: which one crosses the
                 finish line first?</span>
             </div>
@@ -2777,7 +2830,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="vevox-2026-elevator">
             <div class="ex-head">
-              <span class="ex-id">vevox-2026-elevator</span>
+              <span class="ex-id" id="vevox-2026-elevator">vevox-2026-elevator</span>
               <span class="ex-title">An elevator is lifted at constant speed by a steel cable: what are
                 the signs of the works done between cable and elevator?</span>
             </div>
@@ -2801,7 +2854,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="vevox-2026-bow">
             <div class="ex-head">
-              <span class="ex-id">vevox-2026-bow</span>
+              <span class="ex-id" id="vevox-2026-bow">vevox-2026-bow</span>
               <span class="ex-title">A bow modelled as a spring launches an arrow: find the speed of
                 the arrow as it leaves the bow.</span>
             </div>
@@ -2820,7 +2873,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="vevox-2026-vase">
             <div class="ex-head">
-              <span class="ex-id">vevox-2026-vase</span>
+              <span class="ex-id" id="vevox-2026-vase">vevox-2026-vase</span>
               <span class="ex-title">A vase is dropped from height $y_0$: find its speed just before it
                 hits the floor.</span>
             </div>
@@ -2845,14 +2898,14 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="exam-2019-q6">
             <div class="ex-head">
-              <span class="ex-id">exam-2019-q6</span>
+              <span class="ex-id" id="exam-2019-q6">exam-2019-q6</span>
               <span class="ex-title">May 2019 exam: the tension when a person lowers a box at constant
                 acceleration $a=g/4$.</span>
             </div>
             <div class="ex-body">
               <p><strong>Concept:</strong> Newton-2 inside a work problem.
                  <strong>Equations:</strong> $mg-T=ma$.
-                 <strong>Method:</strong> identical to <code>ch7-p5a</code> — the exam re-uses the
+                 <strong>Method:</strong> identical to <span class="ex-id" id="ch7-p5a-b">ch7-p5a-b</span> — the exam re-uses the
                  Chapter 7 problem word for word.</p>
               <p><strong>Official answer:</strong> <strong>F</strong>.
                  <strong>Source:</strong> <code>Exams_201905_English_Exam_pdf.txt</code>.</p>
@@ -2862,14 +2915,14 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="exam-2019-q7">
             <div class="ex-head">
-              <span class="ex-id">exam-2019-q7</span>
+              <span class="ex-id" id="exam-2019-q7">exam-2019-q7</span>
               <span class="ex-title">May 2019 exam: how much work did the person do on the box during
                 the move from situation 1 to situation 2?</span>
             </div>
             <div class="ex-body">
               <p><strong>Concept:</strong> the work of one particular force, with its sign.
                  <strong>Equations:</strong> $W=-Th$.
-                 <strong>Method:</strong> identical to <code>ch7-p5b</code>: the cord pulls up while
+                 <strong>Method:</strong> identical to <span class="ex-id" id="ch7-p5b-b">ch7-p5b-b</span>: the cord pulls up while
                  the box moves down, so $W=-Th=-\tfrac34 mgh$.</p>
               <p><strong>Official answer:</strong> <strong>D</strong>.
                  <strong>Source:</strong> <code>Exams_201905_English_Exam_pdf.txt</code>.</p>
@@ -2879,7 +2932,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="exam-2019-q10">
             <div class="ex-head">
-              <span class="ex-id">exam-2019-q10</span>
+              <span class="ex-id" id="exam-2019-q10">exam-2019-q10</span>
               <span class="ex-title">May 2019 exam: a mass between two springs of different stiffness is
                 released from $x=A$; find its velocity as a function of $x$.</span>
             </div>
@@ -2900,7 +2953,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="exam-jun2025-q11">
             <div class="ex-head">
-              <span class="ex-id">exam-jun2025-q11</span>
+              <span class="ex-id" id="exam-jun2025-q11">exam-jun2025-q11</span>
               <span class="ex-title">June 2025 exam: a compressed spring between two blocks of 2.00 kg
                 and 6.00 kg is released from rest; find the speed of block A.</span>
             </div>
@@ -2927,7 +2980,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="exam-jun2025-q14">
             <div class="ex-head">
-              <span class="ex-id">exam-jun2025-q14</span>
+              <span class="ex-id" id="exam-jun2025-q14">exam-jun2025-q14</span>
               <span class="ex-title">June 2025 exam: a box is pushed from rest over a distance $d$ in a
                 time $t$; how much work is done if another constant force moves the same distance in
                 a time $3t$?</span>
@@ -2948,7 +3001,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="exam-jun2025-q20">
             <div class="ex-head">
-              <span class="ex-id">exam-jun2025-q20</span>
+              <span class="ex-id" id="exam-jun2025-q20">exam-jun2025-q20</span>
               <span class="ex-title">June 2025 exam: a charged particle is released at half height in a
                 room above a uniformly charged floor.</span>
             </div>
@@ -2972,7 +3025,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="exam-dec2025-q8">
             <div class="ex-head">
-              <span class="ex-id">exam-dec2025-q8</span>
+              <span class="ex-id" id="exam-dec2025-q8">exam-dec2025-q8</span>
               <span class="ex-title">December 2025 exam: a cyclist of 70.0 kg slows from 45.0 to
                 30.0 km/h while climbing 5.00 m in a tailwind ($g=9.82$ m/s$^2$).</span>
             </div>
@@ -2995,7 +3048,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="train-2025-q6">
             <div class="ex-head">
-              <span class="ex-id">train-2025-q6</span>
+              <span class="ex-id" id="train-2025-q6">train-2025-q6</span>
               <span class="ex-title">Training exam: the thermal energy generated by air resistance and
                 friction for a ski jumper of 95.3 kg.</span>
             </div>
@@ -3015,7 +3068,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="train-2025-q7">
             <div class="ex-head">
-              <span class="ex-id">train-2025-q7</span>
+              <span class="ex-id" id="train-2025-q7">train-2025-q7</span>
               <span class="ex-title">Training exam: a bungee jumper — identify the correct energy
                 diagram.</span>
             </div>
@@ -3038,7 +3091,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="guide-ch7-p2b">
             <div class="ex-head">
-              <span class="ex-id">ch7-p2b</span>
+              <span class="ex-id" id="ch7-p2b-b">ch7-p2b-b</span>
               <span class="ex-title">Basic guide — a block pulled at an angle on a rough floor</span>
             </div>
             <div class="ex-body">
@@ -3078,7 +3131,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="guide-ch7-p4">
             <div class="ex-head">
-              <span class="ex-id">ch7-p4a</span>
+              <span class="ex-id" id="ch7-p4a-b">ch7-p4a-b</span>
               <span class="ex-title">Standard guide — ch7-p4a–c: rough descent, rough run, then a spring</span>
             </div>
             <div class="ex-body">
@@ -3123,7 +3176,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="guide-ch7-p5">
             <div class="ex-head">
-              <span class="ex-id">ch7-p5a</span>
+              <span class="ex-id" id="ch7-p5a-c">ch7-p5a-c</span>
               <span class="ex-title">Hard guide — ch7-p5a–c: a person lowers a block at $a=g/4$</span>
             </div>
             <div class="ex-body">
@@ -3158,7 +3211,7 @@ body.topic-work-and-energy .formula .f-eq { overflow-x: auto; }
 
           <li id="guide-exam-dec2025-q8">
             <div class="ex-head">
-              <span class="ex-id">exam-dec2025-q8</span>
+              <span class="ex-id" id="exam-dec2025-q8-b">exam-dec2025-q8-b</span>
               <span class="ex-title">Exam-style guide — the work of the wind on a cyclist</span>
             </div>
             <div class="ex-body">

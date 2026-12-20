@@ -720,6 +720,38 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
             <li>The <strong>system</strong> is taken to be the rim material alone when quoting $E/V$ and $E/m$.</li>
           </ul>
         </div>
+
+        <div class="callout derivation">
+          <div class="co-title">Deeper limit check D9 — self-discharge under a viscous bearing-drag model</div>
+          <p><strong>Start from:</strong> Newton&rsquo;s second law for rotation,
+             $I\,\mathrm{d}\omega/\mathrm{d}t=\sum\tau$. The lecture names bearing friction and air drag as
+             the two loss mechanisms but does not give a coefficient, so model the combined drag as a
+             viscous torque $\tau_b=-b\omega$ (valid for laminar bearing/oil drag and low-speed windage).</p>
+          <ol>
+            <li>The speed equation is
+                $$I\frac{\mathrm{d}\omega}{\mathrm{d}t}=-b\omega,\qquad \tau=\frac{I}{b}.$$</li>
+            <li>Separate variables and integrate:
+                $$\int_{\omega_0}^{\omega(t)}\frac{\mathrm{d}\omega}{\omega}
+                =-\int_0^t\frac{b}{I}\,\mathrm{d}t
+                \;\Rightarrow\;
+                \omega(t)=\omega_0e^{-t/\tau}.$$</li>
+            <li>The stored rotational energy is
+                $$E(t)=\tfrac12I\omega^2(t)=E_0e^{-2t/\tau}.$$</li>
+            <li>The instantaneous lost power is
+                $$P_b=b\omega^2=\frac{2E_0}{\tau}e^{-2t/\tau}.$$</li>
+            <li>The cumulative mechanical energy removed by time $t$ is
+                $$\Delta E_b(t)=E_0\left(1-e^{-2t/\tau}\right).$$</li>
+          </ol>
+          <p><strong>Interpretation:</strong> the energy decays twice as fast as the angular speed. The half-life
+             of energy is $t_{1/2,E}=(\tau/2)\ln2$, not $\tau\ln2$. A small fractional energy loss after one
+             day implies $\tau\gg$ one day; if the stored energy falls by 1% per day,
+             $\tau=(1\ \mathrm{day})\times2/[-\ln(0.99)]\approx199\ \mathrm{days}$.</p>
+          <p><strong>Validity and limits:</strong> this is a linear-drag model. Coulomb bearing torque
+             gives $\omega(t)=\omega_0-bt/I$ instead, and aerodynamic drag often grows closer to $\omega^2$,
+             making the decay non-exponential. The model is nevertheless a useful limit when $b$ is
+             approximately constant over the speed interval; it also shows why an unquantified slide
+             remark about “losses” cannot produce a round-trip efficiency.</p>
+        </div>
       </section>
       <!-- ================================================================ -->
       <section id="formulas">
@@ -763,7 +795,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F2 -->
         <div class="formula">
-          <div class="f-eq">$$\sigma=\frac{F}{A} \qquad \epsilon=\frac{\Delta L}{L} \qquad \sigma=Y\epsilon \qquad k=\frac{YA}{L},\quad F=k\,\Delta L$$</div>
+          <div class="f-eq">$$\sigma=\frac{F}{A} \qquad \epsilon=\frac{\Delta L}{L} \qquad \sigma=Y\epsilon \qquad k=\frac{YA}{L},\quad F=k\,\Delta L \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: linear elasticity, small strain}$$</div>
           <dl>
             <dt>$\sigma$</dt><dd>normal tensile stress [Pa] [M L⁻¹ T⁻²] — <em>FUNDAMENTAL DEFINITION</em></dd>
             <dt>$F$</dt><dd>force [N] [M L T⁻²]</dd>
@@ -800,7 +832,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F3 -->
         <div class="formula">
-          <div class="f-eq">$$v=r\omega \qquad E=\tfrac12 I\omega^2 \qquad I=\int r^2\,\mathrm{d}m \qquad I_{\text{hoop}}=mR^2 \qquad I_{\text{disc}}=\tfrac12 mR^2$$</div>
+          <div class="f-eq">$$v=r\omega \qquad E=\tfrac12 I\omega^2 \qquad I=\int r^2\,\mathrm{d}m \qquad I_{\text{hoop}}=mR^2 \qquad I_{\text{disc}}=\tfrac12 mR^2 \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: rigid body, fixed axis}$$</div>
           <dl>
             <dt>$v$</dt><dd>tangential speed at radius $r$ [m/s] [L T⁻¹] — <em>FUNDAMENTAL RELATION</em>, rigid rotation about a fixed axis</dd>
             <dt>$r$</dt><dd>distance from the axis [m] [L]</dd>
@@ -832,7 +864,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F4 -->
         <div class="formula">
-          <div class="f-eq">$$F_c=\frac{mv^2}{R}=mR\omega^2$$</div>
+          <div class="f-eq">$$F_c=\frac{mv^2}{R}=mR\omega^2 \qquad\text{FUNDAMENTAL LAW: centripetal force, uniform circular motion}$$</div>
           <dl>
             <dt>$F_c$</dt><dd>centripetal force (net inward force) [N] [M L T⁻²] — <em>FUNDAMENTAL LAW</em></dd>
             <dt>$m$</dt><dd>mass of the element [kg] [M]</dd>
@@ -858,7 +890,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F5 -->
         <div class="formula">
-          <div class="f-eq">$$\sigma=\rho R^2\omega^2=\rho v^2 \qquad T=\sigma A$$</div>
+          <div class="f-eq">$$\sigma=\rho R^2\omega^2=\rho v^2 \qquad T=\sigma A \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: thin hoop, uniform density}$$</div>
           <dl>
             <dt>$\sigma$</dt><dd>hoop tensile stress in the rim [Pa] [M L⁻¹ T⁻²] — <em>DERIVED FORMULA UNDER ASSUMPTIONS</em></dd>
             <dt>$\rho$</dt><dd>material density [kg/m³] [M L⁻³]</dd>
@@ -891,7 +923,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F6 -->
         <div class="formula">
-          <div class="f-eq">$$\omega_{\max}=\sqrt{\frac{\sigma_{\max}}{\rho R^2}} \qquad v_{\max}=\sqrt{\frac{\sigma_{\max}}{\rho}}$$</div>
+          <div class="f-eq">$$\omega_{\max}=\sqrt{\frac{\sigma_{\max}}{\rho R^2}} \qquad v_{\max}=\sqrt{\frac{\sigma_{\max}}{\rho}} \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: thin hoop, stress limit}$$</div>
           <dl>
             <dt>$\omega_{\max}$</dt><dd>maximum admissible angular velocity [rad/s] [T⁻¹] — <em>DERIVED FORMULA UNDER ASSUMPTIONS</em></dd>
             <dt>$v_{\max}$</dt><dd>maximum admissible peripheral speed [m/s] [L T⁻¹] — <em>DERIVED FORMULA UNDER ASSUMPTIONS</em></dd>
@@ -919,7 +951,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F7 -->
         <div class="formula">
-          <div class="f-eq">$$\frac{E}{V}=\frac{\sigma_{\max}}{2} \qquad \frac{E}{m}=\frac{\sigma_{\max}}{2\rho} \qquad E_{\max}=\frac{m\,\sigma_{\max}}{2\rho}=\tfrac12 mR^2\omega_{\max}^2$$</div>
+          <div class="f-eq">$$\frac{E}{V}=\frac{\sigma_{\max}}{2} \qquad \frac{E}{m}=\frac{\sigma_{\max}}{2\rho} \qquad E_{\max}=\frac{m\,\sigma_{\max}}{2\rho}=\tfrac12 mR^2\omega_{\max}^2 \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: ideal thin hoop at stress limit}$$</div>
           <dl>
             <dt>$E/V$</dt><dd>maximum volumetric energy density [J/m³] [M L⁻¹ T⁻²] — <em>DERIVED FORMULA UNDER ASSUMPTIONS</em></dd>
             <dt>$E/m$</dt><dd>maximum gravimetric energy density [J/kg] [L² T⁻²] — <em>DERIVED FORMULA UNDER ASSUMPTIONS</em></dd>
@@ -951,7 +983,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F8 -->
         <div class="formula">
-          <div class="f-eq">$$\epsilon=\frac{\Delta L}{L}=\frac{\Delta r}{r}=\frac{\sigma}{Y} \qquad \Delta r=\frac{\rho r^3\omega^2}{Y}=\frac{\sigma\,r}{Y} \qquad \Delta r_{\max}=\frac{\sigma_{\max}\,r}{Y}$$</div>
+          <div class="f-eq">$$\epsilon=\frac{\Delta L}{L}=\frac{\Delta r}{r}=\frac{\sigma}{Y} \qquad \Delta r=\frac{\rho r^3\omega^2}{Y}=\frac{\sigma\,r}{Y} \qquad \Delta r_{\max}=\frac{\sigma_{\max}\,r}{Y} \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: linear elasticity, thin hoop}$$</div>
           <dl>
             <dt>$\Delta r$</dt><dd>radial expansion of the rim [m] [L] — <em>DERIVED FORMULA UNDER ASSUMPTIONS</em></dd>
             <dt>$\epsilon$</dt><dd>strain (dimensionless) [1]</dd>
@@ -982,7 +1014,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F9 -->
         <div class="formula">
-          <div class="f-eq">$$E_p=mgh$$</div>
+          <div class="f-eq">$$E_p=mgh \qquad\text{FUNDAMENTAL LAW: gravitational potential energy, uniform field}$$</div>
           <dl>
             <dt>$E_p$</dt><dd>gravitational potential energy [J] [M L² T⁻²] — <em>FUNDAMENTAL LAW</em> in a uniform field</dd>
             <dt>$m$</dt><dd>mass [kg] [M]</dd>
@@ -1008,7 +1040,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F10 -->
         <div class="formula">
-          <div class="f-eq">$$\sigma_{\text{allow}}=\frac{\sigma_{\text{tabulated}}}{n_{\text{safety}}},\qquad n_{\text{safety}}>1$$</div>
+          <div class="f-eq">$$\sigma_{\text{allow}}=\frac{\sigma_{\text{tabulated}}}{n_{\text{safety}}},\qquad n_{\text{safety}}>1 \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: engineering design rule}$$</div>
           <dl>
             <dt>$\sigma_{\text{tabulated}}$</dt><dd>$\sigma_d$ (yield) or $\sigma_m$ (ultimate) [Pa] [M L⁻¹ T⁻²]</dd>
             <dt>$\sigma_{\text{allow}}$</dt><dd>design allowable stress [Pa] [M L⁻¹ T⁻²] — <em>DERIVED FORMULA UNDER ASSUMPTIONS</em> (engineering rule)</dd>
@@ -1035,7 +1067,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
 
         <!-- F11 -->
         <div class="formula">
-          <div class="f-eq">$$\tau=rF\sin\theta \qquad \tau=I\alpha \qquad W=\Delta K=\tfrac12 I\left(\omega_2^2-\omega_1^2\right)$$</div>
+          <div class="f-eq">$$\tau=rF\sin\theta \qquad \tau=I\alpha \qquad W=\Delta K=\tfrac12 I\left(\omega_2^2-\omega_1^2\right) \qquad\text{DERIVED FORMULA UNDER ASSUMPTIONS: rigid body, fixed axis}$$</div>
           <dl>
             <dt>$\tau$</dt><dd>torque about the axis [N·m] [M L² T⁻²] — <em>FUNDAMENTAL DEFINITION</em></dd>
             <dt>$r$</dt><dd>moment arm [m] [L]</dd>
@@ -1525,6 +1557,103 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
               $W=\tau\,\Delta\theta$ with $\Delta\theta=\tfrac12\times(\pi/60)\times0.0242=6.35\times10^{-4}$ rad ✓.</li>
           </ul>
         </div>
+
+        <h3>Four original consolidation examples</h3>
+        <p>These use new numbers and include a loss-model bridge not covered by the indexed exercises.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Original flywheel practice set</caption>
+            <thead><tr><th>Level</th><th>Example and recognition</th><th>Method, algebra, result, check</th><th>Trap</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Basic</td>
+                <td><strong>Energy from rpm.</strong> A 12.0 kg thin hoop has radius
+                    $0.300\ \mathrm{m}$ and spins at 2400 rpm.</td>
+                <td><strong>Recognise:</strong> moment of inertia first; convert rpm to rad/s.
+                    <strong>Solve:</strong> $\omega=2400(2\pi/60)=251.3\ \mathrm{rad/s}$;
+                    $I=mR^2=12.0(0.300)^2=1.08\ \mathrm{kg\,m^2}$;
+                    $E=\tfrac12I\omega^2=0.5(1.08)(251.3)^2
+                    =\mathbf{3.41\times10^4\ \mathrm{J}=9.48\ \mathrm{Wh}}$.
+                    <strong>Check:</strong> $v=R\omega=75.4\ \mathrm{m/s}$, so the hoop identity also gives
+                    $E=\tfrac12mv^2$.</td>
+                <td>Do not use $\tfrac12mR^2\omega^2$ for a hoop; the moment is $mR^2$, a factor 2
+                    larger than a solid disc.</td>
+              </tr>
+              <tr>
+                <td>Standard</td>
+                <td><strong>Strength limit.</strong> A composite rim has allowable stress
+                    $900\ \mathrm{MPa}$, density $1600\ \mathrm{kg/m^3}$ and radius
+                    $0.400\ \mathrm{m}$.</td>
+                <td><strong>Recognise:</strong> the stress density ratio fixes peripheral speed.
+                    <strong>Solve:</strong> $v_{\max}=\sqrt{\sigma_{\max}/\rho}
+                    =\sqrt{9.00\times10^8/1600}=750\ \mathrm{m/s}$;
+                    $\omega_{\max}=v/R=1875\ \mathrm{rad/s}$;
+                    rpm $=17\,900$. <strong>Check:</strong> $\sigma=\rho R^2\omega^2
+                    =1600(0.160)(1875^2)=9.00\times10^8\ \mathrm{Pa}$.
+                    <strong>Trap:</strong> radius changes rpm, not the material-limited rim speed.</td>
+              </tr>
+              <tr>
+                <td>Standard</td>
+                <td><strong>Equivalent lift.</strong> The same flywheel stores 250 kJ. To what height
+                    would 60.0 kg have to be lifted in Earth gravity to store the same energy?</td>
+                <td><strong>Recognise:</strong> compare energy, not power or volume.
+                    <strong>Solve:</strong> $mgh=E$, so
+                    $h=E/(mg)=2.50\times10^5/(60.0\times9.81)=\mathbf{425\ \mathrm{m}}$.
+                    <strong>Check:</strong> units are J/(kg·m/s²)=m; recomputing
+                    $60.0(9.81)(425)=2.50\times10^5\ \mathrm{J}$ closes the balance.</td>
+                <td>Do not compare per kg energy with total energy unless the masses are equal.
+                    State whether $g=9.81$ or $9.82\ \mathrm{m/s^2}$ is used.</td>
+              </tr>
+              <tr>
+                <td>Exam-style</td>
+                <td><strong>Self-discharge.</strong> A thin hoop has $m=5.00\ \mathrm{kg}$,
+                    $R=0.350\ \mathrm{m}$, initial $\omega_0=420\ \mathrm{rad/s}$ and a viscous drag
+                    coefficient $b=0.0400\ \mathrm{N\,m\,s}$. How much mechanical energy is lost in
+                    5.00 s, and when does the speed fall to half?</td>
+                <td><strong>Recognise:</strong> a loss model requires solving the rotational equation,
+                    not just multiplying an initial power by time.
+                    <strong>Solve:</strong> $I=mR^2=0.6125\ \mathrm{kg\,m^2}$;
+                    $\tau=I/b=15.3\ \mathrm{s}$;
+                    $E_0=54.1\ \mathrm{kJ}$. At 5.00 s,
+                    $E=E_0e^{-2t/\tau}=54.1e^{-0.653}=28.4\ \mathrm{kJ}$, so
+                    $\Delta E_b=25.7\ \mathrm{kJ}$.
+                    Half speed occurs at $\omega_0/2=\omega_0e^{-t/\tau}$, so
+                    $t_{1/2,\omega}=\tau\ln2=10.6\ \mathrm{s}$.
+                    <strong>Check:</strong> the half-life of energy is half that, 5.31 s; after
+                    5.00 s slightly less than half the energy remains, consistent with the answer.</td>
+                <td>The most common errors are assuming constant power and using $\tau$ as the
+                    energy half-life. The exponent for energy is $-2t/\tau$.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout exam">
+          <div class="co-title">Exam strategy additions</div>
+          <p><strong>Discriminating cases.</strong> (1) If a problem asks for stored energy of a rim,
+             decide whether the stated mass refers to the entire flywheel or the rim only; hub and
+             containment do not contribute the full $mR^2$. (2) If options include rpm and rad/s,
+             convert before comparing; the quadratic factor $\omega^2$ means a factor-2 speed error
+             becomes a factor-4 energy error. (3) If asked for “maximum possible” energy, first use the
+             material limit $E=m\sigma_{\max}/(2\rho)$ and only then size radius or rpm. (4) If a loss
+             coefficient or round-trip efficiency is not supplied, say that the ideal value is an upper
+             bound rather than inventing an efficiency.</p>
+          <p><strong>Source connection.</strong> This topic itself was not found in the available exam
+             papers, but the prerequisite rotation physics is directly examined: 201705 Q8/Q10,
+             201708 Q9, 201905 Q13 and Summer 2024 Q12/Q13 use moments of inertia, angular momentum and
+             rotating bodies. The weekly-sheet stopping-time example is also source-supported, although
+             its printed arithmetic is internally inconsistent and should not be copied.</p>
+        </div>
+
+        <div class="callout note">
+          <div class="co-title">Cross-topic links</div>
+          <p>The moment of inertia and rotational-energy foundations are developed in
+             <a href="../rotation/index.html">Rotation</a> and
+             <a href="../work-and-energy/index.html">Work and Energy</a>. For the thermal/sustainability
+             side of energy systems, see
+             <a href="../thermodynamics/index.html">Thermodynamics</a> and
+             <a href="../heat-pumps/index.html">Heat Pumps and Refrigerators</a>.</p>
+        </div>
         <div class="callout exam">
           <div class="co-title">Exam advice</div>
           <p>Rotational dynamics with friction torques and moments of inertia appears in *201705 English Exam* Q8
@@ -1549,7 +1678,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
       <!-- ================================================================ -->
       <section id="calculators">
         <h2>Calculators</h2>
-        <p>Five calculators, one for each family of results in the lecture. Every number is computed from the
+        <p>Six calculators, one for each family of results in the lecture. Every number is computed from the
           entered values — nothing is pre-baked — and every one of them validates its own inputs, shows the
           intermediate steps, states the result with its unit, and repeats the method on demand. The
           <strong>slow-motion</strong> and <strong>geometry</strong> questions are best explored in the
@@ -1582,6 +1711,12 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
         <p>Takes the density, radius, rotation speed, Young's modulus and the allowable stress, and returns the rim
           stress, the strain, the radial expansion and the maximum permissible expansion.</p>
         <div id="calc-slot-5"></div>
+
+        <h3>6. Viscous self-discharge and usable energy</h3>
+        <p>Model combined laminar bearing/windage drag with a linear torque coefficient. Enter the rim mass,
+          radius, initial speed, drag coefficient and elapsed time; the calculator returns the time constant,
+          remaining energy, lost energy, instantaneous lost power and half-lives.</p>
+        <div id="calc-slot-6"></div>
 
         <div class="callout note">
           <div class="co-title">How the answers line up with the official solution</div>
@@ -1919,7 +2054,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
             </thead>
             <tbody>
               <tr>
-                <td><strong>E1</strong></td>
+                <td><span class="ex-id" id="sustainability-flywheels-E1">E1</span></td>
                 <td>Theme Day 1 Task 1 — maximum <strong>volumetric</strong> energy density of a flywheel for three materials, plus the bonus question on yield stress versus ultimate tensile stress</td>
                 <td>A, E</td>
                 <td>$E/V=\sigma/2$; $\sigma_d$ versus $\sigma_m$</td>
@@ -1928,7 +2063,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
                 <td><code>Exercises_and_Solutions_Theme_Day_1_problems_pdf.txt</code> + <code>content_Sustainability_flywheels_ipynb.txt</code></td>
               </tr>
               <tr>
-                <td><strong>E2</strong></td>
+                <td><span class="ex-id" id="sustainability-flywheels-E2">E2</span></td>
                 <td>Theme Day 1 Task 2 — maximum <strong>gravimetric</strong> energy density for the same three materials, in J/kg and Wh/kg, compared with battery chemical storage</td>
                 <td>A, F</td>
                 <td>$E/m=\sigma/(2\rho)$; $1\ \mathrm{Wh}=3.6\ \mathrm{kJ}$</td>
@@ -1937,7 +2072,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
                 <td>same as E1</td>
               </tr>
               <tr>
-                <td><strong>E3</strong></td>
+                <td><span class="ex-id" id="sustainability-flywheels-E3">E3</span></td>
                 <td>Theme Day 1 Task 3 — energy of a 1-tonne steel flywheel compared with the energy of lifting 1 tonne by 1 km</td>
                 <td>F, C</td>
                 <td>$E=m\sigma_{\max}/(2\rho)$; $E_p=mgh$</td>
@@ -1946,7 +2081,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
                 <td>same as E1</td>
               </tr>
               <tr>
-                <td><strong>E4</strong></td>
+                <td><span class="ex-id" id="sustainability-flywheels-E4">E4</span></td>
                 <td>Theme Day 1 Task 4 — critical <strong>peripheral speed</strong> at which the rim stress reaches $\sigma_{\max}$</td>
                 <td>D</td>
                 <td>$\sigma=\rho R^2\omega^2=\rho v^2$; $v=\sqrt{\sigma/\rho}$</td>
@@ -1955,7 +2090,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
                 <td>same as E1</td>
               </tr>
               <tr>
-                <td><strong>E5</strong></td>
+                <td><span class="ex-id" id="sustainability-flywheels-E5">E5</span></td>
                 <td>Theme Day 1 Task 5a — what actually happens when $\sigma_{\max}$ is exceeded; which strength limit governs a flywheel</td>
                 <td>E</td>
                 <td>$\sigma_{\text{allow}}=\sigma_{\text{tabulated}}/n$; ductile versus brittle failure</td>
@@ -1964,7 +2099,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
                 <td>same as E1</td>
               </tr>
               <tr>
-                <td><strong>E6</strong></td>
+                <td><span class="ex-id" id="sustainability-flywheels-E6">E6</span></td>
                 <td>Theme Day 1 Task 5b — hoop ("ribbon") versus massive disc: does the gravimetric energy density go up or down?</td>
                 <td>C, F</td>
                 <td>$I_{\text{hoop}}=mR^2$; $I_{\text{disc}}=\tfrac12 mR^2$; $E=\tfrac12 I\omega^2$</td>
@@ -1973,7 +2108,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
                 <td>same as E1</td>
               </tr>
               <tr>
-                <td><strong>E7</strong></td>
+                <td><span class="ex-id" id="sustainability-flywheels-E7">E7</span></td>
                 <td><em>weekly problem set</em> — a solid wheel (40 kg, $R=0.5$ m) is stopped by a friction torque; find the stopping time</td>
                 <td>C (bridge)</td>
                 <td>$\tau=I\alpha$; $\tau=\mu N R_{\text{arm}}$; $I=\tfrac12 MR^2$</td>
@@ -1982,7 +2117,7 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
                 <td><code>opgave-transcripts/20261202__Opgaver_fra_forelsningen-4.md</code> ("Opgave 15, Maj 2019")</td>
               </tr>
               <tr>
-                <td><strong>E8</strong></td>
+                <td><span class="ex-id" id="sustainability-flywheels-E8">E8</span></td>
                 <td><em>instructor drill — NOT a course exercise</em> — a 500 kg flywheel must store 20 MJ; find the radius needed at 400 rad/s and check the stress against the course-table steel</td>
                 <td>F, E</td>
                 <td>$E=\tfrac12 mR^2\omega^2$; $\sigma=\rho R^2\omega^2$</td>
@@ -2501,6 +2636,77 @@ body.topic-sustainability-flywheels .note-inline { font-size: .84rem; color: var
   });
   const slot5 = document.getElementById("calc-slot-5");
   if (slot5) slot5.appendChild(calcExpansion.node);
+
+  /* -- 6. viscous self-discharge -------------------------------------- */
+  const calcSelfDischarge = Phys.calculator({
+    id: "flywheel-self-discharge",
+    title: "Viscous self-discharge and usable energy",
+    equation: "I=mR^2,\\quad I\\frac{d\\omega}{dt}=-b\\omega,\\quad " +
+              "\\omega(t)=\\omega_0e^{-t/\\tau},\\quad E(t)=E_0e^{-2t/\\tau}",
+    description: "Find the remaining energy and mechanical energy lost after a chosen time for a thin " +
+      "hoop with a linear bearing/windage drag torque. <strong>Validity:</strong> the drag coefficient " +
+      "must be approximately constant over the speed interval; a dry-friction torque gives a different, " +
+      "linear-in-time speed decay.",
+    fields: [
+      { key: "mass", label: "Rim mass", unit: "kg", value: 5.0, step: "0.1", min: 0, max: 1e6 },
+      { key: "radius", label: "Rim radius", unit: "m", value: 0.35, step: "0.01", min: 0, max: 20 },
+      { key: "omega0", label: "Initial angular speed", unit: "rad/s", value: 420, step: "1", min: 0, max: 20000 },
+      { key: "drag", label: "Viscous drag coefficient b", unit: "N·m·s", value: 0.04, step: "0.001", min: 0, max: 100 },
+      { key: "time", label: "Elapsed time", unit: "s", value: 5.0, step: "0.1", min: 0, max: 1e6 }
+    ],
+    solve: (v) => {
+      if (!isFinite(v.mass) || v.mass <= 0 || v.mass > 1e6) {
+        return { error: "Rim mass must be a positive number in kg." };
+      }
+      if (!isFinite(v.radius) || v.radius <= 0 || v.radius > 20) {
+        return { error: "Rim radius must be a positive number in metres." };
+      }
+      if (!isFinite(v.omega0) || v.omega0 < 0 || v.omega0 > 20000) {
+        return { error: "Initial angular speed must be non-negative and at most 20000 rad/s." };
+      }
+      if (!isFinite(v.drag) || v.drag <= 0 || v.drag > 100) {
+        return { error: "The drag coefficient must be positive for self-discharge (units N·m·s)." };
+      }
+      if (!isFinite(v.time) || v.time < 0 || v.time > 1e6) {
+        return { error: "Elapsed time cannot be negative." };
+      }
+      const I = v.mass * v.radius * v.radius;
+      const tau = I / v.drag;
+      const E0 = 0.5 * I * v.omega0 * v.omega0;
+      const decay = Math.exp(-2 * v.time / tau);
+      const E = E0 * decay;
+      const lost = E0 - E;
+      const omega = v.omega0 * Math.exp(-v.time / tau);
+      const pNow = v.drag * omega * omega;
+      const halfOmega = tau * Math.LN2;
+      const halfEnergy = 0.5 * tau * Math.LN2;
+      return {
+        result: `τ = ${Phys.fmt(tau, 4)} s; E(t) = ${Phys.num(E, "J")} (${Phys.num(E / 3600, "Wh")}); ` +
+                `lost = ${Phys.num(lost, "J")} (${Phys.num(100 * lost / E0, "%", 4)})`,
+        steps: [
+          `Moment of inertia: $I=mR^2=${Phys.fmt(v.mass, 5)}(${Phys.fmt(v.radius, 5)})^2=` +
+            `${Phys.fmt(I, 5)}\\ \\mathrm{kg\\,m^2}$.`,
+          `Initial energy: $E_0=\\tfrac12I\\omega_0^2=${Phys.fmt(E0, 5)}\\ \\mathrm{J}$.`,
+          `Time constant: $\\tau=I/b=${Phys.fmt(I, 5)}/${Phys.fmt(v.drag, 5)}=${Phys.fmt(tau, 5)}\\ \\mathrm{s}$.`,
+          `Remaining energy: $E(t)=E_0e^{-2t/\\tau}=${Phys.fmt(E, 5)}\\ \\mathrm{J}$, so the ` +
+            `mechanical energy lost is $${Phys.fmt(lost, 5)}\\ \\mathrm{J}$.`,
+          `Remaining speed: $\\omega(t)=\\omega_0e^{-t/\\tau}=${Phys.fmt(omega, 5)}\\ \\mathrm{rad/s}$.`,
+          `Lost power now: $P_b=b\\omega^2=${Phys.fmt(pNow, 5)}\\ \\mathrm{W}$.`,
+          `Half-lives: speed half-life $\\tau\\ln2=${Phys.fmt(halfOmega, 5)}\\ \\mathrm{s}$; ` +
+            `energy half-life $\\tau\\ln2/2=${Phys.fmt(halfEnergy, 5)}\\ \\mathrm{s}$.`,
+          `Verification: $E+\\Delta E=E_0$ and $t\\to0$ gives zero loss; $b\\to0$ gives $\\tau\\to\\infty$ and no loss.`
+        ],
+        method: "Integrate $I\\,d\\omega/dt=-b\\omega$ for a linear drag torque, then square the speed " +
+          "solution to obtain the energy. The cumulative loss is found from energy conservation, not by " +
+          "multiplying the initial power by time (which would overestimate the loss because the drag power falls).",
+        warning: v.time === 0 ? "Elapsed time is zero, so no energy has yet been lost." :
+          (lost / E0 > 0.9 ? "Most of the stored energy is lost in this interval; the linear-drag model should be checked against the actual bearing and windage data." :
+            "The result is an idealized mechanical-storage estimate and excludes generator and power-electronics losses.")
+      };
+    }
+  });
+  const slot6 = document.getElementById("calc-slot-6");
+  if (slot6) slot6.appendChild(calcSelfDischarge.node);
 
 
   /* ==================================================================== *

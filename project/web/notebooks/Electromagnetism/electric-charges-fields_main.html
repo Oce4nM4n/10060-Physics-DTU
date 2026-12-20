@@ -7846,68 +7846,111 @@ of a charged particle in a uniform field.</li>
 <tr>
 <td>Coulomb force</td>
 <td>$\vec F_{12}=k\,\dfrac{q_1q_2}{r_{12}^2}\hat r_{12}$</td>
-<td>point charges (or $r\gg R$), static, vacuum</td>
+<td>point charges (or $r\gg R$), static, vacuum <strong>[FUNDAMENTAL LAW]</strong></td>
 </tr>
 <tr>
 <td>Coulomb constant</td>
 <td>$k=1/(4\pi\epsilon_0)=8.99\times10^{9}$</td>
-<td>$\epsilon_0=8.85\times10^{-12}$</td>
+<td>$\epsilon_0=8.85\times10^{-12}$ <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>Electric field</td>
-<td>$\vec E=\vec F/q_{\rm test}$, $q_{\rm test}&gt;0$</td>
-<td>test charge small enough not to disturb the source</td>
+<td>$\vec E=\vec F/q_{\rm test}$, $q_{\rm test}>0$</td>
+<td>test charge small enough not to disturb the source <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>Force on a charge</td>
 <td>$\vec F=q\vec E$</td>
-<td>sign of $q$ flips the force direction</td>
+<td>sign of $q$ flips the force direction <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>Field of a point charge</td>
 <td>$E=k\lvert{}q\rvert/r^2$</td>
-<td>static point charge, vacuum</td>
+<td>static point charge, vacuum <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>Field of an infinite sheet</td>
 <td>$E=\lvert\sigma\rvert/(2\epsilon_0)$</td>
-<td>infinite, uniform; independent of distance</td>
+<td>infinite, uniform; independent of distance <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>Two parallel plates</td>
 <td>$E=\sigma/\epsilon_0$ between, $0$ outside</td>
-<td>infinite plates, away from the edges</td>
+<td>infinite plates, away from the edges <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>Acceleration in a uniform field</td>
 <td>$a=qE/m$</td>
-<td>uniform $\vec E$, non-relativistic, no other force</td>
+<td>uniform $\vec E$, non-relativistic, no other force <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>Pair potential energy</td>
 <td>$U=kq_1q_2/r$ with $U(\infty)=0$</td>
-<td>point charges</td>
+<td>point charges <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>Energy of $N$ charges</td>
-<td>$U=\sum_{i&lt;j}k\,q_iq_j/r_{ij}$</td>
-<td>each pair counted exactly once</td>
+<td>$U=\sum_{i<j}k\,q_iq_j/r_{ij}$</td>
+<td>each pair counted exactly once <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>Work done by the field</td>
 <td>$W_{\rm felt}=-\Delta U$</td>
-<td>electrostatic field is conservative</td>
+<td>electrostatic field is conservative <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>Energy conservation</td>
 <td>$\tfrac12mv_1^2+U_1=\tfrac12mv_2^2+U_2$</td>
-<td>only electric forces act; count both bodies</td>
+<td>only electric forces act; count both bodies <strong>[FUNDAMENTAL LAW]</strong></td>
 </tr>
 </tbody>
 </table>
 <p><strong>Unit reminders (the note's own table).</strong> $1\,\mathrm{nC}=10^{-9}\,\mathrm{C}$,
 $1\,\mu\mathrm{C}=10^{-6}\,\mathrm{C}$, $1\,\mathrm{cm}=0.01\,\mathrm{m}$,
 $1\,\mathrm{pJ}=10^{-12}\,\mathrm{J}$.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-electric-charges-fields-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-electric-charges-fields">Concept explainer — electric charges and fields</h2>
+<h3 id="explainer-electric-charges-fields-what">What this concept is</h3>
+<p>Electric charge is a fundamental property of matter, comes in two signs (positive and negative), is quantized in units of the elementary charge $e=1.602\times10^{-19}$ C, and is conserved. Like charges repel and opposite charges attract, with the force given by Coulomb's law $F=k|q_1q_2|/r^2$ along the line joining them ($k=8.99\times10^9$ N·m²/C²). The electric field $\vec E$ is the force per unit positive test charge, $\vec E=\vec F/q$, so a point charge creates $\vec E=kq/r^2$ radially outward (positive) or inward (negative). Fields from multiple charges add by vector superposition.</p>
+<h3 id="explainer-electric-charges-fields-why">Why it matters</h3>
+<p>Charges and fields underlie static electricity, lightning, capacitors, atomic structure and all of electronics. The field concept lets you predict the force on any charge placed at a point without knowing what put it there, and field lines give an intuitive picture of strength (density) and direction.</p>
+<h3 id="explainer-electric-charges-fields-basics">Basics — a worked numeric example</h3>
+<p>Two charges $q_1=+2.0\,\mu\mathrm{C}$ and $q_2=-3.0\,\mu\mathrm{C}$ are separated by $r=0.50$ m. Find the force magnitude and direction, and the field due to $q_1$ at the midpoint.</p>
+<p>Force magnitude: $F=k|q_1q_2|/r^2=(8.99\times10^9)(2.0\times10^{-6})(3.0\times10^{-6})/(0.50^2)=(0.05394)/0.25=0.216$ N. Because the signs differ, the force is attractive: each charge pulls toward the other.</p>
+<p>Midpoint is $0.25$ m from $q_1$. Field magnitude from $q_1$: $E=k|q_1|/(0.25)^2=(8.99\times10^9)(2.0\times10^{-6})/0.0625=17980/0.0625=2.88\times10^5$ N/C, directed away from the positive $q_1$.</p>
+<h3 id="explainer-electric-charges-fields-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Superposition is a vector sum.</strong> Add field vectors component by component; do not add magnitudes unless the fields point the same way.</li>
+<li><strong>Field vs force.</strong> $\vec E$ exists at a point whether or not a test charge is there; the force $\vec F=q\vec E$ then depends on the test charge's sign and magnitude.</li>
+<li><strong>Coulomb's law applies to point charges</strong> (or outside spherically symmetric distributions); it does not directly describe extended charge shapes.</li>
+<li><strong>Charge is quantized and conserved.</strong> Net charge changes only by transfer, not creation; measurable charge is an integer multiple of $e$.</li>
+<li><strong>Conductors in electrostatics.</strong> The field inside a conductor in equilibrium is zero; excess charge resides on the surface.</li>
+<li><strong>Signs and units.</strong> Use coulombs (not microcoulombs) in formulas and track signs for direction separately from magnitude.</li>
+</ul>
+<h3 id="explainer-electric-charges-fields-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$F=k|q_1q_2|/r^2$</td><td>Coulomb force magnitude between two point charges</td><td>newton (N)</td><td>M L T⁻²</td></tr>
+<tr><td>$\vec E=\vec F/q$</td><td>Electric field as force per unit positive test charge</td><td>N/C</td><td>M L T⁻³ I⁻¹</td></tr>
+<tr><td>$E=kq/r^2$</td><td>Field magnitude of a point charge</td><td>N/C</td><td>M L T⁻³ I⁻¹</td></tr>
+<tr><td>$k=1/(4\pi\epsilon_0)$</td><td>Coulomb constant</td><td>N·m²/C²</td><td>M L³ T⁻⁴ I⁻²</td></tr>
+<tr><td>$e=1.602\times10^{-19}$ C</td><td>Elementary charge</td><td>coulomb (C)</td><td>T I</td></tr>
+<tr><td>$q$</td><td>Electric charge</td><td>coulomb (C)</td><td>T I</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-electric-charges-fields-recap">Quick recap</h3>
+<p>Charge comes in two signs, is quantized and conserved; like charges repel, opposite attract, with force $F=k|q_1q_2|/r^2$. The electric field $\vec E=\vec F/q$ is force per unit positive test charge and fields add by vector superposition. A point charge makes $E=kq/r^2$, radial outward for positive and inward for negative. Track signs for direction, use SI units (coulombs), and remember the field exists independently of any test charge placed in it.</p>
+</div>
 </div>
 </div>
 </div>

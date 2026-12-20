@@ -7838,7 +7838,8 @@ drive</strong> at a frequency near the natural one produces a large steady-state
 <tr>
 <th>Quantity</th>
 <th>Formula</th>
-<th>Validity</th>
+<th>Validity condition</th>
+<th>Validity label</th>
 </tr>
 </thead>
 <tbody>
@@ -7846,66 +7847,79 @@ drive</strong> at a frequency near the natural one produces a large steady-state
 <td>Oscillator equation</td>
 <td>$m\ddot x+kx=0$</td>
 <td>linear spring, undamped, unforced</td>
+<td>FUNDAMENTAL LAW</td>
 </tr>
 <tr>
 <td>Natural angular frequency</td>
 <td>$\omega_0=\sqrt{k/m}$</td>
 <td>same</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Period / frequency</td>
 <td>$T=2\pi\sqrt{m/k}$, $f=1/T$</td>
 <td>same</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Solution</td>
 <td>$x(t)=A\cos(\omega_0t+\phi)$</td>
 <td>same</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Amplitude from the state</td>
 <td>$A=\sqrt{x_0^2+(v_0/\omega_0)^2}$</td>
 <td>same</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Total energy</td>
 <td>$E=\tfrac12mv^2+\tfrac12kx^2=\tfrac12kA^2$</td>
 <td>same</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Speed from displacement</td>
 <td>$\lvert{}v\rvert=\sqrt{\frac{k}{m}(A^2-x^2)}$</td>
 <td>same (two branches)</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Pendulum</td>
 <td>$\ddot\theta=-\frac{g}{L}\sin\theta$</td>
 <td>massless string, point bob, fixed pivot</td>
+<td>FUNDAMENTAL LAW</td>
 </tr>
 <tr>
 <td>Small-angle period</td>
 <td>$T_0=2\pi\sqrt{L/g}$</td>
 <td>$\lvert\theta_0\rvert\lesssim15^\circ$</td>
+<td>APPROXIMATION</td>
 </tr>
 <tr>
 <td>Finite-amplitude period</td>
 <td>$T=T_0[1+\frac14s^2+\frac{9}{64}s^4+\frac{25}{256}s^6]$, $s=\sin(\theta_0/2)$</td>
 <td>$&lt;60^\circ$ excellent, $90^\circ$ within $0.7\%$</td>
+<td>APPROXIMATION</td>
 </tr>
 <tr>
 <td>Physical pendulum</td>
 <td>$T=2\pi\sqrt{I/(mgd)}$</td>
 <td>small angle, rigid body, fixed axis</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Damped oscillator</td>
 <td>$m\ddot x+b\dot x+kx=0$, $\alpha=b/2m$</td>
 <td>linear viscous drag $F=-bv$</td>
+<td>FUNDAMENTAL LAW</td>
 </tr>
 <tr>
 <td>Driven oscillator</td>
 <td>$A(\omega)=\frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}}$</td>
 <td>steady state, linear system</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 </tbody>
 </table>
@@ -7915,6 +7929,52 @@ functions, the damped/forced oscillator.</li>
 <li>Chapter 8 exercise sheet (energy conservation): problems 5, 7 and 8 are worked in section 9 below.</li>
 <li>Exam items: 2017 Q8-Q9 (physical pendulum), 2019 Q9-Q10, December 2024 Q4, June 2025 Q3.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-harmonic-motion-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-harmonic-motion">Concept explainer — simple harmonic motion</h2>
+<h3 id="explainer-harmonic-motion-what">What this concept is</h3>
+<p>Simple harmonic motion (SHM) is oscillation caused by a restoring force proportional to displacement and directed toward equilibrium: $F=-kx$. The motion is sinusoidal, $x(t)=A\cos(\omega t+\phi)$, with amplitude $A$, angular frequency $\omega=\sqrt{k/m}$ and phase constant $\phi$ set by initial conditions. Velocity and acceleration follow $v=-A\omega\sin(\omega t+\phi)$ and $a=-\omega^2x$ — acceleration is always opposite displacement, which is what produces the oscillation. Energy $E=\tfrac12kA^2=\tfrac12m\omega^2A^2$ is constant, sloshing between kinetic and potential twice per cycle. The period is $T=2\pi/\omega=2\pi\sqrt{m/k}$, independent of amplitude.</p>
+<h3 id="explainer-harmonic-motion-why">Why it matters</h3>
+<p>SHM is the simplest repeating motion and a building block of nearly all vibrations: mass–springs, pendulums (small swing), molecular bonds, musical strings, quartz clocks and bridge sway. Any stable equilibrium behaves like SHM for small disturbances, so it is the default model for oscillating systems.</p>
+<h3 id="explainer-harmonic-motion-basics">Basics — a worked numeric example</h3>
+<p>A 0.50 kg mass is attached to a spring with $k=20$ N/m and pulled to $A=0.10$ m then released. Find the angular frequency, period and maximum speed.</p>
+<p>Angular frequency: $\omega=\sqrt{k/m}=\sqrt{20/0.50}=\sqrt{40}=6.32$ rad/s.</p>
+<p>Period: $T=2\pi/\omega=2\pi/6.32=0.993$ s (about one second per cycle).</p>
+<p>Maximum speed (at equilibrium): $v_{\max}=A\omega=(0.10)(6.32)=0.632$ m/s.</p>
+<p>Total energy: $E=\tfrac12kA^2=\tfrac12(20)(0.10^2)=0.10$ J — at the turning points all potential, at equilibrium all kinetic.</p>
+<h3 id="explainer-harmonic-motion-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Linear restoring force.</strong> SHM needs $F\propto x$. Real springs are only approximately linear, and a pendulum is SHM only for small angles ($\sin\theta\approx\theta$).</li>
+<li><strong>Amplitude does not change period.</strong> In ideal SHM, $T$ is fixed by $m$ and $k$; larger swings have higher speeds but the same period.</li>
+<li><strong>Phase constant.</strong> $\phi$ is fixed by where and how the motion starts; do not assume $t=0$ is always at maximum displacement.</li>
+<li><strong>Damping.</strong> Real oscillations lose energy to friction and drag, so amplitude decays and the motion is not perfectly sinusoidal forever.</li>
+<li><strong>Energy splits.</strong> $E=\tfrac12kA^2$ is constant only without damping; at any instant $E=\tfrac12mv^2+\tfrac12kx^2$.</li>
+<li><strong>Angular vs ordinary frequency.</strong> $\omega$ is in rad/s; ordinary frequency $f=\omega/2\pi$ is in Hz. Do not mix them in $T=2\pi/\omega$ versus $T=1/f$.</li>
+</ul>
+<h3 id="explainer-harmonic-motion-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$F=-kx$</td><td>Restoring force proportional to displacement</td><td>newton (N)</td><td>M L T⁻²</td></tr>
+<tr><td>$x(t)=A\cos(\omega t+\phi)$</td><td>Position in simple harmonic motion</td><td>m</td><td>L</td></tr>
+<tr><td>$\omega=\sqrt{k/m}$</td><td>Angular (natural) frequency</td><td>rad/s</td><td>T⁻¹</td></tr>
+<tr><td>$T=2\pi/\omega=2\pi\sqrt{m/k}$</td><td>Period of one cycle</td><td>second (s)</td><td>T</td></tr>
+<tr><td>$v_{\max}=A\omega$</td><td>Maximum speed, at equilibrium</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$E=\tfrac12kA^2=\tfrac12m\omega^2A^2$</td><td>Total mechanical energy (constant, no damping)</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$a=-\omega^2x$</td><td>Acceleration, opposite displacement</td><td>m/s²</td><td>L T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-harmonic-motion-recap">Quick recap</h3>
+<p>Simple harmonic motion is oscillation under a linear restoring force $F=-kx$, giving $x(t)=A\cos(\omega t+\phi)$ with $\omega=\sqrt{k/m}$ and period $T=2\pi\sqrt{m/k}$ independent of amplitude. Energy $E=\tfrac12kA^2$ is constant, trading between kinetic and potential. SHM applies near any stable equilibrium for small disturbances; real systems damp, and $\omega$ (rad/s) is distinct from $f$ (Hz). Phase $\phi$ is set by initial conditions.</p>
+</div>
 </div>
 </div>
 </div>

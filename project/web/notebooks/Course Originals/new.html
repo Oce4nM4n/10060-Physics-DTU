@@ -7784,7 +7784,27 @@ a.anchor-link {
 </style>
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e837f1b3">
+<main>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-new">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt"></div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="pendulum-fit-curve-fit">Pendulum fit &mdash; <i>T</i><sup>2</sup> versus length with <code>curve_fit</code></h2>
+<p>This notebook is scratch working: three code cells with no explanatory text of their own. It regresses \(T^2\) against pendulum length \(l\) with <code>scipy.optimize.curve_fit</code>, reads the covariance matrix, and turns the slope and intercept into <code>ufloat</code> values so that \(g\) follows from the slope as \(g = 4\pi^2/k\). No code or stored output is changed by this note.</p>
+<h3>Key relations</h3>
+<ul>
+<li>Pendulum period: \(T = 2\pi\sqrt{l/g}\), i.e. \(T^2 = (4\pi^2/g)l + c\) with intercept \(c\) ideally zero. <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS &mdash; small-angle swing, point mass on a massless string, no drag; the affine form allows a non-zero intercept as a MATHEMATICAL IDENTITY of the straight-line fit.</em></li>
+<li>Gravity from the slope: \(g = 4\pi^2/k\). <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS &mdash; the line must describe the data; the uncertainty in \(l\) is neglected.</em></li>
+<li>Covariance-based uncertainty: \(u_g = g\,(u_k/k)\). <em>Validity: APPROXIMATION &mdash; first-order propagation from the fitted covariance matrix.</em></li>
+<li>Least-squares fit: <code>curve_fit</code> returns best-fit parameters and their covariance. <em>Validity: DEFINITION of the least-squares estimator (linear in the parameters here).</em></li>
+</ul>
+<h3>Worked example (paraphrased from the notebook's own numbers)</h3>
+<p>Lengths 0.25, 0.5, 0.75, 1.0 m with periods 1.04, 1.43, 1.74, 2.01 s give \(T^2 \approx 1.08, 2.04, 3.03, 4.04\ \mathrm{s^2}\). The fitted slope is \(k = 3.943 \pm 0.031\ \mathrm{s^2/m}\) with intercept near zero, hence \(g = 4\pi^2/k \approx 10.01 \pm 0.08\ \mathrm{m/s^2}\), versus the course standard \(g = 9.81\ \mathrm{m/s^2}\). The difference is about 2% and no exam statistics are claimed.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e837f1b3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

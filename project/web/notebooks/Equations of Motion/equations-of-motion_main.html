@@ -7818,57 +7818,57 @@ careful implementation of that single sentence.</p>
 <tr>
 <td>$m\ddot x = F(x,v,t)$</td>
 <td>Newton's second law</td>
-<td>point mass / rigid body, negligible rotation, Newtonian frame</td>
+<td>point mass / rigid body, negligible rotation, Newtonian frame <strong>[FUNDAMENTAL LAW]</strong></td>
 </tr>
 <tr>
 <td>$\dot x = v,\quad \dot v = F/m$</td>
 <td>first-order split</td>
-<td>$F$ must be a smooth function of $(t,x,v)$</td>
+<td>$F$ must be a smooth function of $(t,x,v)$ <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>$x_{n+1}=x_n+v_n h,\ v_{n+1}=v_n+a_n h$</td>
 <td>explicit Euler</td>
-<td>$h$ small; adds energy to oscillators; global error $O(h)$</td>
+<td>$h$ small; adds energy to oscillators; global error $O(h)$ <strong>[APPROXIMATION]</strong></td>
 </tr>
 <tr>
 <td>$x_{n+1}=x_n+v_{n+1} h,\ v_{n+1}=v_n+a_n h$</td>
 <td>Euler-Cromer</td>
-<td>$h$ small; symplectic, bounded amplitude; global error $O(h)$</td>
+<td>$h$ small; symplectic, bounded amplitude; global error $O(h)$ <strong>[APPROXIMATION]</strong></td>
 </tr>
 <tr>
 <td>$\ddot x+\omega_0^2x=0$</td>
 <td>harmonic oscillator</td>
-<td>Hooke's law, small amplitude, no damping</td>
+<td>Hooke's law, small amplitude, no damping <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$T=2\pi\sqrt{m/k}$</td>
 <td>period of the above</td>
-<td>undamped linear oscillator</td>
+<td>undamped linear oscillator <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$m\dot v=-kv-mg$</td>
 <td>linear drag</td>
-<td>drag force proportional to speed; constant $g$</td>
+<td>drag force proportional to speed; constant $g$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$\dot{\vec v}=-g\hat y-\frac{\rho A c}{2m}\,v\vec v$</td>
 <td>quadratic drag</td>
-<td>drag $\propto v^2$; isotropic form factor $c$; constant air density</td>
+<td>drag $\propto v^2$; isotropic form factor $c$; constant air density <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$m\ddot x+b\dot x+kx=A\sin\omega t$</td>
 <td>driven damped oscillator</td>
-<td>linear viscous damping, sinusoidal drive</td>
+<td>linear viscous damping, sinusoidal drive <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$\hat A(\omega)=\dfrac{A/m}{\sqrt{(\omega_0^2-\omega^2)^2+(b\omega/m)^2}}$</td>
 <td>steady-state amplitude</td>
-<td>valid only <strong>after</strong> the transient has died away</td>
+<td>valid only <strong>after</strong> the transient has died away <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$\ddot R=2/R^{13}-1/R^7$</td>
 <td>dimensionless Lennard-Jones pair</td>
-<td>two-atom Lennard-Jones model, non-dimensionalised</td>
+<td>two-atom Lennard-Jones model, non-dimensionalised <strong>[DEFINITION]</strong></td>
 </tr>
 </tbody>
 </table>
@@ -7883,6 +7883,52 @@ P1 the stone in a straight tunnel through the Earth, P2 the tennis ball and
 the shuttlecock, P3 the Lennard-Jones pair. Worked versions of all three are
 in section 9, <em>Exercise applications</em>.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-equations-of-motion-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-equations-of-motion">Concept explainer — equations of motion and numerical simulation</h2>
+<h3 id="explainer-equations-of-motion-what">What this concept is</h3>
+<p>The equations of motion describe how position and velocity evolve under constant acceleration: $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$, $v^2=v_0^2+2a\Delta x$, and $\Delta x=\tfrac12(v_0+v)t$. They are exact only when acceleration is constant. When acceleration varies — as it does for a falling object with air resistance, a rocket burning fuel, or a car whose throttle changes — there is no closed-form solution, so we use numerical simulation: advance the state in small time steps $\Delta t$ with $x_{n+1}=x_n+v_n\Delta t$ and $v_{n+1}=v_n+a_n\Delta t$, recomputing acceleration at each step from the forces at that instant.</p>
+<h3 id="explainer-equations-of-motion-why">Why it matters</h3>
+<p>Constant-acceleration equations handle idealized textbook problems (free fall, braking distance). Numerical simulation handles the real world: rocket launches, planetary orbits, bouncing balls with drag, and projectiles with wind. It is the tool engineers use whenever forces depend on position or velocity in a way that blocks analytic integration.</p>
+<h3 id="explainer-equations-of-motion-basics">Basics — a worked numeric example</h3>
+<p>A ball is dropped from rest from a height $H=45$ m. Take $g=9.8$ m/s² downward positive. Find the fall time and impact speed using the constant-acceleration equations.</p>
+<p>$v_0=0$, $a=g=9.8$ m/s², $\Delta x=H=45$ m.</p>
+<p>From $\Delta x=v_0t+\tfrac12at^2$: $45=0+\tfrac12(9.8)t^2$, so $t^2=90/9.8=9.18$ and $t=3.03$ s.</p>
+<p>Impact speed: $v=v_0+at=0+(9.8)(3.03)=29.7$ m/s.</p>
+<p>Cross-check with $v^2=v_0^2+2a\Delta x$: $v^2=0+2(9.8)(45)=882$, so $v=\sqrt{882}=29.7$ m/s — agrees.</p>
+<h3 id="explainer-equations-of-motion-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Constant acceleration only.</strong> The four equations fail if $a$ changes during the motion (drag, thrust, springs). Switch to numerical integration in that case.</li>
+<li><strong>Time step size.</strong> In numerical simulation, too-large $\Delta t$ causes error and even instability (the ball can tunnel through the ground or energy can blow up). Halve $\Delta t$ until results stop changing — that is convergence.</li>
+<li><strong>Euler error accumulation.</strong> The simple Euler update $x_{n+1}=x_n+v_n\Delta t$ accumulates error; better schemes (semi-implicit Euler, Verlet, Runge–Kutta) preserve energy and stability much better.</li>
+<li><strong>Energy drift.</strong> A numerical integrator can slowly gain or lose mechanical energy even when the true system conserves it; monitor total energy as a validity check.</li>
+<li><strong>Validate against analytics.</strong> Always test a numerical code against a case with a known analytic answer (e.g. free fall) before trusting it for drag or orbits.</li>
+<li><strong>Signs and frames.</strong> Be consistent: choosing downward positive makes $a=+g$ for free fall; choosing upward positive makes $a=-g$. Mixing conventions gives wrong answers.</li>
+</ul>
+<h3 id="explainer-equations-of-motion-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$v=v_0+at$</td><td>Final velocity under constant acceleration</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>Position under constant acceleration</td><td>m</td><td>L</td></tr>
+<tr><td>$v^2=v_0^2+2a\Delta x$</td><td>Velocity–displacement relation, time-independent</td><td>m²/s²</td><td>L² T⁻²</td></tr>
+<tr><td>$x_{n+1}=x_n+v_n\Delta t$</td><td>Numerical position update (one time step)</td><td>m</td><td>L</td></tr>
+<tr><td>$v_{n+1}=v_n+a_n\Delta t$</td><td>Numerical velocity update (one time step)</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$\Delta t$</td><td>Time step of the numerical integration</td><td>s</td><td>T</td></tr>
+<tr><td>$a_n$</td><td>Acceleration at step $n$, recomputed from forces</td><td>m/s²</td><td>L T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-equations-of-motion-recap">Quick recap</h3>
+<p>For constant acceleration, $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$ and $v^2=v_0^2+2a\Delta x$ exactly relate velocity, position and displacement. When acceleration varies, use numerical time-stepping: $x_{n+1}=x_n+v_n\Delta t$, $v_{n+1}=v_n+a_n\Delta t$, recomputing $a$ from forces each step. Choose $\Delta t$ small enough that results converge, prefer better integrators over raw Euler, check energy drift, and validate against a known analytic case. Keep one sign convention throughout.</p>
+</div>
 </div>
 </div>
 </div>

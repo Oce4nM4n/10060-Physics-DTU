@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric Charges and Fields — DTU 10060 Physics</title>
+<meta name="description" content="Formula cheatsheet for Electric Charges and Fields — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/physics.css">
+</head>
+<body class="topic-electric-charges-fields">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">Electric Charges and Fields — Cheatsheet</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>This cheatsheet</h5>
+    <ul>
+      <li><a href="#givens">Quick givens</a></li>
+      <li><a href="#cheatsheet">Formula cheatsheet</a></li>
+      <li><a href="#how-to-use">How to use</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/electric-potential-currents/index.html">Electric potential and currents</a></li><li><a href="../topics/sources-magnetic-field/index.html">Sources of magnetic fields</a></li><li><a href="../topics/uncertainties/index.html">Uncertainties</a></li>
+      <li><a href="../index.html">All topics</a></li>
+      <li><a href="../search.html">Search</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span> · Exam relevance: 9 questions in 5 papers</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../index.html">Home</a> / Electric Charges and Fields</div>
+        <div class="eyebrow">Electric Charges and Fields · Formula cheatsheet</div>
+        <h1>Electric Charges and Fields</h1>
+        <p class="lede">One-page formula cheatsheet for exam revision. Every formula carries its symbol gloss
+        (name, unit, meaning), a validity label, and a one-line when-to-use. Constants below use the course
+        standard <span class="nowrap">g = 9.81 m/s²</span> unless a source states otherwise.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Exams: 9 questions in 5 papers</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#givens">Quick givens — constants and SI units</a></li>
+          <li><a href="#cheatsheet">Formula cheatsheet</a></li>
+          <li><a href="#how-to-use">Validity labels and how to use them</a></li>
+        </ol>
+      </div>
+
+      <section id="givens">
+  <h2>Quick givens</h2>
+  <p>Standard constants used across this course. Where a problem states a different value, use that value instead.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Standard constants</caption>
+      <thead><tr><th>Symbol</th><th>Name</th><th>Value</th><th>Unit</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><i>g</i></td><td>Standard free-fall acceleration (course default)</td><td>9.81</td><td>m/s²</td><td>Some sources use 9.82.</td></tr>
+        <tr><td><i>G</i></td><td>Newtonian constant of gravitation</td><td>6.674 × 10⁻¹¹</td><td>m³ kg⁻¹ s⁻²</td><td></td></tr>
+        <tr><td><i>k</i></td><td>Coulomb constant</td><td>8.98755 × 10⁹</td><td>N m² C⁻²</td><td></td></tr>
+        <tr><td>ε₀</td><td>Vacuum permittivity</td><td>8.854 × 10⁻¹²</td><td>F/m</td><td></td></tr>
+        <tr><td>µ₀</td><td>Vacuum permeability</td><td>4π × 10⁻⁷</td><td>N/A²</td><td></td></tr>
+        <tr><td><i>e</i></td><td>Elementary charge</td><td>1.602176634 × 10⁻¹⁹</td><td>C</td><td>Exact.</td></tr>
+        <tr><td><i>k<sub>B</sub></i></td><td>Boltzmann constant</td><td>1.380649 × 10⁻²³</td><td>J/K</td><td>Exact.</td></tr>
+        <tr><td><i>R</i></td><td>Molar gas constant</td><td>8.314462618</td><td>J/(mol K)</td><td></td></tr>
+        <tr><td><i>c</i></td><td>Speed of light in vacuum</td><td>2.99792458 × 10⁸</td><td>m/s</td><td>Exact.</td></tr>
+        <tr><td><i>h</i></td><td>Planck constant</td><td>6.62607015 × 10⁻³⁴</td><td>J s</td><td>Exact.</td></tr>
+        <tr><td>σ</td><td>Stefan–Boltzmann constant</td><td>5.670374419 × 10⁻⁸</td><td>W/(m² K⁴)</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>SI units you will meet</caption>
+      <thead><tr><th>Quantity</th><th>Unit</th><th>Symbol</th><th>In base units</th></tr></thead>
+      <tbody>
+        <tr><td>Length</td><td>metre</td><td>m</td><td>m</td></tr>
+        <tr><td>Mass</td><td>kilogram</td><td>kg</td><td>kg</td></tr>
+        <tr><td>Time</td><td>second</td><td>s</td><td>s</td></tr>
+        <tr><td>Force</td><td>newton</td><td>N</td><td>kg·m/s²</td></tr>
+        <tr><td>Energy / work</td><td>joule</td><td>J</td><td>kg·m²/s²</td></tr>
+        <tr><td>Power</td><td>watt</td><td>W</td><td>kg·m²/s³</td></tr>
+        <tr><td>Electric charge</td><td>coulomb</td><td>C</td><td>A·s</td></tr>
+        <tr><td>Electric potential</td><td>volt</td><td>V</td><td>kg·m²/(A·s³)</td></tr>
+        <tr><td>Electric current</td><td>ampere</td><td>A</td><td>A</td></tr>
+        <tr><td>Resistance</td><td>ohm</td><td>Ω</td><td>kg·m²/(A²·s³)</td></tr>
+        <tr><td>Capacitance</td><td>farad</td><td>F</td><td>A²·s⁴/(kg·m²)</td></tr>
+        <tr><td>Magnetic field</td><td>tesla</td><td>T</td><td>kg/(A·s²)</td></tr>
+        <tr><td>Magnetic flux</td><td>weber</td><td>Wb</td><td>kg·m²/(A·s²)</td></tr>
+        <tr><td>Temperature</td><td>kelvin</td><td>K</td><td>K</td></tr>
+        <tr><td>Pressure</td><td>pascal</td><td>Pa</td><td>kg/(m·s²)</td></tr>
+        <tr><td>Angle</td><td>radian</td><td>rad</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section><section id="cheatsheet">
+  <h2>Formula cheatsheet</h2>
+  <p>Each row: the equation, a symbol gloss (name, unit, meaning), a validity label, and a one-line when-to-use. Validity labels:
+  <span class="badge badge-high">FUNDAMENTAL LAW</span> — a principle of nature;
+  <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — true only when the stated assumptions hold;
+  <span class="badge badge-low">APPROXIMATION</span> — valid in a limiting case;
+  <span class="badge badge-info">MATHEMATICAL IDENTITY / DEFINITION</span> — true by definition.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <caption>Formula cheatsheet for Electric Charges Fields</caption>
+      <thead><tr><th>Formula</th><th>Symbol gloss</th><th>Validity</th><th>When to use</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="f-eq">\(F = k\frac{|q_1 q_2|}{r^2}\)</td>
+          <td>Coulomb's law: F force (N) · q charge (C) · r separation (m)</td>
+          <td><span class="badge badge-high">FUNDAMENTAL LAW (Coulomb)</span></td>
+          <td>Force between two point charges; superpose for many charges.</td>
+        </tr>
+<tr>
+          <td class="f-eq">\(\vec E = \frac{\vec F}{q}\)</td>
+          <td>E electric field (N/C) · q test charge (C)</td>
+          <td><span class="badge badge-info">MATHEMATICAL IDENTITY (definition)</span></td>
+          <td>Field from a force on a small test charge (q → 0).</td>
+        </tr>
+<tr>
+          <td class="f-eq">\(E = k\frac{|q|}{r^2}\)</td>
+          <td>field of a point charge</td>
+          <td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS (point charge)</span></td>
+          <td>Magnitude of E from one point charge; direction radial.</td>
+        </tr>
+<tr>
+          <td class="f-eq">\(\Phi_E = \oint \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0}\)</td>
+          <td>Gauss's law: Φ electric flux (N·m²/C)</td>
+          <td><span class="badge badge-high">FUNDAMENTAL LAW (Gauss)</span></td>
+          <td>High-symmetry charge distributions (sphere, cylinder, sheet).</td>
+        </tr>
+<tr>
+          <td class="f-eq">\(E = \frac{\lambda}{2\pi\varepsilon_0 r}\)</td>
+          <td>line charge: λ linear charge density (C/m)</td>
+          <td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS (infinite line)</span></td>
+          <td>Field outside a long uniformly charged line/cylinder.</td>
+        </tr>
+<tr>
+          <td class="f-eq">\(E = \frac{\sigma}{2\varepsilon_0}\)</td>
+          <td>infinite sheet: σ surface charge density (C/m²)</td>
+          <td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS (infinite sheet)</span></td>
+          <td>Field near a large uniformly charged plane.</td>
+        </tr>
+<tr>
+          <td class="f-eq">\(\tau = pE\sin\theta\)</td>
+          <td>dipole in a field: p dipole moment (C·m)</td>
+          <td><span class="badge badge-medium">DERIVED FORMULA</span></td>
+          <td>Torque on an electric dipole; aligns dipole with field.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout assumption">
+    <div class="co-title">Check assumptions before you use a formula</div>
+    <p>A derived formula carries its assumptions on the label. Using energy conservation when friction does work,
+    or the infinite-sheet field close to a finite plate, is the most common source of wrong answers.</p>
+  </div>
+</section><section id="how-to-use">
+  <h2>Validity labels — how to use them</h2>
+  <ul>
+    <li><strong>FUNDAMENTAL LAW</strong> — applies whenever its conditions are met (e.g. momentum conservation in an isolated system). Start here.</li>
+    <li><strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> — derived from the laws, but only valid under the stated assumptions (e.g. elastic collision, infinite line). Check the assumptions before substituting.</li>
+    <li><strong>APPROXIMATION</strong> — valid in a limit (small angle, large distance, etc.). Know the error you accept.</li>
+    <li><strong>MATHEMATICAL IDENTITY / DEFINITION</strong> — true by definition or algebra; no physical assumption beyond the definitions involved.</li>
+  </ul>
+  <p>Course convention: <span class="nowrap">g = 9.81 m/s²</span> unless a problem states otherwise. One-dimensional motion takes the direction of motion as positive; two-dimensional motion uses x right and y up with angles counter-clockwise from +x.</p>
+</section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../index.html">Home</a> ·
+          <a href="../search.html">Search</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script src="assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("cheatsheet");
+  if (root && global.renderMathInElement) renderMath(root);
+})();
+</script>
+</body>
+</html>

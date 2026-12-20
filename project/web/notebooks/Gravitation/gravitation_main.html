@@ -7805,12 +7805,22 @@ and apply potential energy in energy-conservation calculations.</li>
 <li>Compute the orbital speed and the orbital period of a body in a circular orbit.</li>
 <li>Know Kepler's laws and the limitations of classical gravitation theory.</li>
 </ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
+<ul>
+<li><strong>Gravity is a field force.</strong> A mass creates a gravitational field around it; another mass placed in that field feels a pull without contact. Field strength is force per unit test mass, <em>g</em> = <em>F</em>/<em>m</em>.</li>
+<li><strong>Inverse-square law.</strong> The force weakens as the square of the separation: doubling the distance cuts the force to one quarter.</li>
+<li><strong>Centre-to-centre separation.</strong> The distance <em>r</em> is measured from the centre of a spherical body (Earth, Sun, …), never from its surface.</li>
+<li><strong>Potential-energy landscape.</strong> <em>U</em> = -GMm/r is negative and rises toward zero at infinity; only differences <em>ΔU</em> are physically meaningful.</li>
+<li><strong>Bound versus unbound orbits.</strong> The sign of the total energy <em>E</em> = <em>K</em> + <em>U</em> decides the fate: <em>E</em> < 0 bound, <em>E</em> = 0 marginal escape, <em>E</em> > 0 unbound.</li>
+<li><strong>Newtonian limit.</strong> Valid for speeds far below light and weak fields (GM/(rc²) << 1); near black holes general relativity is required.</li>
+</ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
 <tr>
 <th>Quantity</th>
 <th>Formula</th>
 <th>Validity condition</th>
+<th>Validity label</th>
 </tr>
 </thead>
 <tbody>
@@ -7818,41 +7828,49 @@ and apply potential energy in energy-conservation calculations.</li>
 <td>Force</td>
 <td>$F = GMm/r^2$</td>
 <td>point masses; spherical source, $r$ from the centre</td>
+<td>FUNDAMENTAL LAW</td>
 </tr>
 <tr>
 <td>Field</td>
 <td>$g(r) = GM/r^2$</td>
 <td>outside a spherical body ($r \ge R$)</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Potential energy</td>
 <td>$U(r) = -GMm/r$</td>
 <td>$U(\infty)=0$; differences are physical</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Circular-orbit speed</td>
 <td>$v = \sqrt{GM/r}$</td>
 <td>circular orbit, $m \ll M$</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Orbital period</td>
 <td>$T = 2\pi\sqrt{r^3/GM}$</td>
 <td>circular orbit, $m \ll M$</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Escape speed</td>
 <td>$v_{\rm esc} = \sqrt{2GM/r}$</td>
-<td>fixed central mass, marginal case $E=0$</td>
+<td>fixed central mass, marginal case $E=0`</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Vis-viva</td>
 <td>$v^2 = GM\,(2/r - 1/a)$</td>
 <td>two-body, $m \ll M$, $a$ = semi-major axis</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Kepler III</td>
 <td>$T^2 = 4\pi^2 a^3/(GM)$</td>
 <td>closed orbit about one dominant mass</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 </tbody>
 </table>
@@ -7865,6 +7883,52 @@ elliptical orbit, tides, Kepler III inverted, …).</li>
 the official <code>Solutions in Gravitation.ipynb</code>, and
 <code>Unfilled Notebooks/Gravitation notebook.ipynb</code> (Examples 1–3).</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-gravitation-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-gravitation">Concept explainer — gravitation</h2>
+<h3 id="explainer-gravitation-what">What this concept is</h3>
+<p>Gravitation is the attractive force between any two masses. It is an inverse-square field force: the pull weakens as the square of the separation and acts along the line joining the two centres. Unlike contact forces, gravity needs no touching — the Earth pulls on the ISS, the Sun pulls on the Earth, and you pull back on the Earth, all across empty space. In this course it is the first "field" idea: a mass creates a field around it, and another mass placed in that field feels a force.</p>
+<h3 id="explainer-gravitation-why">Why it matters</h3>
+<p>It explains why a stone falls, why the Moon stays in orbit, why satellites do not fly off into space, and why tides rise and fall. Every orbit in the solar system, and every rocket launch, is governed by the same inverse-square law you will use below.</p>
+<h3 id="explainer-gravitation-basics">Basics — a worked numeric example</h3>
+<p>Take Earth's mass M = 5.97e24 kg, a probe of mass m = 130 kg, and the distance from Earth's centre r = R_earth = 6.37e6 m (the surface). Newton's law gives</p>
+<p>$$F = G M m / r^2 = (6.67e-11)(5.97e24)(130)/(6.37e6)^2 \approx 1.28e3\ N.$$</p>
+<p>That is roughly 1.3 kN, about the weight of the probe at the surface (m g0 = 130 × 9.81 ≈ 1.28e3 N). The gravitational field at the surface is g = F/m = GM/r² ≈ 9.81 m/s², pointing toward Earth's centre.</p>
+<h3 id="explainer-gravitation-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Point masses / spherical bodies.</strong> The formula treats each mass as a point. For real bodies it is exact only outside a spherically symmetric body, with r measured from the CENTRE — never from the surface.</li>
+<li><strong>r is centre-to-centre.</strong> A common error is to plug in the altitude above ground instead of the orbital radius R + h.</li>
+<li><strong>m &lt;&lt; M.</strong> The test mass must not disturb the central body; for comparable masses you need the full two-body problem.</li>
+<li><strong>mgh is only approximate.</strong> Near the surface, ΔU ≈ m g0 h works only for h &lt;&lt; R; at 400 km it already overestimates the true energy gain by about 6 %.</li>
+<li><strong>Bound versus unbound.</strong> It is the sign of the TOTAL energy E = K + U, not of U alone, that decides whether a body returns: E &lt; 0 bound, E = 0 marginal escape, E &gt; 0 unbound.</li>
+<li><strong>Newtonian limit.</strong> Valid for v &lt;&lt; c and GM/(r c²) &lt;&lt; 1; near black holes you need general relativity.</li>
+</ul>
+<h3 id="explainer-gravitation-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>F</td><td>Gravitational force between two masses</td><td>newton (N)</td><td>M L T⁻²</td></tr>
+<tr><td>G</td><td>Gravitational constant</td><td>N m² kg⁻²</td><td>M⁻¹ L³ T⁻²</td></tr>
+<tr><td>m, M</td><td>Masses (test mass and central mass)</td><td>kilogram (kg)</td><td>M</td></tr>
+<tr><td>r</td><td>Separation, measured from the centre of the source</td><td>metre (m)</td><td>L</td></tr>
+<tr><td>g(r)</td><td>Gravitational field strength (force per unit mass)</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr><td>U</td><td>Gravitational potential energy, U(∞) = 0</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>v</td><td>Circular-orbit speed</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>T</td><td>Orbital period</td><td>second (s)</td><td>T</td></tr>
+<tr><td>v_esc</td><td>Escape speed (marginal case E = 0)</td><td>m/s</td><td>L T⁻¹</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-gravitation-recap">Quick recap</h3>
+<p>Newton's law of gravitation says any two masses attract with F = GMm/r², acting along their line of centres, with r measured from the centre of a spherical source. It produces the field g = GM/r² and the potential energy U = -GMm/r (zero at infinity). From these follow the circular-orbit speed and period, the escape speed, and the vis-viva relation for ellipses. Use it only outside spherical bodies, for r from the centre, with m &lt;&lt; M, and remember that mgh is a surface approximation — the sign of the total energy, not of U, tells you whether an orbit is bound.</p>
+</div>
 </div>
 </div>
 </div>

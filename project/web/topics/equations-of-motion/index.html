@@ -313,10 +313,16 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
             <dt>$\mathbf r,\ \mathbf v$</dt><dd>position and velocity vectors [m, m s⁻¹] [L, L T⁻¹]</dd>
             <dt>$a$</dt><dd>acceleration [m s⁻²] [L T⁻²]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> $m\,d\mathbf v/dt = \mathbf F(\mathbf r,\mathbf v,t)$ is a
+               <strong>FUNDAMENTAL LAW</strong> (Newton's second law); $a = F_{\text{net}}/m$ and
+               $d\mathbf r/dt = \mathbf v$ are <strong>MATHEMATICAL IDENTITIES</strong> (the scalar
+               1-D form and the kinematic definition).</p>
+            <p><strong>When to use:</strong> whenever you need the acceleration produced by a known
+               net force, or the position/velocity from integrating a known acceleration — the
+               starting point of every dynamics problem.</p>
+          </div>
         </div>
-        <p><em>$m\,d\mathbf v/dt = \mathbf F(\mathbf r,\mathbf v,t)$ is a
-           <strong>FUNDAMENTAL LAW</strong>; $a = F_{\text{net}}/m$ and $d\mathbf r/dt = \mathbf v$ are
-           <strong>MATHEMATICAL IDENTITIES</strong> (the scalar 1-D form and the kinematic definition).</em></p>
 
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -363,10 +369,22 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
             <dt>$v$</dt><dd>velocity along the chosen axis [m s⁻¹] [L T⁻¹]</dd>
             <dt>$a$</dt><dd>acceleration along the chosen axis [m s⁻²] [L T⁻²]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> $v = dx/dt$, $a = dv/dt$ and the two integral forms are
+               <strong>MATHEMATICAL IDENTITIES</strong> (definitions of velocity, acceleration and
+               the fundamental theorem of calculus); the companion
+               $x(t) = x_0 + v_0 t + \tfrac12 a t^2$ is a
+               <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> (constant $a$ only).</p>
+            <p><strong>Interpretation:</strong> differentiation goes from position to velocity to
+               acceleration; integration goes the other way, and the definite integral is the area
+               under the graph.</p>
+            <p><strong>Assumptions:</strong> one-dimensional motion along a fixed axis; in 2-D each
+               Cartesian component is a separate 1-D problem sharing the same $t$.</p>
+            <p><strong>When to use:</strong> to move between $x$, $v$ and $a$ in either direction;
+               use the integral form when you know one quantity as a function of time and need
+               another.</p>
+          </div>
         </div>
-        <p><em>All of these are <strong>MATHEMATICAL IDENTITIES</strong>. The companion
-           $x(t) = x_0 + v_0 t + \tfrac12 a t^2$ is a <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>
-           (constant $a$ only).</em></p>
 
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -409,10 +427,21 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
             <dt>$\mathbf y_0$</dt><dd>initial state at $t_0$ [(state)]</dd>
             <dt>$t_{\text{span}}$</dt><dd>the interval $[t_0,t_1]$ the solver covers [s] [T]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> the first-order rewrite is <strong>EXACT</strong> — a
+               <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> in the sense that the
+               <em>solution</em> of the system may be approximate, but the reformulation itself
+               introduces no error.</p>
+            <p><strong>Interpretation:</strong> the position alone does not determine the future;
+               you need the velocity too. The pair $(x,v)$ is the <em>state</em>; the vector
+               $\mathbf f$ is the <em>dynamics</em>.</p>
+            <p><strong>Assumptions:</strong> the dynamics function $\mathbf f$ depends on nothing
+               other than $t$ and $\mathbf y$ (autonomous or closed system); the initial state must
+               be specified completely (two numbers per dimension).</p>
+            <p><strong>When to use:</strong> before handing any second-order ODE to a numerical
+               solver — rewrite as first-order system with velocity as a second state variable.</p>
+          </div>
         </div>
-        <p><em>The rewrite is <strong>EXACT</strong> — a <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>
-           in the sense that the <em>solution</em> of the system is approximate, but the
-           reformulation itself introduces no error.</em></p>
 
         <div class="callout derivation">
           <div class="co-title">Derivation 4.1 — from Newton's second law to a first-order system</div>
@@ -491,12 +520,24 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
             <dt>$\text{rtol}$</dt><dd>relative error tolerance [1] [1]</dd>
             <dt>$\text{nfev}$</dt><dd>number of right-hand-side evaluations the solver made [1] [1]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> all three schemes are <strong>APPROXIMATIONS</strong>. Local
+               truncation error: explicit Euler $O(\Delta t^2)$, modified Euler $O(\Delta t^3)$,
+               RK45 $O(\Delta t^6)$ (global orders $O(\Delta t)$, $O(\Delta t^2)$ and
+               $O(\Delta t^5)$). Adaptive control: $|\text{error}| \lesssim
+               \text{atol} + \text{rtol}\cdot|y|$ — also an <strong>APPROXIMATION</strong>.</p>
+            <p><strong>Interpretation:</strong> each step uses the derivative's shape to predict the
+               next value; the step size controls the error and the ordering of updates controls
+               whether the method conserves or manufactures energy.</p>
+            <p><strong>Assumptions:</strong> $\mathbf f$ is smooth over the step and $\Delta t$ is
+               small compared with the fastest timescale; the initial conditions are consistent with
+               the model.</p>
+            <p><strong>When to use:</strong> explicit Euler for quick checks (but expect secular
+               energy gain), Euler–Cromer for oscillatory systems (bounded energy error),
+               modified Euler/Heun when you need second-order accuracy, RK45/adaptive for stiff or
+               production work.</p>
+          </div>
         </div>
-        <p><em>All three schemes are <strong>APPROXIMATIONS</strong>. Local truncation error: explicit
-           Euler $O(\Delta t^2)$, modified Euler $O(\Delta t^3)$, RK45 $O(\Delta t^6)$ (global orders
-           $O(\Delta t)$, $O(\Delta t^2)$ and $O(\Delta t^5)$).
-           Adaptive control: $|\text{error}| \lesssim \text{atol} + \text{rtol}\cdot|y|$ —
-           also an <strong>APPROXIMATION</strong>.</em></p>
 
         <div class="callout warning">
           <div class="co-title">Naming collision — read this before you use the term</div>
@@ -687,12 +728,24 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
             <dt>$\omega_d$</dt><dd>damped angular frequency $\sqrt{\omega_0^2-\gamma^2}$ [rad s⁻¹] [T⁻¹]</dd>
             <dt>$v_\infty$</dt><dd>terminal velocity [m s⁻¹] [L T⁻¹]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> $-bv$ and $-\tfrac12\rho A c\,v^2$ are
+               <strong>APPROXIMATIONS</strong> (valid at low and high Reynolds number respectively);
+               $F_g = -mg$ is a <strong>FUNDAMENTAL LAW</strong>; the damped and driven oscillator
+               equations are <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>; the damping-regime
+               test $b^2 \lessgtr 4mk$ is a <strong>MATHEMATICAL IDENTITY</strong> (a discriminant
+               test).</p>
+            <p><strong>Interpretation:</strong> drag opposes motion; linear drag dominates at small
+               speeds/sizes, quadratic drag at large speeds/sizes, and neither covers the
+               intermediate regime.</p>
+            <p><strong>Assumptions:</strong> still air (no wind unless added to relative velocity);
+               drag coefficient $c$ is a shape property; linear law requires $Re \lesssim 1$,
+               quadratic law requires $Re \gtrsim 10^3$.</p>
+            <p><strong>When to use:</strong> linear drag for small objects at small speeds (dust,
+               ping-pong ball in a draught); quadratic drag for larger/faster objects; the ballistic
+               coefficient $m/(\rho A c)$ decides which regime applies.</p>
+          </div>
         </div>
-        <p><em>$-bv$ and $-\tfrac12\rho A c\,v^2$ are <strong>APPROXIMATIONS</strong> (valid at low
-           and high Reynolds number respectively); $F_g = -mg$ is a
-           <strong>FUNDAMENTAL LAW</strong>; the damped and driven oscillator equations are
-           <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>; the damping-regime test
-           $b^2 \lessgtr 4mk$ is a <strong>MATHEMATICAL IDENTITY</strong> (a discriminant test).</em></p>
 
         <div class="callout derivation">
           <div class="co-title">Derivation 4.6 — the linear-drag ODE: analytic solution, terminal velocity, relaxation time</div>
@@ -846,10 +899,21 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
             <dt>$\text{terminal}$</dt><dd>True stops the integration at the first located event [1] [1]</dd>
             <dt>$(x,v)$ phase plane</dt><dd>position against velocity [m, m s⁻¹] [L, L T⁻¹]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> the event condition and the direction conventions are
+               <strong>MATHEMATICAL IDENTITIES</strong>; the energy surface of a harmonic oscillator
+               is a <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> (conservative system).</p>
+            <p><strong>Interpretation:</strong> an event locates a special instant (maximum, impact,
+               crossing) with solver precision rather than by reading a sampled array. A closed
+               phase-space ellipse means energy is conserved; an outward spiral means the method is
+               adding energy; an inward spiral means real damping.</p>
+            <p><strong>Assumptions:</strong> the event function must change sign at the point of
+               interest (tangential touching is not detected); a terminal event stops the
+               integration.</p>
+            <p><strong>When to use:</strong> to find maxima, impacts or crossings accurately; to
+               diagnose the physics from a phase-space portrait.</p>
+          </div>
         </div>
-        <p><em>The event condition and the direction conventions are <strong>MATHEMATICAL IDENTITIES</strong>;
-           the energy surface of a harmonic oscillator is a <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>
-           (conservative system).</em></p>
 
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -903,11 +967,21 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
             <dt>$\tau$</dt><dd>natural time scale of a system [s] [T]</dd>
             <dt>$x^*$</dt><dd>true root of a bracketed equation [(varies)] [(varies)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> the nonlinear oscillator and the Lennard-Jones potential are
+               <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>; the dimensionless form and the
+               bisection error bound are <strong>MATHEMATICAL IDENTITIES</strong> (a change of
+               variables and a theorem, respectively).</p>
+            <p><strong>Interpretation:</strong> a nonlinear force changes the period and the shape of
+               the orbit; dimensionless scaling removes arbitrary units and exposes the physics; a
+               parameter search answers design questions with no closed-form solution.</p>
+            <p><strong>Assumptions:</strong> the dimensionless Lennard-Jones form is exact only if the
+               potential really is the 12–6 power law; bisection requires a continuous function with
+               a sign change on the bracket and converges only linearly.</p>
+            <p><strong>When to use:</strong> dimensionless scaling to find natural time/length scales
+               of a model; bisection error bound to estimate how many iterations a root search needs.</p>
+          </div>
         </div>
-        <p><em>The nonlinear oscillator and the Lennard-Jones potential are
-           <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>; the dimensionless form and the
-           bisection error bound are <strong>MATHEMATICAL IDENTITIES</strong> (a change of variables
-           and a theorem, respectively).</em></p>
 
         <div class="callout derivation">
           <div class="co-title">Derivation 4.10 — the Lennard-Jones two-atom system</div>
@@ -1024,6 +1098,97 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
              <strong>B, D, F, H</strong>) is the dimensional-analysis half of this concept, and the
              chemical-bond example of the Danish deck ($\tau = \sqrt{m_p/k} \approx 1.5\ \mathrm{fs}$)
              is the same idea with a worked number.</p>
+        </div>
+
+        <!-- ================= 2.8 ================= -->
+        <h3>2.8 The bouncing ball: restitution, event chains and the Zeno limit</h3>
+        <p><strong>Principle.</strong> The course's simulation notebook stops at the <em>first</em>
+           ground impact — its <code>hit_ground</code> event carries
+           <code>terminal = True</code> (the Lecture-7 deck even quizzes this flag). A bouncing
+           ball is what happens when you set <code>terminal = False</code> and <em>restart</em> the
+           integration after every impact with a new initial velocity: an event <strong>chain</strong>.
+           It is the cleanest example of why event handling, not step size alone, decides whether a
+           simulation tells the truth.</p>
+
+        <div class="callout derivation">
+          <div class="co-title">Derivation — the geometric cascade of a bouncing ball</div>
+          <p><strong>Model.</strong> A ball dropped from rest at height $h_0$ bounces with
+             <em>coefficient of restitution</em> $e$: at each impact the speed reverses and is
+             scaled by $e$ ($0 \le e &lt; 1$). Between impacts the flight is the course's basic
+             free fall, so each result below is one line of kinematics.</p>
+          <ol>
+            <li><strong>First impact speed:</strong> $v_1 = \sqrt{2gh_0}$ (E28's engine, from
+                $\tfrac12v^2 = gh$).</li>
+            <li><strong>Speed after the $n$-th impact:</strong> each impact multiplies the speed by
+                $e$, so $v_{n+1} = e^{\,n} v_1$.</li>
+            <li><strong>Peak height after the $n$-th bounce:</strong> $h_n = v_{n+1}^2/(2g) =
+                e^{2n} h_0$ — note the $e^2$: <em>speeds</em> scale by $e$, <em>heights</em> (and
+                energies) by $e^2$.</li>
+            <li><strong>Inter-bounce intervals:</strong> the flight after the $n$-th bounce lasts
+                $\Delta t_n = 2v_{n+1}/g = \dfrac{2e^{\,n}v_1}{g}$ — a geometric sequence with
+                ratio $e$.</li>
+            <li><strong>Time to rest</strong> (sum of the drop plus all flights):
+                $$t_{\text{rest}} = \sqrt{\frac{2h_0}{g}} + \sum_{n=1}^{\infty}\frac{2e^{\,n}v_1}{g}
+                = \sqrt{\frac{2h_0}{g}}\,\frac{1+e}{1-e}
+                \qquad\text{(DERIVED FORMULA UNDER ASSUMPTIONS — constant } e\text{)}$$
+                using $v_1 = g\sqrt{2h_0/g}$ and the geometric sum $e/(1-e)$.</li>
+            <li><strong>Total path length:</strong>
+                $$s = h_0 + \sum_{n=1}^{\infty} 2h_n = h_0 + \frac{2e^2h_0}{1-e^2}
+                = h_0\,\frac{1+e^2}{1-e^2}.$$</li>
+          </ol>
+          <p><strong>Running example</strong> ($h_0 = 2.00$ m, $e = 0.80$, $g = 9.81\
+             \mathrm{m/s^2}$): $v_1 = 6.264\ \mathrm{m/s}$; $h_1 = 0.64\times2.00 = 1.28$ m;
+             $t_{\text{rest}} = 0.6386\times(1.8/0.2) = 5.75$ s;
+             $s = 2.00\times(1.64/0.36) = 9.11$ m.</p>
+          <p><strong>Checks and limits.</strong> $e \to 1$: both $t_{\text{rest}}$ and $s$ diverge —
+             a perfectly elastic ball never comes to rest, the limit behind the elastic-bounce
+             formulas of the <a href="../kinematics-1d/index.html">1D kinematics topic</a> (E28).
+             $e \to 0$: the ball dies at the first impact, $t_{\text{rest}} \to \sqrt{2h_0/g}$ and
+             $s \to h_0$ ✔. Energy bookkeeping: each impact destroys the fraction $1-e^2$ of the
+             kinetic energy (36 % per bounce at $e = 0.8$) — the same exponential energy decay that
+             damping produces in the
+             <a href="../harmonic-motion/index.html">harmonic-motion topic</a>, but in discrete
+             steps.</p>
+          <p><strong>The Zeno limit.</strong> The number of bounces is <em>infinite</em> for any
+             $e &gt; 0$, yet the total time is <em>finite</em>: infinitely many events pile up
+             before $t_{\text{rest}}$. No fixed-step simulation can represent that literally — which
+             is exactly why the event machinery matters.</p>
+        </div>
+
+        <div class="callout warning">
+          <div class="co-title">Why a fixed-$\Delta t$ solver silently lies here</div>
+          <p>Between impacts the ball is in free fall, so Euler or Euler–Cromer handles it fine —
+             the trouble is purely at the impacts. If the step is $\Delta t$ and an inter-bounce
+             flight is shorter than $\Delta t$ (which happens once
+             $2e^{\,n}v_1/g &lt; \Delta t$), a fixed-step integrator can step from "just above the
+             floor" to "just above the floor" <em>without ever sampling the impact</em>: the ball
+             appears to pass through the floor, or hovers, and the simulated motion decays on the
+             wrong schedule. The cure is what 2.6 teaches: detect the sign change of $y$ with an
+             event (direction $=-1$), interpolate to the true impact time, reverse and scale the
+             velocity, restart. Step size then controls accuracy <em>between</em> events only.</p>
+        </div>
+
+        <div class="callout assumption">
+          <div class="co-title">Assumptions and validity</div>
+          <ul>
+            <li>$e$ is a constant material property of the pair (ball, floor); real balls lose a
+                little more energy at low speeds, and $e$ is measured for a given surface and
+                temperature.</li>
+            <li>Vertical motion only, no spin, no rolling, instantaneous impact, no air drag.</li>
+            <li>The closed forms for $t_{\text{rest}}$ and $s$ assume $0 \le e &lt; 1$; at $e = 1$
+                the geometric series diverges (the ball never rests).</li>
+          </ul>
+        </div>
+
+        <div class="callout exam">
+          <div class="co-title">Exam connection</div>
+          <p>The Lecture-7 deck's own quiz item asks which flags make <code>hit_ground</code> stop
+             the integration (<code>terminal = True</code>) and how to catch only downward
+             crossings (<code>direction = -1</code>). The bouncing ball is the natural follow-up:
+             set <code>terminal = False</code>, restart at each event, and the closed forms above
+             become the benchmark that tells you whether your event chain is honest. It is not a
+             past exam question — it is the deepest exercise this page knows for the event
+             machinery the course does examine.</p>
         </div>
       </section>
       <!-- ================================================================ -->
@@ -1702,7 +1867,7 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
       <!-- ================================================================ -->
       <section id="problems">
         <h2>Problem-solving guides</h2>
-        <p>Eight recurring problem types from this topic. Each guide has the same five parts —
+        <p>Nine recurring problem types from this topic. Each guide has the same five parts —
            <strong>Problem recognition</strong>, <strong>Method selection</strong>,
            <strong>Solution</strong> (numbered steps), <strong>Verification</strong> and
            <strong>Exam advice</strong> — followed by worked examples at basic, standard and hard
@@ -2589,11 +2754,139 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
              $10^{-3}\ \mathrm m$ — the zero-drag self-check. Then increase $c$: $\theta_{\text{opt}}$
              must fall monotonically.</p>
         </div>
+
+        <!-- P9 -->
+        <div class="prob-guide">
+          <h3>Guide 9 — The bouncing ball: restitution, event chains and solver failure</h3>
+          <p class="guide-tag">Category: §2.8 · Source: Lecture-7 deck's <code>hit_ground</code>
+             event quiz (terminal/direction flags); an original extension — the course notebook
+             itself stops at the first impact</p>
+          <div class="callout exam">
+            <div class="co-title">Problem recognition</div>
+            <p>"A ball is dropped from $h_0$ and bounces with restitution $e$; find the rebound
+               height / the time until it stops / the total distance." Any question about
+               <em>what happens after the first impact</em> is an event-chain problem: kinematics
+               between impacts, one multiplier at each impact, geometric series to sum the
+               cascade.</p>
+          </div>
+          <div class="callout assumption">
+            <div class="co-title">Method selection</div>
+            <ol>
+              <li>Decide what repeats: between impacts everything is the free-fall problem the
+                  course already solved — the only new physics is the impact map
+                  $v \mapsto -e\,v$.</li>
+              <li>Write the cascade: speeds $v_{n+1} = e^{\,n}v_1$, heights $h_n = e^{2n}h_0$,
+                  flights $\Delta t_n = 2e^{\,n}v_1/g$.</li>
+              <li>Sum the geometric series for any "until it stops" quantity — or, in a
+                  simulation, verify the event chain against the closed forms.</li>
+            </ol>
+          </div>
+
+          <h4>Worked example — basic level</h4>
+          <p>A ball dropped from 2.00 m rebounds to 1.28 m. Find $e$, and the speed at each of
+             the first two impacts ($g = 9.81\ \mathrm{m/s^2}$).</p>
+          <ol>
+            <li>Height ratio: $e^2 = h_1/h_0 = 1.28/2.00 = 0.64 \Rightarrow e = 0.80$.</li>
+            <li>First impact: $v_1 = \sqrt{2gh_0} = \sqrt{39.24} = 6.264\ \mathrm{m/s}$.</li>
+            <li>Second impact: $v_2 = e\,v_1 = 5.011\ \mathrm{m/s}$ (it falls back from
+                $h_1 = 1.28$ m: $\sqrt{2g(1.28)} = 5.011$ ✓).</li>
+          </ol>
+          <p><strong>Check:</strong> the rebound speed after impact 1 is $e\,v_1 = 5.011\
+             \mathrm{m/s}$ — equal to $v_2$, as it must be by time symmetry of the free arc ✓.
+             Units: $[\sqrt{2gh}] = \mathrm{m/s}$ ✓.</p>
+
+          <h4>Worked example — standard level</h4>
+          <p>For the same ball ($h_0 = 2.00$ m, $e = 0.80$): when does it come to rest, and how
+             long a path has it travelled?</p>
+          <ol>
+            <li>Time to the first impact: $\sqrt{2h_0/g} = \sqrt{4/9.81} = 0.6386$ s.</li>
+            <li>Closed form: $t_{\text{rest}} = \sqrt{2h_0/g}\,(1+e)/(1-e) =
+                0.6386 \times 9 = 5.75$ s.</li>
+            <li>Closed form: $s = h_0(1+e^2)/(1-e^2) = 2.00 \times 1.64/0.36 = 9.11$ m.</li>
+          </ol>
+          <p><strong>Check (sum the series explicitly):</strong> flights
+             $2e\,v_1/g\,(1 + e + e^2 + \cdots) = (2 \times 0.8 \times 6.264/9.81)/0.2 =
+             1.0219/0.2 = 5.11$ s of bouncing after the first impact; $0.6386 + 5.11 = 5.75$ s ✓.
+             Path: $2 + 2(1.28 + 0.819 + \cdots) = 2 + 2(1.28/0.36)\cdot$ … $= 2 + 7.11 =
+             9.11$ m ✓. Two independent sums agree — the series and the closed form.</p>
+
+          <h4>Worked example — hard level (exam-style)</h4>
+          <p>A ball is dropped from $h_0 = 1.80$ m with $e = 0.75$. (a) How many complete bounces
+             until the rebound peaks stay below 1.0 mm? (b) When does it come to rest? (c) A
+             fixed-step solver uses $\Delta t = 10$ ms: which bounces does it risk missing, and
+             what would you change? ($g = 9.81\ \mathrm{m/s^2}$.)</p>
+          <ol>
+            <li>(a) $h_n = e^{2n}h_0 = 0.5625^{\,n}\times1.80$. Solve
+                $0.5625^{\,n} \times 1.80 &lt; 0.001$: taking logs,
+                $n &gt; \ln(0.001/1.80)/\ln(0.5625) = 13.03$, so the <strong>14th</strong> rebound
+                peak ($0.57$ mm) is the first below the threshold — 13 bounces stay above it
+                (the 13th peaks at 1.01 mm, just above).</li>
+            <li>(b) $t_{\text{rest}} = \sqrt{2(1.80)/9.81}\times(1.75/0.25) =
+                0.6058 \times 7 = 4.24$ s.</li>
+            <li>(c) The inter-bounce flights shrink by $e$ each time:
+                $2v_2/g = 2(0.75)(5.943)/9.81 = 0.909$ s, then $0.909\times0.75^{\,k-1}$. The
+                17th flight is $0.909 \times 0.75^{16} = 9.9$ ms — from there on a 10 ms solver
+                can step straight over an entire bounce. The cure is event handling (locate each
+                impact by sign change + interpolation, restart with $-e\,v$), not a smaller
+                $\Delta t$: cutting $\Delta t$ tenfold only postpones the failure.</li>
+          </ol>
+          <p><strong>Check:</strong> the Zeno structure — infinitely many bounces, finite
+             $t_{\text{rest}} = 4.24$ s — is why the count in (a) exists at all: the "missing"
+             bounces after the 14th carry almost no energy ($0.5625^{14} = 3\times10^{-4}$ of the
+             first rebound) but would still clutter a naive simulation ✓.</p>
+
+          <div class="callout warning">
+            <div class="co-title">Common traps — discriminating cases</div>
+            <div class="table-wrap">
+              <table>
+                <caption>Bouncing-ball traps and how to discriminate them</caption>
+                <thead><tr><th>Trap</th><th>Discriminating case (numbers)</th><th>Correct response</th></tr></thead>
+                <tbody>
+                  <tr><td>"The rebound speed and height both scale with $e$."</td>
+                      <td>$e = 0.8$: speed after bounce = <strong>80 %</strong>, rebound height =
+                          <strong>64 %</strong> ($0.8^2$), energy = 64 %, i.e. 36 % lost per
+                          bounce.</td>
+                      <td>Speeds scale by $e$; anything quadratic in speed (height, energy) by
+                          $e^2$ (2.8, step 3).</td></tr>
+                  <tr><td>"Infinitely many bounces means infinite time."</td>
+                      <td>$h_0 = 2$ m, $e = 0.8$: infinitely many bounces in
+                          $t_{\text{rest}} = 5.75$ s.</td>
+                      <td>The flight times form a convergent geometric series; the Zeno limit is
+                          the whole point (2.8, step 5).</td></tr>
+                  <tr><td>"A smaller $\Delta t$ fixes missed bounces."</td>
+                      <td>$h_0 = 1.8$ m, $e = 0.75$: flights fall below a 10 ms step at the 17th
+                          interval; below a 1 ms step at the 34th. The failure moves, it does not
+                          disappear.</td>
+                      <td>Detect impacts as events ($y$ sign change, direction $-1$), interpolate,
+                          restart — the deck's own <code>hit_ground</code> flags, minus
+                          <code>terminal</code>.</td></tr>
+                  <tr><td>"$e = 1$ is just the frictionless-style idealisation, harmless."</td>
+                      <td>At $e = 1$: $t_{\text{rest}}$ and $s$ diverge — the model says the ball
+                          bounces forever; the series test $e &lt; 1$ is not cosmetic.</td>
+                      <td>Check the convergence condition before summing; compare the elastic
+                          limit with E28 in the
+                          <a href="../kinematics-1d/index.html">1D kinematics topic</a>.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="callout exam">
+            <div class="co-title">Exam advice</div>
+            <p>Not a past exam question, but it exercises two things the course <em>does</em>
+               assess: the <code>hit_ground</code> event flags (Lecture-7 deck quiz —
+               <code>terminal</code>, <code>direction</code>) and reading extrema off simulated
+               motion (the Dec-2024 Q4 skill: a period read from a graph, 1.70 s vs the small-angle
+               1.64 s, is an event measurement). If you can run the bouncing ball with honest event
+               handling and verify $t_{\text{rest}}$ against the closed form, both skills are
+               secure.</p>
+          </div>
+        </div>
       </section>
       <!-- ================================================================ -->
       <section id="calculators">
         <h2>Calculators</h2>
-        <p>Five calculators, all built with the shared <code>Phys.calculator</code> component so
+        <p>Six calculators, all built with the shared <code>Phys.calculator</code> component so
            that they behave identically: every field carries its unit, every <strong>Solve</strong>
            runs a fresh computation (nothing is hard-coded), invalid input is rejected with a
            readable message, and the result is accompanied by the intermediate steps and a short
@@ -2607,6 +2900,12 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
         <div id="calc-slot-3"></div>
         <div id="calc-slot-4"></div>
         <div id="calc-slot-5"></div>
+        <div id="calc-slot-6"></div>
+        <div id="oscillator-period-frequency"></div>
+        <div id="quadratic-drag-projectile-range"></div>
+        <div id="euler-vs-euler-cromer"></div>
+        <div id="lennard-jones-oscillator"></div>
+        <div id="linear-drag-terminal-velocity"></div>
 
         <div class="callout note">
           <div class="co-title">How the answers were checked</div>
@@ -2640,7 +2939,24 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
               $$\text{Euler: } v_{n+1} = v_n + a(x_n)\Delta t,\; x_{n+1} = x_n + v_n\Delta t$$
               $$\text{Euler–Cromer: } v_{n+1} = v_n + a(x_n)\Delta t,\; x_{n+1} = x_n + v_{n+1}\Delta t$$
               $$\text{Analytic: } x(t) = A\cos(\omega_0 t + \varphi),\quad \omega_0 = \sqrt{k/m}\ (b = 0);\ \text{with } b > 0 \text{ the damped closed form is used}$$</div>
+          <dl>
+            <dt>$m$</dt><dd>mass of the body [kg] [M]</dd>
+            <dt>$b$</dt><dd>damping coefficient [kg s⁻¹] [M T⁻¹]</dd>
+            <dt>$k$</dt><dd>spring constant [N m⁻¹] [M T⁻²]</dd>
+            <dt>$x$</dt><dd>position [m] [L]</dd>
+            <dt>$v$</dt><dd>velocity [m s⁻¹] [L T⁻¹]</dd>
+            <dt>$t$</dt><dd>time [s] [T]</dd>
+            <dt>$\Delta t$</dt><dd>time step [s] [T]</dd>
+            <dt>$\omega_0$</dt><dd>natural angular frequency $\sqrt{k/m}$ [rad s⁻¹] [T⁻¹]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> (Newton's
+               second law for a mass–spring–damper system; Hooke's law linear; point mass on a
+               frictionless rail; no damping unless $b > 0$).</p>
+            <p><strong>When to use:</strong> the ODE form for analytic work; the Euler/Euler–Cromer
+               update rules for numerical integration; the analytic solution as the exact reference.</p>
           </div>
+        </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
             <ol>
@@ -2761,7 +3077,27 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
               \dot v_y = -g - \frac{\rho A c}{2m}\,v\,v_y,\quad v = \sqrt{v_x^2+v_y^2}$$
               $$y(x) = x\tan\theta - \frac{g x^2}{2v_0^2\cos^2\theta},\qquad
                 R = \frac{v_0^2\sin2\theta}{g}$$</div>
+          <dl>
+            <dt>$x, y$</dt><dd>position coordinates [m] [L]</dd>
+            <dt>$v_x, v_y$</dt><dd>velocity components [m s⁻¹] [L T⁻¹]</dd>
+            <dt>$v$</dt><dd>speed $\sqrt{v_x^2+v_y^2}$ [m s⁻¹] [L T⁻¹]</dd>
+            <dt>$\rho$</dt><dd>air density [kg m⁻³] [M L⁻³]</dd>
+            <dt>$A$</dt><dd>cross-sectional area [m²] [L²]</dd>
+            <dt>$c$</dt><dd>drag form factor, dimensionless [1]</dd>
+            <dt>$m$</dt><dd>mass of the projectile [kg] [M]</dd>
+            <dt>$g$</dt><dd>gravitational field strength [m s⁻²] [L T⁻²]</dd>
+            <dt>$\theta$</dt><dd>launch angle [rad or °] [1]</dd>
+            <dt>$v_0$</dt><dd>launch speed [m s⁻¹] [L T⁻¹]</dd>
+            <dt>$R$</dt><dd>horizontal range [m] [L]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> (Newton's
+               second law with quadratic drag anti-parallel to velocity; flat ground at $y=0$;
+               constant $g$; point mass of constant cross-section; no lift, spin or Magnus effect).</p>
+            <p><strong>When to use:</strong> the ODE form for numerical integration with drag; the
+               $y(x)$ trajectory and $R$ range formulas for the no-drag ($c=0$) analytic case.</p>
           </div>
+        </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
             <ol>
@@ -2888,7 +3224,29 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
               $$x_{\text{ss}}(t) = \frac{A/m}{\sqrt{(\omega_0^2-\omega^2)^2 + (b\omega/m)^2}}\;\sin(\omega t - \varphi),
                 \qquad \tan\varphi = \frac{b\omega/m}{\omega_0^2-\omega^2}$$
               $$\omega_{\text{res}} = \sqrt{\omega_0^2 - \frac{b^2}{2m^2}}$$</div>
+          <dl>
+            <dt>$m$</dt><dd>mass of the body [kg] [M]</dd>
+            <dt>$b$</dt><dd>damping coefficient [kg s⁻¹] [M T⁻¹]</dd>
+            <dt>$k$</dt><dd>spring constant [N m⁻¹] [M T⁻²]</dd>
+            <dt>$x$</dt><dd>position [m] [L]</dd>
+            <dt>$v$</dt><dd>velocity [m s⁻¹] [L T⁻¹]</dd>
+            <dt>$t$</dt><dd>time [s] [T]</dd>
+            <dt>$A$</dt><dd>driving-force amplitude [N] [M L T⁻²]</dd>
+            <dt>$\omega$</dt><dd>driving angular frequency [rad s⁻¹] [T⁻¹]</dd>
+            <dt>$\omega_0$</dt><dd>natural angular frequency $\sqrt{k/m}$ [rad s⁻¹] [T⁻¹]</dd>
+            <dt>$x_{\text{ss}}$</dt><dd>steady-state amplitude [m] [L]</dd>
+            <dt>$\varphi$</dt><dd>phase lag [rad] [1]</dd>
+            <dt>$\omega_{\text{res}}$</dt><dd>displacement resonance frequency [rad s⁻¹] [T⁻¹]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> (linear
+               spring, linear viscous damping, sinusoidal driving force; steady state reached only
+               after the transient has decayed).</p>
+            <p><strong>When to use:</strong> the ODE form for numerical integration; the steady-state
+               amplitude and phase formulas for resonance analysis; $\omega_{\text{res}}$ for the
+               peak-response frequency.</p>
           </div>
+        </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
             <ol>
@@ -4674,6 +5032,101 @@ body.topic-equations-of-motion .badge-soft { background: rgba(11,107,203,0.10); 
   [calcOsc, calcEuler, calcDrag, calcProj, calcLJ].forEach(function (c, i) {
     mount(c, "calc-slot-" + (i + 1));
   });
+
+  /* -------------------------------------------------- 6. bouncing ball */
+  const calcBounce = Phys.calculator({
+    id: "eom-bouncing-ball-restitution",
+    title: "Bouncing ball with restitution — cascade sums and the Zeno limit",
+    equation: "v_1 = \\sqrt{2gh_0}, \\quad h_n = e^{2n}h_0, \\quad t_{\\text{rest}} = \\sqrt{\\tfrac{2h_0}{g}}\\,\\frac{1+e}{1-e}, \\quad s = h_0\\,\\frac{1+e^2}{1-e^2}",
+    description: "A ball dropped from rest at height h0 bounces with coefficient of restitution " +
+                 "e (speed scaled by e at every impact). The calculator gives the first impact " +
+                 "speed, the first rebound height, the time at which the cascade comes to rest, " +
+                 "the total path length, and from which bounce the peaks stay below a chosen " +
+                 "threshold. Pairs with 2.8 and Guide 9.",
+    fields: [
+      { key: "h0", label: "Drop height h₀", unit: "m", value: 2.00, step: "0.01", min: 0.001, max: 10000 },
+      { key: "e", label: "Coefficient of restitution e", unit: "", value: 0.80, step: "0.01", min: 0, max: 0.999 },
+      { key: "g", label: "Gravity", unit: "m/s²", value: 9.81, step: "0.01", min: 0.1, max: 30 },
+      { key: "thr", label: "Peak-height threshold", unit: "m", value: 0.001, step: "0.0001", min: 1e-9, max: 1000 }
+    ],
+    solve: (v) => {
+      /* --- validate FIRST: the harness calls solve() directly --- */
+      if (!isFinite(v.h0) || v.h0 <= 0) return { error: "The drop height must be a positive number (m)." };
+      if (v.h0 > 10000) return { error: "The drop height must not exceed 10000 m." };
+      if (!isFinite(v.e) || v.e < 0) return { error: "The coefficient of restitution cannot be negative." };
+      if (v.e >= 1) return { error: "e must be below 1: at e = 1 the ball is perfectly elastic and never comes to rest — the series diverges." };
+      if (v.e > 0.999) return { error: "e must not exceed 0.999 (enter a value below 1)." };
+      if (!isFinite(v.g) || v.g <= 0) return { error: "Gravity must be a positive number (m/s²)." };
+      if (!isFinite(v.thr) || v.thr <= 0) return { error: "The peak-height threshold must be a positive number (m)." };
+
+      const v1 = Math.sqrt(2 * v.g * v.h0);
+      const h1 = v.e * v.e * v.h0;
+      const tDrop = Math.sqrt(2 * v.h0 / v.g);
+      const tRest = tDrop * (1 + v.e) / (1 - v.e);
+      const sTotal = v.h0 * (1 + v.e * v.e) / (1 - v.e * v.e);
+      const eLost = 1 - v.e * v.e;
+      let nThr = null;
+      if (v.e === 0) {
+        nThr = 1; /* dies at the first impact; every later peak is zero */
+      } else if (h1 < v.thr) {
+        nThr = 1;
+      } else {
+        nThr = Math.ceil(Math.log(v.thr / v.h0) / (2 * Math.log(v.e)));
+      }
+
+      const steps = [];
+      steps.push("First impact speed: $v_1 = \\sqrt{2gh_0} = \\sqrt{" + Phys.fmt(2 * v.g * v.h0) +
+                 "} = " + Phys.fmt(v1) + "\\,\\mathrm{m/s}$ (energy: $\\tfrac12 v^2 = gh_0$).");
+      steps.push("First rebound peak: $h_1 = e^2 h_0 = " + Phys.fmt(v.e * v.e) + " \\times " +
+                 Phys.fmt(v.h0) + " = " + Phys.fmt(h1) + "\\,\\mathrm{m}$ — heights scale with " +
+                 "$e^2$, speeds only with $e$.");
+      steps.push("Time to the first impact: $\\sqrt{2h_0/g} = " + Phys.fmt(tDrop) + "\\,\\mathrm{s}$.");
+      steps.push("Resting time (geometric sum of all later flights): $t_{\\text{rest}} = " +
+                 "\\sqrt{2h_0/g}\\,(1+e)/(1-e) = " + Phys.fmt(tDrop) + " \\times " +
+                 Phys.fmt((1 + v.e) / (1 - v.e)) + " = " + Phys.fmt(tRest) + "\\,\\mathrm{s}$.");
+      steps.push("Total path length: $s = h_0(1+e^2)/(1-e^2) = " + Phys.fmt(sTotal) +
+                 "\\,\\mathrm{m}$.");
+      steps.push("Verification (series vs closed form): the flights sum to " +
+                 "$\\sum 2e^{\\,n}v_1/g = " + Phys.fmt(tRest - tDrop) + "\\,\\mathrm{s}$, and " +
+                 "$t_{\\text{drop}} + $ that $= " + Phys.fmt(tRest) + "\\,\\mathrm{s}$ — the same " +
+                 "number by two routes ✓.");
+      steps.push("Energy bookkeeping: each impact destroys the fraction $1-e^2 = " +
+                 Phys.fmt(eLost) + "$ of the kinetic energy (" + Phys.fmt(100 * eLost) +
+                 " % per bounce here).");
+      if (v.e === 0) {
+        steps.push("With $e = 0$ the ball dies at the first impact: every later peak is zero, " +
+                   "so all peaks are below the threshold from bounce 1.");
+      } else {
+        steps.push("Peaks below the threshold: $h_n = e^{2n}h_0 &lt; " + Phys.fmt(v.thr) +
+                   "\\,\\mathrm{m}$ first holds at $n = " + nThr + "$ (peak " +
+                   "$" + Phys.fmt(v.h0 * Math.pow(v.e, 2 * nThr)) + "\\,\\mathrm{m}$).");
+      }
+      steps.push("Limiting checks: $e \\to 0$ gives $t_{\\text{rest}} \\to \\sqrt{2h_0/g}$ and " +
+                 "$s \\to h_0$ (dies at first impact) ✓; $e \\to 1$ makes both diverge — a " +
+                 "perfectly elastic ball never rests ✓.");
+
+      return {
+        result: "First impact " + Phys.num(v1, "m/s", 4) + " · first rebound peak " +
+                Phys.num(h1, "m", 4) + " · at rest after " + Phys.num(tRest, "s", 4) +
+                " · total path " + Phys.num(sTotal, "m", 4) + " · peaks below " +
+                Phys.num(v.thr, "m", 2) + " from bounce " + nThr,
+        steps: steps,
+        warning: v.e > 0.95
+          ? "e is close to 1: the resting time scales like 1/(1−e), so tiny changes in e move " +
+            "t_rest a lot — report e and t_rest to matching precision."
+          : (v.e === 0
+              ? "e = 0 is the perfectly dead ball: one impact, no rebound."
+              : null),
+        method: "Between impacts the motion is plain free fall; the only new physics is the " +
+                "impact map $v \\mapsto -e\\,v$. Speeds form a geometric sequence $e^{\\,n}v_1$, " +
+                "heights $e^{2n}h_0$, flight times $2e^{\\,n}v_1/g$, and every \"until it stops\" " +
+                "quantity is a geometric series. " +
+                "**Assumptions:** constant e, vertical motion only, no spin or rolling, " +
+                "instantaneous impacts, no air drag, 0 ≤ e &lt; 1."
+      };
+    }
+  });
+  mount(calcBounce, "calc-slot-6");
   /* ===================================================================
      SIMULATIONS
 

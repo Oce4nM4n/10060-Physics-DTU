@@ -7829,17 +7829,17 @@ discard the other one.</li>
 <tr>
 <td>$W=\displaystyle\int \vec F\cdot d\vec r$</td>
 <td>work of a force along a path</td>
-<td>path integral; for a conservative force only the endpoints matter</td>
+<td>path integral; for a conservative force only the endpoints matter <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>$W_{\text{tot}}=\Delta K=K_2-K_1$, $\;K=\tfrac12 mv^2$</td>
 <td>work–energy theorem</td>
-<td>Newtonian mechanics, rigid body treated as a point mass, non-relativistic</td>
+<td>Newtonian mechanics, rigid body treated as a point mass, non-relativistic <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$P=\dfrac{dW}{dt}=\vec F\cdot\vec v$, $\;P_{\text{avg}}=\dfrac{\Delta W}{\Delta t}$</td>
 <td>power = rate of doing work</td>
-<td>work done at the moving point of application</td>
+<td>work done at the moving point of application <strong>[DEFINITION]</strong></td>
 </tr>
 </tbody>
 </table>
@@ -7854,6 +7854,52 @@ and <code>… solutions Physics.pdf</code> — these are the authority on every 
 paper (<code>exam-2019-q6</code>, <code>exam-2019-q7</code>).</li>
 <li>Concept-level topic: <a href="../../topics/potential-energy/index.html">potential energy</a>.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-work-and-energy-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-work-and-energy">Concept explainer — work and energy</h2>
+<h3 id="explainer-work-and-energy-what">What this concept is</h3>
+<p>Work is the mechanism by which energy is transferred to or from a body: a force does work when it acts through a displacement, $W=\int \vec F\cdot d\vec x = Fd\cos\theta$, where $\theta$ is the angle between the force and the displacement. Work is a scalar and can be positive (force aids motion), negative (force opposes motion) or zero (force perpendicular to motion, or no displacement). The work–energy theorem states that the net work done on a body equals its change in kinetic energy, $W_{\rm net}=\Delta K$. Power is the rate of doing work, $P=W/t=\vec F\cdot\vec v$.</p>
+<h3 id="explainer-work-and-energy-why">Why it matters</h3>
+<p>Work and energy connect force to motion through a scalar account, avoiding vector complexity. It explains how engines deliver energy, how brakes remove kinetic energy as heat, how lifting stores energy, and how efficient a machine is. Power tells you how quickly energy is transferred — the difference between a slow lift and a fast one.</p>
+<h3 id="explainer-work-and-energy-basics">Basics — a worked numeric example</h3>
+<p>A 10 kg crate is pushed 6.0 m across a floor by a steady 40 N force directed along the motion, while kinetic friction of 10 N opposes the slide. The crate starts from rest. Find its final speed.</p>
+<p>Work by the push: $W_{\rm push}=Fd\cos0^\circ=(40)(6.0)(1)=240$ J.</p>
+<p>Work by friction: angle $180^\circ$, so $W_{\rm fr}=(10)(6.0)\cos180^\circ=-60$ J.</p>
+<p>Normal force and gravity are perpendicular to the horizontal displacement, so each does zero work.</p>
+<p>Net work: $W_{\rm net}=240-60=180$ J. By the work–energy theorem, $\Delta K=180$ J.</p>
+<p>Starting from rest, $\tfrac12mv^2=180$, so $v=\sqrt{2\times180/10}=\sqrt{36}=6.0$ m/s.</p>
+<h3 id="explainer-work-and-energy-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Work depends on the angle.</strong> Only the force component along the displacement does work; $\theta=90^\circ$ means zero work (normal force on level ground does no work).</li>
+<li><strong>Friction converts energy, it does not "destroy" it.</strong> Friction's negative work turns mechanical energy into thermal energy; total energy is still conserved.</li>
+<li><strong>Conservative vs non-conservative work.</strong> Gravity and ideal springs store recoverable potential energy; friction and applied forces are path-dependent and dissipative.</li>
+<li><strong>Work vs power.</strong> Work is total energy transferred; power is how fast. Two jobs can require the same work at very different powers.</li>
+<li><strong>Sign of net work.</strong> Positive net work speeds a body up ($\Delta K>0$); negative net work slows it down; zero net work means constant kinetic energy.</li>
+<li><strong>Variable force.</strong> $W=Fd\cos\theta$ assumes constant force; for a varying force you must integrate $W=\int\vec F\cdot d\vec x$ (e.g. a spring).</li>
+</ul>
+<h3 id="explainer-work-and-energy-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$W=\vec F\cdot d\vec x=Fd\cos\theta$</td><td>Work done by a force through a displacement</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$W_{\rm net}=\Delta K$</td><td>Work–energy theorem: net work equals kinetic-energy change</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$P=W/t=\vec F\cdot\vec v$</td><td>Power, rate of doing work</td><td>watt (W)</td><td>M L² T⁻³</td></tr>
+<tr><td>$\Delta K=\tfrac12m(v_f^2-v_i^2)$</td><td>Change in kinetic energy</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$\theta$</td><td>Angle between force and displacement vectors</td><td>radian (rad)</td><td>1 (dimensionless)</td></tr>
+<tr><td>$\eta$</td><td>Efficiency, useful energy out / energy in</td><td>– (dimensionless)</td><td>1</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-work-and-energy-recap">Quick recap</h3>
+<p>Work transfers energy when a force acts through a displacement: $W=Fd\cos\theta$, and it is positive, negative or zero depending on the force's direction relative to motion. The work–energy theorem $W_{\rm net}=\Delta K$ is the scalar bridge between force and motion. Normal and gravity forces do no work when perpendicular to displacement; friction dissipates mechanical energy into heat. Power $P=W/t$ measures how quickly work is done. Keep the angle and sign conventions straight, and integrate when the force varies.</p>
+</div>
 </div>
 </div>
 </div>

@@ -7821,6 +7821,48 @@ notebook deliberately does not repeat it.</p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-kinematics-1d-numpy-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-kinematics-1d-numpy-primer">Concept explainer — numerical kinematics with NumPy</h2>
+<h3 id="explainer-kinematics-1d-numpy-primer-what">What this concept is</h3>
+<p>This notebook shows how to compute one-dimensional kinematics efficiently with NumPy instead of Python loops. A time array $t$ (e.g. `np.linspace`) is combined with the constant-acceleration relation $x=x_0+v_0t+\tfrac12at^2$ evaluated element-wise across the whole array at once — vectorization. Likewise $v=v_0+at$ is an array operation. The result is position and velocity at every time point simultaneously, ready for plotting and analysis, without writing explicit `for` loops.</p>
+<h3 id="explainer-kinematics-1d-numpy-primer-why">Why it matters</h3>
+<p>Vectorized NumPy code is concise, fast and scales to many time points or many particles. It is the standard way physicists explore motion numerically, plot trajectories, and compare simulation output with analytic expectations.</p>
+<h3 id="explainer-kinematics-1d-numpy-primer-basics">Basics — a worked numeric example</h3>
+<p>An object starts from rest ($v_0=0$) at $x_0=0$ and accelerates at $a=2.0$ m/s². Using time points $t=[0,1,2,3,4,5]$ s, compute $x=\tfrac12at^2$ at each.</p>
+<p>NumPy evaluates element-wise: at $t=[0,1,2,3,4,5]$, $t^2=[0,1,4,9,16,25]$, so $x=\tfrac12(2.0)t^2=t^2=[0,1,4,9,16,25]$ m. Velocity $v=at=[0,2,4,6,8,10]$ m/s. The whole array is produced in one expression — no loop needed.</p>
+<p>Check the last point against the analytic equation: $x(5)=\tfrac12(2.0)(25)=25$ m — matches the array.</p>
+<h3 id="explainer-kinematics-1d-numpy-primer-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Constant acceleration.</strong> The vectorized formula assumes constant $a$; varying acceleration needs step-by-step integration over the time array.</li>
+<li><strong>Array shapes and broadcasting.</strong> Operations require compatible array shapes; mixing a scalar with an array broadcasts fine, but mismatched array shapes raise errors.</li>
+<li><strong>Vectorized vs loop.</strong> Loops work but are slow and verbose in Python; prefer array expressions for clarity and speed.</li>
+<li><strong>Floating-point.</strong> Time arrays from `linspace` have rounding at the end; do not compare floats for exact equality.</li>
+<li><strong>Units consistency.</strong> NumPy carries no units; you must keep $t$ in seconds, $a$ in m/s² and interpret $x$ in metres yourself.</li>
+<li><strong>Analytic check.</strong> Always verify a vectorized result against the closed-form equation at a few points before trusting plots.</li>
+</ul>
+<h3 id="explainer-kinematics-1d-numpy-primer-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>Position, evaluated element-wise over a time array <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>m</td><td>L</td></tr>
+<tr><td>$v=v_0+at$</td><td>Velocity, evaluated element-wise over a time array <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$t$</td><td>Time array (sample points)</td><td>second (s)</td><td>T</td></tr>
+<tr><td>$a$</td><td>Constant acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr><td>vectorization</td><td>Applying an operation to a whole array at once</td><td>–</td><td>–</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-kinematics-1d-numpy-primer-recap">Quick recap</h3>
+<p>NumPy lets you compute kinematics over a whole time array at once: $x=x_0+v_0t+\tfrac12at^2$ and $v=v_0+at$ become element-wise array operations, giving position and velocity at every time point without loops. It assumes constant acceleration, requires compatible array shapes, carries no units (you track them), and should be spot-checked against the analytic equation. Vectorized code is fast, concise and the standard tool for exploring and plotting motion.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e8291d85">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

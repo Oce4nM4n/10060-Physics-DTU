@@ -7785,6 +7785,28 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-winter-exam">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt"></div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="winter-exam-worked-answers-paraphrased">Worked answers &mdash; Winter Exam 2024 (paraphrased)</h2>
+<p>This notebook keeps a student's own answers to the Winter Exam 2024 paper, as they were saved. The first cell simulates a pendulum released from rest at an angle of \(\pi/4\) with <code>scipy.integrate.solve_ivp</code> over 20 s; the second cell propagates the uncertainty in a measured length \(L = 10 \pm 0.1\) m and builds an average speed from the two legs of a path. Exam statements are paraphrased here, not reproduced verbatim, and no exam statistics are claimed. No code or stored output is changed by this note.</p>
+<h3>Key relations</h3>
+<ul>
+<li>Pendulum equation of motion: \(\ddot\theta = -(g/l)\sin\theta\). <em>Validity: FUNDAMENTAL LAW &mdash; Newton's second law applied tangentially to the bob; gravity provides the restoring force.</em></li>
+<li>Small-angle form: \(\ddot\theta \approx -(g/l)\theta\), hence \(T = 2\pi\sqrt{l/g}\). <em>Validity: APPROXIMATION &mdash; \(\sin\theta \approx \theta\) only for small angles; at \(\pi/4\) the numerical integration of the full equation is the more faithful model.</em></li>
+<li>First-order system for integration: \(\dot\theta = \omega,\ \dot\omega = -(g/l)\sin\theta\). <em>Validity: MATHEMATICAL IDENTITY &mdash; an exact rewriting of the second-order equation as two first-order equations.</em></li>
+<li>Numerical integration with <code>solve_ivp</code>: finite-step solution of the initial-value problem. <em>Validity: APPROXIMATION &mdash; accuracy is controlled by the solver tolerances; it is not exact.</em></li>
+<li>Average speed: \(\bar v = s_{\rm total}/t_{\rm total}\). <em>Validity: DEFINITION of average speed over the two legs of the path.</em></li>
+<li>First-order uncertainty propagation for quantities depending on \(L\). <em>Validity: APPROXIMATION &mdash; first-order Taylor propagation via <code>ufloat</code>.</em></li>
+</ul>
+<h3>Course standard</h3>
+<p>The notebook's simulation uses \(g = 9.82\ \mathrm{m/s^2}\); the course standard is \(g = 9.81\ \mathrm{m/s^2}\).</p>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

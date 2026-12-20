@@ -361,6 +361,10 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
                standard model has quark charges $e$, $e/3$, $2e/3$, but quarks are confined, so free
                particles carry only $\pm e$, $\pm 2e$, $\pm 3e$. "Conserved" means conserved for the
                <em>closed</em> system — charge can leave an open system by crossing its boundary.</p>
+            <p><strong>When to use:</strong> apply $q=ne$ whenever you count electrons/protons or
+               convert between charge and particle number; apply charge conservation whenever you
+               track charge moving between bodies or across a system boundary — including induction,
+               grounding and capacitor problems.</p>
             <p><strong>Materials:</strong> in a <em>conductor</em> (metal) some charge carriers are
                free to move; in an <em>insulator</em> they are bound; an <em>isolated neutral
                conductor</em> brought near a charged object shows a charge <em>separation</em>
@@ -441,6 +445,9 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
             <p><strong>Physical reading of the $1/r^2$:</strong> doubling the separation reduces the
                force by exactly a factor 4, not 2. The same scaling with a different prefactor is
                the whole content of the gravitation analogy.</p>
+            <p><strong>When to use:</strong> use Coulomb's law for the force between two point charges
+               (or spherically symmetric bodies), static, in vacuum or air; use superposition
+               $\vec F=\sum_i\vec F_i$ when more than two charges are present.</p>
           </div>
         </div>
 
@@ -504,6 +511,9 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
             <p><strong>Bridge:</strong> $\vec E = -\nabla V$ connects the field to the next topic,
                <a href="../electric-potential-currents/index.html">Electric Potential and Currents</a>;
                it is listed here only as the bridge.</p>
+            <p><strong>When to use:</strong> use $\vec E\equiv\vec F/q_{\text{test}}$ to define the
+               field at a point; use $\vec F=q\vec E$ for the force on a real charge placed in a
+               known field; use the superposition form $\vec E=\sum_i\vec E_i$ for several sources.</p>
           </div>
         </div>
 
@@ -556,6 +566,9 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
                infinite plane the observation point must be at a distance from the plane negligible
                compared with the lateral extent, and the plane must be effectively infinite. Air is
                treated as vacuum. Densities are uniform unless stated otherwise.</p>
+            <p><strong>When to use:</strong> use the integral form $\vec E=k\int dq\,\hat r/r^2$ for
+               any continuous distribution; use the closed forms (infinite plane, ring, line, disk)
+               only on their symmetry axis/plane where transverse components cancel.</p>
           </div>
         </div>
 
@@ -748,6 +761,9 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
                unless explicitly combined (then $a_y = g - qE/m$ for an upward $qE$).</p>
             <p><strong>Interpretation:</strong> the acceleration points along the <em>force</em>
                $q\vec E$, which is opposite to the velocity whenever the charge is being slowed.</p>
+            <p><strong>When to use:</strong> use these equations whenever the field is uniform over the
+               whole trajectory (infinite plane, parallel plates, between plates); replace $g$ by
+               $qE/m$ and treat it exactly like projectile motion.</p>
           </div>
         </div>
 
@@ -821,6 +837,9 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
                interactions are accounted for separately); $U(\infty)=0$ fixes the arbitrary additive
                constant; for $N>2$ charges the energy is the sum over <em>pairs</em>, each pair
                counted <em>once</em>.</p>
+            <p><strong>Interpretation:</strong> $U$ is the interaction energy stored in the
+               configuration, not an energy "belonging" to any single charge; only differences $\Delta
+               U$ (and hence the work $-\Delta U$) are physical.</p>
           </div>
         </div>
 
@@ -963,6 +982,12 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
                between proton and electron is about $2.3\times10^{39}$ times the gravitational force,
                so gravity on atomic charges is completely negligible. The field needed to balance the
                electron's weight is only $m_eg/e = 5.6\times10^{-11}$ N/C.</p>
+            <p><strong>When to use:</strong> use this comparison as a sanity check on any force or
+               energy answer — the two interactions have the same $1/r^2$ form but vastly different
+               strengths, so gravity is negligible on atomic charges.</p>
+            <p><strong>Assumptions:</strong> both interactions are Newtonian and inverse-square;
+               gravity uses $U_g=-Gm_1m_2/r$, electrostatics $U_E=+kq_1q_2/r$; the ratio $F_E/F_g$
+               assumes the same separation $r$ for both.</p>
           </div>
         </div>
 
@@ -994,6 +1019,134 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
           <p>Deck slide 14 is the comparison table; the Vevox poll "gravitational and electric force —
              what is true?" (slides 19–20) has four options built on it. The ratio
              $2.3\times10^{39}$ quoted in the deck is worth remembering as an order-of-magnitude check.</p>
+        </div>
+
+        <!-- ---------------------------------------------------------- 2.8 -->
+        <h3>2.8 Deeper analysis — equilibrium of a test charge: existence, stability, and why
+            $V=0 \neq F=0$</h3>
+        <p><strong>What this subsection adds.</strong> Sections 2.2–2.7 answer "how big is the
+           force?". This subsection answers a subtler exam question: <em>where can a free charge
+           sit at rest, is that resting point stable, and is it the same point where the potential
+           vanishes?</em> All three answers come from the same first-principles bookkeeping, and
+           they are exactly the discriminations the papers test (EM week 1 Ex. 2; EM week 2 Ex. 2,
+           statement F).</p>
+
+        <div class="callout derivation">
+          <div class="co-title">Derivation D9 — the equilibrium condition and its consequences</div>
+          <p><strong>Start from:</strong> Coulomb's law (2.2) and Newton's first law. A test charge
+             $q_t$ at position $x$ between (or outside) two <em>fixed</em> source charges is in
+             static equilibrium when the two Coulomb forces cancel:
+             $k\,q_t q_1/(x-x_1)^2 + k\,q_t q_2/(x-x_2)^2 = 0$ (1D, signed along the axis).</p>
+          <p><strong>Mathematical assumptions:</strong> collinear point charges; $q_t \neq 0$;
+             electrostatics (sources held fixed); the sign of each force is carried by the sign of
+             the source charge, because the test-charge factor $q_t$ cancels.</p>
+          <ol>
+            <li>Cancel the common factor $k q_t$: the equilibrium condition
+                $\dfrac{q_1}{(x-x_1)^2} + \dfrac{q_2}{(x-x_2)^2} = 0$ <em>does not involve the test
+                charge at all</em> — equilibrium points are points where the source field
+                $\vec E = 0$.</li>
+            <li><strong>Existence by region.</strong> Between two source charges the two fields
+                point oppositely, so a balance needs $q_1$ and $q_2$ of the <em>same</em> sign.
+                Outside the pair the two fields point in the <em>same</em> direction, so a balance
+                needs opposite signs — and the null point then sits on the side of the
+                <em>weaker</em> charge, because the weaker field must have the shorter lever arm
+                $r$ to catch up ($E \propto 1/r^2$).</li>
+            <li><strong>EM week 1 Ex. 2 as an instance.</strong> An electron at $x=0$; $q_1 = +1$ nC
+                at $x_1 = 1$ cm; $q_2$ at $x_2 = 3$ cm. The electron sits <em>outside</em> the pair,
+                so $q_2$ must have the sign opposite to $q_1$, and
+                $\dfrac{|q_2|}{r_2^2} = \dfrac{q_1}{r_1^2}$ with $r_1 = 1$ cm, $r_2 = 3$ cm gives
+                $|q_2| = q_1 (r_2/r_1)^2 = 9 q_1$, i.e. $q_2 = -9$ nC — official answer
+                <strong>F</strong>.</li>
+            <li><strong>General law hidden in the exercise:</strong> for a test charge outside two
+                fixed charges, $|q_{\text{far}}| = |q_{\text{near}}|\,(r_{\text{far}}/r_{\text{near}})^2$.
+                The ratio of the charges is the <em>square</em> of the ratio of the distances —
+                forgetting the square is the single most common slip here.</li>
+          </ol>
+          <p>$$\boxed{\ \vec E_{\text{sources}}(x_0)=0 \iff q_t\ \text{can rest at } x_0;\qquad
+              |q_2| = |q_1|\left(\frac{r_2}{r_1}\right)^2\ }$$</p>
+          <p><strong>Interpretation.</strong> Because the test charge cancelled, "equilibrium point"
+             and "field-zero point" are the same thing — but <em>neither</em> has anything
+             directly to do with $V = 0$, which is a statement about energy per charge, not force.
+             That separation is made quantitative below.</p>
+        </div>
+
+        <div class="callout derivation">
+          <div class="co-title">Derivation D10 — stability: the equilibrium is a saddle (Earnshaw in miniature)</div>
+          <p><strong>Start from:</strong> the potential energy of the test charge,
+             $U(x) = k q_t\left(\dfrac{q_1}{|x-x_1|} + \dfrac{q_2}{|x-x_2|}\right)$, and the
+             second-derivative test. The electron configuration of D9 is the running example:
+             $q_1 = +1$ nC at $x_1 = 1$ cm, $q_2 = -9$ nC at $x_2 = 3$ cm, electron near $x = 0$.</p>
+          <ol>
+            <li><strong>Along the axis.</strong> For $|x| &lt; x_1$,
+                $U(x) = -ke q_1\,(x_1-x)^{-1} + ke|q_2|(x_2-x)^{-1}$. Then
+                $\dfrac{d^2U}{dx^2}\Big|_{0} = 2ke\left(-\dfrac{q_1}{x_1^3} + \dfrac{|q_2|}{x_2^3}\right)
+                = 2ke\left(-\frac{10^{-9}}{10^{-6}} + \frac{9\times10^{-9}}{2.7\times10^{-5}}\right)
+                = -1.2\times10^{7}\ \mathrm{J/m^2} \;&lt;\; 0$.</li>
+            <li>A negative curvature along $x$ means the equilibrium is a <em>maximum</em> of $U$
+                in that direction: displace the electron slightly along the axis and the net force
+                pushes it further away — <strong>unstable</strong>.</li>
+            <li><strong>Transverse to the axis.</strong> Displace by $y$: distances become
+                $\sqrt{x_i^2+y^2}$, and
+                $\dfrac{d^2U}{dy^2}\Big|_{0} = ke\left(\dfrac{q_1}{x_1^3} - \dfrac{|q_2|}{x_2^3}\right)
+                = +6.0\times10^{6}\ \mathrm{J/m^2} \;&gt;\; 0$ — a <em>minimum</em> of $U$:
+                <strong>stable</strong> sideways.</li>
+            <li><strong>Conclusion (Earnshaw's theorem, in the form usable in this course):</strong>
+                the equilibrium is a <em>saddle point</em> of $U$ — stable in one direction,
+                unstable in another. No electrostatic equilibrium of a free charge in a
+                charge-free region is stable in all directions at once, because $U$ obeys Laplace's
+                equation and cannot be curved the same way in every direction. This is why
+                electrostatic levitation needs feedback or oscillating fields.</li>
+          </ol>
+          <p>$$\boxed{\ \frac{d^2U}{dx^2} = -1.2\times10^{7}\ \mathrm{J/m^2}\ (\text{unstable}),\qquad
+              \frac{d^2U}{dy^2} = +6.0\times10^{6}\ \mathrm{J/m^2}\ (\text{stable})\ }$$</p>
+          <p><strong>Validity.</strong> The second-derivative test classifies the point exactly
+             (not approximately) for the idealised point-charge model; the numbers scale with
+             $ke q/x^3$, so any configuration of this shape gives a saddle. Real atoms add quantum
+             mechanics, which is outside this course.</p>
+        </div>
+
+        <div class="callout warning">
+          <div class="co-title">The quantitative separation of $V = 0$ and $\vec E = 0$</div>
+          <p>For the same configuration ($+1$ nC at 1 cm, $-9$ nC at 3 cm on the $x$-axis), compute
+             both special points on the line:</p>
+          <ul>
+            <li><strong>$\vec E = 0$ (equilibrium):</strong> only at the electron's position,
+                $x = 0$. The potential there is
+                $V = k\left(\frac{10^{-9}}{0.01} - \frac{9\times10^{-9}}{0.03}\right)
+                   = k(10^{-7} - 3\times10^{-7}) = -1.8\ \mathrm{kV}$ — <em>not zero</em>.</li>
+            <li><strong>$V = 0$:</strong> at $x = 7.5$ mm (between the electron and $q_1$), where
+                $\frac{1}{0.0025} = \frac{9}{0.0225}$ makes the signed potential contributions
+                cancel. The field there is
+                $E = k\left(\frac{10^{-9}}{0.0025^2} - \frac{9\times10^{-9}}{0.0225^2}\right)
+                   \approx 1.3\times10^{6}$ N/C, pointing towards $-x$ — enormous, because the
+                $V=0$ point sits where the two contributions are individually large and almost
+                cancelling.</li>
+          </ul>
+          <p>A test charge placed at the $V=0$ point still feels a force of
+             $F = eE \approx 2.0\times10^{-13}$ N — this is EM week 2 Ex. 2, statement F, whose
+             official answer is that the statement "a test charge at a zero of the potential feels
+             no force" is <strong>false</strong>.</p>
+        </div>
+
+        <div class="callout exam">
+          <div class="co-title">Exam emphasis and connections</div>
+          <p>Three source-anchored items live exactly here: EM week 1 Ex. 2 (equilibrium needs
+             $|q_2| = 9q_1$, answer F), EM week 2 Ex. 2 statement F (zero of $V$ is not zero of
+             $F$, officially false), and the December 2024/June 2025 exam line of questions on a
+             charge above a charged surface, which is the same $F = qE$ bookkeeping with a
+             uniform field. When an option says "cannot be determined", check whether you have
+             been given <em>both</em> distances and both charge signs — that is all D9 needs.</p>
+        </div>
+
+        <div class="callout note">
+          <div class="co-title">Connections to other topics</div>
+          <p>The potential-energy landscape used in D10 is developed fully in
+             <a href="../electric-potential-currents/index.html">Electric Potential and Currents</a>
+             ($V = U/q$, $E = -\nabla V$); the energy bookkeeping that replaces force balance when
+             the charge is allowed to move is the one shared with
+             <a href="../gravitation/index.html">Gravitation</a>; and once the charge <em>moves</em>,
+             the force law itself gains a velocity-dependent term treated in
+             <a href="../magnetic-fields-forces/index.html">Magnetic Fields and Forces</a>.</p>
         </div>
       </section>
       <!-- ================================================================ -->
@@ -1932,6 +2085,165 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
              (<code>noter-07</code> §8); the course uses $g = 9.81\,\mathrm{m/s^2}$ throughout this
              topic.</p>
         </div>
+
+        <!-- ================================================================ -->
+        <h3>PC-G — Null points: where is E = 0, where is V = 0, and why they differ</h3>
+
+        <div class="callout note">
+          <div class="co-title">Problem recognition</div>
+          <p>Look for: "where on the line is the field zero?", "where is the potential zero?",
+             "can the particle be in equilibrium?", or an option list mixing a <em>position</em>
+             answer with a <em>statement</em> answer. The discriminator is always: force questions
+             are about $\vec E$ (inverse-square, vector), energy questions are about $V$
+             (inverse-distance, signed scalar).</p>
+        </div>
+
+        <div class="callout note">
+          <div class="co-title">Method selection</div>
+          <p>For $E=0$: equate the two <em>magnitudes</em>, $k|q_1|/r_1^2 = k|q_2|/r_2^2$, after
+             deciding the region from the signs (between for like charges, outside-beyond-weaker
+             for unlike). For $V=0$: set the <em>signed scalar</em> sum
+             $kq_1/r_1 + kq_2/r_2 = 0$ — signs enter directly, distances are never squared. Then
+             answer stability (D10) only if the question asks whether a charge placed there
+             stays.</p>
+        </div>
+
+        <h4>Solution</h4>
+        <ol>
+          <li>Place the charges on an $x$-axis ($q_1$ at $x=0$, $q_2$ at $x=d$) and mark the three
+              regions: $x&lt;0$, $0&lt;x&lt;d$, $x&gt;d$.</li>
+          <li>Decide the candidate region for $\vec E = 0$ from the signs of the fields in each
+              region (same direction ⇒ no cancellation possible).</li>
+          <li>For $\vec E=0$ solve $\ |q_1|/r_1^2 = |q_2|/r_2^2$; for $V=0$ solve
+              $\ q_1/r_1 = -q_2/r_2$ with signed $q$.</li>
+          <li>Convert units once, at the end; quote positions as "distance and direction from a
+              named charge".</li>
+          <li>If asked about a test charge: $\vec E=0$ means it can rest there (but check stability,
+              D10); $V=0$ alone means nothing about the force.</li>
+        </ol>
+
+        <div class="callout derivation">
+          <div class="co-title">Verification</div>
+          <ul>
+            <li><strong>Substitute back:</strong> at your $\vec E=0$ point the two field magnitudes
+                must come out equal (they cancel); at your $V=0$ point the two signed potentials
+                must sum to zero while the field magnitudes <em>add</em> (both contributions point
+                the same way between unlike charges).</li>
+            <li><strong>Counting check:</strong> two unlike charges have exactly two finite $V=0$
+                points on the line (one between, one beyond the weaker charge); two like charges
+                have none. Two like charges have one $E=0$ point (between); two unlike charges have
+                one (beyond the weaker), or none if the magnitudes are equal.</li>
+            <li><strong>Units:</strong> $E$ comes out in N/C, $V$ in V; a "field" answer in volts or
+                a "potential" answer in N/C is a sign the squared/unsquared distance was mixed up.</li>
+          </ul>
+        </div>
+
+        <div class="callout exam">
+          <div class="co-title">Exam advice</div>
+          <p>The trap the papers set is the swap: an option says "the potential is zero there, so a
+             charge placed there feels nothing" (EM week 2 Ex. 2, officially false), or a ranking
+             question offers the field-null point as the potential-null point. Decide first whether
+             the question says <em>force/field</em> or <em>energy/potential</em>, then pick the
+             squared or the unsquared distance law. Exam links: EM week 1 Ex. 2 (answer F,
+             $q_2=-9$ nC); EM week 2 Ex. 1 and Ex. 6 (ranking $V$); EM week 2 Ex. 2 statements
+             C–F (zeros of $V$); the December 2025 paper's potential/gradient/energy cluster.</p>
+        </div>
+
+        <h4>Worked examples</h4>
+        <div class="table-wrap">
+          <table>
+            <caption>PC-G worked examples by difficulty</caption>
+            <thead><tr><th>Level</th><th>Problem</th><th>Solution summary</th><th>Answer</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Basic</td>
+                <td>Two fixed point charges $q_1 = +2.0$ nC and $q_2 = +8.0$ nC sit 6.0 cm apart on
+                    a line. Where is the electric field zero, and what is the potential of
+                    <em>either</em> charge's field at that point?</td>
+                <td>Like charges ⇒ the null is between them. Set
+                    $k q_1/x^2 = k q_2/(d-x)^2$: $\sqrt{q_2/q_1} = 2 = (d-x)/x$, so
+                    $x = d/3 = 2.0$ cm from $q_1$. Check:
+                    $E_1 = k(2\,\mathrm{nC})/(0.02\,\mathrm{m})^2 = 4.5\times10^{4}$ N/C and
+                    $E_2 = k(8\,\mathrm{nC})/(0.04\,\mathrm{m})^2 = 4.5\times10^{4}$ N/C — equal and
+                    opposite, so the resultant is zero. The potential there is
+                    $V = k(q_1/x + q_2/(d-x)) = 8.99\times10^{9}(2/0.02 + 8/0.04)\times10^{-9}
+                    \approx 2.7\times10^{3}$ V (both contributions positive).</td>
+                <td><strong>$x = 2.0$ cm from the $+2.0$ nC charge (4.0 cm from the $+8.0$ nC);
+                    $E = 0$ there but $V \approx 2.7$ kV — the field-null point is the
+                    <em>minimum</em> of $V$ between like charges, not a zero of $V$</strong></td>
+              </tr>
+              <tr>
+                <td>Standard</td>
+                <td>$q_1 = +q$ at $x = 0$ and $q_2 = -3q$ at $x = d = 10.0$ cm ($q = 1.0$ nC).
+                    Find <em>all</em> points on the line where $V = 0$ and the point where
+                    $\vec E = 0$, and give the field strength at each $V=0$ point.</td>
+                <td>Between ($0&lt;x&lt;d$): $q/x = 3q/(d-x) \Rightarrow x = d/4 = 2.5$ cm.
+                    Beyond $q_1$ on the far side ($x&lt;0$): with $s=|x|$,
+                    $q/s = 3q/(s+d) \Rightarrow s = d/2 = 5.0$ cm. No zero beyond $q_2$ (the
+                    equation forces $x&lt;0$ there). Field zero: the weaker charge is $q_1$, so the
+                    null is on its far side: $q/s^2 = 3q/(s+d)^2 \Rightarrow s+d=\sqrt3\,s
+                    \Rightarrow s = d/(\sqrt3-1) = 13.7$ cm. Field at the between-null of $V$:
+                    both contributions point from $+$ to $-$, so
+                    $E_1 = k q/x^2 = 8.99\times10^9 \cdot 10^{-9}/(0.025)^2 = 1.44\times10^{4}$
+                    N/C and $E_2 = 3kq/(d-x)^2 = 4.80\times10^{3}$ N/C, same direction, so
+                    $E = E_1 + E_2 = 1.9\times10^{4}$ N/C. At the outside $V=0$ point the two
+                    contributions oppose: $E = 3.6\times10^{3} - 1.2\times10^{3}
+                    = 2.4\times10^{3}$ N/C, pointing away from the pair.</td>
+                <td><strong>$V=0$ at $x = 2.5$ cm and $x = -5.0$ cm (two points, as the counting
+                    check demands); $\vec E=0$ only at $x = -13.7$ cm; $E \approx 1.9\times10^{4}$
+                    N/C at the $V=0$ point at 2.5 cm — the points never coincide</strong></td>
+              </tr>
+              <tr>
+                <td>Hard (exam style)</td>
+                <td>Two electrons are fixed 2.00 nm apart. A proton is released from rest on the
+                    perpendicular bisector, 1.00 nm from the midpoint. Find its speed when it is
+                    infinitely far from both electrons, and state whether the release point is a
+                    stable equilibrium of the proton.</td>
+                <td><em>Recognition:</em> "released from rest … infinitely far" ⇒ energy
+                    conservation, not force balance. <em>Method:</em> $K_i + U_i = K_f + U_f$ with
+                    $U = \sum_{\text{pairs}} kq_1q_2/r$. Each electron is at
+                    $r = \sqrt{1.00^2+1.00^2}\ \mathrm{nm} = 1.414$ nm from the proton, so
+                    $U_i = 2\,k(-e)(+e)/r = -2ke^2/r = -3.26\times10^{-19}$ J, and $U_f = 0$.
+                    Hence $K_f = 3.26\times10^{-19}$ J and
+                    $v = \sqrt{2K_f/m_p} = 1.98\times10^{4}$ m/s (0.0066 % of $c$ — non-relativistic,
+                    so the classical expression is valid). <em>Verification:</em> the two
+                    transverse force components cancel by symmetry at release, so the proton starts
+                    along the bisector; the energy bookkeeping is path-independent, so the final
+                    speed does not depend on the route. <em>Stability:</em> by D10's argument the
+                    on-bisector direction is stable (both electrons pull it back) but motion along
+                    the bisector towards the midpoint is unstable past the centre — the point is a
+                    saddle, not a trap.</td>
+                <td><strong>$v \approx 2.0\times10^{4}$ m/s ($K_f = 3.26\times10^{-19}$ J
+                    $= 2.04$ eV); the release point is a saddle-point equilibrium — stable across
+                    the bisector, unstable along it</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout warning">
+          <div class="co-title">Traps workshop — four discriminating cases</div>
+          <ol>
+            <li><strong>Null-point swap.</strong> For $+q$ and $-3q$ a distance $d$ apart: the
+                $V=0$ point between them sits at $d/4$ from $+q$ (unsquared balance) while the
+                $\vec E=0$ point sits at $d/(\sqrt3-1) \approx 1.37d$ beyond $+q$ (squared balance).
+                An answer set offering "$d/4$" for the field question — or "$1.37d$" for the
+                potential question — is the trap.</li>
+            <li><strong>One plate or two.</strong> A single infinite sheet $\sigma = 1.0\ \mu\mathrm{C/m^2}$
+                gives $E = \sigma/2\epsilon_0 = 5.6\times10^{4}$ N/C; the same sheet facing an
+                oppositely charged sheet gives $E = \sigma/\epsilon_0 = 1.1\times10^{5}$ N/C between
+                them. Decide from the figure how many sheets contribute at the point — see
+                derivation D8.</li>
+            <li><strong>Equilibrium vs zero potential.</strong> In the D9/D10 configuration the
+                equilibrium point has $V = -1.8$ kV and the $V=0$ point has
+                $E = 1.3\times10^{6}$ N/C. "Zero" answers must be traced to the right equation
+                before they mean anything (EM week 2 Ex. 2, statement F).</li>
+            <li><strong>Stability is not existence.</strong> A charge can rest at any $\vec E=0$
+                point, but by D10 such a point is always a saddle: stable across, unstable along.
+                An option claiming "stable equilibrium in all directions" for static charges is
+                never right in this course's model.</li>
+          </ol>
+        </div>
       </section>
       <!-- ================================================================ -->
       <section id="problems">
@@ -2498,7 +2810,7 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
       <!-- ================================================================ -->
       <section id="calculators">
         <h2>Calculators</h2>
-        <p>Five calculators, all built with <code>Phys.calculator</code>. Every one of them validates
+        <p>Six calculators, all built with <code>Phys.calculator</code>. Every one of them validates
            its own inputs <em>inside</em> <code>solve()</code> (so the checks cannot be bypassed by
            the browser form), shows the intermediate algebra, states the result with units, and
            explains the method. Constants: $k = 8.99\times10^9\,\mathrm{N\,m^2/C^2}$,
@@ -2506,11 +2818,12 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
            $e = 1.602\times10^{-19}$ C, $m_e = 9.11\times10^{-31}$ kg,
            $g = 9.81\,\mathrm{m/s^2}$, $1\,\mathrm{u} = 1.66054\times10^{-27}$ kg.</p>
 
-        <div id="calc-slot-coulomb-force"></div>
-        <div id="calc-slot-field-superposition"></div>
-        <div id="calc-slot-surface-field"></div>
-        <div id="calc-slot-pair-energy"></div>
-        <div id="calc-slot-uniform-field-motion"></div>
+        <div id="coulomb-force"></div>
+        <div id="field-superposition"></div>
+        <div id="surface-field"></div>
+        <div id="pair-energy"></div>
+        <div id="uniform-field-motion"></div>
+        <div id="calc-slot-null-points"></div>
       </section>
       <!-- ================================================================ -->
       <section id="simulations">
@@ -3905,9 +4218,140 @@ body.topic-electric-charges-fields .f-eq { overflow-x: auto; }
     }
   });
 
+  /* ================================================================== C6 */
+  const c6 = Phys.calculator({
+    id: "null-points",
+    title: "Where is E = 0, where is V = 0? (two fixed charges on a line)",
+    equation: "E=0:\\ \\frac{|q_1|}{r_1^2} = \\frac{|q_2|}{r_2^2}; \\qquad V=0:\\ \\frac{q_1}{r_1} = -\\frac{q_2}{r_2}\\ \\ (\\text{signed})",
+    description: "Finds the point(s) on the line through two fixed point charges where the electric field vanishes (a test charge can rest there) and where the potential vanishes - and shows that these are different points.",
+    fields: [
+      { key: "d",  label: "Separation of the two source charges", unit: "cm", value: 10.0, step: "0.1", min: 0.01, max: 10000 },
+      { key: "q1", label: "Charge 1 (left, sign included)",  unit: "nC", value: 1.00, step: "0.01", min: -100000, max: 100000 },
+      { key: "q2", label: "Charge 2 (right, sign included)", unit: "nC", value: -3.00, step: "0.01", min: -100000, max: 100000 }
+    ],
+    solve: (v) => {
+      /* --- validation first: solve() is called directly by the harness --- */
+      if (!ok(v.d) || !ok(v.q1) || !ok(v.q2)) return { error: "All fields must be numbers." };
+      if (v.d < 0.01 || v.d > 10000) return { error: "Separation must be between 0.01 cm and 10000 cm." };
+      if (!isFinite(v.q1) || Math.abs(v.q1) > 100000) return { error: "Charge 1 must be between -100000 nC and +100000 nC." };
+      if (!isFinite(v.q2) || Math.abs(v.q2) > 100000) return { error: "Charge 2 must be between -100000 nC and +100000 nC." };
+      if (v.q1 === 0 && v.q2 === 0) return { error: "At least one charge must be non-zero." };
+
+      const d = v.d * 1e-2;                       /* m */
+      const Q1 = v.q1 * 1e-9, Q2 = v.q2 * 1e-9;   /* C */
+      const s1 = Math.abs(Q1), s2 = Math.abs(Q2);
+      const like = (Q1 > 0 && Q2 > 0) || (Q1 < 0 && Q2 < 0);
+      const cm = (x) => fmt(x * 100) + " cm";
+      const steps = [];
+
+      if (s1 === 0 || s2 === 0) {
+        return {
+          result: "With a single source charge neither E nor V has a finite zero on the line (E falls as 1/r^2, V as 1/r from one charge).",
+          steps: [
+            "A single charge produces $E = k|q|/r^2$ and $V = kq/r$; both are monotonic in $r$ and never cross zero at a finite distance.",
+            "Two charges are needed before the two contributions can cancel on the axis."
+          ],
+          method: "<p><strong>Method.</strong> Cancellation on a line needs two contributions of opposite effect - one source charge can never provide it.</p>",
+          warning: "Add a second charge (possibly with zero magnitude shown as such) to explore null points."
+        };
+      }
+
+      const tol = 1e-9 * Math.max(s1, s2);
+      const equalMag = Math.abs(s1 - s2) < tol;
+      let Eline = null, Vzeros = [];
+
+      if (like) {
+        /* E = 0 between: |q1|/x^2 = |q2|/(d-x)^2  =>  x = d*sqrt(s1)/(sqrt(s1)+sqrt(s2)) */
+        const r = Math.sqrt(s1) / (Math.sqrt(s1) + Math.sqrt(s2));
+        Eline = { x: d * r, side: "between the charges" };
+        steps.push(
+          "Like signs: the two fields point oppositely only between the charges, so the $E=0$ point is there.",
+          "$|q_1|/x^2 = |q_2|/(d-x)^2$ with $x$ measured from $q_1$ gives " +
+          "$x = d\\,\\sqrt{|q_1|}/(\\sqrt{|q_1|}+\\sqrt{|q_2|}) = " + cm(Eline.x) + "$.",
+          "The potential between two like charges is the sum of two same-sign terms, so $V=0$ has no finite solution on the line."
+        );
+      } else {
+        /* V = 0 between: q1/x = |q2|/(d-x)  (signed) */
+        const xb = d * s1 / (s1 + s2);
+        Vzeros.push({ x: xb, where: "between the charges, " + cm(xb) + " from $q_1$" });
+        /* V = 0 outside beyond the weaker charge */
+        if (!equalMag) {
+          if (s1 > s2) {
+            const xo = d * s1 / (s1 - s2);
+            Vzeros.push({ x: xo, where: "beyond $q_2$, " + cm(xo) + " from $q_1$ (i.e. " + cm(xo - d) + " beyond $q_2$)" });
+          } else {
+            const xo = d * s1 / (s2 - s1);
+            Vzeros.push({ x: -xo, where: "beyond $q_1$ on its far side, " + cm(xo) + " left of $q_1$" });
+          }
+        }
+        if (equalMag) {
+          steps.push(
+            "Opposite signs of equal magnitude (a dipole on this line): the potential cancels between the charges at $x = d\\,|q_1|/(|q_1|+|q_2|) = " + cm(xb) + "$ from $q_1$.",
+            "The second potential zero of the unequal case is pushed to infinity when the magnitudes are equal - only one finite $V=0$ point exists here.",
+            "The field between the charges is the sum of two contributions pointing the same way, so $E$ is never zero between; outside, the far field of a dipole falls as $1/r^3$ and has no finite on-axis zero either."
+          );
+        } else {
+          const weak = s1 > s2 ? "q_2" : "q_1";
+          steps.push(
+            "Opposite signs: between the charges the two potential contributions have opposite signs, so $V=0$ where $q_1/x = |q_2|/(d-x)$: $x = " + cm(xb) + "$ from $q_1$.",
+            "A second $V=0$ point exists beyond the weaker charge (" + weak + "), because there the nearer strong charge can be out-voted by distance: it sits " +
+            (s1 > s2 ? cm(d * s1 / (s1 - s2) - d) + " beyond $q_2$" : cm(d * s1 / (s2 - s1)) + " left of $q_1$") + ".",
+            "For $E=0$ the distances enter squared, so the balance point moves: $E=0$ lies beyond the weaker charge at " +
+            (s1 > s2 ? "$x = d\\sqrt{s_1}/(\\sqrt{s_1}-\\sqrt{s_2}) = " + cm(d * Math.sqrt(s1) / (Math.sqrt(s1) - Math.sqrt(s2))) + "$ from $q_1$"
+                     : "$x = -d\\sqrt{s_1}/(\\sqrt{s_2}-\\sqrt{s_1})$, i.e. " + cm(d * Math.sqrt(s1) / (Math.sqrt(s2) - Math.sqrt(s1))) + " left of $q_1$") + "."
+          );
+          Eline = s1 > s2
+            ? { x: d * Math.sqrt(s1) / (Math.sqrt(s1) - Math.sqrt(s2)), side: "beyond $q_2$" }
+            : { x: -d * Math.sqrt(s1) / (Math.sqrt(s2) - Math.sqrt(s1)), side: "beyond $q_1$, on its far side" };
+        }
+      }
+
+      /* field magnitude at the first V=0 point (between) for the unlike case */
+      let EatV = null;
+      if (Vzeros.length) {
+        const x0 = Vzeros[0].x;
+        const xa = Math.abs(x0), xb2 = Math.abs(d - x0);
+        const E1 = K_COUL * s1 / (xa * xa), E2 = K_COUL * s2 / (xb2 * xb2);
+        EatV = E1 + E2;   /* between unlike charges both contributions point the same way */
+        steps.push(
+          "Field at that $V=0$ point: $E_1 = k|q_1|/r_1^2 = " + fmt(E1) + "\\,\\mathrm{N/C}$ and " +
+          "$E_2 = k|q_2|/r_2^2 = " + fmt(E2) + "\\,\\mathrm{N/C}$ - same direction between unlike charges, so " +
+          "$E = " + num(EatV, "N/C") + "$: a zero of $V$ is not a zero of $E$."
+        );
+      }
+      if (Eline) {
+        const r1 = Math.abs(Eline.x), r2 = Math.abs(d - Eline.x);
+        const c1v = K_COUL * s1 / (r1 * r1), c2v = K_COUL * s2 / (r2 * r2);
+        steps.push(
+          "Verification of the $E=0$ point: the two magnitudes there are $k|q_1|/r_1^2 = " + fmt(c1v) + "$ and $k|q_2|/r_2^2 = " + fmt(c2v) +
+          "$ N/C - equal (opposite directions), as required."
+        );
+      }
+      steps.push("Limitation: this analysis is on the axis only. Off the axis the transverse components do not cancel pairwise and the nulls move (they are saddle-point equilibria - see derivation D10).");
+
+      const parts = [];
+      if (Eline) parts.push("E = 0 at " + cm(Math.abs(Eline.x)) + " " + (Eline.x >= 0 ? "from $q_1$, on the " + Eline.side : "left of $q_1$"));
+      else parts.push("no finite on-axis E = 0 point");
+      if (Vzeros.length) {
+        parts.push("V = 0 at " + Vzeros.map((z) => z.where).join(" and "));
+        parts.push("E there = " + num(EatV, "N/C"));
+      } else {
+        parts.push("V = 0 nowhere on the line (same-sign charges)");
+      }
+      return {
+        result: parts.join("  |  "),
+        steps: steps,
+        method:
+          "<p><strong>Method.</strong> $E=0$ equates inverse-<em>squares</em> (a vector balance); $V=0$ equates inverse-<em>first-power</em> signed scalars. Same charges, different equations, different points.</p>" +
+          "<p><strong>Assumptions.</strong> Point charges at rest in vacuum; all answers on the line through the two charges; $V=0$ uses the convention $V \\to 0$ at infinity.</p>" +
+          "<p><strong>Verification.</strong> The last steps substitute each null back into its own equation: at the $E=0$ point the two field magnitudes match; at the $V=0$ point the two signed potentials cancel while the field is nonzero.</p>"
+      };
+    }
+  });
+
   /* mount the calculators */
   [[c1, "coulomb-force"], [c2, "field-superposition"], [c3, "surface-field"],
-   [c4, "pair-energy"], [c5, "uniform-field-motion"]].forEach(function (pair) {
+   [c4, "pair-energy"], [c5, "uniform-field-motion"], [c6, "null-points"]].forEach(function (pair) {
     const slot = document.getElementById("calc-slot-" + pair[1]);
     if (slot) slot.appendChild(pair[0].node);
   });

@@ -437,6 +437,52 @@ figcaption { font-size: .82rem; color: var(--text-faint); margin-top: .4rem; }
 .pill-row { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
 .spacer { flex: 1 1 auto; }
 
+/* ---------- site-wide search button + results ---------- */
+.btn.search-btn { font-size: .86rem; padding: .36rem .75rem; }
+.search-form { position: relative; margin: 0 0 1rem; }
+.search-count { font-size: .85rem; color: var(--text-soft); margin: 0 0 .6rem; }
+.search-count b { color: var(--text); }
+.search-error { background: var(--high-soft); color: var(--high);
+  border: 1px solid color-mix(in srgb, var(--high) 30%, transparent);
+  border-radius: var(--radius-s); padding: .7rem .9rem; }
+.search-empty { color: var(--text-soft); font-size: .95rem; padding: 1.5rem 0; text-align: center; }
+.search-result {
+  display: block; padding: .75rem .95rem; margin: 0 0 .6rem; border: 1px solid var(--border);
+  border-radius: var(--radius-s); background: var(--panel); color: var(--text);
+  text-decoration: none; transition: border-color .12s ease, box-shadow .12s ease;
+}
+.search-result:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+.search-result:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search-result.focused { background: var(--accent-soft); border-color: var(--accent); }
+.search-type {
+  font-size: .68rem; font-weight: 720; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--accent-text); background: var(--accent-soft); border-radius: 4px;
+  padding: .08rem .45rem; margin-right: .45rem; vertical-align: middle;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.search-level {
+  font-size: .68rem; font-weight: 700; border-radius: 4px; padding: .08rem .45rem;
+  vertical-align: middle; border: 1px solid transparent;
+}
+.search-level.hard   { color: var(--high);   background: var(--high-soft);   border-color: color-mix(in srgb, var(--high) 30%, transparent); }
+.search-level.medium { color: var(--medium); background: var(--medium-soft); border-color: color-mix(in srgb, var(--medium) 30%, transparent); }
+.search-level.low    { color: var(--low);    background: var(--low-soft);    border-color: color-mix(in srgb, var(--low) 30%, transparent); }
+.search-sub { font-size: .86rem; color: var(--text-soft); margin: .15rem 0 .25rem; }
+.search-topic { font-size: .76rem; color: var(--text-faint); margin-bottom: .35rem; }
+.search-snip {
+  font-size: .86rem; color: var(--text-soft); border-top: 1px solid var(--border);
+  padding-top: .4rem; margin-top: .4rem; line-height: 1.5;
+}
+.search-snip mark, .search-result h3 mark {
+  background: #ffe066; color: var(--text); padding: 0 .12rem; border-radius: 2px;
+}
+.search-show-more { margin: 1rem 0 0; }
+.search-show-more .btn { font-size: .86rem; }
+.search-key {
+  font-family: var(--mono); font-size: .78rem; background: var(--bg-sunk);
+  border: 1px solid var(--border); border-radius: 4px; padding: 0 .25rem;
+}
+
 /* ---------- KaTeX tweaks ---------- */
 .katex { font-size: 1.03em; }
 .katex-display { margin: .8rem 0; overflow-x: auto; overflow-y: hidden; padding: .15rem 0; }

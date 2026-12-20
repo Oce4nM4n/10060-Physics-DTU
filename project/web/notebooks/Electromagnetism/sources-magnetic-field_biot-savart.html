@@ -7821,6 +7821,47 @@ Figure 10.9 (the 95 % rule) and Figure 10.8 (the single element).</li>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-biot-savart-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-biot-savart">Concept explainer — the Biot–Savart law</h2>
+<h3 id="explainer-biot-savart-what">What this concept is</h3>
+<p>The Biot–Savart law gives the magnetic field produced by a current element: $d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$, where $I\,d\vec l$ is the current element, $\hat r$ points from the element to the field point and $r$ is the distance. Integrating over the whole wire gives the total field, with contributions added by vector superposition. The field circles around the current element (cross-product direction), falls as $1/r^2$, and is proportional to current. Useful results built from it: infinite straight wire $B=\mu_0 I/(2\pi r)$ and the centre of a circular loop $B=\mu_0 I/(2R)$.</p>
+<h3 id="explainer-biot-savart-why">Why it matters</h3>
+<p>It is the fundamental tool for calculating magnetic fields of arbitrary current shapes — electromagnet coils, motor windings, MRI magnets — whenever symmetry is not enough for Ampère's law. It tells you both the strength and the direction of the field at any point.</p>
+<h3 id="explainer-biot-savart-basics">Basics — a worked numeric example</h3>
+<p>A circular loop of radius $R=0.10$ m carries current $I=5.0$ A. Find the magnetic field at its centre.</p>
+<p>Every element $I\,d\vec l$ is perpendicular to $\hat r$ at the centre ($\sin90^\circ=1$) and all elements are the same distance $R$, so the integral gives $B=\mu_0 I/(2R)=(4\pi\times10^{-7})(5.0)/(2\times0.10)=(2\pi\times10^{-6})/0.20=\pi\times10^{-5}=3.14\times10^{-5}$ T $\approx31\,\mu$T.</p>
+<p>Direction: curl the right fingers in the current's circulation direction; the thumb points along the loop axis (out of the page for counterclockwise current viewed from the front).</p>
+<h3 id="explainer-biot-savart-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Cross-product direction.</strong> $d\vec B$ is perpendicular to both the current element and the displacement to the field point; use the right-hand rule for each element.</li>
+<li><strong>Off-axis points are hard.</strong> The Biot–Savart integral is simple at symmetric points (centre of loop, axis) but difficult off-axis; numerical integration is often needed.</li>
+<li><strong>Superposition.</strong> Split a wire into segments and add their vector fields; fields can reinforce or cancel.</li>
+<li><strong>Steady current only.</strong> The law assumes a continuous steady current; changing currents (induction) need the full Maxwell equations.</li>
+<li><strong>$1/r^2$ with vector geometry.</strong> The magnitude falls as $1/r^2$ but direction and the $\sin\theta$ factor vary with position.</li>
+</ul>
+<h3 id="explainer-biot-savart-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$</td><td>Field from a current element (Biot–Savart) <strong>[FUNDAMENTAL LAW]</strong></td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
+<tr><td>$B=\mu_0 I/(2\pi r)$</td><td>Field of a long straight wire <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
+<tr><td>$B=\mu_0 I/(2R)$</td><td>Field at centre of a circular loop <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
+<tr><td>$\mu_0=4\pi\times10^{-7}$</td><td>Permeability of free space <strong>[DEFINITION]</strong></td><td>T·m/A</td><td>M L T⁻² I⁻²</td></tr>
+<tr><td>$I$</td><td>Current</td><td>ampere (A)</td><td>T I</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-biot-savart-recap">Quick recap</h3>
+<p>The Biot–Savart law sums the field from every current element: $d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$, with direction by cross product and strength $\propto I/r^2$. At symmetric points it reduces to $B=\mu_0 I/(2\pi r)$ (straight wire) or $B=\mu_0 I/(2R)$ (loop centre). Off-axis fields need integration or superposition; the law assumes steady current.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01564cba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

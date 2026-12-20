@@ -7784,7 +7784,32 @@ a.anchor-link {
 </style>
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
-<main><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb933221">
+<main>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-mynotebook">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt"></div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="four-small-computations-with-uncertainties">Four small computations with uncertainties</h2>
+<p>This notebook is scratch working, not a lesson: four code cells with no explanatory text of their own. It (1) computes the fall time of an object thrown upward from a height with uncertain inputs, (2) checks whether a value lies within two standard deviations of a small measured set, (3) fits a power law by linear regression on logarithmic axes, and (4) extracts <i>g</i> from a pendulum <i>T</i><sup>2</sup>-versus-<i>l</i> regression. Where the code needs a number for <i>g</i> it uses \(9.82\ \mathrm{m/s^2}\); the course standard is \(g = 9.81\ \mathrm{m/s^2}\). This note changes no code or stored output.</p>
+<h3>Key relations</h3>
+<ul>
+<li>Constant-acceleration fall: \(y(t) = H_0 + v_0 t - \tfrac12 g t^2\), solved at \(y = 0\) for the positive root, \(t = \bigl(v_0 + \sqrt{v_0^2 + 2gH_0}\bigr)/g\). <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS &mdash; constant acceleration, no air resistance; the quadratic formula is a MATHEMATICAL IDENTITY and the positive root is the physical one (\(t &gt; 0\)).</em></li>
+<li>Standard score: \(z = (x - \bar x)/s\); &ldquo;within two standard deviations&rdquo; means \(|z| &lt; 2\). <em>Validity: DEFINITION of \(\bar x\), \(s\) and \(z\); the two-standard-deviation rule is a convention, not a law.</em></li>
+<li>Power law by log-log regression: \(y = a x^b \iff \ln y = \ln a + b\ln x\), so the slope of \(\ln y\) versus \(\ln x\) is the exponent \(b\). <em>Validity: MATHEMATICAL IDENTITY for positive \(x, y\); treating the logged data as linear with additive error is an APPROXIMATION.</em></li>
+<li>Pendulum gravity: \(g = 4\pi^2/k\) from the slope \(k\) of \(T^2\) against \(l\), with \(T = 2\pi\sqrt{l/g}\) underneath. <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS &mdash; small-angle pendulum; first-order propagation \(u_g = g(u_k/k)\) is an APPROXIMATION.</em></li>
+</ul>
+<h3>Worked examples (paraphrased from the notebook's own numbers)</h3>
+<ul>
+<li>Fall: \(H_0 = 1.60 \pm 0.05\) m, \(v_0 = 4.20 \pm 0.05\) m/s, \(g = 9.82 \pm 0.01\ \mathrm{m/s^2}\) give \(t \approx 1.141 \pm 0.011\) s (the notebook prints 1.141+/-0.011).</li>
+<li>Consistency check: for \([20.1, 20.2, 20.5, 19.8]\) the value 20.6 is about 1.8 standard deviations from the mean &mdash; within two standard deviations.</li>
+<li>Log-log slope: the logged pairs regress to a slope of about \(-0.5006 \pm 0.0002\), consistent with an inverse-square-root dependence.</li>
+<li>Pendulum: lengths 0.25, 0.50, 0.75, 1.00 m and periods 1.04, 1.43, 1.74, 2.01 s give slope \(k = 3.943 \pm 0.031\ \mathrm{s^2/m}\), hence \(g = 4\pi^2/k \approx 10.01 \pm 0.08\ \mathrm{m/s^2}\), versus the course standard \(9.81\ \mathrm{m/s^2}\).</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb933221">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

@@ -7854,6 +7854,153 @@ second (s), radian (rad) unless a cell prints degrees.</p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=learning-objectives-energy-conservation-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2>
+<p>By the end of this notebook you should be able to:</p>
+<ul>
+<li>state when mechanical energy is conserved and when it is not, and identify the conservative and non-conservative forces in a problem;</li>
+<li>apply $E = K + U = \text{constant}$ to find speeds, heights and spring compressions from energy bookkeeping;</li>
+<li>compute elastic potential energy $U_s=\tfrac12kx^2$ from Hooke's law and use $F=-dU/dx$;</li>
+<li>account for non-conservative work with $\Delta E = W_{\rm nc}$, including thermal energy from friction;</li>
+<li>solve energy-ledger problems such as the bungee jumper, loss of contact on a circular track, and the ski jumper's thermal budget.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=physical-concepts-energy-conservation-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
+<ul>
+<li><strong>Energy is conserved.</strong> The total energy of an isolated system never changes; it only transforms between forms (kinetic, potential, thermal, …).</li>
+<li><strong>Mechanical energy.</strong> When only conservative forces (gravity, ideal springs) act, $E=K+U$ is constant along the motion.</li>
+<li><strong>Potential energy.</strong> Gravitational $U_g=mgh$ (near surface) and elastic $U_s=\tfrac12kx^2$ are energies of position; only differences $\Delta U$ matter since the zero is arbitrary.</li>
+<li><strong>Work–energy.</strong> The work done by a conservative force depends only on endpoints, $W=-\Delta U$; non-conservative work (friction, applied force) changes mechanical energy: $\Delta E=W_{\rm nc}$.</li>
+<li><strong>Define the system.</strong> Gravitational potential energy belongs to the mass–Earth system, not the mass alone.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=key-equations-energy-conservation-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Work–kinetic energy</td>
+<td>$W=\Delta K$</td>
+<td>work–energy theorem, any net force</td>
+<td>FUNDAMENTAL LAW</td>
+</tr>
+<tr>
+<td>Conservation of mechanical energy</td>
+<td>$E=K+U=\text{constant}$</td>
+<td>only conservative forces act</td>
+<td>FUNDAMENTAL LAW</td>
+</tr>
+<tr>
+<td>Gravitational potential energy</td>
+<td>$U_g=mgh$</td>
+<td>near Earth's surface, constant $g=9.81$ m/s²</td>
+<td>APPROXIMATION</td>
+</tr>
+<tr>
+<td>Elastic potential energy</td>
+<td>$U_s=\tfrac12kx^2$</td>
+<td>ideal spring, Hooke's law $F=-kx$</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
+</tr>
+<tr>
+<td>Force from potential</td>
+<td>$F=-dU/dx$</td>
+<td>conservative force in 1-D</td>
+<td>DEFINITION</td>
+</tr>
+<tr>
+<td>Non-conservative work</td>
+<td>$\Delta E=W_{\rm nc}$</td>
+<td>mechanical-energy change equals non-conservative work</td>
+<td>FUNDAMENTAL LAW</td>
+</tr>
+<tr>
+<td>Kinetic energy</td>
+<td>$K=\tfrac12mv^2$</td>
+<td>classical speeds, $v\ll c$</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-energy-conservation-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-energy-conservation">Concept explainer — energy conservation</h2>
+<h3 id="explainer-energy-conservation-what">What this concept is</h3>
+<p>Energy conservation states that the total energy of an isolated system never changes — energy can be transformed from one form to another (kinetic, potential, thermal, electrical, chemical) or transferred between objects, but it is never created or destroyed. For a mass moving under gravity alone, mechanical energy $E = K + U$ stays constant: as the body falls, gravitational potential energy $U=mgh$ converts into kinetic energy $K=\tfrac12mv^2$, and as it rises the reverse happens. The sum $K+U$ is the same at every point, provided only conservative forces (gravity, ideal springs) act.</p>
+<h3 id="explainer-energy-conservation-why">Why it matters</h3>
+<p>Conservation of energy lets you predict motion without ever calculating forces or accelerations — a roller-coaster's speed at the bottom of a hill, a pendulum's height on the far side, or a satellite's orbit all follow from energy bookkeeping. It underlies engines, batteries, food metabolism and climate models: every process is an energy transformation with a fixed total budget.</p>
+<h3 id="explainer-energy-conservation-basics">Basics — a worked numeric example</h3>
+<p>A 2 kg mass is released from rest at a height $h=5.0$ m above the ground. Find its speed just before impact, ignoring air resistance.</p>
+<p>Initial state: $K_i=0$ (released from rest), $U_i=mgh=(2)(9.8)(5.0)=98$ J. Total $E_i=98$ J.</p>
+<p>Just before impact: $U_f=0$ (taking ground as $h=0$), so by conservation $K_f=E_i=98$ J.</p>
+<p>Solve $\tfrac12mv^2=98$ J: $v=\sqrt{2\times98/2}=\sqrt{98}=9.9$ m/s downward.</p>
+<p>Check at an intermediate height $h=2.5$ m: $U=(2)(9.8)(2.5)=49$ J, so $K=98-49=49$ J and $v=\sqrt{2\times49/2}=7.0$ m/s — consistent with energy split evenly between potential and kinetic at the halfway point.</p>
+<h3 id="explainer-energy-conservation-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Conservative forces only.</strong> $E=K+U$ is constant only when non-conservative forces (friction, air resistance, applied pushes) do no work. Friction turns mechanical energy into thermal energy, which is not recoverable as bulk motion.</li>
+<li><strong>Potential energy has an arbitrary zero.</strong> Only differences $\Delta U$ matter; choosing the ground, the tabletop or infinity as $U=0$ shifts all values but leaves $\Delta U$ and all predictions unchanged.</li>
+<li><strong>Define the system.</strong> Gravitational potential energy belongs to the mass–Earth system, not the mass alone. If you omit Earth, energy appears not to be conserved for the falling mass.</li>
+<li><strong>Energy conservation $\neq$ "saving energy."</strong> In physics it means total energy is constant; "energy conservation" in everyday usage means reducing consumption, a different idea.</li>
+<li><strong>Work by non-conservative forces.</strong> When friction or a person acts, $\Delta E = W_{\rm nc}$ (change in mechanical energy equals non-conservative work), not $\Delta E=0$.</li>
+</ul>
+<h3 id="explainer-energy-conservation-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$E=K+U$</td><td>Total mechanical energy</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$K=\tfrac12mv^2$</td><td>Kinetic energy</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$U=mgh$</td><td>Gravitational potential energy near Earth's surface</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$U=\tfrac12kx^2$</td><td>Elastic potential energy of an ideal spring</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$W_{\rm nc}$</td><td>Work done by non-conservative forces</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$\Delta E=W_{\rm nc}$</td><td>Change in mechanical energy equals non-conservative work</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$g$</td><td>Gravitational field strength</td><td>m/s²</td><td>L T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-energy-conservation-recap">Quick recap</h3>
+<p>For an isolated system acted on only by conservative forces, total mechanical energy $E=K+U$ is constant — potential energy converts to kinetic energy and back as a body moves, with no net loss. Non-conservative forces such as friction convert mechanical energy into thermal energy, so then $\Delta E=W_{\rm nc}$ rather than zero. Potential energy's zero point is arbitrary; only changes matter. Always state the system (include Earth for gravity) and check whether friction or applied forces are present before assuming $K+U$ is fixed.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3072fe3d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

@@ -364,6 +364,12 @@ body.topic-harmonic-motion .f-eq { overflow-x: auto; }
             <dt>\(k\)</dt><dd>spring constant (force per unit extension) [N m\(^{-1}\)] — dimension \(MT^{-2}\)</dd>
             <dt>\(x\)</dt><dd>displacement from the spring's natural / equilibrium position [m] — dimension \(L\)</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Label:</strong> <span class="badge badge-info">FUNDAMENTAL LAW</span> — Hooke's law for an ideal spring, valid in the linear elastic regime.</p>
+            <p><strong>Interpretation:</strong> the spring force is proportional to the displacement and always points back toward equilibrium; the negative sign makes it a restoring force, which is exactly why the mass oscillates instead of running away.</p>
+            <p><strong>Assumptions:</strong> linear elastic regime only; the spring is massless (or its mass is negligible compared with the oscillating mass); \(k\) is constant; no other forces act along the direction of motion.</p>
+            <p><strong>When to use:</strong> any problem involving a spring force proportional to extension or compression; this is the defining equation of simple harmonic motion.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -1069,6 +1075,66 @@ body.topic-harmonic-motion .f-eq { overflow-x: auto; }
               <em>ω<sub>dimless</sub> = √6/R₀<sup>4</sup> = 1.54308</em>,
               <em>T<sub>dimless</sub> = 4.0718</em>.</li>
         </ul>
+
+        <h3>2.9 · Derivation — the finite-amplitude pendulum period from the energy integral</h3>
+        <p>Sections 2.4 and 5.6, and December-2024 Q4, all <em>use</em> the finite-amplitude
+           correction factor. Here is where it comes from: one energy integral, one substitution,
+           one series. It is also the cleanest illustration of 2.8's message — the moment the
+           restoring torque is \(\sin\theta\) rather than \(\theta\), the period becomes
+           amplitude-dependent.</p>
+        <div class="callout derivation">
+          <div class="co-title">Derivation — \(T = T_0\,[1 + \tfrac14\sin^2\tfrac{\theta_0}{2} + \tfrac{9}{64}\sin^4\tfrac{\theta_0}{2} + \cdots]\)</div>
+          <p><strong>Start from energy.</strong> A simple pendulum of length \(L\) released from
+             rest at \(\theta_0\) has, at a general angle \(\theta\),</p>
+          <p>\[ \tfrac12 m L^2\dot\theta^2 = mgL(\cos\theta - \cos\theta_0). \]</p>
+          <p><strong>Solve for the time.</strong> Taking the root and separating
+             variables (\(\dot\theta = d\theta/dt\)), and using the symmetry that the full period
+             is four quarter-swings:</p>
+          <p>\[ T = 4\sqrt{\frac{L}{2g}}\int_0^{\theta_0}\frac{d\theta}{\sqrt{\cos\theta-\cos\theta_0}}. \]</p>
+          <p><strong>The substitution.</strong> Write \(\sin\frac{\theta}{2} = k\sin\psi\) with
+             \(k = \sin\frac{\theta_0}{2}\). Since \(\cos\theta = 1-2\sin^2\frac{\theta}{2}\), the
+             denominator collapses:
+             \(\cos\theta-\cos\theta_0 = 2k^2\cos^2\psi\), and
+             \(d\theta = 2k\cos\psi\,d\psi/\sqrt{1-k^2\sin^2\psi}\). The integral becomes</p>
+          <p>\[ T = 4\sqrt{\frac{L}{g}}\int_0^{\pi/2}\frac{d\psi}{\sqrt{1-k^2\sin^2\psi}}
+             = 4\sqrt{\frac{L}{g}}\,K(k)
+             \qquad\text{(DERIVED FORMULA — } K\text{ the complete elliptic integral).} \]</p>
+          <p><strong>The series.</strong> \(K(k) = \tfrac{\pi}{2}\big[1 + \tfrac14 k^2 +
+             \tfrac{9}{64}k^4 + \tfrac{25}{256}k^6 + \cdots\big]\), so with
+             \(T_0 = 2\pi\sqrt{L/g}\):</p>
+          <p>\[ T = T_0\left[1 + \frac{1}{4}\sin^2\frac{\theta_0}{2}
+             + \frac{9}{64}\sin^4\frac{\theta_0}{2} + \cdots\right]
+             \quad\xrightarrow{\;\theta_0\ \text{small}\;}\quad
+             T_0\left(1 + \frac{\theta_0^2}{16}\right), \]</p>
+          <p>using \(k \approx \theta_0/2\), so \(k^2/4 \approx \theta_0^2/16\) — the leading
+             correction quoted in 5.6.</p>
+          <p><strong>Check against the exam item.</strong> \(\theta_0 = 45^\circ\):
+             \(k = \sin 22.5^\circ = 0.382683\), \(k^2 = 0.146447\), \(k^4 = 0.021447\);
+             \(C = 1 + 0.036612 + 0.003016 + 0.000307 = 1.039935\). With the ruler's
+             \(T_0 = 1.6371\) s: \(T = 1.7025\) s — exactly the 1.70 s of the
+             EX-2024D-Q4 worked example above, here <em>derived</em> rather than applied.</p>
+          <p><strong>Limits.</strong> \(\theta_0 \to 0\): \(k \to 0\), \(K \to \pi/2\),
+             \(T \to T_0\) ✔. As \(\theta_0 \to \pi\) the series diverges — and so does the
+             physics: at \(\theta_0 = \pi\) the energy \(2mgL\) is exactly the separatrix, beyond
+             which the pendulum rotates instead of oscillating. The divergence is the warning sign
+             that the "oscillation" concept itself is ending.</p>
+        </div>
+        <div class="callout assumption">
+          <div class="co-title">Assumptions and validity</div>
+          <ul>
+            <li>Oscillating regime only: \(\theta_0 &lt; \pi\) (below the separatrix); point
+                mass, massless rod/string, no drag, pivot frictionless.</li>
+            <li>The correction is positive — the pendulum is a <em>softening</em> oscillator: the
+                restoring torque \(mgL\sin\theta\) is weaker than its linearisation
+                \(mgL\,\theta\), so large swings take longer (2.8's nonlinear-spring notebook
+                shows the same physics from the other side).</li>
+            <li>Two distinct error scales: \(\sin\theta \approx \theta\) is wrong by
+                \(\approx\theta^2/6\) (\(\approx 1.1\%\) at 15°), while the <em>period</em> is
+                wrong by \(\approx\theta_0^2/16\) (\(\approx 0.43\%\) at 15°) — the period stays
+                within 1 % up to \(\theta_0 \approx 22.9^\circ\). The course booklet's 15° rule is
+                about \(\sin\theta\approx\theta\), not about the period.</li>
+          </ul>
+        </div>
       </section>
 
       <!-- ================================================================ -->
@@ -2901,7 +2967,7 @@ body.topic-harmonic-motion .f-eq { overflow-x: auto; }
         <ul class="ex-list">
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="CH8-P5">CH8-P5</span>
+              <span class="ex-id" id="harmonic-motion-CH8-P5">harmonic-motion-CH8-P5</span>
               <span class="ex-title">Maximum compression of a vertical spring</span>
               <span class="badge badge-medium">basic</span>
             </div>
@@ -2977,7 +3043,7 @@ body.topic-harmonic-motion .f-eq { overflow-x: auto; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="CH8-P8">CH8-P8</span>
+              <span class="ex-id" id="harmonic-motion-CH8-P8">harmonic-motion-CH8-P8</span>
               <span class="ex-title">Pendulum striking a nail — minimum depth</span>
               <span class="badge badge-hard">hard</span>
             </div>

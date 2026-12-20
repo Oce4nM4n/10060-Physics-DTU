@@ -789,6 +789,100 @@ body.topic-electric-potential-currents .legend-swatch {
              somewhere on that chain.</p>
         </div>
 
+        <!-- ============================================================ C7 -->
+        <h3>C7 (deeper) · Two deeper analyses: the energy of a whole configuration, and what
+            "$kQ/r$ for a sphere" really assumes</h3>
+
+        <div class="callout derivation">
+          <div class="co-title">Derivation D11 — the energy of a charge configuration, assembled charge by charge</div>
+          <p><strong>Start from:</strong> the pair energy $U = kq_1q_2/r$ (EM week 1 Ex. 4) and the
+             quasistatic assembly procedure: bring the charges in from infinity one at a time,
+             holding the already-placed ones fixed.</p>
+          <ol>
+            <li>Charge 1 arrives: nothing there to fight — $W_1 = 0$.</li>
+            <li>Charge 2 arrives in the potential of charge 1: $W_2 = k\,q_1q_2/r_{12}$.</li>
+            <li>Charge 3 arrives in the potential of charges 1 and 2:
+                $W_3 = k\,q_3\left(\dfrac{q_1}{r_{13}} + \dfrac{q_2}{r_{23}}\right)$.</li>
+            <li>Total stored energy: every unordered pair appears exactly once,
+                $$U = \sum_{\text{pairs}} \frac{k\,q_iq_j}{r_{ij}} = k\left(\frac{q_1q_2}{r_{12}} + \frac{q_1q_3}{r_{13}} + \frac{q_2q_3}{r_{23}}\right).$$</li>
+            <li><strong>The double-counting identity.</strong> Compute $\sum_i q_iV_i$, where $V_i$
+                is the potential at $q_i$ of <em>all the others</em>: pair $(i,j)$ then contributes
+                twice ($q_iV_j$ and $q_jV_i$), so
+                $$U = \tfrac{1}{2}\sum_i q_iV_i$$
+                — the $\tfrac12$ removes the double count. This is the form used when the
+                positions are known but the pairs are tedious to list.</li>
+            <li><strong>Three-charge check (the geometry of EM week 2 Ex. 5).</strong> Charges
+                $+q, +q, -q$ on an equilateral triangle of side $a$:
+                $U = \frac{k}{a}\left(q\cdot q + q\cdot(-q) + q\cdot(-q)\right) = -\frac{kq^2}{a} &lt; 0$.
+                The official solution says the total energy is <em>not</em> positive — the two
+                attractive pairs outweigh the one repulsive pair.</li>
+          </ol>
+          <p>$$\boxed{\ U = \sum_{\text{pairs}} \frac{k\,q_iq_j}{r_{ij}} = \tfrac{1}{2}\sum_i q_iV_i\ }$$</p>
+          <p><strong>Interpretation.</strong> $U &lt; 0$ means the configuration <em>released</em>
+             energy while being assembled; dismantling it to infinity costs $+|U|$ of external
+             work. "$U &lt; 0$ is bound" needs one more ingredient — the kinetic energy the parts
+             would have to shed, which is exactly what the hard worked example in
+             <a href="#problems">Category G</a> computes.</p>
+          <p><strong>Validity.</strong> Point charges (each charge's infinite self-energy is
+             excluded by construction); electrostatics; quasistatic assembly (no kinetic energy
+             at start or finish); $U = 0$ when all separations are infinite. This is the same
+             pairwise bookkeeping that EM week 1 Ex. 8 uses for three touching $\alpha$-particles,
+             where the spherical-charge radii set the pair distances $2r_\alpha$.</p>
+        </div>
+
+        <div class="callout derivation">
+          <div class="co-title">Derivation D12 — what "treat a spherically symmetric charge as a point" really assumes</div>
+          <p><strong>Start from:</strong> the course's standing instruction (EM week 1 Ex. 2 and
+             Ex. 4) that a <em>spherically symmetric</em> charge distribution acts "as if all the
+             charge were at the centre". That sentence has a precise domain, and the domain is
+             what this derivation pins down.</p>
+          <ol>
+            <li><strong>Outside ($r \ge R$).</strong> Adding the contributions of
+                concentric shells gives exactly $V(r) = kQ/r$ and $E = kQ/r^2$ — the shell-by-shell
+                superposition is what makes the "as if at the centre" statement exact, not an
+                approximation. Every course exercise that uses $kq/r$ for a "spherically symmetric
+                distribution" lives in this regime.</li>
+            <li><strong>Inside a uniform solid sphere ($r &lt; R$).</strong> Split the charge into
+                an inner sphere (charge $Q_{\text{in}}(r) = Q\,r^3/R^3$) plus outer shells. The
+                inner part contributes as a point: $kQ_{\text{in}}(r)/r = kQr^2/R^3$. A shell of
+                radius $r' &gt; r$ contributes <em>zero field</em> but the constant potential
+                $k\,\mathrm{d}Q/r'$; integrating the shells,
+                $\int_r^R k\rho\,4\pi r'^2\,\mathrm{d}r'/r' = 2\pi k\rho(R^2 - r^2)$.</li>
+            <li>Add and use $\rho = 3Q/(4\pi R^3)$:
+                $$V(r) = k\frac{Qr^2}{R^3} + 2\pi k\rho(R^2-r^2) = kQ\,\frac{3R^2 - r^2}{2R^3}.$$</li>
+            <li><strong>Checks.</strong> At $r = R$: $V = kQ/R$ — continuous with the outside
+                solution. At the centre: $V(0) = \dfrac{3kQ}{2R}$ — <em>finite</em>, and 1.5 times
+                the surface value, whereas the blind shortcut $kQ/r$ would give an unphysical
+                infinity. Everywhere inside, $E = -\mathrm{d}V/\mathrm{d}r = -kQr/R^3$ in magnitude
+                and points outward for $Q&gt;0$: the potential rises from centre to surface even
+                though the field is largest at the surface and zero at the centre.</li>
+          </ol>
+          <p>$$\boxed{\ V_{\text{inside}}(r) = kQ\,\frac{3R^2-r^2}{2R^3}\quad(r\le R),\qquad
+              V(0) = \frac{3kQ}{2R},\qquad V(r) = \frac{kQ}{r}\quad(r\ge R)\ }$$</p>
+          <p><strong>Interpretation and validity.</strong> The "$kQ/r$" shortcut is an
+             <strong>outside-only statement</strong>; inside, the potential stays finite because a
+             shell's potential is constant (its field vanishes — the shell-theorem half that the
+             course exercises rely on silently). The profile above is exact for a <em>uniform</em>
+             sphere; a non-uniform density changes the inside curve (but never makes $V$ diverge at
+             the centre while $\rho$ stays bounded). The lesson generalises: where the field is
+             zero the potential is constant, not zero — the same statement as the ring-centre
+             result in derivation D3.</p>
+        </div>
+
+        <div class="callout note">
+          <div class="co-title">Connections to other topics</div>
+          <p>The field-side derivations these build on (point charge, ring, disk, infinite plane)
+             are collected in
+             <a href="../electric-charges-fields/index.html">Electric Charges and Fields</a>; the
+             same shell bookkeeping with an attractive $1/r$ potential is done for gravity in
+             <a href="../gravitation/index.html">Gravitation</a>; and the moment the flux of
+             $\mathbf{B}$ — not $\mathbf{E}$ — starts changing, the scalar potential stops
+             existing and
+             <a href="../electromagnetic-induction/index.html">Electromagnetic Induction</a> takes
+             over. The power that a lamp or a motor actually delivers is the bridge to
+             <a href="../generators-motors/index.html">Generators and Electric Motors</a>.</p>
+        </div>
+
         <h3>Common misconceptions and traps</h3>
         <p>These are the fourteen statements that are most often believed, and that the papers
            most often exploit. The <em>why it is wrong</em> column is the part to memorise:
@@ -901,6 +995,47 @@ body.topic-electric-potential-currents .legend-swatch {
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="callout exam">
+          <div class="co-title">Traps workshop — four discriminating cases</div>
+          <ol>
+            <li><strong>Fixed voltage vs fixed current.</strong> A 30 Ω heater alone on a 230 V
+                supply dissipates $P = V^2/R = 1763\,\mathrm{W}$. Wire a second identical 30 Ω in
+                series and the current falls to $I = 230/60 = 3.83\,\mathrm{A}$; the
+                <em>original</em> heater now receives only $P = I^2R = 441\,\mathrm{W}$ — exactly
+                one quarter — while the pair together dissipates 882 W. Both "doubling $R$ halves
+                the power" and "doubling $R$ quarters the power" are defensible; they answer
+                different questions. Decide what the source holds fixed before you answer.</li>
+            <li><strong>Energy units are part of the answer.</strong> A 2.0 kW kettle run 3.0 h per
+                day for a week consumes $E = Pt = 42\,\mathrm{kWh} =
+                1.51\times10^8\,\mathrm{J}$. The conversion $1\,\mathrm{kWh} =
+                3.6\times10^6\,\mathrm{J}$ is exact; an exam option that differs from yours by
+                a factor of 3.6 (or by 1000) is testing precisely this conversion, not the
+                physics.</li>
+            <li><strong>A maximum of $V$ is not a maximum of $\mathbf{E}$.</strong> At the centre
+                of a uniformly charged ring $V$ is at its largest while $\mathbf{E} = 0$ by
+                symmetry — the note's regneøvelse A electron sails through the centre at
+                $5.8\times10^6\,\mathrm{m/s}$ without decelerating. Conversely, at the point
+                where $V = 0$ between the +2 nC/−8 nC pair of worked example PC-G the field is
+                about $1.3\times10^6\,\mathrm{N/C}$ (see
+                <a href="../electric-charges-fields/index.html">Electric Charges and Fields</a>,
+                §2.8). Zero of $V$ ≠ zero of $\mathbf{E}$ — in both directions.</li>
+            <li><strong>Detect "cannot be determined" honestly.</strong> "A resistor dissipates
+                5.0 W — find its resistance" is genuinely indeterminate: any $R$ works with the
+                right $V$ or $I$. But "a 60 W and a 100 W bulb, both rated 230 V, are wired in
+                series — which is brighter?" <em>is</em> determinable:
+                $R_{60} = 230^2/60 = 882\,\Omega$ against $R_{100} = 529\,\Omega$; the series
+                current is common, so $P = I^2R$ is larger for the 60 W bulb, which glows brighter
+                (about 24 W vs 14 W). When the recent papers offer no "do not know" option, first
+                check whether the missing datum cancels algebraically.</li>
+          </ol>
+          <p><strong>Exam connections:</strong> December 2024 Q19 is the resistance-ratio design
+             question ($R_A/R_B = 4/5$, official key <strong>E</strong>); December 2025 Q4 gives
+             $R = \rho l/A$ with relative uncertainties 1 %, 2 % and 2 %, which combine in
+             quadrature to $\sqrt{1^2+2^2+2^2}\,\% = 3\,\%$; and EM week 2 Ex4 is the HVDC
+             loss-fraction design problem ($T_r \propto 1/\Delta V_0^2$) that the "HVDC line
+             loss" calculator below solves directly.</p>
         </div>
       </section>
 
@@ -2212,12 +2347,143 @@ body.topic-electric-potential-currents .legend-swatch {
             </tbody>
           </table>
         </div>
+
+        <h3>Category G · Energy of a whole charge configuration (assembly, dismantling, escape)</h3>
+
+        <div class="callout note">
+          <div class="co-title">Problem recognition</div>
+          <p>Two or more point charges at <em>fixed</em> positions, and the question asks for the
+             energy stored in the configuration, the work needed to assemble or dismantle it, or a
+             minimum launch speed for one charge to get away. The giveaway is an energy asked about
+             a <em>set</em> of charges rather than about one charge moving in a given field.</p>
+        </div>
+
+        <div class="callout note">
+          <div class="co-title">Method selection</div>
+          <p>(1) Pair sum: $U = \sum_{\text{pairs}} kq_iq_j/r_{ij}$ — every unordered pair exactly
+             once, signs carried by the charges (derivation D11). (2) Independent check:
+             $U = \tfrac{1}{2}\sum_i q_iV_i$, where $V_i$ is the potential at $q_i$ from all the
+             <em>other</em> charges. (3) Escape: energy conservation with $K_f = 0$ at infinity,
+             $K_{\min} = U_f - U_i$, where $U$ contains only the pairs that exist in
+             <em>both</em> states. The same bookkeeping with an attractive $1/r$ potential is the
+             binding energy of a gravitational system
+             (see <a href="../potential-energy/index.html">Potential Energy</a>).</p>
+        </div>
+
+        <h4>Solution</h4>
+        <ol>
+          <li>Draw the charges and all mutual distances; list the unordered pairs —
+              $N(N-1)/2$ of them (three charges give three terms, not six).</li>
+          <li>Compute each $kq_iq_j/r_{ij}$ <em>with its sign</em>: like pairs cost energy to
+              assemble ($+$), opposite pairs release it ($-$).</li>
+          <li>Add once per pair, then re-derive the total from $\tfrac{1}{2}\sum q_iV_i$; the two
+              routes must agree to rounding.</li>
+          <li>For an escape problem, write the energy balance before/after and set $K_f = 0$ at
+              infinity; drop every pair that no longer exists in the final state.</li>
+          <li>State the reference ($U = 0$ at infinity) — the numbers are meaningless without it.</li>
+        </ol>
+
+        <div class="callout derivation">
+          <div class="co-title">Verification</div>
+          <ul>
+            <li>The $N(N-1)/2$ pair count and the $\tfrac{1}{2}\sum q_iV_i$ equality are two
+                independent computations of the same quantity.</li>
+            <li>Signs: assembling two like charges from infinity must cost positive work; an
+                attractive pair has $U &lt; 0$ and is bound.</li>
+            <li>Scaling: doubling every separation halves $U$ (each term carries $1/r$).</li>
+            <li>An escape speed must be real and positive; if $U_f - U_i &lt; 0$ the particle
+                escapes from rest with kinetic energy to spare.</li>
+          </ul>
+        </div>
+
+        <div class="callout exam">
+          <div class="co-title">Exam advice</div>
+          <p>"Dismantle" means supply $+|U|$; "minimum launch speed" means exactly
+             $K_{\min} = U_f - U_i$. The double-counting trap ($N^2$ terms instead of
+             $N(N-1)/2$, or dropping the ½ in $\tfrac{1}{2}\sum q_iV_i$) is the most common
+             error in this category. EM week 2 Ex5 places charges $+q, +q, -q$ at the corners of an
+             equilateral triangle and asks which statements hold; the official key confirms the
+             total potential energy is <em>negative</em> (statement A false) — the same signed pair
+             sum, at unit charges: $U = kq^2/a - 2kq^2/a = -kq^2/a &lt; 0$. The pair energy itself
+             comes from EM week 1 Ex4, developed in
+             <a href="../electric-charges-fields/index.html">Electric Charges and Fields</a>, and
+             the field-side reason a configuration settles where it does is the same
+             saddle-point analysis as that page's derivation D10.</p>
+        </div>
+
+        <h4>Worked examples</h4>
+        <div class="table-wrap">
+          <table>
+            <caption>Category G — worked examples by difficulty</caption>
+            <thead><tr><th>Level</th><th>Problem</th><th>Solution</th><th>Answer</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Basic</td>
+                <td>A proton and an electron sit $0.50\,\mathrm{nm}$ apart. Find the potential
+                    energy of the pair in joules and in eV, and decide whether the pair is bound.</td>
+                <td>One pair: $U = k(+e)(-e)/r = -(8.99\times10^9)(1.602\times10^{-19})^2 /
+                    (5.0\times10^{-10}) = -4.61\times10^{-19}\,\mathrm{J}$. In electron-volts:
+                    $-4.61\times10^{-19}/1.602\times10^{-19} = -2.88\,\mathrm{eV}$. Negative
+                    means bound: $+2.88\,\mathrm{eV}$ must be supplied to separate them to
+                    infinity. Scale check: the same formula at the hydrogen ground-state radius
+                    $0.0529\,\mathrm{nm}$ gives $-27.2\,\mathrm{eV}$ — ten times larger at one
+                    tenth the distance.</td>
+                <td>$U = -4.61\times10^{-19}\,\mathrm{J} = -2.88\,\mathrm{eV}$; bound,
+                    dissociation energy $2.88\,\mathrm{eV}$</td>
+              </tr>
+              <tr>
+                <td>Standard</td>
+                <td>Charges $+2.0\,\mathrm{nC}$, $+2.0\,\mathrm{nC}$ and
+                    $-3.0\,\mathrm{nC}$ sit at the corners of an equilateral triangle of side
+                    $5.0\,\mathrm{cm}$. Find the stored energy, the work needed to dismantle the
+                    configuration, and verify with $U = \tfrac{1}{2}\sum q_iV_i$.</td>
+                <td>Three pairs: $k(+2)(+2)/0.050 = +7.19\times10^{-7}\,\mathrm{J}$ and two
+                    mixed pairs $k(+2)(-3)/0.050 = -1.079\times10^{-6}\,\mathrm{J}$ each.
+                    $U = 7.19\times10^{-7} - 2(1.079\times10^{-6}) =
+                    -1.44\times10^{-6}\,\mathrm{J}$, so dismantling to infinity costs
+                    $+1.44\,\mu\mathrm{J}$. Check: $V_1 = V_2 = k(q_2+q_3)/a =
+                    -179.8\,\mathrm{V}$, $V_3 = k(q_1+q_2)/a = +719.2\,\mathrm{V}$, and
+                    $\tfrac{1}{2}\sum q_iV_i =
+                    \tfrac{1}{2}\{2(2\,\mathrm{nC})(-179.8\,\mathrm{V}) +
+                    (-3\,\mathrm{nC})(719.2\,\mathrm{V})\} = -1.44\,\mu\mathrm{J}$ ✓</td>
+                <td>$U = -1.44\,\mu\mathrm{J}$; dismantle $+1.44\,\mu\mathrm{J}$; both
+                    methods agree</td>
+              </tr>
+              <tr>
+                <td>Hard</td>
+                <td>The $-3.0\,\mathrm{nC}$ charge is replaced by an oil drop of mass
+                    $1.0\times10^{-12}\,\mathrm{kg}$ carrying $q = -3.0\,\mathrm{nC}$, launched
+                    from the third corner of the same triangle ($+2.0\,\mathrm{nC}$ and
+                    $+2.0\,\mathrm{nC}$ fixed, side $5.0\,\mathrm{cm}$). Find the minimum launch
+                    speed that still lets it escape, and the energy left in the fixed pair.</td>
+                <td>Threshold: $K_f = 0$ at infinity, so $K_{\min} = U_f - U_i$.
+                    $U_i = 7.19\times10^{-7} - 2(1.079\times10^{-6}) =
+                    -1.438\times10^{-6}\,\mathrm{J}$ (three pairs);
+                    $U_f = +7.19\times10^{-7}\,\mathrm{J}$ (only the fixed pair remains).
+                    $K_{\min} = 7.19\times10^{-7} - (-1.438\times10^{-6}) =
+                    2.16\times10^{-6}\,\mathrm{J}$, so
+                    $v_{\min} = \sqrt{2K/m} =
+                    \sqrt{2(2.16\times10^{-6})/1.0\times10^{-12}} =
+                    2.08\times10^3\,\mathrm{m/s}$. Gravity check: the weight does about
+                    $5\times10^{-13}\,\mathrm{J}$ over the first 5 cm — roughly 4400 times less,
+                    safely neglected. <em>Trap:</em> released from <em>rest</em> the drop would not
+                    escape at all — its total energy $-1.44\,\mu\mathrm{J}$ lies below the
+                    $+0.72\,\mu\mathrm{J}$ still needed at infinity — and the fixed pair keeps
+                    its $+7.19\times10^{-7}\,\mathrm{J}$; only the two mixed-pair energies convert
+                    into kinetic energy.</td>
+                <td>$K_{\min} = 2.16\times10^{-6}\,\mathrm{J}$,
+                    $v_{\min} = 2.08\times10^3\,\mathrm{m/s} \approx 2.1\,\mathrm{km/s}$;
+                    fixed pair keeps $+7.19\times10^{-7}\,\mathrm{J}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- ================================================================ -->
       <section id="calculators">
         <h2>Calculators</h2>
-        <p>Five calculators, all built on the shared <code>Phys.calculator</code> engine. Each one
+        <p>Six calculators, all built on the shared <code>Phys.calculator</code> engine. Each one
            recomputes on <em>Solve</em> and on <em>Enter</em>, shows the intermediate steps with
            their units, and checks its own inputs for physical validity before it computes
            anything — so a negative distance or a negative density is rejected with a readable
@@ -2234,7 +2500,7 @@ body.topic-electric-potential-currents .legend-swatch {
         <h3>What each calculator solves</h3>
         <div class="table-wrap">
           <table>
-            <caption>The five calculators, the relation each one uses and the test case it
+            <caption>The six calculators, the relation each one uses and the test case it
               reproduces</caption>
             <thead>
               <tr><th>Calculator</th><th>Solves for</th><th>Governing relation</th>
@@ -2280,6 +2546,15 @@ body.topic-electric-potential-currents .legend-swatch {
                     $V = 1.0\,\mathrm{V}$, $E_x = +200\,\mathrm{V/m}$,
                     $F_x = -3.2\times10^{-17}\,\mathrm{N}$</td>
               </tr>
+              <tr>
+                <td>HVDC line loss (design check)</td>
+                <td>$I$, $R_c$, $\Delta V_l$ and the loss fraction $T_r$</td>
+                <td>$I = P_0/\Delta V_0$, $R_c = 4\rho L/(\pi d^2)$, $T_r = 2I^2R_c/P_0$</td>
+                <td>EM week 2 Ex4: $P_0 = 1.00\,\mathrm{GW}$, $\Delta V_0 = 800\,\mathrm{kV}$,
+                    $L = 1000\,\mathrm{km}$, $d = 3.66\,\mathrm{cm}$ copper:
+                    $I = 1250\,\mathrm{A}$, $R_c = 15.97\,\Omega$, $T_r = 4.99\,\%$ —
+                    reproduces the official 5 % design target</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -2289,6 +2564,7 @@ body.topic-electric-potential-currents .legend-swatch {
         <div id="calc-slot-3"></div>
         <div id="calc-slot-4"></div>
         <div id="calc-slot-5"></div>
+        <div id="calc-slot-6"></div>
       </section>
 
       <!-- ================================================================ -->
@@ -2314,6 +2590,19 @@ body.topic-electric-potential-currents .legend-swatch {
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$V(x,y) = k\sum_i \frac{Q_i}{\sqrt{(x-x_i)^2 + (y-y_i)^2}}, \qquad E_x = -\frac{V(x+h,y)-V(x-h,y)}{2h}, \qquad E_y = -\frac{V(x,y+h)-V(x,y-h)}{2h}$$</div>
+            <dl>
+              <dt>\(V(x,y)\)</dt><dd>electric potential at $(x,y)$ [V] \([M L^2 T^{-3} I^{-1}]\)</dd>
+              <dt>\(k\)</dt><dd>Coulomb constant \(1/(4\pi\varepsilon_0) = 8.99\times10^9\) [N·m²/C²] \([M L^3 T^{-2} I^{-2}]\)</dd>
+              <dt>\(Q_i\)</dt><dd>source charge $i$ [C] \([I T]\)</dd>
+              <dt>\(x_i, y_i\)</dt><dd>position of source charge $i$ [m] \([L]\)</dd>
+              <dt>\(E_x, E_y\)</dt><dd>field components, \(-\nabla V\) [V/m] \([M L T^{-3} I^{-1}]\)</dd>
+              <dt>\(h\)</dt><dd>central-difference step, one canvas grid cell [m] \([L]\)</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS (point-charge superposition; the field is the negative gradient of the potential, here evaluated by central finite differences).</p>
+              <p><strong>Interpretation:</strong> The potential is the signed scalar sum of the point-charge contributions; field arrows point along the steepest descent of $V$ and contours crowd where the field is strong.</p>
+              <p><strong>Assumptions:</strong> Point charges in vacuum; electrostatics (fixed charges, time-independent field); $V\to0$ at infinity; the derivative is replaced by a central difference with step $h$, so the plotted field is a grid approximation to $-\nabla V$.</p>
+            </div>
           </div>
 
           <div class="callout assumption">
@@ -2433,6 +2722,24 @@ body.topic-electric-potential-currents .legend-swatch {
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$m_e \frac{dv}{dt} = -eE - \frac{m_e}{\tau}v, \qquad v_d = -\frac{e\tau E}{m_e}, \qquad I = n|q|A v_d, \qquad \sigma_{el} = \frac{ne^2\tau}{m_e}$$</div>
+            <dl>
+              <dt>\(m_e\)</dt><dd>electron mass [kg] \([M]\)</dd>
+              <dt>\(v\)</dt><dd>electron velocity [m/s] \([L T^{-1}]\)</dd>
+              <dt>\(E\)</dt><dd>electric field [V/m] \([M L T^{-3} I^{-1}]\)</dd>
+              <dt>\(e\)</dt><dd>elementary charge [C] \([I T]\)</dd>
+              <dt>\(\tau\)</dt><dd>mean scattering time [s] \([T]\)</dd>
+              <dt>\(v_d\)</dt><dd>drift velocity (mean carrier velocity) [m/s] \([L T^{-1}]\)</dd>
+              <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
+              <dt>\(n\)</dt><dd>carrier density [m⁻³] \([L^{-3}]\)</dd>
+              <dt>\(|q|\)</dt><dd>carrier charge magnitude [C] \([I T]\)</dd>
+              <dt>\(A\)</dt><dd>wire cross-sectional area [m²] \([L^2]\)</dd>
+              <dt>\(\sigma_{el}\)</dt><dd>electrical conductivity [S/m] \([M^{-1} L^{-3} T^3 I^2]\)</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS (Drude model: steady-state force balance on carriers in an isotropic conductor).</p>
+              <p><strong>Interpretation:</strong> Electrons scatter off the ion lattice and pick up a tiny mean drift superimposed on their random motion; the current is charge times density times drift speed, and conductivity follows from steady-state force balance.</p>
+              <p><strong>Assumptions:</strong> Steady state ($dv/dt$ averages to zero); classical Drude model; uniform, isotropic conductor; uniform field; no magnetic field; all carriers have the same $|q|$ and $\tau$.</p>
+            </div>
           </div>
 
           <div class="callout assumption">
@@ -2553,6 +2860,23 @@ body.topic-electric-potential-currents .legend-swatch {
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$R(T) = R_0\left[1+\alpha(T-T_0)\right], \qquad P_{el} = \frac{V_{supply}^2}{R(T)} \;\text{or}\; I^2R(T), \qquad C\frac{dT}{dt} = P_{el} - h\left(T-T_{amb}\right)$$</div>
+            <dl>
+              <dt>\(R(T)\)</dt><dd>resistance at temperature $T$ [Ω] \([M L^2 T^{-3} I^{-2}]\)</dd>
+              <dt>\(R_0\)</dt><dd>resistance at reference temperature $T_0$ [Ω] \([M L^2 T^{-3} I^{-2}]\)</dd>
+              <dt>\(\alpha\)</dt><dd>temperature coefficient of resistance [K⁻¹] \([\Theta^{-1}]\)</dd>
+              <dt>\(T, T_0\)</dt><dd>temperature and reference temperature [K] \([\Theta]\)</dd>
+              <dt>\(P_{el}\)</dt><dd>electrical heating power [W] \([M L^2 T^{-3}]\)</dd>
+              <dt>\(V_{supply}\)</dt><dd>supply voltage [V] \([M L^2 T^{-3} I^{-1}]\)</dd>
+              <dt>\(I\)</dt><dd>current [A] \([I]\)</dd>
+              <dt>\(C\)</dt><dd>lumped thermal capacity [J/K] \([M L^2 T^{-2} \Theta^{-1}]\)</dd>
+              <dt>\(h\)</dt><dd>heat-loss coefficient [W/K] \([M L^2 T^{-3} \Theta^{-1}]\)</dd>
+              <dt>\(T_{amb}\)</dt><dd>ambient temperature [K] \([\Theta]\)</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Label:</strong> APPROXIMATION (linear $R(T)$ valid only over a limited temperature range; lumped thermal model with a single heat-loss coefficient).</p>
+              <p><strong>Interpretation:</strong> The filament warms until electrical heating balances heat loss to the surroundings; for a positive $\alpha$ (tungsten) the rising resistance limits the current, so the temperature settles.</p>
+              <p><strong>Assumptions:</strong> Lumped thermal capacity (no spatial temperature profile); $R(T)$ linear in $T$ over the range used (a few hundred kelvin for tungsten/platinum); heat loss through a single linear coefficient $h$ (no radiation or convection detail); ideal voltage or current source; a single resistor in a loop.</p>
+            </div>
           </div>
 
           <div class="callout assumption">
@@ -2719,7 +3043,7 @@ body.topic-electric-potential-currents .legend-swatch {
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E1">E1</span>
+              <span class="ex-id" id="electric-potential-currents-E1">E1</span>
               <span class="ex-title">Four points A–D in a square with four equal charges; rank the potentials</span>
             </div>
             <div class="ex-body">
@@ -2730,7 +3054,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  farthest from the negative ones has the largest potential.</p>
               <p><strong>Official answer:</strong> <strong>F</strong> — $V_B > V_A = V_C > V_D$.
                  <strong>Source:</strong> EM week 2 exercise sheet and solution sheet (Ex1).</p>
-              <p><strong>Calculator:</strong> <a href="#calc-point-charge-potential">point-charge potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-1">point-charge potential</a>
                  · <strong>Simulation:</strong> <a href="#sim-equipotential-map">equipotential map</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -2739,7 +3063,7 @@ body.topic-electric-potential-currents .legend-swatch {
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E2">E2</span>
+              <span class="ex-id" id="electric-potential-currents-E2">E2</span>
               <span class="ex-title">Three collinear charges; find the total charge, the number of zeros of V and whether a test charge at a V-zero feels a force</span>
             </div>
             <div class="ex-body">
@@ -2751,7 +3075,7 @@ body.topic-electric-potential-currents .legend-swatch {
               <p><strong>Official answer:</strong> <strong>B and E</strong> — $Q = 4q$; exactly
                  two zeros of $V$; a test charge at a zero of $V$ still feels a force.
                  <strong>Source:</strong> EM week 2 exercise sheet and solution sheet (Ex2).</p>
-              <p><strong>Calculator:</strong> <a href="#calc-point-charge-potential">point-charge potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-1">point-charge potential</a>
                  · <strong>Simulation:</strong> <a href="#sim-equipotential-map">equipotential map</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -2760,7 +3084,7 @@ body.topic-electric-potential-currents .legend-swatch {
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E3">E3</span>
+              <span class="ex-id" id="electric-potential-currents-E3">E3</span>
               <span class="ex-title">Minimum diameter and mass per metre of an overhead line for a given resistance per length, for silver, copper and aluminium</span>
             </div>
             <div class="ex-body">
@@ -2774,7 +3098,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  <strong>1.84 cm (Al)</strong>; the mass per metre is <strong>1.67</strong>,
                  <strong>1.48</strong> and <strong>0.716 kg/m</strong> respectively.
                  <strong>Source:</strong> EM week 2 exercise sheet and solution sheet (Ex3).</p>
-              <p><strong>Calculator:</strong> <a href="#calc-ohm-resistance">ohmic resistance</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-2">ohmic resistance</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -2782,7 +3106,7 @@ body.topic-electric-potential-currents .legend-swatch {
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E4">E4</span>
+              <span class="ex-id" id="electric-potential-currents-E4">E4</span>
               <span class="ex-title">HVDC link: transport power over 1000 km, compare copper and aluminium, and find the voltage that limits the loss</span>
             </div>
             <div class="ex-body">
@@ -2801,8 +3125,8 @@ body.topic-electric-potential-currents .legend-swatch {
                  and $T_r = 0.05(800\,\mathrm{kV}/\Delta V)^2$, which is <strong>80 %</strong> at
                  $200\,\mathrm{kV}$ and <strong>3.2 %</strong> at $1000\,\mathrm{kV}$.
                  <strong>Source:</strong> EM week 2 exercise sheet and solution sheet (Ex4).</p>
-              <p><strong>Calculator:</strong> <a href="#calc-ohm-resistance">ohmic resistance</a>
-                 · <a href="#calc-joule-power">Joule power</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-2">ohmic resistance</a>
+                 · <a href="#calc-slot-4">Joule power</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -2810,7 +3134,7 @@ body.topic-electric-potential-currents .legend-swatch {
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E5">E5</span>
+              <span class="ex-id" id="electric-potential-currents-E5">E5</span>
               <span class="ex-title">Equilateral triangle with two positive and one negative charge; several statements about potentials and fields</span>
             </div>
             <div class="ex-body">
@@ -2820,7 +3144,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  superposition where it does not.</p>
               <p><strong>Official answer:</strong> <strong>B, D and E</strong>.
                  <strong>Source:</strong> EM week 2 exercise sheet and solution sheet (Ex5).</p>
-              <p><strong>Calculator:</strong> <a href="#calc-point-charge-potential">point-charge potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-1">point-charge potential</a>
                  · <strong>Simulation:</strong> <a href="#sim-equipotential-map">equipotential map</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -2829,7 +3153,7 @@ body.topic-electric-potential-currents .legend-swatch {
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E6">E6</span>
+              <span class="ex-id" id="electric-potential-currents-E6">E6</span>
               <span class="ex-title">Three charges in a triangle; rank the potentials V₁, V₂, V₃</span>
             </div>
             <div class="ex-body">
@@ -2839,7 +3163,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  the signs.</p>
               <p><strong>Official answer:</strong> <strong>F</strong> — $V_3 > V_2 > V_1$.
                  <strong>Source:</strong> EM week 2 exercise sheet and solution sheet (Ex6).</p>
-              <p><strong>Calculator:</strong> <a href="#calc-point-charge-potential">point-charge potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-1">point-charge potential</a>
                  · <strong>Simulation:</strong> <a href="#sim-equipotential-map">equipotential map</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -2848,7 +3172,7 @@ body.topic-electric-potential-currents .legend-swatch {
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E7">E7</span>
+              <span class="ex-id" id="electric-potential-currents-E7">E7</span>
               <span class="ex-title">Electron fired through a charged ring: potentials at two points, final kinetic energy and speed</span>
             </div>
             <div class="ex-body">
@@ -2863,8 +3187,8 @@ body.topic-electric-potential-currents .legend-swatch {
                  <strong>$5.8\times10^{6}\,\mathrm{m/s}$</strong>; the electron does
                  <strong>not</strong> stop at the centre although $E = 0$ there.
                  <strong>Source:</strong> Lecture 8 note, regneøvelse A.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-point-charge-potential">point-charge potential</a>
-                 · <a href="#calc-field-from-potential">field from potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-1">point-charge potential</a>
+                 · <a href="#calc-slot-5">field from potential</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -2872,7 +3196,7 @@ body.topic-electric-potential-currents .legend-swatch {
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E8">E8</span>
+              <span class="ex-id" id="electric-potential-currents-E8">E8</span>
               <span class="ex-title">A particle moves along two different paths through the same potential map; compare the field, the force and the work</span>
             </div>
             <div class="ex-body">
@@ -2886,7 +3210,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  <strong>$120\,\mathrm{nJ}$</strong>, $W_{ext} =$ <strong>$+120\,\mathrm{nJ}$</strong>;
                  both routes give the same work.
                  <strong>Source:</strong> Lecture 8 note, regneøvelse B.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-field-from-potential">field from potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-5">field from potential</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -2907,7 +3231,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  $I_{avg} =$ <strong>$6.0\times10^{-4}\,\mathrm{A}$</strong>,
                  $Q =$ <strong>$0.036\,\mathrm{C}$</strong>, $E =$ <strong>$0.12\,\mathrm{J}$</strong>.
                  <strong>Source:</strong> Lecture 8 note, regneøvelse C.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-joule-power">Joule power</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-4">Joule power</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -2929,8 +3253,8 @@ body.topic-electric-potential-currents .legend-swatch {
                  $P_2 =$ <strong>$1.6\,\mathrm{W}$</strong>; the current falls from
                  <strong>3.0 A</strong> to <strong>1.3 A</strong>.
                  <strong>Source:</strong> Lecture 8 note, regneøvelse D.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-ohm-resistance">ohmic resistance</a>
-                 · <a href="#calc-joule-power">Joule power</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-2">ohmic resistance</a>
+                 · <a href="#calc-slot-4">Joule power</a>
                  · <strong>Simulation:</strong> <a href="#sim-resistance-temperature">resistance and temperature</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -2953,7 +3277,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  <strong>$70\,{}^\circ\mathrm{C}$</strong>, $P =$
                  <strong>$0.120\,\mathrm{mW}$</strong>.
                  <strong>Source:</strong> Lecture 8 note, regneøvelse E.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-ohm-resistance">ohmic resistance</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-2">ohmic resistance</a>
                  · <strong>Simulation:</strong> <a href="#sim-resistance-temperature">resistance and temperature</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -2977,7 +3301,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  $\Delta T =$ <strong>$37\,\mathrm{K}$</strong>, $T \approx$
                  <strong>$57\,{}^\circ\mathrm{C}$</strong>.
                  <strong>Source:</strong> Lecture 8 note, regneøvelse F.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-joule-power">Joule power</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-4">Joule power</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -2999,7 +3323,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  <strong>$300\,\mathrm{eV}$</strong>, $v =$
                  <strong>$1.03\times10^{7}\,\mathrm{m/s}$</strong> (3.4 % of $c$).
                  <strong>Source:</strong> Lecture 8 note, Example 1.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-field-from-potential">field from potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-5">field from potential</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -3019,7 +3343,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  <strong>$200\,\mathrm{V/m}$</strong>, $F_x =$
                  <strong>$-3.2\times10^{-17}\,\mathrm{N}$</strong>.
                  <strong>Source:</strong> Lecture 8 note, Example 2.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-field-from-potential">field from potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-5">field from potential</a>
                  · <strong>Simulation:</strong> <a href="#sim-equipotential-map">equipotential map</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -3041,7 +3365,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  $a =$ <strong>$3.52\times10^{9}\,\mathrm{m/s^2}$</strong>, $v_d =$
                  <strong>$9.0\times10^{-5}\,\mathrm{m/s}$</strong>.
                  <strong>Source:</strong> Lecture 8 note, Example 3.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-drift-velocity">drift velocity</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-3">drift velocity</a>
                  · <strong>Simulation:</strong> <a href="#sim-drift-velocity">drift velocity</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -3067,7 +3391,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  The inconsistency is quoted as it stands and is not repaired here.
                  <strong>Source:</strong>
                  <code>project/extracted/text/opgave-transcripts/20261028__Opgaver_fra_forelsningen-1.md</code>.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-point-charge-potential">point-charge potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-1">point-charge potential</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -3089,7 +3413,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  sign because it describes the drift of the <em>electrons</em>).
                  <strong>Source:</strong>
                  <code>project/extracted/text/opgave-transcripts/20261028__Opgaver_fra_forelsningen-2.md</code>.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-drift-velocity">drift velocity</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-3">drift velocity</a>
                  · <strong>Simulation:</strong> <a href="#sim-drift-velocity">drift velocity</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -3111,7 +3435,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  as a verbatim exam item.
                  <strong>Source:</strong>
                  <code>project/extracted/text/opgave-transcripts/20261111__Opgaver_fra_forelsningen-1.md</code>.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-drift-velocity">drift velocity</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-3">drift velocity</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -3131,7 +3455,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  $R_A/R_B = (10\,\mathrm{km}/50\,\mathrm{km})(2\,\mathrm{cm}/1\,\mathrm{cm})^2 =$
                  <strong>$4/5 = 0.8$</strong>; official key <strong>E</strong>.
                  <strong>Source:</strong> December 2024 exam paper and answer sheet, Q19.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-ohm-resistance">ohmic resistance</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-2">ohmic resistance</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
             </div>
@@ -3151,7 +3475,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  (four correct statements). The content of each letter depends on the drawing
                  of the field lines and on the positions of A–D, so the figure is needed.
                  <strong>Source:</strong> June 2025 course-10062 exam paper and answer sheet, Q22.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-point-charge-potential">point-charge potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-1">point-charge potential</a>
                  · <strong>Simulation:</strong> <a href="#sim-equipotential-map">equipotential map</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -3174,7 +3498,7 @@ body.topic-electric-potential-currents .legend-swatch {
                  <strong>{A, B}</strong>, <strong>{A, C, E, F}</strong> or
                  <strong>{C, D, E, F}</strong>. Consult the figure before using it for practice.
                  <strong>Source:</strong> 22 December 2025 paper, Q19.</p>
-              <p><strong>Calculator:</strong> <a href="#calc-point-charge-potential">point-charge potential</a>
+              <p><strong>Calculator:</strong> <a href="#calc-slot-1">point-charge potential</a>
                  · <strong>Simulation:</strong> <a href="#sim-equipotential-map">equipotential map</a>
                  · <strong>Notebook:</strong>
                  <a href="../../notebooks/Electromagnetism/electric-potential-currents_main.ipynb">notebook</a></p>
@@ -3242,7 +3566,7 @@ body.topic-electric-potential-currents .legend-swatch {
                potential energy $U = qV$ is negative. A finite-difference estimate of
                $E_x = -[V(x+h)-V(x-h)]/(2h)$ with $h = 10^{-4}\,\mathrm{m}$ reproduces $200\,\mathrm{V/m}$
                to four significant figures. The
-               <a href="#calc-field-from-potential">field-from-potential calculator</a> performs
+               <a href="#calc-slot-5">field-from-potential calculator</a> performs
                that check for you.</p>
             <p><strong>Common mistakes.</strong> Forgetting the minus sign in
                $\mathbf{E} = -\nabla V$; using $+q$ for the electron; reporting $V$ where $E$ was
@@ -3275,7 +3599,7 @@ body.topic-electric-potential-currents .legend-swatch {
             <p><strong>Verification.</strong> $v_d$ is about $10^{-12}c$, far below any
                relativistic limit. The same formula with the Lecture 8 data (2.0 A in
                1.00 mm2) gives $1.5\times10^{-4}\,\mathrm{m/s}$, matching the lecture deck, and the
-               <a href="#calc-drift-velocity">drift-velocity calculator</a> also reports the
+               <a href="#calc-slot-3">drift-velocity calculator</a> also reports the
                scattering time implied by the same numbers.</p>
             <p><strong>Common mistakes.</strong> Using the number of atoms per m3 instead of
                per kg; forgetting the $|q|$; taking $d^2$ as the area; reporting a positive
@@ -3761,6 +4085,86 @@ body.topic-electric-potential-currents .legend-swatch {
     }
   });
   document.getElementById("calc-slot-5").appendChild(calcField.node);
+
+  /* -------------------------------------------- calculator 6: HVDC line loss */
+  const calcHvdc = Phys.calculator({
+    id: "calc-hvdc-line-loss",
+    title: "HVDC transmission line — current, cable resistance and loss fraction",
+    equation: "I = \\frac{P_0}{\\Delta V_0}, \\qquad R_c = \\frac{4\\rho L}{\\pi d^2}, \\qquad T_r = \\frac{2I^2R_c}{P_0}",
+    description: "A DC link carries power P₀ at line-to-line voltage ΔV₀ over a distance L through " +
+                 "two identical cables of diameter d and resistivity ρ. The calculator returns the " +
+                 "line current, the resistance and voltage drop of one cable, and the loss fraction " +
+                 "of the whole link.",
+    fields: [
+      { key: "P0", label: "Transmitted power", unit: "MW", value: 1000, step: "10", min: 0, max: 1e6 },
+      { key: "dV", label: "Line-to-line voltage", unit: "kV", value: 800, step: "10", min: 0, max: 2000 },
+      { key: "L", label: "Transmission distance (one way)", unit: "km", value: 1000, step: "10", min: 0, max: 50000 },
+      { key: "d", label: "Cable diameter", unit: "cm", value: 3.66, step: "0.01", min: 0, max: 200 },
+      { key: "rho", label: "Resistivity of the cable material", unit: "Ω·m", value: 1.68e-8, step: "1e-10", min: 0, max: 1e-3 }
+    ],
+    solve: (v) => {
+      /* ---- validate FIRST (the harness calls solve() directly) ---- */
+      if (!isFinite(v.P0) || v.P0 <= 0)
+        return { error: "Transmitted power must be a positive number." };
+      if (!isFinite(v.dV) || v.dV <= 0)
+        return { error: "Line-to-line voltage must be a positive number." };
+      if (!isFinite(v.L) || v.L <= 0)
+        return { error: "Transmission distance must be a positive number." };
+      if (!isFinite(v.d) || v.d <= 0)
+        return { error: "Cable diameter must be a positive number." };
+      if (!isFinite(v.rho) || v.rho <= 0)
+        return { error: "Resistivity must be a positive number." };
+
+      const P = v.P0 * 1e6;            // W
+      const DV = v.dV * 1e3;           // V
+      const L = v.L * 1e3;             // m
+      const d = v.d / 100;             // m
+      const I = P / DV;                // A
+      const A = Math.PI * d * d / 4;   // m^2
+      const Rc = v.rho * L / A;        // ohm  (= 4 rho L / (pi d^2))
+      const Vdrop = Rc * I;            // V, per cable
+      const Ploss = 2 * I * I * Rc;    // W, both cables
+      const Tr = Ploss / P;            // loss fraction
+      const Jmm = I / A / 1e6;         // A/mm^2
+      const Tr2 = Tr / 4;              // loss fraction if dV0 doubles at fixed P0, d
+
+      const steps = [];
+      steps.push("Units: $P_0 = " + Phys.fmt(P) + "\\,\\mathrm{W}$, $\\Delta V_0 = " +
+        Phys.fmt(DV) + "\\,\\mathrm{V}$, $L = " + Phys.fmt(L) + "\\,\\mathrm{m}$, $d = " +
+        Phys.fmt(d) + "\\,\\mathrm{m}$.");
+      steps.push("Line current: $I = P_0/\\Delta V_0 = " + Phys.fmt(P) + "/" + Phys.fmt(DV) +
+        " = " + Phys.fmt(I) + "\\,\\mathrm{A}$ — the same power at a higher voltage means a " +
+        "smaller current.");
+      steps.push("Cable cross-section and resistance: $A = \\pi d^2/4 = " + Phys.fmt(A) +
+        "\\,\\mathrm{m^2}$, so $R_c = \\rho L/A = 4\\rho L/(\\pi d^2) = " +
+        Phys.fmt(Rc) + "\\,\\Omega$ per cable.");
+      steps.push("Voltage drop along ONE cable: $\\Delta V_l = R_c I = " + Phys.fmt(Vdrop) +
+        "\\,\\mathrm{V}$, i.e. " + Phys.fmt(100 * Vdrop / DV) + "\\,\\%$ of $\\Delta V_0$.");
+      steps.push("Joule loss in BOTH cables: $P_{loss} = 2I^2R_c = " + Phys.fmt(Ploss) +
+        "\\,\\mathrm{W}$, giving the loss fraction $T_r = P_{loss}/P_0 = " +
+        Phys.fmt(100 * Tr) + "\\,\\%$.");
+      steps.push("Verification (limiting case): $I \\propto 1/\\Delta V_0$ and " +
+        "$P_{loss} \\propto I^2$, so doubling $\\Delta V_0$ at fixed $P_0$ and $d$ gives " +
+        "$T_r' = T_r/4 = " + Phys.fmt(100 * Tr2) + "\\,\\%$ — the quadratic voltage scaling " +
+        "of derivation D10.");
+      steps.push("Sanity check: current density $J = I/A = " + Phys.fmt(Jmm) +
+        "\\,\\mathrm{A/mm^2}$, " + (Jmm <= 5 ? "within" : "above") +
+        " the usual $1$–$5\\,\\mathrm{A/mm^2}$ design range for copper.");
+      let warning = "";
+      if (Tr > 0.1) warning = "The loss fraction exceeds 10 % — raise the voltage, thicken the cable, or accept the heating; real HVDC designs keep T_r at a few percent.";
+      return {
+        result: "I = " + Phys.num(I, "A") + " · R_c = " + Phys.num(Rc, "Ω") +
+                " · T_r = " + Phys.fmt(100 * Tr) + " %",
+        steps: steps,
+        warning: warning,
+        method: "$T_r = 2I^2R_c/P_0$ with $I = P_0/\\Delta V_0$ and " +
+        "$R_c = 4\\rho L/(\\pi d^2)$ (derivation D10). Valid for a symmetric two-cable DC " +
+        "link with ohmic cables and constant transmitted power; corona, insulation and " +
+        "converter losses are ignored."
+      };
+    }
+  });
+  document.getElementById("calc-slot-6").appendChild(calcHvdc.node);
 
   /* ======================================================== simulations */
 

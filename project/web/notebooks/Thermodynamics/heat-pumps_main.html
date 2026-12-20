@@ -7807,12 +7807,22 @@ a.anchor-link {
 <li><strong>Compare the heat-pump path with a gas boiler</strong> along the whole chain gas → power plant → grid → heat pump, and find the break-even plant efficiency.</li>
 <li><strong>Recognise the traps</strong>: °C in a Carnot formula, COP read as an efficiency, $Q_c$ used instead of $Q_h$ for the refrigerant flow, and SCOP replaced by a plain average.</li>
 </ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
+<ul>
+<li><strong>A heat pump moves heat, it does not create it.</strong> Electrical work $W$ pumps heat $Q_c$ from a cold reservoir to a hot reservoir; the delivered heat is $Q_h = Q_c + W$ (first law).</li>
+<li><strong>COP is the figure of merit.</strong> The coefficient of performance $K_P = Q_h/W$ is useful output divided by purchased input; it can exceed 1 because most of the delivered heat comes from the environment.</li>
+<li><strong>Refrigerator duality.</strong> The same machine seen from the cold side is a refrigerator with $K_R = Q_c/W$, and the two are locked together by $K_P = K_R + 1$.</li>
+<li><strong>The Carnot limit.</strong> Between two reservoirs no machine beats the reversible Carnot heat pump $K_{P,C}=T_h/(T_h-T_c)$; temperatures must be in kelvin.</li>
+<li><strong>Temperature lift matters.</strong> The larger $\Delta T = T_h - T_c$, the lower the Carnot COP — lift is the key design driver.</li>
+<li><strong>Real machines fall short.</strong> Compressor friction, the throttling valve and finite temperature differences mean real COPs reach only a fraction of Carnot.</li>
+</ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
 <tr>
 <th>Symbol</th>
 <th>Equation</th>
 <th>Validity</th>
+<th>Validity label</th>
 </tr>
 </thead>
 <tbody>
@@ -7820,56 +7830,67 @@ a.anchor-link {
 <td>Energy balance</td>
 <td>$Q_h = Q_c + W$</td>
 <td>cyclic machine, all quantities positive magnitudes</td>
+<td>FUNDAMENTAL LAW</td>
 </tr>
 <tr>
 <td>Heat-pump COP</td>
 <td>$K_P = Q_h/W$</td>
 <td>energies or powers, numerator and denominator consistent</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>Refrigerator COP</td>
 <td>$K_R = Q_c/W$</td>
 <td>same</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>Duality</td>
 <td>$K_P = K_R + 1$</td>
 <td>same machine, same conditions, same sign convention</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Carnot limit</td>
 <td>$K_{P,C} = T_h/(T_h-T_c)$, $K_{R,C} = T_c/(T_h-T_c)$</td>
 <td>reversible machine, <strong>temperatures in kelvin</strong></td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Temperature lift</td>
 <td>$\Delta T = T_h - T_c$</td>
 <td>definition; a <em>difference</em>, so K and °C give the same number</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>p–h cycle</td>
 <td>$Q_c = h_1-h_4$, $W = h_2-h_1$, $Q_h = h_2-h_3$, $h_4 = h_3$</td>
 <td>steady flow, negligible KE/PE, isenthalpic throttle</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Refrigerant flow</td>
 <td>$\dot m = P_{heat}/Q_h$</td>
 <td>steady flow, $P$ in kJ/s and $Q_h$ in kJ/kg</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>SCOP</td>
 <td>$\sum_i E_{heat,i}/\sum_i E_{el,i}$</td>
 <td>one season, constant power and COP per period</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>Gas chain</td>
 <td>$Q_{HP} = \eta(1-f)\,\mathrm{SCOP}$</td>
 <td>per unit of gas energy; boiler 100 % unless stated</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Break-even</td>
 <td>$\eta_{BE} = \eta_b/[(1-f)\,\mathrm{SCOP}]$</td>
 <td>boiler efficiency $\eta_b$ (1 for the official sheet)</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 </tbody>
 </table>
@@ -7879,6 +7900,50 @@ a.anchor-link {
 <li>Website calculators: <code>heat-pump-cop-balance</code>, <code>heat-pump-carnot-limit</code>, <code>heat-pump-ph-diagram</code>, <code>heat-pump-scop-season</code>, <code>heat-pump-gas-comparison</code>.</li>
 <li>Website simulations: <code>heat-pump-cop-vs-lift</code>, <code>heat-pump-ph-cycle</code>, <code>heat-pump-season-scop</code>.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-heat-pumps-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-heat-pumps">Concept explainer — heat pumps and refrigerators</h2>
+<h3 id="explainer-heat-pumps-what">What this concept is</h3>
+<p>A heat pump moves heat from a cold reservoir to a hot reservoir by using external work — the reverse of spontaneous heat flow. It does not create heat; it transports it. The coefficient of performance measures effectiveness: for heating, $\mathrm{COP}_h=Q_h/W$ (heat delivered divided by work input); for cooling/refrigeration, $\mathrm{COP}_c=Q_c/W$ (heat removed divided by work input). Energy conservation gives $Q_h=Q_c+W$, so $\mathrm{COP}_h=\mathrm{COP}_c+1$. The ideal (Carnot) limits are $\mathrm{COP}_{h,\max}=T_H/(T_H-T_C)$ and $\mathrm{COP}_{c,\max}=T_C/(T_H-T_C)$, with temperatures in kelvin.</p>
+<h3 id="explainer-heat-pumps-why">Why it matters</h3>
+<p>Heat pumps and refrigerators are behind home heating and cooling, food preservation and air conditioning. A heat pump can deliver more heat energy than the electrical energy it consumes (COP > 1) because it moves heat rather than generating it, making it central to efficient building electrification and cold-chain logistics.</p>
+<h3 id="explainer-heat-pumps-basics">Basics — a worked numeric example</h3>
+<p>A heat pump delivers $Q_h=10$ kWh of heat to a house using $W=2.5$ kWh of electrical work. Find its heating COP and compare to the Carnot limit with $T_H=300$ K indoors and $T_C=270$ K outdoors.</p>
+<p>Heating COP: $\mathrm{COP}_h=Q_h/W=10/2.5=4.0$. So each unit of electricity delivers 4 units of heat.</p>
+<p>The heat extracted from outdoors is $Q_c=Q_h-W=10-2.5=7.5$ kWh, so cooling COP would be $\mathrm{COP}_c=Q_c/W=7.5/2.5=3.0$ — indeed $\mathrm{COP}_h=\mathrm{COP}_c+1$.</p>
+<p>Carnot heating limit: $\mathrm{COP}_{h,\max}=T_H/(T_H-T_C)=300/(300-270)=300/30=10$. The real device (4.0) is below the ideal limit, as expected.</p>
+<h3 id="explainer-heat-pumps-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>COP depends on temperature lift.</strong> As $T_H-T_C$ grows, the Carnot COP falls; heat pumps work best in moderate climates and lose edge in very cold weather.</li>
+<li><strong>$\mathrm{COP}_h\neq\mathrm{COP}_c$.</strong> They differ by exactly 1; do not quote a heating COP when the device is rated for cooling, or vice versa.</li>
+<li><strong>Real devices fall short of Carnot.</strong> Compressor inefficiency, heat-exchanger temperature differences and defrost cycles reduce real COP well below the Carnot ceiling.</li>
+<li><strong>Kelvin temperatures.</strong> Carnot formulas require absolute temperature (kelvin); using °C gives nonsense.</li>
+<li><strong>Heat pump $\neq$ heater.</strong> A resistance heater converts 1 unit of electricity to 1 unit of heat (COP=1); a heat pump moves heat and can reach COP of 3–4.</li>
+<li><strong>Ground-source vs air-source.</strong> Ground-source heat pumps draw from a warmer, stable source (higher $T_C$) and achieve higher COP than air-source in winter.</li>
+</ul>
+<h3 id="explainer-heat-pumps-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$Q_h$</td><td>Heat delivered to the hot reservoir</td><td>joule (J) or kWh</td><td>M L² T⁻²</td></tr>
+<tr><td>$Q_c$</td><td>Heat extracted from the cold reservoir</td><td>joule (J) or kWh</td><td>M L² T⁻²</td></tr>
+<tr><td>$W$</td><td>Work input (electrical or mechanical)</td><td>joule (J) or kWh</td><td>M L² T⁻²</td></tr>
+<tr><td>$\mathrm{COP}_h=Q_h/W$</td><td>Heating coefficient of performance</td><td>– (dimensionless)</td><td>1</td></tr>
+<tr><td>$\mathrm{COP}_c=Q_c/W$</td><td>Cooling/refrigeration coefficient of performance</td><td>– (dimensionless)</td><td>1</td></tr>
+<tr><td>$T_H,T_C$</td><td>Hot and cold reservoir temperatures (kelvin)</td><td>kelvin (K)</td><td>Θ</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-heat-pumps-recap">Quick recap</h3>
+<p>A heat pump uses work to move heat from cold to hot: $\mathrm{COP}_h=Q_h/W$ for heating and $\mathrm{COP}_c=Q_c/W$ for cooling, with $Q_h=Q_c+W$ and $\mathrm{COP}_h=\mathrm{COP}_c+1$. The Carnot ceiling $\mathrm{COP}_{h,\max}=T_H/(T_H-T_C)$ (kelvin) shows why a small temperature lift gives high COP. Real devices run below Carnot, and a heat pump (COP 3–4) outperforms a resistance heater (COP=1) because it moves heat rather than creates it.</p>
+</div>
 </div>
 </div>
 </div>

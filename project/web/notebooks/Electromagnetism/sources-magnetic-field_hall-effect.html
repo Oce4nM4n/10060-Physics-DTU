@@ -7800,6 +7800,8 @@ This notebook derives that voltage from force balance, uses it in both direction
 carrier density), and settles the classic exam question <em>electrons or holes?</em>.</p>
 <p><strong>The one formula to remember</strong></p>
 <p>$$V_H=\frac{IB}{n\,|q|\,t}$$</p>
+<p><strong>Validity label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS — steady current, one carrier species,
+$\vec B\perp\vec I$, uniform field across the ribbon, thickness $t$ measured along $\vec B$.</p>
 <ul>
 <li>$I$ — current through the ribbon [A]</li>
 <li>$B$ — field perpendicular to the current and to the ribbon face [T]</li>
@@ -7823,6 +7825,48 @@ reconstructed because the sheet carries a solution only).</li>
 <li>The Hall effect is the bridge to the mass spectrometer and the velocity selector: the velocity selector
 works because the electric and magnetic forces cancel when $v=E/B$.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-hall-effect-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-hall-effect">Concept explainer — the Hall effect and Hall probes</h2>
+<h3 id="explainer-hall-effect-what">What this concept is</h3>
+<p>When a current-carrying conductor is placed in a magnetic field perpendicular to the current, the moving charge carriers are deflected sideways by $\vec F=q\vec v\times\vec B$ until charge builds up on the sides, creating a transverse electric field that balances the magnetic force. The resulting potential difference across the strip is the Hall voltage $V_H=IB/(nqt)$, where $n$ is the charge-carrier density, $q$ the carrier charge and $t$ the strip thickness. The sign of $V_H$ reveals the sign of the charge carriers (negative for electrons), and its magnitude measures either $B$ (Hall probe) or $n$ (material characterization).</p>
+<h3 id="explainer-hall-effect-why">Why it matters</h3>
+<p>Hall probes are used to measure magnetic fields in labs and industry; the Hall effect identifies whether a semiconductor conducts by electrons or holes and measures carrier density — basic to electronics and materials science. It also directly shows that current in metals is carried by negative electrons.</p>
+<h3 id="explainer-hall-effect-basics">Basics — a worked numeric example</h3>
+<p>A copper strip carries $I=10$ A in a perpendicular field $B=0.20$ T. The strip is $t=1.0$ mm thick and copper has $n=8.5\times10^{28}$ m⁻³. Find the Hall voltage.</p>
+<p>$V_H=IB/(nqt)=(10)(0.20)/\big((8.5\times10^{28})(1.602\times10^{-19})(1.0\times10^{-3})\big)=2/(1.36\times10^7)=1.47\times10^{-7}$ V $\approx0.15\,\mu$V.</p>
+<p>The Hall voltage is tiny for copper because its carrier density $n$ is enormous; semiconductors (much smaller $n$) give far larger, easily measured Hall voltages.</p>
+<h3 id="explainer-hall-effect-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Sign reveals carrier type.</strong> A positive Hall voltage means positive carriers (holes); negative means electrons. Do not ignore the sign.</li>
+<li><strong>Geometry matters.</strong> $B$ must be perpendicular to both $I$ and the voltage measurement direction; $t$ is the thickness along the $B$ direction.</li>
+<li><strong>Tiny for metals.</strong> Large $n$ in metals makes $V_H$ microvolts or less; use semiconductors or sensitive amplifiers for practical Hall probes.</li>
+<li><strong>Equilibrium balance.</strong> The Hall field builds until $qE_H=qv_dB$, so $E_H=v_dB$ and $V_H=E_Hw=v_dBw$; substituting $I=nqv_dwt$ gives $V_H=IB/(nqt)$.</li>
+<li><strong>Temperature and offsets.</strong> Carrier density and contact offsets can shift readings; Hall probes are calibrated and often zeroed by reversing $B$ or $I$.</li>
+</ul>
+<h3 id="explainer-hall-effect-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$V_H=IB/(nqt)$</td><td>Hall voltage across a strip</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
+<tr><td>$n$</td><td>Charge-carrier density</td><td>m⁻³</td><td>L⁻³</td></tr>
+<tr><td>$q$</td><td>Carrier charge (±e)</td><td>coulomb (C)</td><td>T I</td></tr>
+<tr><td>$t$</td><td>Strip thickness along $B$</td><td>m</td><td>L</td></tr>
+<tr><td>$e=1.602\times10^{-19}$ C</td><td>Elementary charge</td><td>coulomb (C)</td><td>T I</td></tr>
+<tr><td>$I,B$</td><td>Current and perpendicular magnetic field</td><td>A, T</td><td>T I ; M T⁻² I⁻¹</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-hall-effect-recap">Quick recap</h3>
+<p>The Hall effect is the transverse voltage $V_H=IB/(nqt)$ that appears when a current in a perpendicular magnetic field deflects carriers until electric and magnetic forces balance. Its sign identifies the carrier (electrons negative, holes positive) and its magnitude measures $B$ (Hall probe) or carrier density $n$ (semiconductors). It is tiny for metals (huge $n$), larger for semiconductors, and needs correct geometry plus offset compensation.</p>
+</div>
 </div>
 </div>
 </div>

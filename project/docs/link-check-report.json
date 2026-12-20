@@ -23,7 +23,7 @@
     },
     {
       "file": "project/web/topics/electric-charges-fields/index.html",
-      "bytes": 306701,
+      "bytes": 335812,
       "sections": [
         "calculators",
         "exercises",
@@ -33,14 +33,14 @@
         "simulations",
         "theory"
       ],
-      "ids": 69,
-      "runtime_ids": 10,
-      "calculators": 5,
+      "ids": 70,
+      "runtime_ids": 12,
+      "calculators": 6,
       "simulations": 18
     },
     {
       "file": "project/web/topics/electric-potential-currents/index.html",
-      "bytes": 278597,
+      "bytes": 303338,
       "sections": [
         "calculators",
         "exercises",
@@ -50,9 +50,9 @@
         "simulations",
         "theory"
       ],
-      "ids": 97,
-      "runtime_ids": 10,
-      "calculators": 5,
+      "ids": 98,
+      "runtime_ids": 12,
+      "calculators": 6,
       "simulations": 21
     },
     {
@@ -91,7 +91,7 @@
     },
     {
       "file": "project/web/topics/equations-of-motion/index.html",
-      "bytes": 361266,
+      "bytes": 382425,
       "sections": [
         "calculators",
         "exercises",
@@ -101,14 +101,14 @@
         "simulations",
         "theory"
       ],
-      "ids": 94,
-      "runtime_ids": 10,
-      "calculators": 5,
+      "ids": 95,
+      "runtime_ids": 12,
+      "calculators": 6,
       "simulations": 21
     },
     {
       "file": "project/web/topics/forces/index.html",
-      "bytes": 306594,
+      "bytes": 330119,
       "sections": [
         "calculators",
         "exercises",
@@ -118,9 +118,9 @@
         "simulations",
         "theory"
       ],
-      "ids": 81,
-      "runtime_ids": 10,
-      "calculators": 6,
+      "ids": 82,
+      "runtime_ids": 12,
+      "calculators": 7,
       "simulations": 24
     },
     {
@@ -159,7 +159,7 @@
     },
     {
       "file": "project/web/topics/harmonic-motion/index.html",
-      "bytes": 286494,
+      "bytes": 291036,
       "sections": [
         "calculators",
         "exercises",
@@ -176,7 +176,7 @@
     },
     {
       "file": "project/web/topics/heat-pumps/index.html",
-      "bytes": 269826,
+      "bytes": 284795,
       "sections": [
         "calculators",
         "exercises",
@@ -186,14 +186,14 @@
         "simulations",
         "theory"
       ],
-      "ids": 117,
-      "runtime_ids": 10,
-      "calculators": 5,
+      "ids": 118,
+      "runtime_ids": 12,
+      "calculators": 6,
       "simulations": 20
     },
     {
       "file": "project/web/topics/kinematics-1d/index.html",
-      "bytes": 300038,
+      "bytes": 319472,
       "sections": [
         "calculators",
         "exercises",
@@ -203,14 +203,14 @@
         "simulations",
         "theory"
       ],
-      "ids": 89,
-      "runtime_ids": 10,
-      "calculators": 5,
+      "ids": 90,
+      "runtime_ids": 12,
+      "calculators": 6,
       "simulations": 24
     },
     {
       "file": "project/web/topics/kinematics-2d/index.html",
-      "bytes": 282603,
+      "bytes": 308066,
       "sections": [
         "calculators",
         "exercises",
@@ -220,8 +220,8 @@
         "simulations",
         "theory"
       ],
-      "ids": 75,
-      "runtime_ids": 10,
+      "ids": 76,
+      "runtime_ids": 12,
       "calculators": 2,
       "simulations": 24
     },
@@ -295,7 +295,7 @@
     },
     {
       "file": "project/web/topics/sustainability-flywheels/index.html",
-      "bytes": 233724,
+      "bytes": 247502,
       "sections": [
         "calculators",
         "exercises",
@@ -305,14 +305,14 @@
         "simulations",
         "theory"
       ],
-      "ids": 62,
-      "runtime_ids": 16,
-      "calculators": 5,
+      "ids": 63,
+      "runtime_ids": 18,
+      "calculators": 6,
       "simulations": 21
     },
     {
       "file": "project/web/topics/thermodynamics/index.html",
-      "bytes": 357477,
+      "bytes": 371408,
       "sections": [
         "calculators",
         "exercises",
@@ -322,9 +322,9 @@
         "simulations",
         "theory"
       ],
-      "ids": 117,
-      "runtime_ids": 10,
-      "calculators": 6,
+      "ids": 118,
+      "runtime_ids": 12,
+      "calculators": 7,
       "simulations": 21
     },
     {

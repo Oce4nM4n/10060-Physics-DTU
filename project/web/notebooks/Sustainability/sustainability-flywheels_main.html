@@ -7830,6 +7830,14 @@ limit (yield for ductile materials, ultimate for brittle ones) governs each mate
 <li><strong>Verify</strong> the derivation numerically: a discrete spring-chain simulation of the rim against the continuum formula, and a
 symbolic (SymPy) re-derivation against the numerical result.</li>
 </ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
+<ul>
+<li><strong>Energy storage in a spinning mass.</strong> A flywheel stores energy as rotational kinetic energy, $E = \tfrac12 I\omega^2$; the faster it spins and the more mass sits far from the axis, the more it holds.</li>
+<li><strong>Stress is the limiting factor.</strong> The rim's circumferential tensile stress $\sigma = \rho v^2$ grows with the square of the peripheral speed, so the material's allowable stress caps the speed and hence the stored energy.</li>
+<li><strong>Energy density depends only on stress.</strong> At the stress limit, $E/V = \sigma_{\max}/2$ and $E/m = \sigma_{\max}/(2\rho)$ — radius and rotation rate cancel out.</li>
+<li><strong>Geometry matters.</strong> A thin hoop ($I=mR^2$) stores twice the energy of a solid disc ($I=\tfrac12 mR^2$) at the same mass and radius, but the disc is simpler and safer.</li>
+<li><strong>Elastic expansion.</strong> Spin stretches the rim, $\Delta r = \rho R^3\omega^2/Y$, so the geometry changes as it speeds up — a self-limiting effect.</li>
+</ul>
 <hr/>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
@@ -7839,6 +7847,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <th>meaning</th>
 <th>SI unit</th>
 <th>validity</th>
+<th>Validity label</th>
 </tr>
 </thead>
 <tbody>
@@ -7848,6 +7857,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>normal tensile stress</td>
 <td>Pa</td>
 <td>definition, uniform stress over the area</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>$\epsilon$</td>
@@ -7855,6 +7865,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>longitudinal strain</td>
 <td>–</td>
 <td>definition, small strain</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>$Y$</td>
@@ -7862,6 +7873,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>Hooke's law in material form</td>
 <td>Pa</td>
 <td><strong>linear elastic regime only</strong> (below yield / below fracture)</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>$I$</td>
@@ -7869,6 +7881,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>moment of inertia about the spin axis</td>
 <td>kg m²</td>
 <td>rigid body, fixed axis</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>$E$</td>
@@ -7876,6 +7889,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>rotational kinetic energy</td>
 <td>J</td>
 <td>rigid body, fixed axis</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>$I$</td>
@@ -7883,6 +7897,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>moment of inertia of a <strong>thin hoop</strong></td>
 <td>kg m²</td>
 <td>all mass at radius $R$</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>$I$</td>
@@ -7890,6 +7905,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>moment of inertia of a <strong>uniform solid disc</strong></td>
 <td>kg m²</td>
 <td>uniform solid disc about its symmetry axis</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>$\sigma$</td>
@@ -7897,6 +7913,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>hoop tensile stress</td>
 <td>Pa</td>
 <td>thin hoop, uniform $\rho$, steady rotation, no hub constraint</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>$\omega_{\max}$</td>
@@ -7904,6 +7921,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>maximum admissible angular velocity</td>
 <td>rad/s</td>
 <td>as above, $\sigma_{\max}$ = <em>allowable</em> stress</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>$v_{\max}$</td>
@@ -7911,6 +7929,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>maximum admissible peripheral speed</td>
 <td>m/s</td>
 <td>as above</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>$u$</td>
@@ -7918,6 +7937,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>volumetric energy density</td>
 <td>J/m³</td>
 <td>ideal thin hoop at its stress limit</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>$w$</td>
@@ -7925,6 +7945,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>gravimetric energy density</td>
 <td>J/kg</td>
 <td>ideal thin hoop at its stress limit</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>$\Delta r$</td>
@@ -7932,6 +7953,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>elastic radial expansion of the rim</td>
 <td>m</td>
 <td>linear elastic regime</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>$E_p$</td>
@@ -7939,6 +7961,7 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 <td>gravitational potential energy</td>
 <td>J</td>
 <td>constant $g$ over the height</td>
+<td>DEFINITION</td>
 </tr>
 </tbody>
 </table>
@@ -7955,6 +7978,50 @@ is $10^{3}$ kg/m³ and is used throughout.</p>
 <hr/>
 <p><em>Conventions used throughout:</em> $g = 9.81\ \mathrm{m/s^2}$ (the course value) unless a source states otherwise;
 $1\ \mathrm{Wh} = 3.6\ \mathrm{kJ}$; stresses in the rim are <strong>tensile</strong> and taken as positive.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-sustainability-flywheels-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-sustainability-flywheels">Concept explainer — flywheel energy storage and sustainability</h2>
+<h3 id="explainer-sustainability-flywheels-what">What this concept is</h3>
+<p>A flywheel stores energy as rotational kinetic energy $E=\tfrac12I\omega^2$. For a solid uniform disk of mass $M$ and radius $R$ spinning about its centre, $I=\tfrac12MR^2$, so $E=\tfrac14MR^2\omega^2$. Energy is put in by spinning the rotor up with an electric motor (which acts as a generator) and extracted by reversing the process. A flywheel trades energy for power: discharging over time $t$ delivers average power $P=E/t$. Practical systems use magnetic bearings and a vacuum enclosure to minimise friction and air drag, and strong composite rims because rim stress grows as $\sigma\sim\rho\omega^2R^2$. Round-trip efficiency is high and self-discharge is low but nonzero, so flywheels suit short-duration, high-power applications rather than long-term storage.</p>
+<h3 id="explainer-sustainability-flywheels-why">Why it matters</h3>
+<p>Flywheels smooth the intermittency of wind and solar, support grid frequency, recover energy in regenerative braking (trains, vehicles) and provide uninterruptible power. They are a mechanical alternative to chemical batteries: long cycle life, no toxic chemicals, fast response, and high power — but lower energy density and some self-discharge.</p>
+<h3 id="explainer-sustainability-flywheels-basics">Basics — a worked numeric example</h3>
+<p>A solid-disk flywheel has $M=100$ kg, $R=0.50$ m and spins at $\omega=1000$ rad/s. Find its stored energy and the power if discharged in 10 s.</p>
+<p>Moment of inertia: $I=\tfrac12MR^2=\tfrac12(100)(0.50^2)=12.5$ kg·m².</p>
+<p>Stored energy: $E=\tfrac12I\omega^2=\tfrac12(12.5)(1000^2)=6.25\times10^6$ J $=6.25$ MJ.</p>
+<p>Discharge power over 10 s: $P=E/t=6.25\times10^6/10=6.25\times10^5$ W $=625$ kW.</p>
+<h3 id="explainer-sustainability-flywheels-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Rim stress limits speed.</strong> Stress $\sigma\sim\rho\omega^2R^2$ rises with the square of rim speed; materials (steel vs carbon fibre) set a maximum $\omega$ before the rotor fails catastrophically, so containment matters.</li>
+<li><strong>Energy density vs batteries.</strong> Flywheels store less energy per kilogram than lithium-ion batteries; they excel at power and cycle life, not bulk capacity.</li>
+<li><strong>Self-discharge.</strong> Even with magnetic bearings and vacuum, residual drag and eddy currents drain energy over minutes to hours — unsuitable for seasonal storage.</li>
+<li><strong>Gyroscopic effects.</strong> A spinning rotor resists changes to its axle direction, which must be handled in vehicles (gimbals or fixed orientation).</li>
+<li><strong>Round-trip efficiency.</strong> Motor/generator and bearing losses mean output energy is below input (typically 85–95%); include this in system sizing.</li>
+<li><strong>Solid disk vs rim.</strong> $I=\tfrac12MR^2$ is for a solid disk; a hoop or rim-weighted rotor has $I=MR^2$ and stores more energy at the same mass and speed.</li>
+</ul>
+<h3 id="explainer-sustainability-flywheels-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$E=\tfrac12I\omega^2$</td><td>Rotational kinetic energy stored in the flywheel</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$I=\tfrac12MR^2$</td><td>Moment of inertia of a solid disk</td><td>kg·m²</td><td>M L²</td></tr>
+<tr><td>$P=E/t$</td><td>Average discharge power over time $t$</td><td>watt (W)</td><td>M L² T⁻³</td></tr>
+<tr><td>$\sigma\sim\rho\omega^2R^2$</td><td>Rim stress scale from centrifugal loading</td><td>pascal (Pa)</td><td>M L⁻¹ T⁻²</td></tr>
+<tr><td>$\rho$</td><td>Rotor material density</td><td>kg/m³</td><td>M L⁻³</td></tr>
+<tr><td>$\omega$</td><td>Angular speed</td><td>rad/s</td><td>T⁻¹</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-sustainability-flywheels-recap">Quick recap</h3>
+<p>A flywheel stores energy as rotation, $E=\tfrac12I\omega^2$ ($I=\tfrac12MR^2$ for a solid disk), and delivers power $P=E/t$ on discharge. It suits short-duration, high-power uses (grid firming, regenerative braking, UPS) with long life and no chemicals, but lower energy density than batteries and some self-discharge. Rim stress $\sim\rho\omega^2R^2$ caps safe speed, magnetic bearings and vacuum cut losses, and round-trip efficiency is high but not perfect.</p>
+</div>
 </div>
 </div>
 </div>

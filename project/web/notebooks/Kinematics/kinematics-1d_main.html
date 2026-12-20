@@ -7855,77 +7855,77 @@ surface, in vacuum, over a height $h \ll R_\oplus$.</li>
 <tr>
 <td>E1</td>
 <td>$\Delta x = x_2-x_1$, $d = \lvert\Delta x\rvert$</td>
-<td>any 1-D motion</td>
+<td>any 1-D motion <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>E3</td>
 <td>$v_{\text{av}} = \dfrac{\Delta x}{\Delta t}$</td>
-<td>any 1-D motion</td>
+<td>any 1-D motion <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>E4</td>
 <td>$v = \dfrac{\mathrm{d}x}{\mathrm{d}t}$</td>
-<td>$x(t)$ differentiable</td>
+<td>$x(t)$ differentiable <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>E7</td>
 <td>$a = \dfrac{\mathrm{d}v}{\mathrm{d}t} = \dfrac{\mathrm{d}^2x}{\mathrm{d}t^2}$</td>
-<td>$v(t)$ differentiable</td>
+<td>$v(t)$ differentiable <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>E8</td>
 <td>$v = v_0 + a\,t$</td>
-<td><strong>$a$ constant</strong> over the interval</td>
+<td><strong>$a$ constant</strong> over the interval <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E9</td>
 <td>$x = x_0 + v_0 t + \tfrac12 a t^2$</td>
-<td><strong>$a$ constant</strong></td>
+<td><strong>$a$ constant</strong> <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E10</td>
 <td>$x = x_0 + v t - \tfrac12 a t^2$</td>
-<td><strong>$a$ constant</strong>, $v$ at the <em>end</em> of the interval</td>
+<td><strong>$a$ constant</strong>, $v$ at the <em>end</em> of the interval <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E11</td>
 <td>$v^2 = v_0^2 + 2a\,\Delta x$</td>
-<td><strong>$a$ constant</strong> (no $t$)</td>
+<td><strong>$a$ constant</strong> (no $t$) <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E12</td>
 <td>$\Delta x = \tfrac12(v_0+v)\,t$</td>
-<td><strong>$a$ constant</strong></td>
+<td><strong>$a$ constant</strong> <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E14</td>
 <td>$\Delta x = \displaystyle\int v\,\mathrm{d}t$</td>
-<td>any $v(t)$ — the <em>signed</em> area</td>
+<td>any $v(t)$ — the <em>signed</em> area <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>E16</td>
 <td>$a = -g$ (upward axis)</td>
-<td>near-surface, vacuum, $h \ll R_\oplus$</td>
+<td>near-surface, vacuum, $h \ll R_\oplus$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E17</td>
 <td>$y = y_0 + v_0 t - \tfrac12 g t^2$</td>
-<td>$a=-g$ constant</td>
+<td>$a=-g$ constant <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E19</td>
 <td>$t_{\text{fall}} = \sqrt{2h/g}$</td>
-<td>$a=-g$, $v_0=0$</td>
+<td>$a=-g$, $v_0=0$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E21</td>
 <td>$g = 2h/t^2$</td>
-<td>$a=-g$, released from rest</td>
+<td>$a=-g$, released from rest <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>E24</td>
 <td>$v_{AB} = v_A - v_B$</td>
-<td>1-D, inertial frames (bridge)</td>
+<td>1-D, inertial frames (bridge) <strong>[DEFINITION]</strong></td>
 </tr>
 </tbody>
 </table>
@@ -7939,6 +7939,54 @@ official solutions alongside) — the notebook applies itself to K3-P04, P06, P0
 from Newton's second law), <code>harmonic-motion</code> (the motion inside a uniform Earth),
 <code>work-and-energy</code> (the elastic bounce of Problem 10).</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-kinematics1d-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-kinematics1d">Concept explainer — kinematics in one dimension</h2>
+<h3 id="explainer-kinematics1d-what">What this concept is</h3>
+<p>Kinematics describes motion without asking what causes it. In one dimension a body moves along a straight line, so position is a single signed coordinate $x(t)$. Displacement $\Delta x = x_f - x_i$ is the change in position (signed), while distance is the total path length (always positive). Average velocity $\bar v=\Delta x/\Delta t$ is displacement over time; instantaneous velocity $v=dx/dt$ is the slope of the $x$-$t$ graph at an instant. Acceleration $a=dv/dt$ is the rate of change of velocity. Free fall is the special case of constant acceleration $a=-g$ near Earth's surface (taking upward as positive). These descriptions are purely geometric — forces and masses play no role.</p>
+<h3 id="explainer-kinematics1d-why">Why it matters</h3>
+<p>Before you can explain <em>why</i> something moves you must describe <em>how</i> it moves. Kinematics gives the language for stopping distances of cars, the flight of a tossed ball, and the timing of moving machinery. It is the prerequisite for dynamics (forces) and for every later topic in mechanics.</p>
+<h3 id="explainer-kinematics1d-basics">Basics — a worked numeric example</h3>
+<p>A car starts from rest and accelerates steadily at $2.0$ m/s² for $5.0$ s along a straight road. Find its final speed and distance travelled.</p>
+<p>Initial velocity $v_0=0$, acceleration $a=2.0$ m/s², time $t=5.0$ s.</p>
+<p>Final velocity: $v = v_0 + at = 0 + (2.0)(5.0) = 10$ m/s.</p>
+<p>Distance: $x = v_0 t + \tfrac12 at^2 = 0 + \tfrac12(2.0)(5.0^2) = 25$ m.</p>
+<p>Check with average velocity: $\bar v = (v_0+v)/2 = (0+10)/2 = 5.0$ m/s, so distance $=\bar v t = 5.0\times5.0 = 25$ m — consistent.</p>
+<h3 id="explainer-kinematics1d-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Constant acceleration only.</strong> The four kinematic equations require $a$ to be constant. If acceleration changes (e.g. a car whose engine force varies), these equations do not apply; you must integrate or use numerical simulation.</li>
+<li><strong>Displacement is not distance.</strong> If a body reverses direction, displacement can be small or zero while distance accumulates. Average velocity uses displacement; average speed uses distance.</li>
+<li><strong>Instantaneous vs average.</strong> $\bar v=\Delta x/\Delta t$ over an interval is generally not equal to the instantaneous velocity at the midpoint unless acceleration is constant.</li>
+<li><strong>Sign conventions are arbitrary but must be consistent.</strong> Choosing upward positive makes free fall $a=-g$; choosing downward positive makes $a=+g$. Do not mix conventions mid-problem.</li>
+<li><strong>Free fall ignores air resistance.</strong> $a=-g$ applies only when drag is negligible (dense objects, short falls). For a feather or a long fall, terminal velocity matters and acceleration is not constant.</li>
+<li><strong>Relative motion.</strong> Velocities measured in different frames differ by the frame velocity: $v_{A/C} = v_{A/B} + v_{B/C}$.</li>
+</ul>
+<h3 id="explainer-kinematics1d-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$x$</td><td>Position coordinate along the line</td><td>m</td><td>L</td></tr>
+<tr><td>$\Delta x = x_f-x_i$</td><td>Displacement (change in position)</td><td>m</td><td>L</td></tr>
+<tr><td>$\bar v=\Delta x/\Delta t$</td><td>Average velocity over an interval</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$v=dx/dt$</td><td>Instantaneous velocity</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$a=dv/dt=d^2x/dt^2$</td><td>Acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr><td>$v=v_0+at$</td><td>Velocity after time $t$ at constant $a$</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>Position after time $t$ at constant $a$</td><td>m</td><td>L</td></tr>
+<tr><td>$v^2=v_0^2+2a\Delta x$</td><td>Velocity-displacement relation at constant $a$</td><td>m²/s²</td><td>L² T⁻²</td></tr>
+<tr><td>$g\approx9.8$ m/s²</td><td>Free-fall acceleration magnitude near Earth</td><td>m/s²</td><td>L T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-kinematics1d-recap">Quick recap</h3>
+<p>One-dimensional kinematics describes position $x(t)$, displacement $\Delta x$, velocity $v=dx/dt$ (average $\bar v=\Delta x/\Delta t$) and acceleration $a=dv/dt$, all without reference to forces. For constant acceleration, $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$ and $v^2=v_0^2+2a\Delta x$. Distance differs from displacement when direction reverses; instantaneous and average velocity agree only under constant acceleration. Free fall is $a=-g$ (upward positive) neglecting air resistance. Pick one sign convention and keep it, and remember these equations fail when acceleration is not constant.</p>
+</div>
 </div>
 </div>
 </div>

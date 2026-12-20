@@ -7830,37 +7830,37 @@ rotating-coil generator.</p>
 <tr>
 <td>$\Phi_m = BA\cos\theta$</td>
 <td>signed flux through a planar surface</td>
-<td>uniform $\mathbf B$, planar surface</td>
+<td>uniform $\mathbf B$, planar surface <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>$\varepsilon = -N\,d\Phi_m/dt$</td>
 <td>induced emf</td>
-<td>closed path, differentiable $\Phi_m(t)$</td>
+<td>closed path, differentiable $\Phi_m(t)$ <strong>[FUNDAMENTAL LAW]</strong></td>
 </tr>
 <tr>
 <td>$\lvert\varepsilon_{\rm avg}\rvert = N\lvert\Delta\Phi_m\rvert/\Delta t$</td>
 <td>average emf</td>
-<td>$\Phi_m$ linear in $t$</td>
+<td>$\Phi_m$ linear in $t$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$I = \varepsilon/R$</td>
 <td>induced current</td>
-<td>ohmic circuit, self-inductance neglected</td>
+<td>ohmic circuit, self-inductance neglected <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>$\varepsilon = B\ell v$</td>
 <td>motional emf</td>
-<td>$\mathbf v\perp\mathbf B\perp\boldsymbol\ell$</td>
+<td>$\mathbf v\perp\mathbf B\perp\boldsymbol\ell$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$E(r)=\tfrac r2\lvert dB/dt\rvert$, $E(r)=\tfrac{a^2}{2r}\lvert dB/dt\rvert$</td>
 <td>induced $E$-field</td>
-<td>axial symmetry, $B$ uniform inside $r&lt;a$, zero outside</td>
+<td>axial symmetry, $B$ uniform inside $r&lt;a$, zero outside <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>$\varepsilon(t) = NBA\omega\sin\omega t$</td>
 <td>generator emf</td>
-<td>uniform field, rigid coil, no self-inductance</td>
+<td>uniform field, rigid coil, no self-inductance <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 </tbody>
 </table>
@@ -7869,6 +7869,49 @@ Kuhn) and the E26 11 induction deck (Alexander Simon Thrysøe); the weekly exerc
 of 18 and 26 November 2026; the week-5 and week-6 exercise sets with official solutions;
 the December 2024, December 2025 and June 2025 (course 10062) examination papers. The
 full index with official answers is in section 9 of this notebook.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-electromagnetic-induction-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-electromagnetic-induction">Concept explainer — electromagnetic induction</h2>
+<h3 id="explainer-electromagnetic-induction-what">What this concept is</h3>
+<p>A changing magnetic flux through a loop induces an electromotive force (EMF): Faraday's law $\mathcal E=-d\Phi_B/dt$, where magnetic flux $\Phi_B=\int\vec B\cdot d\vec A$ counts field lines passing through the loop. The minus sign is Lenz's law: the induced EMF drives a current whose magnetic field opposes the change in flux (nature resists the change). Flux can change because $B$ changes, because the loop area changes, or because the loop's angle to the field changes. For $N$ turns, $\mathcal E=-N\,d\Phi_B/dt$. Motional EMF $\mathcal E=BLv$ arises when a conductor moves through a field.</p>
+<h3 id="explainer-electromagnetic-induction-why">Why it matters</h3>
+<p>Induction is the principle behind electrical power generation (all grid generators), transformers, induction cooktops, wireless charging, and the back EMF of electric motors. It is how mechanical motion becomes electricity and vice versa.</p>
+<h3 id="explainer-electromagnetic-induction-basics">Basics — a worked numeric example</h3>
+<p>A single-loop coil of area $A=0.10$ m² sits with its plane perpendicular to a uniform field that drops from $B_i=0.50$ T to $B_f=0$ in $\Delta t=2.0$ s. Find the induced EMF magnitude and its direction.</p>
+<p>Flux change: $\Delta\Phi_B=A\Delta B=(0.10)(0-0.50)=-0.050$ Wb.</p>
+<p>EMF magnitude: $|\mathcal E|=|\Delta\Phi_B|/\Delta t=0.050/2.0=0.025$ V $=25$ mV.</p>
+<p>Direction (Lenz's law): the downward flux is decreasing, so the induced current creates its own field in the same (downward) direction to oppose the decrease — i.e. the induced current circulates to make a downward field inside the loop.</p>
+<h3 id="explainer-electromagnetic-induction-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Any change in flux counts.</strong> Changing $B$, changing area, or changing the loop's angle all induce EMF; do not assume only a changing field strength matters.</li>
+<li><strong>Lenz's law gives direction.</strong> The induced current opposes the flux change; use it (not a guess) to find current direction.</li>
+<li><strong>$N$ turns multiply the EMF.</strong> A coil with $N$ turns has $\mathcal E=-N\,d\Phi_B/dt$; forgetting $N$ underestimates by the turn count.</li>
+<li><strong>Motional EMF needs relative motion perpendicular to field.</strong> $\mathcal E=BLv$ assumes $\vec B,\vec L,\vec v$ mutually perpendicular; otherwise use the appropriate cross-product form.</li>
+<li><strong>Sign of $\mathcal E$.</strong> The sign encodes direction via Lenz's law; magnitude is what matters for power.</li>
+<li><strong>Eddy currents.</strong> Changing flux through bulk metal induces circulating currents and heating — useful (induction heating) or a loss (transformer cores are laminated to reduce them).</li>
+</ul>
+<h3 id="explainer-electromagnetic-induction-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$\mathcal E=-d\Phi_B/dt$</td><td>Faraday's law: induced EMF from changing flux</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
+<tr><td>$\Phi_B=\int\vec B\cdot d\vec A$</td><td>Magnetic flux through a surface</td><td>weber (Wb) = T·m²</td><td>M L² T⁻² I⁻¹</td></tr>
+<tr><td>$\mathcal E=-N\,d\Phi_B/dt$</td><td>EMF for an $N$-turn coil</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
+<tr><td>$\mathcal E=BLv$</td><td>Motional EMF (mutually perpendicular $B,L,v$)</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
+<tr><td>$N$</td><td>Number of turns</td><td>– (dimensionless)</td><td>1</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-electromagnetic-induction-recap">Quick recap</h3>
+<p>A changing magnetic flux induces an EMF, $\mathcal E=-d\Phi_B/dt$, and Lenz's law sets the direction so the induced current opposes the flux change. Flux can change via field, area or angle; $N$ turns multiply the EMF. Motional EMF $\mathcal E=BLv$ comes from a conductor cutting field lines. Induction turns mechanical motion into electricity (generators, transformers) and underlies eddy currents and back EMF.</p>
+</div>
 </div>
 </div>
 </div>

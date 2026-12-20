@@ -364,6 +364,9 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <p><strong>Assumptions:</strong> all forces are expressed in the same inertial
                frame; the object is a point mass or a rigid body with a well-defined centre of
                mass; $v \ll c$.</p>
+            <p><strong>When to use:</strong> the first step of any force problem — add every
+               force acting on the chosen body as vectors to get the net force, which is then
+               used in Newton's second law.</p>
           </div>
         </div>
 
@@ -423,16 +426,21 @@ body.topic-forces .f-eq { overflow-x: auto; }
           <dl>
             <dt>\(w\)</dt><dd>weight (gravitational force) [N] [$MLT^{-2}$]</dd>
             <dt>\(m\)</dt><dd>mass [kg] [$M$]</dd>
-            <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [$LT^{-2}$]; $9.82\ \mathrm{m/s^2}$ in this course</dd>
+            <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [$LT^{-2}$]; course standard $9.81\ \mathrm{m/s^2}$ unless a source states otherwise</dd>
           </dl>
           <div class="f-meta">
             <p><strong>Status — FUNDAMENTAL LAW (near-surface form).</strong> The general
                $g = GM/R^2$ form belongs to the <a href="../gravitation/index.html">gravitation</a>
                topic.</p>
+            <p><strong>Interpretation:</strong> weight is the gravitational force on a body,
+               measured in newtons; it depends on location through $g$, unlike mass which is
+               intrinsic.</p>
             <p><strong>Assumptions:</strong> $g$ uniform over the region of interest (true to
                better than 0.5 % over a 1 km altitude change); the Earth spherically symmetric
                and non-rotating — rotation is what makes a <em>scale</em> reading differ from
                $mg$ by up to 0.3 %.</p>
+            <p><strong>When to use:</strong> on every vertical free-body diagram; weight always
+               acts downward, toward the Earth's centre.</p>
           </div>
         </div>
 
@@ -466,6 +474,10 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <p><strong>Interpretation:</strong> the scale reads the normal force, not $mg$. The
                ratio $w/m = g$ has dimensions $LT^{-2}$, which is exactly why it can change from
                place to place while mass cannot.</p>
+            <p><strong>Assumptions:</strong> the body and its support share one acceleration;
+               the support is rigid; $g$ is uniform.</p>
+            <p><strong>When to use:</strong> whenever a body rests on or hangs from a surface
+              that is itself accelerating — elevators, accelerating vehicles, etc.</p>
             <p><strong>Verification:</strong> $a = 0 \Rightarrow n = mg$ (a person at rest feels
                their true weight); $a = -g \Rightarrow n = 0$ (free fall).</p>
           </div>
@@ -565,7 +577,7 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <dt>\(n\)</dt><dd>normal force [N] [$MLT^{-2}$]</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Status — EMPIRICAL LAW.</strong> $f_s \le \mu_s n$ is an inequality;
+            <p><strong>Status — DERIVED FORMULA UNDER ASSUMPTIONS.</strong> $f_s \le \mu_s n$ is an inequality;
                $f_k = \mu_k n$ is an equality. The pair is usually called the
                <em>Coulomb (dry) friction</em> model.</p>
             <p><strong>Assumptions:</strong> rigid surfaces; Coulomb's law; $\mu$ independent of
@@ -574,6 +586,8 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <p><strong>Interpretation:</strong> static friction is a <em>response</em>, kinetic
                friction is a <em>constant</em>. A resting block on a rough floor typically has
                $f_s$ &lt; $\mu_s n$; only at the threshold of slipping do the two coincide.</p>
+            <p><strong>When to use:</strong> the static row ($f_s \le \mu_s n$) to decide whether
+               a body moves; the kinetic row ($f_k = \mu_k n$) once it is sliding.</p>
           </div>
         </div>
 
@@ -701,6 +715,14 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <p><strong>Status — FUNDAMENTAL LAW.</strong> It defines what an inertial frame
                <em>is</em>: the ground frame is approximately inertial; any frame accelerating
                with the ground is non-inertial.</p>
+            <p><strong>Interpretation:</strong> if the net force on a body is zero, its velocity
+               is constant — the body does not accelerate. The law is about <em>changes</em> in
+               motion, not motion itself.</p>
+            <p><strong>Assumptions:</strong> inertial frame only; the body is a point mass or
+               rigid body; $v \ll c$.</p>
+            <p><strong>When to use:</strong> whenever a body has zero acceleration (at rest or
+               constant velocity) — then $\sum \vec F = 0$; or whenever acceleration is known
+               and the net force is asked for.</p>
           </div>
         </div>
 
@@ -739,6 +761,8 @@ body.topic-forces .f-eq { overflow-x: auto; }
                point-mass or rigid-body model; Newtonian regime ($v \ll c$).</p>
             <p><strong>Interpretation:</strong> the net force determines how the
                <em>momentum</em> of a body changes.</p>
+            <p><strong>When to use:</strong> whenever forces and motion are related — given
+               forces, find acceleration; given motion, find net force.</p>
           </div>
         </div>
 
@@ -796,10 +820,14 @@ body.topic-forces .f-eq { overflow-x: auto; }
           </dl>
           <div class="f-meta">
             <p><strong>Status — FUNDAMENTAL LAW.</strong></p>
+            <p><strong>Interpretation:</strong> forces come in pairs acting on <em>different</em>
+               bodies — they never cancel on a single free-body diagram.</p>
             <p><strong>Assumptions:</strong> Newtonian mechanics; the pair acts
                <em>simultaneously</em> on <em>different</em> bodies. The two bodies may have
                different masses, so the resulting accelerations differ
                ($a_A = -F/m_A$, $a_B = +F/m_B$ for an isolated interaction).</p>
+            <p><strong>When to use:</strong> to relate forces between two interacting bodies and
+               to check that a multi-body solution is self-consistent.</p>
           </div>
         </div>
 
@@ -834,6 +862,11 @@ body.topic-forces .f-eq { overflow-x: auto; }
                concurrent at one point.</p>
             <p><strong>Interpretation:</strong> the force triangle closes; its sides are the
                three forces scaled by a common factor.</p>
+            <p><strong>Assumptions:</strong> rigid body in static equilibrium (or constant
+               velocity); coplanar forces.</p>
+            <p><strong>When to use:</strong> any body at rest or constant velocity — resolve
+               forces into components and set each sum to zero; Lami's theorem only for exactly
+               three concurrent forces.</p>
           </div>
         </div>
 
@@ -981,9 +1014,15 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <p><strong>Status — APPROXIMATION.</strong> Quadratic drag is an approximation valid
                at large Reynolds number; Stokes' law is an approximation valid at $Re\ll1$.
                Neither is a fundamental law.</p>
+            <p><strong>Interpretation:</strong> drag is the fluid's resistance to motion,
+               growing with speed — quadratically for large fast bodies, linearly (Stokes) for
+               small slow ones.</p>
             <p><strong>Assumptions:</strong> incompressible, homogeneous fluid; rigid body; a
                steady relative flow; $C$ constant in the regime concerned; no buoyancy or added
                mass.</p>
+            <p><strong>When to use:</strong> whenever a body moves through a fluid — quadratic
+               drag for large fast objects (cars, skydivers), Stokes for tiny slow ones (dust,
+               droplets).</p>
             <p><strong>Verification of dimensions:</strong> $[K] = ML^{-1}$ (kg/m), so
                $[Kv] = MT^{-2}$ is force per unit length and $[Kv^2] = MLT^{-2}$ is the force
                (check).</p>
@@ -1028,11 +1067,13 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <dt>\(\vec x\)</dt><dd>extension from the unstretched length [m] [$L$]</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Status — EMPIRICAL LAW</strong> (Hooke's law).</p>
+            <p><strong>Status — DERIVED FORMULA UNDER ASSUMPTIONS</strong> (Hooke's law).</p>
             <p><strong>Assumptions:</strong> Hookean spring, small extensions, massless spring,
                no damping.</p>
             <p><strong>Interpretation:</strong> the force is proportional to the extension and
                opposite in direction, so the spring always acts to shorten itself.</p>
+            <p><strong>When to use:</strong> any spring or elastic object obeying Hooke's law —
+               valid for small extensions within the elastic limit.</p>
           </div>
         </div>
 
@@ -1251,6 +1292,82 @@ body.topic-forces .f-eq { overflow-x: auto; }
                 (rocket).</li>
           </ul>
         </div>
+
+        <h3>2.16 The banked curve <em>with</em> friction — the full two-branch analysis</h3>
+        <p>Derivation D14 above handles the ideal (frictionless) banked curve, where the normal
+           force alone must supply the centripetal force and $\tan\theta = v^2/(rg)$ fixes the
+           one "design speed". Real roads offer friction as well, and friction is a
+           <em>two-sided</em> resource: it can point up the slope or down the slope, so instead
+           of one design speed there is an <strong>admissible speed interval</strong>. This is
+           the same $a = v^2/r$ kinematics developed in the
+           <a href="../kinematics-2d/index.html">2D kinematics topic</a>, now with a friction
+           force in the radial equation.</p>
+        <div class="callout derivation">
+          <div class="co-title">Derivation — the two friction branches</div>
+          <p><strong>Setup.</strong> A car takes a curve of radius $r$ banked at $\theta$ to the
+             horizontal, at constant speed $v$, with static friction available up to
+             $f = \mu_s n$. Axes: inward radial ($x$) and vertical up ($y$). The normal force
+             contributes $n\sin\theta$ inward and $n\cos\theta$ up; friction acts along the
+             road surface, and <em>which way along it</em> is the physics.</p>
+          <p><strong>Branch 1 — fast car ($v &gt; v_{\text{design}}$).</strong> The car tends to
+             slide <em>up</em> the bank (outward), so friction points <em>down</em> the slope:
+             inward component $f\cos\theta$, downward component $-f\sin\theta$. At the sliding
+             threshold $f = \mu_s n$:</p>
+          <p>$$ n\sin\theta + \mu_s n\cos\theta = \frac{mv^2}{r}, \qquad
+             n\cos\theta - \mu_s n\sin\theta = mg.$$</p>
+          <p>Dividing the first equation by the second eliminates $n$ and $m$:</p>
+          <p>$$v_{\max}^2 = rg\,\frac{\tan\theta + \mu_s}{1 - \mu_s\tan\theta}
+             \qquad\text{(DERIVED FORMULA UNDER ASSUMPTIONS — requires } \mu_s\tan\theta &lt; 1\text{)}$$</p>
+          <p><strong>Branch 2 — slow car ($v &lt; v_{\text{design}}$).</strong> The car tends to
+             slide <em>down</em> the bank, so friction points <em>up</em> the slope (outward and
+             upward): the signs of both friction components flip:</p>
+          <p>$$v_{\min}^2 = rg\,\frac{\tan\theta - \mu_s}{1 + \mu_s\tan\theta},$$</p>
+          <p>and if $\mu_s \ge \tan\theta$ the numerator is not positive: $v_{\min} = 0$ — the
+             car can <strong>stop on the bank</strong> without sliding down.</p>
+          <p><strong>The flip point.</strong> At $v = v_{\text{design}} = \sqrt{rg\tan\theta}$
+             (D14's frictionless answer) the required centripetal force comes entirely from the
+             normal force, so <strong>static friction is exactly zero</strong> — it need not push
+             either way. Below it friction points up the slope; above it, down the slope. That
+             direction flip is the discriminating idea the answer options exploit.</p>
+          <p><strong>Numbers (deck convention $g = 9.82\ \mathrm{m/s^2}$).</strong> Take
+             $r = 50$ m, $\theta = 12^\circ$, $\mu_s = 0.40$:
+             $\tan\theta = 0.213$, $rg = 491\ \mathrm{m^2/s^2}$,
+             $v_{\text{design}} = \sqrt{491 \times 0.213} = 10.2$ m/s, and</p>
+          <p>$$v_{\max} = \sqrt{491 \times \frac{0.213 + 0.40}{1 - 0.40\times0.213}}
+             = \sqrt{491 \times 0.6695} = 18.1\ \mathrm{m/s} \;(= 65\ \mathrm{km/h}), \qquad
+             v_{\min} = 0 \;\;(\mu_s = 0.40 &gt; \tan 12^\circ = 0.213).$$</p>
+          <p><strong>Sensitivity.</strong> The same curve resurfaced to $\mu_s = 0.10$ gives
+             $v_{\min} = \sqrt{491\times(0.213-0.10)/(1+0.021)} = 7.4$ m/s and
+             $v_{\max} = \sqrt{491\times(0.313)/(0.979)} = 12.5$ m/s: an icy bank is not just
+             "slower everywhere" — it becomes a corridor you must stay inside, because now you
+             can slide <em>down</em> it too.</p>
+        </div>
+        <div class="callout assumption">
+          <div class="co-title">When the two-branch analysis is valid</div>
+          <ul>
+            <li>Constant speed, point-like car, $r$ measured to the centre of mass, Coulomb
+                friction at its <em>limit</em> only at the two bounds — between them friction
+                sits below $\mu_s n$ and adjusts automatically.</li>
+            <li>$\mu_s\tan\theta &lt; 1$ for a finite $v_{\max}$ (otherwise the model admits no
+                finite upper bound — the vertical equilibrium $n(\cos\theta-\mu_s\sin\theta)=mg$
+                has no solution with friction at its limit, and the car never slides up however
+                fast it goes).</li>
+            <li>No aerodynamic downforce, no banking "dot" of tire contact patch, no drive/brake
+                forces (those would consume friction in the tangential direction and shrink both
+                bounds).</li>
+          </ul>
+        </div>
+        <div class="callout note">
+          <div class="co-title">Connections</div>
+          <p>Where does the approach speed come from? From energy: a car coasting down an entry
+             ramp of height difference $\Delta h$ arrives at
+             $v = \sqrt{v_0^2 + 2g\Delta h}$ (work–energy, no drag) — the bookkeeping of the
+             <a href="../energy-conservation/index.html">energy-conservation topic</a>. And the
+             friction model used here is the same Coulomb pair the
+             <a href="../equations-of-motion/index.html">equations-of-motion topic</a> inserts
+             into numerical simulations, where the two-branch logic becomes an event test at
+             every step.</p>
+        </div>
       </section>
 
       <!-- ================================================================ -->
@@ -1376,7 +1493,7 @@ body.topic-forces .f-eq { overflow-x: auto; }
           <dl>
             <dt>\(w\)</dt><dd>weight = gravitational force [N] [$MLT^{-2}$]</dd>
             <dt>\(m\)</dt><dd>mass [kg] [$M$]</dd>
-            <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [$LT^{-2}$]; $9.82\ \mathrm{m/s^2}$ in this course</dd>
+            <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [$LT^{-2}$]; course standard $9.81\ \mathrm{m/s^2}$ unless a source states otherwise</dd>
             <dt>\(G\)</dt><dd>gravitational constant [N·m²/kg²] [$L^3M^{-1}T^{-2}$]</dd>
           </dl>
           <div class="f-meta">
@@ -1856,6 +1973,9 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <p><strong>Assumptions:</strong> conical pendulum — the bob moves in a horizontal
                circle, the string is massless and taut, the bob is point-like; banked curve —
                constant speed, no lateral friction, the radius is the path of the car.</p>
+            <p><strong>When to use:</strong> any object moving in a horizontal circle at constant
+               speed where the inward force is supplied by tension, the normal force, or static
+               friction alone; the banked-curve form applies when no sideways friction is needed.</p>
             <p><strong>Worked example:</strong> a conical pendulum with $v = 3.0\ \mathrm{m/s}$
                on a circle of radius $R = 0.50\ \mathrm{m}$:
                $$\tan\beta = \frac{9.0}{9.82\times 0.50} = \frac{9.0}{4.91} = 1.833 \;\Longrightarrow\; \beta = \mathbf{61.4^\circ}.$$
@@ -1886,13 +2006,17 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <dt>\(T\)</dt><dd>period of the rotation [s] [$T$]</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Status — EMPIRICAL LAW</strong> (Hooke); the second row is a
-               <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>.</p>
+            <p><strong>Status — DERIVED FORMULA UNDER ASSUMPTIONS</strong> (both rows;
+               Hooke's law is an empirical model of a Hookean spring, valid for small
+               extensions).</p>
             <p><strong>Interpretation:</strong> the spring's extension is what supplies the
                centripetal force, so the unstretched length must be <em>shorter</em> than the
                orbit radius.</p>
             <p><strong>Assumptions:</strong> Hookean spring at the computed extension; gravity
                and friction neglected; massless spring; uniform circular motion.</p>
+            <p><strong>When to use:</strong> any mass on a spring executing uniform circular
+               motion where the spring force alone supplies the centripetal force, or whenever
+               Hooke's law $\vec F_s = -k\vec x$ relates spring force to extension.</p>
             <p><strong>Worked example:</strong> $m = 0.200\ \mathrm{kg}$, $k = 5.0\ \mathrm{N/m}$,
                $T = 3.14\ \mathrm{s}$, $R = 1.0\ \mathrm{m}$:
                $$x_0 = 1.0 - \frac{4(9.8696)(0.200)(1.0)}{5.0\times 3.14^2} = 1.0 - \frac{7.8957}{49.298} = 1.0 - 0.1602 = \mathbf{0.840\ \mathrm{m}},$$
@@ -1922,6 +2046,9 @@ body.topic-forces .f-eq { overflow-x: auto; }
             <p><strong>Assumptions:</strong> the coin is at radius $R/2$ (its own radius is
                $R/2$); it co-rotates without slipping; Coulomb static friction; horizontal
                disk; constant $\omega$.</p>
+            <p><strong>When to use:</strong> any object co-rotating on a horizontal turntable
+               where static friction alone supplies the centripetal force; use the threshold
+               condition $f_s = \mu_s n$ to find the critical period or speed before slipping.</p>
             <p><strong>Worked example:</strong> a disk of radius $R = 0.20\ \mathrm{m}$ with
                $\mu_s = 0.30$ and $g = 9.82\ \mathrm{m/s^2}$:
                $$T_{\text{crit}} = 2\pi\sqrt{\frac{0.20}{2\times 0.30\times 9.82}} = 2\pi\sqrt{\frac{0.20}{5.892}} = 2\pi\times 0.18429 = \mathbf{1.158\ \mathrm{s}},$$
@@ -1948,6 +2075,9 @@ body.topic-forces .f-eq { overflow-x: auto; }
                three</em> concurrent forces.</p>
             <p><strong>Assumptions:</strong> rigid body in static equilibrium (or moving with
                constant velocity); coplanar forces.</p>
+            <p><strong>When to use:</strong> any body at rest or constant velocity under the
+           action of concurrent forces; the equilibrium condition $\sum\vec F = 0$ always applies,
+           while Lami's theorem is reserved for exactly three concurrent forces.</p>
             <p><strong>Worked example:</strong> the 2020 Q11/Q12 lamp on two strings: with the
                two string angles $\theta_1$ and $\theta_2$ from the horizontal, resolving the two
                tensions and using
@@ -1981,6 +2111,9 @@ body.topic-forces .f-eq { overflow-x: auto; }
                graph is the acceleration graph scaled by $m$.</p>
             <p><strong>Assumptions:</strong> for the slope rule, a piecewise-linear $v$–$t$ graph
                (the slope is constant on each segment).</p>
+            <p><strong>When to use:</strong> the fictitious-force rule whenever you must work in a
+              non-inertial (accelerating) frame; the slope rule whenever a $v$–$t$ graph is given
+              and the net force (or acceleration) is asked for on each interval.</p>
             <p><strong>Worked example:</strong> Chapter 5 Problem 3 (official answer): the net
                force is $4.0\ \mathrm{N}$ during $t = 6$ s to $t = 10$ s, $0\ \mathrm{N}$ for
                $2.0\ \mathrm{s} \le t \le 6.0\ \mathrm{s}$, and $3.0\ \mathrm{N}$ at
@@ -2647,12 +2780,159 @@ body.topic-forces .f-eq { overflow-x: auto; }
              CH6-P8 are reproduced in the <a href="#exercises">exercise index</a> below, each with
              its official answer and source file.</p>
         </div>
+
+        <h3>5.11 Three fresh worked examples: stacked blocks, the wall-pressed book, the banked curve</h3>
+        <div class="callout note">
+          <div class="co-title">Problem recognition</div>
+          <p>All three ask "what is the largest/smallest force for which nothing slips", and all
+             three are decided by <strong>writing the normal force at the friction interface
+             correctly</strong> — it is $m_A g$ for the top interface of a stack, $F$ for a
+             wall-pressed book, and $n$ from the vertical equation on a bank. Trigger phrases:
+             "block on block", "pressed against the wall", "banked curve / no skidding".</p>
+        </div>
+
+        <h4>Worked example 5.11a (basic) — block on block, force on the bottom block</h4>
+        <p><strong>Problem (original).</strong> Block A (2.0 kg) rests on block B (5.0 kg) on a
+           frictionless floor; $\mu_s = 0.45$ between the blocks. A horizontal force $F$ pulls B.
+           What is the largest $F$ for which A does not slip? ($g = 9.82\ \mathrm{m/s^2}$.)</p>
+        <p><strong>Method.</strong> A is accelerated by friction alone: $m_A a = f_s \le
+           \mu_s m_A g$ — note the normal at the A–B interface is $m_A g$, <em>not</em> the
+           total weight. So $a_{\max} = \mu_s g$ and, for the pair moving together,</p>
+        <p><strong>Algebra, units, result.</strong>
+           $a_{\max} = 0.45 \times 9.82 = 4.42\ \mathrm{m/s^2}$;
+           $F_{\max} = (m_A + m_B)\,a_{\max} = 7.0 \times 4.42 = 30.9\ \mathrm{N}$.</p>
+        <p><strong>Verification.</strong> At threshold the friction on A is
+           $f = m_A a_{\max} = 2.0 \times 4.42 = 8.84\ \mathrm{N}$, exactly
+           $\mu_s m_A g = 8.84\ \mathrm{N}$ ✔; below threshold $f &lt; 8.84$ N and nothing
+           slips ✔. Units: $[\mu_s m_A g] = \mathrm{kg\,m/s^2} = \mathrm{N}$ ✔.</p>
+        <p><strong>Trap.</strong> Using the wrong normal for the interface:
+           $a_{\max} = \mu_s m_B g / m_A = 11.0\ \mathrm{m/s^2}$ (from $m_B g$) gives
+           $F_{\max} = 77$ N — 2.5× too large. The interface between A and B carries only A's
+           weight. Compare summer2025 Q8, where the pull acts on the <em>top</em> block of a
+           stack instead: same physics, different body carries the friction, different answer.</p>
+
+        <h4>Worked example 5.11b (standard) — the book pressed against a wall</h4>
+        <p><strong>Problem (original).</strong> A 1.5 kg book is held against a vertical wall by a
+           horizontal force $F$; $\mu_s = 0.35$ between book and wall. Find the smallest $F$ that
+           holds the book, and the friction force when $F = 60$ N. ($g = 9.82\ \mathrm{m/s^2}$.)</p>
+        <p><strong>Method.</strong> Vertical equilibrium: $f_s = mg$ — the friction
+           <em>value</em> is fixed by gravity, and $\mu_s F$ is only its <em>upper limit</em>.
+           The normal force is $n = F$ (horizontal equilibrium).</p>
+        <p><strong>Algebra, units, result.</strong>
+           $f_{s,\max} = \mu_s F \ge mg \Rightarrow F_{\min} = \dfrac{mg}{\mu_s} =
+           \dfrac{1.5 \times 9.82}{0.35} = 42.1\ \mathrm{N}$. At $F = 60$ N the book still hangs
+           in equilibrium, so $f_s = mg = 14.7\ \mathrm{N}$ upward — <em>not</em>
+           $\mu_s F = 21$ N.</p>
+        <p><strong>Verification.</strong> At $F = F_{\min}$ the two views agree:
+           $\mu_s F_{\min} = 0.35 \times 42.1 = 14.7\ \mathrm{N} = mg$ ✔ — which is exactly why
+           the trap is seductive. For $F = 60$ N the naive value 21 N would leave a net upward
+           force of $21 - 14.7 = 6.3$ N: the book would have to accelerate <em>up</em> the wall,
+           which is absurd — the reductio that catches the error ✔.</p>
+        <p><strong>Trap.</strong> Computing friction as $\mu_s F$ whenever a normal force is
+           available. Static friction is an inequality $f_s \le \mu_s n$; its value is set by
+           the other equations, and only at the slipping threshold does equality hold. (For
+           <em>kinetic</em> friction the equality $f_k = \mu_k n$ does hold — the
+           summer2025 Q9 curling stone is that regime.)</p>
+
+        <h4>Worked example 5.11c (hard) — the banked curve, both bounds</h4>
+        <p><strong>Problem (original).</strong> A curve of radius 50 m is banked at 12°; the
+           coefficient of static friction is 0.40. Find the design speed (no friction needed),
+           the maximum speed without skidding up the bank, and whether the car can stop on the
+           bank. ($g = 9.82\ \mathrm{m/s^2}$.)</p>
+        <p><strong>Method.</strong> Two-branch analysis of 2.16: friction down the slope for the
+           fast bound, up the slope for the slow bound, $\mu_s n$ at both limits.</p>
+        <p><strong>Algebra, units, result.</strong>
+           $v_{\text{design}} = \sqrt{rg\tan\theta} = \sqrt{50 \times 9.82 \times 0.2126} =
+           10.2\ \mathrm{m/s}$;
+           $v_{\max} = \sqrt{rg\dfrac{\tan\theta + \mu_s}{1 - \mu_s\tan\theta}} =
+           \sqrt{491 \times \dfrac{0.613}{0.915}} = 18.1\ \mathrm{m/s} = 65\ \mathrm{km/h}$;
+           $v_{\min} = 0$ because $\mu_s = 0.40 &gt; \tan 12^\circ = 0.213$ — the car can even
+           park on the bank without sliding down.</p>
+        <p><strong>Verification.</strong> Limit $\mu_s \to 0$: both bounds collapse to
+           $v_{\text{design}}$, recovering formula 18's frictionless result
+           $\tan\theta = v^2/(rg)$ ✔. Dimension check:
+           $[rg\tan\theta] = \mathrm{m^2/s^2}$, and its square root is a speed ✔.
+           Direction logic: above 10.2 m/s the car tends to slide <em>up</em>, so the friction
+           arrow on the FBD points <em>down</em> the slope — draw it that way and the algebra
+           writes itself.</p>
+        <p><strong>Trap.</strong> Adding "centrifugal force" $mv^2/r$ to the FBD as a real force
+           on the car (the 2020 Q3 distractor family). In the ground frame the FBD has exactly
+           three arrows — $\vec n$, $m\vec g$, $\vec f$ — and their <em>resultant</em> is the
+           inward $mv^2/r$. Drawing four arrows double-counts the acceleration as a force.</p>
+
+        <h3>5.12 Traps and exam strategy: discriminating cases</h3>
+        <p>The items below are pairs that produce <em>different numbers</em> from nearly
+           identical wording. The bold phrase is what to check first.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Discriminating cases with concrete numbers ($g = 9.82\ \mathrm{m/s^2}$ unless the source states otherwise)</caption>
+            <thead><tr><th>Trap</th><th>Discriminating case (numbers)</th><th>Correct response</th><th>Exam / course source</th></tr></thead>
+            <tbody>
+              <tr><td>"Friction equals $\mu N$, always."</td>
+                  <td>Book on a wall pressed with 60 N ($\mu_s = 0.35$, $m = 1.5$ kg):
+                      $\mu_s F = 21$ N vs the true 14.7 N — the naive value would accelerate
+                      the book <strong>upwards</strong>. Check <strong>static vs
+                      kinetic</strong> first.</td>
+                  <td>Static friction is $f_s \le \mu_s n$; its value comes from equilibrium.
+                      Equality only at the slipping threshold (5.11b).</td>
+                  <td>summer2024 Q10 (forces on each box of a three-box stack, answers C, F, E)
+                      — counting which interface is at its limit.</td></tr>
+              <tr><td>"The interface normal is the total weight."</td>
+                  <td>2.0 kg on 5.0 kg, $\mu_s = 0.45$, pull on the bottom block:
+                      $F_{\max} = 30.9$ N with $n = m_A g$; using $m_B g$ gives 77 N, using
+                      $(m_A+m_B)g$ "works" only by algebraic accident. Check <strong>which body
+                      the interface carries</strong>.</td>
+                  <td>Write the FBD of the top block alone: its vertical equation fixes
+                      $n = m_A g$ (5.11a).</td>
+                  <td>summer2025 Q8 (two stacked blocks, 20 N on the top one, official answer
+                      D = 10 m/s²) — the pull on the other block is the discriminating
+                      variation.</td></tr>
+              <tr><td>"The friction arrow keeps its direction."</td>
+                  <td>Box pulled horizontally while accelerating <em>down</em> a rough slope:
+                      friction points <strong>up</strong> the slope even though the motion is
+                      downward — it opposes the tendency along the surface, not "the motion".
+                      On a banked curve the arrow flips at $v_{\text{design}}$ (2.16).</td>
+                  <td>Friction opposes <em>relative sliding (or its tendency)</em> between the
+                      surfaces; decide the direction from the other forces, then compute.</td>
+                  <td>dec2025 Q6 (FBD of the pulled box on a rough slope); 2020 Q13 (sand on a
+                      20° conveyor belt, derived answer A = 1.3 m/s² — the belt's motion sets
+                      the direction).</td></tr>
+              <tr><td>"Add the centrifugal force to the FBD."</td>
+                  <td>Car on the 12° bank at 18 m/s: a four-arrow FBD (adding $mv^2/r$ outward)
+                      double-counts; the correct three-arrow FBD ($\vec n$, $m\vec g$, $\vec f$)
+                      already yields $v_{\max} = 18.1$ m/s. Check <strong>frame</strong>.</td>
+                  <td>In the ground frame the net force <em>is</em> the inward resultant; in the
+                      rotating frame the fictitious force replaces the acceleration — never
+                      both (2.16, 2.15).</td>
+                  <td>2020 Q3 distractor ("a force of motion"); 2020 Q9 (centripetal force
+                      0.452 N, official answer B — inward demand, no fictitious arrow).</td></tr>
+              <tr><td>"One $g$ for the whole course."</td>
+                  <td>Ch. 5 P2 states $g = 9.82\ \mathrm{m/s^2}$; a wall-press book at
+                      $g = 9.81$ would give $F_{\min} = 42.06$ N vs 42.09 N — tiny here, but on
+                      a 3-significant-figure option pair it can decide the mark. Check
+                      <strong>the stated value</strong>.</td>
+                  <td>Read $g$ from the problem; this page follows the deck's 9.82, the 1D/2D
+                      kinematics pages their 9.81.</td>
+                  <td>Ch. 5 P2 (exercise set, 9.82); the course decks and official solutions
+                      use 9.82 unless a problem states otherwise.</td></tr>
+              <tr><td>"Angles: from the vertical or from the horizontal?"</td>
+                  <td>Conical pendulum at $v = 3.0$ m/s, $R = 0.50$ m: $\beta = 61.4^\circ$
+                      from the <strong>vertical</strong>; the complement $28.6^\circ$ (from the
+                      horizontal) is offered as a distractor. Check <strong>the reference
+                      line</strong>.</td>
+                  <td>$\tan\beta = v^2/(gR)$ is defined from the vertical; convert before
+                      comparing with options (formula 18).</td>
+                  <td>201705 Q5 (tension version, official answer C = 66°, complement 25° is
+                      option A).</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- ================================================================ -->
       <section id="calculators">
         <h2>Calculators</h2>
-        <p>Five calculators, all following the <code>Phys.calculator(spec)</code> contract:
+        <p>Six calculators, all following the <code>Phys.calculator(spec)</code> contract:
            <code>solve()</code> validates its own inputs first (the headless test harness calls
            <code>solve()</code> directly, bypassing the browser form), returns
            <code>{ result, steps, method, warning }</code> on success or
@@ -2670,11 +2950,12 @@ body.topic-forces .f-eq { overflow-x: auto; }
              matching the course deck and the official solutions.</p>
         </div>
 
-        <div id="calc-slot-1"></div>
-        <div id="calc-slot-2"></div>
-        <div id="calc-slot-3"></div>
-        <div id="calc-slot-4"></div>
-        <div id="calc-slot-5"></div>
+        <div id="forces-atwood-machine"></div>
+        <div id="forces-incline-block"></div>
+        <div id="forces-friction-angled-pull"></div>
+        <div id="forces-terminal-speed"></div>
+        <div id="forces-three-block-tensions"></div>
+        <div id="calc-slot-6"></div>
       </section>
 
       <!-- ================================================================ -->
@@ -2705,6 +2986,25 @@ body.topic-forces .f-eq { overflow-x: auto; }
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$Ma = Mg - T,\qquad ma = T - mg,\qquad a = \frac{(M-m)g}{M+m},\qquad T = \frac{2Mmg}{M+m}$$</div>
+            <dl>
+              <dt>\(M\)</dt><dd>heavy mass [kg] [$M$]</dd>
+              <dt>\(m\)</dt><dd>light mass [kg] [$M$]</dd>
+              <dt>\(T\)</dt><dd>rope tension, same on both sides [N] [$MLT^{-2}$]</dd>
+              <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [$LT^{-2}$]</dd>
+              <dt>\(a\)</dt><dd>common acceleration magnitude [m/s²] [$LT^{-2}$]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status — DERIVED FORMULA UNDER ASSUMPTIONS</strong> (ideal pulley and
+                 rope; Newton's second law applied to each mass).</p>
+              <p><strong>Interpretation:</strong> the heavy mass falls and the light mass rises
+                 with the same acceleration magnitude; the tension lies strictly between $mg$ and
+                 $Mg$.</p>
+              <p><strong>Assumptions:</strong> massless frictionless pulley; massless inextensible
+                 rope; no air resistance; constant $g$; point masses.</p>
+              <p><strong>When to use:</strong> two masses hanging over one pulley (Atwood
+                 machine); any system where two bodies share one acceleration through an ideal
+                 rope.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2789,6 +3089,30 @@ body.topic-forces .f-eq { overflow-x: auto; }
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$n = mg\cos\theta,\qquad f_s \le \mu_s n,\qquad f_k = \mu_k n,\qquad a = g(\sin\theta-\mu_k\cos\theta),\qquad \tan\theta_{\text{slide}} = \mu_s$$</div>
+            <dl>
+              <dt>\(n\)</dt><dd>normal force [N] [$MLT^{-2}$]</dd>
+              <dt>\(m\)</dt><dd>block mass [kg] [$M$]</dd>
+              <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [$LT^{-2}$]</dd>
+              <dt>\(\theta\)</dt><dd>slope inclination from the horizontal [rad] [dimensionless]</dd>
+              <dt>\(\mu_s,\mu_k\)</dt><dd>static/kinetic friction coefficients [–] [dimensionless]</dd>
+              <dt>\(f_s,f_k\)</dt><dd>static/kinetic friction force [N] [$MLT^{-2}$]</dd>
+              <dt>\(a\)</dt><dd>acceleration down the slope [m/s²] [$LT^{-2}$]</dd>
+              <dt>\(\theta_{\text{slide}}\)</dt><dd>critical inclination at which sliding begins [rad] [dimensionless]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status — DERIVED FORMULA UNDER ASSUMPTIONS</strong> (Coulomb friction on
+                 a rigid incline; static branch holds while the block sticks, kinetic branch once
+                 it slides).</p>
+              <p><strong>Interpretation:</strong> static friction adapts to exactly hold the
+                 block up to its limit $\mu_s n$; once sliding starts, friction drops to the
+                 fixed value $\mu_k n$ and the acceleration becomes constant.</p>
+              <p><strong>Assumptions:</strong> rigid inclined plane at fixed angle; block does
+                 not tip or roll; Coulomb friction with $\mu_s > \mu_k$; no air resistance;
+                 block released from rest.</p>
+              <p><strong>When to use:</strong> any block on a ramp where you need the normal
+                 force, the friction regime, or the acceleration; the threshold $\tan\theta =
+                 \mu_s$ tells whether the block slides at all.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2888,6 +3212,31 @@ body.topic-forces .f-eq { overflow-x: auto; }
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$F_D = \tfrac12 C\rho A v^2,\qquad m\frac{dv}{dt} = mg - \tfrac12 C\rho A v^2,\qquad v_T = \sqrt{\frac{2mg}{C\rho A}},\qquad v_T \propto \sqrt m$$</div>
+            <dl>
+              <dt>\(F_D\)</dt><dd>drag force [N] [$MLT^{-2}$]</dd>
+              <dt>\(C\)</dt><dd>drag coefficient [–] [dimensionless]</dd>
+              <dt>\(\rho\)</dt><dd>fluid density [kg/m³] [$ML^{-3}$]</dd>
+              <dt>\(A\)</dt><dd>cross-sectional area [m²] [$L^2$]</dd>
+              <dt>\(v\)</dt><dd>speed [m/s] [$LT^{-1}$]</dd>
+              <dt>\(m\)</dt><dd>falling body mass [kg] [$M$]</dd>
+              <dt>\(g\)</dt><dd>gravitational field strength [m/s²] [$LT^{-2}$]</dd>
+              <dt>\(v_T\)</dt><dd>terminal speed [m/s] [$LT^{-1}$]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status — APPROXIMATION</strong> (quadratic drag at large Reynolds
+                 number). The terminal-speed expressions are
+                 <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>; $v_T \propto \sqrt m$ is a
+                 scaling result for fixed $C,\rho,A$.</p>
+              <p><strong>Interpretation:</strong> terminal speed is a <em>balance</em> between
+                 gravity's pull and the fluid's drag, not a new force; drag grows as $v^2$ so
+                 terminal speed grows only as $\sqrt m$.</p>
+              <p><strong>Assumptions:</strong> incompressible homogeneous fluid; rigid body;
+                 steady relative flow; constant $C$, $A$, $\rho$; no buoyancy; no added mass;
+                 steady state reached.</p>
+              <p><strong>When to use:</strong> whenever a body falls through a fluid and reaches
+                 a steady terminal speed; the $\sqrt m$ scaling compares bodies sharing the same
+                 parachute (same $C$, $A$, $\rho$).</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -3699,7 +4048,7 @@ body.topic-forces .f-eq { overflow-x: auto; }
       };
     }
   });
-  const slot1 = document.getElementById("calc-slot-1");
+  const slot1 = document.getElementById("forces-atwood-machine");
   if (slot1) slot1.appendChild(calcAtwood.node);
 
   /* ================================================================
@@ -3805,7 +4154,7 @@ body.topic-forces .f-eq { overflow-x: auto; }
       };
     }
   });
-  const slot2 = document.getElementById("calc-slot-2");
+  const slot2 = document.getElementById("forces-incline-block");
   if (slot2) slot2.appendChild(calcIncline.node);
 
   /* ================================================================
@@ -3870,7 +4219,7 @@ body.topic-forces .f-eq { overflow-x: auto; }
       };
     }
   });
-  const slot3 = document.getElementById("calc-slot-3");
+  const slot3 = document.getElementById("forces-friction-angled-pull");
   if (slot3) slot3.appendChild(calcAngled.node);
 
   /* ================================================================
@@ -3926,7 +4275,7 @@ body.topic-forces .f-eq { overflow-x: auto; }
       };
     }
   });
-  const slot4 = document.getElementById("calc-slot-4");
+  const slot4 = document.getElementById("forces-terminal-speed");
   if (slot4) slot4.appendChild(calcTerminal.node);
 
   /* ================================================================
@@ -3987,8 +4336,106 @@ body.topic-forces .f-eq { overflow-x: auto; }
       };
     }
   });
-  const slot5 = document.getElementById("calc-slot-5");
+  const slot5 = document.getElementById("forces-three-block-tensions");
   if (slot5) slot5.appendChild(calcThree.node);
+  /* ------------------------------------------- 6. banked curve with friction */
+  const calcBanked = Phys.calculator({
+    id: "forces-banked-with-friction",
+    title: "Banked curve with friction — design speed and the two skidding bounds",
+    equation: "v_{\\text{design}} = \\sqrt{rg\\tan\\theta}, \\quad v_{\\max}^2 = rg\\,\\frac{\\tan\\theta+\\mu_s}{1-\\mu_s\\tan\\theta}, \\quad v_{\\min}^2 = rg\\,\\frac{\\tan\\theta-\\mu_s}{1+\\mu_s\\tan\\theta}",
+    description: "A car takes a curve of radius r banked at angle θ, with static friction " +
+                 "coefficient μs available. The calculator gives the design speed at which no " +
+                 "friction is needed, the fastest speed before the car skids up the bank, and " +
+                 "the slowest speed before it slides down — including the case where it can " +
+                 "stop on the bank. Pairs with 2.16 and worked example 5.11c.",
+    fields: [
+      { key: "r", label: "Curve radius", unit: "m", value: 50.0, step: "0.1", min: 0.001, max: 100000 },
+      { key: "theta", label: "Banking angle θ", unit: "°", value: 12.0, step: "0.5", min: 0, max: 89.9 },
+      { key: "mu", label: "Static friction coefficient μs", unit: "", value: 0.40, step: "0.01", min: 0, max: 2 },
+      { key: "g", label: "Gravity", unit: "m/s²", value: 9.82, step: "0.01", min: 0.1, max: 30 }
+    ],
+    solve: (v) => {
+      /* --- validate FIRST: the harness calls solve() directly --- */
+      if (!isFinite(v.r) || v.r <= 0) return { error: "The curve radius must be a positive number (m)." };
+      if (v.r > 100000) return { error: "The curve radius must not exceed 100000 m." };
+      if (!isFinite(v.theta) || v.theta < 0 || v.theta >= 90) {
+        return { error: "The banking angle must lie in [0°, 90°)." };
+      }
+      if (!isFinite(v.mu) || v.mu < 0) return { error: "The friction coefficient cannot be negative." };
+      if (v.mu > 2) return { error: "The friction coefficient must not exceed 2." };
+      if (!isFinite(v.g) || v.g <= 0) return { error: "Gravity must be a positive number (m/s²)." };
+
+      const th = v.theta * Math.PI / 180;
+      const tan = Math.tan(th);
+      const rg = v.r * v.g;
+      const vDesign = Math.sqrt(rg * tan);
+      const flipsUp = v.mu >= tan;
+      const noUpperBound = v.mu * tan >= 1;
+      const vMax = noUpperBound ? null : Math.sqrt(rg * (tan + v.mu) / (1 - v.mu * tan));
+      const vMin = flipsUp ? 0 : Math.sqrt(rg * (tan - v.mu) / (1 + v.mu * tan));
+
+      const steps = [];
+      steps.push("Design speed (friction exactly zero, the normal force alone turns the car): " +
+                 "$v_{\\text{design}} = \\sqrt{rg\\tan\\theta} = \\sqrt{" + Phys.fmt(rg) +
+                 " \\times " + Phys.fmt(tan) + "} = " + Phys.fmt(vDesign) + "\\,\\mathrm{m/s}$.");
+      if (noUpperBound) {
+        steps.push("Fast bound: $\\mu_s\\tan\\theta = " + Phys.fmt(v.mu * tan) +
+                   " \\ge 1$, so this model admits **no finite maximum** — with this much " +
+                   "friction the car never slides up the bank, whatever its speed.");
+      } else {
+        steps.push("Fast bound — friction at its limit pointing **down** the slope: " +
+                   "$v_{\\max} = \\sqrt{rg\\,(\\tan\\theta+\\mu_s)/(1-\\mu_s\\tan\\theta)} = " +
+                   "$" + Phys.fmt(vMax) + "\\,\\mathrm{m/s}$.");
+      }
+      if (flipsUp) {
+        steps.push("Slow bound: $\\mu_s = " + Phys.fmt(v.mu) + " \\ge \\tan\\theta = " +
+                   Phys.fmt(tan) + "$, so $v_{\\min} = 0$ — the car can stop on the bank " +
+                   "without sliding down.");
+      } else {
+        steps.push("Slow bound — friction at its limit pointing **up** the slope: " +
+                   "$v_{\\min} = \\sqrt{rg\\,(\\tan\\theta-\\mu_s)/(1+\\mu_s\\tan\\theta)} = " +
+                   "$" + Phys.fmt(vMin) + "\\,\\mathrm{m/s}$ — below this speed the car " +
+                   "slides down the bank.");
+      }
+      steps.push("Verification (limit): as $\\mu_s \\to 0$ both bounds collapse to " +
+                 "$v_{\\text{design}}$, recovering the frictionless result " +
+                 "$\\tan\\theta = v^2/(rg)$ of formula 18 ✓.");
+      steps.push("Dimensional check: $[rg\\tan\\theta] = \\mathrm{m^2/s^2}$, and its square " +
+                 "root is a speed ✓.");
+      steps.push("Direction logic: above the design speed the car tends to slide **up** the " +
+                 "bank, so the friction arrow points down the slope; below it, up the slope. " +
+                 "At exactly the design speed static friction is zero.");
+
+      const parts = [];
+      parts.push(noUpperBound ? "v_max: no finite maximum in this model"
+                              : "v_max = " + Phys.num(vMax, "m/s", 4) + " (" +
+                                Phys.num(vMax * 3.6, "km/h", 3) + ")");
+      parts.push(flipsUp ? "v_min = 0 (can park on the bank)"
+                         : "v_min = " + Phys.num(vMin, "m/s", 4));
+      parts.push("design speed " + Phys.num(vDesign, "m/s", 4));
+
+      return {
+        result: parts.join(" · "),
+        steps: steps,
+        warning: (v.mu > 0 && !flipsUp && !noUpperBound)
+          ? "Between v_min and v_max the friction force sits below its limit μs·n and adjusts " +
+            "automatically; only at the two bounds does it reach μs·n."
+          : (noUpperBound
+              ? "An unusually large μs·tanθ: the skid-up bound disappears. Real cars are still " +
+                "limited by tire physics and by the tangential friction consumed by driving or " +
+                "braking, which this model ignores."
+              : null),
+        method: "Two Newton-2 equations per branch — radial (inward) and vertical — with the " +
+                "friction force at its Coulomb limit μs·n, pointing down the slope for the " +
+                "fast bound and up the slope for the slow bound. Dividing the radial equation " +
+                "by the vertical one eliminates n and m and gives the two bounds. " +
+                "**Assumptions:** constant speed, point-like car, r measured to the centre of " +
+                "mass, no aerodynamic downforce, no drive/brake forces, Coulomb friction."
+      };
+    }
+  });
+  const slot6 = document.getElementById("calc-slot-6");
+  if (slot6) slot6.appendChild(calcBanked.node);
 
   /* ================================================================
      Simulations

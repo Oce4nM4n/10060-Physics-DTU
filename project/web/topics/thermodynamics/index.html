@@ -400,6 +400,10 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
 
         <div class="formula">
           <div class="f-eq">$$\sum_i Q_i = 0 \quad\text{(calorimetry balance)} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS)}$$</div>
+          <dl>
+            <dt>\(Q_i\)</dt><dd>heat transfer of body \(i\), positive when gained [J] [ML²T⁻²]</dd>
+            <dt>\(i\)</dt><dd>index over the bodies in the isolated system (dimensionless)</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Interpretation:</strong> in an isolated system the heat gained by the cold
                bodies equals the heat lost by the hot ones.</p>
@@ -662,6 +666,11 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
 
         <div class="formula">
           <div class="f-eq">$$\frac{p_1 V_1}{T_1} = \frac{p_2 V_2}{T_2} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS: combined gas law, constant } n\text{)}$$</div>
+          <dl>
+            <dt>\(p_1,V_1,T_1\)</dt><dd>initial pressure [Pa], volume [m³], temperature [K]</dd>
+            <dt>\(p_2,V_2,T_2\)</dt><dd>final pressure [Pa], volume [m³], temperature [K]</dd>
+            <dt>\(n\)</dt><dd>amount of gas, held fixed [mol]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Interpretation:</strong> for a fixed amount of gas the product
                <code>pV/T</code> is invariant.</p>
@@ -675,6 +684,12 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
 
         <div class="formula">
           <div class="f-eq">$$\left(p + a\frac{n^2}{V^2}\right)(V - nb) = nRT \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS: van der Waals, first correction)}$$</div>
+          <dl>
+            <dt>\(p,V,n,T\)</dt><dd>pressure [Pa], volume [m³], amount [mol], temperature [K]</dd>
+            <dt>\(a\)</dt><dd>intermolecular-attraction parameter [Pa·m⁶/mol²]</dd>
+            <dt>\(b\)</dt><dd>excluded-volume parameter [m³/mol]</dd>
+            <dt>\(R\)</dt><dd>gas constant, 8.314 J/(mol·K)</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Interpretation:</strong> <code>a</code> corrects for intermolecular
                attraction (which lowers the measured pressure) and <code>b</code> for the
@@ -736,6 +751,12 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
 
         <div class="formula">
           <div class="f-eq">$$v_p = \sqrt{\frac{2k_B T}{m}}, \quad v_{\text{mean}} = \sqrt{\frac{8k_B T}{\pi m}}, \quad v_{\text{rms}} = \sqrt{\frac{3k_B T}{m}} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS: classical, dilute gas)}$$</div>
+          <dl>
+            <dt>\(v_p,v_{\text{mean}},v_{\text{rms}}\)</dt><dd>most probable, mean and rms molecular speed [m/s]</dd>
+            <dt>\(k_B\)</dt><dd>Boltzmann constant [J/K]</dd>
+            <dt>\(T\)</dt><dd>absolute temperature [K]</dd>
+            <dt>\(m\)</dt><dd>molecular mass [kg]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Interpretation:</strong> <code>v<sub>p</sub></code> is the peak of the
                distribution, <code>v<sub>mean</sub></code> is the arithmetic mean over molecules,
@@ -810,6 +831,12 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
 
         <div class="formula">
           <div class="f-eq">$$W = \int_{V_1}^{V_2} p\,dV \qquad \text{(DEFINITION: work done by the system, quasi-static path)}$$</div>
+          <dl>
+            <dt>\(W\)</dt><dd>work done by the system [J]</dd>
+            <dt>\(p\)</dt><dd>gas pressure [Pa]</dd>
+            <dt>\(V_1,V_2\)</dt><dd>initial and final volume [m³]</dd>
+            <dt>\(dV\)</dt><dd>infinitesimal volume change [m³]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Interpretation:</strong> the work done by the gas is the signed area
                under the path on a p-V diagram.</p>
@@ -883,6 +910,13 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
 
         <div class="formula">
           <div class="f-eq">$$W = nRT\ln\frac{V_2}{V_1} \quad\text{(isothermal ideal gas)} \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS)}$$</div>
+          <dl>
+            <dt>\(W\)</dt><dd>work done by the system [J]</dd>
+            <dt>\(n\)</dt><dd>amount of gas [mol]</dd>
+            <dt>\(R\)</dt><dd>gas constant, 8.314 J/(mol·K)</dd>
+            <dt>\(T\)</dt><dd>absolute temperature [K]</dd>
+            <dt>\(V_1,V_2\)</dt><dd>initial and final volume [m³]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Interpretation:</strong> an isothermal expansion does work at the cost of
                the heat that flows in; <code>&Delta;E<sub>int</sub> = 0</code> and
@@ -1097,6 +1131,39 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
              surroundings is non-decreasing.</p>
         </div>
 
+        <div class="callout derivation">
+          <div class="co-title">Deeper limit check — deriving the reversible adiabatic law</div>
+          <p><strong>Start from:</strong> the first law $\mathrm{d}E_{\text{int}}=\mathrm{d}Q-p\,\mathrm{d}V$,
+             the ideal-gas law $pV=nRT$, and a reversible adiabatic change ($\mathrm{d}Q=0$).</p>
+          <ol>
+            <li>For an ideal gas with constant $C_V$, $\mathrm{d}E_{\text{int}}=nC_V\,\mathrm{d}T$.
+                With $\mathrm{d}Q=0$,
+                $nC_V\,\mathrm{d}T=-p\,\mathrm{d}V$.</li>
+            <li>Differentiate $pV=nRT$:
+                $p\,\mathrm{d}V+V\,\mathrm{d}p=nR\,\mathrm{d}T$.</li>
+            <li>Substitute $\mathrm{d}T=-p\,\mathrm{d}V/(nC_V)$ and use
+                $R=C_p-C_V$:
+                $p\,\mathrm{d}V+V\,\mathrm{d}p=-n(C_p-C_V)\,p\,\mathrm{d}V/(nC_V)$.</li>
+            <li>Collect terms:
+                $V\,\mathrm{d}p=-\gamma p\,\mathrm{d}V$, so
+                $\mathrm{d}p/p=-\gamma\,\mathrm{d}V/V$.</li>
+            <li>Integrate between states 1 and 2:
+                $\ln(p_2/p_1)=-\gamma\ln(V_2/V_1)$, hence
+                $p_1V_1^\gamma=p_2V_2^\gamma$.</li>
+          </ol>
+          <p>$$pV^\gamma=\text{constant},\qquad TV^{\gamma-1}=\text{constant},\qquad
+             Tp^{(1-\gamma)/\gamma}=\text{constant}$$</p>
+          <p><strong>Interpretation:</strong> the exponent is not inserted by hand; it is the
+             consequence of using the same first-law sign convention and an ideal gas whose
+             internal energy depends only on $T$. The temperature falls for expansion because the
+             gas spends internal energy on work.</p>
+          <p><strong>Validity and limits:</strong> this derivation assumes a reversible path, an
+             ideal gas, constant $C_V$ and no phase change. It does <em>not</em> describe a free
+             expansion: that is adiabatic ($Q=0$) but irreversible and has no single quasistatic
+             path, and for an ideal gas it ends at the same $T$. The ideal-gas law breaks down near
+             condensation, and $C_V$ is temperature-dependent over large ranges.</p>
+        </div>
+
         <div class="callout exam">
           <div class="co-title">Exam emphasis</div>
           <p>The relation <code>K<sub>HP</sub> = K<sub>ref</sub> + 1</code> is the most-tested
@@ -1207,6 +1274,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
             <p><strong>Assumptions:</strong> <code>&beta; = 3&alpha;</code> holds only in the
                isotropic small-strain limit; for a liquid column the area is taken to be
                unchanged.</p>
+            <p><strong>When to use:</strong> any question about volume change with temperature: liquid in a thermometer, overflow from a heated container, volumetric expansion of a solid.</p>
             <p><strong>Liquid values (10<sup>&minus;6</sup> K<sup>&minus;1</sup>):</strong>
                ethanol 1100, gasoline 950, glycerin 500, water at 20 &deg;C 210, mercury 180.</p>
             <p><strong>Rearrangements:</strong> <code>&Delta;L = &beta;L<sub>0</sub>&Delta;T</code>
@@ -1265,6 +1333,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                coefficients and to the temperature change.</p>
             <p><strong>Assumptions:</strong> thin layers bonded rigidly, small
                <code>&Delta;T</code>, uniform thickness, small deflections.</p>
+            <p><strong>When to use:</strong> bimetal strip problems: "how much does it bend", curvature of bonded layers with different expansion coefficients.</p>
             <p><strong>Worked example:</strong> steel (<code>&alpha;<sub>1</sub> = 12&times;10<sup>&minus;6</sup></code>)
                bonded to aluminium (<code>&alpha;<sub>2</sub> = 24&times;10<sup>&minus;6</sup></code>),
                each layer 1.0 mm thick, <code>&Delta;T = 100 K</code>:
@@ -1320,6 +1389,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                written per mole of substance instead of per kilogram.</p>
             <p><strong>Assumptions:</strong> as for <code>Q = mc&Delta;T</code>; a pure
                substance with a well-defined molar mass.</p>
+            <p><strong>When to use:</strong> molar-basis heat problems: gases, "how much heat per mole", equipartition-based heat capacities.</p>
             <p><strong>Rearrangements:</strong> <code>C = Q/(n&Delta;T)</code>,
                <code>n = Q/(C&Delta;T)</code>,
                <code>c = C/M</code> with <code>M</code> in kg/mol.</p>
@@ -1402,6 +1472,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                proportional to the thickness and to the conductivity.</p>
             <p><strong>Assumptions:</strong> steady state (no heat stored), one-dimensional flow,
                homogeneous slab, no contact resistance.</p>
+            <p><strong>When to use:</strong> steady-state heat conduction through a slab: "heat current", "rate of heat flow" through a wall or rod.</p>
             <p><strong>Dimensional check:</strong>
                <code>kA&Delta;T/d &rarr; W/(m&middot;K) &middot; m&sup2; &middot; K/m = W</code>.</p>
             <p><strong>Values (W/(m&middot;K)):</strong> Cu 400, Al 240, steel 50, ice 2.2,
@@ -1465,6 +1536,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                difference.</p>
             <p><strong>Assumptions:</strong> <code>h</code> must be looked up for the geometry
                and the flow regime; there is no elementary closed-form law for convection.</p>
+            <p><strong>When to use:</strong> convection heat transfer: Newton's law of cooling, "heat lost to the surroundings".</p>
             <p><strong>Worked example:</strong> air at 5 W/(m&sup2;&middot;K) over a 2.0 m&sup2;
                surface with a 10 K difference: <code>P = 5 &times; 2.0 &times; 10 = 100 W</code>.</p>
             <p><strong>Common mistake:</strong> applying a value of <code>h</code> taken for
@@ -1488,6 +1560,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
             <p><strong>Assumptions:</strong> both temperatures in kelvin, black-body surfaces
                with the same <code>&varepsilon;</code> on both sides (Kirchhoff's law), net
                exchange between two large surfaces.</p>
+            <p><strong>When to use:</strong> radiative heat transfer: Stefan-Boltzmann law, net power between two surfaces at different temperatures.</p>
             <p><strong>Dimensional check:</strong>
                <code>&sigma;&varepsilon;AT<sup>4</sup> &rarr; W/(m&sup2;&middot;K<sup>4</sup>) &middot; m&sup2; &middot; K<sup>4</sup> = W</code>.</p>
             <p><strong>Worked example:</strong> <code>&varepsilon; = 0.90</code>,
@@ -1579,6 +1652,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                attraction (which lowers the measured pressure) and <code>b</code> for the
                excluded volume of the molecules themselves.</p>
             <p><strong>Assumptions:</strong> dilute real gas, first correction only.</p>
+            <p><strong>When to use:</strong> real-gas problems: van der Waals equation when the ideal gas law is not accurate enough.</p>
             <p><strong>Rearrangements:</strong>
                <code>p = nRT/(V - nb) - a n&sup2;/V&sup2;</code>.</p>
             <p><strong>Worked example:</strong> 1.00 mol of nitrogen
@@ -1663,6 +1737,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                the internal energy.</p>
             <p><strong>Assumptions:</strong> Maxwell-Boltzmann distribution; classical,
                non-degenerate gas.</p>
+            <p><strong>When to use:</strong> kinetic theory: molecular speed distribution, "most probable speed", mean speed of gas molecules.</p>
             <p><strong>Ratios:</strong> <code>v<sub>p</sub> : v<sub>mean</sub> : v<sub>rms</sub> = 1 : 1.13 : 1.22</code>.</p>
             <p><strong>Rearrangements:</strong> <code>m = 3k<sub>B</sub>T/v<sub>rms</sub>&sup2;</code>,
                <code>m = 2k<sub>B</sub>T/v<sub>p</sub>&sup2;</code>,
@@ -1693,6 +1768,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                collisions, and the average time between collisions.</p>
             <p><strong>Assumptions:</strong> hard-sphere molecules of diameter <code>d</code>,
                dilute gas.</p>
+            <p><strong>When to use:</strong> kinetic theory: mean free path, collision frequency, "how far between collisions".</p>
             <p><strong>Worked example:</strong> air at 1 atm and 293 K with
                <code>d = 3.7&times;10<sup>&minus;10</sup> m</code>:
                <code>&lambda; = (1.381&times;10<sup>&minus;23</sup>)(293)/(1.414 &times; 3.1416 &times; (3.7&times;10<sup>&minus;10</sup>)&sup2; &times; 1.013&times;10<sup>5</sup>) = 6.6&times;10<sup>&minus;8</sup> m = 66 nm</code>,
@@ -1715,6 +1791,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                degrees of freedom, not mass.</p>
             <p><strong>Assumptions:</strong> classical regime, equipartition per quadratic term,
                no interactions; <code>d</code> depends on the temperature (modes freeze out).</p>
+            <p><strong>When to use:</strong> ideal-gas heat capacity at constant volume: equipartition, degrees of freedom.</p>
             <p><strong>Values:</strong> monatomic <code>d = 3</code> &rarr;
                <code>C<sub>V</sub> = 3R/2 = 12.5 J/(mol&middot;K)</code>; diatomic
                <code>d = 5</code> &rarr; <code>C<sub>V</sub> = 5R/2 = 20.8 J/(mol&middot;K)</code>;
@@ -1746,6 +1823,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                engine).</p>
             <p><strong>Assumptions:</strong> the path is quasi-static (internally balanced, slow),
                so the gas pressure equals the external pressure plus a vanishing difference.</p>
+            <p><strong>When to use:</strong> work done by or on a gas in a thermodynamic process: area under the p-V curve.</p>
             <p><strong>Geometry:</strong> rectangle <code>p&Delta;V</code> (isobar); triangle
                <code>&frac12;(p<sub>1</sub>+p<sub>2</sub>)&Delta;V</code> (straight line);
                <code>&frac12;p<sub>1</sub>&Delta;V</code> (from zero pressure); logarithm
@@ -1809,6 +1887,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                always, by exactly <code>R</code>.</p>
             <p><strong>Assumptions:</strong> ideal gas, quasi-static process, constant heat
                capacities.</p>
+            <p><strong>When to use:</strong> relating heat capacities for an ideal gas: Mayer's relation, gamma = C_p/C_V.</p>
             <p><strong>Values of <code>&gamma;</code>:</strong> monatomic 5/3, diatomic 7/5,
                nonlinear triatomic 4/3.</p>
             <p><strong>Rearrangements:</strong> <code>C<sub>p</sub> = C<sub>V</sub> + R</code>,
@@ -1842,6 +1921,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                <code>Q = W</code>.</p>
             <p><strong>Assumptions:</strong> ideal gas, reversible (quasi-static) isothermal path,
                constant <code>T</code>.</p>
+            <p><strong>When to use:</strong> work done in an isothermal process: expansion or compression at constant temperature.</p>
             <p><strong>Rearrangements:</strong>
                <code>V<sub>2</sub> = V<sub>1</sub>e<sup>W/(nRT)</sup></code>,
                <code>W = nRT ln(V<sub>2</sub>/V<sub>1</sub>)</code>.</p>
@@ -1897,6 +1977,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                geometry differs. The efficiency is the ratio of two rectangles.</p>
             <p><strong>Assumptions:</strong> reversible cycle; entropy is a state variable so the
                width <code>&Delta;S</code> is the same on both isotherms.</p>
+            <p><strong>When to use:</strong> work done in a Carnot cycle or any reversible cycle: (T_h - T_c) * Delta S.</p>
             <p><strong>Rearrangements:</strong> <code>&Delta;S = W/(T<sub>h</sub> &minus; T<sub>c</sub>)</code>,
                <code>Q<sub>h</sub> = T<sub>h</sub>&Delta;S</code>, <code>Q<sub>c</sub> = T<sub>c</sub>&Delta;S</code>.</p>
             <p><strong>Worked example (official numbers):</strong> Danish note 4, exercise 8:
@@ -2037,6 +2118,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                equilibrated at each step; the heat supplied reversibly (a sequence of reservoirs
                at <code>T &minus; dT/2</code>). For the ideal-gas form, isothermal and
                reversible.</p>
+            <p><strong>When to use:</strong> entropy change for heating or cooling a body: Delta S = mc ln(T2/T1).</p>
             <p><strong>Rearrangements:</strong> <code>T<sub>2</sub> = T<sub>1</sub>e<sup>&Delta;S/(mc)</sup></code>,
                <code>&Delta;S = nC<sub>V</sub>ln(T<sub>2</sub>/T<sub>1</sub>) + nR ln(V<sub>2</sub>/V<sub>1</sub>)</code>
                (general ideal gas).</p>
@@ -2061,6 +2143,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
             <p><strong>Assumptions:</strong> the surroundings are treated as a reservoir at a
                fixed temperature <code>T<sub>res</sub></code> (or two reservoirs at
                <code>T<sub>h</sub></code> and <code>T<sub>c</sub></code>).</p>
+            <p><strong>When to use:</strong> second law applications: entropy of the universe, spontaneity of a process.</p>
             <p><strong>Method:</strong> pick a convenient reversible path for the system, then add
                the reservoir term <code>&Delta;S<sub>surr</sub> = &minus;Q<sub>out</sub>/T<sub>res</sub></code>
                (or <code>+Q<sub>in</sub>/T<sub>res</sub></code>).</p>
@@ -2091,6 +2174,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                accessible microstates means larger entropy.</p>
             <p><strong>Assumptions:</strong> isoenergetic ensemble; the classical regime in
                which the phase-space volume is proportional to <code>&Omega;</code>.</p>
+            <p><strong>When to use:</strong> statistical mechanics: entropy from the number of microstates, Boltzmann's formula.</p>
             <p><strong>Rearrangements:</strong>
                <code>\ln\Omega = S/k_B</code>,
                <code>\log_{10}\Omega = S/(k_B\ln 10)</code>.</p>
@@ -2114,6 +2198,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                carry away a given heat at a limited temperature rise.</p>
             <p><strong>Assumptions:</strong> steady flow, constant <code>c</code>, no losses to
                the surroundings, no phase change of the coolant.</p>
+            <p><strong>When to use:</strong> calorimetry: finding mass from heat transferred, specific heat, and temperature change.</p>
             <p><strong>Worked example:</strong> a plant rejecting
                <code>P<sub>C</sub> = 1.70&times;10<sup>3</sup> MW</code> with
                <code>c = 4190 J/(kg&middot;K)</code> and
@@ -2143,6 +2228,7 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
                times the volume change.</p>
             <p><strong>Assumptions:</strong> the path between A and B is a straight line in the
                p-V plane.</p>
+            <p><strong>When to use:</strong> work done at linearly changing pressure: mean pressure approximation.</p>
             <p><strong>Worked example:</strong> the straight path from
                <code>(1.013&times;10<sup>5</sup> Pa, 1.00&times;10<sup>&minus;3</sup> m&sup3;)</code>
                to <code>(2.026&times;10<sup>5</sup> Pa, 3.00&times;10<sup>&minus;3</sup> m&sup3;)</code>:
@@ -3097,11 +3183,122 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
              above are indexed with their official answers and source files in the
              <a href="#exercises">exercise index</a> below.</p>
         </div>
+
+        <h3>5.11 Four original consolidation examples</h3>
+        <p>These examples use different data from the indexed course problems. They are included to
+           practise recognition, method choice, unit discipline and limiting checks.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Original thermodynamics practice set</caption>
+            <thead><tr><th>Level</th><th>Example and recognition</th><th>Method, algebra, result, check</th><th>Trap</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Basic</td>
+                <td><strong>Ice to warm water.</strong> A $0.150\ \mathrm{kg}$ ice cube at
+                    $0.00\ {}^\circ\mathrm{C}$ is converted to liquid water at
+                    $18.0\ {}^\circ\mathrm{C}$. Use $L_f=334\ \mathrm{kJ/kg}$ and
+                    $c=4186\ \mathrm{J/(kg\cdot K)}$.</td>
+                <td><strong>Recognise:</strong> two energy terms, first a phase change at constant
+                    temperature, then a temperature rise. <strong>Solve:</strong>
+                    $Q_1=mL_f=0.150(3.34\times10^5)=5.01\times10^4\ \mathrm{J}$;
+                    $Q_2=mc\Delta T=0.150(4186)(18.0)=1.13\times10^4\ \mathrm{J}$;
+                    $Q=Q_1+Q_2=\mathbf{6.14\times10^4\ \mathrm{J}}$.
+                    <strong>Check:</strong> units are J/kg times kg and J/(kg·K) times kg·K;
+                    the latent term is larger, as expected for water.</td>
+                <td>Do not add a temperature change during melting. Also keep 334 kJ/kg as
+                    $3.34\times10^5\ \mathrm{J/kg}$, not $334\ \mathrm{J/kg}$.</td>
+              </tr>
+              <tr>
+                <td>Standard</td>
+                <td><strong>Aluminium slab.</strong> A $0.250\ \mathrm{kg}$ aluminium block with
+                    $c=900\ \mathrm{J/(kg\cdot K)}$ falls from rest through
+                    $12.0\ \mathrm{m}$. Assume all lost mechanical energy becomes internal energy
+                    in the block and use $g=9.81\ \mathrm{m/s^2}$.</td>
+                <td><strong>Recognise:</strong> a work-energy bridge, not a heat-flow law.
+                    <strong>Solve:</strong> $mc\Delta T=mg h$, so
+                    $\Delta T=gh/c=(9.81)(12.0)/900=0.131\ \mathrm{K}$.
+                    <strong>Check:</strong> the mass cancels; $0.131\ \mathrm{K}$ is plausible for
+                    a $12\ \mathrm{m}$ drop into a large heat capacity.
+                    <strong>Trap:</strong> the required heat is $Q=mc\Delta T=29.4\ \mathrm{J}$,
+                    while the gravitational energy change is $mgh=29.4\ \mathrm{J}$; do not write
+                    $\Delta T=mgh$ without dividing by $c$.</td>
+              </tr>
+              <tr>
+                <td>Standard</td>
+                <td><strong>Layered wall.</strong> A $2.00\ \mathrm{m^2}$ wall has
+                    $d_1=0.100\ \mathrm{m}$ insulation with $k_1=0.0400\ \mathrm{W/(m\cdot K)}$
+                    and $d_2=0.0200\ \mathrm{m}$ board with
+                    $k_2=0.150\ \mathrm{W/(m\cdot K)}$. The inside and outside temperatures are
+                    $22.0\ {}^\circ\mathrm{C}$ and $-5.00\ {}^\circ\mathrm{C}$.</td>
+                <td><strong>Recognise:</strong> steady conduction through layers in series.
+                    <strong>Solve:</strong>
+                    $R_1=d_1/k_1=2.50\ \mathrm{m^2K/W}$,
+                    $R_2=d_2/k_2=0.133\ \mathrm{m^2K/W}$;
+                    $P=A\Delta T/(R_1+R_2)=2.00(27.0)/2.633
+                    =\mathbf{20.5\ \mathrm{W}}$.
+                    <strong>Check:</strong> the temperature drop across each layer is proportional
+                    to its resistance, so the insulation takes nearly all of the drop.
+                    <strong>Trap:</strong> add resistances, not conductivities. Also use kelvin
+                    differences; here $27.0\ \mathrm{K}$ is the same as a Celsius difference.</td>
+              </tr>
+              <tr>
+                <td>Exam-style</td>
+                <td><strong>Reversible, then irreversible route.</strong> One mole of a monatomic
+                    ideal gas has $T_1=350\ \mathrm{K}$ and $V_1=0.0250\ \mathrm{m^3}$. It is
+                    compressed to half the volume. First assume a reversible isothermal path; then
+                    compare with an irreversible path ending at the same state for which
+                    $Q=-2.00\ \mathrm{kJ}$.</td>
+                <td><strong>Recognise:</strong> entropy is a state function, but heat and work are
+                    path-dependent. <strong>Reversible:</strong>
+                    $\Delta S_{\text{sys}}=nR\ln(V_2/V_1)
+                    =8.314\ln(0.5)=-5.76\ \mathrm{J/K}$;
+                    $Q_{\text{rev}}=T\Delta S=-2.02\ \mathrm{kJ}$;
+                    $\Delta S_{\text{surr}}=+5.76\ \mathrm{J/K}$, so
+                    $\Delta S_{\text{univ}}=0$.
+                    <strong>Irreversible same end state:</strong>
+                    $\Delta S_{\text{sys}}=-5.76\ \mathrm{J/K}$ again, but
+                    $\Delta S_{\text{surr}}=-Q/T=+2.00\times10^3/350
+                    =+5.71\ \mathrm{J/K}$, so
+                    $\Delta S_{\text{univ}}=-5.76+5.71=-0.05\ \mathrm{J/K}$.
+                    <strong>Check/interpret:</strong> that negative total is unphysical, so the
+                    stated $Q$ cannot be the only heat transfer for a system isolated from all
+                    other entropy exchanges; a real irreversible compression must reject at least
+                    $2.02\ \mathrm{kJ}$ to a 350 K reservoir. The reversible-limit result is a
+                    bound, not just another calculation.</td>
+                <td>Never use the irreversible $Q$ to compute $\Delta S_{\text{sys}}$ unless the
+                    boundary is truly reversible and isothermal. The state change fixes system
+                    entropy; the path fixes how much entropy is generated elsewhere.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout exam">
+          <div class="co-title">Exam strategy additions</div>
+          <p>When options mix a state function and a path function, first name the quantity:
+             $\Delta E_{\text{int}}$ and $\Delta S$ depend only on states; $Q$ and $W$ depend on
+             path. For a cycle, both $\Delta E_{\text{int}}$ and $\Delta S_{\text{sys}}$ are zero.
+             If a stem says “maximum possible” or “reversible”, use the Carnot or isentropic
+             relation; if it says “real”, “friction” or “fast”, expect a lower efficiency or
+             positive generated entropy. The December-2025 paper used multiple-answer items with no
+             wrong-answer penalty; choose every option you can justify from the sign convention and
+             state-function distinction rather than stopping at the first plausible value.</p>
+        </div>
+
+        <div class="callout note">
+          <div class="co-title">Cross-topic links for the new practice set</div>
+          <p>The mechanical-to-internal-energy bridge is treated with work and energy conservation in
+             <a href="../work-and-energy/index.html">Work and Energy</a>; the device side of COP,
+             refrigerators and heat pumps is developed in
+             <a href="../heat-pumps/index.html">Heat Pumps and Refrigerators</a>; the storage and
+             sustainability comparison is continued in
+             <a href="../sustainability-flywheels/index.html">Sustainability and Flywheel Energy
+             Storage</a>.</p>
+        </div>
       </section>
       <!-- ================================================================ -->
       <section id="calculators">
         <h2>Calculators</h2>
-        <p>Five calculators, all following the <code>Phys.calculator(spec)</code> contract:
+        <p>Six calculators, all following the <code>Phys.calculator(spec)</code> contract:
            <code>solve()</code> validates its own inputs first (the headless test harness calls
            <code>solve()</code> directly, bypassing the browser form), returns
            <code>{ result, steps, method, warning }</code> on success or
@@ -3122,11 +3319,12 @@ body.topic-thermodynamics .ex-hint { font-size: .82rem; color: var(--text-faint)
              Molar masses are in kg/mol, never g/mol.</p>
         </div>
 
-        <div id="calc-slot-1"></div>
-        <div id="calc-slot-2"></div>
-        <div id="calc-slot-3"></div>
+        <div id="thermo-pv-cycle-work"><div id="calc-slot-1"></div></div>
+        <div id="thermo-ideal-gas-state"><div id="calc-slot-2"></div></div>
+        <div id="thermo-carnot-efficiency"><div id="calc-slot-3"></div></div>
         <div id="calc-slot-4"></div>
         <div id="calc-slot-5"></div>
+        <div id="calc-slot-6"></div>
       </section>
       <!-- ================================================================ -->
       <section id="simulations">
@@ -3153,8 +3351,25 @@ then changes the pressure ratio p_B/p_A instead — and p_B always follows from 
 the pressure is not freely draggable.</p>
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
-            <div class="f-eq">$$pV = nRT,\qquad W = \int p\,dV,\qquad \Delta E_{\text{int}} = Q - W,\qquad \Delta E_{\text{int}} = nC_V\Delta T$$</div>
+            <div class="f-eq">$$pV = nRT,\qquad W = \int p\,dV,\qquad \Delta E_{\text{int}} = Q - W,\qquad \Delta E_{\text{int}} = nC_V\Delta T \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS)}$$</div>
             <div class="f-eq">$$pV^{\gamma} = \text{const}\ (\text{adiabatic}),\qquad pV = \text{const}\ (\text{isothermal}),\qquad \Delta S_{\text{sys}} = nC_V\ln\frac{T_2}{T_1} + nR\ln\frac{V_2}{V_1}$$</div>
+            <dl>
+              <dt>\(p,V\)</dt><dd>pressure [Pa], volume [m³]</dd>
+              <dt>\(n\)</dt><dd>amount of gas [mol]</dd>
+              <dt>\(R\)</dt><dd>gas constant, 8.314 J/(mol·K)</dd>
+              <dt>\(T\)</dt><dd>absolute temperature [K]</dd>
+              <dt>\(W\)</dt><dd>work done by the system [J]</dd>
+              <dt>\(\Delta E_{\text{int}},Q\)</dt><dd>change in internal energy, heat supplied [J]</dd>
+              <dt>\(C_V\)</dt><dd>heat capacity at constant volume [J/(mol·K)]</dd>
+              <dt>\(\gamma\)</dt><dd>heat-capacity ratio \(C_p/C_V\) (dimensionless)</dd>
+              <dt>\(\Delta S_{\text{sys}}\)</dt><dd>entropy change between two states [J/K]</dd>
+              <dt>\(T_1,T_2,V_1,V_2\)</dt><dd>initial and final temperature and volume</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> the ideal-gas model's working relations: equation of state, mechanical work, the first law, heat capacity, adiabatic/isothermal constraints, and entropy change between two states.</p>
+              <p><strong>Assumptions:</strong> ideal gas in internal equilibrium; quasi-static (reversible) paths where applicable; fixed amount \(n\).</p>
+              <p><strong>When to use:</strong> as the reference model for the p-V diagram simulation — the first relations to write down for any ideal-gas process.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -3274,8 +3489,22 @@ the pressure is not freely draggable.</p>
              refrigerator or a heat pump.</p>
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
-            <div class="f-eq">$$e_C = 1 - \frac{T_c}{T_h},\qquad W = (T_h - T_c)\Delta S,\qquad Q_h = T_h\Delta S,\qquad Q_c = T_c\Delta S$$</div>
+            <div class="f-eq">$$e_C = 1 - \frac{T_c}{T_h},\qquad W = (T_h - T_c)\Delta S,\qquad Q_h = T_h\Delta S,\qquad Q_c = T_c\Delta S \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS)}$$</div>
             <div class="f-eq">$$pV^{\gamma} = \text{const}\ (\text{adiabats}),\qquad pV = \text{const}\ (\text{isotherms}),\qquad K_{\text{ref}} = \frac{Q_c}{W},\qquad K_{\text{HP}} = \frac{Q_h}{W} = K_{\text{ref}} + 1$$</div>
+            <dl>
+              <dt>\(e_C\)</dt><dd>Carnot efficiency (dimensionless)</dd>
+              <dt>\(T_c,T_h\)</dt><dd>cold and hot reservoir temperature [K]</dd>
+              <dt>\(W\)</dt><dd>net work per cycle [J]</dd>
+              <dt>\(\Delta S\)</dt><dd>entropy change of the working substance [J/K]</dd>
+              <dt>\(Q_h,Q_c\)</dt><dd>heat drawn from / rejected to the reservoirs [J]</dd>
+              <dt>\(K_{\text{ref}},K_{\text{HP}}\)</dt><dd>refrigerator / heat-pump coefficient of performance (dimensionless)</dd>
+              <dt>\(p,V,\gamma\)</dt><dd>pressure [Pa], volume [m³], heat-capacity ratio (dimensionless)</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> Carnot-cycle relations: efficiency fixed by the reservoir temperatures, work and heats per cycle on a T–S diagram, and the adiabats/isotherms on a p-V diagram; the COP applies when the cycle runs backward.</p>
+              <p><strong>Assumptions:</strong> ideal-gas working substance; reversible isotherms and adiabats; infinite reservoirs at fixed \(T_c,T_h\); constant \(\gamma\).</p>
+              <p><strong>When to use:</strong> the theoretical upper bound \(e_C = 1 - T_c/T_h\) for any heat engine operating between two reservoirs.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -3370,8 +3599,22 @@ the pressure is not freely draggable.</p>
              drawn molecules grows.</p>
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
-            <div class="f-eq">$$f(v) = 4\pi\left(\frac{m}{2\pi k_B T}\right)^{3/2}v^2 e^{-mv^2/(2k_B T)},\qquad \int_0^\infty f(v)\,dv = 1$$</div>
+            <div class="f-eq">$$f(v) = 4\pi\left(\frac{m}{2\pi k_B T}\right)^{3/2}v^2 e^{-mv^2/(2k_B T)},\qquad \int_0^\infty f(v)\,dv = 1 \qquad \text{(DERIVED FORMULA UNDER ASSUMPTIONS)}$$</div>
             <div class="f-eq">$$v_p = \sqrt{\frac{2k_B T}{m}},\quad v_{\text{mean}} = \sqrt{\frac{8k_B T}{\pi m}},\quad v_{\text{rms}} = \sqrt{\frac{3k_B T}{m}},\quad \tfrac{1}{2}m\langle v^2\rangle = \tfrac{3}{2}k_B T$$</div>
+            <dl>
+              <dt>\(f(v)\)</dt><dd>speed probability density [s/m]</dd>
+              <dt>\(v\)</dt><dd>molecular speed [m/s]</dd>
+              <dt>\(m\)</dt><dd>molecular mass [kg]</dd>
+              <dt>\(k_B\)</dt><dd>Boltzmann constant [J/K]</dd>
+              <dt>\(T\)</dt><dd>absolute temperature [K]</dd>
+              <dt>\(v_p,v_{\text{mean}},v_{\text{rms}}\)</dt><dd>most probable, mean and rms speed [m/s]</dd>
+              <dt>\(\langle v^2\rangle\)</dt><dd>mean squared speed [m²/s²]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> the probability density of molecular speeds in a classical gas; normalized to one, with characteristic speeds and equipartition fixing the mean kinetic energy.</p>
+              <p><strong>Assumptions:</strong> classical, non-degenerate ideal gas; point molecules with isotropic velocities.</p>
+              <p><strong>When to use:</strong> to convert between temperature and the typical molecular speed in kinetic theory.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -3652,6 +3895,74 @@ the pressure is not freely draggable.</p>
     mono: "monatomic (d = 3)", dia: "diatomic (d = 5)",
     tri: "triatomic, non-linear (d = 6)", air: "air (d = 5)"
   };
+
+  /* ================================================================
+     0. Reversible adiabatic endpoint
+     ================================================================ */
+  const calcAdiabatic = Phys.calculator({
+    id: "thermo-adiabatic-endpoint",
+    title: "Reversible adiabatic ideal-gas endpoint",
+    equation: "pV^\\gamma=\\text{constant},\\quad TV^{\\gamma-1}=\\text{constant},\\quad Q=0",
+    description: "Find the final temperature and pressure, the work done by the gas and the " +
+      "internal-energy change for a reversible, quasistatic adiabatic path. " +
+      "<strong>Sign convention:</strong> $W$ is work done <em>by</em> the gas, so an expansion " +
+      "($V_2&gt;V_1$) gives $W&gt;0$ and cooling. <strong>Validity:</strong> an ideal gas with " +
+      "constant heat capacities and no phase change; not valid for a free expansion.",
+    fields: [
+      { key: "n", label: "Amount of substance", unit: "mol", value: 1.00, step: "0.01", min: 1e-6, max: 1e3 },
+      { key: "T1", label: "Initial temperature", unit: "K", value: 300.0, step: "0.1", min: 1, max: 5000 },
+      { key: "V1", label: "Initial volume", unit: "m³", value: 0.0250, step: "0.0001", min: 1e-8, max: 1e3 },
+      { key: "V2", label: "Final volume", unit: "m³", value: 0.0500, step: "0.0001", min: 1e-8, max: 1e3 },
+      { key: "gamma", label: "Heat-capacity ratio", unit: "", value: 1.40, step: "0.01", min: 1.01, max: 1.8 }
+    ],
+    solve: (v) => {
+      const R = 8.314462618;
+      if (!isFinite(v.n) || v.n <= 0 || v.n > 1e3) {
+        return { error: "Amount of substance must be a positive number in mol (up to 1000 mol)." };
+      }
+      if (!isFinite(v.T1) || v.T1 <= 0 || v.T1 > 5000) {
+        return { error: "Initial temperature must be a positive number in kelvin (1–5000 K)." };
+      }
+      for (const [name, x, lo, hi] of [
+        ["Initial volume", v.V1, 1e-8, 1e3], ["Final volume", v.V2, 1e-8, 1e3]
+      ]) {
+        if (!isFinite(x) || x <= 0 || x < lo || x > hi) {
+          return { error: name + " must be a positive number in cubic metres." };
+        }
+      }
+      if (!isFinite(v.gamma) || v.gamma <= 1.01 || v.gamma > 1.8) {
+        return { error: "The heat-capacity ratio must be greater than 1 and lie in 1.01–1.8." };
+      }
+      const r = v.V2 / v.V1;
+      const CV = R / (v.gamma - 1);
+      const T2 = v.T1 * Math.pow(r, 1 - v.gamma);
+      const p1 = v.n * R * v.T1 / v.V1;
+      const p2 = p1 * Math.pow(r, -v.gamma);
+      const W = v.n * CV * (v.T1 - T2);
+      const dE = -W;
+      return {
+        result: `T₂ = ${Phys.fmt(T2, 4)} K; p₂ = ${Phys.fmt(p2, 4)} Pa; ` +
+                `W = ${Phys.fmt(W, 4)} J; ΔE_int = ${Phys.fmt(dE, 4)} J`,
+        steps: [
+          `Volume ratio: $r=V_2/V_1=${Phys.fmt(r, 5)}$.`,
+          `Temperature: $T_2=T_1r^{1-\\gamma}=${Phys.fmt(v.T1, 5)}(${Phys.fmt(r, 5)})^{` +
+            `${Phys.fmt(1 - v.gamma, 4)}}=${Phys.fmt(T2, 5)}\\ \\mathrm{K}$.`,
+          `Pressure: $p_1=nRT_1/V_1=${Phys.fmt(p1, 5)}\\ \\mathrm{Pa}$ and ` +
+            `$p_2=p_1r^{-\\gamma}=${Phys.fmt(p2, 5)}\\ \\mathrm{Pa}$.`,
+          `Work done by the gas: $W=nC_V(T_1-T_2)=${Phys.fmt(W, 5)}\\ \\mathrm{J}$, with ` +
+            `$C_V=R/(\\gamma-1)=${Phys.fmt(CV, 5)}\\ \\mathrm{J/(mol\\cdot K)}$.`,
+          `First-law check: $Q=0$, so $\\Delta E_{\\text{int}}=-W=${Phys.fmt(dE, 5)}\\ \\mathrm{J}$.`,
+          `Limit check: if $r=1$, every endpoint returns to state 1 and $W=0$.`
+        ],
+        method: "Use the reversible adiabatic state relation $TV^{\\gamma-1}=$ constant, then " +
+          "the first law with $Q=0$. The volume ratio selects compression or expansion; no " +
+          "external pressure or time information is needed.",
+        warning: r === 1 ? "The volumes are equal, so this is no state change." :
+          (r > 1 ? "This is an expansion, so the gas does positive work and cools." :
+            "This is a compression, so work is done on the gas and it warms.")
+      };
+    }
+  });
 
   /* ================================================================
      1. Ideal-gas state solver
@@ -4443,6 +4754,8 @@ the pressure is not freely draggable.</p>
   });
   const slot5 = document.getElementById("calc-slot-5");
   if (slot5) slot5.appendChild(calcEntropy.node);
+  const slot6 = document.getElementById("calc-slot-6");
+  if (slot6) slot6.appendChild(calcAdiabatic.node);
 
   /* ------------------------------------------------------------- sim */
 

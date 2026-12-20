@@ -7883,6 +7883,51 @@ F2026 deck uses 9.82 in one unrelated example).</p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-collisions-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-collisions">Concept explainer — collisions and momentum</h2>
+<h3 id="explainer-collisions-what">What this concept is</h3>
+<p>Up to now the course has tracked a <strong>single body</strong>. A collision changes the unit of analysis to a <strong>system</strong> of two (or more) bodies that push on each other. The key insight is that those push-forces are internal and equal-and-opposite (Newton's third law), so they cancel when you add the equations for the whole system. As a result the <strong>total momentum</strong> of the pair stays fixed throughout the interaction — before, during and after the collision — provided no outside force interferes. Impulse is the book-keeping of a force history: the area under a force–time curve equals the change in momentum it produces.</p>
+<h3 id="explainer-collisions-why">Why it matters</h3>
+<p>Collisions are everywhere: car crashes, sports, billiards, particle accelerators. The same momentum balance that predicts two carts on a track also underlies rocket propulsion and the safety design of crumple zones (a soft crash and a hard crash deliver the same impulse but very different average forces, because force = impulse / time).</p>
+<h3 id="explainer-collisions-basics">Basics — a worked numeric example</h3>
+<p>Consider a 1 kg cart A moving at 2 m/s that hits a stationary 1 kg cart B in a perfectly elastic head-on collision.</p>
+<p>Momentum: m<sub>A</sub>v<sub>A1</sub> + m<sub>B</sub>v<sub>B1</sub> = (1)(2) + (1)(0) = 2 kg·m/s before.</p>
+<p>For equal masses in a 1-D elastic collision the bodies exchange velocities, so after the collision A stops (v<sub>A2</sub> = 0) and B moves off at 2 m/s. Momentum after: (1)(0) + (1)(2) = 2 kg·m/s — unchanged.</p>
+<p>Kinetic energy: ½(1)(2²) = 2 J before; ½(1)(2²) = 2 J after — also unchanged, which is the definition of elastic.</p>
+<p>Had the carts stuck together (perfectly inelastic), momentum would still give 2 = (1+1)v, so v = 1 m/s, but the kinetic energy after would be ½(2)(1²) = 1 J — half the original energy, turned into heat and sound.</p>
+<h3 id="explainer-collisions-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Isolated system only.</strong> Momentum is conserved only when the net external impulse during the collision is negligible. On a rough table, or over a long push, friction/gravity add an external impulse and momentum is not fixed.</li>
+<li><strong>Kinetic energy is not generally conserved.</strong> It is conserved only in elastic collisions. In real collisions some kinetic energy becomes heat, sound and deformation.</li>
+<li><strong>Coefficient of restitution e.</strong> e = 1 elastic, e = 0 perfectly inelastic, 0 &lt; e &lt; 1 in between; it measures how much of the relative approach speed is recovered as separation speed.</li>
+<li><strong>Two dimensions.</strong> Momentum is conserved component by component. In an elastic collision of equal masses with one initially at rest, the two final velocity vectors are at 90° to each other.</li>
+<li><strong>Centre-of-mass frame.</strong> The CM moves at constant velocity (like a free particle) when no external force acts; switching to the CM frame often makes the collision algebra much simpler.</li>
+</ul>
+<h3 id="explainer-collisions-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$\vec p=m\vec v$</td><td>Linear momentum of a body <strong>[DEFINITION]</strong></td><td>kg·m/s</td><td>M L T⁻¹</td></tr>
+<tr><td>$\vec J=\int\vec F\,dt$</td><td>Impulse of a force history (area under F–t curve) <strong>[DEFINITION]</strong></td><td>N·s</td><td>M L T⁻¹</td></tr>
+<tr><td>$F_{\rm av}$</td><td>Average force over an interval <strong>[DEFINITION]</strong></td><td>newton (N)</td><td>M L T⁻²</td></tr>
+<tr><td>$\Delta\vec p$</td><td>Change in momentum, equals impulse <strong>[DEFINITION]</strong></td><td>kg·m/s</td><td>M L T⁻¹</td></tr>
+<tr><td>$e$</td><td>Coefficient of restitution (separation speed / approach speed) <strong>[DEFINITION]</strong></td><td>– (dimensionless)</td><td>1</td></tr>
+<tr><td>$\vec v_{\rm CM}$</td><td>Centre-of-mass velocity of the system <strong>[DEFINITION]</strong></td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$K=\tfrac12mv^2$</td><td>Kinetic energy <strong>[DEFINITION]</strong></td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-collisions-recap">Quick recap</h3>
+<p>For two interacting bodies with no net external impulse, total momentum $\vec p_{A1}+\vec p_{B1}=\vec p_{A2}+\vec p_{B2}$ is constant — during the collision as well as before and after. Impulse $\vec J=\int\vec F\,dt=\Delta\vec p$ is the force-history book-keeping. Kinetic energy is conserved only in elastic collisions; in inelastic collisions it is lost to heat and deformation, while momentum still holds. Use the centre-of-mass frame to simplify, work component by component in 2-D, and remember that momentum conservation requires an isolated system.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2fb8b9aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7892,6 +7937,9 @@ F2026 deck uses 9.82 in one unrelated example).</p>
 <h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="1.-Momentum,-impulse-and-the-impulse%E2%80%93momentum-theorem">1. Momentum, impulse and the impulse–momentum theorem<a class="anchor-link" href="#1.-Momentum,-impulse-and-the-impulse%E2%80%93momentum-theorem">¶</a></h3><p>$$\vec p = m\vec v,\qquad
 \vec J = \int_{t_1}^{t_2}\vec F(t)\,\mathrm dt = \Delta\vec p = \vec p_2-\vec p_1,
 \qquad \vec F_{\mathrm{av}}\,\Delta t = \Delta\vec p$$</p>
+<p><strong>Validity label:</strong> $\vec p=m\vec v$ and $\vec J=\Delta\vec p$ are DEFINITIONS; the impulse–momentum
+theorem $\int\vec F\,dt=\Delta\vec p$ is a DERIVED FORMULA UNDER ASSUMPTIONS (constant mass, inertial frame).
+The average-force relation is exact as a definition.</p>
 <p>The second identity is Newton's second law integrated over time for a body of <strong>constant
 mass</strong> in an <strong>inertial frame</strong>: $\sum\vec F = m\vec a = \mathrm d\vec p/\mathrm dt$.
 Multiplying by $\mathrm dt$ and integrating gives $\int\vec F\,\mathrm dt = \Delta\vec p$.</p>
@@ -7907,6 +7955,8 @@ delivers it in 1 ms and the tank in 100 ms, so the average forces differ by a fa
 <h3 id="2.-Conservation-of-linear-momentum">2. Conservation of linear momentum<a class="anchor-link" href="#2.-Conservation-of-linear-momentum">¶</a></h3><p>$$\vec p_{A1}+\vec p_{B1}=\vec p_{A2}+\vec p_{B2}
 \quad\Longleftrightarrow\quad
 m_1\vec v_{01}+m_2\vec v_{02}=m_1\vec v_1+m_2\vec v_2$$</p>
+<p><strong>Validity label:</strong> FUNDAMENTAL LAW — conservation of total linear momentum for an isolated
+system (no net external impulse), in any inertial frame.</p>
 <p><em>Derivation (Newton's third law).</em> Integrate Newton's second law for A and for B over the
 interaction and add: the internal forces cancel <strong>at every instant</strong>, so the total momentum
 is constant — not merely before and after the collision, but <em>during</em> it.</p>

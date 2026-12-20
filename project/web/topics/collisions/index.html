@@ -336,6 +336,11 @@ body.topic-collisions .sim-graph { width: 100%; height: auto; display: block; }
             <dt>\(m\)</dt><dd>inertial mass [kg] [M]</dd>
             <dt>\(\vec v\)</dt><dd>velocity [m·s⁻¹] [LT⁻¹]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> linear momentum is mass times velocity; it points in the direction of motion and is conserved for an isolated system.</p>
+            <p><strong>Assumptions:</strong> Newtonian mechanics; mass is constant; speeds are small compared with the speed of light.</p>
+            <p><strong>When to use:</strong> collision and explosion problems — apply conservation of momentum only when the net external force on the system is zero.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -507,6 +512,16 @@ body.topic-collisions .sim-graph { width: 100%; height: auto; display: block; }
 
         <div class="formula">
           <div class="f-eq">$$\vec F_{\text{ext,net}} = 0 \;\Longrightarrow\; \frac{\mathrm d\vec P}{\mathrm dt} = 0 \qquad \text{(MATHEMATICAL IDENTITY — the general system form; } \vec P = \sum_i m_i \vec v_i \text{)}$$</div>
+          <dl>
+            <dt>\(\vec F_{\text{ext,net}}\)</dt><dd>net external force on the system [N] [MLT⁻²]</dd>
+            <dt>\(\vec P\)</dt><dd>total momentum of the system [kg·m·s⁻¹] [MLT⁻¹]</dd>
+            <dt>\(t\)</dt><dd>time [s] [T]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> if the net external force is zero, total momentum is constant — momentum conservation for any system.</p>
+            <p><strong>Assumptions:</strong> the system is isolated (net external force zero or negligible during the event).</p>
+            <p><strong>When to use:</strong> collisions, explosions and any system where external impulses are negligible.</p>
+          </div>
         </div>
 
         <div class="callout assumption">
@@ -628,6 +643,18 @@ body.topic-collisions .sim-graph { width: 100%; height: auto; display: block; }
 
         <div class="formula">
           <div class="f-eq">$$e = \frac{v_{\text{separation}}}{v_{\text{approach}}} = \frac{|v_{A2} - v_{B2}|}{|v_{A1} - v_{B1}|} \qquad \text{(APPROXIMATION — empirical quantity defined from the measured relative speeds)}$$</div>
+          <dl>
+            <dt>\(e\)</dt><dd>coefficient of restitution (dimensionless) [1]</dd>
+            <dt>\(v_{\text{separation}}\)</dt><dd>relative speed of separation after impact [m·s⁻¹] [LT⁻¹]</dd>
+            <dt>\(v_{\text{approach}}\)</dt><dd>relative speed of approach before impact [m·s⁻¹] [LT⁻¹]</dd>
+            <dt>\(v_{A1},v_{B1}\)</dt><dd>velocities of A and B before impact [m·s⁻¹] [LT⁻¹]</dd>
+            <dt>\(v_{A2},v_{B2}\)</dt><dd>velocities of A and B after impact [m·s⁻¹] [LT⁻¹]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> the coefficient of restitution measures how "bouncy" a collision is: e = 1 elastic (no kinetic energy lost), e = 0 perfectly inelastic (bodies stick together).</p>
+            <p><strong>Assumptions:</strong> impact is instantaneous and along the line of centres; e is measured from relative speeds and is treated as constant for the collision.</p>
+            <p><strong>When to use:</strong> oblique or head-on collisions where you need the post-impact relative speed from the pre-impact one.</p>
+          </div>
         </div>
 
         <div class="callout warning">
@@ -2309,9 +2336,26 @@ body.topic-collisions .sim-graph { width: 100%; height: auto; display: block; }
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$m_Av_{A1}+m_Bv_{B1}=m_Av_{A2}+m_Bv_{B2},\qquad
-              \tfrac12m_Av_{A1}^2+\tfrac12m_Bv_{B1}^2=\tfrac12m_Av_{A2}^2+\tfrac12m_Bv_{B2}^2$$</div>
+              \tfrac12m_Av_{A1}^2+\tfrac12m_Bv_{B1}^2=\tfrac12m_Av_{A2}^2+\tfrac12m_Bv_{B2}^2
+              \qquad\textbf{FUNDAMENTAL LAW (momentum and energy conservation in an elastic collision)}$$</div>
             <div class="f-eq">$$v_{A1}-v_{B1}=-(v_{A2}-v_{B2}),\qquad
               v_{\text{CM}}=\frac{m_Av_{A1}+m_Bv_{B1}}{m_A+m_B}$$</div>
+            <dl>
+              <dt>\(m_A, m_B\)</dt><dd>masses of bodies A and B [kg] [M]</dd>
+              <dt>\(\vec v_{A1}, \vec v_{B1}\)</dt><dd>velocities before impact [m·s⁻¹] [LT⁻¹]</dd>
+              <dt>\(\vec v_{A2}, \vec v_{B2}\)</dt><dd>velocities after impact [m·s⁻¹] [LT⁻¹]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> for two bodies meeting on a line with no
+                 external impulse, total momentum is unchanged by the contact, and in a
+                 perfectly elastic contact total kinetic energy is unchanged too; the two
+                 conservation equations together determine the outgoing velocities.</p>
+              <p><strong>Assumptions:</strong> the pair is isolated during the collision,
+                 the interaction is internal, the contact is perfectly elastic (no energy
+                 lost to deformation, heat or sound), and rotation is ignored.</p>
+              <p><strong>When to use:</strong> to compute final velocities in a 1D elastic
+                 collision from the masses and initial velocities.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2424,7 +2468,28 @@ body.topic-collisions .sim-graph { width: 100%; height: auto; display: block; }
           <div class="formula">
             <div class="f-eq">$$\vec J=\int\vec F\,\mathrm dt=\Delta\vec p=m\,\Delta\vec v,
               \qquad F_{\text{av}}=\frac{J}{\Delta t},\qquad
-              v(t)=v_0+\frac{1}{m}\int_0^t F\,\mathrm dt$$</div>
+              v(t)=v_0+\frac{1}{m}\int_0^t F\,\mathrm dt
+              \qquad\textbf{FUNDAMENTAL LAW (impulse–momentum theorem)}$$</div>
+            <dl>
+              <dt>\(\vec J\)</dt><dd>impulse, time integral of the contact force [N·s] [MLT⁻¹]</dd>
+              <dt>\(\vec F\)</dt><dd>contact force as a function of time [N] [MLT⁻²]</dd>
+              <dt>\(\Delta\vec p\)</dt><dd>change of momentum [N·s] [MLT⁻¹]</dd>
+              <dt>\(m\)</dt><dd>mass of the body [kg] [M]</dd>
+              <dt>\(\Delta\vec v\)</dt><dd>change of velocity [m·s⁻¹] [LT⁻¹]</dd>
+              <dt>\(F_{\text{av}}\)</dt><dd>average contact force over the contact [N] [MLT⁻²]</dd>
+              <dt>\(\Delta t\)</dt><dd>contact duration [s] [T]</dd>
+              <dt>\(v_0, v(t)\)</dt><dd>velocity before the impulse and at time \(t\) [m·s⁻¹] [LT⁻¹]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> the impulse delivered by a contact force
+                 equals the change of momentum of the body; the same momentum change can be
+                 produced by a strong force acting briefly or a weaker force acting longer.</p>
+              <p><strong>Assumptions:</strong> constant mass during the interval, Newtonian
+                 mechanics, and \(\vec J\) is the net impulse on the body.</p>
+              <p><strong>When to use:</strong> to relate a force pulse (a kick, a crash) to
+                 the resulting change in velocity, or to estimate an average force from a
+                 known momentum change and contact time.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2532,8 +2597,25 @@ body.topic-collisions .sim-graph { width: 100%; height: auto; display: block; }
           <div class="formula">
             <div class="f-eq">$$\vec p_{A1}=\vec p_{A2}+\vec p_{B2},\qquad
               v_{B2}=v_{A1}\cos\alpha,\qquad v_{A2}=v_{A1}\sin\alpha,\qquad
-              \vec v_{A2}\cdot\vec v_{B2}=0$$</div>
+              \vec v_{A2}\cdot\vec v_{B2}=0
+              \qquad\textbf{DERIVED FORMULA UNDER ASSUMPTIONS (2D elastic collision, target at rest, equal masses)}$$</div>
             <div class="f-eq">$$\sin\alpha=\frac{b}{R_A+R_B}$$</div>
+            <dl>
+              <dt>\(\vec p_{A1}, \vec p_{A2}, \vec p_{B2}\)</dt><dd>momentum vectors of the incoming body and the two outgoing bodies [kg·m·s⁻¹] [MLT⁻¹]</dd>
+              <dt>\(v_{A1}\)</dt><dd>incoming speed [m·s⁻¹] [LT⁻¹]</dd>
+              <dt>\(v_{B2}, v_{A2}\)</dt><dd>outgoing speeds of target and incoming body [m·s⁻¹] [LT⁻¹]</dd>
+              <dt>\(\alpha\)</dt><dd>scattering angle measured from the line of centres [°]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation:</strong> momentum is conserved as a vector and
+                 kinetic energy as a scalar; for equal masses in an elastic 2D collision the
+                 outgoing velocity vectors are perpendicular.</p>
+              <p><strong>Assumptions:</strong> identical smooth discs, target initially at
+                 rest, frictionless plane, contact force along the line of centres (no spin),
+                 perfectly elastic contact.</p>
+              <p><strong>When to use:</strong> to find outgoing directions and speeds in an
+                 elastic glancing collision from the impact parameter.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>

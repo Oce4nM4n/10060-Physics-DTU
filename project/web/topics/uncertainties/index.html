@@ -321,6 +321,11 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
             <dt>\(\delta x/x\)</dt><dd>relative uncertainty [dimensionless, 1]</dd>
             <dt>\(\mathrm{SF}\)</dt><dd>significant figures carried by \(x\) [dimensionless, 1]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <span class="badge badge-info">DEFINITION</span> — reporting convention, not a physical law.
+               <strong>Interpretation:</strong> the pair \(x \pm \delta x\) states both the best estimate and how well it is known; the significant figures in \(x\) are fixed by \(\delta x\).</p>
+            <p><strong>Assumptions:</strong> \(\delta x\) is a 1σ standard uncertainty obtained by a stated method. <strong>When to use:</strong> always, when reporting any measured result.</p>
+          </div>
         </div>
 
         <div class="callout assumption">
@@ -372,6 +377,11 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
             <dt>\(\delta x_{\text{syst}}\)</dt><dd>systematic uncertainty [unit of \(x\)]</dd>
             <dt>\(b\)</dt><dd>known bias (subtracted from the value, not added to the uncertainty) [unit of \(x\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — independent propagation of a random and a systematic error source.
+               <strong>Interpretation:</strong> random scatter and systematic bias combine in quadrature; a known bias is subtracted from the value, and only the uncertainty of the correction enters the budget.</p>
+            <p><strong>Assumptions:</strong> the two parts are independent; the systematic part is a standard uncertainty rather than a hard bound. <strong>When to use:</strong> whenever a result carries both repeatability and calibration/reading contributions.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -440,6 +450,11 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
             <dt>\(\sigma\)</dt><dd>Bessel-corrected sample standard deviation [unit of \(x\)]</dd>
             <dt>\(\delta\bar x\)</dt><dd>standard deviation of the mean, SDOM [unit of \(x\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — sample statistics for independent repeated trials.
+               <strong>Interpretation:</strong> \(\bar x\) is the best estimate of the centre; \(\sigma\) is the typical scatter of a single measurement; \(\delta\bar x=\sigma/\sqrt N\) is the uncertainty of the mean.</p>
+            <p><strong>Assumptions:</strong> independent, identically distributed trials with no drift, \(N\ge2\). <strong>When to use:</strong> to summarise repeated measurements and to quote the uncertainty of their mean.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -519,6 +534,11 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
             <dt>\(\sigma\)</dt><dd>standard deviation [unit of \(x\)]</dd>
             <dt>\(z\)</dt><dd>standard score [dimensionless, 1]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — the normal model of measurement scatter.
+               <strong>Interpretation:</strong> \(f(x)\) is the Gaussian probability density; \(z\) counts how many standard deviations a measurement lies from the reference value.</p>
+            <p><strong>Assumptions:</strong> repeated measurements are normally distributed about the true value; \(\delta x\) is a genuine 1σ standard uncertainty; the reference value is exact. <strong>When to use:</strong> for compatibility tests via the standard score and the 68–95–99.7 rule.</p>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -595,6 +615,11 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
             <dt>\(df/dx\)</dt><dd>sensitivity — slope of the model at \(x\) [unit of \(y\) per unit of \(x\)]</dd>
             <dt>\(\delta y\)</dt><dd>propagated uncertainty [unit of \(y\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <span class="badge badge-low">APPROXIMATION</span> — first-order Taylor propagation for one variable.
+               <strong>Interpretation:</strong> the output uncertainty is the input uncertainty magnified by the slope \(|df/dx|\) of the model at the measured point.</p>
+            <p><strong>Assumptions:</strong> \(f\) is differentiable at \(x\); \(\delta x\) is small compared with the scale on which \(f\) curves. <strong>When to use:</strong> to propagate one measured quantity through a known model \(y=f(x)\).</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -680,6 +705,11 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
             <dt>\(\partial f/\partial x_i\)</dt><dd>partial derivative of the model [unit of \(z\) per unit of \(x_i\)]</dd>
             <dt>\(\delta z\)</dt><dd>output uncertainty [unit of \(z\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — first-order multi-variable propagation.
+               <strong>Interpretation:</strong> contributions from independent inputs add in quadrature; perfectly correlated inputs add linearly, giving the conservative bound.</p>
+            <p><strong>Assumptions:</strong> continuous first derivatives; small uncertainties; independent inputs for the quadrature form. <strong>When to use:</strong> to build an uncertainty budget from several measured inputs.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -848,6 +878,11 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
             <dt>\(A,B\)</dt><dd>regression parameters [unit of \(y\)], [unit of \(y\)/unit of \(x\)]</dd>
             <dt>\(r_i\)</dt><dd>residual \(y_i - f(x_i)\) [unit of \(y\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Status:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — least-squares fit under independent, equal-variance residuals; dimensional analysis up to a dimensionless constant.
+               <strong>Interpretation:</strong> \(A,B\) are the unique regression parameters whose residuals balance above and below the line; \(y/h=f(gt^2/h)\) is the dimensional-analysis form of the fall model.</p>
+            <p><strong>Assumptions:</strong> residuals independent and equal-variance; \(x\)-errors negligible; model linear in the parameters. <strong>When to use:</strong> for straight-line fits to experimental data and for finding natural scales by dimensional analysis.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -2166,7 +2201,19 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
           <div class="formula">
             <div class="f-eq">$$\delta z=\sqrt{\sum_i\left(\frac{\partial f}{\partial x_i}\,\delta x_i\right)^{2}},\qquad
             \mathrm{share}_i=\frac{\left(\frac{\partial f}{\partial x_i}\,\delta x_i\right)^{2}}{\delta z^{2}}$$</div>
-            <div class="f-meta"><strong>Model:</strong> \(R=\dfrac{v_0^{2}\sin 2\theta}{g}\)</div>
+            <dl>
+              <dt>\(\delta z\)</dt><dd>output uncertainty on the range \(R\) [m]</dd>
+              <dt>\(\partial f/\partial x_i\)</dt><dd>sensitivity of \(R\) to input \(x_i\) [m per unit of \(x_i\)]</dd>
+              <dt>\(\delta x_i\)</dt><dd>standard uncertainty of input \(x_i\) [unit of \(x_i\)]</dd>
+              <dt>\(\mathrm{share}_i\)</dt><dd>fraction of \(\delta z^2\) contributed by input \(i\) [dimensionless]</dd>
+              <dt>\(v_0,\theta,g\)</dt><dd>launch speed [m/s], launch angle [rad], gravitational acceleration [m/s²]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — first-order propagation for the range model \(R=v_0^2\sin2\theta/g\).
+                 <strong>Interpretation:</strong> \(\delta z\) is the total standard uncertainty of the range; \(\mathrm{share}_i\) is each input's share of the variance budget.</p>
+              <p><strong>Assumptions:</strong> first-order expansion is valid (small uncertainties); the three inputs are independent.</p>
+              <p><strong>When to use:</strong> to rank whether \(v_0\), \(\theta\) or \(g\) dominates the range uncertainty budget.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2247,6 +2294,19 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
             <div class="f-eq">$$\bar x_N=\frac{1}{N}\sum_{i=1}^{N}x_i,\qquad
             \sigma=\sqrt{\frac{\sum_{i=1}^{N}(x_i-\bar x_N)^{2}}{N-1}},\qquad
             \delta\bar x_N=\frac{\sigma}{\sqrt N}$$</div>
+            <dl>
+              <dt>\(\bar x_N\)</dt><dd>running mean of \(N\) trials [unit of \(x\)]</dd>
+              <dt>\(N\)</dt><dd>number of trials [dimensionless]</dd>
+              <dt>\(x_i\)</dt><dd>individual trial [unit of \(x\)]</dd>
+              <dt>\(\sigma\)</dt><dd>standard deviation of a single trial [unit of \(x\)]</dd>
+              <dt>\(\delta\bar x_N\)</dt><dd>standard deviation of the mean [unit of \(x\)]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — sampling statistics for independent normal trials.
+                 <strong>Interpretation:</strong> \(\bar x_N\) converges to the true value \(\mu\); the spread of the mean shrinks as \(\sigma/\sqrt N\).</p>
+              <p><strong>Assumptions:</strong> independent trials drawn from a normal distribution with fixed \(\mu,\sigma\).</p>
+              <p><strong>When to use:</strong> to judge how the mean and its uncertainty stabilise as more trials are taken.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2328,6 +2388,18 @@ body.topic-uncertainties .callout > .co-title > .badge { flex: 0 0 auto; }
           <div class="formula">
             <div class="f-eq">$$f(z)=\frac{1}{\sqrt{2\pi}}e^{-z^{2}/2},\qquad z=\frac{x-\mu}{\delta x},\qquad
             P(|z|\le1)=68.3\%,\quad P(|z|\le2)=95.4\%,\quad P(|z|\le3)=99.7\%$$</div>
+            <dl>
+              <dt>\(f(z)\)</dt><dd>standard normal probability density [dimensionless, 1]</dd>
+              <dt>\(z\)</dt><dd>standard score [dimensionless]</dd>
+              <dt>\(x,\mu\)</dt><dd>measured value, true value [unit of \(x\)]</dd>
+              <dt>\(\delta x\)</dt><dd>standard uncertainty [unit of \(x\)]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — the Gaussian model of measurement error.
+                 <strong>Interpretation:</strong> \(f(z)\) is the standard normal density; the bands give the fractions within \(\pm1\sigma,\pm2\sigma,\pm3\sigma\).</p>
+              <p><strong>Assumptions:</strong> normal scatter about the true value; \(\delta x\) is a 1σ standard uncertainty; \(\mu\) is treated as exact.</p>
+              <p><strong>When to use:</strong> for standard-score compatibility decisions (\(|z|\le2\): consistent, \(|z|>3\): not consistent).</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>

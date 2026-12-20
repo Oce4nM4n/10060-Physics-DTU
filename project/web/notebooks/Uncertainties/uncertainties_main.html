@@ -7814,12 +7814,21 @@ standard score $z = (x-\mu)/\delta x$.</li>
 uncertainty, and recognise when a standard score in the "grey zone" points to a physical
 cause such as air resistance.</li>
 </ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
+<ul>
+<li><strong>A measurement is a claim, not a number.</strong> Every result is reported as $x\pm\delta x$: a central value plus an uncertainty that says how well it is known.</li>
+<li><strong>Precision vs accuracy.</strong> Precision is repeatability (how close repeated readings agree); accuracy is closeness to the true value.</li>
+<li><strong>Random vs systematic error.</strong> Random errors scatter both ways and shrink with averaging ($\delta\bar x=\sigma/\sqrt N$); systematic errors shift all readings one way and are not reduced by averaging.</li>
+<li><strong>Uncertainty propagation.</strong> Independent uncertainties combine in quadrature: absolute uncertainties for sums/differences, fractional uncertainties for products/quotients.</li>
+<li><strong>Standard score.</strong> $z=(x-\mu)/\delta x$ compares a measurement to a reference; $|z|\lesssim2$ is consistent, larger values point to a problem.</li>
+</ul>
 <h2 id="Key-equations-used-here">Key equations used here<a class="anchor-link" href="#Key-equations-used-here">¶</a></h2><table>
 <thead>
 <tr>
 <th>Quantity</th>
 <th>Formula</th>
 <th>Validity condition</th>
+<th>Validity label</th>
 </tr>
 </thead>
 <tbody>
@@ -7827,41 +7836,49 @@ cause such as air resistance.</li>
 <td>Mean</td>
 <td>$\bar x=\frac1N\sum_i x_i$</td>
 <td>same quantity, same conditions</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>Standard deviation</td>
 <td>$\sigma=\sqrt{\frac{\sum_i (x_i-\bar x)^2}{N-1}}$</td>
 <td>$N\ge 2$; Bessel correction</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>Uncertainty of the mean</td>
 <td>$\delta\bar x=\sigma/\sqrt N$</td>
 <td>independent random scatter</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Standard score</td>
 <td>$z=(x_{\rm meas}-\mu)/\delta x_{\rm meas}$</td>
 <td>$\mu$ exact or negligible uncertainty</td>
+<td>DEFINITION</td>
 </tr>
 <tr>
 <td>Single-variable propagation</td>
 <td>$\delta y=\lvert\frac{df}{dx}\rvert\delta x$</td>
 <td>first order, $\delta x$ small</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Multi-variable, independent</td>
 <td>$\delta z=\sqrt{\sum_i\left(\frac{\partial f}{\partial x_i}\delta x_i\right)^2}$</td>
 <td>inputs mutually independent</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Multi-variable, dependent</td>
 <td>$\delta z=\sum_i\lvert\frac{\partial f}{\partial x_i}\delta x_i\rvert$</td>
 <td>inputs share an error source</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
 <td>Relative rule (products/quotients)</td>
 <td>$\frac{\delta z}{z}=\sqrt{\left(\frac{\delta x}{x}\right)^2+\left(\frac{\delta y}{y}\right)^2}$</td>
 <td>independent inputs</td>
+<td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 </tbody>
 </table>
@@ -7899,6 +7916,50 @@ cause such as air resistance.</li>
 </tr>
 </tbody>
 </table>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-uncertainties-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-uncertainties">Concept explainer — measurement uncertainty</h2>
+<h3 id="explainer-uncertainties-what">What this concept is</h3>
+<p>Every measurement has uncertainty: the value you read is never the "true" value exactly, and a result without an uncertainty is not a complete result. Uncertainty is the interval around a measured value within which the true value is expected to lie. Precision describes how close repeated measurements agree with each other; accuracy describes how close a measurement is to the true value. Random errors scatter readings in both directions and shrink with averaging; systematic errors shift all readings one way and do not shrink with averaging. When you combine measured quantities, uncertainties propagate: for a sum or difference, add absolute uncertainties in quadrature; for a product or quotient, add fractional (relative) uncertainties in quadrature.</p>
+<h3 id="explainer-uncertainties-why">Why it matters</h3>
+<p>Uncertainty turns a raw number into a scientific claim. It lets you decide whether an experiment agrees with a theory (do the ranges overlap?), whether one instrument is better than another, and how much confidence to place in a result. Without uncertainty you cannot compare measurement to prediction, so every lab result is reported as value ± uncertainty.</p>
+<h3 id="explainer-uncertainties-basics">Basics — a worked numeric example</h3>
+<p>Measure a rectangular tile: length $L=50.2\pm0.1$ cm, width $W=30.5\pm0.1$ cm. Find the area $A=LW$ and its uncertainty.</p>
+<p>Area: $A=(50.2)(30.5)=1531.1$ cm².</p>
+<p>Fractional uncertainties: $\Delta L/L=0.1/50.2=0.0020$ (0.20%), $\Delta W/W=0.1/30.5=0.0033$ (0.33%).</p>
+<p>For a product, add fractional uncertainties in quadrature: $\Delta A/A=\sqrt{0.0020^2+0.0033^2}=\sqrt{0.000004+0.0000109}=\sqrt{0.0000149}=0.0039$ (0.39%).</p>
+<p>Absolute uncertainty: $\Delta A=0.0039\times1531.1=6.0$ cm², so report $A=1531\pm6$ cm² (round the uncertainty to one or two digits and match the value's decimal place).</p>
+<h3 id="explainer-uncertainties-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Random vs systematic.</strong> Averaging reduces random error but not systematic error; a miscalibrated instrument is precise but inaccurate.</li>
+<li><strong>Quadrature, not raw addition.</strong> Independent uncertainties combine in quadrature (square root of sum of squares); adding them directly overestimates the uncertainty.</li>
+<li><strong>Sums vs products.</strong> For $z=x+y$ or $z=x-y$, add absolute uncertainties $\Delta z=\sqrt{\Delta x^2+\Delta y^2}$. For $z=xy$ or $z=x/y$, add fractional uncertainties.</li>
+<li><strong>Significant figures are not uncertainty.</strong> Writing many digits does not reduce uncertainty; report uncertainty to 1–2 significant figures and round the value to match.</li>
+<li><strong>Correlation.</strong> Quadrature assumes independent errors; if two measurements share a common calibration error, their uncertainties are correlated and quadrature underestimates.</li>
+<li><strong>Resolution limit.</strong> A digital instrument's uncertainty is at least half its smallest division (often taken as one division for a reading).</li>
+</ul>
+<h3 id="explainer-uncertainties-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$x\pm\Delta x$</td><td>Measured value with absolute uncertainty</td><td>depends on quantity</td><td>same as $x$</td></tr>
+<tr><td>$\Delta z=\sqrt{\Delta x^2+\Delta y^2}$</td><td>Uncertainty in sum/difference $z=x\pm y$</td><td>same as $x,y$</td><td>same as $x$</td></tr>
+<tr><td>$\Delta z/z=\sqrt{(\Delta x/x)^2+(\Delta y/y)^2}$</td><td>Fractional uncertainty in product/quotient</td><td>– (dimensionless)</td><td>1</td></tr>
+<tr><td>$\Delta x/x$</td><td>Fractional (relative) uncertainty</td><td>– (dimensionless)</td><td>1</td></tr>
+<tr><td>$u(x)$</td><td>Standard uncertainty of $x$</td><td>same as $x$</td><td>same as $x$</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-uncertainties-recap">Quick recap</h3>
+<p>A measurement is a value plus an uncertainty: $x\pm\Delta x$. Precision is repeatability; accuracy is closeness to truth. Random error averages down; systematic error does not. Combine independent uncertainties in quadrature — absolute uncertainties for sums/differences, fractional uncertainties for products/quotients. Report uncertainty to one or two significant figures and round the central value to match. Without uncertainty, a result cannot be compared to theory or trusted.</p>
+</div>
 </div>
 </div>
 </div>

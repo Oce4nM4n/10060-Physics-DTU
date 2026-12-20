@@ -339,6 +339,11 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
             <dt>\(d\)</dt><dd>distance travelled (path length) [m] [\(\mathsf{L}\)]</dd>
             <dt>\(x_1,x_2\)</dt><dd>positions at the start and end of the interval [m] [\(\mathsf{L}\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> \(\Delta x\) is the signed change of position between two instants; \(d\) is the total path length travelled. The two agree only when the body never reverses direction.</p>
+            <p><strong>Assumptions:</strong> holds by definition for any 1D motion; no assumption about how \(x\) depends on time.</p>
+            <p><strong>When to use:</strong> whenever a problem asks "how far from the start" (displacement) versus "how far actually travelled" (distance).</p>
+          </div>
         </div>
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -378,6 +383,11 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
             <dt>\(v_{\text{av}}\)</dt><dd>average velocity over the interval [m/s] [\(\mathsf{L}\mathsf{T}^{-1}\)]</dd>
             <dt>\(\Delta t\)</dt><dd>elapsed time, \(t_2 - t_1\) [s] [\(\mathsf{T}\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> average velocity is displacement per elapsed time — the slope of the chord of the \(x\)–\(t\) graph over the interval.</p>
+            <p><strong>Assumptions:</strong> valid for any 1D motion over any interval; no constant-acceleration requirement.</p>
+            <p><strong>When to use:</strong> to characterise an interval's overall motion, or to read velocity from the chord of an \(x\)–\(t\) graph.</p>
+          </div>
         </div>
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -414,6 +424,11 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
             <dt>\(v(t)\)</dt><dd>instantaneous velocity at time \(t\) [m/s] [\(\mathsf{L}\mathsf{T}^{-1}\)]</dd>
             <dt>\(v_{\text{av}}\)</dt><dd>time-average of \(v\) over the interval [m/s] [\(\mathsf{L}\mathsf{T}^{-1}\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> instantaneous velocity is the time derivative of position — the slope of the \(x\)–\(t\) tangent — and its magnitude is the speed.</p>
+            <p><strong>Assumptions:</strong> requires \(x(t)\) to be differentiable at \(t\) (no cusp or kink).</p>
+            <p><strong>When to use:</strong> whenever "the velocity at an instant" is needed, or to convert between \(x(t)\) and \(v(t)\).</p>
+          </div>
         </div>
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -451,6 +466,11 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
             <dt>\(a\)</dt><dd>instantaneous acceleration [m/s²] [\(\mathsf{L}\mathsf{T}^{-2}\)]</dd>
             <dt>\(a_{\text{av}}\)</dt><dd>average acceleration over the interval [m/s²] [\(\mathsf{L}\mathsf{T}^{-2}\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> acceleration is the rate of change of velocity — the slope of the \(v\)–\(t\) graph (curvature of \(x\)–\(t\)); it is signed in 1D and can be non-zero while the body slows down.</p>
+            <p><strong>Assumptions:</strong> defined wherever \(v(t)\) is differentiable.</p>
+            <p><strong>When to use:</strong> to relate a velocity change to elapsed time, or to read acceleration from a \(v\)–\(t\) graph.</p>
+          </div>
         </div>
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -610,6 +630,11 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
             <dt>\(y_0\)</dt><dd>release height [m] [\(\mathsf{L}\)]</dd>
             <dt>\(h\)</dt><dd>vertical distance fallen [m] [\(\mathsf{L}\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> near Earth's surface every body falls with the same downward acceleration \(g\) (about 9.81 m/s²), independent of mass; a vertical throw is one parabola with equal ascent and descent times.</p>
+            <p><strong>Assumptions:</strong> \(g\) constant over the fall height; negligible air resistance; uniform field; vacuum.</p>
+            <p><strong>When to use:</strong> for any object dropped or thrown vertically near Earth's surface.</p>
+          </div>
         </div>
         <div class="callout derivation">
           <div class="co-title">Derivation 5 — free fall (E17–E23)</div>
@@ -682,6 +707,11 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
             <dt>\(v_{AB}\)</dt><dd>velocity of A as measured in B's frame [m/s] [\(\mathsf{L}\mathsf{T}^{-1}\)]</dd>
             <dt>\(v_A, v_B\)</dt><dd>velocities of A and B in the lab frame [m/s] [\(\mathsf{L}\mathsf{T}^{-1}\)]</dd>
           </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation:</strong> in 1D all velocities are signed scalars along one axis, so the velocity of A relative to B is the algebraic difference of the two lab-frame velocities.</p>
+            <p><strong>Assumptions:</strong> both objects move on the same axis; the reference frames are inertial (not accelerating).</p>
+            <p><strong>When to use:</strong> to switch between lab frames, or to find how fast one object approaches or recedes from another.</p>
+          </div>
         </div>
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -872,8 +902,93 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
               <tr><td>15</td><td>Conflating velocity and speed.</td>
                   <td>"Negative speed" is meaningless; speed is \(|v|\), always non-negative.</td>
                   <td>Deck: <em>"Farten er altid nul eller positiv; Hastighed er en vektor, mens farten er en skalar."</em></td></tr>
+              <tr><td>16</td><td>Treating the speed through a window as constant.</td>
+                  <td>\(h/\Delta t\) is the <em>average</em> speed across the opening, not the
+                      speed at its top edge. Split the motion at the edge and use
+                      \(h = v_{\text{top}}\Delta t + \tfrac12 g\Delta t^2\) first — see 5.7c
+                      and the window-transit calculator.</td>
+                  <td>Ch. 3 P10–P11 (timed fall past a marked point); the F2026 deck's
+                      12.7 m roof-drop measurement.</td></tr>
+              <tr><td>17</td><td>Writing one position equation for two objects that start at
+                      different times.</td>
+                  <td>A body launched \(\tau\) seconds later keeps its own clock: it inherits a
+                      head start \(\tfrac12 g\tau^2\) and, once both accelerate equally, the
+                      speed gap stays \(g\tau\) forever — the catch-up becomes a
+                      <em>constant-closing-speed</em> problem (the 5.3 method applied
+                      vertically).</td>
+                  <td>Summer Test 2025 Q5 (relative motion between two movers).</td></tr>
+              <tr><td>18</td><td>Ending the motion at the highest point of a ramp.</td>
+                  <td>On a frictionless incline the body decelerates, is instantaneously at
+                      rest, then slides straight back down: \(v\) reverses sign but \(a\)
+                      never disappears. Time up = time down only when the two legs are
+                      geometric mirror images.</td>
+                  <td>The 1D shadow of the inclined-plane problems in the
+                      <a href="../forces/index.html">Forces topic</a> (Ch. 5–6 sets); the same
+                      piecewise structure is tested in December 2025 Q2.</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <h3>2.10 — How constant is \(g\)? A first-principles validity check</h3>
+        <p>Everything in 2.5–2.7 treats \(g\) as a fixed number. That is a modelling choice, and
+           it is worth deriving — once — what happens when it is relaxed, so that "constant
+           \(g\)" becomes a checked approximation instead of an article of faith.</p>
+        <div class="callout derivation">
+          <div class="co-title">Derivation — impact speed when gravity weakens with height</div>
+          <p>Release a body from rest a height \(h\) above the Earth's surface (radius \(R\)) and
+             let the weight follow the inverse-square law. Energy conservation between release
+             and impact gives</p>
+          <p>\[ \tfrac{1}{2}v^2 \;=\; GM\left(\frac{1}{R} - \frac{1}{R+h}\right)
+             \;=\; \frac{GM\,h}{R(R+h)}. \]</p>
+          <p>Writing the surface value as \(g_0 = GM/R^2\) removes \(GM\):</p>
+          <p>\[ v^2 \;=\; \frac{2g_0\,h}{1 + h/R} \qquad
+             \text{[exact for a spherical Earth, no atmosphere, release from rest].} \]</p>
+          <p>For \(h \ll R\), expand \((1 + h/R)^{-1} \approx 1 - h/R\):</p>
+          <p>\[ v^2 \approx 2g_0 h\left(1 - \frac{h}{R}\right), \]</p>
+          <p>so the constant-\(g\) value \(2g_0h\) <em>overestimates</em> \(v^2\) by the
+             fraction \(h/R\), and the speed itself by \(h/(2R)\).</p>
+          <ul>
+            <li><strong>Everyday limit.</strong> For a 45 m fall, \(h/R \approx 7.1\times10^{-6}\)
+                and the speed correction is \(v\cdot h/(2R) \approx 0.0001\) m/s on 29.71 m/s —
+                invisible in the fifth significant figure, and far smaller than anything the
+                exam's data could resolve.</li>
+            <li><strong>Breakdown.</strong> Released from \(h = R\) (one Earth radius up), the
+                exact result is \(v^2 = g_0 R\), i.e. \(v = 7.91\) km/s, while constant \(g\)
+                promises \(\sqrt{2g_0 R} = 11.2\) km/s — a 41 % overestimate. The expansion
+                parameter \(h/R\) is the single number that tells you which regime you are
+                in.</li>
+            <li><strong>Sanity check of the limit.</strong> As \(h \to 0\), the exact formula
+                collapses to \(v^2 = 2g_0 h\), the free-fall engine behind E21 and E28 — the
+                approximation is the \(h \ll R\) limit of the exact law, not a separate
+                axiom.</li>
+          </ul>
+        </div>
+        <div class="callout assumption">
+          <div class="co-title">When each form is valid</div>
+          <ul>
+            <li>\(v^2 = 2g_0h\) needs \(h \ll R\), a constant \(g_0\) over the whole path and a
+                drag-free path.</li>
+            <li>\(v^2 = 2g_0h/(1+h/R)\) keeps the inverse-square field exactly but still assumes
+                no atmosphere and a spherically symmetric Earth.</li>
+            <li>In air, drag dominates long before gravity's variation matters — at 45 m the
+                geometric correction (0.0001 m/s) is negligible beside air resistance, which is
+                the effect the
+                <a href="../equations-of-motion/index.html">equations-of-motion topic</a>
+                models properly.</li>
+          </ul>
+        </div>
+        <div class="callout note">
+          <div class="co-title">Connections</div>
+          <p>The same "is \(g\) constant?" question appears from the other side in K3-P12b
+             (falling <em>through</em> the Earth, where \(a = -(g/R)x\) is the uniform-density
+             result; remarkably its centre speed \(v^2 = g_0R\) equals the surface-impact speed
+             from height \(R\) derived here, though for different reasons). The founding
+             assumptions behind \(g\) itself are the territory of the
+             <a href="../gravitation/index.html">gravitation topic</a>. The exam connection is
+             gentle but real: <strong>May 2017 Q3</strong> has an astronaut time a stone drop on
+             an unknown planet and extract \(g = 2h/t^2\) — legitimate only because the drop
+             height is a negligible fraction of the planet's radius, exactly the \(h/R\) test
+             quantified above.</p>
         </div>
       </section>
       <!-- ================================================================ -->
@@ -2156,11 +2271,104 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
             </tbody>
           </table>
         </div>
+
+        <h3>5.7 — Three fresh worked examples: ramp return, delayed start, window transit</h3>
+        <div class="callout note">
+          <div class="co-title">Problem recognition</div>
+          <p>All three problems are constant-\(g\), and each hides one setup decision that the
+             equations will not make for you: <em>where the motion actually ends</em> (ramp),
+             <em>whose clock is running</em> (delayed start), and <em>which instant a measured
+             time belongs to</em> (window). Trigger phrases: "slides back down", "thrown
+             \(\tau\) seconds later", "passes the window in \(\Delta t\)".</p>
+        </div>
+
+        <h4>Worked example 5.7a (basic) — puck up a frictionless ramp</h4>
+        <p><strong>Problem (original).</strong> A puck is launched up a straight frictionless
+           ramp at 4.0 m/s and decelerates uniformly at 2.0 m/s². How far along the ramp does it
+           get, how long does the climb take, and when does it return to the launch point?</p>
+        <p><strong>Method.</strong> One constant-\(a\) leg up; the return leg is the mirror
+           image. Use \(v^2 = v_0^2 - 2ad\) for the distance and \(t = v_0/a\) for the time.</p>
+        <p><strong>Algebra and units.</strong>
+           \[ d = \frac{v_0^2}{2a} = \frac{(4.0\ \mathrm{m/s})^2}{2(2.0\ \mathrm{m/s^2})}
+              = \frac{16\ \mathrm{m^2/s^2}}{4.0\ \mathrm{m/s^2}} = 4.0\ \mathrm{m}, \qquad
+              t_{\text{up}} = \frac{v_0}{a} = \frac{4.0\ \mathrm{m/s}}{2.0\ \mathrm{m/s^2}}
+              = 2.0\ \mathrm{s}. \]
+           The return leg retraces the same 4.0 m with the same \(|a|\), so the puck is back
+           after \(t = 4.0\) s, moving at 4.0 m/s <em>down</em> the ramp.</p>
+        <p><strong>Verification.</strong> \(v^2 = v_0^2 - 2ad = 16 - 2(2.0)(4.0) = 0\) ✔ at the
+           turn-around point; symmetry gives return speed = launch speed ✔.</p>
+        <p><strong>Trap.</strong> The puck does <em>not</em> stay at the highest point. It is at
+           rest only instantaneously — \(a = 2.0\) m/s² down the ramp acts the whole time, so it
+           slides straight back. (Contrast a puck on a horizontal frictionless table: there
+           \(a = 0\), so arriving at rest means staying at rest.)</p>
+
+        <h4>Worked example 5.7b (standard) — the delayed start</h4>
+        <p><strong>Problem (original).</strong> From a 45 m bridge, ball A is dropped from rest.
+           Ball B is thrown straight down at 15 m/s exactly 1.0 s later. When and where does B
+           catch A? (Take \(g = 9.81\) m/s².)</p>
+        <p><strong>Recognition.</strong> Two bodies, one axis, different start times → write each
+           position with its own clock, or jump straight to relative motion (2.7).</p>
+        <p><strong>Method 1 — relative motion (fast).</strong> At \(t = \tau = 1.0\) s, A has a
+           head start \(d_A = \tfrac12 g\tau^2 = 4.905\) m and moves at \(g\tau = 9.81\) m/s. B
+           launches at 15 m/s, so the closing speed is \(15 - 9.81 = 5.19\) m/s — and it stays
+           5.19 m/s forever, because both gain speed at the same rate \(g\). The gap closes in
+           \(\Delta t = 4.905/5.19 = 0.945\) s.</p>
+        <p><strong>Method 2 — equations (check).</strong>
+           \(x_A = \tfrac12 g t^2\) and \(x_B = v_0(t-\tau) + \tfrac12 g(t-\tau)^2\). Equating
+           and cancelling \(\tfrac12 g t^2\) on both sides:</p>
+        <p>\[ 0 = (v_0 - g\tau)\,t - v_0\tau + \tfrac12 g\tau^2
+           \;\Rightarrow\; t = \frac{v_0\tau - \tfrac12 g\tau^2}{v_0 - g\tau}
+           = \frac{15(1.0) - 4.905}{15 - 9.81} = \frac{10.095}{5.19} = 1.945\ \mathrm{s}. \]</p>
+        <p><strong>Result.</strong> \(t = 1.945\) s after A's release, at a depth
+           \(x = \tfrac12(9.81)(1.945)^2 = 18.56\) m below the bridge — 26.4 m above the
+           water.</p>
+        <p><strong>Units and plausibility.</strong> \([\,g\tau^2\,] = \mathrm{m}\) ✔;
+           \(t = 1.945\ \mathrm{s} &lt; t_{\text{land}} = \sqrt{2(45)/9.81} = 3.03\ \mathrm{s}\)
+           ✔ — the catch really happens in the air.</p>
+        <p><strong>Verification.</strong> Speeds at the catch: A falls at \(gt = 19.09\) m/s, B
+           at \(15 + g(t-\tau) = 24.27\) m/s; the gap is 5.19 m/s \(= g\tau\) exactly ✔ (the
+           hallmark of equal accelerations). The general formula
+           \(t = \tau\,(v_0 - \tfrac12 g\tau)/(v_0 - g\tau)\) also predicts the physics beyond
+           the numbers: it diverges as \(v_0 \to g\tau\) — throw B only as fast as A is already
+           falling and B never gains.</p>
+        <p><strong>Trap.</strong> Substituting \(t\) into A's equation while using B's clock, or
+           "simplifying" by adding B's launch speed to A's speed at \(t=0\). The same
+           clock-bookkeeping in full vector form lives in the
+           <a href="../kinematics-2d/index.html">2D kinematics topic</a> (relative frames).</p>
+
+        <h4>Worked example 5.7c (hard) — the window transit</h4>
+        <p><strong>Problem (original).</strong> A stone released from rest falls past a 2.00 m
+           tall window in 0.200 s. How far below the release point is the <em>top</em> of the
+           window? (\(g = 9.81\) m/s².)</p>
+        <p><strong>Recognition.</strong> A time is attached to a <em>segment</em> of the fall,
+           not to the whole fall — so split the motion at the window's top edge and chain two
+           constant-\(g\) results.</p>
+        <p><strong>Method and algebra.</strong> Let \(v_{\text{top}}\) be the speed at the top
+           edge. Across the window,</p>
+        <p>\[ h = v_{\text{top}}\Delta t + \tfrac12 g\,\Delta t^2
+           \;\Rightarrow\; v_{\text{top}} = \frac{2.00 - \tfrac12(9.81)(0.200)^2}{0.200}
+           = \frac{2.00 - 0.196}{0.200} = 9.019\ \mathrm{m/s}. \]
+           Then for the fall from rest to that edge,</p>
+        <p>\[ d = \frac{v_{\text{top}}^2}{2g} = \frac{81.34\ \mathrm{m^2/s^2}}{19.62\ \mathrm{m/s^2}}
+           = 4.15\ \mathrm{m}. \]</p>
+        <p><strong>Result and units.</strong> \(d = 4.15\) m above the top of the window; speeds
+           9.02 m/s at the top edge and 10.98 m/s at the bottom edge.</p>
+        <p><strong>Verification.</strong> (i) Mean speed over the window:
+           \(\tfrac12(9.019 + 10.981) = 10.000\) m/s, and \(10.000 \times 0.200\ \mathrm{s} =
+           2.00\ \mathrm{m}\) ✔. (ii) Energy:
+           \(v_{\text{bot}}^2 = 120.6\ \mathrm{m^2/s^2}\) against
+           \(2g(d+h) = 19.62 \times 6.147 = 120.6\ \mathrm{m^2/s^2}\) ✔.</p>
+        <p><strong>Trap.</strong> Dividing \(h/\Delta t = 10.0\) m/s and calling that the speed
+           at the <em>top</em> gives \(d = 10.0^2/19.62 = 5.10\) m — 23 % too high. The number
+           10.0 m/s is not wrong (it is the average over the window, which is exactly why
+           verification (i) reproduces it); using it at the wrong edge is the error. With
+           \(g = 9.82\) m/s² the answer shifts only to 4.14 m — the trap, not the constant, is
+           what costs the marks.</p>
       </section>
       <!-- ================================================================ -->
       <section id="calculators">
         <h2>Calculators</h2>
-        <p>Five calculators, each one solving the actual equation rather than inverting a
+        <p>Six calculators, each one solving the actual equation rather than inverting a
            formula blindly, so that the branch choice (which quadratic root? does the car
            stop before the obstacle?) is visible in the output. Every calculator shows its
            intermediate steps, the final answer with units, a dimensional or limiting check,
@@ -2187,11 +2395,12 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
           </ul>
         </div>
 
-        <div id="calc-slot-braking"></div>
-        <div id="calc-slot-vertical"></div>
-        <div id="calc-slot-constacc"></div>
+        <div id="kinematics1d-braking-distance"><div id="calc-slot-braking"></div></div>
+        <div id="kinematics1d-vertical-throw-time"><div id="calc-slot-vertical"></div></div>
+        <div id="kinematics1d-constant-acceleration"><div id="calc-slot-constacc"></div></div>
         <div id="calc-slot-measureg"></div>
-        <div id="calc-slot-closing"></div>
+        <div id="kinematics1d-closing-gap"><div id="calc-slot-closing"></div></div>
+        <div id="calc-slot-window"></div>
 
         <h3>Which calculator for which question</h3>
         <div class="table-wrap">
@@ -2225,6 +2434,11 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
                 <td>Head-on closing gap</td>
                 <td>Meeting time, relative impact speed, separation when both stop</td>
                 <td>K3-P04, K3-P05; Summer Test 2025 Q5 (relative motion)</td>
+              </tr>
+              <tr>
+                <td>Window transit</td>
+                <td>Release height from a timed fall past a marked opening; entry and exit speeds</td>
+                <td>Worked example 5.7c; Ch. 3 P10–P11; the deck's 12.7 m roof-drop measurement</td>
               </tr>
             </tbody>
           </table>
@@ -2277,6 +2491,13 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
                 <td>no collision, final separation 10.34 m, stopping time 3.055 s</td>
                 <td>\(L = 2(\ell-\Delta x) = 10.4\) m (Ch.3 P04; the official rounds
                     \(\Delta x\) to 37.3 m before subtracting)</td>
+              </tr>
+              <tr>
+                <td>Window transit</td>
+                <td>\(h = 2.00\) m, \(\Delta t = 0.200\) s, \(g = 9.81\) m/s²</td>
+                <td>\(d = 4.147\) m, \(v_{\text{top}} = 9.019\) m/s, \(v_{\text{bot}} = 10.98\) m/s</td>
+                <td>Matches worked example 5.7c (4.15 m; mean speed over the opening comes out
+                    as exactly 10.0 m/s)</td>
               </tr>
             </tbody>
           </table>
@@ -2678,48 +2899,48 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
                       <code>uncertainties</code>, context <code>kinematics-1d</code>)</td>
                   <td><strong>I</strong> — \(t = 1.141\pm0.011\) s</td>
                   <td><a href="#kinematics1d-vertical-throw-time">vertical-throw calculator</a>, §5.4</td></tr>
-              <tr><td><strong>EX-2024-Q3</strong></td><td>Summer Test 2024</td>
+              <tr><td><span class="ex-id" id="EX-2024-Q3">EX-2024-Q3</span></td><td>Summer Test 2024</td>
                   <td>A \(v\)–\(t\) graph is given, the body starts at \(x = 10.0\) m: find
                       \(x\) at \(t = 10\) s</td>
                   <td><strong>I</strong> — 68.0 m</td>
                   <td><a href="#sim-motion-graphs">motion-graph simulation</a>, §5.1</td></tr>
-              <tr><td><strong>EX-2024-Q4</strong></td><td>Summer Test 2024</td>
+              <tr><td><span class="ex-id" id="EX-2024-Q4">EX-2024-Q4</span></td><td>Summer Test 2024</td>
                   <td>Six panels each show a velocity and an acceleration arrow: in which
                       panels does the car turn?</td>
                   <td><strong>C, D, E, F</strong></td><td>§2.4, §2.9</td></tr>
-              <tr><td><strong>EX-2025-Q4</strong></td><td>Summer Test June 2025</td>
+              <tr><td><span class="ex-id" id="EX-2025-Q4">EX-2025-Q4</span></td><td>Summer Test June 2025</td>
                   <td>A ball is thrown up from the ground at 50 m/s; at the same instant a
                       second ball is dropped from 100 m above the first: at what height do
                       they meet?</td>
                   <td><strong>I</strong> — 80.4 m</td>
                   <td><a href="#sim-free-fall">free-fall simulation</a>, §5.4</td></tr>
-              <tr><td><strong>EX-2025-Q5</strong></td><td>Summer Test June 2025</td>
+              <tr><td><span class="ex-id" id="EX-2025-Q5">EX-2025-Q5</span></td><td>Summer Test June 2025</td>
                   <td>A boat on a river takes time \(T\) downstream over a stretch \(L\) and
                       \(2T\) upstream over the same stretch: find its speed relative to the
                       water</td>
                   <td><strong>B</strong> — \(v = 3v_0\)</td>
                   <td>§2.7 relative motion</td></tr>
-              <tr><td><strong>EX-2024D-Q1</strong></td><td>Winter exam, December 2024</td>
+              <tr><td><span class="ex-id" id="EX-2024D-Q1">EX-2024D-Q1</span></td><td>Winter exam, December 2024</td>
                   <td>A car brakes from \(t = 2\) s to a stop at \(t = 8\) s; an \(a\)–\(t\)
                       graph is given: find \(v\) at \(t = 0\)</td>
                   <td><strong>H</strong> — 9 m/s</td>
                   <td><a href="#sim-motion-graphs">motion-graph simulation</a>, §5.1</td></tr>
-              <tr><td><strong>EX-2025D-Q2</strong></td><td>Winter exam, December 2025</td>
+              <tr><td><span class="ex-id" id="EX-2025D-Q2">EX-2025D-Q2</span></td><td>Winter exam, December 2025</td>
                   <td>From rest: \(a = 1.00\) m/s² for 1.00 s, then \(a = 0.500\) m/s² for
                       1.00 s: distance travelled in 2.00 s</td>
                   <td>option <strong>E</strong> — 1.75 m</td>
                   <td><a href="#kinematics1d-constant-acceleration">constant-acceleration calculator</a>, §5.5</td></tr>
-              <tr><td><strong>EX-2019-Q1</strong></td><td>Physics 1, May 2019</td>
+              <tr><td><span class="ex-id" id="EX-2019-Q1">EX-2019-Q1</span></td><td>Physics 1, May 2019</td>
                   <td>The GPS-tracked wolf: on which marked points of the \(v\)–\(t\) graph is
                       the velocity zero?</td>
                   <td><strong>B</strong> — points A, E and H</td>
                   <td><a href="#ex-k3-p01">K3-P01a</a> above</td></tr>
-              <tr><td><strong>EX-2019-Q3</strong></td><td>Physics 1, May 2019</td>
+              <tr><td><span class="ex-id" id="EX-2019-Q3">EX-2019-Q3</span></td><td>Physics 1, May 2019</td>
                   <td>The same wolf graph: over which intervals is the acceleration
                       approximately constant?</td>
                   <td><strong>C</strong> — intervals D–E and G–H</td>
                   <td><a href="#ex-k3-p01">K3-P01c</a> above</td></tr>
-              <tr><td><strong>EX-2019-Q4</strong></td><td>Physics 1, May 2019</td>
+              <tr><td><span class="ex-id" id="EX-2019-Q4">EX-2019-Q4</span></td><td>Physics 1, May 2019</td>
                   <td>The same wolf graph: at which point (time label) is the animal furthest
                       from its start?</td>
                   <td><strong>B</strong> — point E</td>
@@ -3864,6 +4085,92 @@ body.topic-kinematics-1d .sim-actions { display: flex; gap: .55rem; flex-wrap: w
   });
   const slotGap = document.getElementById("calc-slot-closing");
   if (slotGap) slotGap.appendChild(gapCalc.node);
+
+  /* -------------------------------------------------- 6. window transit */
+  const windowCalc = Phys.calculator({
+    id: "kinematics1d-window-transit",
+    title: "Timed fall through an opening — how far above was it released?",
+    equation: "h = v_{\\text{top}}\\,\\Delta t + \\tfrac{1}{2} g\\,\\Delta t^2, \\qquad d = \\frac{v_{\\text{top}}^2}{2g}",
+    description: "A body released from rest falls past an opening of height h and takes " +
+                 "Δt to cross it. The calculator first finds the speed at the top edge of " +
+                 "the opening, then the drop distance from the release point down to that " +
+                 "edge. Pairs with worked example 5.7c.",
+    fields: [
+      { key: "h", label: "Height of the opening", unit: "m", value: 2.00, step: "0.01", min: 0.001, max: 1000 },
+      { key: "dt", label: "Time to cross it", unit: "s", value: 0.200, step: "0.001", min: 0.001, max: 60 },
+      { key: "g", label: "Gravity", unit: "m/s²", value: 9.81, step: "0.01", min: 0.01, max: 100 }
+    ],
+    solve: (v) => {
+      /* --- validation first (the harness probes the first field) --- */
+      if (!finite(v.h)) return { error: "Height of the opening must be a number (m)." };
+      if (v.h <= 0) return { error: "Height of the opening must be greater than zero." };
+      if (v.h > 1000) return { error: "Height of the opening must not exceed 1000 m." };
+      if (!finite(v.dt)) return { error: "Transit time must be a number (s)." };
+      if (v.dt <= 0) return { error: "Transit time must be greater than zero." };
+      if (v.dt > 60) return { error: "Transit time must not exceed 60 s." };
+      if (!finite(v.g)) return { error: "Gravity must be a number (m/s²)." };
+      if (v.g <= 0) return { error: "Gravity must be greater than zero." };
+      if (v.g > 100) return { error: "Gravity must not exceed 100 m/s²." };
+
+      const dtMax = Math.sqrt(2 * v.h / v.g);
+      if (v.dt > dtMax) {
+        return { error: "Impossible transit: released from rest, the body needs at least " +
+                        "$\\Delta t = \\sqrt{2h/g} = " + fmt(dtMax) + "\\,\\mathrm{s}$ to " +
+                        "fall " + fmt(v.h) + "\\,\\mathrm{m}$ — even arriving at the top " +
+                        "edge with zero speed. Enter a smaller transit time." };
+      }
+
+      const halfTerm = 0.5 * v.g * v.dt * v.dt;
+      const vTop = (v.h - halfTerm) / v.dt;
+      const drop = (vTop * vTop) / (2 * v.g);
+      const vBot = vTop + v.g * v.dt;
+      const vNaive = v.h / v.dt;
+      const dNaive = (vNaive * vNaive) / (2 * v.g);
+      const meanSpeed = 0.5 * (vTop + vBot);
+
+      const steps = [];
+      steps.push("Unknown: the speed $v_{\\text{top}}$ at the top edge. Across the opening " +
+                 "the body covers $h = v_{\\text{top}}\\,\\Delta t + \\tfrac12 g\\,\\Delta t^2$.");
+      steps.push("$v_{\\text{top}} = (h - \\tfrac12 g\\,\\Delta t^2)/\\Delta t = (" +
+                 fmt(v.h) + " - " + fmt(halfTerm) + ")/" + fmt(v.dt) + " = " +
+                 fmt(vTop) + "\\,\\mathrm{m/s}$.");
+      steps.push("Fall from rest to the top edge: $d = v_{\\text{top}}^2/(2g) = " +
+                 fmt(vTop * vTop) + "/" + fmt(2 * v.g) + " = " + fmt(drop) +
+                 "\\,\\mathrm{m}$.");
+      steps.push("Bottom-edge speed: $v_{\\text{bot}} = v_{\\text{top}} + g\\,\\Delta t = " +
+                 fmt(vBot) + "\\,\\mathrm{m/s}$.");
+      steps.push("Verification 1 (mean speed): $\\tfrac12(v_{\\text{top}}+v_{\\text{bot}}) = " +
+                 fmt(meanSpeed) + "\\,\\mathrm{m/s}$, and $\\bar v\\,\\Delta t = " +
+                 fmt(meanSpeed * v.dt) + "\\,\\mathrm{m}$ — reproduces the opening height $" +
+                 fmt(v.h) + "\\,\\mathrm{m}$ ✔");
+      steps.push("Verification 2 (energy): $v_{\\text{bot}}^2 = " + fmt(vBot * vBot) +
+                 "\\,\\mathrm{m^2/s^2}$ against $2g(d+h) = " +
+                 fmt(2 * v.g * (drop + v.h)) + "\\,\\mathrm{m^2/s^2}$ ✔");
+      steps.push("The constant-speed shortcut $v = h/\\Delta t = " + fmt(vNaive) +
+                 "\\,\\mathrm{m/s}$ would give $d = " + fmt(dNaive) +
+                 "\\,\\mathrm{m}$ — an overestimate of $" + fmt(dNaive - drop) +
+                 "\\,\\mathrm{m}$, because $h/\\Delta t$ is the **mean** speed over the " +
+                 "opening, not the speed at its top edge.");
+
+      return {
+        result: "Released " + num(drop, "m") + " above the opening (top edge " +
+                num(vTop, "m/s") + ", bottom edge " + num(vBot, "m/s") + ")",
+        steps: steps,
+        warning: "The mean speed over the opening (" + num(meanSpeed, "m/s") +
+                 ") always equals the naive constant-speed value h/Δt — that coincidence " +
+                 "is exactly why the shortcut trap is so seductive.",
+        method: "Two chained constant-g steps. Step 1 treats the opening itself as a " +
+                "constant-acceleration displacement problem solved for the entry speed " +
+                "$v_{\\text{top}} = (h - \\tfrac12 g\\,\\Delta t^2)/\\Delta t$. Step 2 treats " +
+                "the fall from rest to the top edge as $v^2 = 2gd$ inverted for $d$. " +
+                "**Validity:** free fall from rest with constant $g$, no air resistance; " +
+                "the transit must be physically possible at all, i.e. " +
+                "$\\Delta t \\le \\sqrt{2h/g}$."
+      };
+    }
+  });
+  const slotWindow = document.getElementById("calc-slot-window");
+  if (slotWindow) slotWindow.appendChild(windowCalc.node);
 
   /* ============================================================ simulations
      Every simulation uses a fixed-timestep integrator with an accumulator and

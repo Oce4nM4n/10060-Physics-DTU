@@ -346,8 +346,15 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\Phi = B A \cos\theta$$</div>
           <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
-            <span class="badge badge-info">Definition of flux</span></div>
-          <dl>
+            <span class="badge badge-info">Definition of flux</span>
+  <p><strong>Interpretation:</strong> The signed "amount of field" the loop encloses.
+             $1\ \mathrm{Wb} = 1\ \mathrm{T\cdot m^{2}}$ and $1\ \mathrm{Wb/s} = 1\ \mathrm{V}$.</p>
+  <p><strong>Assumptions:</strong> $B$ uniform over the area; loop flat; the normal
+             fixed to the body of the loop (so it rotates with the loop).</p>
+  <p><strong>When to use:</strong> Always, before anything else in this topic. If the
+             problem gives you $B$, $A$ and an angle, this is the first line of the solution.</p>
+</div>
+<dl>
             <dt>$\Phi$</dt><dd>magnetic flux through the loop; unit Wb (weber);
               dimension $M L^2 T^{-2} I^{-1}$.</dd>
             <dt>$B$</dt><dd>magnetic flux density; unit T (tesla);
@@ -735,8 +742,12 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\mu = NIA,\qquad \tau = \boldsymbol{\mu}\times\mathbf{B},
             \qquad |\tau| = NIAB\,|\sin\theta|$$</div>
-          <div class="f-meta"><span class="badge badge-info">Bridge</span>
-            <em>(course note 9 / textbook eq. 11.22)</em></div>
+          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
+            <span class="badge badge-info">Bridge</span>
+            <p><strong>Interpretation:</strong> a current-carrying coil is a magnetic dipole $\boldsymbol\mu=NIA\,\hat n$; in a uniform field the torque $\boldsymbol\tau=\boldsymbol\mu\times\mathbf B$ tries to align the moment with the field.</p>
+            <p><strong>Assumptions:</strong> planar coil with $N$ identical turns; field uniform over the coil area.</p>
+            <p><strong>When to use:</strong> the reaction torque of a generator coil or the driving torque of a motor coil.</p>
+          </div>
           <dl>
             <dt>$\mu$</dt><dd>magnetic moment of the coil; unit A·m²; dimension $I L^{2}$.</dd>
             <dt>$\tau$</dt><dd>torque on the coil about the axis; unit N·m;
@@ -982,7 +993,14 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\Phi = B A \cos\theta$$</div>
           <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
-            <span class="badge badge-info">Definition</span></div>
+            <span class="badge badge-info">Definition</span>
+  <p><strong>Interpretation:</strong> The signed "amount of field" the loop encloses.
+     $1\ \mathrm{Wb} = 1\ \mathrm{T\cdot m^{2}}$ and $1\ \mathrm{Wb/s} = 1\ \mathrm{V}$.</p>
+  <p><strong>Assumptions:</strong> $B$ uniform over the area; loop flat; the normal
+     fixed to the body of the loop (so it rotates with the loop).</p>
+  <p><strong>When to use:</strong> Always, before anything else in this topic. If the
+     problem gives you $B$, $A$ and an angle, this is the first line of the solution.</p>
+</div>
           <dl>
             <dt>$\Phi$</dt><dd>magnetic flux through the loop; unit Wb (weber);
               dimension $M L^{2} T^{-2} I^{-1}$.</dd>
@@ -992,12 +1010,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$\theta$</dt><dd>angle between $\mathbf{B}$ and the loop <strong>normal</strong>;
               unit rad; dimension $1$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The signed "amount of field" the loop encloses.
-             $1\ \mathrm{Wb} = 1\ \mathrm{T\cdot m^{2}}$ and $1\ \mathrm{Wb/s} = 1\ \mathrm{V}$.</p>
-          <p><strong>Assumptions.</strong> $B$ uniform over the area; loop flat; the normal
-             fixed to the body of the loop (so it rotates with the loop).</p>
-          <p><strong>When to use.</strong> Always, before anything else in this topic. If the
-             problem gives you $B$, $A$ and an angle, this is the first line of the solution.</p>
           <p><strong>Rearrangements.</strong> $B = \Phi/(A\cos\theta)$;
              $A = \Phi/(B\cos\theta)$; $\cos\theta = \Phi/(BA)$.</p>
           <p><strong>Worked example.</strong> A coil of area $A = 12\times10^{-4}\ \mathrm{m^{2}}$
@@ -1016,22 +1028,23 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             \left|\varepsilon_{\text{avg}}\right| = N\frac{|\Delta\Phi|}{\Delta t}$$</div>
           <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
             <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(the average form)</em></div>
-          <dl>
+            <em>(the average form)</em>
+  <p><strong>Interpretation:</strong> The emf is the <em>negative slope</em> of the flux
+             graph. The minus sign is Lenz's law: the induced effect opposes the change.</p>
+  <p><strong>Assumptions:</strong> Quasi-static fields; well-defined closed path; the
+             flux is that of the external field; self-inductance neglected. The average form
+             needs $\Phi$ approximately linear in $t$.</p>
+  <p><strong>When to use:</strong> Whenever the flux through a circuit changes. If the
+             problem gives you a $\Phi(t)$ or $B(t)$ graph, the emf is the slope of that graph,
+             <em>not</em> its height.</p>
+</div>
+<dl>
             <dt>$\varepsilon$</dt><dd>induced emf around the loop; unit V;
               dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$N$</dt><dd>number of turns; unit $1$; dimension $1$.</dd>
             <dt>$\Phi$</dt><dd>flux per turn; unit Wb; dimension $M L^{2} T^{-2} I^{-1}$.</dd>
             <dt>$t$</dt><dd>time; unit s; dimension $T$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The emf is the <em>negative slope</em> of the flux
-             graph. The minus sign is Lenz's law: the induced effect opposes the change.</p>
-          <p><strong>Assumptions.</strong> Quasi-static fields; well-defined closed path; the
-             flux is that of the external field; self-inductance neglected. The average form
-             needs $\Phi$ approximately linear in $t$.</p>
-          <p><strong>When to use.</strong> Whenever the flux through a circuit changes. If the
-             problem gives you a $\Phi(t)$ or $B(t)$ graph, the emf is the slope of that graph,
-             <em>not</em> its height.</p>
           <p><strong>Rearrangements.</strong>
              $\dfrac{d\Phi}{dt} = -\dfrac{\varepsilon}{N}$;
              $\dfrac{dB}{dt} = \dfrac{\varepsilon}{NA}$ (area and angle fixed);
@@ -1050,8 +1063,17 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\varepsilon = B\,\ell\,v$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(motional emf)</em></div>
-          <dl>
+            <em>(motional emf)</em>
+  <p><strong>Interpretation:</strong> The rate at which the circuit sweeps up field
+             lines. A bar moving along its own length sweeps up no new area, so it induces
+             nothing.</p>
+  <p><strong>Assumptions:</strong> $\ell$, $v$ and $\mathbf{B}$ mutually perpendicular;
+             $\mathbf{B}$ uniform over the bar; negligible contact resistance; non-relativistic
+             $v$.</p>
+  <p><strong>When to use:</strong> "A bar/rod/wire moves across a field" and the
+             deliverable is a voltage or a field strength.</p>
+</div>
+<dl>
             <dt>$\varepsilon$</dt><dd>emf between the ends of the conductor; unit V;
               dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$B$</dt><dd>magnetic flux density (magnitude); unit T;
@@ -1061,14 +1083,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$v$</dt><dd>speed component perpendicular to both $\mathbf{B}$ and the bar;
               unit m/s; dimension $L T^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The rate at which the circuit sweeps up field
-             lines. A bar moving along its own length sweeps up no new area, so it induces
-             nothing.</p>
-          <p><strong>Assumptions.</strong> $\ell$, $v$ and $\mathbf{B}$ mutually perpendicular;
-             $\mathbf{B}$ uniform over the bar; negligible contact resistance; non-relativistic
-             $v$.</p>
-          <p><strong>When to use.</strong> "A bar/rod/wire moves across a field" and the
-             deliverable is a voltage or a field strength.</p>
           <p><strong>Rearrangements.</strong>
              $B = \dfrac{\varepsilon}{\ell v}$;
              $\ell = \dfrac{\varepsilon}{Bv}$;
@@ -1088,21 +1102,22 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$E = vB$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(terminal charge-separation balance)</em></div>
-          <dl>
+            <em>(terminal charge-separation balance)</em>
+  <p><strong>Interpretation:</strong> The charges in the bar separate until the electric
+             force $qE$ on them balances the magnetic force $qvB$. The bar is then a tiny
+             Hall-effect element.</p>
+  <p><strong>Assumptions:</strong> Steady state; the lattice is stationary; $v \perp B$;
+             the carriers' drift velocity is negligible compared with $v$.</p>
+  <p><strong>When to use:</strong> When the question asks for the <em>field</em> inside
+             a moving conductor rather than the emf, or when you need to justify $\varepsilon =
+             B\ell v$ from first principles.</p>
+</div>
+<dl>
             <dt>$E$</dt><dd>electric field inside the moving bar; unit V/m;
               dimension $M L T^{-3} I^{-1}$.</dd>
             <dt>$v$</dt><dd>speed of the bar; unit m/s; dimension $L T^{-1}$.</dd>
             <dt>$B$</dt><dd>magnetic flux density; unit T; dimension $M T^{-2} I^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The charges in the bar separate until the electric
-             force $qE$ on them balances the magnetic force $qvB$. The bar is then a tiny
-             Hall-effect element.</p>
-          <p><strong>Assumptions.</strong> Steady state; the lattice is stationary; $v \perp B$;
-             the carriers' drift velocity is negligible compared with $v$.</p>
-          <p><strong>When to use.</strong> When the question asks for the <em>field</em> inside
-             a moving conductor rather than the emf, or when you need to justify $\varepsilon =
-             B\ell v$ from first principles.</p>
           <p><strong>Rearrangements.</strong> $v = E/B$; $B = E/v$.</p>
           <p><strong>Worked example.</strong> With the course values $B = 0.50\ \mathrm{T}$ and
              $v = 3.0\ \mathrm{m/s}$: $E = 3.0 \times 0.50 = 1.5\ \mathrm{V/m}$, and over
@@ -1117,21 +1132,22 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$I = \frac{\varepsilon}{R}$$</div>
           <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
-            <em>(Ohm's law)</em></div>
-          <dl>
+            <em>(Ohm's law)</em>
+  <p><strong>Interpretation:</strong> The induced emf drives a current through the
+             closed loop; the current is proportional to the emf and inversely proportional to
+             the resistance.</p>
+  <p><strong>Assumptions:</strong> Ohmic (constant-$R$) circuit; no self-inductance, so
+             the current is in phase with the emf.</p>
+  <p><strong>When to use:</strong> Immediately after finding an emf, whenever the circuit
+             is closed.</p>
+</div>
+<dl>
             <dt>$I$</dt><dd>circuit current; unit A; dimension $I$.</dd>
             <dt>$\varepsilon$</dt><dd>driving emf of the circuit; unit V;
               dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$R$</dt><dd>total circuit resistance; unit $\Omega$;
               dimension $M L^{2} T^{-3} I^{-2}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The induced emf drives a current through the
-             closed loop; the current is proportional to the emf and inversely proportional to
-             the resistance.</p>
-          <p><strong>Assumptions.</strong> Ohmic (constant-$R$) circuit; no self-inductance, so
-             the current is in phase with the emf.</p>
-          <p><strong>When to use.</strong> Immediately after finding an emf, whenever the circuit
-             is closed.</p>
           <p><strong>Rearrangements.</strong> $\varepsilon = IR$; $R = \varepsilon/I$.</p>
           <p><strong>Worked example.</strong> The course example: $\varepsilon = 0.60\ \mathrm{V}$
              and $R = 0.20\ \Omega$ give $I = 0.60/0.20 = 3.0\ \mathrm{A}$.</p>
@@ -1143,21 +1159,22 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$F = I\,\ell\,B$$</div>
           <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
-            <em>(force on a current-carrying conductor)</em></div>
-          <dl>
+            <em>(force on a current-carrying conductor)</em>
+  <p><strong>Interpretation:</strong> A current-carrying wire in a field feels a force
+             perpendicular to both. It is always perpendicular to the current, so it does no
+             work on the charges — it can only steer them.</p>
+  <p><strong>Assumptions:</strong> $\ell \perp B$; $\mathbf{B}$ uniform over the wire;
+             the wire is straight.</p>
+  <p><strong>When to use:</strong> Whenever a current flows in a field and a force or a
+             torque is asked for.</p>
+</div>
+<dl>
             <dt>$F$</dt><dd>magnetic force on the conductor; unit N;
               dimension $M L T^{-2}$.</dd>
             <dt>$I$</dt><dd>current in the conductor; unit A; dimension $I$.</dd>
             <dt>$\ell$</dt><dd>length of conductor in the field; unit m; dimension $L$.</dd>
             <dt>$B$</dt><dd>magnetic flux density; unit T; dimension $M T^{-2} I^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> A current-carrying wire in a field feels a force
-             perpendicular to both. It is always perpendicular to the current, so it does no
-             work on the charges — it can only steer them.</p>
-          <p><strong>Assumptions.</strong> $\ell \perp B$; $\mathbf{B}$ uniform over the wire;
-             the wire is straight.</p>
-          <p><strong>When to use.</strong> Whenever a current flows in a field and a force or a
-             torque is asked for.</p>
           <p><strong>Rearrangements.</strong> $I = F/(\ell B)$; $\ell = F/(IB)$;
              $B = F/(I\ell)$.</p>
           <p><strong>Worked example.</strong> Course example: $I = 3.0\ \mathrm{A}$,
@@ -1173,21 +1190,22 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$F_{\text{brake}} = \frac{B^{2}\ell^{2}v}{R}$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(closed circuit, constant speed)</em></div>
-          <dl>
+            <em>(closed circuit, constant speed)</em>
+  <p><strong>Interpretation:</strong> The drag force that turns mechanical work into
+             heat. It is linear in $v$, quadratic in $B$ and in $\ell$, and inversely
+             proportional to $R$.</p>
+  <p><strong>Assumptions:</strong> Closed circuit; constant speed (net force zero); the
+             only loss is the ohmic loss; the field of the induced current is neglected.</p>
+  <p><strong>When to use:</strong> "A bar on rails", "you feel a pull when you close the
+             switch", "the braking force", "who pays?".</p>
+</div>
+<dl>
             <dt>$F_{\text{brake}}$</dt><dd>magnetic braking force on the bar; unit N;
               dimension $M L T^{-2}$.</dd>
             <dt>$B$, $\ell$, $v$</dt><dd>as above.</dd>
             <dt>$R$</dt><dd>total circuit resistance; unit $\Omega$;
               dimension $M L^{2} T^{-3} I^{-2}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The drag force that turns mechanical work into
-             heat. It is linear in $v$, quadratic in $B$ and in $\ell$, and inversely
-             proportional to $R$.</p>
-          <p><strong>Assumptions.</strong> Closed circuit; constant speed (net force zero); the
-             only loss is the ohmic loss; the field of the induced current is neglected.</p>
-          <p><strong>When to use.</strong> "A bar on rails", "you feel a pull when you close the
-             switch", "the braking force", "who pays?".</p>
           <p><strong>Rearrangements.</strong>
              $R = \dfrac{B^{2}\ell^{2}v}{F}$;
              $v = \dfrac{FR}{B^{2}\ell^{2}}$;
@@ -1206,8 +1224,17 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$P_{\text{hand}} = Fv = \frac{\varepsilon^{2}}{R} = I^{2}R$$</div>
           <div class="f-meta"><span class="badge badge-low">MATHEMATICAL IDENTITY</span>
-            <em>(the generator energy balance)</em></div>
-          <dl>
+            <em>(the generator energy balance)</em>
+  <p><strong>Interpretation:</strong> The hand and the resistor exchange exactly the
+             same power. The magnetic field only steers the energy; it creates none. This is
+             the quantitative statement of "the field does no work".</p>
+  <p><strong>Assumptions:</strong> Constant speed; the resistor is the only dissipative
+             element; no friction; no self-inductance.</p>
+  <p><strong>When to use:</strong> Whenever a generator question asks "where does the
+             energy go?" — and as the cheapest possible verification of any generator
+             calculation.</p>
+</div>
+<dl>
             <dt>$P_{\text{hand}}$</dt><dd>mechanical power the driver supplies; unit W;
               dimension $M L^{2} T^{-3}$.</dd>
             <dt>$P_{\text{heat}}$</dt><dd>power dissipated as heat in the resistor; unit W;
@@ -1216,14 +1243,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$R$</dt><dd>circuit resistance; unit $\Omega$;
               dimension $M L^{2} T^{-3} I^{-2}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The hand and the resistor exchange exactly the
-             same power. The magnetic field only steers the energy; it creates none. This is
-             the quantitative statement of "the field does no work".</p>
-          <p><strong>Assumptions.</strong> Constant speed; the resistor is the only dissipative
-             element; no friction; no self-inductance.</p>
-          <p><strong>When to use.</strong> Whenever a generator question asks "where does the
-             energy go?" — and as the cheapest possible verification of any generator
-             calculation.</p>
           <p><strong>Rearrangements.</strong> $F = P/v$; $v = P/F$;
              $R = \varepsilon^{2}/P$; $I = \sqrt{P/R}$.</p>
           <p><strong>Worked example.</strong> The course example:
@@ -1240,8 +1259,17 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\oint \mathbf{E}\cdot d\boldsymbol{\ell} = -\frac{d\Phi}{dt}$$</div>
           <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
-            <em>(Faraday's law in integral form)</em></div>
-          <dl>
+            <em>(Faraday's law in integral form)</em>
+  <p><strong>Interpretation:</strong> A changing flux creates a <em>circulating</em>
+             electric field. The field lines close on themselves, so the field exists even where
+             there is no conductor.</p>
+  <p><strong>Assumptions:</strong> The path may be entirely imaginary ("virtual"); it
+             only has to be closed. Quasi-static fields.</p>
+  <p><strong>When to use:</strong> When you need the electric field rather than the
+             emf, or when the conductor is not a single well-defined wire (eddy currents,
+             a solenoid, a metal tube).</p>
+</div>
+<dl>
             <dt>$\oint\mathbf{E}\cdot d\boldsymbol{\ell}$</dt><dd>circulation of the electric
               field around a closed path; unit V; dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$d\boldsymbol{\ell}$</dt><dd>infinitesimal displacement along the path; unit m;
@@ -1249,14 +1277,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$\Phi$</dt><dd>flux through the path; unit Wb;
               dimension $M L^{2} T^{-2} I^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> A changing flux creates a <em>circulating</em>
-             electric field. The field lines close on themselves, so the field exists even where
-             there is no conductor.</p>
-          <p><strong>Assumptions.</strong> The path may be entirely imaginary ("virtual"); it
-             only has to be closed. Quasi-static fields.</p>
-          <p><strong>When to use.</strong> When you need the electric field rather than the
-             emf, or when the conductor is not a single well-defined wire (eddy currents,
-             a solenoid, a metal tube).</p>
           <p><strong>Rearrangements.</strong> $\varepsilon = \oint \mathbf{E}\cdot d\boldsymbol{\ell}$;
              $E = \dfrac{|\varepsilon|}{2\pi r}$ for a circle in a cylindrically symmetric
              field.</p>
@@ -1274,8 +1294,16 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
           <div class="f-eq">$$E(r) = \frac{r}{2}\left|\frac{dB}{dt}\right| \ \ (r \le a),
             \qquad E(r) = \frac{a^{2}}{2r}\left|\frac{dB}{dt}\right| \ \ (r > a)$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(cylindrically symmetric changing field of radius $a$)</em></div>
-          <dl>
+            <em>(cylindrically symmetric changing field of radius $a$)</em>
+  <p><strong>Interpretation:</strong> Inside the region the field grows linearly with
+             $r$; outside it decays as $1/r$. The function is continuous and peaks at $r = a$,
+             where $E_{\max} = \tfrac{a}{2}|dB/dt|$.</p>
+  <p><strong>Assumptions:</strong> Cylindrical symmetry; $B$ uniform inside radius $a$
+             and zero outside; $E$ tangential and constant on a circle.</p>
+  <p><strong>When to use:</strong> "What is the induced electric field at distance $r$?",
+             the copper-tube demo, the metal detector, the cryostat.</p>
+</div>
+<dl>
             <dt>$E(r)$</dt><dd>induced electric field on a circle of radius $r$; unit V/m;
               dimension $M L T^{-3} I^{-1}$.</dd>
             <dt>$a$</dt><dd>radius of the region in which $B$ changes; unit m; dimension $L$.</dd>
@@ -1283,13 +1311,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$dB/dt$</dt><dd>rate of change of the field; unit T/s;
               dimension $M T^{-3} I^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> Inside the region the field grows linearly with
-             $r$; outside it decays as $1/r$. The function is continuous and peaks at $r = a$,
-             where $E_{\max} = \tfrac{a}{2}|dB/dt|$.</p>
-          <p><strong>Assumptions.</strong> Cylindrical symmetry; $B$ uniform inside radius $a$
-             and zero outside; $E$ tangential and constant on a circle.</p>
-          <p><strong>When to use.</strong> "What is the induced electric field at distance $r$?",
-             the copper-tube demo, the metal detector, the cryostat.</p>
           <p><strong>Rearrangements.</strong> $\left|\dfrac{dB}{dt}\right| = \dfrac{2E}{r}$ (inside);
              $\left|\dfrac{dB}{dt}\right| = \dfrac{2rE}{a^{2}}$ (outside);
              $a = \sqrt{\dfrac{2rE}{|dB/dt|}}$.</p>
@@ -1307,20 +1328,21 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$|\varepsilon| = 2\pi r E$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(emf around a circle)</em></div>
-          <dl>
+            <em>(emf around a circle)</em>
+  <p><strong>Interpretation:</strong> The emf is the circulation of the induced field
+             around the circle — the length of the path times the (constant) tangential field.</p>
+  <p><strong>Assumptions:</strong> $E$ tangential and constant on the circle
+             (cylindrical symmetry).</p>
+  <p><strong>When to use:</strong> To convert an induced-field answer into an emf, or
+             to find the current in an eddy-current ring.</p>
+</div>
+<dl>
             <dt>$|\varepsilon|$</dt><dd>magnitude of the emf around the circle; unit V;
               dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$r$</dt><dd>radius of the circle; unit m; dimension $L$.</dd>
             <dt>$E$</dt><dd>tangential induced field on the circle; unit V/m;
               dimension $M L T^{-3} I^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The emf is the circulation of the induced field
-             around the circle — the length of the path times the (constant) tangential field.</p>
-          <p><strong>Assumptions.</strong> $E$ tangential and constant on the circle
-             (cylindrical symmetry).</p>
-          <p><strong>When to use.</strong> To convert an induced-field answer into an emf, or
-             to find the current in an eddy-current ring.</p>
           <p><strong>Rearrangements.</strong> $E = \dfrac{|\varepsilon|}{2\pi r}$;
              $r = \dfrac{|\varepsilon|}{2\pi E}$.</p>
           <p><strong>Worked example.</strong> Course example: $r = 0.030\ \mathrm{m}$,
@@ -1335,8 +1357,16 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
           <div class="f-eq">$$B = \mu_0 n I \qquad
             E = \frac{1}{2}\,r\,\mu_0 n\left|\frac{dI}{dt}\right|$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(long solenoid)</em></div>
-          <dl>
+            <em>(long solenoid)</em>
+  <p><strong>Interpretation:</strong> The induced field inside a solenoid whose current
+             is changing. Combining the solenoid field with the inside-branch formula gives
+             $E = \tfrac{1}{2} r \mu_0 n |dI/dt|$.</p>
+  <p><strong>Assumptions:</strong> Long solenoid (end effects neglected), air core,
+             $r$ smaller than the solenoid radius.</p>
+  <p><strong>When to use:</strong> "A solenoid carries a changing current" — e.g. the
+             weekly sheet OPS-29.36.</p>
+</div>
+<dl>
             <dt>$B$</dt><dd>field inside a long solenoid; unit T;
               dimension $M T^{-2} I^{-1}$.</dd>
             <dt>$n$</dt><dd>turns per unit length; unit m⁻¹; dimension $L^{-1}$.</dd>
@@ -1345,13 +1375,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
               dimension $M L T^{-2} I^{-2}$.</dd>
             <dt>$r$</dt><dd>radius inside the solenoid; unit m; dimension $L$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The induced field inside a solenoid whose current
-             is changing. Combining the solenoid field with the inside-branch formula gives
-             $E = \tfrac{1}{2} r \mu_0 n |dI/dt|$.</p>
-          <p><strong>Assumptions.</strong> Long solenoid (end effects neglected), air core,
-             $r$ smaller than the solenoid radius.</p>
-          <p><strong>When to use.</strong> "A solenoid carries a changing current" — e.g. the
-             weekly sheet OPS-29.36.</p>
           <p><strong>Rearrangements.</strong>
              $\left|\dfrac{dI}{dt}\right| = \dfrac{2E}{r\mu_0 n}$;
              $n = \dfrac{2E}{r\mu_0|dI/dt|}$.</p>
@@ -1368,8 +1391,16 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\Phi(t) = BA\cos(\omega t)$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(rigid coil rotating in a uniform field)</em></div>
-          <dl>
+            <em>(rigid coil rotating in a uniform field)</em>
+  <p><strong>Interpretation:</strong> The flux of a coil whose normal turns with the
+             coil. It is a cosine, with maximum at $t = 0$ when the normal is along
+             $\mathbf{B}$.</p>
+  <p><strong>Assumptions:</strong> Rigid coil; uniform field; $t = 0$ chosen with the
+             normal along $\mathbf{B}$; one pole pair.</p>
+  <p><strong>When to use:</strong> Whenever a generator or a motor problem involves a
+             rotating coil — and always before differentiating.</p>
+</div>
+<dl>
             <dt>$\Phi$</dt><dd>flux through the rotating coil; unit Wb;
               dimension $M L^{2} T^{-2} I^{-1}$.</dd>
             <dt>$B$</dt><dd>magnetic flux density; unit T; dimension $M T^{-2} I^{-1}$.</dd>
@@ -1377,13 +1408,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$\omega$</dt><dd>angular velocity; unit rad/s; dimension $T^{-1}$.</dd>
             <dt>$t$</dt><dd>time; unit s; dimension $T$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The flux of a coil whose normal turns with the
-             coil. It is a cosine, with maximum at $t = 0$ when the normal is along
-             $\mathbf{B}$.</p>
-          <p><strong>Assumptions.</strong> Rigid coil; uniform field; $t = 0$ chosen with the
-             normal along $\mathbf{B}$; one pole pair.</p>
-          <p><strong>When to use.</strong> Whenever a generator or a motor problem involves a
-             rotating coil — and always before differentiating.</p>
           <p><strong>Rearrangements.</strong> $\Phi_0 = BA$ (the flux amplitude);
              $\cos(\omega t) = \Phi/(BA)$; $\omega t = \arccos(\Phi/\Phi_0)$.</p>
           <p><strong>Worked example.</strong> Weekly sheet GM-1a: the flux of a rotating
@@ -1398,8 +1422,19 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\varepsilon(t) = NBA\omega\sin(\omega t) = \varepsilon_0\sin(\omega t),
             \qquad \varepsilon_0 = NBA\omega,\qquad \omega = 2\pi f$$</div>
-          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></div>
-          <dl>
+          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
+  <p><strong>Interpretation:</strong> The emf is a <strong>sine</strong>, $90^\circ$ behind
+             the flux: zero at the flux maximum, maximal at the flux zero crossing a quarter
+             turn later. Doubling the speed doubles $\varepsilon_0$ and doubles the
+             frequency.</p>
+  <p><strong>Assumptions:</strong> Rigid coil of $N$ identical turns; uniform field; no
+             self-inductance; $t=0$ with the normal along $\mathbf{B}$; one pole pair (with $p$
+             pole pairs the electrical frequency is $p f$ and $\varepsilon_0 = pNBA\omega$).</p>
+  <p><strong>When to use:</strong> "How large an emf does this generator produce?",
+             "why does the hand generator dim when you slow down?", any rotating-coil
+             question.</p>
+</div>
+<dl>
             <dt>$\varepsilon$</dt><dd>instantaneous generator emf; unit V;
               dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$\varepsilon_0$</dt><dd>peak emf; unit V; dimension $M L^{2} T^{-3} I^{-1}$.</dd>
@@ -1409,16 +1444,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$f$</dt><dd>rotation frequency (= electrical frequency, one pole pair); unit Hz;
               dimension $T^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The emf is a <strong>sine</strong>, $90^\circ$ behind
-             the flux: zero at the flux maximum, maximal at the flux zero crossing a quarter
-             turn later. Doubling the speed doubles $\varepsilon_0$ and doubles the
-             frequency.</p>
-          <p><strong>Assumptions.</strong> Rigid coil of $N$ identical turns; uniform field; no
-             self-inductance; $t=0$ with the normal along $\mathbf{B}$; one pole pair (with $p$
-             pole pairs the electrical frequency is $p f$ and $\varepsilon_0 = pNBA\omega$).</p>
-          <p><strong>When to use.</strong> "How large an emf does this generator produce?",
-             "why does the hand generator dim when you slow down?", any rotating-coil
-             question.</p>
           <p><strong>Rearrangements.</strong> $\omega = \dfrac{\varepsilon_0}{NBA}$;
              $N = \dfrac{\varepsilon_0}{BA\omega}$; $B = \dfrac{\varepsilon_0}{NA\omega}$;
              $A = \dfrac{\varepsilon_0}{NB\omega}$; $f = \dfrac{\varepsilon_0}{2\pi NBA}$.</p>
@@ -1438,10 +1463,18 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\mu = NIA,\qquad \boldsymbol{\tau} = \boldsymbol{\mu}\times\mathbf{B},
             \qquad |\tau| = NIAB\,|\sin\theta|$$</div>
-          <div class="f-meta">
+          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
           <p><strong>Status:</strong> DERIVED FORMULA UNDER ASSUMPTIONS (the torque on a planar current loop in a uniform field; $\mu = NIA$ is the loop's magnetic moment and the relation is imported from `magnetic-fields-forces`).</p><span class="badge badge-info">Bridge</span>
-            <em>(course note 9 / textbook eq. 11.22)</em></div>
-          <dl>
+            <em>(course note 9 / textbook eq. 11.22)</em>
+  <p><strong>Interpretation:</strong> A current loop behaves like a tiny magnet. In a
+             uniform field it feels a torque that is largest when its moment is
+             <em>perpendicular</em> to the field and zero when it is parallel.</p>
+  <p><strong>Assumptions:</strong> Planar coil; uniform field over the coil; the torque
+             is taken about an axis perpendicular to both $\boldsymbol{\mu}$ and $\mathbf{B}$.</p>
+  <p><strong>When to use:</strong> Any "find the torque on the coil" question — in a
+             generator (reaction torque) or in a motor (driving torque).</p>
+</div>
+<dl>
             <dt>$\mu$</dt><dd>magnetic moment of the coil; unit A·m²; dimension $I L^{2}$.</dd>
             <dt>$N$</dt><dd>number of turns; unit $1$; dimension $1$.</dd>
             <dt>$I$</dt><dd>current in the coil; unit A; dimension $I$.</dd>
@@ -1450,13 +1483,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$\theta$</dt><dd>angle between $\boldsymbol{\mu}$ and $\mathbf{B}$; unit rad;
               dimension $1$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> A current loop behaves like a tiny magnet. In a
-             uniform field it feels a torque that is largest when its moment is
-             <em>perpendicular</em> to the field and zero when it is parallel.</p>
-          <p><strong>Assumptions.</strong> Planar coil; uniform field over the coil; the torque
-             is taken about an axis perpendicular to both $\boldsymbol{\mu}$ and $\mathbf{B}$.</p>
-          <p><strong>When to use.</strong> Any "find the torque on the coil" question — in a
-             generator (reaction torque) or in a motor (driving torque).</p>
           <p><strong>Rearrangements.</strong> $I = \dfrac{\tau}{NAB\sin\theta}$;
              $\sin\theta = \dfrac{\tau}{NIAB}$; $A = \dfrac{\tau}{NIB\sin\theta}$.</p>
           <p><strong>Worked example.</strong> A coil of 50 turns and area $0.010\ \mathrm{m^{2}}$
@@ -1473,25 +1499,26 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\tau_z(t) = \frac{N^{2}B^{2}A^{2}\omega}{R_0}\,\sin^{2}(\omega t)$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(resistive load, no self-inductance)</em></div>
-          <dl>
+            <em>(resistive load, no self-inductance)</em>
+  <p><strong>Interpretation:</strong> The generator loads its shaft. The torque is
+             never negative — it always opposes the rotation — and it ripples at
+             <strong>double</strong> the rotation frequency because $\sin^{2}$ completes two
+             periods per turn. Its mean value is half the peak.</p>
+  <p><strong>Assumptions:</strong> Resistive load only; no self-inductance; $\mathbf{B}$
+             and the loop normal both perpendicular to the axis. With an inductive load the
+             current lags the emf and the torque is no longer exactly $\sin^{2}$; with
+             $R_0 \to \infty$ (open circuit) there is no current and no torque.</p>
+  <p><strong>When to use:</strong> "Why is the handle harder to turn when the lamp is
+             on?", "why does a single-coil wind turbine run unevenly?", "how do you keep the
+             speed constant?".</p>
+</div>
+<dl>
             <dt>$\tau_z$</dt><dd>reaction torque about the shaft axis; unit N·m;
               dimension $M L^{2} T^{-2}$.</dd>
             <dt>$R_0$</dt><dd>load resistance; unit $\Omega$;
               dimension $M L^{2} T^{-3} I^{-2}$.</dd>
             <dt>$N$, $B$, $A$, $\omega$</dt><dd>as above.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The generator loads its shaft. The torque is
-             never negative — it always opposes the rotation — and it ripples at
-             <strong>double</strong> the rotation frequency because $\sin^{2}$ completes two
-             periods per turn. Its mean value is half the peak.</p>
-          <p><strong>Assumptions.</strong> Resistive load only; no self-inductance; $\mathbf{B}$
-             and the loop normal both perpendicular to the axis. With an inductive load the
-             current lags the emf and the torque is no longer exactly $\sin^{2}$; with
-             $R_0 \to \infty$ (open circuit) there is no current and no torque.</p>
-          <p><strong>When to use.</strong> "Why is the handle harder to turn when the lamp is
-             on?", "why does a single-coil wind turbine run unevenly?", "how do you keep the
-             speed constant?".</p>
           <p><strong>Rearrangements.</strong> $R_0 = \dfrac{N^{2}B^{2}A^{2}\omega\sin^{2}(\omega t)}{\tau_z}$;
              $\omega = \dfrac{\tau_z R_0}{N^{2}B^{2}A^{2}\sin^{2}(\omega t)}$.</p>
           <p><strong>Worked example.</strong> Using the deck's hand generator
@@ -1514,8 +1541,16 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$V = \varepsilon_{\text{mod}} + IR$$</div>
           <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
-            <em>(Kirchhoff's loop rule)</em></div>
-          <dl>
+            <em>(Kirchhoff's loop rule)</em>
+  <p><strong>Interpretation:</strong> The supply voltage is shared between the back emf
+             (which takes energy back out of the circuit) and the ohmic drop in the winding.
+             A motor is a generator run backwards.</p>
+  <p><strong>Assumptions:</strong> Steady state; the back emf of the rotating coil is
+             $\varepsilon_{\text{mod}} = NBA\omega$; only the copper loss is counted.</p>
+  <p><strong>When to use:</strong> Every DC-motor problem. Start here, then solve for
+             whatever is asked.</p>
+</div>
+<dl>
             <dt>$V$</dt><dd>supply / terminal voltage; unit V;
               dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$\varepsilon_{\text{mod}}$</dt><dd>back emf of the rotating coil; unit V;
@@ -1524,13 +1559,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$R$</dt><dd>winding resistance; unit $\Omega$;
               dimension $M L^{2} T^{-3} I^{-2}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The supply voltage is shared between the back emf
-             (which takes energy back out of the circuit) and the ohmic drop in the winding.
-             A motor is a generator run backwards.</p>
-          <p><strong>Assumptions.</strong> Steady state; the back emf of the rotating coil is
-             $\varepsilon_{\text{mod}} = NBA\omega$; only the copper loss is counted.</p>
-          <p><strong>When to use.</strong> Every DC-motor problem. Start here, then solve for
-             whatever is asked.</p>
           <p><strong>Rearrangements.</strong> $I = \dfrac{V - \varepsilon_{\text{mod}}}{R}$;
              $\varepsilon_{\text{mod}} = V - IR$; $R = \dfrac{V - \varepsilon_{\text{mod}}}{I}$.</p>
           <p><strong>Worked example.</strong> With $V = 12.0\ \mathrm{V}$, $R = 1.0\ \Omega$,
@@ -1545,21 +1573,22 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\varepsilon_{\text{mod}} = NBA\omega$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(back emf)</em></div>
-          <dl>
+            <em>(back emf)</em>
+  <p><strong>Interpretation:</strong> The rotating coil is a generator, so it generates
+             a voltage that opposes the supply. It is the same equation as the generator
+             emf amplitude, with the sign set by Lenz's law.</p>
+  <p><strong>Assumptions:</strong> Rigid coil in a uniform field; no self-inductance;
+             steady state.</p>
+  <p><strong>When to use:</strong> Whenever a motor is running — the back emf is what
+             limits the current.</p>
+</div>
+<dl>
             <dt>$\varepsilon_{\text{mod}}$</dt><dd>back emf; unit V;
               dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$N$, $B$, $A$</dt><dd>as above; $A$ is the coil area in m².</dd>
             <dt>$\omega$</dt><dd>angular speed of the armature; unit rad/s; dimension
               $T^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The rotating coil is a generator, so it generates
-             a voltage that opposes the supply. It is the same equation as the generator
-             emf amplitude, with the sign set by Lenz's law.</p>
-          <p><strong>Assumptions.</strong> Rigid coil in a uniform field; no self-inductance;
-             steady state.</p>
-          <p><strong>When to use.</strong> Whenever a motor is running — the back emf is what
-             limits the current.</p>
           <p><strong>Rearrangements.</strong> $\omega = \dfrac{\varepsilon_{\text{mod}}}{NBA}$;
              $N = \dfrac{\varepsilon_{\text{mod}}}{BA\omega}$.</p>
           <p><strong>Worked example.</strong> The motor data above give
@@ -1574,19 +1603,20 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <!-- ------------------------------------------------ 19 -->
         <div class="formula">
           <div class="f-eq">$$I = \frac{V - NBA\omega}{R},\qquad I_{\text{stall}} = \frac{V}{R}$$</div>
-          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></div>
-          <dl>
+          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
+  <p><strong>Interpretation:</strong> The faster the motor turns, the larger the back
+             emf and the smaller the current. At standstill the current is at its maximum
+             $V/R$ and the winding heats up fastest — this is why a stalled or jammed power
+             drill burns out. The running speed settles where the torque balances the load.</p>
+  <p><strong>Assumptions:</strong> Steady state; only the copper loss is counted.</p>
+  <p><strong>When to use:</strong> "Why does the motor current drop when it starts?",
+             "what is the stall current?", "how fast does it run?".</p>
+</div>
+<dl>
             <dt>$I$</dt><dd>running motor current; unit A; dimension $I$.</dd>
             <dt>$I_{\text{stall}}$</dt><dd>current at zero speed; unit A; dimension $I$.</dd>
             <dt>$V$, $R$, $N$, $B$, $A$, $\omega$</dt><dd>as above.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The faster the motor turns, the larger the back
-             emf and the smaller the current. At standstill the current is at its maximum
-             $V/R$ and the winding heats up fastest — this is why a stalled or jammed power
-             drill burns out. The running speed settles where the torque balances the load.</p>
-          <p><strong>Assumptions.</strong> Steady state; only the copper loss is counted.</p>
-          <p><strong>When to use.</strong> "Why does the motor current drop when it starts?",
-             "what is the stall current?", "how fast does it run?".</p>
           <p><strong>Rearrangements.</strong> $\omega = \dfrac{V - IR}{NBA}$ (the no-load speed
              is $V/NBA$); $R = \dfrac{V - NBA\omega}{I}$.</p>
           <p><strong>Worked example.</strong> With the motor data above:
@@ -1605,21 +1635,22 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             P_{\text{loss}} = I^{2}R,\qquad \eta = \frac{P_{\text{mech}}}{VI}
             = \frac{\varepsilon_{\text{mod}}}{V}$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(copper loss only)</em></div>
-          <dl>
+            <em>(copper loss only)</em>
+  <p><strong>Interpretation:</strong> The battery's power $VI$ splits into mechanical
+             work and heat in the winding. The efficiency is simply the fraction of the supply
+             voltage that appears as back emf — a direct reading of the loop equation.</p>
+  <p><strong>Assumptions:</strong> Steady state; copper loss only (no friction, iron or
+             brush losses); $P_{\text{mech}} + P_{\text{loss}} = VI$ identically.</p>
+  <p><strong>When to use:</strong> "How efficient is the motor?", "what fraction of the
+             battery's power becomes motion?".</p>
+</div>
+<dl>
             <dt>$P_{\text{mech}}$</dt><dd>mechanical power delivered by the shaft; unit W;
               dimension $M L^{2} T^{-3}$.</dd>
             <dt>$P_{\text{loss}}$</dt><dd>heat dissipated in the winding; unit W;
               dimension $M L^{2} T^{-3}$.</dd>
             <dt>$\eta$</dt><dd>efficiency; unit $1$; dimension $1$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The battery's power $VI$ splits into mechanical
-             work and heat in the winding. The efficiency is simply the fraction of the supply
-             voltage that appears as back emf — a direct reading of the loop equation.</p>
-          <p><strong>Assumptions.</strong> Steady state; copper loss only (no friction, iron or
-             brush losses); $P_{\text{mech}} + P_{\text{loss}} = VI$ identically.</p>
-          <p><strong>When to use.</strong> "How efficient is the motor?", "what fraction of the
-             battery's power becomes motion?".</p>
           <p><strong>Rearrangements.</strong> $\eta = \dfrac{NBA\omega}{V}$;
              $P_{\text{mech}} = VI - I^{2}R$; $I = \dfrac{V}{1 + \eta}$.</p>
           <p><strong>Worked example.</strong> The motor data above give
@@ -1640,8 +1671,17 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$R = \frac{4\rho L}{\pi d^{2}},\qquad L = N\pi d_S$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(uniform wire)</em></div>
-          <dl>
+            <em>(uniform wire)</em>
+  <p><strong>Interpretation:</strong> The resistance of a long wire. The wire length
+             of a coil of $N$ turns of mean diameter $d_S$ is $L = N\pi d_S$.</p>
+  <p><strong>Assumptions:</strong> Uniform wire of circular cross-section; the winding
+             has a uniform mean turn diameter; the resistivity is that of the material at the
+             operating temperature (copper's resistivity rises by about 40 % from $20\,{}^\circ\mathrm{C}$
+             to $100\,{}^\circ\mathrm{C}$).</p>
+  <p><strong>When to use:</strong> Whenever a problem asks for the wire gauge of a
+             winding, or asks whether a design has too much resistance.</p>
+</div>
+<dl>
             <dt>$R$</dt><dd>resistance of the winding; unit $\Omega$;
               dimension $M L^{2} T^{-3} I^{-2}$.</dd>
             <dt>$\rho$</dt><dd>resistivity of the metal; for copper
@@ -1651,14 +1691,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$d$</dt><dd>wire diameter; unit m; dimension $L$.</dd>
             <dt>$d_S$</dt><dd>mean turn diameter of the coil; unit m; dimension $L$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The resistance of a long wire. The wire length
-             of a coil of $N$ turns of mean diameter $d_S$ is $L = N\pi d_S$.</p>
-          <p><strong>Assumptions.</strong> Uniform wire of circular cross-section; the winding
-             has a uniform mean turn diameter; the resistivity is that of the material at the
-             operating temperature (copper's resistivity rises by about 40 % from $20\,{}^\circ\mathrm{C}$
-             to $100\,{}^\circ\mathrm{C}$).</p>
-          <p><strong>When to use.</strong> Whenever a problem asks for the wire gauge of a
-             winding, or asks whether a design has too much resistance.</p>
           <p><strong>Rearrangements.</strong> $d = \sqrt{\dfrac{4\rho L}{\pi R}}$;
              $L = \dfrac{\pi R d^{2}}{4\rho}$.</p>
           <p><strong>Worked example.</strong> The bicycle light: $N = 1000$, $d_S = 0.01\ \mathrm{m}$,
@@ -1673,21 +1705,22 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$d_{\text{Cu,min}} = \sqrt{\frac{4\rho N d_S}{R_{\max}}}$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(minimum wire diameter)</em></div>
-          <dl>
+            <em>(minimum wire diameter)</em>
+  <p><strong>Interpretation:</strong> The thinnest wire that still lets the LED run at
+             its rated current. Thinner wire has more resistance, steals more of the emf, and
+             leaves less for the LED.</p>
+  <p><strong>Assumptions:</strong> The winding resistance must not exceed $R_{\max}$;
+             the wire length is $N\pi d_S$; the temperature dependence of $\rho$ is
+             neglected.</p>
+  <p><strong>When to use:</strong> Design problems ("how thick must the wire be?").</p>
+</div>
+<dl>
             <dt>$d_{\text{Cu,min}}$</dt><dd>minimum copper wire diameter; unit m;
               dimension $L$.</dd>
             <dt>$R_{\max}$</dt><dd>largest winding resistance that still delivers the required
               current; unit $\Omega$; dimension $M L^{2} T^{-3} I^{-2}$.</dd>
             <dt>$\rho$, $N$, $d_S$</dt><dd>as above.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The thinnest wire that still lets the LED run at
-             its rated current. Thinner wire has more resistance, steals more of the emf, and
-             leaves less for the LED.</p>
-          <p><strong>Assumptions.</strong> The winding resistance must not exceed $R_{\max}$;
-             the wire length is $N\pi d_S$; the temperature dependence of $\rho$ is
-             neglected.</p>
-          <p><strong>When to use.</strong> Design problems ("how thick must the wire be?").</p>
           <p><strong>Rearrangements.</strong> $R_{\max} = \dfrac{4\rho N d_S}{d_{\text{Cu,min}}^{2}}$;
              $N = \dfrac{d_{\text{Cu,min}}^{2}R_{\max}}{4\rho d_S}$.</p>
           <p><strong>Worked example.</strong> Bicycle light: $R_{\max} = 185\ \Omega$,
@@ -1704,8 +1737,16 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\varepsilon_{\text{MAX}} = \frac{\pi d_S^{2} N B v}{4\,d_M}$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(magnet-wheel generator)</em></div>
-          <dl>
+            <em>(magnet-wheel generator)</em>
+  <p><strong>Interpretation:</strong> The magnet's field rises from zero to $B$ and back
+             to zero as it passes, over a distance $d_M$ and a time $d_M/v$. The peak emf is
+             then $N|\Delta\Phi|/(d_M/v) = N(\pi d_S^{2}/4) B v / d_M$.</p>
+  <p><strong>Assumptions:</strong> The field is roughly linear over the magnet width
+             $d_M$; the magnet passes the coil centrally; the coil area is $\pi d_S^{2}/4$.</p>
+  <p><strong>When to use:</strong> "A magnet on the wheel, a coil in the fork, an LED" —
+             the bicycle-light design problem.</p>
+</div>
+<dl>
             <dt>$\varepsilon_{\text{MAX}}$</dt><dd>peak emf as the magnet passes; unit V;
               dimension $M L^{2} T^{-3} I^{-1}$.</dd>
             <dt>$d_S$</dt><dd>coil diameter; unit m; dimension $L$.</dd>
@@ -1716,13 +1757,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$v$</dt><dd>speed of the magnet relative to the coil; unit m/s;
               dimension $L T^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The magnet's field rises from zero to $B$ and back
-             to zero as it passes, over a distance $d_M$ and a time $d_M/v$. The peak emf is
-             then $N|\Delta\Phi|/(d_M/v) = N(\pi d_S^{2}/4) B v / d_M$.</p>
-          <p><strong>Assumptions.</strong> The field is roughly linear over the magnet width
-             $d_M$; the magnet passes the coil centrally; the coil area is $\pi d_S^{2}/4$.</p>
-          <p><strong>When to use.</strong> "A magnet on the wheel, a coil in the fork, an LED" —
-             the bicycle-light design problem.</p>
           <p><strong>Rearrangements.</strong> $v = \dfrac{4 d_M \varepsilon_{\text{MAX}}}{\pi d_S^{2} N B}$;
              $N = \dfrac{4 d_M \varepsilon_{\text{MAX}}}{\pi d_S^{2} B v}$.</p>
           <p><strong>Worked example.</strong> $d_S = 0.01\ \mathrm{m}$, $N = 1000$,
@@ -1740,8 +1774,16 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$R_{\max} = \frac{V_{\text{LED}}}{I_{\text{LED}}}$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(LED in series with the winding)</em></div>
-          <dl>
+            <em>(LED in series with the winding)</em>
+  <p><strong>Interpretation:</strong> The voltage left over after the LED's own drop may
+             be spent on the winding; the largest resistance that still passes the rated current
+             is that leftover voltage divided by the current.</p>
+  <p><strong>Assumptions:</strong> The LED is modelled as a fixed voltage drop; the
+             winding resistance is in series with it.</p>
+  <p><strong>When to use:</strong> Any design where an LED (or another load) is driven
+             by a generated emf.</p>
+</div>
+<dl>
             <dt>$R_{\max}$</dt><dd>maximum winding resistance that still lights the LED at its
               rated current; unit $\Omega$; dimension $M L^{2} T^{-3} I^{-2}$.</dd>
             <dt>$V_{\text{LED}}$</dt><dd>total forward voltage of the LED string; unit V;
@@ -1749,13 +1791,6 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <dt>$I_{\text{LED}}$</dt><dd>rated forward current of the LED; unit A;
               dimension $I$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The voltage left over after the LED's own drop may
-             be spent on the winding; the largest resistance that still passes the rated current
-             is that leftover voltage divided by the current.</p>
-          <p><strong>Assumptions.</strong> The LED is modelled as a fixed voltage drop; the
-             winding resistance is in series with it.</p>
-          <p><strong>When to use.</strong> Any design where an LED (or another load) is driven
-             by a generated emf.</p>
           <p><strong>Rearrangements.</strong> $I_{\text{LED}} = \dfrac{V_{\text{LED}}}{R_{\max}}$;
              $V_{\text{LED}} = I_{\text{LED}}R_{\max}$.</p>
           <p><strong>Worked example.</strong> Bicycle light: two LEDs of $2.5\ \mathrm{V}$ each in
@@ -1772,21 +1807,22 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$W = \frac{P}{f}$$</div>
           <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
-            <em>(work per revolution)</em></div>
-          <dl>
+            <em>(work per revolution)</em>
+  <p><strong>Interpretation:</strong> The extra energy the hand must supply per turn
+             of the crank — the quantitative version of "the crank feels heavier when the lamp
+             is on".</p>
+  <p><strong>Assumptions:</strong> Constant speed; the load power is constant; the
+             mechanical power equals the electrical power (energy balance).</p>
+  <p><strong>When to use:</strong> "How much extra work per revolution?", "how much
+             harder is the crank?".</p>
+</div>
+<dl>
             <dt>$W$</dt><dd>extra work per revolution done by the hand; unit J;
               dimension $M L^{2} T^{-2}$.</dd>
             <dt>$P$</dt><dd>electrical power delivered to the load; unit W;
               dimension $M L^{2} T^{-3}$.</dd>
             <dt>$f$</dt><dd>rotation frequency; unit Hz; dimension $T^{-1}$.</dd>
           </dl>
-          <p><strong>Interpretation.</strong> The extra energy the hand must supply per turn
-             of the crank — the quantitative version of "the crank feels heavier when the lamp
-             is on".</p>
-          <p><strong>Assumptions.</strong> Constant speed; the load power is constant; the
-             mechanical power equals the electrical power (energy balance).</p>
-          <p><strong>When to use.</strong> "How much extra work per revolution?", "how much
-             harder is the crank?".</p>
           <p><strong>Rearrangements.</strong> $P = Wf$; $f = P/W$.</p>
           <p><strong>Worked example.</strong> The deck's hand generator: the lamp takes $3.0\ \mathrm{W}$
              and the handle turns at $2$ rev/s, so
@@ -2324,7 +2360,7 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <h3>1 · Motional emf of a moving conductor</h3>
         <div class="formula">
           <div class="f-eq">$$\varepsilon = B\,\ell\,v \qquad\text{and}\qquad E = vB$$</div>
-          <div class="f-meta">
+          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
             <p><strong>Solves for:</strong> the induced emf $\varepsilon$ (V) between the ends of
                the conductor and the induced electric field $E$ (V/m) inside it.</p>
             <p><strong>Use it when</strong> a bar, rod or wire moves across a magnetic field and
@@ -2333,6 +2369,13 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <p><strong>Directions are not computed:</strong> $B$ is entered as a magnitude and
                the sign convention is reported in the note under the result.</p>
           </div>
+          <dl>
+            <dt>$\varepsilon$</dt><dd>induced emf between the ends of the conductor; unit V; dimension $M L^{2} T^{-3} I^{-1}$.</dd>
+            <dt>$B$</dt><dd>magnetic flux density; unit T (tesla); dimension $M T^{-2} I^{-1}$.</dd>
+            <dt>$\ell$</dt><dd>length of the conductor in the field; unit m; dimension $L$.</dd>
+            <dt>$v$</dt><dd>speed of the conductor, perpendicular to $B$; unit m/s; dimension $L T^{-1}$.</dd>
+            <dt>$E$</dt><dd>induced electric field inside the moving conductor; unit V/m; dimension $M L T^{-3} I^{-1}$.</dd>
+          </dl>
         </div>
         <div id="calc-slot-1"></div>
 
@@ -2340,7 +2383,7 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
         <div class="formula">
           <div class="f-eq">$$\varepsilon = B\ell v,\qquad I = \frac{B\ell v}{R},\qquad
             F = I\ell B = \frac{B^{2}\ell^{2}v}{R},\qquad P_{\text{hand}} = Fv = \frac{\varepsilon^{2}}{R} = I^{2}R$$</div>
-          <div class="f-meta">
+          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
             <p><strong>Solves for:</strong> the current $I$ (A), the braking force $F$ (N), the
                mechanical power the driver must supply and the heat dissipated in the
                resistor.</p>
@@ -2349,6 +2392,14 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
                $|P_{\text{hand}} - P_{\text{heat}}|$ is printed: it is an algebraic identity and
                must come out as zero.</p>
           </div>
+          <dl>
+            <dt>$\varepsilon$</dt><dd>induced emf; unit V; dimension $M L^{2} T^{-3} I^{-1}$.</dd>
+            <dt>$I$</dt><dd>induced current; unit A; dimension $I$.</dd>
+            <dt>$R$</dt><dd>circuit resistance; unit $\Omega$ (ohm); dimension $M L^{2} T^{-3} I^{-2}$.</dd>
+            <dt>$F$</dt><dd>magnetic braking force on the bar; unit N; dimension $M L T^{-2}$.</dd>
+            <dt>$\ell,v$</dt><dd>conductor length [m] and speed perpendicular to $B$ [m/s].</dd>
+            <dt>$P_{\text{hand}},P_{\text{heat}}$</dt><dd>mechanical input power and Joule heat; unit W; dimension $M L^{2} T^{-3}$.</dd>
+          </dl>
         </div>
         <div id="calc-slot-2"></div>
 
@@ -2358,7 +2409,7 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             \varepsilon(t) = NBA\omega\sin(\omega t),\qquad \varepsilon_0 = NBA\omega$$
             $$I_{\text{amp}} = \frac{\varepsilon_0}{R_0},\qquad
             \tau_z(t) = \frac{N^{2}B^{2}A^{2}\omega}{R_0}\sin^{2}(\omega t)$$</div>
-          <div class="f-meta">
+          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
             <p><strong>Solves for:</strong> $\omega = 2\pi f$, the peak emf $\varepsilon_0$ (V),
                the peak and rms load current, the peak reaction torque $\tau_{\max}$ (N·m) and
                the flux amplitude $\Phi_0$ (Wb).</p>
@@ -2367,6 +2418,16 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
                back on the shaft. The torque ripple has <strong>double</strong> the rotation
                frequency — that is built into the $\sin^{2}$ result.</p>
           </div>
+          <dl>
+            <dt>$\Phi(t),\Phi_0$</dt><dd>magnetic flux and its amplitude; unit Wb (weber); dimension $M L^{2} T^{-2} I^{-1}$.</dd>
+            <dt>$B,A$</dt><dd>flux density [T] and coil area per turn [m²].</dd>
+            <dt>$\omega=2\pi f$</dt><dd>angular speed of the coil; unit rad/s; dimension $T^{-1}$.</dd>
+            <dt>$N$</dt><dd>number of turns; unit 1; dimension 1.</dd>
+            <dt>$\varepsilon(t),\varepsilon_0$</dt><dd>induced emf and its peak amplitude; unit V.</dd>
+            <dt>$I_{\text{amp}}$</dt><dd>peak load current; unit A.</dd>
+            <dt>$R_0$</dt><dd>load resistance; unit $\Omega$.</dd>
+            <dt>$\tau_z(t),\tau_{\max}$</dt><dd>reaction torque on the shaft and its peak; unit N·m; dimension $M L^{2} T^{-2}$.</dd>
+          </dl>
         </div>
         <div id="calc-slot-3"></div>
 
@@ -2375,7 +2436,7 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
           <div class="f-eq">$$\oint \mathbf{E}\cdot d\boldsymbol{\ell} = -\frac{d\Phi}{dt},\qquad
             E(r) = \frac{r}{2}\left|\frac{dB}{dt}\right|\ (r \le a),\qquad
             E(r) = \frac{a^{2}}{2r}\left|\frac{dB}{dt}\right|\ (r > a)$$</div>
-          <div class="f-meta">
+          <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
             <p><strong>Solves for:</strong> the induced field $E$ (V/m) on a circle of radius
                $r$, the emf $|\varepsilon| = 2\pi r E$ around that circle, and which of the two
                branches applies.</p>
@@ -2384,6 +2445,13 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
                outside</em> before you compute anything; the calculator reports which branch it
                took and checks that the two branches agree at $r = a$.</p>
           </div>
+          <dl>
+            <dt>$\oint\mathbf E\cdot d\boldsymbol\ell$</dt><dd>emf around the loop; unit V; dimension $M L^{2} T^{-3} I^{-1}$.</dd>
+            <dt>$\Phi,t$</dt><dd>magnetic flux [Wb] and time [s].</dd>
+            <dt>$E(r)$</dt><dd>induced electric field at radius $r$; unit V/m; dimension $M L T^{-3} I^{-1}$.</dd>
+            <dt>$r,a$</dt><dd>circle radius and field-region radius; unit m; dimension $L$.</dd>
+            <dt>$dB/dt$</dt><dd>rate of change of the flux density; unit T/s; dimension $M T^{-3} I^{-1}$.</dd>
+          </dl>
         </div>
         <div id="calc-slot-4"></div>
 
@@ -2392,7 +2460,7 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
           <div class="f-eq">$$V = \varepsilon_{\text{mod}} + IR,\qquad
             \varepsilon_{\text{mod}} = NBA\omega,\qquad
             I = \frac{V - NBA\omega}{R},\qquad I_{\text{stall}} = \frac{V}{R}$$</div>
-          <div class="f-meta">
+          <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
             <p><strong>Solves for:</strong> the back emf $\varepsilon_{\text{mod}}$ (V), the
                running current $I$ (A), the stall current $I_{\text{stall}}$ (A), the mechanical
                output power, the winding loss and the efficiency $\eta$.</p>
@@ -2401,6 +2469,15 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
                or what happens at standstill. If the back emf is not smaller than the supply,
                the calculator refuses the input instead of returning a negative current.</p>
           </div>
+          <dl>
+            <dt>$V$</dt><dd>supply voltage; unit V; dimension $M L^{2} T^{-3} I^{-1}$.</dd>
+            <dt>$\varepsilon_{\text{mod}}$</dt><dd>motional back emf; unit V.</dd>
+            <dt>$I$</dt><dd>running current; unit A; dimension $I$.</dd>
+            <dt>$R$</dt><dd>winding resistance; unit $\Omega$; dimension $M L^{2} T^{-3} I^{-2}$.</dd>
+            <dt>$N,B,A,\omega$</dt><dd>turns, flux density, coil area and angular speed entering the back emf.</dd>
+            <dt>$I_{\text{stall}}$</dt><dd>current at standstill, before back emf builds up; unit A.</dd>
+            <dt>$P_{\text{mech}},P_{\text{loss}},\eta$</dt><dd>mechanical output power [W], winding loss [W], efficiency (dimensionless).</dd>
+          </dl>
         </div>
         <div id="calc-slot-5"></div>
 
@@ -2447,6 +2524,23 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
               F_{\text{mag}} = I\ell B = \frac{B^{2}\ell^{2}v}{R},\qquad
               P_{\text{hand}} = Fv = \frac{\varepsilon^{2}}{R} = I^{2}R$$</div>
             <div class="f-eq">$$\Phi(t) = B\,\ell\,x(t),\qquad x(t) = x_0 + vt$$</div>
+            <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
+              <p><strong>Solves for:</strong> the motional emf $\varepsilon$ (V), the induced
+                 current $I$ (A), the magnetic braking force $F_{\text{mag}}$ (N) and the
+                 mechanical power $P_{\text{hand}}$ (W) that ends up as heat in $R$.</p>
+              <p><strong>Use it when</strong> a bar is dragged at constant speed across rails in
+                 a field and you need the current, the braking force or the energy balance
+                 $P_{\text{hand}} = P_{\text{heat}}$.</p>
+            </div>
+            <dl>
+              <dt>$\varepsilon$</dt><dd>motional emf; unit V; dimension $M L^{2} T^{-3} I^{-1}$.</dd>
+              <dt>$I$</dt><dd>induced current; unit A; dimension $I$.</dd>
+              <dt>$R$</dt><dd>circuit resistance; unit $\Omega$; dimension $M L^{2} T^{-3} I^{-2}$.</dd>
+              <dt>$F_{\text{mag}}$</dt><dd>magnetic braking force on the bar; unit N; dimension $M L T^{-2}$.</dd>
+              <dt>$\ell,v$</dt><dd>bar length [m] and speed perpendicular to $B$ [m/s].</dd>
+              <dt>$P_{\text{hand}}$</dt><dd>mechanical input power; unit W; dimension $M L^{2} T^{-3}$.</dd>
+              <dt>$\Phi(t),x(t)$</dt><dd>flux through the loop [Wb] and bar position [m]; $x(t)=x_0+vt$ for constant speed.</dd>
+            </dl>
           </div>
 
           <div class="callout assumption">
@@ -2557,6 +2651,23 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
             <div class="f-eq">$$I(t) = \frac{\varepsilon(t)}{R_0},\qquad
               \tau_z(t) = \boldsymbol{\mu}\times\mathbf{B},\quad \boldsymbol{\mu} = NIA
               \ \Rightarrow\ \tau_z(t) = \frac{N^{2}B^{2}A^{2}\omega}{R_0}\sin^{2}(\omega t)$$</div>
+            <div class="f-meta"><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
+              <p><strong>Solves for:</strong> the flux $\Phi(t)$ (Wb), the induced emf
+                 $\varepsilon(t)$ (V) and its peak $\varepsilon_0$ (V), the load current
+                 $I(t)$ (A) and the reaction torque $\tau_z(t)$ (N·m) on the crank.</p>
+              <p><strong>Use it when</strong> a coil rotates at constant speed in a uniform
+                 field and you need the generated voltage, the lamp current or the braking
+                 torque felt at the handle. The torque ripples at double the rotation
+                 frequency.</p>
+            </div>
+            <dl>
+              <dt>$\Phi(t)$</dt><dd>magnetic flux through the coil; unit Wb; dimension $M L^{2} T^{-2} I^{-1}$.</dd>
+              <dt>$B,A,N$</dt><dd>flux density [T], coil area per turn [m²] and turn count.</dd>
+              <dt>$\omega=2\pi f$</dt><dd>angular speed of the coil; unit rad/s; dimension $T^{-1}$.</dd>
+              <dt>$\varepsilon(t),\varepsilon_0$</dt><dd>induced emf and its peak amplitude; unit V.</dd>
+              <dt>$I(t),R_0$</dt><dd>load current [A] and lamp resistance [$\Omega$].</dd>
+              <dt>$\tau_z(t),\tau_{\max}$</dt><dd>reaction torque and its peak; unit N·m; dimension $M L^{2} T^{-2}$.</dd>
+            </dl>
           </div>
 
           <div class="callout assumption">
@@ -2672,6 +2783,23 @@ body.topic-generators-motors .formula .f-eq { overflow-x: auto; }
               E(r) = \frac{a^{2}}{2r}\left|\frac{dB}{dt}\right|\ (r > a)$$</div>
             <div class="f-eq">$$m\frac{dv}{dt} = mg - kv \quad\Rightarrow\quad
               v_{\text{term}} = \frac{mg}{k}$$</div>
+            <div class="f-meta"><span class="badge badge-high">FUNDAMENTAL LAW</span>
+              <p><strong>Solves for:</strong> the induced emf $\varepsilon$ (V), the current
+                 $I$ (A) and heat power $P$ (W) in a copper ring; the induced electric field
+                 $E(r)$ (V/m) inside and outside a changing field region; and the terminal
+                 speed $v_{\text{term}}$ (m/s) of a magnet falling in a conducting tube.</p>
+              <p><strong>Use it when</strong> flux changes because a magnet moves through a tube
+                 or a field is swept through a ring — Faraday's law gives the emf, Lenz's law
+                 gives the direction, and $kv$ drag balances weight at terminal speed.</p>
+            </div>
+            <dl>
+              <dt>$\varepsilon,I,P$</dt><dd>induced emf [V], current [A] and heat power [W] in the ring.</dd>
+              <dt>$R$</dt><dd>ring resistance; unit $\Omega$; dimension $M L^{2} T^{-3} I^{-2}$.</dd>
+              <dt>$\oint\mathbf E\cdot d\boldsymbol\ell,E(r)$</dt><dd>emf around a loop and induced field at radius $r$; unit V and V/m.</dd>
+              <dt>$\Phi,t,a$</dt><dd>magnetic flux [Wb], time [s] and field-region radius [m].</dd>
+              <dt>$dB/dt$</dt><dd>rate of change of flux density; unit T/s.</dd>
+              <dt>$m,g,k,v_{\text{term}}$</dt><dd>magnet mass [kg], gravity [m/s²], drag constant [kg/s] and terminal speed [m/s].</dd>
+            </dl>
           </div>
 
           <div class="callout assumption">

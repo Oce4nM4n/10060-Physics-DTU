@@ -1702,8 +1702,7 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
             <dt>$x_0$</dt><dd>initial compression [m] [L]</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Status:</strong> momentum — <span class="badge badge-high">FUNDAMENTAL
-               LAW</span> (Newton's second law integrated, no external horizontal force); energy —
+            <p><strong>Status:</strong> momentum — <span class="badge badge-high">FUNDAMENTAL LAW</span> (Newton's second law integrated, no external horizontal force); energy —
                <span class="badge badge-medium">DERIVED</span> (F6 for the spring alone).</p>
             <p><strong>Interpretation:</strong> the spring's stored energy is shared between the
                blocks, but momentum fixes how it is shared: the <em>lighter</em> block gets the
@@ -2578,22 +2577,22 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
              instead of a meaningless number.</p>
         </div>
 
-        <div id="calc-slot-1">
+        <div id="potential-energy-gravity-speed"><div id="calc-slot-1">
           <h4 id="calc-potential-energy-gravity-speed">Calculator 1 — Gravity field: speed at a
              height, and maximum height</h4>
-        </div>
-        <div id="calc-slot-2">
+        </div></div>
+        <div id="potential-energy-spring-compression"><div id="calc-slot-2">
           <h4 id="calc-potential-energy-spring-compression">Calculator 2 — Vertical spring:
              maximum compression from a drop</h4>
-        </div>
-        <div id="calc-slot-3">
+        </div></div>
+        <div id="potential-energy-smooth-then-rough"><div id="calc-slot-3">
           <h4 id="calc-potential-energy-smooth-then-rough">Calculator 3 — Smooth ramp then rough
              track: entry speed and stopping distance</h4>
-        </div>
-        <div id="calc-slot-4">
+        </div></div>
+        <div id="potential-energy-force-from-potential"><div id="calc-slot-4">
           <h4 id="calc-potential-energy-force-from-potential">Calculator 4 — Force and equilibrium
              from a potential energy function</h4>
-        </div>
+        </div></div>
         <div id="calc-slot-5">
           <h4 id="calc-potential-energy-two-blocks-spring">Calculator 5 — Two blocks released by a
              compressed spring</h4>
@@ -2945,7 +2944,7 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
                   <th>Method</th><th>Official answer</th><th>Source</th></tr>
             </thead>
             <tbody>
-              <tr><td>PE-01</td>
+              <tr><td><span class="ex-id" id="PE-01">PE-01</span></td>
                   <td>A snowboarder jumps off a ramp; choose the graph (of $v$, $K$, $U$) that
                       matches the motion</td>
                   <td>2.2, 2.7</td><td>$K_1+U_1=K_2+U_2$, $K=\tfrac12mv^2$</td>
@@ -2960,7 +2959,7 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
                   <td>Two-stage energy balance</td>
                   <td>(a) <strong>D</strong> $v_3=\sqrt{2gh}$; (b) <strong>C</strong>
                       $W=mg(h-H)$</td><td>Ch. 8 problems + solutions</td></tr>
-              <tr><td>PE-03</td>
+              <tr><td><span class="ex-id" id="PE-03">PE-03</span></td>
                   <td>A sled reaches 10 m/s at the bottom of a hill and leaves a 3 m horizontal
                       ramp: how far is it airborne?</td>
                   <td>2.3, 2.5</td><td>$v^2 = v_1^2-2g\Delta h$, $y(x)=h-\tfrac{g}{2v_2^2}x^2$</td>
@@ -2979,7 +2978,7 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
                   <td>2.4, 2.5</td><td>$mg(h+d)=\tfrac12kd^2$</td>
                   <td>Quadratic in $d$, pick the physical root</td>
                   <td><strong>$d = 0.12$ m</strong></td><td>Ch. 8 problems + solutions</td></tr>
-              <tr><td>PE-06</td>
+              <tr><td><span class="ex-id" id="PE-06">PE-06</span></td>
                   <td>A block released in a valley with two rough horizontal segments
                       ($\mu_k=\tfrac12$): at what height $h$ above the lower flat segment does it
                       first stop?</td>
@@ -2994,25 +2993,25 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
                   <td>Energy, then radial Newton</td>
                   <td>$v_2=\sqrt{2gR(1-\cos\theta)}$; $T=mg(3-2\cos\theta)$</td>
                   <td>Ch. 8 problems + solutions</td></tr>
-              <tr><td>PE-08</td>
+              <tr><td><span class="ex-id" id="PE-08">PE-08</span></td>
                   <td>A pendulum released at $90^\circ$ hits a nail a distance $d$ below the pivot:
                       the smallest $d$ that still allows a full rotation</td>
                   <td>2.5, 2.7</td><td>$v^2=g(4d-2L)$, $v^2/(L-d)=g$</td>
                   <td>Energy to the top, then $T = 0$ condition</td>
                   <td><strong>$d = \tfrac35 L$</strong></td><td>Ch. 8 problems + solutions</td></tr>
-              <tr><td>PE-09</td>
+              <tr><td><span class="ex-id" id="PE-09">PE-09</span></td>
                   <td>A 3 kg ball on a 2 m string swings from the lowest to the highest point of a
                       vertical circle: find $W_g$ and $W_T$</td>
                   <td>2.1, 2.5</td><td>$W_g = F_g\Delta s = -mg\,2R$, $W_T = 0$</td>
                   <td>Work of a constant force; tension ⟂ displacement</td>
                   <td>$W_g = -118$ J, $W_T = 0$ (option E)</td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-10</td>
+              <tr><td><span class="ex-id" id="PE-10">PE-10</span></td>
                   <td>A ball is thrown vertically up at 10 m/s: what is the maximum height?</td>
                   <td>2.3</td><td>$mgy_2 = \tfrac12mv_1^2$</td><td>Energy conservation</td>
                   <td><strong>5 m</strong> (option A)</td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-11</td>
+              <tr><td><span class="ex-id" id="PE-11">PE-11</span></td>
                   <td>A 0.150 kg ball is thrown up at 20 m/s; what is its speed at half its maximum
                       height?</td>
                   <td>2.3</td><td>$v_3^2 = v_1^2/2$</td><td>Energy conservation at two heights</td>
@@ -3024,67 +3023,67 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
                   <td>2.2</td><td>$U \to U + \text{const.}$</td><td>Zero-point arbitrariness</td>
                   <td><strong>An arbitrary value</strong> (option E)</td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-13</td>
+              <tr><td><span class="ex-id" id="PE-13">PE-13</span></td>
                   <td>Two frictionless ramps of equal height but different length: which box
                       arrives with the larger speed?</td>
                   <td>2.1, 2.3</td><td>$v=\sqrt{2g\,\Delta y}$</td><td>Path independence</td>
                   <td><strong>They have the same speed</strong> (option C)</td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-14</td>
+              <tr><td><span class="ex-id" id="PE-14">PE-14</span></td>
                   <td>A block accelerates horizontally under a constant force with no friction:
                       which statement is correct?</td>
                   <td>2.5</td><td>$\Delta K = W_{\text{tot}}$</td>
                   <td>Work–energy theorem (not the conservative form)</td>
                   <td><strong>$\Delta K = W$</strong> (option E)</td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-15</td>
+              <tr><td><span class="ex-id" id="PE-15">PE-15</span></td>
                   <td>A block slides on a rough table and stops: what is true of the energy?</td>
                   <td>2.5</td><td>$\Delta K = W_\text{fric}$, $\Delta E = W_\text{other}$</td>
                   <td>Non-conservative work</td>
                   <td><strong>$\Delta K = W_\text{friction}$</strong> (option B)</td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-16</td>
+              <tr><td><span class="ex-id" id="PE-16">PE-16</span></td>
                   <td>A box released on a frictionless ramp compresses a spring: what happens to
                       $U_g$ and $U_s$?</td>
                   <td>2.3, 2.4</td><td>$U_g = mgy$, $U_s = \tfrac12kx^2$</td>
                   <td>Compare the two potential energies</td>
                   <td><strong>$U_g$ decreases, $U_s$ increases</strong> (option D)</td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-17</td>
+              <tr><td><span class="ex-id" id="PE-17">PE-17</span></td>
                   <td>A graph of $U(x)$ is given; at which point is the force zero?</td>
                   <td>2.6</td><td>$F_x = -\mathrm{d}U/\mathrm{d}x$</td>
                   <td>Slope of the potential</td>
                   <td><strong>Where the slope is zero</strong></td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-18</td>
+              <tr><td><span class="ex-id" id="PE-18">PE-18</span></td>
                   <td>The same $U(x)$ graph, particle moving in $-x$ from $x=d$: at which point does
                       the particle slow down?</td>
                   <td>2.6, 2.7</td><td>$W = F\Delta x &lt; 0 \Rightarrow \Delta K &lt; 0$</td>
                   <td>Sign of force vs direction of motion</td>
                   <td><strong>Where the slope is negative</strong> ($F>0$ while $v&lt;0$)</td>
                   <td>Potential-energy deck (Vevox quiz)</td></tr>
-              <tr><td>PE-19</td>
+              <tr><td><span class="ex-id" id="PE-19">PE-19</span></td>
                   <td>Two blocks (2.00 kg and 6.00 kg) pushed together by a spring on a smooth
                       table; block B is later seen moving at 1.00 m/s: find block A's speed</td>
                   <td>2.4, 2.5</td><td>Momentum + $\tfrac12mv^2$ balance</td>
                   <td>Momentum <strong>and</strong> energy</td>
                   <td><strong>3 m/s</strong> (option D; answer key confirms Q11 → D)</td>
                   <td>June 2025 exam + answer key</td></tr>
-              <tr><td>PE-20</td>
+              <tr><td><span class="ex-id" id="PE-20">PE-20</span></td>
                   <td>A pendulum starts vertical with a horizontal speed $v$; find the string tension
                       when the string is horizontal</td>
                   <td>2.5</td><td>$v_h^2 = v^2 - 2gR$, $T = mv_h^2/R$</td>
                   <td>Energy, then radial Newton</td>
                   <td><strong>80.4 N</strong> (option F; answer key confirms Q10 → F)</td>
                   <td>June 2025 exam + answer key</td></tr>
-              <tr><td>PE-21</td>
+              <tr><td><span class="ex-id" id="PE-21">PE-21</span></td>
                   <td>A cyclist coasts from 45.0 km/h to 30.0 km/h while climbing 5.00 m
                       ($g=9.82$): find the work done by the wind</td>
                   <td>2.5</td><td>$W_\text{wind} = \Delta K + \Delta U$</td>
                   <td>Mechanical-energy balance with a non-conservative force</td>
                   <td><strong>399 J</strong> (option A) — independently computed, see §12 of the
                       brief</td><td>Dec 2025 exam</td></tr>
-              <tr><td>PE-22</td>
+              <tr><td><span class="ex-id" id="PE-22">PE-22</span></td>
                   <td>A 95.3 kg ski jumper starts at rest 130 m above the landing point and lands at
                       28.0 m/s: how much thermal energy was generated? ($g=9.81$)</td>
                   <td>2.5</td><td>$E_v = mgh - \tfrac12mv^2$</td><td>Energy budget</td>
@@ -3096,7 +3095,7 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
                       $K = E-U_g-U_s$</td><td>Read the energy diagram</td>
                   <td><strong>(i) $U_g$, (ii) $U_s$, (iii) $K$, (iv) $E$ — answers A, E, H,
                       L</strong></td><td>2025 training paper solutions</td></tr>
-              <tr><td>PE-24</td>
+              <tr><td><span class="ex-id" id="PE-24">PE-24</span></td>
                   <td>A mass between two springs of constants $k_1,k_2$ is displaced by $A$ and
                       released: give $v(x)$</td>
                   <td>2.4, 2.6</td>
@@ -3104,7 +3103,7 @@ body.topic-potential-energy .sim-controls .field { min-width: 150px; }
                   <td>Energy with two springs</td>
                   <td><strong>Option C</strong>: $v = \sqrt{\dfrac{(k_1+k_2)(A^2-x^2)}{m}}$</td>
                   <td>May 2019 exam</td></tr>
-              <tr><td>PE-25</td>
+              <tr><td><span class="ex-id" id="PE-25">PE-25</span></td>
                   <td>A block slides from rest down a smooth ramp of height $H$ onto a rough
                       horizontal strip ($\mu_k$) and stops: find the entry speed and the stopping
                       distance (the deck's "Eksamen Aug. 2019")</td>

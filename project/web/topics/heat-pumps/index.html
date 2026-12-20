@@ -414,6 +414,11 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
 
         <div class="formula">
           <div class="f-eq">$$Q_h = Q_c + W$$</div>
+          <dl>
+            <dt>\(Q_h\)</dt><dd>heat delivered to the hot reservoir per cycle (positive magnitude) [J] [\(ML^2T^{-2}\)]</dd>
+            <dt>\(Q_c\)</dt><dd>heat extracted from the cold reservoir per cycle (positive magnitude) [J] [\(ML^2T^{-2}\)]</dd>
+            <dt>\(W\)</dt><dd>net work supplied <em>to</em> the machine per cycle [J] [\(ML^2T^{-2}\)]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Label:</strong> <span class="badge badge-info">FUNDAMENTAL LAW</span>
                &mdash; the first law applied to a closed cycle. It holds for
@@ -423,7 +428,45 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
                end plus the work that was paid in. This is the only thing that
                separates a heat pump from an electric radiator, which delivers
                $W$ and nothing else.</p>
+            <p><strong>Assumptions:</strong> closed cycle (working substance returns
+               to its initial state); large reservoirs of constant temperature; no
+               kinetic or potential energy accumulation over the cycle; \(W > 0\)
+               into the machine; all quantities positive magnitudes.</p>
+            <p><strong>When to use:</strong> as the starting energy balance for any
+               heat-pump or refrigerator calculation.</p>
           </div>
+        </div>
+
+        <div class="callout derivation">
+          <div class="co-title">Deeper limit check &mdash; how heat-exchanger temperature differences lower the ceiling</div>
+          <p><strong>Start from:</strong> the Carnot COP uses the two reservoir temperatures, but
+             the refrigerant cannot exchange heat with zero temperature difference at a finite
+             rate.</p>
+          <p><strong>Model assumptions:</strong> the evaporating refrigerant is
+             $\Delta T_c$ colder than the outdoor reservoir, and the condensing refrigerant is
+             $\Delta T_h$ hotter than the delivery water. These are steady temperature
+             differences; real heat exchangers may vary spatially, so the result is a first
+             useful bound rather than a design formula.</p>
+          <ol>
+            <li>The refrigerant&rsquo;s low and high temperatures are therefore
+                $T_c' = T_c-\Delta T_c$ and $T_h' = T_h+\Delta T_h$.</li>
+            <li>The reversible ceiling for the refrigerant cycle is
+                $$K'_{P,C}=\frac{T_h'}{T_h'-T_c'}.$$
+                The denominator is larger than the external lift:
+                $$T_h'-T_c'=(T_h-T_c)+(\Delta T_h+\Delta T_c).$$</li>
+            <li>Thus, for the same delivery and outdoor reservoirs,
+                $$K'_{P,C} &lt; K_{P,C}=\frac{T_h}{T_h-T_c}.$$
+                The numerator also increases, but the denominator increase dominates for
+                ordinary positive exchanger differences.</li>
+          </ol>
+          <p><strong>Interpretation:</strong> the useful &ldquo;external&rdquo; lift is not the
+             thermodynamic lift the compressor pays for. A 45 K external lift with 5 K in each
+             heat exchanger is effectively a 55 K internal lift. This is why lower delivery
+             temperatures and larger heat exchangers improve COP.</p>
+          <p><strong>Validity:</strong> the external Carnot formula remains the correct upper
+             bound only if $T_h,T_c$ are the actual temperatures at which heat enters and leaves
+             the working fluid. Using reservoir temperatures instead flatters the real machine
+             and can make an achievable fraction of Carnot look lower than it is.</p>
         </div>
 
         <div class="callout assumption">
@@ -491,6 +534,13 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
 
         <div class="formula">
           <div class="f-eq">$$K_R = \frac{Q_c}{W}, \qquad K_P = \frac{Q_h}{W} = K_R + 1$$</div>
+          <dl>
+            <dt>\(K_R\)</dt><dd>refrigerator coefficient of performance [1] [dimensionless]</dd>
+            <dt>\(Q_c\)</dt><dd>heat extracted from the cold reservoir [J or W] [\(ML^2T^{-2}\) or \(ML^2T^{-3}\)]</dd>
+            <dt>\(W\)</dt><dd>work input to the machine [J or W] [\(ML^2T^{-2}\) or \(ML^2T^{-3}\)]</dd>
+            <dt>\(K_P\)</dt><dd>heat-pump coefficient of performance, written COP on data sheets [1] [dimensionless]</dd>
+            <dt>\(Q_h\)</dt><dd>heat delivered to the hot reservoir [J or W] [\(ML^2T^{-2}\) or \(ML^2T^{-3}\)]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Label:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
                for the two ratios (cyclic device, $W>0$, energies or powers
@@ -502,6 +552,12 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
                $K_P = 4$ delivers four units of heat for one unit of
                electricity; the other three units were taken from the outdoor
                air.</p>
+            <p><strong>Assumptions:</strong> numerator and denominator in the same
+               kind of units (both energies or both powers); $W > 0$; steady cyclic
+               operation; for a real machine $K_R > 0$ and $K_P > 1$.</p>
+            <p><strong>When to use:</strong> whenever a problem gives a cooling rate
+               and an electrical input and asks for a "coefficient of performance"
+               or an "efficiency"; use $K_P$ for heating and $K_R$ for cooling.</p>
           </div>
         </div>
 
@@ -586,6 +642,13 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
 
         <div class="formula">
           <div class="f-eq">$$K_{P,C} = \frac{T_h}{T_h - T_c}, \qquad K_{R,C} = \frac{T_c}{T_h - T_c}, \qquad \Delta T_{\text{lift}} = T_h - T_c$$</div>
+          <dl>
+            <dt>\(K_{P,C}\)</dt><dd>Carnot heat-pump COP [1] [dimensionless]</dd>
+            <dt>\(T_h\)</dt><dd>hot reservoir temperature [K] [\(\Theta\)]</dd>
+            <dt>\(T_c\)</dt><dd>cold reservoir temperature [K] [\(\Theta\)]</dd>
+            <dt>\(K_{R,C}\)</dt><dd>Carnot refrigerator COP [1] [dimensionless]</dd>
+            <dt>\(\Delta T_{\text{lift}}\)</dt><dd>temperature lift $T_h - T_c$ [K or &deg;C] [\(\Theta\)]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Label:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
                (reversible Carnot machine, reservoir temperatures, kelvin);
@@ -595,6 +658,13 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
                <em>difference</em> appears in the denominator, a small lift
                allows a large COP. This is the whole reason heat pumps go with
                underfloor heating and mild winters.</p>
+            <p><strong>Assumptions:</strong> reversible (Carnot) machine working
+               directly between the two reservoirs; temperatures in kelvin
+               (the numerator must be absolute; the denominator is a difference,
+               so &deg;C or K both work there).</p>
+            <p><strong>When to use:</strong> the absolute ceiling COP between two
+               reservoir temperatures, and for judging how the temperature lift
+               limits a real machine.</p>
           </div>
         </div>
 
@@ -763,16 +833,28 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
 
         <div class="formula">
           <div class="f-eq">$$Q = m L \qquad \text{(latent heat)}, \qquad T_{\text{sat}}(p) = \text{monotonically increasing function of } p$$</div>
+          <dl>
+            <dt>\(Q\)</dt><dd>heat for a complete phase change [J] [\(ML^2T^{-2}\)]</dd>
+            <dt>\(m\)</dt><dd>mass of refrigerant phase-changed [kg] [\(M\)]</dd>
+            <dt>\(L\)</dt><dd>specific latent heat of vaporisation [J/kg] [\(L^2T^{-2}\)]</dd>
+            <dt>\(p\)</dt><dd>refrigerant pressure [Pa] [\(ML^{-1}T^{-2}\)]</dd>
+            <dt>\(T_{\text{sat}}\)</dt><dd>saturation (boiling) temperature at pressure \(p\) [K] [\(\Theta\)]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Label:</strong> both <span class="badge badge-info">FUNDAMENTAL LAW</span>
                &mdash; the latent-heat formula for a complete phase change at
                constant $T,p$, and the monotonicity of the saturation curve on
                a phase diagram.</p>
-            <p><strong>Definitions.</strong> $m$ &mdash; mass of refrigerant
-               phase-changed [kg, $M$]; $L$ &mdash; specific latent heat of
-               vaporisation [J/kg, $L^2T^{-2}$]; $p$ &mdash; refrigerant pressure
-               [Pa, $ML^{-1}T^{-2}$]; $T_{\text{sat}}$ &mdash; saturation
-               (boiling) temperature at pressure $p$ [K, $\Theta$].</p>
+            <p><strong>Interpretation:</strong> the heat needed to boil (or released when
+               condensing) a mass \(m\) of refrigerant is \(mL\); the saturation
+               temperature rises with pressure, which is what lets the compressor
+               lift the refrigerant's boiling point.</p>
+            <p><strong>Assumptions:</strong> a complete phase change at
+               (approximately) constant temperature and pressure; the latent heat
+               depends on the fluid and the pressure.</p>
+            <p><strong>When to use:</strong> computing the energy to evaporate or
+               condense a given mass of refrigerant, and reading the p&ndash;h
+               diagram.</p>
           </div>
         </div>
 
@@ -845,9 +927,25 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
 
         <div class="formula">
           <div class="f-eq">$$h = \frac{H}{m} = e_{\text{int}} + p\,v$$</div>
+          <dl>
+            <dt>\(h\)</dt><dd>specific enthalpy [J/kg] [\(L^2T^{-2}\)]</dd>
+            <dt>\(H\)</dt><dd>enthalpy [J] [\(ML^2T^{-2}\)]</dd>
+            <dt>\(m\)</dt><dd>mass of refrigerant [kg] [\(M\)]</dd>
+            <dt>\(e_{\text{int}}\)</dt><dd>specific internal energy [J/kg] [\(L^2T^{-2}\)]</dd>
+            <dt>\(p\)</dt><dd>pressure [Pa] [\(ML^{-1}T^{-2}\)]</dd>
+            <dt>\(v\)</dt><dd>specific volume [m&sup3;/kg] [\(L^3M^{-1}\)]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Label:</strong> a <span class="badge badge-info">MATHEMATICAL IDENTITY</span>
                (definition of a state function).</p>
+            <p><strong>Interpretation:</strong> enthalpy bundles internal energy with
+               the flow work \(pV\): for a flowing fluid heated at constant pressure,
+               the heat exchanged is simply \(\Delta H\), which is why the p&ndash;h
+               diagram reads every component's heat and work as horizontal distances.</p>
+            <p><strong>Assumptions:</strong> steady flow; negligible changes of the
+               refrigerant's kinetic and potential energy.</p>
+            <p><strong>When to use:</strong> energy balances for the evaporator,
+               compressor, condenser and expansion valve of a vapour-compression cycle.</p>
           </div>
         </div>
 
@@ -970,11 +1068,29 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
 
         <div class="formula">
           <div class="f-eq">$$\mathrm{SCOP} = \frac{\sum_i E_{\text{heat},i}}{\sum_i E_{\text{el},i}}, \qquad E_{\text{heat},i} = P_i t_i, \qquad E_{\text{el},i} = \frac{E_{\text{heat},i}}{K_i}$$</div>
+          <dl>
+            <dt>\(\mathrm{SCOP}\)</dt><dd>seasonal coefficient of performance [1] [dimensionless]</dd>
+            <dt>\(E_{\text{heat},i}\)</dt><dd>heat delivered in period \(i\) [kWh] [\(ML^2T^{-2}\)]</dd>
+            <dt>\(E_{\text{el},i}\)</dt><dd>electricity used in period \(i\) [kWh] [\(ML^2T^{-2}\)]</dd>
+            <dt>\(P_i\)</dt><dd>heating power delivered in period \(i\) [kW] [\(ML^2T^{-3}\)]</dd>
+            <dt>\(t_i\)</dt><dd>hours in period \(i\) [h] [\(T\)]</dd>
+            <dt>\(K_i\)</dt><dd>COP from the manufacturer's curve for period \(i\) [1] [dimensionless]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Label:</strong> <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
                (one heating season; constant power and COP within each period;
                the periods tile the year without overlap; only space heating is
                counted).</p>
+            <p><strong>Interpretation:</strong> SCOP is not the arithmetic mean of
+               the period COPs &mdash; it is weighted by each period's
+               <em>electricity consumption</em>, so a cold, expensive period
+               dominates the bill.</p>
+            <p><strong>Assumptions:</strong> constant power and constant COP within
+               each period; the periods tile the year without overlap; only space
+               heating is counted.</p>
+            <p><strong>When to use:</strong> seasonal performance over a heating
+               season with varying outdoor temperatures; comparing with the
+               manufacturer's standardised SCOP figure.</p>
           </div>
         </div>
 
@@ -1067,6 +1183,16 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
 
         <div class="formula">
           <div class="f-eq">$$Q_{\text{heat pump}} = \eta\,(1-f)\,\mathrm{SCOP}, \qquad \eta_{\text{break-even}} = \frac{\eta_b}{(1-f)\,\mathrm{SCOP}}, \qquad \eta_C = 1 - \frac{T_c}{T_h}$$</div>
+          <dl>
+            <dt>\(Q_{\text{heat pump}}\)</dt><dd>heat delivered per unit of gas energy [kWh per kWh gas, or dimensionless] [1]</dd>
+            <dt>\(\eta\)</dt><dd>power-plant efficiency (gas energy &rarr; electricity) [1] [dimensionless]</dd>
+            <dt>\(f\)</dt><dd>grid loss fraction [1] [dimensionless]</dd>
+            <dt>\(\mathrm{SCOP}\)</dt><dd>seasonal coefficient of performance of the heat pump [1] [dimensionless]</dd>
+            <dt>\(\eta_{\text{break-even}}\)</dt><dd>break-even power-plant efficiency [1] [dimensionless]</dd>
+            <dt>\(\eta_b\)</dt><dd>gas-boiler efficiency [1] [dimensionless]</dd>
+            <dt>\(\eta_C\)</dt><dd>Carnot efficiency of a reversible heat engine [1] [dimensionless]</dd>
+            <dt>\(T_c, T_h\)</dt><dd>cooling-water and steam temperatures of the plant [K] [\(\Theta\)]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Label:</strong> the first two are
                <span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span>
@@ -1075,6 +1201,17 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
                third is a <span class="badge badge-medium">DERIVED FORMULA UNDER
                ASSUMPTIONS</span> for a reversible heat engine, with $T$ in
                kelvin.</p>
+            <p><strong>Interpretation:</strong> follow one kilowatt-hour of gas down
+               both paths: the boiler turns it into heat directly, while the
+               heat-pump path turns it into electricity, loses a fraction $f$ on
+               the grid, and multiplies the rest by SCOP &mdash; the product
+               \(\eta(1-f)\mathrm{SCOP}\) is compared with 1.</p>
+            <p><strong>Assumptions:</strong> one unit of gas enters each path;
+               boiler efficiency \(\eta_b\) (1 in official Problem 4, 0.95 in the
+               note's Exercise 5); \(\eta_C\) assumes a reversible heat engine
+               with temperatures in kelvin.</p>
+            <p><strong>When to use:</strong> the honest gas boiler vs heat-pump
+               comparison per unit of gas, and the break-even plant efficiency.</p>
           </div>
         </div>
 
@@ -2529,6 +2666,96 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
           </ol>
         </div>
 
+        <h3>Four original consolidation examples</h3>
+        <p>These use different numbers from the indexed course examples and are intended for
+           independent practice.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Original heat-pump practice set</caption>
+            <thead><tr><th>Level</th><th>Example and recognition</th><th>Method, algebra, result, check</th><th>Trap</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Basic</td>
+                <td><strong>Energy balance.</strong> A heat pump delivers
+                    $6.00\ \mathrm{kW}$ and draws $1.80\ \mathrm{kW}$. Find the heat extracted and
+                    both COPs.</td>
+                <td><strong>Recognise:</strong> cyclic steady state and two useful products
+                    (heating or cooling). <strong>Solve:</strong>
+                    $Q_c=Q_h-W=6.00-1.80=4.20\ \mathrm{kW}$;
+                    $K_P=6.00/1.80=\mathbf{3.33}$;
+                    $K_R=4.20/1.80=\mathbf{2.33}$.
+                    <strong>Check:</strong> $K_P-K_R=1.00$, and
+                    $70.0\ \%$ of delivered heat comes from the cold reservoir.</td>
+                <td>A COP is not a percentage. $K_P=3.33$ means three and a third units of heat
+                    per unit of electricity, not $333\ \%$ efficiency.</td>
+              </tr>
+              <tr>
+                <td>Standard</td>
+                <td><strong>p&ndash;h readings.</strong> A refrigerant cycle has
+                    $h_1=418\ \mathrm{kJ/kg}$ (evaporator outlet),
+                    $h_2=462\ \mathrm{kJ/kg}$ (compressor outlet) and
+                    $h_3=272\ \mathrm{kJ/kg}$ (condenser outlet). It delivers
+                    $8.00\ \mathrm{kW}$.</td>
+                <td><strong>Recognise:</strong> enthalpies replace $Q$ and $W$ per unit mass in a
+                    flow cycle. <strong>Solve:</strong>
+                    $h_4=h_3=272\ \mathrm{kJ/kg}$;
+                    $Q_c=h_1-h_4=146\ \mathrm{kJ/kg}$;
+                    $W=h_2-h_1=44.0\ \mathrm{kJ/kg}$;
+                    $Q_h=h_2-h_3=190\ \mathrm{kJ/kg}$;
+                    $K_P=190/44.0=\mathbf{4.32}$.
+                    $\dot m=8.00/190=0.0421\ \mathrm{kg/s}$;
+                    $P_{\text{comp}}=0.0421(44.0)=\mathbf{1.85\ \mathrm{kW}}$.
+                    <strong>Check:</strong> $146+44.0=190\ \mathrm{kJ/kg}$, and
+                    $8.00/1.85=4.32=K_P$.</td>
+                <td>The valve is isenthalpic, not isentropic. Use $h_4=h_3$; do not invent an
+                    enthalpy change across it.</td>
+              </tr>
+              <tr>
+                <td>Standard</td>
+                <td><strong>Seasonal performance.</strong> A heat pump delivers 3000 kWh at COP
+                    4.20, 4500 kWh at COP 3.20 and 2500 kWh at COP 2.40. Find SCOP and compare it
+                    with the arithmetic mean.</td>
+                <td><strong>Recognise:</strong> a ratio of totals, not an average of ratios.
+                    <strong>Solve:</strong> electricity for the periods is
+                    $3000/4.20=714\ \mathrm{kWh}$,
+                    $4500/3.20=1406\ \mathrm{kWh}$ and
+                    $2500/2.40=1042\ \mathrm{kWh}$.
+                    Total heat $=10\,000\ \mathrm{kWh}$; total electricity
+                    $=3162\ \mathrm{kWh}$; $\mathrm{SCOP}=10000/3162=\mathbf{3.16}$.
+                    Arithmetic mean $=(4.20+3.20+2.40)/3=3.27$.
+                    <strong>Check:</strong> SCOP is smaller because colder, low-COP periods are
+                    exactly the periods that consume the most electricity.</td>
+                <td>Weighting by hours, heat delivered or electricity are not interchangeable
+                    unless the COP is constant. SCOP weights by electricity.</td>
+              </tr>
+              <tr>
+                <td>Exam-style</td>
+                <td><strong>Second-law feasibility.</strong> A heat pump delivers
+                    $6.00\ \mathrm{kW}$ with COP 5.20 between outdoor air at
+                    $5.00\ {}^\circ\mathrm{C}$ and delivery at $35.0\ {}^\circ\mathrm{C}$.
+                    Is it possible? Find entropy generation, lost power and fraction of Carnot.</td>
+                <td><strong>Recognise:</strong> COP alone is not enough; compare it with the
+                    temperature-limited maximum. <strong>Solve:</strong>
+                    $T_c=278.15\ \mathrm{K}$, $T_h=308.15\ \mathrm{K}$;
+                    $K_{P,C}=308.15/30.00=10.27$.
+                    $W=6.00/5.20=1.154\ \mathrm{kW}$ and
+                    $Q_c=4.846\ \mathrm{kW}$.
+                    $\dot S_{\text{gen}}=Q_h/T_h-Q_c/T_c
+                    =6.00/308.15-4.846/278.15
+                    =2.05\times10^{-3}\ \mathrm{kW/K}=2.05\ \mathrm{W/K}$.
+                    $\dot W_{\text{lost}}=T_c\dot S_{\text{gen}}
+                    =278.15(0.00205)=0.570\ \mathrm{kW}$.
+                    Fraction of Carnot $=5.20/10.27=\mathbf{0.506}$.
+                    <strong>Check:</strong> positive entropy generation and COP below Carnot are
+                    both satisfied.</td>
+                <td>If a proposed COP were 10.8, the same calculation would give negative
+                    entropy generation: impossible between these reservoirs. Convert temperatures
+                    to kelvin before forming any COP bound.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="callout exam">
           <div class="co-title">What the exam papers actually ask</div>
           <p>Five heat-pump questions appear in the archive, and all five are
@@ -2547,11 +2774,38 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
              <a href="#exercises">the exercise index</a> for the full
              breakdown.</p>
         </div>
+
+        <div class="callout exam">
+          <div class="co-title">Common-trap drill and strategy additions</div>
+          <p><strong>Discriminating cases.</strong> (1) A COP of 4.3 is a heat-pump COP, so the
+             refrigerator COP is $3.3$ &mdash; this is exactly the duality tested in
+             December-2024 Q17. (2) An actual COP of 3.2 with 60 W input is not &ldquo;51&nbsp;%&rdquo;
+             until you divide by the Carnot COP; that second division produced the official
+             December-2024 Q13 answer. (3) If the heat delivered is less than the electrical
+             input, it is not a heat pump in normal operation because $K_P\le1$ and no heat has
+             been lifted. (4) If a proposed COP exceeds the Carnot value, entropy generation would
+             be negative; choose that option only if it is labelled as impossible.</p>
+          <p><strong>Strategy.</strong> First convert both reservoir temperatures to kelvin. Then
+             decide whether the useful output is heat ($K_P$) or cooling ($K_R$); only after that
+             substitute into the energy balance. For multiple-answer items, test each proposed
+             relation against the strict balance $Q_h=Q_c+W$ and the second law rather than
+             selecting a single plausible number.</p>
+        </div>
+
+        <div class="callout note">
+          <div class="co-title">Cross-topic links</div>
+          <p>The engine counterpart, entropy and Carnot efficiency are developed in
+             <a href="../thermodynamics/index.html">Thermodynamics</a>. The sustainability
+             comparison, including why moving heat is different from storing mechanical energy, is
+             continued in
+             <a href="../sustainability-flywheels/index.html">Sustainability and Flywheel Energy
+             Storage</a>.</p>
+        </div>
       </section>
       <!-- ================================================================ -->
       <section id="calculators">
         <h2>Calculators</h2>
-        <p>Five calculators, each built on the relations of
+        <p>Six calculators, each built on the relations of
            <a href="#formulas">the formula cheatsheet</a>. Every one of them
            checks its inputs for physical validity <em>before</em> doing any
            arithmetic, shows the intermediate steps, and explains the method.
@@ -2633,6 +2887,19 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
              the cooling-water temperature.</p>
         </div>
         <div id="calc-gas-comparison"></div>
+
+        <div class="card">
+          <h3>6. Second-law checker</h3>
+          <p>Enter a measured heating duty, COP and the two reservoir temperatures. The calculator
+             computes the electricity and extracted heat, compares the COP with the Carnot ceiling,
+             and finds the entropy generation and lost power. It rejects a COP that would violate
+             the second law.</p>
+          <p class="small muted">Uses $W=Q_h/K$, $Q_c=Q_h-W$,
+             $\dot S_{\text{gen}}=Q_h/T_h-Q_c/T_c$ and
+             $\dot W_{\text{lost}}=T_c\dot S_{\text{gen}}$. A positive value is irreversible; zero
+             is the reversible limit; negative is impossible.</p>
+        </div>
+        <div id="calc-second-law-check"></div>
 
         <div class="callout note">
           <div class="co-title">How the answers were checked</div>
@@ -3744,6 +4011,86 @@ body.topic-heat-pumps .ph-badge { letter-spacing: 0.04em; }
     }
   });
   byId("calc-gas-comparison").appendChild(calcGas.node);
+
+  /* ==================================================================
+     6. Second-law checker
+     ================================================================== */
+  var calcSecondLaw = Phys.calculator({
+    id: "heat-pump-second-law-check",
+    title: "Second-law checker and lost power",
+    equation: "W=Q_h/K,\\quad Q_c=Q_h-W,\\quad K_C=\\frac{T_h}{T_h-T_c},\\quad " +
+              "\\dot S_{\\mathrm{gen}}=\\frac{Q_h}{T_h}-\\frac{Q_c}{T_c}",
+    description: "Check whether a stated heat-pump operating point obeys the second law and see " +
+      "how far it sits below the Carnot ceiling. <strong>Inputs:</strong> heating duty in kW, " +
+      "dimensionless COP and reservoir temperatures in °C. <strong>Sign convention:</strong> " +
+      "$Q_h$ and $Q_c$ are magnitudes; $Q_h=Q_c+W$ for a cyclic machine.",
+    fields: [
+      { key: "qh", label: "Heat delivered", unit: "kW", value: 6.00, step: "0.10", min: 0, max: 10000 },
+      { key: "cop", label: "Measured heat-pump COP", unit: "", value: 5.20, step: "0.01", min: 1.01, max: 50 },
+      { key: "tcC", label: "Cold-reservoir temperature", unit: "°C", value: 5.00, step: "0.5", min: -70, max: 70 },
+      { key: "thC", label: "Hot-reservoir temperature", unit: "°C", value: 35.0, step: "0.5", min: -10, max: 100 }
+    ],
+    solve: function (v) {
+      var qh = Number(v.qh);
+      var cop = Number(v.cop);
+      var tcC = Number(v.tcC);
+      var thC = Number(v.thC);
+      if (!isFinite(qh) || qh <= 0 || qh > 10000) {
+        return { error: "Heat delivered must be a positive number in kW (up to 10000 kW)." };
+      }
+      if (!isFinite(cop) || cop <= 1.01 || cop > 50) {
+        return { error: "For a heat pump in normal operation the COP must be greater than 1." };
+      }
+      if (!isFinite(tcC) || !isFinite(thC)) {
+        return { error: "Both reservoir temperatures must be finite numbers in °C." };
+      }
+      var Tc = tcC + 273.15, Th = thC + 273.15;
+      if (Tc <= 0 || Th <= 0) {
+        return { error: "Temperatures must be above absolute zero." };
+      }
+      if (Th <= Tc) {
+        return { error: "The hot reservoir must be hotter than the cold reservoir; otherwise there is no lift." };
+      }
+      var lift = Th - Tc;
+      var KC = Th / lift;
+      if (cop > KC) {
+        return { error: "COP " + Phys.fmt(cop, 4) + " exceeds the Carnot limit " + Phys.fmt(KC, 4) +
+          "; this operating point would require negative entropy generation and is impossible." };
+      }
+      var W = qh / cop;
+      var Qc = qh - W;
+      var sgen = qh / Th - Qc / Tc; // kW/K
+      var wlost = Tc * sgen;        // kW
+      var frac = cop / KC;
+      return {
+        result: "W = " + Phys.fmt(W, 4) + " kW; Q_c = " + Phys.fmt(Qc, 4) + " kW; " +
+          "K_C = " + Phys.fmt(KC, 4) + "; S_gen = " + Phys.fmt(sgen * 1000, 4) + " W/K; " +
+          "lost power = " + Phys.fmt(wlost, 4) + " kW",
+        steps: [
+          "Work input: $W=Q_h/K=" + Phys.fmt(qh, 5) + "/" + Phys.fmt(cop, 5) + "=" +
+            Phys.fmt(W, 5) + "\\ \\mathrm{kW}$.",
+          "Cold-side heat: $Q_c=Q_h-W=" + Phys.fmt(Qc, 5) + "\\ \\mathrm{kW}$; " +
+            "check $Q_c+W=" + Phys.fmt(Qc + W, 5) + "\\ \\mathrm{kW}$.",
+          "Carnot ceiling: $K_C=T_h/(T_h-T_c)=" + Phys.fmt(Th, 5) + "/" + Phys.fmt(lift, 5) + "=" +
+            Phys.fmt(KC, 5) + "$; fraction $K/K_C=" + Phys.fmt(frac, 5) + "$.",
+          "Entropy generation of reservoirs plus cyclic machine: " +
+            "$\\dot S_{\\mathrm{gen}}=Q_h/T_h-Q_c/T_c=" + Phys.fmt(sgen, 6) + "\\ \\mathrm{kW/K}=" +
+            Phys.fmt(sgen * 1000, 5) + "\\ \\mathrm{W/K}$.",
+          "Lost power at the cold-reservoir temperature: " +
+            "$\\dot W_{\\mathrm{lost}}=T_c\\dot S_{\\mathrm{gen}}=" + Phys.fmt(wlost, 5) + "\\ \\mathrm{kW}$.",
+          "Limit check: as $K\\to K_C$, $\\dot S_{\\mathrm{gen}}\\to0$ and the lost power vanishes."
+        ],
+        method: "Use the cycle energy balance to get $W$ and $Q_c$, then apply the reservoir entropy " +
+          "balance. A reversible heat pump generates no entropy; any positive value measures " +
+          "irreversibility. The lost-work product uses the cold reservoir as the reference environment.",
+        warning: frac < 0.25 ? "The COP is only " + Phys.fmt(frac * 100, 3) + "% of the Carnot value; " +
+          "this is not forbidden, but it is a poor operating point or the temperature readings may not " +
+          "be the actual refrigerant boundary temperatures." :
+          "The operating point is thermodynamically possible."
+      };
+    }
+  });
+  byId("calc-second-law-check").appendChild(calcSecondLaw.node);
 
   /* ==================================================================
      SIMULATION 1 — COP versus the temperature lift

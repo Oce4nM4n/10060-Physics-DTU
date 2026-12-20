@@ -7837,6 +7837,53 @@ weekly problem sets and the EM week 2/3 sheets carry the official answer sheets.
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-electric-potential-currents-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-electric-potential-currents">Concept explainer — electric potential and currents</h2>
+<h3 id="explainer-electric-potential-currents-what">What this concept is</h3>
+<p>Electric potential $V$ is potential energy per unit charge, $V=U/q$, measured in volts (1 V = 1 J/C). Only potential differences matter: $\Delta V=\Delta U/q$, and the work done by the field moving charge $q$ through $\Delta V$ is $W=-q\Delta V$. A point charge makes $V=kq/r$ (a scalar, so potentials add by ordinary addition with sign). The electric field is the negative gradient of potential, $E=-dV/dx$ — field points from high to low potential. Current $I=\Delta q/\Delta t$ is charge flow rate; Ohm's law $V=IR$ defines resistance for ohmic materials; power $P=IV=I^2R=V^2/R$.</p>
+<h3 id="explainer-electric-potential-currents-why">Why it matters</h3>
+<p>Potential difference is what batteries and wall outlets provide, and it drives current through circuits. Voltage, current, resistance and power are the quantities used to size wires, choose fuses, compute battery life and understand everything from phone chargers to defibrillators.</p>
+<h3 id="explainer-electric-potential-currents-basics">Basics — a worked numeric example</h3>
+<p>A 12 V battery is connected across a 6 Ω resistor. Find the current, power dissipated, charge moved in 10 s and energy transferred.</p>
+<p>Current (Ohm's law): $I=V/R=12/6=2.0$ A.</p>
+<p>Power: $P=IV=(2.0)(12)=24$ W.</p>
+<p>Charge moved in 10 s: $\Delta q=I\Delta t=(2.0)(10)=20$ C.</p>
+<p>Energy transferred: $E=Pt=(24)(10)=240$ J, equivalently $E=(\Delta q)\Delta V=(20)(12)=240$ J — consistent.</p>
+<h3 id="explainer-electric-potential-currents-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Potential is a signed scalar.</strong> $V=kq/r$ carries the sign of $q$; a negative charge gives negative potential. Add potentials with sign (not magnitudes).</li>
+<li><strong>Field is the negative gradient.</strong> $E=-dV/dx$ means the field points toward lower potential; a positive charge accelerates downhill in $V$.</li>
+<li><strong>Ohm's law is not universal.</strong> $V=IR$ holds for ohmic materials at fixed temperature; diodes, filaments and semiconductors are non-ohmic.</li>
+<li><strong>Resistance depends on geometry and material.</strong> $R=\rho L/A$: longer/thinner wires and higher-resistivity materials give larger $R$, and $R$ rises with temperature for metals.</li>
+<li><strong>EMF vs terminal voltage.</strong> A battery's label is its EMF; under load the terminal voltage drops by internal resistance ($V=\mathcal E-Ir$).</li>
+<li><strong>Drift speed is tiny.</strong> Current signals propagate near light speed, but individual charges drift slowly; do not confuse the two.</li>
+</ul>
+<h3 id="explainer-electric-potential-currents-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$V=U/q$</td><td>Electric potential as potential energy per charge</td><td>volt (V) = J/C</td><td>M L² T⁻³ I⁻¹</td></tr>
+<tr><td>$V=kq/r$</td><td>Potential of a point charge (zero at infinity)</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
+<tr><td>$E=-dV/dx$</td><td>Field as negative potential gradient</td><td>V/m = N/C</td><td>M L T⁻³ I⁻¹</td></tr>
+<tr><td>$I=\Delta q/\Delta t$</td><td>Electric current, charge flow rate</td><td>ampere (A) = C/s</td><td>T I</td></tr>
+<tr><td>$V=IR$</td><td>Ohm's law</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
+<tr><td>$P=IV=I^2R=V^2/R$</td><td>Electrical power</td><td>watt (W)</td><td>M L² T⁻³</td></tr>
+<tr><td>$R=\rho L/A$</td><td>Resistance from resistivity, length, area</td><td>ohm (Ω)</td><td>M L² T⁻³ I⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-electric-potential-currents-recap">Quick recap</h3>
+<p>Electric potential $V=U/q$ is potential energy per charge; only potential differences matter and the field points downhill in potential ($E=-dV/dx$). Point-charge potentials add as signed scalars: $V=kq/r$. Current $I=\Delta q/\Delta t$ flows under voltage, with Ohm's law $V=IR$ for ohmic materials and power $P=IV$. Resistance depends on material and geometry ($R=\rho L/A$) and temperature. A battery's EMF differs from its loaded terminal voltage.</p>
+<p><strong>Validity labels.</strong> $V=U/q$ and $\Delta V=\Delta U/q$: [DEFINITION] of electric potential / potential difference (electrostatics; defined relative to a reference, conventionally infinity). $V=kq/r$ and $V_\text{ring}$: [DERIVED FORMULA UNDER ASSUMPTIONS] (point charge / axis of a charged ring, vacuum, zero at infinity, scalar superposition). $E=-dV/dx$: [FUNDAMENTAL LAW] — field is the negative gradient of potential (static, differentiable field). $I=\Delta q/\Delta t$: [DEFINITION] of current. $V=IR$: [DERIVED FORMULA UNDER ASSUMPTIONS] (ohmic material at fixed temperature). $P=IV=I^2R=V^2/R$: [DEFINITION] of electrical power; the $I^2R$ and $V^2/R$ forms require Ohm's law. $R=\rho L/A$: [DERIVED FORMULA UNDER ASSUMPTIONS] (uniform wire, uniform temperature).</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b699b21d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7854,7 +7901,7 @@ infinity), and only <em>differences</em> of <code>V</code> are physical.</p>
 rest while no other force does work.</li>
 </ul>
 <p><em>Validity.</em> Electrostatics (charges at rest); a test charge small enough not to disturb
-the sources; a conservative field, so that <code>dV</code> is path-independent.</p>
+the sources; a conservative field, so that <code>dV</code> is path-independent. <strong>Validity label:</strong> <code>V = U/q</code> is a [DEFINITION] of potential; <code>W_field = -q dV</code>, <code>W_ext = +q dV</code> and <code>K_B - K_A = -q (V_B - V_A)</code> are [DERIVED FORMULA UNDER ASSUMPTIONS] (energy conservation, charge starts from rest).</p>
 <p><em>Sign trap.</em> For an electron <code>q = -e</code>, so a <strong>rise</strong> in potential is a <strong>fall</strong> in
 potential energy. The electron accelerates towards the higher potential.</p>
 <h3 id="1.2-Potential-of-point-charges-and-of-a-ring">1.2 Potential of point charges and of a ring<a class="anchor-link" href="#1.2-Potential-of-point-charges-and-of-a-ring">¶</a></h3><p>For a point charge <code>Q</code> in vacuum, <code>V = k Q / r</code> with <code>k = 1/(4 pi eps0) = 8.99e9 N m^2 / C^2</code>.
@@ -7864,20 +7911,21 @@ Several charges add as <strong>scalars</strong>: <code>V = k sum_i Q_i / r_i</co
 same distance <code>sqrt(R^2 + z^2)</code> from the field point, so the integral collapses:</p>
 <pre><code>V_ring(z) = k Q / sqrt(R^2 + z^2),      V_ring(0) = k Q / R,      V_ring(z) -&gt; k Q / |z| far away
 </code></pre>
+<p><strong>Validity label:</strong> <code>V = k Q / r</code> (point charge) and <code>V_ring(z) = k Q / sqrt(R^2 + z^2)</code> are [DERIVED FORMULA UNDER ASSUMPTIONS] (vacuum, zero potential at infinity, scalar superposition; ring formula applies on the axis).</p>
 <h3 id="1.3-The-field-is-the-negative-gradient-of-the-potential">1.3 The field is the negative gradient of the potential<a class="anchor-link" href="#1.3-The-field-is-the-negative-gradient-of-the-potential">¶</a></h3><p><code>dV = -integral_A^B E . dl</code> and, in the differential limit, <code>E_x = -dV/dx</code> and
 <code>E = -grad V</code>. The field points in the direction of steepest <strong>decrease</strong> of the potential
 and its strength is the magnitude of the gradient; in a sketch the field is <strong>perpendicular
 to the equipotential lines</strong>, and it is strong where those lines are close together.</p>
 <p><em>Validity.</em> Static field; <code>V</code> differentiable. For a uniform field between two
 equipotential lines, <code>E = |dV| / d</code> is an approximation that needs <code>d</code> small compared with
-the field's variation length.</p>
+the field's variation length. <strong>Validity label:</strong> <code>E = -grad V</code> is a [FUNDAMENTAL LAW] (electrostatics); <code>E = |dV| / d</code> for a uniform field is an [APPROXIMATION].</p>
 <h3 id="1.4-Current,-current-density-and-drift-velocity">1.4 Current, current density and drift velocity<a class="anchor-link" href="#1.4-Current,-current-density-and-drift-velocity">¶</a></h3><p><code>I = dQ/dt</code> (1 A = 1 C/s), <code>J = I/A</code> for a uniform current. In a metal the conduction
 electrons move randomly at about <code>1e6 m/s</code> but <strong>drift</strong> on average at only about
 <code>1e-4 m/s</code>; the current is the product of carrier density, charge, area and drift speed:</p>
 <pre><code>I = n |q| A v_d,        n = Z rho_m N_A / M
 </code></pre>
 <p><em>Validity.</em> Steady state (no charge piles up), a single carrier species, uniform <code>n</code> and
-<code>v_d</code> across the cross-section. <code>n</code> is a number density (per m^3), not an amount in mol.</p>
+<code>v_d</code> across the cross-section. <code>n</code> is a number density (per m^3), not an amount in mol. <strong>Validity label:</strong> <code>I = dQ/dt</code> and <code>J = I/A</code> are [DEFINITION]s; <code>I = n |q| A v_d</code> is a [DERIVED FORMULA UNDER ASSUMPTIONS] (steady state, single carrier species).</p>
 <h3 id="1.5-Resistivity,-resistance,-Ohm's-law-and-temperature">1.5 Resistivity, resistance, Ohm's law and temperature<a class="anchor-link" href="#1.5-Resistivity,-resistance,-Ohm's-law-and-temperature">¶</a></h3><p>The material law is <code>J = sigma_el E</code>, i.e. <code>E = rho J</code>, with <code>rho = 1 / sigma_el</code>.
 Combined with the geometry of a uniform wire it gives Ohm's law <code>V_R = I R</code> and
 <code>R = rho L / A</code> (for a round wire <code>R = 4 rho L / (pi d^2)</code>).</p>
@@ -7888,7 +7936,7 @@ the <strong>piece of material</strong> and depends on the geometry as well:</p>
 <p><em>Validity.</em> Uniform cross-section and uniform temperature along the wire; ohmic behaviour
 (metals over a limited range — not a filament over its whole range, and never a diode);
 <code>rho</code> tabulated at 20 °C. The linear temperature law is an approximation and must not be
-pushed to very high temperatures; in semiconductors the sign of <code>alpha</code> is reversed.</p>
+pushed to very high temperatures; in semiconductors the sign of <code>alpha</code> is reversed. <strong>Validity label:</strong> <code>J = sigma_el E</code> is a [DEFINITION] (microscopic Ohm's law); <code>V_R = I R</code> and <code>R = rho L / A</code> are [DERIVED FORMULA UNDER ASSUMPTIONS] (ohmic, uniform wire); <code>R(T) = R0 [1 + alpha (T - T0)]</code> is an [APPROXIMATION] (linear, limited range).</p>
 <h3 id="1.6-Power,-Joule-heating-and-the-energy-units">1.6 Power, Joule heating and the energy units<a class="anchor-link" href="#1.6-Power,-Joule-heating-and-the-energy-units">¶</a></h3><p><code>P = I V_R</code> is the definition; substituting Ohm's law gives <code>P = I^2 R</code> and
 <code>P = V_R^2 / R</code>. All three forms agree <strong>only for an ohmic component</strong>, and the choice of
 form decides the answer to "what happens when <code>R</code> changes?" — at fixed voltage the power
@@ -7896,7 +7944,7 @@ form decides the answer to "what happens when <code>R</code> changes?" — at fi
 <p><code>E_el = integral P dt</code> (<code>= P t</code> for constant power), with <code>1 kWh = 3.6e6 J</code>,
 <code>1 Ah = 3600 C</code> and <code>1 eV = 1.602e-19 J</code>.</p>
 <p><em>Validity.</em> For a resistor all the electrical energy ends up as heat; for a motor it does
-not. The simple <code>E = P t</code> form needs constant power over the interval.</p>
+not. The simple <code>E = P t</code> form needs constant power over the interval. <strong>Validity label:</strong> <code>P = I V_R</code> is a [DEFINITION] of electrical power; <code>P = I^2 R</code> and <code>P = V_R^2 / R</code> are [DERIVED FORMULA UNDER ASSUMPTIONS] (ohmic component); <code>E_el = integral P dt</code> = <code>P t</code> for constant power is a [DEFINITION] (constant power).</p>
 </div>
 </div>
 </div>

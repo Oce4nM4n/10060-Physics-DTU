@@ -615,6 +615,69 @@
     return { stop() { running = false; if (raf) cancelAnimationFrame(raf); } };
   }
 
+  /* --------------------------------------------------------------- site search */
+
+  /** Derive the web root from this script's own URL.
+   *  physics.js lives at <root>/assets/js/physics.js, so the root is the URL
+   *  with that trailing segment removed. Used to build the absolute search-page
+   *  URL from any page depth (topic pages live two levels below web root). */
+  function webRoot() {
+    var script = document.currentScript;
+    var src = script && script.src ? String(script.src) : "";
+    if (src) {
+      try {
+        var u = new URL(src, global.location.href);
+        u.pathname = u.pathname.replace(/\/assets\/js\/physics\.js$/i, "/");
+        return u.href;
+      } catch (e) { /* fall through */ }
+    }
+    return global.location.href;
+  }
+
+  // Resolved once when this module loads.
+  var SEARCH_ROOT = webRoot();
+
+  /** Inject a "Search" button into the page topbar (before the theme toggle).
+   *  Navigates to the site-wide search page. Idempotent. */
+  function injectSearchButton() {
+    var topbar = $(".topbar");
+    if (!topbar) return;
+    if ($(".search-btn", topbar)) return; // already injected
+    // Don't offer a self-link on the search page itself.
+    var onSearchPage = /(^|\/)search\.html(?:[?#]|$)/.test(global.location.pathname);
+    if (onSearchPage) return;
+    var btn = el("button", {
+      class: "btn btn-sm search-btn",
+      type: "button",
+      "aria-label": "Search this site",
+      title: "Search the whole site (⌘K / Ctrl+K)",
+      text: "Search"
+    });
+    btn.addEventListener("click", function () {
+      global.location.href = SEARCH_ROOT + "search.html";
+    });
+    var toggle = $(".theme-toggle", topbar);
+    if (toggle) topbar.insertBefore(btn, toggle);
+    else topbar.appendChild(btn);
+  }
+
+  /** Bind ⌘K / Ctrl+K to focus/open the site search. Ignored while the user is
+   *  typing inside an input, textarea or select, and on search.html itself:
+   *  the input already lives there and search.js focuses it on ⌘K, so
+   *  navigating would only self-reload the page. */
+  function bindSearchShortcut() {
+    var onSearchPage = /(^|\/)search\.html(?:[?#]|$)/.test(global.location.pathname);
+    if (onSearchPage) return;
+    global.addEventListener("keydown", function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        var t = global.document.activeElement;
+        if (t && (t.isContentEditable || /^(input|textarea|select)$/i.test(t.tagName))) return;
+        e.preventDefault();
+        global.location.href = SEARCH_ROOT + "search.html";
+      }
+    });
+  }
+
   /* ------------------------------------------------------------ page chrome */
 
   /** Wire the mobile sidebar + theme toggle on every page. */
@@ -661,6 +724,10 @@
 
     // Render inline math that KaTeX auto-render did not handle.
     renderMath(document.body);
+
+    // Site-wide search: a button in the topbar plus ⌘K / Ctrl+K.
+    injectSearchButton();
+    bindSearchShortcut();
   }
 
   /* --------------------------------------------------------------- exports */

@@ -440,6 +440,18 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
           <div class="f-eq">$$F = G\,\frac{m_1 m_2}{r^2},\qquad
             G = 6.67\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}
             \qquad \text{FUNDAMENTAL LAW (magnitude)}$$</div>
+          <dl>
+            <dt>$G$</dt><dd>universal gravitational constant, $6.67\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$ [N·m²/kg²]</dd>
+            <dt>$m_1, m_2$</dt><dd>the two masses [kg]</dd>
+            <dt>$r$</dt><dd>centre-to-centre separation [m]</dd>
+            <dt>$F$</dt><dd>magnitude of the mutual force [N]</dd>
+            <dt>$\vec F_{1\to2}$</dt><dd>force on body 2 due to body 1 [N], along the line of centres</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation.</strong> Gravity is attractive and central: the force on each mass points along the line joining the centres, towards the other mass.</p>
+            <p><strong>Assumptions.</strong> Point masses, or spherically symmetric bodies measured from the centre (shell theorem); Newtonian, weak-field regime, static sources.</p>
+            <p><strong>When to use.</strong> any two-mass force problem; for several bodies compute each pairwise force and sum as vectors.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -509,7 +521,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             opposite directions subtract, forces in the same direction add. The
             weekly problem set (week 20261007, page 2) is exactly this: three equal
             2 kg bodies, find the resultant on body A for two different geometries
-            (exercise <strong>E8</strong>). Gravity is also the weakest of the four
+            (exercise <strong>gravitation-E8</strong>). Gravity is also the weakest of the four
             fundamental interactions and the only one that is always attractive.</p>
         </div>
 
@@ -535,6 +547,24 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             \qquad \text{MATHEMATICAL IDENTITY (definition of the field)}$$</div>
           <div class="f-eq">$$g_0 = \frac{GM_\oplus}{R_\oplus^2} = 9.81\ \mathrm{m/s^2}
             \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS}$$</div>
+          <dl>
+            <dt>$\vec g$</dt><dd>gravitational field, force per unit test mass [N/kg = m/s²]</dd>
+            <dt>$G$</dt><dd>universal gravitational constant [N·m²/kg²]</dd>
+            <dt>$M$</dt><dd>central mass [kg]</dd>
+            <dt>$r$</dt><dd>distance from the centre [m]</dd>
+            <dt>$\hat r$</dt><dd>unit vector from the centre outward [–]</dd>
+            <dt>$M(r)$</dt><dd>mass enclosed within radius r [kg]</dd>
+            <dt>$\rho$</dt><dd>density [kg/m³]</dd>
+            <dt>$\vec F$</dt><dd>force on a test mass [N]</dd>
+            <dt>$m$</dt><dd>test mass [kg]</dd>
+            <dt>$g_0$</dt><dd>surface field strength [m/s²]</dd>
+            <dt>$R_\oplus$</dt><dd>Earth's radius [m]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation.</strong> The gravitational field is force per unit mass; outside a spherical body it falls as 1/r², while inside a constant-density body it grows linearly with r.</p>
+            <p><strong>Assumptions.</strong> Spherical symmetry; exterior formula for r ≥ R; interior linear formula for constant density, r ≤ R; g₀ uses the spherical-Earth model.</p>
+            <p><strong>When to use.</strong> field strength at a point, force on a mass (F = mg), and the altitude dependence of g.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -627,6 +657,18 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS (near-surface, uniform } g\text{)}$$</div>
           <div class="f-eq">$$N - mg = m a_y \;\Longrightarrow\; N = m(g + a_y)
             \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS (support accelerating with the body)}$$</div>
+          <dl>
+            <dt>$w$</dt><dd>weight, the gravitational force [N]</dd>
+            <dt>$m$</dt><dd>mass [kg]</dd>
+            <dt>$g$</dt><dd>local gravitational field strength [m/s²]</dd>
+            <dt>$N$</dt><dd>contact (normal) force from a support [N]</dd>
+            <dt>$a_y$</dt><dd>vertical acceleration of body and support [m/s²]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation.</strong> Weight is the gravitational force mg; apparent weight is the contact force a scale registers.</p>
+            <p><strong>Assumptions.</strong> Near-surface uniform g; body and support share the same acceleration a_y.</p>
+            <p><strong>When to use.</strong> weight and apparent weight in accelerating lifts; weightlessness in free fall, where N = 0.</p>
+          </div>
         </div>
 
         <div class="callout assumption">
@@ -679,6 +721,24 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             \qquad \text{APPROXIMATION (valid when } h \ll R\text{)}$$</div>
           <div class="f-eq">$$W_{grav} = -\Delta U
             \qquad \text{MATHEMATICAL IDENTITY (definition of a conservative force)}$$</div>
+          <dl>
+            <dt>$U$</dt><dd>gravitational potential energy [J]</dd>
+            <dt>$G$</dt><dd>universal gravitational constant [N·m²/kg²]</dd>
+            <dt>$M$</dt><dd>central mass [kg]</dd>
+            <dt>$m$</dt><dd>test mass [kg]</dd>
+            <dt>$r$</dt><dd>centre-to-centre distance [m]</dd>
+            <dt>$\Delta U$</dt><dd>potential-energy change between two points [J]</dd>
+            <dt>$r_1, r_2$</dt><dd>initial and final distance from the centre [m]</dd>
+            <dt>$R$</dt><dd>body radius [m]</dd>
+            <dt>$h$</dt><dd>height above the surface [m]</dd>
+            <dt>$g_0$</dt><dd>surface field strength [m/s²]</dd>
+            <dt>$W_{grav}$</dt><dd>work done by gravity [J]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation.</strong> Potential energy is negative at every finite r with the zero at infinity; only differences ΔU are physical.</p>
+            <p><strong>Assumptions.</strong> Spherically symmetric external field, U(∞) = 0; m ≪ M so the central body stays fixed.</p>
+            <p><strong>When to use.</strong> energy conservation for throws and orbits; mgh only as the h ≪ R approximation.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -796,6 +856,22 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
           <div class="f-eq">$$E&lt;0 \;\Rightarrow\; \text{bound};\quad E = 0 \;\Rightarrow\;
             \text{marginal};\quad E>0 \;\Rightarrow\; \text{unbound}
             \qquad \text{MATHEMATICAL IDENTITY (sign classification)}$$</div>
+          <dl>
+            <dt>$E$</dt><dd>total mechanical energy [J]</dd>
+            <dt>$K$</dt><dd>kinetic energy [J]</dd>
+            <dt>$U$</dt><dd>gravitational potential energy [J]</dd>
+            <dt>$m$</dt><dd>test mass [kg]</dd>
+            <dt>$v$</dt><dd>speed [m/s]</dd>
+            <dt>$r$</dt><dd>distance from the centre [m]</dd>
+            <dt>$v_{esc}$</dt><dd>escape speed [m/s]</dd>
+            <dt>$M_1, M_2$</dt><dd>the two fixed planet masses [kg]</dd>
+            <dt>$r_1, r_2$</dt><dd>distances from the two planet centres [m]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation.</strong> Total mechanical energy decides the fate of the object: E < 0 bound, E = 0 marginal escape, E > 0 unbound.</p>
+            <p><strong>Assumptions.</strong> Fixed central mass, no engine work or drag, Newtonian gravity; the two-planet form assumes both planets held fixed.</p>
+            <p><strong>When to use.</strong> escape speed, radial throws, energy budgets of orbits, and multi-planet potential wells.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -886,7 +962,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
         <div class="callout exam">
           <div class="co-title">Exam emphasis</div>
-          <p>Course exercise <strong>E3</strong> (escape velocity between two planets)
+          <p>Course exercise <strong>gravitation-E3</strong> (escape velocity between two planets)
             is the direct test: even if the two gravitational forces <em>cancel</em> at
             the starting point, the escape velocity is <strong>not</strong> zero,
             because escaping requires climbing out of <em>both</em> potential wells.
@@ -917,6 +993,23 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS}$$</div>
           <div class="f-eq">$$r_{geo} = \left(\frac{GM\,T_{sid}^2}{4\pi^2}\right)^{1/3}
             \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS (geostationary)}$$</div>
+          <dl>
+            <dt>$G$</dt><dd>universal gravitational constant [N·m²/kg²]</dd>
+            <dt>$M$</dt><dd>central mass [kg]</dd>
+            <dt>$m$</dt><dd>satellite mass [kg]</dd>
+            <dt>$r$</dt><dd>orbital radius from the centre [m]</dd>
+            <dt>$v, v_{circ}$</dt><dd>orbital speed / circular-orbit speed [m/s]</dd>
+            <dt>$\mu$</dt><dd>standard parameter GM [m³/s²]</dd>
+            <dt>$T$</dt><dd>orbital period [s]</dd>
+            <dt>$K, U, E$</dt><dd>kinetic, potential and total orbital energy [J]</dd>
+            <dt>$r_{geo}$</dt><dd>geostationary orbital radius [m]</dd>
+            <dt>$T_{sid}$</dt><dd>sidereal day [s]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation.</strong> Gravity alone supplies the centripetal acceleration; orbital speed and period depend on the central body and orbit size, not on the satellite's mass.</p>
+            <p><strong>Assumptions.</strong> Circular orbit, fixed spherical central body, m ≪ M, no other forces.</p>
+            <p><strong>When to use.</strong> circular-orbit speed, period and energies; the geostationary radius from the sidereal day.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -1045,7 +1138,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
         <div class="callout exam">
           <div class="co-title">Exam emphasis</div>
-          <p>Course exercise <strong>E1</strong> (ISS) is the canonical problem: read
+          <p>Course exercise <strong>gravitation-E1</strong> (ISS) is the canonical problem: read
             the altitude, get $r = R+h$, then $v = \sqrt{\mu/r}$ and
             $T = 2\pi r/v$. The official solution notebook uses $h = 413.87\ \mathrm{km}$
             and gets $v = 7661.46\ \mathrm{m/s}$ and
@@ -1093,6 +1186,26 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             \qquad \text{APPROXIMATION (tidal gradient)}$$</div>
           <div class="f-eq">$$R_S = \frac{2GM}{c^2}
             \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS (Schwarzschild radius, } r \ll R_S\text{ invalid)}$$</div>
+          <dl>
+            <dt>$a, e$</dt><dd>semi-major axis and eccentricity [m, –]</dd>
+            <dt>$r_p, r_a$</dt><dd>periapsis and apoapsis distance [m]</dd>
+            <dt>$L$</dt><dd>angular momentum [kg·m²/s]</dd>
+            <dt>$m$</dt><dd>orbiting mass [kg]</dd>
+            <dt>$v_\perp$</dt><dd>velocity component perpendicular to r [m/s]</dd>
+            <dt>$T$</dt><dd>orbital period [s]</dd>
+            <dt>$G, M$</dt><dd>gravitational constant and central mass [N·m²/kg², kg]</dd>
+            <dt>$v$</dt><dd>orbital speed at distance r [m/s]</dd>
+            <dt>$p, \theta$</dt><dd>semi-latus rectum and true anomaly [m, rad]</dd>
+            <dt>$\ell$</dt><dd>body diameter used for the tide [m]</dd>
+            <dt>$\Delta g$</dt><dd>tidal field difference [m/s²]</dd>
+            <dt>$c$</dt><dd>speed of light [m/s]</dd>
+            <dt>$R_S$</dt><dd>Schwarzschild radius [m]</dd>
+          </dl>
+          <div class="f-meta">
+            <p><strong>Interpretation.</strong> Ellipse geometry and Kepler's laws: areal velocity is constant (angular momentum conservation), the period fixes the semi-major axis, and vis-viva gives the speed anywhere on the orbit.</p>
+            <p><strong>Assumptions.</strong> Isolated two-body system, m ≪ M, central inverse-square force; the tidal form needs ℓ ≪ r.</p>
+            <p><strong>When to use.</strong> apsides and periods, orbit classification by energy, and tidal stretching.</p>
+          </div>
         </div>
 
         <div class="callout derivation">
@@ -2536,7 +2649,15 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
         <h3>Worked examples, basic to hard</h3>
         <div class="formula">
           <div class="f-eq">$$\textbf{Basic} \quad \text{Weight and half-gravity
-            altitude on Venus}$$</div>
+            altitude on Venus} \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS}$$</div>
+          <dl>
+            <dt>$m$</dt><dd>probe mass [kg]</dd>
+            <dt>$M$</dt><dd>Venus mass [kg]</dd>
+            <dt>$R$</dt><dd>Venus radius [m]</dd>
+            <dt>$g_0$</dt><dd>surface field strength [m/s²]</dd>
+            <dt>$w$</dt><dd>weight [N]</dd>
+            <dt>$h$</dt><dd>height above the surface [m]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Question</strong> (course note, Example 1). A 130 kg probe
               rests on the surface of Venus, $M = 4.87\times10^{24}$ kg,
@@ -2560,7 +2681,15 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
         <div class="formula">
           <div class="f-eq">$$\textbf{Standard} \quad \text{Unknown planet from a
-            dropped stone (201705 exam Q3, answer B)}$$</div>
+            dropped stone (201705 exam Q3, answer B)} \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS}$$</div>
+          <dl>
+            <dt>$M$</dt><dd>planet mass [kg]</dd>
+            <dt>$h$</dt><dd>drop height [m]</dd>
+            <dt>$t$</dt><dd>fall time [s]</dd>
+            <dt>$g$</dt><dd>surface field strength [m/s²]</dd>
+            <dt>$G$</dt><dd>universal gravitational constant [N·m²/kg²]</dd>
+            <dt>$R$</dt><dd>planet radius [m]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Question.</strong> A planet has mass
               $1.07\times10^{24}$ kg. A stone dropped from $1.80$ m hits the
@@ -2587,7 +2716,14 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
         <div class="formula">
           <div class="f-eq">$$\textbf{Hard} \quad \text{Grazing flyby (course
-            exercise 4)}$$</div>
+            exercise 4)} \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS}$$</div>
+          <dl>
+            <dt>$R$</dt><dd>planet radius [m]</dd>
+            <dt>$b$</dt><dd>impact parameter [m]</dd>
+            <dt>$v_1, v_2$</dt><dd>speed far away and at the surface [m/s]</dd>
+            <dt>$L$</dt><dd>angular momentum [kg·m²/s]</dd>
+            <dt>$G, M$</dt><dd>gravitational constant and planet mass [N·m²/kg², kg]</dd>
+          </dl>
           <div class="f-meta">
             <p><strong>Question.</strong> A body approaches a planet of radius $R$
               with impact parameter $b = 3R$ and speed $v_1$ far away. It grazes
@@ -2690,11 +2826,11 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             rescue a wrong setup.</p>
         </div>
 
-        <div id="calc-slot-1"></div>
-        <div id="calc-slot-2"></div>
-        <div id="calc-slot-3"></div>
-        <div id="calc-slot-4"></div>
-        <div id="calc-slot-5"></div>
+        <div id="gravitation-force-between-masses"></div>
+        <div id="gravitation-field-strength"></div>
+        <div id="gravitation-potential-energy"></div>
+        <div id="gravitation-escape-velocity"></div>
+        <div id="gravitation-circular-orbit"></div>
 
         <div class="callout note">
           <div class="co-title">A note on the constants</div>
@@ -2740,10 +2876,25 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$\ddot{\vec r} = -\frac{GM}{r^3}\,\vec r
-              \qquad\text{(integrated with velocity Verlet)}$$</div>
+              \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS (integrated with velocity Verlet)}$$</div>
             <div class="f-eq">$$v_{\text{circ}} = \sqrt{\frac{GM}{r}},\qquad
               v_{\text{esc}} = \sqrt{\frac{2GM}{r}},\qquad
-              \varepsilon = \tfrac12 v^2 - \frac{GM}{r}$$</div>
+              \varepsilon = \tfrac12 v^2 - \frac{GM}{r} \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS (circular speed, escape speed, specific energy)}$$</div>
+            <dl>
+              <dt>$\ddot{\vec r}$</dt><dd>acceleration of the test body [m/s²]</dd>
+              <dt>$G$</dt><dd>universal gravitational constant [N·m²/kg²]</dd>
+              <dt>$M$</dt><dd>planet mass [kg]</dd>
+              <dt>$r$</dt><dd>distance from the centre [m]</dd>
+              <dt>$v_{\text{circ}}$</dt><dd>circular-orbit speed at radius r [m/s]</dd>
+              <dt>$v_{\text{esc}}$</dt><dd>escape speed at radius r [m/s]</dd>
+              <dt>$\varepsilon$</dt><dd>specific mechanical energy [m²/s²]</dd>
+              <dt>$v$</dt><dd>speed [m/s]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation.</strong> The two-body equation of motion, with the derived circular speed, escape speed and specific orbital energy; the sign of ε classifies the orbit.</p>
+              <p><strong>Assumptions.</strong> Fixed spherical planet, point test mass, Newtonian gravity, no drag.</p>
+              <p><strong>When to use.</strong> orbit integration and classification into bound / marginal / unbound.</p>
+            </div>
           </div>
 
           <div class="callout assumption">
@@ -2862,7 +3013,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             </ul>
           </div>
 
-          <p class="small muted">Illustrates course exercise <strong>E1</strong>
+          <p class="small muted">Illustrates course exercise <strong>gravitation-E1</strong>
             (the ISS orbit), the note's control question about weightlessness,
             the note's two “typical mistakes” (using the height instead of the
             distance from the centre; using the circular speed on an ellipse),
@@ -2882,12 +3033,29 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$K = \tfrac12 mv^2,\qquad U = -\frac{GMm}{r},
-              \qquad E = K + U$$</div>
+              \qquad E = K + U \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS (kinetic, potential and total energy)}$$</div>
             <div class="f-eq">$$v_{\text{circ}} = \sqrt{\frac{GM}{r}},\qquad
-              v_{\text{esc}} = \sqrt{\frac{2GM}{r}} = \sqrt{2}\,v_{\text{circ}}$$</div>
+              v_{\text{esc}} = \sqrt{\frac{2GM}{r}} = \sqrt{2}\,v_{\text{circ}} \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS}$$</div>
             <div class="f-eq">$$E &lt; 0 \Rightarrow 0 \le e &lt; 1\ (\text{ellipse}),\qquad
               E = 0 \Rightarrow e = 1\ (\text{parabola}),\qquad
-              E > 0 \Rightarrow e > 1\ (\text{hyperbola})$$</div>
+              E > 0 \Rightarrow e > 1\ (\text{hyperbola}) \qquad \text{MATHEMATICAL IDENTITY (orbit classification by energy)}$$</div>
+            <dl>
+              <dt>$K$</dt><dd>kinetic energy [J]</dd>
+              <dt>$m$</dt><dd>satellite mass [kg]</dd>
+              <dt>$v$</dt><dd>speed [m/s]</dd>
+              <dt>$U$</dt><dd>gravitational potential energy [J]</dd>
+              <dt>$G$</dt><dd>universal gravitational constant [N·m²/kg²]</dd>
+              <dt>$M$</dt><dd>planet mass [kg]</dd>
+              <dt>$r$</dt><dd>distance from the centre [m]</dd>
+              <dt>$E$</dt><dd>total mechanical energy [J]</dd>
+              <dt>$v_{\text{circ}}, v_{\text{esc}}$</dt><dd>circular and escape speed [m/s]</dd>
+              <dt>$e$</dt><dd>orbital eccentricity [–]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation.</strong> Kinetic, potential and total mechanical energy; the orbit type follows from the sign of E alone.</p>
+              <p><strong>Assumptions.</strong> Fixed spherical planet, point test mass, Newtonian gravity, no non-conservative forces.</p>
+              <p><strong>When to use.</strong> the energy budget of a launch and orbit-type classification.</p>
+            </div>
           </div>
 
           <div class="callout assumption">
@@ -2990,7 +3158,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             </ul>
           </div>
 
-          <p class="small muted">Illustrates course exercise <strong>E3</strong>
+          <p class="small muted">Illustrates course exercise <strong>gravitation-E3</strong>
             (escape velocity from between two planets), the note's “typical
             mistake” about confusing negative energy with decreasing energy,
             and the Lecture-6 deck slide whose extracted text reads
@@ -3014,10 +3182,25 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
           <p><strong>Governing equations:</strong></p>
           <div class="formula">
             <div class="f-eq">$$g(r) = \frac{GM}{r^2},\qquad
-              \Delta g \approx \frac{2GM\ell}{r^3}\quad(\ell \ll r)$$</div>
+              \Delta g \approx \frac{2GM\ell}{r^3}\quad(\ell \ll r) \qquad \text{DERIVED FORMULA UNDER ASSUMPTIONS (field and tidal gradient)}$$</div>
             <div class="f-eq">$$\frac{\Delta g_{\text{Moon}}}{\Delta g_{\odot}}
               = \frac{M_{\text{Moon}}}{M_\odot}
-                \left(\frac{r_\odot}{r_{\text{Moon}}}\right)^3 = 2.2$$</div>
+                \left(\frac{r_\odot}{r_{\text{Moon}}}\right)^3 = 2.2 \qquad \text{MATHEMATICAL IDENTITY (tide ratio)}$$</div>
+            <dl>
+              <dt>$g$</dt><dd>gravitational field strength [m/s²]</dd>
+              <dt>$G$</dt><dd>universal gravitational constant [N·m²/kg²]</dd>
+              <dt>$M$</dt><dd>central body mass [kg]</dd>
+              <dt>$r$</dt><dd>distance from the centre [m]</dd>
+              <dt>$\Delta g$</dt><dd>tidal field difference between near and far ends [m/s²]</dd>
+              <dt>$\ell$</dt><dd>body diameter [m]</dd>
+              <dt>$M_{\text{Moon}}, M_\odot$</dt><dd>Moon and Sun mass [kg]</dd>
+              <dt>$r_{\text{Moon}}, r_\odot$</dt><dd>distance to the Moon and the Sun [m]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Interpretation.</strong> A tide is the difference in g between the near and far ends of a body; it scales as 1/r³, so the Moon's tide exceeds the Sun's despite the Sun's much stronger pull.</p>
+              <p><strong>Assumptions.</strong> Spherical central body, point-mass perturber, body diameter ℓ ≪ r, no ocean dynamics or phase lag.</p>
+              <p><strong>When to use.</strong> tidal stretching and comparing lunar versus solar tides.</p>
+            </div>
           </div>
           <p class="small muted">Sign convention: $\Delta g = g_{\text{near}} - g_{\text{far}} > 0$
             (the near end always feels the stronger pull), so both tides are
@@ -3116,7 +3299,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             of this simulation and shows the same $\Delta g \approx 2GM\ell/r^3$
             formula; the Chapter-13 sheet's tides slide; the Lecture-6 deck's
             tide slide with the ordering $g_{\text{near}} > g_{\text{centre}}
-            > g_{\text{far}}$; and course exercise <strong>E19</strong>.</p>
+            > g_{\text{far}}$; and course exercise <strong>gravitation-E19</strong>.</p>
         </div>
       </section>
 
@@ -3145,12 +3328,12 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             reproduced exactly, with the file named. Where a course sheet is
             internally inconsistent, the sheet's own values are quoted
             unchanged and the inconsistency is stated — see
-            <strong>E9</strong>. Where a value is a derivation rather than a
+            <strong>gravitation-E9</strong>. Where a value is a derivation rather than a
             quotation, the derivation is shown so that you can re-check it.
             Two different ISS data sets exist in the course
             ($h = 413.87$ km in the solutions notebook, $h = 427.63$ km in the
             note); both are correct, and each is quoted with its own source
-            (<strong>E1</strong> and <strong>E1-note</strong>).</p>
+            (<strong>gravitation-E1</strong> and <strong>gravitation-E1-note</strong>).</p>
         </div>
 
         <div class="table-wrap">
@@ -3160,91 +3343,91 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
               <tr><th>id</th><th>Exercise</th><th>Official answer</th><th>Source</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>E1</strong></td>
+              <tr><td><strong>gravitation-E1</strong></td>
                 <td>ISS at $h = 413.87$ km: orbital speed, period, local $g$</td>
                 <td>$v = 7661.46\ \mathrm{m/s}$; $T = 5563.47\ \mathrm{s} = 92.72\ \mathrm{min}$</td>
                 <td><em>Solutions in Gravitation.ipynb</em> (Ex. 1)</td></tr>
-              <tr><td><strong>E1-note</strong></td>
+              <tr><td><strong>gravitation-E1-note</strong></td>
                 <td>Same exercise with the note's data $h = 427.63$ km</td>
                 <td>$v = 7.65\ \mathrm{km/s}$; $T = 93\ \mathrm{min}$</td>
                 <td><code>noter-06-gravitation</code> §9, Problem 1</td></tr>
-              <tr><td><strong>E2</strong></td>
+              <tr><td><strong>gravitation-E2</strong></td>
                 <td>Satellite travels from A to the opposite side of the Earth ($3R$ apart): relate $v_1$ and $v_2$</td>
                 <td>$v_2^2 = v_1^2 - GM/R$</td>
                 <td><em>Solutions in Gravitation.ipynb</em> (Ex. 2)</td></tr>
-              <tr><td><strong>E3</strong></td>
+              <tr><td><strong>gravitation-E3</strong></td>
                 <td>Escape velocity from a point between two planets</td>
                 <td>$v_e = \sqrt{2G\!\left(M_1/d_1 + M_2/d_2\right)}$</td>
                 <td><em>Solutions in Gravitation.ipynb</em> (Ex. 3)</td></tr>
-              <tr><td><strong>E4</strong></td>
+              <tr><td><strong>gravitation-E4</strong></td>
                 <td>Grazing flyby with impact parameter $b = 3R$: far-away and surface speeds</td>
                 <td>$v_2 = 3v_1$; $v_1 = 3.95\ \mathrm{km/s}$; $v_2 = 11.9\ \mathrm{km/s}$</td>
                 <td><em>Solutions in Gravitation.ipynb</em> (Ex. 4)</td></tr>
-              <tr><td><strong>E5</strong></td>
+              <tr><td><strong>gravitation-E5</strong></td>
                 <td>Non-dimensional orbit simulation: which initial $V_Y$ escapes?</td>
                 <td>escape requires $V_Y > 1$; circular needs $V_Y = 1/\sqrt{2} \approx 0.707$</td>
                 <td><em>Solutions in Gravitation.ipynb</em> (Ex. 5)</td></tr>
-              <tr><td><strong>E6</strong></td>
+              <tr><td><strong>gravitation-E6</strong></td>
                 <td>Launched at half the escape velocity: altitude, then impact speed</td>
                 <td>$h = R = 6370\ \mathrm{km}$; $v_{\text{impact}} = \sqrt{GM/R} = 7.91\ \mathrm{km/s}$</td>
                 <td><em>Gravitation notebook.ipynb</em> (Unfilled), Example 1</td></tr>
-              <tr><td><strong>E7</strong></td>
+              <tr><td><strong>gravitation-E7</strong></td>
                 <td>Simulate from $x = 2R$, $v_x = 0$, $v_y = 7000$ m/s: find the period</td>
                 <td>$T = 50375.47\ \mathrm{s} = 839.59\ \mathrm{min} = 13.99\ \mathrm{h}$</td>
                 <td><em>Gravitation notebook.ipynb</em> (Unfilled), Example 2</td></tr>
-              <tr><td><strong>E8</strong></td>
+              <tr><td><strong>gravitation-E8</strong></td>
                 <td>Resultant gravitational force on a third body, same side then opposite sides</td>
                 <td>(a) $F = 2.8\times10^{-8}\ \mathrm{N}$; (b) $F = -2.5\times10^{-8}\ \mathrm{N}$</td>
                 <td>Exercise-session sheet, 20261007 (Problem 13.6)</td></tr>
-              <tr><td><strong>E9</strong></td>
+              <tr><td><strong>gravitation-E9</strong></td>
                 <td>Circular orbit of $M = 1.5\times10^{15}$ kg at $r = 6\times10^8$ m</td>
                 <td><em>as written on the sheet</em>: $v = 4.08$ m/s, $T = 926$ s — <strong>not mutually consistent</strong>, see below</td>
                 <td>Exercise-session sheet, 20261007 ("Opg 13.29")</td></tr>
-              <tr><td><strong>E10</strong></td>
+              <tr><td><strong>gravitation-E10</strong></td>
                 <td>Unknown planet: a stone dropped $1.80$ m lands in $0.87$ s; find the radius</td>
                 <td>$g = 4.75\ \mathrm{m/s^2}$; $R_P = 3.87\times10^6\ \mathrm{m}$ → <strong>answer B</strong></td>
                 <td>Exam 201705 (English) Q3 + <em>Answers extra</em></td></tr>
-              <tr><td><strong>E11</strong></td>
+              <tr><td><strong>gravitation-E11</strong></td>
                 <td>Elliptical orbit with six labelled points: where is the Earth?</td>
                 <td><strong>answer D</strong></td>
                 <td>Exam 202412 Q9 + <em>202412 Answers</em></td></tr>
-              <tr><td><strong>E12</strong></td>
+              <tr><td><strong>gravitation-E12</strong></td>
                 <td>Planet of $5.97\times10^{24}$ kg around a star of $2.43\times10^{29}$ kg, $T = 1039$ days: orbital distance</td>
                 <td>$T = 8.98\times10^7\ \mathrm{s}$; <strong>answer H) $149\times10^6$ km</strong></td>
                 <td>Exam training 2025 Q10 + 10062 2025 solutions</td></tr>
-              <tr><td><strong>E13</strong></td>
+              <tr><td><strong>gravitation-E13</strong></td>
                 <td>Venus probe of 130 kg: weight at the surface, height where the field is half</td>
                 <td>$g_0 = 8.87\ \mathrm{m/s^2}$; $F = 1153\ \mathrm{N}$; $h = 2.51\times10^6\ \mathrm{m} \approx 2500$ km</td>
                 <td><code>noter-06-gravitation</code>, Example 1</td></tr>
-              <tr><td><strong>E14</strong></td>
+              <tr><td><strong>gravitation-E14</strong></td>
                 <td>Radial throw at $8.0$ km/s from the surface: greatest height reached</td>
                 <td>$r_{\max} = 1.305\times10^7\ \mathrm{m}$; $h = 6.68\times10^6\ \mathrm{m}$</td>
                 <td><code>noter-06-gravitation</code>, Example 2</td></tr>
-              <tr><td><strong>E15</strong></td>
+              <tr><td><strong>gravitation-E15</strong></td>
                 <td>Energy budget for raising a 130 kg probe into a 400 km orbit</td>
                 <td>$\Delta E = 4.30\times10^9$ J; $\Delta U = 0.480\times10^9$ J; $K = 3.82\times10^9$ J</td>
                 <td><code>noter-06-gravitation</code>, Example 4</td></tr>
-              <tr><td><strong>E16</strong></td>
+              <tr><td><strong>gravitation-E16</strong></td>
                 <td>Ellipse with $r_p = 2R_\oplus$, $r_a = 6R_\oplus$: speeds at the apsides</td>
                 <td>$v_p = 6.85\ \mathrm{km/s}$; $v_a = 2.28\ \mathrm{km/s}$; ratio 3</td>
                 <td><code>noter-06-gravitation</code>, Example 6</td></tr>
-              <tr><td><strong>E17</strong></td>
+              <tr><td><strong>gravitation-E17</strong></td>
                 <td>Earth's mass from the Moon's orbital period and distance</td>
                 <td>$M = 6.02\times10^{24}\ \mathrm{kg}$</td>
                 <td><code>noter-06-gravitation</code>, Example 5</td></tr>
-              <tr><td><strong>E18</strong></td>
+              <tr><td><strong>gravitation-E18</strong></td>
                 <td>Geostationary orbit: radius, altitude and period</td>
                 <td>$r = 4.215\times10^7\ \mathrm{m}$; $h = 3.578\times10^7\ \mathrm{m}$; $T = 86164$ s</td>
                 <td><code>noter-06-gravitation</code> (geostationary section)</td></tr>
-              <tr><td><strong>E19</strong></td>
+              <tr><td><strong>gravitation-E19</strong></td>
                 <td>Lunar versus solar tide: which is stronger, and by how much</td>
                 <td>Moon/Sun ratio $= 2.2$</td>
                 <td><code>noter-06-gravitation</code> (tide section)</td></tr>
-              <tr><td><strong>E20</strong></td>
+              <tr><td><strong>gravitation-E20</strong></td>
                 <td>Chalk-in-orbit poll: launch speed for a 3.28 g piece of chalk at $h = 2$ m</td>
                 <td>$v \approx 7.91\ \mathrm{km/s}$</td>
                 <td>E26 week-6 gravitation deck (poll slide)</td></tr>
-              <tr><td><strong>E21</strong></td>
+              <tr><td><strong>gravitation-E21</strong></td>
                 <td>Galactic orbit of the Milky Way / Andromeda pair</td>
                 <td>$v \approx 47\ \mathrm{km/s}$; $T \approx 50\times10^9$ years</td>
                 <td>Lecture-6 gravity deck (galactic orbits slide)</td></tr>
@@ -3277,7 +3460,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
         <ul class="ex-list">
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E1">E1</span>
+              <span class="ex-id" id="gravitation-E1">gravitation-E1</span>
               <span class="ex-title">ISS at $h = 413.87$ km — orbital speed, period and local $g$</span>
               <span class="badge badge-medium">basic</span>
             </div>
@@ -3327,13 +3510,13 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E1-note">E1-note</span>
+              <span class="ex-id" id="gravitation-E1-note">gravitation-E1-note</span>
               <span class="ex-title">The same ISS exercise with the note's data set ($h = 427.63$ km)</span>
               <span class="badge badge-low">basic</span>
             </div>
             <div class="ex-body">
               <p><strong>Concept tested:</strong> §2.6 — identical to
-                <strong>E1</strong>, with a different altitude. The note and
+                <strong>gravitation-E1</strong>, with a different altitude. The note and
                 the solutions notebook use <em>different</em> ISS altitudes
                 (427.63 km and 413.87 km), so the two official answers differ
                 slightly. Both are correct for their own data set, and both
@@ -3364,7 +3547,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E2">E2</span>
+              <span class="ex-id" id="gravitation-E2">gravitation-E2</span>
               <span class="ex-title">A satellite moves from A to the opposite side of the Earth</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -3402,7 +3585,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E3">E3</span>
+              <span class="ex-id" id="gravitation-E3">gravitation-E3</span>
               <span class="ex-title">Escape velocity from a point between two planets</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -3441,7 +3624,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E4">E4</span>
+              <span class="ex-id" id="gravitation-E4">gravitation-E4</span>
               <span class="ex-title">Grazing flyby — impact parameter $b = 3R$</span>
               <span class="badge badge-high">standard</span>
             </div>
@@ -3494,7 +3677,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E5">E5</span>
+              <span class="ex-id" id="gravitation-E5">gravitation-E5</span>
               <span class="ex-title">Non-dimensional orbit simulation — which $V_Y$ escapes?</span>
               <span class="badge badge-high">hard</span>
             </div>
@@ -3548,7 +3731,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E6">E6</span>
+              <span class="ex-id" id="gravitation-E6">gravitation-E6</span>
               <span class="ex-title">Launched at half the escape velocity — altitude and impact speed</span>
               <span class="badge badge-high">hard</span>
             </div>
@@ -3599,7 +3782,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E7">E7</span>
+              <span class="ex-id" id="gravitation-E7">gravitation-E7</span>
               <span class="ex-title">Simulate from $x = 2R$, $v_x = 0$, $v_y = 7000$ m/s — find the period</span>
               <span class="badge badge-high">hard</span>
             </div>
@@ -3651,7 +3834,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E8">E8</span>
+              <span class="ex-id" id="gravitation-E8">gravitation-E8</span>
               <span class="ex-title">Resultant gravitational force on a third body</span>
               <span class="badge badge-low">basic</span>
             </div>
@@ -3697,7 +3880,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E9">E9</span>
+              <span class="ex-id" id="gravitation-E9">gravitation-E9</span>
               <span class="ex-title">Circular orbit of $M = 1.5\times10^{15}$ kg at $r = 6\times10^8$ m</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -3747,7 +3930,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E10">E10</span>
+              <span class="ex-id" id="gravitation-E10">gravitation-E10</span>
               <span class="ex-title">Unknown planet — a stone dropped $1.80$ m lands in $0.87$ s</span>
               <span class="badge badge-high">hard</span>
             </div>
@@ -3791,7 +3974,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E11">E11</span>
+              <span class="ex-id" id="gravitation-E11">gravitation-E11</span>
               <span class="ex-title">Elliptical orbit with six labelled points — where is the Earth?</span>
               <span class="badge badge-high">hard</span>
             </div>
@@ -3835,7 +4018,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E12">E12</span>
+              <span class="ex-id" id="gravitation-E12">gravitation-E12</span>
               <span class="ex-title">Orbital distance of a planet around a star</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -3879,7 +4062,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E13">E13</span>
+              <span class="ex-id" id="gravitation-E13">gravitation-E13</span>
               <span class="ex-title">Venus probe — weight at the surface and the half-field height</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -3920,7 +4103,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E14">E14</span>
+              <span class="ex-id" id="gravitation-E14">gravitation-E14</span>
               <span class="ex-title">Radial throw at $8.0$ km/s — greatest height reached</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -3961,7 +4144,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E15">E15</span>
+              <span class="ex-id" id="gravitation-E15">gravitation-E15</span>
               <span class="ex-title">Energy budget for lifting a 130 kg probe into a 400 km orbit</span>
               <span class="badge badge-high">hard</span>
             </div>
@@ -4003,7 +4186,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E16">E16</span>
+              <span class="ex-id" id="gravitation-E16">gravitation-E16</span>
               <span class="ex-title">Ellipse with $r_p = 2R_\oplus$ and $r_a = 6R_\oplus$ — apsis speeds</span>
               <span class="badge badge-high">hard</span>
             </div>
@@ -4050,7 +4233,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E17">E17</span>
+              <span class="ex-id" id="gravitation-E17">gravitation-E17</span>
               <span class="ex-title">Earth's mass from the Moon's orbital period and distance</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -4087,7 +4270,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E18">E18</span>
+              <span class="ex-id" id="gravitation-E18">gravitation-E18</span>
               <span class="ex-title">Geostationary orbit — radius, altitude and period</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -4129,7 +4312,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E19">E19</span>
+              <span class="ex-id" id="gravitation-E19">gravitation-E19</span>
               <span class="ex-title">Lunar versus solar tide</span>
               <span class="badge badge-medium">standard</span>
             </div>
@@ -4171,7 +4354,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E20">E20</span>
+              <span class="ex-id" id="gravitation-E20">gravitation-E20</span>
               <span class="ex-title">Chalk into orbit — the launch speed a 3.28 g piece of chalk would need at 2 m altitude</span>
               <span class="badge badge-info">context</span>
             </div>
@@ -4203,7 +4386,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
 
           <li>
             <div class="ex-head">
-              <span class="ex-id" id="E21">E21</span>
+              <span class="ex-id" id="gravitation-E21">gravitation-E21</span>
               <span class="ex-title">Galactic orbits — the Milky Way and Andromeda about their common centre of mass</span>
               <span class="badge badge-info">context</span>
             </div>
@@ -4256,18 +4439,18 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             164 physics questions plus 2 administrative language-selector items),
             <strong>three</strong> questions test a gravitational law:
             201705 Q3 (an unknown planet's radius from a dropped stone —
-            <strong>E10</strong>), 202412 Q9 (the position of the Earth in an
-            elliptical orbit — <strong>E11</strong>), and the 2025 training
+            <strong>gravitation-E10</strong>), 202412 Q9 (the position of the Earth in an
+            elliptical orbit — <strong>gravitation-E11</strong>), and the 2025 training
             set's Q10 (an orbital distance from a period —
-            <strong>E12</strong>). Two of the three come from live exams, so
+            <strong>gravitation-E12</strong>). Two of the three come from live exams, so
             in the live exams alone the count is <strong>2 in 8 papers</strong>.
             No frequency percentage is claimed — three questions over nine
             papers of differing length is far too small a sample for a
             statistic. Every one of the three is a two-step problem that mixes
             this topic with a neighbouring one: kinematics, ellipse geometry,
             and Kepler's third law. Practise those three, plus the
-            circle-orbit trio (<strong>E1</strong>, <strong>E7</strong>,
-            <strong>E18</strong>) that the exercise sessions and the notebook
+            circle-orbit trio (<strong>gravitation-E1</strong>, <strong>gravitation-E7</strong>,
+            <strong>gravitation-E18</strong>) that the exercise sessions and the notebook
             build on, and you cover every gravitation question the course has
             ever set.</p>
         </div>
@@ -4286,9 +4469,9 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
             2.28 km/s. The companion
             <a href="../../notebooks/Gravitation/gravitation_orbits.ipynb">gravitation_orbits.ipynb</a>
             carries the non-dimensional simulation material: the escape
-            threshold $V_Y > 1$ of <strong>E5</strong>, the circular value
+            threshold $V_Y > 1$ of <strong>gravitation-E5</strong>, the circular value
             $V_Y = 1/\sqrt{2}$, and the numerical period 50375.47 s of
-            <strong>E7</strong>, together with the warning that the course
+            <strong>gravitation-E7</strong>, together with the warning that the course
             exercise's Hint 2 must read $\tfrac12(V_X^2 + V_Y^2)$ and not
             $\tfrac12(V_X + V_Y)^2$.</p>
         </div>
@@ -4381,7 +4564,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
       };
     }
   });
-  document.getElementById("calc-slot-1").appendChild(calcForce.node);
+  document.getElementById("gravitation-force-between-masses").appendChild(calcForce.node);
 
   /* CALC-2 ---------------------------------------------------------------- */
   const calcField = Phys.calculator({
@@ -4446,7 +4629,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
       };
     }
   });
-  document.getElementById("calc-slot-2").appendChild(calcField.node);
+  document.getElementById("gravitation-field-strength").appendChild(calcField.node);
 
   /* CALC-3 ---------------------------------------------------------------- */
   const calcPE = Phys.calculator({
@@ -4525,7 +4708,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
       };
     }
   });
-  document.getElementById("calc-slot-3").appendChild(calcPE.node);
+  document.getElementById("gravitation-potential-energy").appendChild(calcPE.node);
 
   /* CALC-4 ---------------------------------------------------------------- */
   const calcEscape = Phys.calculator({
@@ -4619,7 +4802,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
       };
     }
   });
-  document.getElementById("calc-slot-4").appendChild(calcEscape.node);
+  document.getElementById("gravitation-escape-velocity").appendChild(calcEscape.node);
 
   /* CALC-5 ---------------------------------------------------------------- */
   const calcOrbit = Phys.calculator({
@@ -4707,7 +4890,7 @@ body.topic-gravitation .ex-id { min-width: 4.2rem; }
       };
     }
   });
-  document.getElementById("calc-slot-5").appendChild(calcOrbit.node);
+  document.getElementById("gravitation-circular-orbit").appendChild(calcOrbit.node);
 
   /* ------------------------------------------------------------- sims */
 

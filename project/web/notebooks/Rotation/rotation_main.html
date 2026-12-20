@@ -7823,78 +7823,125 @@ a.anchor-link {
 <tbody>
 <tr>
 <td>angular velocity / acceleration</td>
-<td><code>omega = dtheta/dt</code>, <code>alpha = d omega/dt</code></td>
-<td>fixed axis</td>
+<td>$\omega = \dfrac{d\theta}{dt}$, $\alpha = \dfrac{d\omega}{dt}$</td>
+<td>fixed axis <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>tangential speed / acceleration</td>
-<td><code>v_t = r omega</code>, <code>a_t = r alpha</code></td>
-<td>rigid body, fixed axis</td>
+<td>$v_t = r\omega$, $a_t = r\alpha$</td>
+<td>rigid body, fixed axis <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>moment of inertia</td>
-<td><code>I = sum m_i r_i^2</code>, <code>I = integral r_perp^2 rho dV</code></td>
-<td>rigid body, uniform density</td>
+<td>$I = \sum_i m_i r_i^2$, $I = \int r_\perp^2 \rho\, dV$</td>
+<td>rigid body <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>parallel-axis theorem</td>
-<td><code>I_P = I_cm + M d^2</code></td>
-<td><strong>parallel</strong> axes, rigid body</td>
+<td>$I_P = I_{\rm cm} + Md^2$</td>
+<td>parallel axes, rigid body <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>torque</td>
-<td><code>tau = r x F = r F sin(phi) = F l</code></td>
-<td>moment about an axis</td>
+<td>$\vec\tau = \vec r\times\vec F = rF\sin\phi = Fl$</td>
+<td>moment about an axis <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>rotational Newton's 2nd law</td>
-<td><code>sum tau = I alpha</code></td>
-<td>fixed axis, constant <code>I</code></td>
+<td>$\sum\tau = I\alpha$</td>
+<td>fixed axis, constant $I$ <strong>[FUNDAMENTAL LAW]</strong></td>
 </tr>
 <tr>
 <td>rotational kinetic energy</td>
-<td><code>K_rot = 1/2 I omega^2</code></td>
-<td>rigid body, fixed axis</td>
+<td>$K_{\rm rot} = \tfrac12 I\omega^2$</td>
+<td>rigid body, fixed axis <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>rotational work / power</td>
-<td><code>W = integral tau d theta</code>, <code>P = tau omega</code></td>
-<td>constant torque / fixed axis</td>
+<td>$W = \int\tau\,d\theta$, $P = \tau\omega$</td>
+<td>constant torque / fixed axis <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>angular momentum</td>
-<td><code>L = r x p = I omega</code></td>
-<td>about a chosen origin/axis</td>
+<td>$\vec L = \vec r\times\vec p = I\omega$</td>
+<td>about a chosen origin/axis <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>impulse-momentum</td>
-<td><code>dL/dt = tau_ext</code></td>
-<td>--</td>
+<td>$\dfrac{d\vec L}{dt} = \vec\tau_{\rm ext}$</td>
+<td>-- <strong>[FUNDAMENTAL LAW]</strong></td>
 </tr>
 <tr>
 <td>rolling constraint</td>
-<td><code>v_cm = R omega</code>, <code>a_cm = R alpha</code></td>
-<td>pure rolling</td>
+<td>$v_{\rm cm} = R\omega$, $a_{\rm cm} = R\alpha$</td>
+<td>pure rolling <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
 <td>rolling acceleration</td>
-<td><code>a = g sin(theta)/(1 + I/(M R^2))</code></td>
-<td>rough incline, pure rolling</td>
+<td>$a = \dfrac{g\sin\theta}{1 + I/(MR^2)}$</td>
+<td>rough incline, pure rolling <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>shape factor</td>
-<td><code>c = 2 g H/v^2 - 1</code></td>
-<td>pure rolling, from rest</td>
+<td>$c = \dfrac{2gH}{v^2} - 1$</td>
+<td>pure rolling, from rest <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>physical pendulum</td>
-<td><code>T = 2 pi sqrt(I_p/(m g d))</code>, <code>alpha = -(m g d/I_p) sin(theta)</code></td>
-<td>small oscillations</td>
+<td>$T = 2\pi\sqrt{\dfrac{I_p}{mgd}}$, $\alpha = -\dfrac{mgd}{I_p}\sin\theta$</td>
+<td>small oscillations <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 </tbody>
 </table>
 <p><strong>Sign convention:</strong> counter-clockwise is positive throughout, angles are in radians unless a name ends in <code>_deg</code>,
 and every torque is taken about the axis that the moment of inertia refers to.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-rotation-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-rotation">Concept explainer — rotation, torque and angular momentum</h2>
+<h3 id="explainer-rotation-what">What this concept is</h3>
+<p>Rotation extends the ideas of linear motion to bodies that spin about an axis. Angular position $\theta$, angular velocity $\omega = d\theta/dt$ and angular acceleration $\alpha = d\omega/dt$ play the roles of $x$, $v$ and $a$. The rotational analogue of mass is the moment of inertia $I = \sum m_i r_i^2$, which measures how resistant a body is to angular acceleration — mass farther from the axis matters more. Torque $\tau = rF\sin\theta$ is the turning effect of a force about the axis, and rotational Newton's second law states $\tau_{\rm net}=I\alpha$. Angular momentum $L=I\omega$ is conserved when the net external torque is zero. For rolling without slipping, the contact point is instantaneously at rest, giving the constraint $v=\omega r$.</p>
+<h3 id="explainer-rotation-why">Why it matters</h3>
+<p>Wheels, gears, turbines, flywheels and celestial bodies all rotate. The moment of inertia determines how hard a flywheel is to spin up and how much energy it stores; conservation of angular momentum explains why a spinning figure skater speeds up when pulling in her arms; rolling constraints link a car's engine rotation to its road speed. These ideas underlie engines, gyroscopes and planetary orbits.</p>
+<h3 id="explainer-rotation-basics">Basics — a worked numeric example</h3>
+<p>A solid uniform disk of mass $M=2$ kg and radius $R=0.30$ m rotates about its central axis. A constant torque of $3.0$ N·m is applied. Find the angular acceleration and the speed after 4 s starting from rest.</p>
+<p>Moment of inertia of a solid disk about its centre: $I = \tfrac12 MR^2 = \tfrac12(2)(0.30^2) = 0.090$ kg·m².</p>
+<p>Rotational Newton's second law: $\alpha = \tau_{\rm net}/I = 3.0/0.090 = 33.3$ rad/s².</p>
+<p>Angular speed after 4 s from rest: $\omega = \alpha t = 33.3\times4 = 133$ rad/s.</p>
+<p>Tangential speed at the rim: $v = \omega R = 133\times0.30 = 40$ m/s.</p>
+<h3 id="explainer-rotation-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>$I$ depends on the axis.</strong> The same body has different moments of inertia about different axes (e.g. a rod about its end vs its centre). Use the parallel-axis theorem $I = I_{\rm CM}+Md^2$ to shift axes.</li>
+<li><strong>Torque is about a chosen point.</strong> $\tau=rF\sin\theta$ needs a specified pivot; changing the pivot changes torques (though $\tau_{\rm net}=I\alpha$ about the CM or a fixed axis is safest).</li>
+<li><strong>Rolling without slipping vs slipping.</strong> The constraint $v=\omega r$ holds only when there is no slipping; kinetic friction then does no work at the contact point. With slipping, use $f_k=\mu_k N$ and $v\neq\omega r$.</li>
+<li><strong>Angular momentum conservation needs zero net external torque.</strong> Internal torques (e.g. the skater's muscles) redistribute $I$ and $\omega$ but keep $L$ fixed.</li>
+<li><strong>Radians, not degrees.</strong> All rotational formulas use radians; $\omega$ in rad/s and $\alpha$ in rad/s².</li>
+<li><strong>Kinetic energy of rotation</strong> is $K=\tfrac12 I\omega^2$, and a rolling object has both translational ($\tfrac12 mv^2$) and rotational ($\tfrac12 I\omega^2$) kinetic energy.</li>
+</ul>
+<h3 id="explainer-rotation-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$\theta$</td><td>Angular position</td><td>radian (rad)</td><td>1 (dimensionless)</td></tr>
+<tr><td>$\omega=d\theta/dt$</td><td>Angular velocity</td><td>rad/s</td><td>T⁻¹</td></tr>
+<tr><td>$\alpha=d\omega/dt$</td><td>Angular acceleration</td><td>rad/s²</td><td>T⁻²</td></tr>
+<tr><td>$\tau=rF\sin\theta$</td><td>Torque about an axis</td><td>N·m</td><td>M L² T⁻²</td></tr>
+<tr><td>$I=\sum m_ir_i^2$</td><td>Moment of inertia about an axis</td><td>kg·m²</td><td>M L²</td></tr>
+<tr><td>$\tau_{\rm net}=I\alpha$</td><td>Rotational Newton's second law</td><td>N·m</td><td>M L² T⁻²</td></tr>
+<tr><td>$L=I\omega$</td><td>Angular momentum about an axis</td><td>kg·m²/s</td><td>M L² T⁻¹</td></tr>
+<tr><td>$v=\omega r$</td><td>Rolling-without-slipping constraint</td><td>m/s</td><td>L T⁻¹</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-rotation-recap">Quick recap</h3>
+<p>Rotation mirrors linear motion with angular position $\theta$, velocity $\omega$ and acceleration $\alpha$. Moment of inertia $I$ is the rotational mass (axis-dependent), torque $\tau=rF\sin\theta$ is the turning effect, and $\tau_{\rm net}=I\alpha$ governs angular acceleration. Angular momentum $L=I\omega$ is conserved with zero net external torque. Rolling without slipping imposes $v=\omega r$. Use radians throughout, pick torques about the CM or a fixed axis, and remember a rolling object carries both translational and rotational kinetic energy.</p>
+</div>
 </div>
 </div>
 </div>

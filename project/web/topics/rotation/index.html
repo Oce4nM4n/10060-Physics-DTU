@@ -271,25 +271,58 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
            <em>r</em>.</p>
         <div class="formula">
           <div class="f-eq">$$\omega = \frac{d\theta}{dt}, \qquad \alpha = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2} \qquad \text{[FUNDAMENTAL LAW: definition]}$$</div>
+          <dl>
+            <dt>\(\omega\)</dt><dd>angular velocity [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+            <dt>\(\theta\)</dt><dd>angular position / angle turned [rad] [dimensionless]</dd>
+            <dt>\(t\)</dt><dd>time [s] [T]</dd>
+            <dt>\(\alpha\)</dt><dd>angular acceleration [rad s&minus;&sup2;] [T&minus;&sup2;]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> <em>&omega;</em> is the
             rate of change of the body's orientation; <em>&alpha;</em> is the rate of
             change of <em>&omega;</em>. Counter-clockwise is positive in the plane of
-            the paper, and <em>z</em> is the rotation axis (course convention).</p></div>
+            the paper, and <em>z</em> is the rotation axis (course convention).</p>
+            <p><strong>Assumptions:</strong> rigid body; fixed axis; planar motion;
+            \(\theta\) measured in radians.</p>
+            <p><strong>When to use:</strong> whenever one rotation angle describes the
+            motion of a whole rigid body about one fixed axis.</p>
+          </div>
         </div>
         <div class="formula">
           <div class="f-eq">$$v_t = r\omega, \qquad a_t = r\alpha, \qquad a_{\mathrm{rad}} = \omega^2 r \qquad \text{[DERIVED FORMULA UNDER ASSUMPTIONS]}$$</div>
+          <dl>
+            <dt>\(r\)</dt><dd>distance from the rotation axis to the point [m] [L]</dd>
+            <dt>\(\omega\)</dt><dd>angular velocity [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+            <dt>\(v_t\)</dt><dd>tangential linear speed of the point [m s&minus;&sup1;] [L T&minus;&sup1;]</dd>
+            <dt>\(\alpha\)</dt><dd>angular acceleration [rad s&minus;&sup2;] [T&minus;&sup2;]</dd>
+            <dt>\(a_t, a_{\mathrm{rad}}\)</dt><dd>tangential and radial (centripetal) acceleration [m s&minus;&sup2;] [L T&minus;&sup2;]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> the linear motion of a
             point at distance <em>r</em> from the axis. <em>a<sub>t</sub></em> is
             tangential, <em>a<sub>rad</sub></em> is the centripetal (radial) piece.
             The total acceleration is the vector sum
-            <em>a = &radic;(a<sub>t</sub>&sup2; + a<sub>rad</sub>&sup2;)</em>.</p></div>
+            <em>a = &radic;(a<sub>t</sub>&sup2; + a<sub>rad</sub>&sup2;)</em>.</p>
+            <p><strong>Assumptions:</strong> rigid body; fixed axis; <em>r</em> is
+            constant for the point in question.</p>
+            <p><strong>When to use:</strong> converting the rotation of a body into the
+            linear motion of one of its points at radius <em>r</em>.</p>
+          </div>
         </div>
         <div class="formula">
           <div class="f-eq">$$\Delta\theta = s/r \quad (r \text{ constant}) \qquad \text{[MATHEMATICAL IDENTITY: arc length = angle x radius]}$$</div>
+          <dl>
+            <dt>\(\Delta\theta\)</dt><dd>angle swept [rad] [dimensionless]</dd>
+            <dt>\(s\)</dt><dd>arc length travelled [m] [L]</dd>
+            <dt>\(r\)</dt><dd>radius of the arc [m] [L]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> in radians the angle is
             the ratio of arc length to radius. This is why <em>radians must be used</em>
             in <em>v = r&omega;</em> and <em>s = r&theta;</em>; degrees break the
-            identity by a factor <em>&pi;/180</em>.</p></div>
+            identity by a factor <em>&pi;/180</em>.</p>
+            <p><strong>Assumptions:</strong> circular arc; constant radius \(r\);
+            angle measured in radians.</p>
+            <p><strong>When to use:</strong> converting between arc length and angle,
+            and checking that angular quantities use radians.</p>
+          </div>
         </div>
         <div class="callout derivation">
           <div class="co-title">Derivation - from arc length to v = r&omega;</div>
@@ -341,16 +374,39 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
            <em>I</em> about every axis.</p>
         <div class="formula">
           <div class="f-eq">$$I = \sum_i m_i r_i^2, \qquad I = \int r_\perp^2\,\rho\,dV \qquad \text{[FUNDAMENTAL LAW: definition]}$$</div>
+          <dl>
+            <dt>\(I\)</dt><dd>moment of inertia about the stated axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(m_i\)</dt><dd>mass of mass element \(i\) [kg] [M]</dd>
+            <dt>\(r_i, r_\perp\)</dt><dd>perpendicular distance of the mass element from the axis [m] [L]</dd>
+            <dt>\(\rho\)</dt><dd>mass density [kg m&minus;&sup3;] [M L&minus;&sup3;]</dd>
+            <dt>\(dV\)</dt><dd>volume element [m&sup3;] [L&sup3;]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> the sum of
             <em>m r&sup2;</em> over the mass distribution. Only the
             <em>perpendicular</em> distance to the axis counts - mass directly on the
-            axis contributes nothing.</p></div>
+            axis contributes nothing.</p>
+            <p><strong>Assumptions:</strong> rigid mass distribution (discrete
+            particles or a continuous body); fixed axis.</p>
+            <p><strong>When to use:</strong> computing the moment of inertia of a body
+            about a chosen axis.</p>
+          </div>
         </div>
         <div class="formula">
           <div class="f-eq">$$I_P = I_{\mathrm{cm}} + M d^2 \qquad \text{[DERIVED FORMULA UNDER ASSUMPTIONS: parallel axes, rigid body]}$$</div>
+          <dl>
+            <dt>\(I_P\)</dt><dd>moment of inertia about the new axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(I_{\mathrm{cm}}\)</dt><dd>moment of inertia about the centre-of-mass axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(M\)</dt><dd>total mass of the body [kg] [M]</dd>
+            <dt>\(d\)</dt><dd>perpendicular distance between the two parallel axes [m] [L]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> moving the axis a
             distance <em>d</em> from the centre of mass <em>adds</em>
-            <em>Md&sup2;</em>. It is always an increase - never a subtraction.</p></div>
+            <em>Md&sup2;</em>. It is always an increase - never a subtraction.</p>
+            <p><strong>Assumptions:</strong> parallel axes; rigid body; \(I_{\mathrm{cm}}\)
+            taken about the axis through the centre of mass.</p>
+            <p><strong>When to use:</strong> shifting the rotation axis away from the
+            centre of mass (parallel-axis theorem).</p>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -442,16 +498,37 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
            to the lever arm, multiplied by that arm.</p>
         <div class="formula">
           <div class="f-eq">$$\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}, \qquad \tau = rF\sin\varphi = F\,\ell \qquad \text{[FUNDAMENTAL LAW: definition]}$$</div>
+          <dl>
+            <dt>\(\tau\)</dt><dd>torque about the axis [N m] [M L&sup2; T&minus;&sup2;]</dd>
+            <dt>\(\mathbf{r}\)</dt><dd>vector from the axis to the point of application [m] [L]</dd>
+            <dt>\(\mathbf{F}\)</dt><dd>applied force [N] [M L T&minus;&sup2;]</dd>
+            <dt>\(\varphi\)</dt><dd>angle between \(\mathbf{r}\) and \(\mathbf{F}\) [rad] [dimensionless]</dd>
+            <dt>\(\ell\)</dt><dd>moment arm (perpendicular distance from axis to line of action) [m] [L]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> <em>&ell; = r sin &phi;</em>
             is the <em>moment arm</em>: the perpendicular distance from the axis to the
             line of action of the force. <em>r</em> points <strong>from the axis to the
-            point of application</strong>.</p></div>
+            point of application</strong>.</p>
+            <p><strong>Assumptions:</strong> torque taken about a fixed axis or pivot;
+            \(\mathbf r\) measured from that axis to the point of application.</p>
+            <p><strong>When to use:</strong> computing the torque of a force about an axis.</p>
+          </div>
         </div>
         <div class="formula">
           <div class="f-eq">$$\sum \tau = I\alpha \qquad \text{[FUNDAMENTAL LAW: Newton's second law for rotation about a fixed axis]}$$</div>
+          <dl>
+            <dt>\(\sum\tau\)</dt><dd>net torque about the axis [N m] [M L&sup2; T&minus;&sup2;]</dd>
+            <dt>\(I\)</dt><dd>moment of inertia about the same axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(\alpha\)</dt><dd>angular acceleration about the axis [rad s&minus;&sup2;] [T&minus;&sup2;]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> the "mass" that
             resists angular acceleration is <em>I</em>, not <em>m</em>. This is the
-            exact analogue of <em>&Sigma;F = ma</em>.</p></div>
+            exact analogue of <em>&Sigma;F = ma</em>.</p>
+            <p><strong>Assumptions:</strong> fixed axis; torque and moment of inertia
+            taken about the same axis.</p>
+            <p><strong>When to use:</strong> rotational Newton's second law - angular
+            acceleration from the net torque.</p>
+          </div>
         </div>
         <div class="callout derivation">
           <div class="co-title">Derivation - &tau; = I&alpha; about a fixed axis</div>
@@ -504,13 +581,34 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
            rolling does no work.</p>
         <div class="formula">
           <div class="f-eq">$$K_{\mathrm{rot}} = \tfrac12 I\omega^2, \qquad W_{\mathrm{rot}} = \int\tau\,d\theta = \tau\,\Delta\theta, \qquad P_{\mathrm{rot}} = \tau\omega \qquad \text{[DERIVED FORMULA UNDER ASSUMPTIONS]}$$</div>
+          <dl>
+            <dt>\(K_{\mathrm{rot}}\)</dt><dd>rotational kinetic energy [J] [M L&sup2; T&minus;&sup2;]</dd>
+            <dt>\(I\)</dt><dd>moment of inertia about the rotation axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(\omega\)</dt><dd>angular velocity [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+            <dt>\(W_{\mathrm{rot}}\)</dt><dd>rotational work [J] [M L&sup2; T&minus;&sup2;]</dd>
+            <dt>\(\tau\)</dt><dd>torque about the rotation axis [N m] [M L&sup2; T&minus;&sup2;]</dd>
+            <dt>\(\Delta\theta\)</dt><dd>angle turned [rad] [dimensionless]</dd>
+            <dt>\(P_{\mathrm{rot}}\)</dt><dd>rotational power [W] [M L&sup2; T&minus;&sup3;]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> the rotational
             work-energy theorem says <em>W<sub>rot</sub> = &Delta;K<sub>rot</sub></em>.
             <em>P = &tau;&omega;</em> is the rotational power and equals
-            <em>dK/dt</em>.</p></div>
+            <em>dK/dt</em>.</p>
+            <p><strong>Assumptions:</strong> rigid body; fixed axis; \(\tau\) is the
+            net torque doing the work.</p>
+            <p><strong>When to use:</strong> rotational kinetic energy, work and
+            power for fixed-axis rotation.</p>
+          </div>
         </div>
         <div class="formula">
           <div class="f-eq">$$K_{\mathrm{total}} = \tfrac12 M v_{\mathrm{cm}}^2 + \tfrac12 I_{\mathrm{cm}}\omega^2 \qquad \text{[DERIVED FORMULA UNDER ASSUMPTIONS: rigid body in planar motion, } I_{\mathrm{cm}} \text{ about the axis through the centre of mass]}$$</div>
+          <dl>
+            <dt>\(K_{\mathrm{total}}\)</dt><dd>total kinetic energy [J] [M L&sup2; T&minus;&sup2;]</dd>
+            <dt>\(M\)</dt><dd>total mass of the body [kg] [M]</dd>
+            <dt>\(v_{\mathrm{cm}}\)</dt><dd>centre-of-mass speed [m s&minus;&sup1;] [L T&minus;&sup1;]</dd>
+            <dt>\(I_{\mathrm{cm}}\)</dt><dd>moment of inertia about the centre-of-mass axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(\omega\)</dt><dd>angular velocity [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> translation and
             rotation carry separate shares of the energy. For a solid cylinder
             <em>&frac12;I&omega;&sup2; = &frac14;Mv&sup2;</em> - that is half of the
@@ -518,7 +616,12 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
             kinetic energy is rotational
             (<em>K<sub>rot</sub>/K<sub>total</sub> = (&frac12;)/(&frac32;) = &frac13;</em>).
             Omitting the rotational term turns the 2025 training answer 0.63 m/s
-            into roughly 0.70 m/s - the paper's distractor E (0.71 m/s).</p></div>
+            into roughly 0.70 m/s - the paper's distractor E (0.71 m/s).</p>
+            <p><strong>Assumptions:</strong> rigid body in planar motion;
+            \(I_{\mathrm{cm}}\) about the axis through the centre of mass.</p>
+            <p><strong>When to use:</strong> total kinetic energy of a body that both
+            translates and rotates, such as a rolling wheel.</p>
+          </div>
         </div>
         <div class="callout derivation">
           <div class="co-title">Derivation - K<sub>rot</sub> = &frac12;I&omega;&sup2;</div>
@@ -574,16 +677,43 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
            pivot exerts a large external force.</p>
         <div class="formula">
           <div class="f-eq">$$\mathbf{L} = \mathbf{r} \times \mathbf{p} = m\,\mathbf{r} \times \mathbf{v}, \qquad L = r p \sin\theta = m v r_\perp \qquad \text{[FUNDAMENTAL LAW: definition]}$$</div>
+          <dl>
+            <dt>\(\mathbf{L}\)</dt><dd>angular momentum about the chosen axis or point [kg m&sup2; s&minus;&sup1;] [M L&sup2; T&minus;&sup1;]</dd>
+            <dt>\(\mathbf{r}\)</dt><dd>position vector from the axis or point [m] [L]</dd>
+            <dt>\(\mathbf{p}, m\mathbf{v}\)</dt><dd>linear momentum [kg m s&minus;&sup1;] [M L T&minus;&sup1;]</dd>
+            <dt>\(m\)</dt><dd>mass of the particle [kg] [M]</dd>
+            <dt>\(\mathbf{v}\)</dt><dd>velocity of the particle [m s&minus;&sup1;] [L T&minus;&sup1;]</dd>
+            <dt>\(\theta\)</dt><dd>angle between \(\mathbf r\) and \(\mathbf p\) [rad] [dimensionless]</dd>
+            <dt>\(r_\perp\)</dt><dd>perpendicular distance from the axis to the line of motion [m] [L]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> <em>r<sub>&perp;</sub></em>
             is the perpendicular distance from the origin to the <em>line of motion</em>
             of the mass. Moving the mass along its own trajectory does not change
-            <em>L</em> at all.</p></div>
+            <em>L</em> at all.</p>
+            <p><strong>Assumptions:</strong> angular momentum taken about a fixed point
+            or axis; non-relativistic particle.</p>
+            <p><strong>When to use:</strong> angular momentum of a particle (or a
+            mass element) about a chosen point or axis.</p>
+          </div>
         </div>
         <div class="formula">
           <div class="f-eq">$$\mathbf{L} = I\boldsymbol{\omega}, \qquad \frac{d\mathbf{L}}{dt} = \boldsymbol{\tau}_{\mathrm{ext}}, \qquad I_1\omega_1 = I_2\omega_2 \quad (\tau_{\mathrm{ext}} = 0) \qquad \text{[FUNDAMENTAL LAW / DERIVED FORMULA]}$$</div>
+          <dl>
+            <dt>\(\mathbf{L}\)</dt><dd>angular momentum of the rigid body [kg m&sup2; s&minus;&sup1;] [M L&sup2; T&minus;&sup1;]</dd>
+            <dt>\(I\)</dt><dd>moment of inertia about the rotation axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(\boldsymbol{\omega}\)</dt><dd>angular velocity vector [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+            <dt>\(\boldsymbol{\tau}_{\mathrm{ext}}\)</dt><dd>net external torque about the axis [N m] [M L&sup2; T&minus;&sup2;]</dd>
+            <dt>\(I_1\omega_1 = I_2\omega_2\)</dt><dd>angular-momentum conservation when \(\tau_{\mathrm{ext}} = 0\)</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> torque is the rate of
             change of angular momentum. Conservation is a direct consequence of
-            <em>&tau;<sub>ext</sub> = 0</em>, not a separate law.</p></div>
+            <em>&tau;<sub>ext</sub> = 0</em>, not a separate law.</p>
+            <p><strong>Assumptions:</strong> fixed axis; \(I\) and \(\tau_{\mathrm{ext}}\)
+            about the same axis; \(I_1\omega_1 = I_2\omega_2\) requires
+            \(\tau_{\mathrm{ext}} = 0\) between the two states.</p>
+            <p><strong>When to use:</strong> rigid-body angular momentum, and its
+            conservation whenever the net external torque about the axis vanishes.</p>
+          </div>
         </div>
         <div class="callout derivation">
           <div class="co-title">Derivation - dL/dt = &tau;<sub>ext</sub></div>
@@ -699,20 +829,48 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
            together.</p>
         <div class="formula">
           <div class="f-eq">$$v_{\mathrm{cm}} = R\omega, \qquad a_{\mathrm{cm}} = R\alpha, \qquad x_{\mathrm{cm}} = R\theta \qquad \text{[FUNDAMENTAL LAW: rolling constraint, pure rolling]}$$</div>
+          <dl>
+            <dt>\(v_{\mathrm{cm}}\)</dt><dd>centre-of-mass speed [m s&minus;&sup1;] [L T&minus;&sup1;]</dd>
+            <dt>\(R\)</dt><dd>radius of the rolling body [m] [L]</dd>
+            <dt>\(\omega\)</dt><dd>angular velocity [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+            <dt>\(a_{\mathrm{cm}}\)</dt><dd>centre-of-mass acceleration [m s&minus;&sup2;] [L T&minus;&sup2;]</dd>
+            <dt>\(\alpha\)</dt><dd>angular acceleration [rad s&minus;&sup2;] [T&minus;&sup2;]</dd>
+            <dt>\(x_{\mathrm{cm}}\)</dt><dd>distance rolled by the centre of mass [m] [L]</dd>
+            <dt>\(\theta\)</dt><dd>angle turned [rad] [dimensionless]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> the true statement is
             about the <em>contact point</em>:
             <em>v<sub>contact</sub> = v<sub>cm</sub> + &omega; &times; r<sub>contact</sub> = 0</em>.
             The scalar form <em>v<sub>cm</sub> = R&omega;</em> must be used with the
-            correct <em>sign</em>.</p></div>
+            correct <em>sign</em>.</p>
+            <p><strong>Assumptions:</strong> pure rolling (no slip); the contact point
+            is instantaneously at rest; fixed radius \(R\).</p>
+            <p><strong>When to use:</strong> connecting translation and rotation of a
+            rolling wheel or body.</p>
+          </div>
         </div>
         <div class="formula">
           <div class="f-eq">$$a_{\mathrm{cm}} = \frac{g\sin\theta}{1 + I_{\mathrm{cm}}/(MR^2)} \qquad \text{[DERIVED FORMULA UNDER ASSUMPTIONS: rough incline, pure rolling, no loss]}$$</div>
+          <dl>
+            <dt>\(a_{\mathrm{cm}}\)</dt><dd>centre-of-mass acceleration down the slope [m s&minus;&sup2;] [L T&minus;&sup2;]</dd>
+            <dt>\(g\)</dt><dd>gravitational field strength [m s&minus;&sup2;] [L T&minus;&sup2;]</dd>
+            <dt>\(\theta\)</dt><dd>incline angle [rad] [dimensionless]</dd>
+            <dt>\(I_{\mathrm{cm}}\)</dt><dd>moment of inertia about the centre-of-mass axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(M\)</dt><dd>mass of the body [kg] [M]</dd>
+            <dt>\(R\)</dt><dd>radius of the body [m] [L]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> the factor
             <em>I/(MR&sup2;)</em> is the "rotational tax". A solid cylinder
             (<em>c = &frac12;</em>) accelerates at <em>(2/3)g sin&theta;</em>; a hoop
             (<em>c = 1</em>) at <em>(1/2)g sin&theta;</em>; a solid sphere
             (<em>c = &frac25;</em>) at <em>(5/7)g sin&theta;</em>. The mass cancels
-            entirely.</p></div>
+            entirely.</p>
+            <p><strong>Assumptions:</strong> rough incline enabling pure rolling
+            without slipping; rigid body; no rolling resistance; static friction does
+            no work.</p>
+            <p><strong>When to use:</strong> acceleration of a round body rolling
+            down an incline.</p>
+          </div>
         </div>
         <div class="callout derivation">
           <div class="co-title">Derivation - acceleration of a body rolling down an incline</div>
@@ -808,10 +966,24 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
            therefore precesses around the vertical instead of falling.</p>
         <div class="formula">
           <div class="f-eq">$$\Omega = \frac{\tau}{L} = \frac{F_g\,r}{I\,\omega} \qquad \text{[DERIVED FORMULA UNDER ASSUMPTIONS: steady slow precession, large } \omega \text{, } \tau \perp L\text{]}$$</div>
+          <dl>
+            <dt>\(\Omega\)</dt><dd>precession rate of the axle [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+            <dt>\(\tau\)</dt><dd>torque about the pivot [N m] [M L&sup2; T&minus;&sup2;]</dd>
+            <dt>\(L\)</dt><dd>spin angular momentum [kg m&sup2; s&minus;&sup1;] [M L&sup2; T&minus;&sup1;]</dd>
+            <dt>\(F_g\)</dt><dd>weight of the gyroscope [N] [M L T&minus;&sup2;]</dd>
+            <dt>\(r\)</dt><dd>horizontal distance from pivot to centre of mass [m] [L]</dd>
+            <dt>\(I\)</dt><dd>moment of inertia about the spin axis [kg m&sup2;] [M L&sup2;]</dd>
+            <dt>\(\omega\)</dt><dd>spin angular velocity [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+          </dl>
           <div class="f-meta"><p><strong>Interpretation:</strong> the axle turns at
             <em>&Omega; = &tau;/L</em> because <em>|dL/dt| = L&Omega;</em> for a vector
             of fixed length sweeping a cone. Note <em>&Omega; &prop; 1/&omega;</em>: the
-            faster the spin, the slower the precession.</p></div>
+            faster the spin, the slower the precession.</p>
+            <p><strong>Assumptions:</strong> steady, slow precession; spin much faster
+            than precession; torque perpendicular to angular momentum.</p>
+            <p><strong>When to use:</strong> gyroscope precession rate for a fast-spinning
+            wheel on a horizontal axle.</p>
+          </div>
         </div>
         <div class="callout assumption">
           <div class="co-title">Assumptions and validity</div>
@@ -1406,7 +1578,7 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
           <div class="f-meta">
             <p><strong>Status:</strong> the inertias are <strong>DERIVED FORMULAS UNDER
                ASSUMPTIONS</strong> (uniform slender rod); the angular speeds are
-               <strong>DERIVED FORMULAS UNDER ASSUMPTIONS</strong> (frictionless pivot,
+               <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> (frictionless pivot,
                energy conservation, released from rest at the horizontal).</p>
             <p><strong>Interpretation:</strong> a rod pivoted at its end has four
                times the inertia of the same rod pivoted at its centre. Released from
@@ -1448,7 +1620,7 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
             <dt>\(\omega\)</dt><dd>final angular velocity [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Status:</strong> <strong>DERIVED FORMULAS UNDER ASSUMPTIONS</strong>
+            <p><strong>Status:</strong> <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>
                (uniform solid cylinder \(I = \tfrac12 MR^2\); pure rolling; force
                applied horizontally, at the centre or at the top; constant force).</p>
             <p><strong>Interpretation:</strong> the point of application moves
@@ -1490,7 +1662,7 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
             <dt>\(h\)</dt><dd>fall height of the block [m] [L]</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Status:</strong> <strong>DERIVED FORMULAS UNDER ASSUMPTIONS</strong>
+            <p><strong>Status:</strong> <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>
                (uniform disc pulley \(I = \tfrac12 MR^2\); the string does not slip;
                the axle is frictionless; the string is massless and taut; the box
                starts from rest).</p>
@@ -1538,7 +1710,7 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
             <dt>\(\omega_2\)</dt><dd>angular speed just after the impact [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
           </dl>
           <div class="f-meta">
-            <p><strong>Status:</strong> <strong>DERIVED FORMULAS UNDER ASSUMPTIONS</strong>
+            <p><strong>Status:</strong> <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong>
                (rod pivoted at one end, \(I = \tfrac13 ML^2\); perfectly inelastic
                impact; \(L\) conserved about the pivot; gymnast modelled as a uniform
                rod).</p>
@@ -2414,6 +2586,26 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
           <div class="formula">
             <div class="f-eq">$$a = \frac{g\sin\theta}{1 + I_{\mathrm{cm}}/(MR^2)}, \qquad \alpha = \frac{a}{R}, \qquad v_{\mathrm{cm}} = at, \qquad \omega = \alpha t$$</div>
             <div class="f-eq">$$K_{\mathrm{trans}} = \tfrac12 Mv_{\mathrm{cm}}^2, \qquad K_{\mathrm{rot}} = \tfrac12 I_{\mathrm{cm}}\omega^2$$</div>
+            <dl>
+              <dt>\(a\)</dt><dd>centre-of-mass acceleration down the ramp [m s&minus;&sup2;] [L T&minus;&sup2;]</dd>
+              <dt>\(g\)</dt><dd>gravitational field strength [m s&minus;&sup2;] [L T&minus;&sup2;]</dd>
+              <dt>\(\theta\)</dt><dd>incline angle [rad] [dimensionless]</dd>
+              <dt>\(I_{\mathrm{cm}}\)</dt><dd>moment of inertia about the centre-of-mass axis [kg m&sup2;] [M L&sup2;]</dd>
+              <dt>\(M\)</dt><dd>mass of the body [kg] [M]</dd>
+              <dt>\(R\)</dt><dd>radius of the body [m] [L]</dd>
+              <dt>\(\alpha\)</dt><dd>angular acceleration [rad s&minus;&sup2;] [T&minus;&sup2;]</dd>
+              <dt>\(v_{\mathrm{cm}}\)</dt><dd>centre-of-mass speed [m s&minus;&sup1;] [L T&minus;&sup1;]</dd>
+              <dt>\(t\)</dt><dd>time [s] [T]</dd>
+              <dt>\(\omega\)</dt><dd>angular velocity [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+              <dt>\(K_{\mathrm{trans}}\)</dt><dd>translational kinetic energy [J] [M L&sup2; T&minus;&sup2;]</dd>
+              <dt>\(K_{\mathrm{rot}}\)</dt><dd>rotational kinetic energy [J] [M L&sup2; T&minus;&sup2;]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> &mdash; the rolling acceleration follows from Newton's laws with the no-slip constraint; the energy split follows from \(K_{\mathrm{rot}} = \tfrac12 I\omega^2\).</p>
+              <p><strong>Interpretation:</strong> the same ramp height \(H\) produces different final speeds for different shapes, because the rotational share \(\tfrac12 I_{\mathrm{cm}}\omega^2\) differs.</p>
+              <p><strong>Assumptions:</strong> rigid body of constant radius; pure rolling (no slip, no rolling resistance); uniform gravity \(g = 9.81\) m/s²; body starts from rest.</p>
+              <p><strong>When to use:</strong> predicting acceleration and speed of rolling bodies, and splitting their energy into translation and rotation.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2518,6 +2710,26 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
             <div class="f-eq">$$I_1\omega_1 = I_2\omega_2 \quad\text{(no external torque about the axis)}$$</div>
             <div class="f-eq">$$K_{\mathrm{before}} = \tfrac12 I_1\omega_1^2, \qquad K_{\mathrm{after}} = \tfrac12 I_2\omega_2^2, \qquad \Delta K = K_{\mathrm{before}} - K_{\mathrm{after}} \ge 0$$</div>
             <div class="f-eq">$$I\,\frac{d^2\theta}{dt^2} = -g(ML/2 + ml)\sin\theta, \qquad \omega(t) \simeq \omega_2\cos(\omega_0 t), \qquad \omega_0 = \sqrt{\frac{g(ML/2 + ml)}{I}} \quad\text{(small angle)}$$</div>
+            <dl>
+              <dt>\(I_1, I_2\)</dt><dd>moment of inertia about the pivot before and after the impact [kg m&sup2;] [M L&sup2;]</dd>
+              <dt>\(\omega_1, \omega_2\)</dt><dd>angular speed about the pivot before and after the impact [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+              <dt>\(K_{\mathrm{before}}, K_{\mathrm{after}}, \Delta K\)</dt><dd>kinetic energy before, after, and the loss in the impact [J] [M L&sup2; T&minus;&sup2;]</dd>
+              <dt>\(\theta\)</dt><dd>swing angle from the downward vertical [rad] [dimensionless]</dd>
+              <dt>\(t\)</dt><dd>time [s] [T]</dd>
+              <dt>\(\omega_0\)</dt><dd>small-angle swing frequency [rad s&minus;&sup1;] [T&minus;&sup1;]</dd>
+              <dt>\(m\)</dt><dd>projectile mass [kg] [M]</dd>
+              <dt>\(M\)</dt><dd>rod mass [kg] [M]</dd>
+              <dt>\(l\)</dt><dd>impact distance from the pivot [m] [L]</dd>
+              <dt>\(L\)</dt><dd>rod length [m] [L]</dd>
+              <dt>\(g\)</dt><dd>gravitational field strength [m s&minus;&sup2;] [L T&minus;&sup2;]</dd>
+              <dt>\(I\)</dt><dd>moment of inertia of the rod-plus-projectile about the pivot [kg m&sup2;] [M L&sup2;]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> <strong>DERIVED FORMULA UNDER ASSUMPTIONS</strong> &mdash; angular momentum about the pivot is conserved in an instantaneous, torque-free impact; kinetic energy is not; the swing follows from the exact gravitational torque.</p>
+              <p><strong>Interpretation:</strong> the pivot supplies an impulse but no torque about itself, so \(L\) about the pivot survives the impact while linear momentum and kinetic energy do not.</p>
+              <p><strong>Assumptions:</strong> frictionless fixed pivot; instantaneous impact (torque impulse neglected); perfectly inelastic embedding; projectile is a point mass; \(g = 9.81\) m/s².</p>
+              <p><strong>When to use:</strong> collisions with a pivoted body, and the subsequent swing.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>
@@ -2627,6 +2839,27 @@ body.topic-rotation .formula .f-eq { overflow-x: auto; }
             <div class="f-eq">$$\tau = \mathbf{r}\times\mathbf{F} = rF\sin\varphi = F\,\ell, \qquad \ell = r\sin\varphi$$</div>
             <div class="f-eq">$$\mathbf{L} = \mathbf{r}\times\mathbf{p} = m\,\mathbf{r}\times\mathbf{v}, \qquad L = m v r_\perp$$</div>
             <div class="f-eq">$$I_p = I_{\mathrm{cm}} + M d^2 \qquad\text{(for a body tilted } \theta \text{ from the vertical the weight's arm is } d\sin\theta\text{; for the horizontal body drawn in the tool below it is } d\text{)}$$</div>
+            <dl>
+              <dt>\(\tau\)</dt><dd>torque about the axis [N m] [M L&sup2; T&minus;&sup2;]</dd>
+              <dt>\(\mathbf{r}\)</dt><dd>vector from the axis to the point of application [m] [L]</dd>
+              <dt>\(\mathbf{F}\)</dt><dd>applied force [N] [M L T&minus;&sup2;]</dd>
+              <dt>\(\varphi\)</dt><dd>angle between \(\mathbf r\) and \(\mathbf F\) [rad] [dimensionless]</dd>
+              <dt>\(\ell\)</dt><dd>moment arm [m] [L]</dd>
+              <dt>\(\mathbf{L}\)</dt><dd>angular momentum about the origin or axis [kg m&sup2; s&minus;&sup1;] [M L&sup2; T&minus;&sup1;]</dd>
+              <dt>\(\mathbf{p}, m\mathbf{v}\)</dt><dd>linear momentum [kg m s&minus;&sup1;] [M L T&minus;&sup1;]</dd>
+              <dt>\(r_\perp\)</dt><dd>perpendicular distance from the origin to the line of motion [m] [L]</dd>
+              <dt>\(I_p\)</dt><dd>moment of inertia about a parallel axis a distance \(d\) away [kg m&sup2;] [M L&sup2;]</dd>
+              <dt>\(I_{\mathrm{cm}}\)</dt><dd>moment of inertia about the centre-of-mass axis [kg m&sup2;] [M L&sup2;]</dd>
+              <dt>\(M\)</dt><dd>mass of the body [kg] [M]</dd>
+              <dt>\(d\)</dt><dd>distance between the parallel axes [m] [L]</dd>
+              <dt>\(\theta\)</dt><dd>tilt angle from the vertical [rad] [dimensionless]</dd>
+            </dl>
+            <div class="f-meta">
+              <p><strong>Status:</strong> <strong>FUNDAMENTAL LAW</strong> &mdash; torque as \(\mathbf r\times\mathbf F\) and angular momentum as \(\mathbf r\times\mathbf p\) are the definitions of the rotational quantities; the parallel-axis relation follows for a rigid body.</p>
+              <p><strong>Interpretation:</strong> only the perpendicular distance from the axis to the force's line of action (or to the particle's line of motion) enters torque and angular momentum.</p>
+              <p><strong>Assumptions:</strong> planar motion; forces applied at marked points; rigid body for the parallel-axis form.</p>
+              <p><strong>When to use:</strong> judging torque and angular momentum from geometry alone, without solving the motion.</p>
+            </div>
           </div>
           <div class="callout assumption">
             <div class="co-title">Model assumptions</div>

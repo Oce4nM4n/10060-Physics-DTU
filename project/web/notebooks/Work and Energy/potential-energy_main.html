@@ -7842,49 +7842,49 @@ drag) do not; their work has to be carried explicitly in the budget.</li>
 </thead>
 <tbody>
 <tr>
-<td><code>W = ∫ F·dr</code></td>
+<td>$W = \int \vec F\cdot d\vec r$</td>
 <td>work of a force</td>
-<td>any force field</td>
+<td>any force field <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
-<td><code>ΔK = W_tot</code></td>
+<td>$\Delta K = W_{\rm tot}$</td>
 <td>work–kinetic-energy theorem</td>
-<td>always (Newtonian mechanics)</td>
+<td>always (Newtonian mechanics) <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
-<td><code>W_closed = 0</code></td>
+<td>$W_{\rm closed} = 0$</td>
 <td>definition of a conservative force</td>
-<td>tested in a given region</td>
+<td>tested in a given region <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
-<td><code>U(r) = −∫_{r0}^{r} F·dr'</code></td>
+<td>$U(r) = -\displaystyle\int_{\vec r_0}^{\vec r} \vec F\cdot d\vec r'$</td>
 <td>definition of potential energy</td>
-<td><code>F</code> conservative on the region</td>
+<td>$\vec F$ conservative on the region <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
-<td><code>U_g = m g y</code></td>
+<td>$U_g = mgy$</td>
 <td>gravitational potential</td>
-<td>uniform <code>g</code> (|Δy| ≪ R_Earth)</td>
+<td>uniform $g$ ($|\Delta y| \ll R_{\rm Earth}$) <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
-<td><code>U_s = ½ k x²</code></td>
+<td>$U_s = \tfrac12 kx^2$</td>
 <td>spring potential</td>
-<td>Hooke law, reversible, massless spring</td>
+<td>Hooke's law, reversible, massless spring <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
-<td><code>F = −dU/dx</code> (1-D), <code>F = −∇U</code> (2-D/3-D)</td>
+<td>$F = -\dfrac{dU}{dx}$ (1-D), $\vec F = -\vec\nabla U$ (2-D/3-D)</td>
 <td>force from the potential</td>
-<td><code>U</code> differentiable</td>
+<td>$U$ differentiable <strong>[DEFINITION]</strong></td>
 </tr>
 <tr>
-<td><code>K + U = const</code></td>
+<td>$K + U = \text{const}$</td>
 <td>mechanical-energy conservation</td>
-<td>conservative forces only</td>
+<td>conservative forces only <strong>[FUNDAMENTAL LAW]</strong></td>
 </tr>
 <tr>
-<td><code>K₁ + U₁ + W_other = K₂ + U₂</code></td>
+<td>$K_1 + U_1 + W_{\rm other} = K_2 + U_2$</td>
 <td>general energy budget</td>
-<td>always (<code>W_other</code> = work of non-conservative forces)</td>
+<td>always ($W_{\rm other}$ = work of non-conservative forces) <strong>[FUNDAMENTAL LAW]</strong></td>
 </tr>
 </tbody>
 </table>
@@ -7899,6 +7899,50 @@ symbolic/numerical idioms used here: <code>sympy.Matrix</code>, <code>np.vectori
 </ul>
 <p><em>All numbers used below are computed in the notebook; the official course answers are quoted for
 comparison and marked as such.</em></p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=explainer-potential-energy-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Concept-explainer-potential-energy">Concept explainer — potential energy and conservative forces</h2>
+<h3 id="explainer-potential-energy-what">What this concept is</h3>
+<p>Potential energy is stored energy associated with a body's position or configuration in a conservative force field. Gravitational potential energy near Earth's surface is $U=mgh$ (height $h$ above a chosen zero); generally it is $U=-GMm/r$ with zero at infinity. For an ideal spring, $U=\tfrac12kx^2$ where $x$ is the stretch or compression. The force is the negative gradient of potential energy, $F=-dU/dx$ — the force pushes the body toward lower potential energy. Equilibrium occurs where $dU/dx=0$; it is stable at a minimum of $U$ (small push brings it back) and unstable at a maximum.</p>
+<h3 id="explainer-potential-energy-why">Why it matters</h3>
+<p>Potential energy is the "stored" side of energy bookkeeping: water behind a dam, a compressed spring, a raised wrecking ball, a chemical bond, a satellite in orbit. Because only differences $\Delta U$ matter, you can pick any zero point; the physics (forces, speeds, turning points) is unchanged. Conservative forces let you recover stored energy as motion, unlike friction which dissipates it.</p>
+<h3 id="explainer-potential-energy-basics">Basics — a worked numeric example</h3>
+<p>A 1.5 kg book is lifted from the floor to a shelf 3.0 m above. Find the change in its gravitational potential energy.</p>
+<p>$\Delta U=mg\Delta h=(1.5)(9.8)(3.0)=44.1$ J.</p>
+<p>The book gains 44.1 J of potential energy, exactly equal to the work done against gravity. If released, it converts that 44.1 J into kinetic energy just before hitting the floor ($\tfrac12mv^2=44.1$, giving $v=\sqrt{2\times44.1/1.5}=7.67$ m/s).</p>
+<p>For comparison, a spring with $k=200$ N/m compressed by $x=0.10$ m stores $U=\tfrac12kx^2=\tfrac12(200)(0.10^2)=1.0$ J.</p>
+<h3 id="explainer-potential-energy-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
+<ul>
+<li><strong>Zero point is arbitrary.</strong> Only $\Delta U$ matters; choosing the floor, the shelf or infinity as $U=0$ shifts every value but not any prediction.</li>
+<li><strong>$U=mgh$ is local.</strong> It assumes $g$ is constant, valid only for heights small compared with Earth's radius. Use $U=-GMm/r$ for planetary/orbital scales.</li>
+<li><strong>Conservative forces only.</strong> Potential energy is defined for conservative forces (gravity, ideal springs). Friction and air resistance are non-conservative and have no potential energy.</li>
+<li><strong>Stable vs unstable equilibrium.</strong> At a minimum of $U$, a small displacement creates a restoring force (stable); at a maximum, it creates a force away (unstable).</li>
+<li><strong>Force from slope.</strong> $F=-dU/dx$ means force points downhill in $U$; a flat region ($dU/dx=0$) means zero force.</li>
+</ul>
+<h3 id="explainer-potential-energy-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
+<table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$U=mgh$</td><td>Gravitational potential energy near Earth's surface</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$U=-GMm/r$</td><td>Gravitational potential energy, zero at infinity</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$U=\tfrac12kx^2$</td><td>Elastic potential energy of an ideal spring</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr><td>$F=-dU/dx$</td><td>Force as negative gradient of potential energy</td><td>newton (N)</td><td>M L T⁻²</td></tr>
+<tr><td>$k$</td><td>Spring constant (stiffness)</td><td>N/m</td><td>M T⁻²</td></tr>
+<tr><td>$G$</td><td>Newton's gravitational constant</td><td>N·m²/kg²</td><td>M⁻¹ L³ T⁻²</td></tr>
+<tr><td>$M,m$</td><td>Masses (source and test body)</td><td>kilogram (kg)</td><td>M</td></tr>
+</tbody>
+</table>
+<h3 id="explainer-potential-energy-recap">Quick recap</h3>
+<p>Potential energy is stored energy from position in a conservative field: $U=mgh$ near Earth, $U=-GMm/r$ generally, $U=\tfrac12kx^2$ for a spring. The force is $F=-dU/dx$ — toward lower $U$ — and equilibrium is stable at a minimum of $U$. Only potential-energy differences matter, so the zero point is arbitrary. Potential energy exists only for conservative forces; friction dissipates energy instead. Lifting stores energy that can later be recovered as motion.</p>
+</div>
 </div>
 </div>
 </div>
