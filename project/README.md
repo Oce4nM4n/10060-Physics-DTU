@@ -1,5 +1,7 @@
 # DTU 10060 Physics (PG) — Learning & Computational Study Ecosystem
 
+Credit to https://github.com/SFSteffensen/DTU-10060-Physics-Tools for some of the physics tools under tools/ 
+
 A self-contained, offline study environment for the DTU course **10060 Physics (PG)**
 (= 10018 Physics 1, Polytechnical Foundation). It covers both semesters of the course:
 the spring **mechanics** half and the autumn **thermal physics + electromagnetism** half.
