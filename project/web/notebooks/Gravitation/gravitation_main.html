@@ -7946,33 +7946,33 @@ product of the masses and inversely proportional to the square of the separation
 <p>$$F = G\frac{m_1 m_2}{r^2}$$</p>
 <p><em>Validity:</em> point masses. For extended bodies the shell theorem guarantees the same
 form <strong>outside</strong> a spherically symmetric body, with $r$ measured <strong>from the centre</strong>,
-and the source must not be perturbed by the test mass ($m \ll M$).</p>
+and the source must not be perturbed by the test mass ($m \ll M$). <strong>[FUNDAMENTAL LAW]</strong></p>
 <h3 id="2.-The-gravitational-field">2. The gravitational field<a class="anchor-link" href="#2.-The-gravitational-field">¶</a></h3><p>$$g(r) = \frac{GM}{r^2}, \qquad g_0 = \frac{GM_\oplus}{R_\oplus^2} = 9.81\ \mathrm{m/s^2}$$</p>
 <p><em>Validity:</em> $r \ge R$. The field falls as $1/r^2$, so at the ISS altitude (400 km) it is
 still about 89 % of the surface value — the astronaut is weightless because she is in
-free fall, not because gravity is weak.</p>
+free fall, not because gravity is weak. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="3.-Gravitational-potential-energy">3. Gravitational potential energy<a class="anchor-link" href="#3.-Gravitational-potential-energy">¶</a></h3><p>$$U(r) = -\frac{GMm}{r}, \qquad U(\infty)=0, \qquad W_{\rm grav} = -\Delta U$$</p>
 <p><em>Validity:</em> conservative field of a spherical source. The zero of potential is a
 convention; only differences are physical. Near the surface $\Delta U \approx m g_0 h$
-is accurate only for $h \ll R$.</p>
+is accurate only for $h \ll R$. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="4.-Energy,-escape-velocity,-bound-and-unbound-orbits">4. Energy, escape velocity, bound and unbound orbits<a class="anchor-link" href="#4.-Energy,-escape-velocity,-bound-and-unbound-orbits">¶</a></h3><p>$$E = K + U = \tfrac12 m v^2 - \frac{GMm}{r}$$</p>
 <p><em>Sign stories.</em> (i) $U&lt;0$ always, because the zero was placed at infinity — this is
 what "attractive" means. (ii) $E&lt;0$ is the real bound/unbound test: $E=0$ is the
 parabolic marginal case and $E&gt;0$ is unbound. It is the sign of the <strong>total</strong> energy,
 not of $U$ alone, that decides whether the body returns. (iii) $g$ decreases with
 altitude, so a higher circular orbit is slower yet <strong>more expensive</strong> in energy,
-because $|U|$ grows faster than $K$ falls.</p>
+because $|U|$ grows faster than $K$ falls. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="5.-Circular-orbits-and-Kepler's-laws">5. Circular orbits and Kepler's laws<a class="anchor-link" href="#5.-Circular-orbits-and-Kepler's-laws">¶</a></h3><p>$$v = \sqrt{\frac{GM}{r}}, \qquad T = 2\pi\sqrt{\frac{r^3}{GM}}$$</p>
 <p><em>Validity:</em> circular orbit, $m \ll M$, no other bodies. For an ellipse,
 $T^2 = 4\pi^2 a^3/(GM)$ with $a$ the semi-major axis, and the vis-viva relation
-$v^2 = GM\,(2/r - 1/a)$ holds at every point of the orbit.</p>
+$v^2 = GM\,(2/r - 1/a)$ holds at every point of the orbit. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="6.-Numerical-method-used-in-this-notebook">6. Numerical method used in this notebook<a class="anchor-link" href="#6.-Numerical-method-used-in-this-notebook">¶</a></h3><p>The planar two-body (test-mass) equation of motion is</p>
-<p>$$\ddot{\vec r} = -\frac{GM}{r^3}\,\vec r$$</p>
+<p>$$\ddot{\vec r} = -\frac{GM}{r^3}\,\vec r$$ <strong>[FUNDAMENTAL LAW]</strong></p>
 <p>which is integrated with <code>scipy.integrate.solve_ivp</code> (DOP853, <code>rtol=1e-12</code>). Because
 the gravitational force is conservative, the <strong>specific</strong> mechanical energy
 $\varepsilon = v^2/2 - GM/r$ must be constant along the trajectory — that is the
 numerical check performed at the end of the notebook.</p>
-<h3 id="7.-Tides-and-the-limits-of-the-Newtonian-picture">7. Tides and the limits of the Newtonian picture<a class="anchor-link" href="#7.-Tides-and-the-limits-of-the-Newtonian-picture">¶</a></h3><p>$$\Delta g \approx \frac{2GM\ell}{r^3}\qquad (\ell \ll r)$$</p>
+<h3 id="7.-Tides-and-the-limits-of-the-Newtonian-picture">7. Tides and the limits of the Newtonian picture<a class="anchor-link" href="#7.-Tides-and-the-limits-of-the-Newtonian-picture">¶</a></h3><p>$$\Delta g \approx \frac{2GM\ell}{r^3}\qquad (\ell \ll r)$$ <strong>[APPROXIMATION]</strong></p>
 <p>The gradient — not the field itself — is what raises a tide, and it falls as $1/r^3$.
 That is why the Moon raises a stronger tide than the Sun despite being 27 million times
 less massive. Newtonian gravity is the weak-field, low-speed limit ($v \ll c$ and

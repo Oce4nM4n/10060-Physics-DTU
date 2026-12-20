@@ -7960,7 +7960,9 @@ quantities differ between points, and they differ through the radius:</p>
 length = angle x radius) is only true with the angle in <strong>radians</strong>; degrees break it by a factor
 <code>pi/180</code>. The radial acceleration <code>omega^2 r</code> is the <em>radial part</em> of the acceleration only -- for a
 body whose <code>omega</code> changes, the total acceleration is the vector sum <code>sqrt(a_t^2 + a_rad^2)</code>.</p>
+<p><strong>Validity label:</strong> $v_t=r\omega$, $a_t=r\alpha$ and $a_{rad}=\omega^2r$ are [DEFINITIONS] of the kinematic quantities of a point on a rigid body rotating about a fixed axis; valid when the angle is measured in radians and $r$ is the perpendicular distance to the axis. The arc-length identity $s=r\theta$ is a [MATHEMATICAL IDENTITY] that holds only when $\theta$ is in radians.</p>
 <h3 id="Moment-of-inertia----the-mass-distribution-scalar">Moment of inertia -- the mass-distribution scalar<a class="anchor-link" href="#Moment-of-inertia----the-mass-distribution-scalar">¶</a></h3><p>$$I = \sum_i m_i r_i^2 \quad\text{(discrete)},\qquad I = \int r_\perp^2\,\rho\,dV \quad\text{(continuous)}.$$</p>
+<p><strong>Validity label:</strong> $I=\sum_i m_ir_i^2$ and $I=\int r_\perp^2\rho\,dV$ are [DEFINITIONS] of the moment of inertia about a chosen axis; valid for a rigid body (fixed mass distribution) rotating about that axis, with $r_\perp$ the perpendicular distance to the axis.</p>
 <p><code>I</code> measures how far the mass sits <em>from the axis</em>, not how much of it there is. A body of mass <code>M</code>
 is dynamically equivalent, for rotation about that axis, to a point mass <code>I</code> sitting at a distance
 <code>sqrt(I/M)</code>.</p>
@@ -8026,11 +8028,14 @@ mass can only make the body harder to spin up. The theorem does <strong>not</str
 and does not apply to a deformable body. A body with a hole is handled by computing the complete
 body, computing the missing piece, and <strong>subtracting</strong> -- the route used by the official Chapter 10
 Problem 2 solution.</p>
+<p><strong>Validity label:</strong> $I_P=I_{cm}+Md^2$ (parallel-axis/Steiner theorem) is a [DERIVED FORMULA UNDER ASSUMPTIONS]; valid for two <strong>parallel</strong> axes of a rigid body, where $d$ is their separation and $I_{cm}$ is about the centre-of-mass axis. It does not apply to perpendicular axes or to a deformable body.</p>
 <h3 id="Torque-and-the-rotational-Newton's-second-law">Torque and the rotational Newton's second law<a class="anchor-link" href="#Torque-and-the-rotational-Newton's-second-law">¶</a></h3><p>$$\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F},\qquad \tau = r F\sin\varphi = F\,\ell ,$$</p>
+<p><strong>Validity label:</strong> $\boldsymbol{\tau}=\mathbf{r}\times\mathbf{F}$ and $\tau=rF\sin\varphi=F\ell$ are [DEFINITIONS] of torque about a chosen axis/origin; $\varphi$ is the angle between $\mathbf r$ and $\mathbf F$, and $\ell=r\sin\varphi$ is the lever arm (perpendicular distance from the axis to the line of action of $F$).</p>
 <p>where <code>l = r sin(varphi)</code> is the <strong>lever arm</strong>: the perpendicular distance from the axis to the line of
 action of <code>F</code>. A force whose line of action passes through the axis has <code>l = 0</code> and produces no
 torque, however large it is.</p>
 <p>$$\sum\tau = I\alpha\qquad\text{(fixed axis, constant }I).$$</p>
+<p><strong>Validity label:</strong> $\sum\tau=I\alpha$ is [FUNDAMENTAL LAW] (rotational Newton's second law); valid for a rigid body rotating about a fixed axis with constant moment of inertia $I$, in an inertial frame, with $\tau$ the net external torque about that axis.</p>
 <p><code>tau</code> is the rotational analogue of force and <code>I</code> the rotational analogue of mass: the <em>same</em> <code>I</code>
 that sets the rotational inertia sets how hard it is to spin up.</p>
 </div>
@@ -8045,12 +8050,15 @@ that sets the rotational inertia sets how hard it is to spin up.</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Rotational-kinetic-energy-and-work">Rotational kinetic energy and work<a class="anchor-link" href="#Rotational-kinetic-energy-and-work">¶</a></h3><p>$$K_{rot} = \sum_i \tfrac12 m_i v_i^2 = \tfrac12 I\omega^2,\qquad
 W_{rot} = \int \tau\,d\theta = \tau\,\Delta\theta,\qquad P_{rot} = \tau\omega .$$</p>
+<p><strong>Validity label:</strong> $K_{rot}=\tfrac12 I\omega^2$ is a [DERIVED FORMULA UNDER ASSUMPTIONS] (rigid body, fixed axis, constant $I$); $W_{rot}=\int\tau\,d\theta$ and $P_{rot}=\tau\omega$ are [DEFINITIONS] of rotational work and power, valid for steady rotation about a fixed axis.</p>
 <p>A rolling body has the split kinetic energy</p>
 <p>$$K_{tot} = \tfrac12 M v_{cm}^2 + \tfrac12 I_{cm}\omega^2 .$$</p>
+<p><strong>Validity label:</strong> $K_{tot}=\tfrac12 Mv_{cm}^2+\tfrac12 I_{cm}\omega^2$ is a [DERIVED FORMULA UNDER ASSUMPTIONS]; valid for a rigid body in general plane motion, split into translation of the centre of mass plus rotation about the centre of mass.</p>
 <p>In <strong>pure rolling</strong> the contact point is instantaneously at rest, so the static friction force does
 <strong>zero</strong> work: the energy method is exact, and friction matters only dynamically (it is what
 provides the torque).</p>
 <h3 id="Angular-momentum">Angular momentum<a class="anchor-link" href="#Angular-momentum">¶</a></h3><p>$$\mathbf{L} = \mathbf{r}\times\mathbf{p},\qquad L = I\omega,\qquad \frac{d\mathbf{L}}{dt} = \boldsymbol{\tau}_{ext}.$$</p>
+<p><strong>Validity label:</strong> $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ and $L=I\omega$ are [DEFINITIONS] of angular momentum (about a point / about a fixed axis respectively); $\frac{d\mathbf L}{dt}=\boldsymbol{\tau}_{ext}$ is [FUNDAMENTAL LAW] (angular impulse–momentum), valid about a fixed axis or about the centre of mass in an inertial frame.</p>
 <p>Angular momentum depends on the <strong>line</strong> of motion, not only the speed. Because the net external
 torque is <code>dL/dt</code>, angular momentum about an axis is conserved whenever the net external torque
 about <em>that same axis</em> is zero. This is far weaker than "no external forces": a pivoted rod conserves
@@ -8058,6 +8066,7 @@ about <em>that same axis</em> is zero. This is far weaker than "no external forc
 in such problems, and mechanical energy is <strong>not</strong> conserved in an inelastic impact.</p>
 <h3 id="Rolling-without-slipping">Rolling without slipping<a class="anchor-link" href="#Rolling-without-slipping">¶</a></h3><p>$$v_{cm} = R\omega,\qquad a_{cm} = R\alpha,\qquad
 a_{cm} = \frac{g\sin\theta}{1 + I_{cm}/(M R^2)} .$$</p>
+<p><strong>Validity label:</strong> $v_{cm}=R\omega$ and $a_{cm}=R\alpha$ are [DEFINITIONS] of the pure-rolling (no-slip) constraint, valid only when static friction prevents slipping; the acceleration formula is [DERIVED FORMULA UNDER ASSUMPTIONS] for a rigid body rolling without slipping down a fixed incline of angle $\theta$.</p>
 <p>The rolling constraint is <em>geometric</em>, and it is what makes the two "masses" (<code>M</code> for translation,
 <code>I/R^2</code> for rotation) appear together in the denominator.</p>
 <h3 id="Method-used-in-this-notebook">Method used in this notebook<a class="anchor-link" href="#Method-used-in-this-notebook">¶</a></h3><ul>

@@ -7943,7 +7943,7 @@ net force</strong>, never an extra arrow in the free-body diagram.</li>
 <p>Net force: the only horizontal force is your 20 N push, so $F_{\rm net}=20$ N.</p>
 <p>Newton's second law: $a = F_{\rm net}/m = 20/5 = 4$ m/s², in the direction of the push.</p>
 <p>After 3 s from rest, the block's speed is $v = at = 4\times3 = 12$ m/s and it has travelled $x = \tfrac12 at^2 = \tfrac12(4)(9) = 18$ m.</p>
-<p>Check the vertical direction: gravity pulls down with $mg = 5\times9.8 = 49$ N and the table pushes up with a normal force $N = 49$ N. Net vertical force is zero, so no vertical acceleration — the block stays on the surface.</p>
+<p>Check the vertical direction: gravity pulls down with $mg = 5\times9.81 \approx 49$ N and the table pushes up with a normal force $N \approx 49$ N. Net vertical force is zero, so no vertical acceleration — the block stays on the surface.</p>
 <h3 id="explainer-forces-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
 <ul>
 <li><strong>Normal force is not always $mg$.</strong> On an incline of angle $\theta$, $N = mg\cos\theta$; in a lift accelerating upward at $a$, $N = m(g+a)$. Treat $N=mg$ only for a stationary or constant-velocity horizontal surface.</li>
@@ -8006,19 +8006,23 @@ but they do cancel when both bodies are inside the chosen system.</p>
 Newton's second law in that direction <em>determines</em> the normal force. On a horizontal floor pulled at
 an angle $\theta$ above the horizontal:</p>
 <p>$$0 = F\sin\theta + n - mg \quad\Longrightarrow\quad n = mg - F\sin\theta .$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the normal force on a horizontal surface with an angled pull, valid while contact is maintained ($n \ge 0$); if $F\sin\theta > mg$ the body lifts off and the formula no longer applies.</p>
 <p>The upward part of the pull <em>reduces</em> the normal force, and therefore reduces the friction.
 The contact is only valid while $n \ge 0$; if $F\sin\theta &gt; mg$ the body lifts off.</p>
 <h3 id="Friction">Friction<a class="anchor-link" href="#Friction">¶</a></h3><p>Static friction is an <strong>inequality</strong>: the force is whatever is needed to prevent sliding, up to the
 limit $f_{s,\max} = \mu_s n$. Kinetic friction is an equality $f_k = \mu_k n$ with $\mu_k &lt; \mu_s$.
 The two laws are different in kind, and exam questions exploit exactly that difference.</p>
+<p><strong>Validity label:</strong> [APPROXIMATION] — Coulomb friction ($f_s \le \mu_s n$, $f_k = \mu_k n$) is an empirical model; it assumes dry contact, constant coefficients independent of speed and contact area, and the normal force unchanged by the friction itself.</p>
 <h3 id="Circular-motion">Circular motion<a class="anchor-link" href="#Circular-motion">¶</a></h3><p>In uniform circular motion the speed is constant but the direction of $\vec v$ changes, so
 $a_c = v^2/R = \omega^2R = 4\pi^2R/T^2$ and the net force must point inwards. Whether the required
 force exists is a question about <em>real</em> forces (tension, the horizontal component of the normal
 force, static friction) -- "centripetal force" is never an additional force.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — centripetal acceleration $a_c=v^2/R=\omega^2R$ requires uniform circular motion (constant speed); for non-uniform circular motion there is also a tangential acceleration $a_t=dv/dt$.</p>
 <h3 id="Drag">Drag<a class="anchor-link" href="#Drag">¶</a></h3><p>At large Reynolds number the drag on a body moving through a fluid is quadratic:
 $\vec F_D = -\tfrac12 C\rho A\, v\,\vec v$. At terminal speed the weight is exactly balanced by the
 drag, $mg = \tfrac12 C\rho A v_T^2$, so $v_T = \sqrt{2mg/(C\rho A)}$ and, for a shared parachute,
 $v_T \propto \sqrt m$.</p>
+<p><strong>Validity label:</strong> [APPROXIMATION] — quadratic drag $\vec F_D=-\tfrac12 C\rho A v\vec v$ holds at large Reynolds number; at low Reynolds number (tiny/slow objects) Stokes' law $F_D=6\pi\eta r v$ applies instead, giving terminal speed $v_T=mg/(6\pi\eta r)$.</p>
 <h3 id="Numerical-method-used-here">Numerical method used here<a class="anchor-link" href="#Numerical-method-used-here">¶</a></h3><ul>
 <li>Closed-form algebra with <strong>sympy</strong> (<code>solve</code>, <code>dict=True</code>, <code>set=True</code>) for the textbook systems.</li>
 <li><strong>numpy</strong> for vector algebra and for building the plotted curves.</li>

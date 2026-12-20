@@ -7988,6 +7988,7 @@ forces <strong>do</strong> act; they are internal and cancel in the sum over the
 <h3 id="3.-Centre-of-mass-%E2%80%94-the-bridge">3. Centre of mass — the bridge<a class="anchor-link" href="#3.-Centre-of-mass-%E2%80%94-the-bridge">¶</a></h3><p>$$\vec r_{\mathrm{CM}}=\frac{\sum_i m_i\vec r_i}{\sum_i m_i},\qquad
 \vec v_{\mathrm{CM}}=\frac{\sum_i m_i\vec v_i}{M}=\frac{\vec P}{M},\qquad
 M\vec a_{\mathrm{CM}}=\sum_i\vec F_i=\sum\vec F_{\mathrm{ext}}$$</p>
+<p><strong>Validity label:</strong> $\vec r_{\mathrm{CM}}$ and $\vec v_{\mathrm{CM}}$ are [DEFINITIONS] of the centre-of-mass position and velocity; $M\vec a_{\mathrm{CM}}=\sum\vec F_{\mathrm{ext}}$ is [FUNDAMENTAL LAW] (Newton's second law for a system), valid for any system of particles in an inertial frame, internal forces cancelling pairwise.</p>
 <p>The centre of mass is the <strong>mass-weighted</strong> average position (not the geometric centre unless
 the mass is uniformly distributed). It moves as a free particle only when the net external
 force vanishes.</p>
@@ -8027,6 +8028,7 @@ gives the <strong>relative-velocity reversal</strong> (the course's "smart trick
 <p>whose closed-form solution is</p>
 <p>$$v_{A2}=\frac{(m_A-m_B)v_{A1}+2m_Bv_{B1}}{m_A+m_B},\qquad
 v_{B2}=\frac{2m_Av_{A1}+(m_B-m_A)v_{B1}}{m_A+m_B}.$$</p>
+<p><strong>Validity label:</strong> $v_{A1}-v_{B1}=-(v_{A2}-v_{B2})$ (relative-velocity reversal) is a [DERIVED FORMULA UNDER ASSUMPTIONS] for a 1-D elastic collision of an isolated system; it is false for non-elastic collisions and does not hold component-wise in 2-D. The closed-form velocities above share the same assumptions.</p>
 <p><em>Validity.</em> Head-on (1D, central) impact, isolated system, elastic, no rotation, no losses.
 The relative-velocity identity is <strong>false</strong> for a non-elastic collision (then
 $v_{A2}-v_{B2}=-e\,(v_{A1}-v_{B1})$) and it does <strong>not</strong> hold component-wise in 2D.</p>
@@ -8036,12 +8038,14 @@ ball against a bowling ball) → $v_{B2}\to 2v_{A1}$, $v_{A2}\to -v_{A1}$.</p>
 K_i=\frac12 Mv_{\mathrm{CM}}^2+\frac12\mu v_{\mathrm{rel}}^2,\qquad
 K_f=\frac12 Mv_{\mathrm{CM}}^2,\qquad
 \Delta K=-\frac12\mu(1-e^2)v_{\mathrm{rel}}^2$$</p>
+<p><strong>Validity label:</strong> $v_f=\frac{m_Av_{A1}+m_Bv_{B1}}{m_A+m_B}$ is [DERIVED FORMULA UNDER ASSUMPTIONS] (momentum conservation, perfectly inelastic/sticking); $\Delta K=-\tfrac12\mu(1-e^2)v_{\mathrm{rel}}^2$ is [DERIVED FORMULA UNDER ASSUMPTIONS] for any 1-D collision with coefficient of restitution $e$; $\mu=m_Am_B/(m_A+m_B)$ is the [DEFINITION] of reduced mass.</p>
 <p>with $\mu=m_Am_B/(m_A+m_B)$ the <strong>reduced mass</strong> and $v_{\mathrm{rel}}=v_{A1}-v_{B1}$.
 A sticking collision does not destroy the CM kinetic energy — it destroys the <em>relative</em>
 kinetic energy, which is the energy of the internal relative motion.</p>
 <h3 id="7.-Coefficient-of-restitution-and-the-oblique-(2D)-case">7. Coefficient of restitution and the oblique (2D) case<a class="anchor-link" href="#7.-Coefficient-of-restitution-and-the-oblique-(2D)-case">¶</a></h3><p>$$e=\frac{v_{\mathrm{separation}}}{v_{\mathrm{approach}}}
 =\frac{|v_{A2}-v_{B2}|}{|v_{A1}-v_{B1}|},\qquad
 e=1\ \text{elastic},\quad 0&lt;e&lt;1\ \text{inelastic},\quad e=0\ \text{sticking}$$</p>
+<p><strong>Validity label:</strong> $e=\frac{v_{\mathrm{separation}}}{v_{\mathrm{approach}}}$ is a [DEFINITION] of the coefficient of restitution, defined along the line of impact for a 1-D collision; $e$ is empirical (measured). $e=1$ elastic, $0<e<1$ inelastic, $e=0$ sticking.</p>
 <p>$e$ is <strong>empirical</strong> (measured), defined along the line of impact; for an oblique impact it
 characterises the <strong>normal</strong> component only — the tangential component is untouched because
 the contact force acts along the line of centres.</p>

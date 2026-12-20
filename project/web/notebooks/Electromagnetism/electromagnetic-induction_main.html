@@ -7966,6 +7966,7 @@ full index with official answers is in section 9 of this notebook.</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-Magnetic-flux">2.1 Magnetic flux<a class="anchor-link" href="#2.1-Magnetic-flux">¶</a></h3><p>$$\Phi_m = \int_S \mathbf{B}\cdot\hat{\mathbf n}\,dA$$</p>
+<p><strong>Validity label:</strong> [DEFINITION] — magnetic flux is defined as the surface integral of B dot n; the integral form is fully general, while $\Phi_m=BA\cos\theta$ requires a uniform field over a planar surface.</p>
 <p>For a <strong>uniform</strong> field $\mathbf B$ over a <strong>planar</strong> surface of area $A$ inclined at the
 angle $\theta$ between $\mathbf B$ and the chosen unit normal $\hat{\mathbf n}$:</p>
 <p>$$\Phi_m = BA\cos\theta,\qquad \Phi_m = \pi r^2 B \ \ \text{(circular loop, } \mathbf B \perp \text{ loop)}$$</p>
@@ -7974,6 +7975,7 @@ form is general. <strong>The flux belongs to the surface together with its norma
 $\hat{\mathbf n}$ reverses its sign, and a field parallel to the <em>plane</em> of the loop
 contributes nothing.</p>
 <h3 id="2.2-Faraday's-law-and-Lenz's-law">2.2 Faraday's law and Lenz's law<a class="anchor-link" href="#2.2-Faraday's-law-and-Lenz's-law">¶</a></h3><p>$$\varepsilon = -N\frac{d\Phi_m}{dt},\qquad \oint_C \mathbf E\cdot d\boldsymbol\ell = \varepsilon$$</p>
+<p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Faraday's law of induction is a fundamental law of electromagnetism; valid for any closed loop with well-defined geometry, with Lenz's minus sign giving the direction of the induced emf.</p>
 <p>The emf is a voltage difference (work per unit charge), <strong>not</strong> a force. The minus sign
 is Lenz's law in algebraic form: the induced current opposes the <em>change</em> of flux
 (never the field itself — a decaying field is <em>supported</em>, not opposed, by the induced
@@ -7988,6 +7990,7 @@ rule.</p>
 <h3 id="2.3-Motional-emf">2.3 Motional emf<a class="anchor-link" href="#2.3-Motional-emf">¶</a></h3><p>A rod of length $\ell$ moving with $\mathbf v$ through a static $\mathbf B$ separates its
 charges until $qE = qvB$, i.e. $E = vB$, giving</p>
 <p>$$\varepsilon = B\ell v,\qquad I = \frac{B\ell v}{R},\qquad F_{\rm mag} = I\ell B = \frac{B^2\ell^2 v}{R}$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — motional emf $\varepsilon=B\ell v$ requires $\mathbf v$, $\mathbf B$ and $\boldsymbol\ell$ mutually perpendicular (in general $\varepsilon=(\mathbf v\times\mathbf B)\cdot\boldsymbol\ell$), a static field, and an ohmic conductor; self-inductance is neglected.</p>
 <p>The same result follows from Faraday's law applied to the loop whose area grows at rate
 $\ell v$. The mechanical power removed from the body equals the electrical power
 delivered: $Fv = I\varepsilon = I^2R$. <em>Assumption:</em> $\mathbf v$, $\mathbf B$ and
@@ -7995,6 +7998,7 @@ $\boldsymbol\ell$ mutually perpendicular (in general
 $\varepsilon = (\mathbf v\times\mathbf B)\cdot\boldsymbol\ell$).</p>
 <h3 id="2.4-Induced-(non-conservative)-electric-field">2.4 Induced (non-conservative) electric field<a class="anchor-link" href="#2.4-Induced-(non-conservative)-electric-field">¶</a></h3><p>$$\oint_C \mathbf E\cdot d\boldsymbol\ell = -\frac{d\Phi_m}{dt}\ \Longrightarrow\
 E(r) = \begin{cases}\tfrac r2\lvert dB/dt\rvert, &amp; r\le a\\[2pt] \tfrac{a^2}{2r}\lvert dB/dt\rvert, &amp; r&gt;a\end{cases}$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the induced electric field from a changing magnetic flux follows from Faraday's law; requires axial symmetry, a long solenoid (field confined to radius $a$), and quasi-static fields.</p>
 <p>for a circular region of radius $a$ in which a uniform field changes and which is zero
 outside. For a long solenoid of radius $R$ with $n$ turns per metre and
 $I(t)=I_0 e^{-\alpha t}$:</p>
@@ -8004,9 +8008,11 @@ E_{\rm out} = \frac{\alpha\mu_0 n I_0 R^2}{2r}e^{-\alpha t}$$</p>
 quasi-static fields. The factor $\tfrac12$ is required by Faraday's law — the official
 answer of the 26 November 2026 sheet (opg. 29.36) reproduces only with it.</p>
 <h3 id="2.5-Eddy-currents,-braking-and-the-energy-balance">2.5 Eddy currents, braking and the energy balance<a class="anchor-link" href="#2.5-Eddy-currents,-braking-and-the-energy-balance">¶</a></h3><p>$$P_{\rm heat} = I^2R = I\varepsilon,\qquad P_{\rm mech} = F_{\rm mag}v = \frac{B^2\ell^2v^2}{R}$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the braking power balance $P_{\rm heat}=P_{\rm mech}=B^2\ell^2v^2/R$ assumes mutual perpendicularity of $\mathbf v$, $\mathbf B$, $\boldsymbol\ell$ and an ohmic rod on rails; $v_{\rm term}=mgR/(B^2\ell^2)$ is the terminal speed where braking force equals weight.</p>
 <p>The braking force is finite and <em>velocity dependent</em> ($F\propto v$), so a falling magnet
 approaches a terminal speed $v_{\rm term} = mgR/(B^2\ell^2)$ instead of stopping dead.</p>
 <h3 id="2.6-Rotating-coil-generator">2.6 Rotating-coil generator<a class="anchor-link" href="#2.6-Rotating-coil-generator">¶</a></h3><p>$$\Phi_m(t) = BA\cos\omega t,\qquad \varepsilon(t) = NBA\omega\sin\omega t = \varepsilon_0\sin\omega t$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the rotating-coil flux $\Phi_m=BA\cos\omega t$ and emf $\varepsilon=NBA\omega\sin\omega t$ require a rigid coil of $N$ turns and area $A$ rotating at constant $\omega$ in a uniform field; the torque $\tau_z=NIAB\sin\theta$ assumes the field is uniform over the coil area.</p>
 <p>$$\tau_z(t) = N I A B\sin\theta = \frac{N^2\pi r^2 B^2\omega}{R_0}\sin^2\omega t$$</p>
 <p>For a single-turn coil this is the official week-6 result
 $\tau_z = \pi^2r^4B^2\omega\sin^2(\omega t)/R_0$; the mean torque is half the peak

@@ -7948,12 +7948,14 @@ competition <em>Turneringen: Elektrisk minigolf</em>.</p>
 <h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-Magnetic-flux-(bridge-concept)">2.1 Magnetic flux (bridge concept)<a class="anchor-link" href="#2.1-Magnetic-flux-(bridge-concept)">¶</a></h3><p><code>Phi = B A cos(theta)</code>, where <code>theta</code> is the angle between the field and the <strong>normal</strong> of
 the loop (not the plane of the loop). <code>theta = 0</code> means maximum flux. The unit is the
 weber, <code>1 Wb = 1 T m^2 = 1 V s</code>.</p>
+<p><strong>Validity label:</strong> [DEFINITION] — magnetic flux is defined as the surface integral of B dot n; <code>Phi = B A cos(theta)</code> requires a uniform field over a flat loop.</p>
 <p><em>Validity:</em> <code>B</code> uniform over the whole area <code>A</code>; the loop is flat; <code>A</code> is the area <strong>per
 turn</strong>; the sign of <code>Phi</code> depends on the choice of normal, the physical content is
 <code>|Phi|</code> and <code>|dPhi/dt|</code>.</p>
 <h3 id="2.2-Faraday's-law-and-Lenz's-law-(bridge-concept)">2.2 Faraday's law and Lenz's law (bridge concept)<a class="anchor-link" href="#2.2-Faraday's-law-and-Lenz's-law-(bridge-concept)">¶</a></h3><p><code>eps = -N dPhi/dt</code>. The minus sign <em>is</em> Lenz's law: the induced current opposes the
 <strong>change</strong> of the flux, not the field itself. For a flux that changes linearly in time,
 <code>|eps_avg| = N |Delta Phi| / Delta t</code>.</p>
+<p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Faraday's law of induction is a fundamental law of electromagnetism; valid for any closed loop with well-defined geometry.</p>
 <p><em>Validity:</em> quasi-static fields, a well-defined closed path, the flux of the <strong>external</strong>
 field through the path, self-inductance and winding resistance neglected.</p>
 <h3 id="2.3-From-Faraday's-law-to-eps-=-B-l-v">2.3 From Faraday's law to <code>eps = B l v</code><a class="anchor-link" href="#2.3-From-Faraday's-law-to-eps-=-B-l-v">¶</a></h3><p>The loop formed by a bar, two rails and a resistor encloses an area <code>A(t) = l x(t)</code> with
@@ -7961,6 +7963,7 @@ field through the path, self-inductance and winding resistance neglected.</p>
 <p>The same result follows from the charge balance: the magnetic force <code>q v x B</code> pushes the
 free charges to the ends of the bar until the electric force <code>q E</code> balances it, so
 <code>E = v B</code> and the terminal voltage is <code>eps = E l = B l v</code>.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — motional emf <code>eps = B l v</code> requires <code>l</code>, <code>v</code> and <code>B</code> pairwise perpendicular, a uniform field, and an ohmic conductor; self-inductance neglected.</p>
 <p><em>Validity:</em> <code>l</code>, <code>v</code> and <code>B</code> pairwise perpendicular; <code>B</code> uniform over the bar; the bar is a
 good conductor; non-relativistic speeds. A bar pulled <em>along its own length</em> sweeps up no
 new area and induces nothing.</p>
@@ -7968,6 +7971,7 @@ new area and induces nothing.</p>
 motion. At constant speed the driver supplies <code>P_hand = F v = B^2 l^2 v^2 / R</code> and the
 resistor dissipates <code>P_heat = I^2 R = B^2 l^2 v^2 / R</code>. The two are identical: the field
 does no work, so the energy that appears as heat comes from whoever moves the conductor.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — braking force <code>F = B^2 l^2 v / R</code> and power balance require steady speed, closed circuit, ohmic resistance as the only loss, friction neglected.</p>
 <p><em>Validity:</em> steady speed, closed circuit, the only loss is the ohmic loss, friction
 neglected. With an acceleration the two powers differ by the rate of change of kinetic
 energy.</p>
@@ -7991,6 +7995,7 @@ a quarter turn later, where the flux crosses zero.</p>
 <p>The torque is always braking and always at <strong>double</strong> the rotation frequency. The energy
 balance <code>tau_z omega = eps I</code> closes exactly, which is what fixes the second factor <code>B</code>
 (the printed official solution omits it, see the note in section 9).</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — rotating-coil emf <code>eps0 = N B A omega</code> requires a rigid coil of N turns and area A rotating at constant angular speed omega in a uniform field; torque <code>tau = N I A B sin(theta)</code> assumes uniform field over the coil.</p>
 <p><em>Validity:</em> rigid coil, uniform field, resistive load, no self-inductance, one pole pair
 (with <code>p</code> pole pairs the electrical frequency is <code>p f</code>).</p>
 <h3 id="2.7-The-DC-motor">2.7 The DC motor<a class="anchor-link" href="#2.7-The-DC-motor">¶</a></h3><p><code>V = eps_mod + I R</code> with the back emf <code>eps_mod = N B A omega</code>, so

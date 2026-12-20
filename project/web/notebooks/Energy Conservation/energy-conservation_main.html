@@ -7969,10 +7969,10 @@ second (s), radian (rad) unless a cell prints degrees.</p>
 <p>Conservation of energy lets you predict motion without ever calculating forces or accelerations — a roller-coaster's speed at the bottom of a hill, a pendulum's height on the far side, or a satellite's orbit all follow from energy bookkeeping. It underlies engines, batteries, food metabolism and climate models: every process is an energy transformation with a fixed total budget.</p>
 <h3 id="explainer-energy-conservation-basics">Basics — a worked numeric example</h3>
 <p>A 2 kg mass is released from rest at a height $h=5.0$ m above the ground. Find its speed just before impact, ignoring air resistance.</p>
-<p>Initial state: $K_i=0$ (released from rest), $U_i=mgh=(2)(9.8)(5.0)=98$ J. Total $E_i=98$ J.</p>
-<p>Just before impact: $U_f=0$ (taking ground as $h=0$), so by conservation $K_f=E_i=98$ J.</p>
-<p>Solve $\tfrac12mv^2=98$ J: $v=\sqrt{2\times98/2}=\sqrt{98}=9.9$ m/s downward.</p>
-<p>Check at an intermediate height $h=2.5$ m: $U=(2)(9.8)(2.5)=49$ J, so $K=98-49=49$ J and $v=\sqrt{2\times49/2}=7.0$ m/s — consistent with energy split evenly between potential and kinetic at the halfway point.</p>
+<p>Initial state: $K_i=0$ (released from rest), $U_i=mgh=(2)(9.81)(5.0)=98.1$ J. Total $E_i\approx98$ J.</p>
+<p>Just before impact: $U_f=0$ (taking ground as $h=0$), so by conservation $K_f=E_i\approx98$ J.</p>
+<p>Solve $\tfrac12mv^2=98.1$ J: $v=\sqrt{2\times98.1/2}=\sqrt{98.1}\approx9.9$ m/s downward.</p>
+<p>Check at an intermediate height $h=2.5$ m: $U=(2)(9.81)(2.5)=49.05$ J, so $K=98.1-49.05=49.05\approx49$ J and $v=\sqrt{2\times49.05/2}=\sqrt{49.05}\approx7.0$ m/s — consistent with energy split evenly between potential and kinetic at the halfway point.</p>
 <h3 id="explainer-energy-conservation-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
 <ul>
 <li><strong>Conservative forces only.</strong> $E=K+U$ is constant only when non-conservative forces (friction, air resistance, applied pushes) do no work. Friction turns mechanical energy into thermal energy, which is not recoverable as bulk motion.</li>
@@ -8011,6 +8011,7 @@ second (s), radian (rad) unless a cell prints degrees.</p>
 energy") of the course formula booklet; the notation follows Lecture 9.</p>
 <h3 id="2.1-Conservative-and-non-conservative-forces">2.1 Conservative and non-conservative forces<a class="anchor-link" href="#2.1-Conservative-and-non-conservative-forces">¶</a></h3><p>A force is <strong>conservative</strong> if the work it does around <em>any closed path</em> is zero,</p>
 <p>$$\oint_C \vec F\cdot d\vec r = 0 .$$</p>
+<p><strong>Validity label:</strong> [DEFINITION] — a conservative force is defined by zero closed-path work; this is the defining property, not an assumption-dependent formula.</p>
 <p>Two consequences are used all the time in this topic:</p>
 <ul>
 <li><strong>Path independence</strong> — the work of a conservative force between two points <code>A</code> and <code>B</code> is the same
@@ -8024,12 +8025,14 @@ mechanical energy into internal energy, which does not flow back.</li>
 <h3 id="2.2-The-two-statements-the-exam-asks-for">2.2 The two statements the exam asks for<a class="anchor-link" href="#2.2-The-two-statements-the-exam-asks-for">¶</a></h3><p><strong>Statement A — conservation of mechanical energy.</strong> If <em>every</em> force acting on the body is conservative,
 then</p>
 <p>$$\Delta K + \Delta U = 0 \quad\Longleftrightarrow\quad K_1 + U_1 = K_2 + U_2 .$$</p>
+<p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — conservation of mechanical energy holds when only conservative forces act (no friction, no drag, no applied non-conservative forces); near-Earth constant $g$, Hooke's law valid, point-mass model with no rotation.</p>
 <p><em>Validity conditions:</em> all forces conservative (no friction, no drag); constant <code>g</code> (near Earth's
 surface); Hooke's law valid for the spring; point-mass (particle) model, no rotation; <code>U</code> measured
 relative to a fixed reference level.</p>
 <p><strong>Statement B — the extended energy theorem (energy balance).</strong> For a closed system that includes the
 body <em>and</em> its environment,</p>
 <p>$$\Delta K + \Delta U = E_{\text{int}} = W_{\text{nc}},$$</p>
+<p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — the energy balance (first law of thermodynamics for a closed system) holds universally when the system boundary is drawn to include everything exchanging energy with it.</p>
 <p>where <code>E_int</code> is the internal (thermal) energy generated and <code>W_nc</code> is the work done by <em>all</em>
 non-conservative forces along the chosen path.</p>
 <p><em>Validity conditions:</em> the system must be closed (no energy leaves it); <code>E_int ≥ 0</code> for dissipative

@@ -7981,7 +7981,7 @@ from Newton's second law), <code>harmonic-motion</code> (the motion inside a uni
 <tr><td>$v=v_0+at$</td><td>Velocity after time $t$ at constant $a$</td><td>m/s</td><td>L T⁻¹</td></tr>
 <tr><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>Position after time $t$ at constant $a$</td><td>m</td><td>L</td></tr>
 <tr><td>$v^2=v_0^2+2a\Delta x$</td><td>Velocity-displacement relation at constant $a$</td><td>m²/s²</td><td>L² T⁻²</td></tr>
-<tr><td>$g\approx9.8$ m/s²</td><td>Free-fall acceleration magnitude near Earth</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr><td>$g=9.81$ m/s²</td><td>Free-fall acceleration magnitude near Earth (course default)</td><td>m/s²</td><td>L T⁻²</td></tr>
 </tbody>
 </table>
 <h3 id="explainer-kinematics1d-recap">Quick recap</h3>
@@ -7999,7 +7999,7 @@ from Newton's second law), <code>harmonic-motion</code> (the motion inside a uni
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-Position,-displacement-and-distance">2.1 Position, displacement and distance<a class="anchor-link" href="#2.1-Position,-displacement-and-distance">¶</a></h3><p>A point body moving along a single line is fully described by its position $x(t)$ along that
 line. Over an interval $[t_1,t_2]$ the <strong>displacement</strong> is the <em>signed</em> change of position,</p>
-<p>$$\Delta x = x(t_2) - x(t_1),$$</p>
+<p>$$\Delta x = x(t_2) - x(t_1),$$</p><p><strong>Validity label:</strong> [DEFINITION] — displacement is the signed change of position; holds for any 1-D motion, no assumption on how x(t) varies in time.</p>
 <p>while the <strong>distance</strong> (path length) is $d = |\Delta x|$ for a single straight-line leg and
 $\int |v|\,\mathrm{d}t$ in general. The two differ whenever the body reverses direction:
 the wolf of Chapter-3 Problem 1d returns to its start, so its <em>displacement</em> is zero while its
@@ -8009,7 +8009,7 @@ the time dependence of $x$. It becomes useless for extended bodies or for motion
 one dimension, where position is a vector and displacement is a vector difference.</p>
 <h3 id="2.2-Average-velocity">2.2 Average velocity<a class="anchor-link" href="#2.2-Average-velocity">¶</a></h3><p>$$v_{\text{av}} = \frac{\Delta x}{\Delta t} = \frac{x_2-x_1}{t_2-t_1}$$</p>
 <p>is the slope of the chord of the $x$–$t$ graph between two points. It is a single number that
-characterises a whole interval.</p>
+characterises a whole interval.</p><p><strong>Validity label:</strong> [DEFINITION] — average velocity is displacement over time; valid for any 1-D motion over any interval. Equals average speed only for unidirectional motion.</p>
 <p><strong>Assumptions and validity.</strong> Valid for any 1-D motion over any interval. It equals the
 <em>average speed</em> only for unidirectional motion. The common claim <em>"the average velocity is the
 midpoint of the initial and final velocities"</em> is true <strong>only</strong> for constant acceleration; in
@@ -8017,11 +8017,11 @@ general $v_{\text{av}} = \frac{1}{t_2-t_1}\int_{t_1}^{t_2} v\,\mathrm{d}t$, a <e
 <h3 id="2.3-Instantaneous-velocity">2.3 Instantaneous velocity<a class="anchor-link" href="#2.3-Instantaneous-velocity">¶</a></h3><p>$$v(t) = \lim_{\Delta t\to 0}\frac{x(t+\Delta t)-x(t)}{\Delta t} = \frac{\mathrm{d}x}{\mathrm{d}t}$$</p>
 <p>is the slope of the tangent to the $x$–$t$ graph. Its <strong>sign</strong> is the direction of motion and
 its <strong>magnitude</strong> is the speed — the course asks students to keep these two apart
-("hastighed" vs "fart").</p>
+("hastighed" vs "fart").</p><p><strong>Validity label:</strong> [DEFINITION] — instantaneous velocity is the derivative dx/dt; exists only where x(t) is differentiable (no cusp at impact instants).</p>
 <p><strong>Assumptions and validity.</strong> The derivative exists only where $x(t)$ is differentiable. At the
 cusp of the bouncing ball of Problem 10 there is no well-defined $v$ at the instant of impact.</p>
 <h3 id="2.4-Instantaneous-acceleration">2.4 Instantaneous acceleration<a class="anchor-link" href="#2.4-Instantaneous-acceleration">¶</a></h3><p>$$a(t) = \frac{\mathrm{d}v}{\mathrm{d}t} = \frac{\mathrm{d}^2x}{\mathrm{d}t^2}, \qquad
-a_{\text{av}} = \frac{\Delta v}{\Delta t}.$$</p>
+a_{\text{av}} = \frac{\Delta v}{\Delta t}.$$</p><p><strong>Validity label:</strong> [DEFINITION] — acceleration is the derivative of velocity (second derivative of position); a=0 means constant velocity, not necessarily rest.</p>
 <p>Acceleration is the <strong>slope of the $v$–$t$ graph</strong> and the <strong>curvature of the $x$–$t$ graph</strong>.
 It is signed, so a positive acceleration can correspond to <em>slowing down</em> (when $v&lt;0$). The
 official answer to Chapter-3 Problem 1b is the pair of points where the $v$–$t$ graph has zero
@@ -8048,14 +8048,14 @@ $$\boxed{\Delta x = \tfrac12 (v_0+v)\,t} \tag{E12}$$</p>
 used.</em> E9 uses the velocity at the <strong>start</strong> of the interval and E10 the velocity at the
 <strong>end</strong> — the sign of the $\tfrac12at^2$ term flips between them, and that is the single most
 common student error. E11 contains no $t$ and is the right choice when time is not asked for.
-E12 is only valid for constant $a$. If $a$ varies, none of them hold and one must integrate.</p>
+E12 is only valid for constant $a$. If $a$ varies, none of them hold and one must integrate.</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — all five kinematic equations (E8–E12) require constant acceleration a over the entire interval; none hold if a varies.</p>
 <p><strong>How to choose.</strong> Has time? → E8/E9/E10. Has distance but not time? → E11. Wants the mean of
 two speeds? → E12. Wants $t$ from $x$? → solve E9 as a quadratic and <strong>reject the root that
 lies before release</strong>.</p>
 <h3 id="2.6-Free-fall:-$a-=--g$">2.6 Free fall: $a = -g$<a class="anchor-link" href="#2.6-Free-fall:-$a-=--g$">¶</a></h3><p>With the vertical axis positive <strong>upwards</strong>, free fall has $a = -g$ and</p>
 <p>$$v = v_0 - g t, \qquad y = y_0 + v_0 t - \tfrac12 g t^2, \qquad v^2 = v_0^2 - 2g(y-y_0),$$</p>
 <p>with the special cases $t_{\text{fall}}=\sqrt{2h/g}$ and $v_{\text{hit}}=\sqrt{2gh}$ for a
-body dropped from rest through a height $h$.</p>
+body dropped from rest through a height $h$.</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — free fall with constant g, negligible air resistance, uniform field, point body; g = 9.81 m/s² is the course default near Earth's surface.</p>
 <p><strong>Assumptions and validity.</strong> Requires (i) $g$ constant over the fall — true only for
 $h \ll R_\oplus \approx 6.37\times10^6$ m; (ii) negligible air resistance; (iii) a uniform
 field, no tidal effects; (iv) a point body. The mass-independence of the fall is <em>not</em> a
@@ -8078,7 +8078,7 @@ who mishandle the sign of $v_0$.</p>
 <h3 id="2.7-Relative-motion-in-one-dimension-(bridge)">2.7 Relative motion in one dimension (bridge)<a class="anchor-link" href="#2.7-Relative-motion-in-one-dimension-(bridge)">¶</a></h3><p>$$v_{AB} = v_A - v_B, \qquad a_{AB} = a_A - a_B$$</p>
 <p>In 1-D all velocities are signed scalars on the same axis, so the velocity of one object
 relative to another is an algebraic difference. For a head-on approach the <em>closing rate</em> is
-$v_1+v_2$ in magnitude, because the two velocities have opposite signs.</p>
+$v_1+v_2$ in magnitude, because the two velocities have opposite signs.</p><p><strong>Validity label:</strong> [DEFINITION] — relative velocity/acceleration in 1-D; valid only for inertial frames (the frame itself must not accelerate).</p>
 <p><strong>Assumptions and validity.</strong> Only for inertial frames (Galilean relativity): the frame itself
 must not be accelerating. Two-dimensional relative motion belongs to <code>kinematics-2d</code>.</p>
 <h3 id="2.8-Graph-relationships-%E2%80%94-the-highest-yield-revision-item">2.8 Graph relationships — the highest-yield revision item<a class="anchor-link" href="#2.8-Graph-relationships-%E2%80%94-the-highest-yield-revision-item">¶</a></h3><table>

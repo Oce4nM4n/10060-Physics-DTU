@@ -7972,7 +7972,7 @@ course answers and prints a PASS/FAIL line for every check.</li>
 <h2 id="1.-Theory-and-mathematical-background-(part-1:-wires-and-parallel-currents)">1. Theory and mathematical background (part 1: wires and parallel currents)<a class="anchor-link" href="#1.-Theory-and-mathematical-background-(part-1:-wires-and-parallel-currents)">¶</a></h2><h3 id="1.1-The-Biot%E2%80%93Savart-law">1.1 The Biot–Savart law<a class="anchor-link" href="#1.1-The-Biot%E2%80%93Savart-law">¶</a></h3><p>A steady current element $I\,\mathrm d\vec l$ produces a magnetic field at a point $P$</p>
 <p>$$\mathrm d\vec B=\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm d\vec l\times\hat r}{r^2},
 \qquad
-\mathrm dB=\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm dl\,\sin\theta}{r^2},$$</p>
+\mathrm dB=\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm dl\,\sin\theta}{r^2},$$</p><p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — the Biot–Savart law for magnetostatics: steady currents, thin wires, vacuum; the magnetic analogue of Coulomb's law for charges.</p>
 <p>where $\hat r$ points <strong>from the current element to the field point</strong>, $r=|\vec r|$, and $\theta$ is the
 angle between $\mathrm d\vec l$ and $\hat r$. The direction of $\mathrm d\vec B$ is fixed by the
 right-hand rule: $\mathrm d\vec l\times\hat r$.</p>
@@ -7987,7 +7987,7 @@ contributes in the same direction ($\mathrm d\vec l\times\hat r\parallel\hat z$)
 =\frac{\mu_0 I}{4\pi}\cdot\frac{2L}{r\sqrt{L^2+r^2}}
 =\frac{\mu_0 I}{2\pi r}\,\frac{L}{\sqrt{L^2+r^2}} .$$</p>
 <p>For $L\gg r$ the geometric factor $\to1$ and</p>
-<p>$$\boxed{B=\frac{\mu_0 I}{2\pi r}}\qquad\text{(long straight wire, }L\gg r\text{)} .$$</p>
+<p>$$\boxed{B=\frac{\mu_0 I}{2\pi r}}\qquad\text{(long straight wire, }L\gg r\text{)} .$$</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long straight wire, thin wire, \(L\gg r\), steady current, vacuum; field falls as \(1/r\), not \(1/r^2\).</p>
 <p><em>Validity:</em> thin wire, $L\gg r$, steady current, vacuum. The field lines are <strong>circles</strong> around the wire
 (never arrows pointing away from it — one of the note's four typical mistakes). The field falls as $1/r$,
 not $1/r^2$, because doubling every length halves each element's contribution but doubles the number of
@@ -8003,7 +8003,7 @@ $r_1$ and $r_2$ the two contributions are equal in magnitude and opposite in dir
 <p>A power cable therefore falls off as $1/r^2$, not $1/r$ — the reason mains cables are paired and twisted.</p>
 <h3 id="1.4-Force-between-two-parallel-currents">1.4 Force between two parallel currents<a class="anchor-link" href="#1.4-Force-between-two-parallel-currents">¶</a></h3><p>The field of wire 1 at wire 2 is $B_1=\mu_0I_1/(2\pi r)$ and is perpendicular to both wires, so a segment
 of length $\ell$ of wire 2 feels $F_2=I_2\ell B_1$:</p>
-<p>$$\boxed{\frac{F_2}{\ell}=\frac{\mu_0 I_1I_2}{2\pi r}} .$$</p>
+<p>$$\boxed{\frac{F_2}{\ell}=\frac{\mu_0 I_1I_2}{2\pi r}} .$$</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long, straight, thin, parallel wires carrying steady currents; field of wire 1 taken uniform across wire 2's cross-section.</p>
 <p><strong>Direction:</strong> equal (co-directed) currents <strong>attract</strong>, opposite currents <strong>repel</strong> — the opposite of what
 happens between two equal charges, which is the note's fourth typical mistake. For $I_1=I_2=1$ A and
 $r=1$ m this is $2\times10^{-7}\,\mathrm{N/m}$, the pre-2019 definition of the ampere.</p>
@@ -8024,7 +8024,7 @@ axis at distance $y$ from the centre: every element is at the same distance $\sq
 is perpendicular to the line of sight ($\sin\theta=1$), and the transverse components cancel pairwise.
 Each element contributes its axial component reduced by $\cos\phi=R/\sqrt{R^2+y^2}$, so</p>
 <p>$$B(y)=\frac{\mu_0 I}{4\pi}\frac{2\pi R\cdot R}{(R^2+y^2)^{3/2}}
-=\boxed{\frac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}}.$$</p>
+=\boxed{\frac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}}.$$</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — planar thin loop carrying uniform current, field point on the axis; off-axis the field is not this dipole form.</p>
 <p>At the centre ($y=0$) this is $B=\mu_0I/(2R)$, and for $n$ coplanar turns of the same radius the fields
 add: $B=\mu_0 nI/(2R)$. <em>Validity:</em> the loop is planar, thin and carries a uniform current, and the point
 is on the axis. Off the axis the transverse components no longer cancel and the field is <strong>not</strong> the
@@ -8034,7 +8034,7 @@ dipole field (the full off-axis result needs elliptic integrals and is outside t
 <p>which is exactly the axial field of a <strong>point magnetic dipole</strong> — the field of a tiny bar magnet. A loop
 turns to align its moment with the field because $U=-\vec\mu\cdot\vec B$; flipping it by $180^\circ$ costs
 the external agent $W=\Delta U=2\mu B$ (field uniform over the loop).</p>
-<h3 id="2.3-Amp%C3%A8re's-law,-solenoids-and-toroids">2.3 Ampère's law, solenoids and toroids<a class="anchor-link" href="#2.3-Amp%C3%A8re's-law,-solenoids-and-toroids">¶</a></h3><p>$$\oint\vec B\cdot\mathrm d\vec l=\mu_0 I_{\text{enc}}.$$</p>
+<h3 id="2.3-Amp%C3%A8re's-law,-solenoids-and-toroids">2.3 Ampère's law, solenoids and toroids<a class="anchor-link" href="#2.3-Amp%C3%A8re's-law,-solenoids-and-toroids">¶</a></h3><p>$$\oint\vec B\cdot\mathrm d\vec l=\mu_0 I_{\text{enc}}.$$</p><p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Ampère's circuital law; always holds for steady currents, but the symmetry that makes the integral trivial breaks down for short solenoids or outside a toroid.</p>
 <ul>
 <li><strong>Long solenoid</strong> ($L\gg2R$): a rectangular Amperian loop inside the solenoid gives $B\ell=\mu_0 n\ell I$,
 hence $B=\mu_0 nI=\mu_0 NI/L$. The field inside is uniform, outside nearly zero.</li>
@@ -8042,7 +8042,7 @@ hence $B=\mu_0 nI=\mu_0 NI/L$. The field inside is uniform, outside nearly zero.
 radius $r$ gives $B\cdot2\pi r=\mu_0 NI$, hence $B=\mu_0 NI/(2\pi r)$.</li>
 </ul>
 <p><em>Validity:</em> Ampère's law itself always holds for steady currents — it is the <strong>symmetry</strong> that makes the
-integral trivial, and the symmetry is what breaks down for a short solenoid or outside a toroid.</p>
+integral trivial, and the symmetry is what breaks down for a short solenoid or outside a toroid.</p> <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — tightly wound toroid, $r$ between the inner and outer winding radius.</p> <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long solenoid ($L\gg 2R$); field uniform inside, nearly zero outside.</p>
 <h3 id="2.4-The-Hall-effect">2.4 The Hall effect<a class="anchor-link" href="#2.4-The-Hall-effect">¶</a></h3><p>A carrier of charge $q$ drifting with velocity $\vec v_d$ in a perpendicular field $\vec B$ feels
 $q\,\vec v_d\times\vec B$. Charge accumulates on one edge until the resulting Hall field balances it:
 $|q|E_H=|q|v_dB$, so $v_d=E_H/B$. With $I=n|q|v_d\,w\,t$ and $V_H=E_Hw$:</p>
@@ -8050,7 +8050,7 @@ $|q|E_H=|q|v_dB$, so $v_d=E_H/B$. With $I=n|q|v_d\,w\,t$ and $V_H=E_Hw$:</p>
 \qquad\Longleftrightarrow\qquad
 n=\frac{IB}{|q|\,t\,|V_H|},
 \qquad
-B=\frac{n\,|q|\,t\,V_H}{I}.$$</p>
+B=\frac{n\,|q|\,t\,V_H}{I}.$$</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — one dominant carrier species, \(\vec B\) uniform and perpendicular to \(\vec I\), carriers in local equilibrium, classical (not quantum) Hall effect.</p>
 <p><em>Validity:</em> one dominant carrier species, $\vec B$ uniform and perpendicular to $\vec I$, the carriers in
 local equilibrium, classical (not quantum) Hall effect. The <strong>sign</strong> of $V_H$ identifies the carriers:
 electrons and holes are pushed toward the <strong>same</strong> edge (both $q$ and $v_d$ change sign) but accumulate

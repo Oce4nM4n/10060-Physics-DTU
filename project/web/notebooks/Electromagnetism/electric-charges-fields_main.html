@@ -7990,6 +7990,7 @@ $\vec F_{1\leftarrow 2}=-\vec F_{2\leftarrow 1}$ (Newton's third law).</p>
 standard model the elementary charges are $e$, $e/3$, $2e/3$, but quarks are confined,
 so free particles always carry $\pm e$, $\pm 2e$, $\pm 3e$.</p>
 <h3 id="1.2-Coulomb's-law">1.2 Coulomb's law<a class="anchor-link" href="#1.2-Coulomb's-law">¶</a></h3><p>$$\vec F_{12}=k\,\frac{q_1q_2}{r_{12}^2}\,\hat r_{12},\qquad k=\frac{1}{4\pi\epsilon_0}$$</p>
+<p><strong>Validity label:</strong> $\vec F_{12}=k\frac{q_1q_2}{r_{12}^2}\hat r_{12}$ is [FUNDAMENTAL LAW] (Coulomb's law); valid for point charges (or spherically symmetric ones with $r$ much larger than their size), static charges, in vacuum. $k=\frac1{4\pi\epsilon_0}$ is a [DEFINITION] of the Coulomb constant.</p>
 <p>with $\hat r_{12}$ the unit vector <strong>from charge 1 towards charge 2</strong>. The magnitude is
 $F=k|q_1q_2|/r^2$; the direction is decided by the <em>signs of the charges</em> (like signs
 repel, unlike signs attract) and by the geometry — never by a sign hidden inside the
@@ -8000,10 +8001,12 @@ enter; the medium is vacuum. In a dielectric replace $\epsilon_0\to\epsilon=\eps
 (air: $\epsilon_r=1.0006$, a change of well under a per mille).</p>
 <h3 id="1.3-Superposition">1.3 Superposition<a class="anchor-link" href="#1.3-Superposition">¶</a></h3><p>The electrostatic interaction is linear in each charge, so for a collection of sources</p>
 <p>$$\vec F = \sum_i \vec F_i,\qquad \vec E = \sum_i \vec E_i .$$</p>
+<p><strong>Validity label:</strong> $\vec F=\sum_i\vec F_i$ and $\vec E=\sum_i\vec E_i$ are [FUNDAMENTAL LAW] (principle of superposition); valid in electrostatics because the field equations are linear, i.e. fields from independent sources add vectorially without disturbing one another.</p>
 <p><em>Validity.</em> The test charge must be small enough that the source distribution is
 unchanged by its presence; then the resulting field is independent of $q_{\rm test}$.</p>
 <h3 id="1.4-The-electric-field">1.4 The electric field<a class="anchor-link" href="#1.4-The-electric-field">¶</a></h3><p>$$\vec E(\vec r)\equiv\frac{\vec F}{q_{\rm test}},\qquad q_{\rm test}&gt;0,
 \qquad \vec F=q\,\vec E .$$</p>
+<p><strong>Validity label:</strong> $\vec E\equiv\vec F/q_{\rm test}$ is a [DEFINITION] of the electric field (force per unit positive test charge, with the test charge small enough not to disturb the sources); $\vec F=q\vec E$ is [DEFINITION] of the force on a charge in a field, valid in electrostatics.</p>
 <p>The field is a property of space that exists whether or not a test charge is placed
 there. Because the definition uses a <strong>positive</strong> test charge, $\vec E$ points the way
 a positive charge would be pushed; an electron feels $\vec F=-e\vec E$, i.e. the force
@@ -8012,6 +8015,7 @@ $\vec E=k\,q\,\hat r/r^2$, with the same $1/r^2$ radial dependence as the force.
 <p><em>Validity.</em> "Force per unit charge" is a definition, not a law; the law is Coulomb's
 law. A continuous distribution is treated as the limit of many point charges,</p>
 <p>$$\vec E = k\int\frac{dq}{r^2}\,\hat r,$$</p>
+<p><strong>Validity label:</strong> $\vec E=k\int\frac{dq}{r^2}\hat r$ is a [DERIVED FORMULA UNDER ASSUMPTIONS] (superposition applied to a continuous charge distribution); exact only if the charge distribution is smooth at the scale of the integration element, with $dq$ treated as a point-charge contribution.</p>
 <p>which is exact only if the distribution is smooth at the scale of the integration
 element.</p>
 </div>
@@ -8036,17 +8040,17 @@ element.</p>
 <tr>
 <td>Infinite line, density $\lambda$</td>
 <td>$E=\dfrac{2k\lvert\lambda\rvert}{r}=\dfrac{\lvert\lambda\rvert}{2\pi\epsilon_0 r}$</td>
-<td>infinite, thin, uniform</td>
+<td>infinite, thin, uniform <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>Finite line, length $L$, on the perpendicular bisector at distance $z$</td>
 <td>$E=\dfrac{k\lambda L}{z\sqrt{z^2+L^2/4}}$</td>
-<td>uniform $\lambda$; bisector only</td>
+<td>uniform $\lambda$; bisector only <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>Ring, radius $R$, total charge $Q$, on the axis at $z$</td>
 <td>$E=\dfrac{kQz}{(z^2+R^2)^{3/2}}$</td>
-<td>thin uniform ring; axis only</td>
+<td>thin uniform ring; axis only <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
 </tr>
 <tr>
 <td>Disk, radius $R$, density $\sigma$, on the axis at $z$</td>

@@ -7995,6 +7995,7 @@ functions, the damped/forced oscillator.</li>
 motion reads $F_x=m\ddot x$. Hooke's law gives $F_x=-kx$, where $x$ is measured <strong>from the equilibrium
 position</strong> (for a vertical spring the static stretch $mg/k$ is already subtracted). Combining:</p>
 <p>$$m\ddot x+kx=0\quad\Longrightarrow\quad \ddot x+\frac{k}{m}x=0 .$$</p>
+<p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Hooke's law combined with Newton's second law; valid for a massless linear spring with no friction and a point mass (or negligible spring inertia). With a massive spring the motion is no longer exactly sinusoidal.</p>
 <p>Comparing with the standard form $\ddot x+\omega_0^2x=0$ gives $\omega_0=\sqrt{k/m}$, hence
 $T=2\pi/\omega_0=2\pi\sqrt{m/k}$ and $f=1/T$. <strong>Assumptions:</strong> the spring is massless, its force law is
 linear over the whole motion, there is no friction, and the mass is a point mass (or the spring has
@@ -8005,13 +8006,13 @@ $A\cos(\omega t+\phi)(\omega_0^2-\omega^2)=0$, so the frequency is <strong>not a
 by the system, $\omega=\omega_0$. The two remaining constants follow from the initial conditions
 $x_0=A\cos\phi$, $v_0=-A\omega_0\sin\phi$:</p>
 <p>$$A=\sqrt{x_0^2+\left(\frac{v_0}{\omega_0}\right)^2},\qquad
-\phi=\operatorname{atan2}\!\left(-\frac{v_0}{\omega_0A},\,\frac{x_0}{A}\right).$$</p>
+\phi=\operatorname{atan2}\!\left(-\frac{v_0}{\omega_0A},\,\frac{x_0}{A}\right)$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <p>The two-argument <code>atan2</code> is essential: the single-argument $\arctan$ cannot resolve the quadrant.
 Differentiating gives $v=-A\omega_0\sin(\omega_0t+\phi)$ and $a=-\omega_0^2x$, so the acceleration is
 in antiphase with the displacement, and $v_{\max}=A\omega_0$, $a_{\max}=A\omega_0^2$.</p>
 <h3 id="2.3-Energy-and-the-phase-plane-ellipse">2.3 Energy and the phase-plane ellipse<a class="anchor-link" href="#2.3-Energy-and-the-phase-plane-ellipse">¶</a></h3><p>The spring force is conservative, $W_{A\to B}=-\frac{k}{2}(x_B^2-x_A^2)$, so we may define
 $U(x)=\tfrac12kx^2$. With no other force doing work,</p>
-<p>$$E=\tfrac12mv^2+\tfrac12kx^2=\tfrac12kA^2=\text{constant},$$</p>
+<p>$$E=\tfrac12mv^2+\tfrac12kx^2=\tfrac12kA^2=\text{constant}$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <p>which rearranges to $v^2=\frac{k}{m}(A^2-x^2)$, the <strong>speed</strong> from the displacement (the velocity has
 two branches, one for each direction of travel). Dividing by $A^2$ gives the phase ellipse
 $x^2+v^2/\omega_0^2=A^2$, traversed clockwise when $v$ is plotted against $x$.</p>
@@ -8020,25 +8021,28 @@ $\ddot\theta=-\frac{g}{L}\sin\theta$. Linearising ($\sin\theta\approx\theta$, a 
 $15^\circ$) yields the simple pendulum $T_0=2\pi\sqrt{L/g}$. For larger amplitudes the exact period
 is given by the complete elliptic integral $T=4\sqrt{L/g}\,K(\sin(\theta_0/2))$, whose expansion is</p>
 <p>$$T=T_0\left[1+\tfrac14\sin^2\tfrac{\theta_0}{2}+\tfrac{9}{64}\sin^4\tfrac{\theta_0}{2}
-+\tfrac{25}{256}\sin^6\tfrac{\theta_0}{2}+\cdots\right].$$</p>
++\tfrac{25}{256}\sin^6\tfrac{\theta_0}{2}+\cdots\right]$$ <strong>[APPROXIMATION]</strong></p>
+<p><strong>Validity label:</strong> [APPROXIMATION] — the simple-pendulum period $T_0=2\pi\sqrt{L/g}$ is the small-angle approximation ($\sin\theta\approx\theta$, error $<1\%$ below $15^\circ$); the exact period uses the elliptic integral and grows with amplitude.</p>
 <p>A <strong>physical (compound) pendulum</strong> is a rigid body on a fixed horizontal axis:
 $I\ddot\theta=-mgd\sin\theta$, so in the small-angle limit $T=2\pi\sqrt{I/(mgd)}$. The mass cancels
 through the combination $I/(md)$: only the <em>distribution</em> of mass matters. A rod of length $\ell$
 pivoted at its end gives $I=\tfrac13m\ell^2$, $d=\ell/2$ and $T=2\pi\sqrt{2\ell/(3g)}$.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the physical-pendulum period $T=2\pi\sqrt{I/(mgd)}$ assumes small-angle oscillations of a rigid body on a fixed axis; $d$ is the distance from the axis to the centre of mass.</p>
 <h3 id="2.5-Damping-and-driving">2.5 Damping and driving<a class="anchor-link" href="#2.5-Damping-and-driving">¶</a></h3><p>With linear viscous drag $F=-bv$ the equation is $m\ddot x+b\dot x+kx=0$. The characteristic equation
 $mr^2+br+k=0$ has roots $r=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$ with $\alpha=b/(2m)$:</p>
 <ul>
-<li><strong>underdamped</strong> ($b^2&lt;4mk$): $x=A_0e^{-\alpha t}\cos(\omega_dt+\phi)$, $\omega_d=\sqrt{\omega_0^2-\alpha^2}$<ul>
+<li><strong>underdamped</strong> ($b^2<4mk$): $x=A_0e^{-\alpha t}\cos(\omega_dt+\phi)$, $\omega_d=\sqrt{\omega_0^2-\alpha^2}$<ul>
 <li>the damped frequency is <em>lower</em> than $\omega_0$, so the damped period is <em>longer</em>;</li>
 </ul>
 </li>
 <li><strong>critically damped</strong> ($b^2=4mk$): $x=(C_1+C_2t)e^{-\alpha t}$, no oscillation;</li>
-<li><strong>overdamped</strong> ($b^2&gt;4mk$): two real roots, a sum of decaying exponentials.</li>
+<li><strong>overdamped</strong> ($b^2>4mk$): two real roots, a sum of decaying exponentials.</li>
 </ul>
 <p>The energy loss rate is $\dot E=-b\dot x^2\le0$, so the amplitude decays like $e^{-\alpha t}$ and the
 energy like $e^{-2\alpha t}$. Adding a sinusoidal drive gives the steady state</p>
 <p>$$A(\omega)=\frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}},\qquad
-\tan\phi=\frac{b\omega}{m(\omega_0^2-\omega^2)},$$</p>
+\tan\phi=\frac{b\omega}{m(\omega_0^2-\omega^2)}$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the driven-damped amplitude $A(\omega)$ and phase $\tan\phi$ describe the <strong>steady state only</strong> of a linearly damped, sinusoidally driven oscillator; the transient must die out first, and the peak exists only while $b^2<2mk$.</p>
 <p>with the maximum of $A(\omega)$ at
 $\omega_r=\sqrt{\omega_0^2-b^2/(2m^2)}=\omega_0\sqrt{1-1/(2Q^2)}=4.4699$ rad/s for the course
 parameters ($m=0.5$ kg, $k=10$ N/m, $b=0.1$ kg/s, $F_0=1$ N), i.e. 0.050 % below $\omega_0$, a peak
