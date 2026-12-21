@@ -5,7 +5,7 @@
   "details": [
     {
       "file": "project/web/topics/collisions/index.html",
-      "bytes": 304736,
+      "bytes": 304968,
       "sections": [
         "calculators",
         "exercises",
@@ -23,7 +23,7 @@
     },
     {
       "file": "project/web/topics/electric-charges-fields/index.html",
-      "bytes": 338471,
+      "bytes": 338729,
       "sections": [
         "calculators",
         "exercises",
@@ -40,7 +40,7 @@
     },
     {
       "file": "project/web/topics/electric-potential-currents/index.html",
-      "bytes": 308481,
+      "bytes": 308747,
       "sections": [
         "calculators",
         "exercises",
@@ -57,7 +57,7 @@
     },
     {
       "file": "project/web/topics/electromagnetic-induction/index.html",
-      "bytes": 276457,
+      "bytes": 276719,
       "sections": [
         "calculators",
         "exercises",
@@ -74,7 +74,7 @@
     },
     {
       "file": "project/web/topics/energy-conservation/index.html",
-      "bytes": 318641,
+      "bytes": 318891,
       "sections": [
         "calculators",
         "exercises",
@@ -91,7 +91,7 @@
     },
     {
       "file": "project/web/topics/equations-of-motion/index.html",
-      "bytes": 392076,
+      "bytes": 392326,
       "sections": [
         "calculators",
         "exercises",
@@ -108,7 +108,7 @@
     },
     {
       "file": "project/web/topics/forces/index.html",
-      "bytes": 339804,
+      "bytes": 340028,
       "sections": [
         "calculators",
         "exercises",
@@ -125,7 +125,7 @@
     },
     {
       "file": "project/web/topics/generators-motors/index.html",
-      "bytes": 303427,
+      "bytes": 303673,
       "sections": [
         "calculators",
         "exercises",
@@ -142,7 +142,7 @@
     },
     {
       "file": "project/web/topics/gravitation/index.html",
-      "bytes": 348527,
+      "bytes": 348761,
       "sections": [
         "calculators",
         "exercises",
@@ -159,7 +159,7 @@
     },
     {
       "file": "project/web/topics/harmonic-motion/index.html",
-      "bytes": 292140,
+      "bytes": 292382,
       "sections": [
         "calculators",
         "exercises",
@@ -176,7 +176,7 @@
     },
     {
       "file": "project/web/topics/heat-pumps/index.html",
-      "bytes": 292708,
+      "bytes": 292940,
       "sections": [
         "calculators",
         "exercises",
@@ -193,7 +193,7 @@
     },
     {
       "file": "project/web/topics/kinematics-1d/index.html",
-      "bytes": 323069,
+      "bytes": 323307,
       "sections": [
         "calculators",
         "exercises",
@@ -210,7 +210,7 @@
     },
     {
       "file": "project/web/topics/kinematics-2d/index.html",
-      "bytes": 315472,
+      "bytes": 315710,
       "sections": [
         "calculators",
         "exercises",
@@ -227,7 +227,7 @@
     },
     {
       "file": "project/web/topics/magnetic-fields-forces/index.html",
-      "bytes": 287252,
+      "bytes": 287508,
       "sections": [
         "calculators",
         "exercises",
@@ -244,7 +244,7 @@
     },
     {
       "file": "project/web/topics/potential-energy/index.html",
-      "bytes": 290660,
+      "bytes": 290904,
       "sections": [
         "calculators",
         "exercises",
@@ -261,7 +261,7 @@
     },
     {
       "file": "project/web/topics/rotation/index.html",
-      "bytes": 314118,
+      "bytes": 314346,
       "sections": [
         "calculators",
         "exercises",
@@ -278,7 +278,7 @@
     },
     {
       "file": "project/web/topics/sources-magnetic-field/index.html",
-      "bytes": 346583,
+      "bytes": 346839,
       "sections": [
         "calculators",
         "exercises",
@@ -295,7 +295,7 @@
     },
     {
       "file": "project/web/topics/sustainability-flywheels/index.html",
-      "bytes": 248593,
+      "bytes": 248853,
       "sections": [
         "calculators",
         "exercises",
@@ -312,7 +312,7 @@
     },
     {
       "file": "project/web/topics/thermodynamics/index.html",
-      "bytes": 380371,
+      "bytes": 380611,
       "sections": [
         "calculators",
         "exercises",
@@ -329,7 +329,7 @@
     },
     {
       "file": "project/web/topics/uncertainties/index.html",
-      "bytes": 295033,
+      "bytes": 295271,
       "sections": [
         "calculators",
         "exercises",
@@ -346,7 +346,7 @@
     },
     {
       "file": "project/web/topics/work-and-energy/index.html",
-      "bytes": 282443,
+      "bytes": 282685,
       "sections": [
         "calculators",
         "exercises",
@@ -363,17 +363,18 @@
     },
     {
       "file": "project/web/index.html",
-      "bytes": 27663,
+      "bytes": 29878,
       "sections": [
         "curriculum",
         "exams",
         "graph",
         "method",
         "notebooks",
+        "revision",
         "start",
         "topics"
       ],
-      "ids": 16,
+      "ids": 18,
       "runtime_ids": 0,
       "kind": "central"
     },

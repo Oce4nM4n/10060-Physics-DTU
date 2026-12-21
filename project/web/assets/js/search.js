@@ -1,9 +1,10 @@
 /* ==========================================================================
    DTU 10060 Physics — site-wide search
    Vanilla ES2019. No build step, no external runtime dependencies.
-   Loads search-index.json (2,536 records covering topics, exercises,
+   Loads search-index.json (2,581 records covering topics, exercises,
    formulas, calculators, simulations, tools, notebooks, exams, hard
-   questions and knowledge-graph nodes) and searches all of it.
+   questions, knowledge-graph nodes, cheatsheets, quick recaps and the
+   glossary) and searches all of it.
    Global namespace: window.PhysicsSearch
    ========================================================================== */
 (function (global) {
@@ -23,7 +24,8 @@
   // Rough display order when scores tie.
   var TYPE_ORDER = {
     topic: 0, exercise: 1, hard_question: 2, section: 3, formula: 4,
-    calculator: 5, simulation: 6, tool: 7, notebook: 8, exam: 9, graph_node: 10
+    calculator: 5, simulation: 6, tool: 7, notebook: 8, exam: 9, graph_node: 10,
+    cheatsheet: 11, quick_recap: 12, glossary: 13
   };
 
   function esc(s) {
@@ -342,7 +344,7 @@
       this._setUrl(q);
 
       if (!tokens.length) {
-        this.resultsEl.innerHTML = '<div class="search-empty">Type a keyword to search the whole site (topics, exercises, formulas, calculators, simulations, tools, notebooks, exams, hard questions).</div>';
+        this.resultsEl.innerHTML = '<div class="search-empty">Type a keyword to search the whole site (topics, exercises, formulas, calculators, simulations, tools, notebooks, exams, hard questions, cheatsheets, quick recaps, glossary).</div>';
         if (this.showMoreEl) this.showMoreEl.style.display = "none";
         return;
       }

@@ -129,6 +129,12 @@ def page_kind(rel: str) -> str:
         return "tools_index"
     if parts[0] == "knowledge-graph.html":
         return "knowledge_graph"
+    if parts[0] == "cheatsheets" and len(parts) == 2:
+        return "cheatsheet"
+    if parts[0] == "quick-recaps" and len(parts) == 2:
+        return "quick_recap"
+    if parts[0] == "glossary" and len(parts) == 2:
+        return "glossary"
     if parts[0] == "notebooks":
         if parts[1] == "index.html":
             return "notebooks_index"
@@ -736,6 +742,30 @@ def extract_homepage(root: Node, rel: str, items: list):
     })
 
 
+def extract_simple_page(root: Node, rel: str, kind: str, items: list):
+    """Generic extraction for cheatsheet / quick-recap / glossary pages: one
+    record per page, titled from the h1 (falling back to the meta description)
+    with the visible text as the searchable body."""
+    meta = meta_of(root)
+    desc = meta.get("description", "")
+    title_el = root.find("h1")
+    title = clean(title_el.text_content()) if title_el else (desc or Path(rel).stem)
+    body = (desc + " " + clean(root.text_content()))[:MAX_BODY]
+    items.append({
+        "id": f"{kind}:{rel}",
+        "type": kind,
+        "title": cap(title, MAX_TITLE),
+        "subtitle": cap(desc, MAX_SUBTITLE),
+        "topic": "",
+        "url": rel,
+        "anchor": "",
+        "body": body,
+        "tags": [kind],
+        "level": "",
+        "meta": {},
+    })
+
+
 # --------------------------------------------------------------------------- #
 # anchor verification
 # --------------------------------------------------------------------------- #
@@ -787,6 +817,7 @@ def main():
             continue
         root = parse(text)
 
+        n_before = len(items)
         if kind == "homepage":
             extract_homepage(root, rel, items)
         elif kind == "topic":
@@ -806,8 +837,14 @@ def main():
             extract_notebook_page(root, rel, items)
         elif kind == "knowledge_graph":
             extract_knowledge_graph(root, rel, items)
+        elif kind in ("cheatsheet", "quick_recap", "glossary"):
+            extract_simple_page(root, rel, kind, items)
         else:
             pages_skipped.append(rel)
+            continue
+        # stamp each record from this page with its page kind
+        for it in items[n_before:]:
+            it["kind"] = kind
 
     # verify anchors and URLs
     verified_items = []

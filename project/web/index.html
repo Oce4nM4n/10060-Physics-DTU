@@ -19,6 +19,10 @@
     background: var(--bg-soft); padding: .55rem .75rem; font-size: .87rem; }
   body.home .nb-list a { font-weight: 600; }
   body.home .nb-list .nb-meta { color: var(--text-faint); font-size: .78rem; display: block; margin-top: .15rem; }
+  body.home .rev-links { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+  body.home .rev-btn { flex: 1 1 44%; font-size: .78rem; padding: .35rem .5rem; border: 1px solid var(--border-strong);
+    border-radius: var(--radius-s); background: var(--bg-soft); color: var(--text); text-align: center; text-decoration: none; }
+  body.home .rev-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
   body.home .block-h { margin: 2rem 0 .2rem; display: flex; align-items: baseline; gap: .6rem; }
   body.home .block-h h2 { border: 0; margin: 0; }
   body.home .block-h .block-n { font-size: .8rem; color: var(--text-faint); }
@@ -62,18 +66,22 @@
     <h5>Ecosystem</h5>
     <ul>
       <li><a href="#start">Start here</a></li>
+      <li><a href="#revision">Revision hub</a></li>
       <li><a href="#curriculum">Curriculum</a></li>
       <li><a href="#topics">All topics</a></li>
       <li><a href="#notebooks">Python notebooks</a></li>
       <li><a href="#graph">Topic connections</a></li>
       <li><a href="knowledge-graph.html">Knowledge graph</a></li>
+      <li><a href="glossary/index.html">Course glossary</a></li>
       <li><a href="#exams">Exam preparation</a></li>
       <li><a href="hard-questions/index.html">Hard questions</a></li>
       <li><a href="tools/index.html">Tools & utilities</a></li>
       <li><a href="#method">How to use this</a></li>
     </ul>
     <h5>Course blocks</h5>
-    <ul id="blockNav"></ul>
+    <ul id="blockNav">
+      <li><a href="#revision">Revision hub</a></li>
+    </ul>
     <div class="sidebar-foot">
       <p>Built from the course lectures, exercise sheets with official
          solutions, the exam papers and the course formula booklet.</p>
@@ -152,6 +160,15 @@
           page documents the second repository in this workspace: a physics
           library of 81 functions, two exam papers worked end to end, and the
           cross-check that tests this project's answer keys against them.
+        </p>
+      </section>
+
+      <section id="revision">
+        <h2>Revision hub</h2>
+        <p class="muted">Short on time? Work through each topic in order of depth:</p>
+        <div class="card-grid" id="revisionGrid"></div>
+        <p class="small muted">
+          <strong>Learn → Recap → Cheat sheet → Visual sheet → Practice.</strong> Start with the full topic page, then use the 5-minute recap for fast review, the formula cheatsheet as a printable reference, and the exam cockpit for practice under time pressure.
         </p>
       </section>
 
@@ -530,6 +547,27 @@
       '<td class="small">' + (rel || "—") + '</td>' +
       '<td class="small muted">' + (Phys.esc(t.chapters || "") || "—") + '</td></tr>';
   }).join("");
+
+  // ---- revision hub: one card per topic (Learn → Recap → Cheat sheet → Practice)
+  const rg = $("#revisionGrid");
+  if (rg && D.topics.length) {
+    const badgeOf = p => p === "HIGH" ? "badge-high" : p === "MEDIUM" ? "badge-medium" : "badge-low";
+    rg.innerHTML = D.topics.map(function (t) {
+      var badge = badgeOf(t.priority);
+      return '' +
+        '<div class="card topic-card" style="border:1px solid var(--border-strong)">' +
+          '<h3>' + Phys.esc(t.title) + '</h3>' +
+          '<span class="badge ' + badge + '">' + t.priority + '</span>' +
+          '<p class="tc-summary">' + Phys.esc(t.summary || "") + '</p>' +
+          '<div class="rev-links">' +
+            '<a class="rev-btn" href="' + t.url + '">Learn</a>' +
+            '<a class="rev-btn" href="quick-recaps/' + t.slug + '.html">Recap</a>' +
+            '<a class="rev-btn" href="cheatsheets/' + t.slug + '.html">Cheat sheet</a>' +
+            '<a class="rev-btn" href="' + t.url + '#exercises">Practice</a>' +
+          '</div>' +
+        '</div>';
+    }).join("");
+  }
 
   Phys.initChrome({ themeKey: "phys-theme" });
 })();

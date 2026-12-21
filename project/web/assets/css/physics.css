@@ -230,6 +230,12 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .badge-new    { color: var(--accent-text); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 .badge-info   { color: var(--info);   background: var(--info-soft);   border-color: color-mix(in srgb, var(--info) 30%, transparent); }
 
+@media (max-width: 600px) {
+  .badge { white-space: normal; word-break: break-word; max-width: 100%; }
+  .pill-row { flex-wrap: wrap; gap: .25rem; }
+  .pill-row .badge { margin-bottom: .2rem; }
+}
+
 /* ---------- callouts ---------- */
 .callout {
   border: 1px solid var(--border); border-left: 4px solid var(--border-strong);
