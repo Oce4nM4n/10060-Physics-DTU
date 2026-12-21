@@ -206,8 +206,31 @@ function inlineScripts(html) {
   const out = [];
   const re = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
   let m;
-  while ((m = re.exec(html)) !== null) out.push(m[1]);
+  while ((m = re.exec(html)) !== null) {
+    // Only treat executable JavaScript blocks as page scripts.  Non-JS
+    // blocks such as <script type="application/json"> data islands are not
+    // executable and would otherwise be eval'd as JS and throw (e.g.
+    // "Unexpected token ':'" on JSON data).  Skip them.
+    // m[0] is the whole block including content; inspect only the opening tag.
+    const openingTag = m[0].split(">")[0] + ">";
+    if (!isExecutableJs(openingTag)) continue;
+    out.push(m[1]);
+  }
   return out;
+}
+
+/** Return true if an inline <script> opening tag denotes executable JS. */
+function isExecutableJs(tag) {
+  const mType = tag.match(/\btype\s*=\s*["']([^"']*)["']/i);
+  if (mType) {
+    const t = mType[1].toLowerCase().trim();
+    // Absent/empty type and the standard JS MIME types are executable;
+    // anything else (e.g. application/json) is a data block, not JS.
+    if (t && !/^(text\/|application\/)?(javascript|ecmascript|module)$/.test(t)) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /** Extract <script src="..."> paths. */

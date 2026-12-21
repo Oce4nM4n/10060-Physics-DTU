@@ -1,7 +1,7 @@
 {
   "pagesChecked": 148,
   "calculatorsTotal": 121,
-  "pagesWithErrors": 1,
+  "pagesWithErrors": 0,
   "pages": [
     {
       "file": "project/web/_qa/runtime_audit.html",
@@ -348,12 +348,10 @@
     },
     {
       "file": "project/web/exams/search.html",
-      "errors": [
-        "block 0: Unexpected token ':'"
-      ],
+      "errors": [],
       "calculators": 0,
       "failedCalculators": [],
-      "ok": false
+      "ok": true
     },
     {
       "file": "project/web/exercises/index.html",
