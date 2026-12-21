@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T20:02:02.190545+00:00",
+ "generated": "2026-12-21T20:14:04.027255+00:00",
  "files_parsed": 148,
  "records": 2611,
  "counts_by_type": {
@@ -19,7 +19,7 @@
   "tool": 81,
   "topic": 22
  },
- "bytes": 3329763,
+ "bytes": 3331557,
  "anchors_checked": 2611,
  "anchors_dropped": 0,
  "dropped_examples": [],

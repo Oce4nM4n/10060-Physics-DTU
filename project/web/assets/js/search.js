@@ -28,6 +28,15 @@
     graph_node: 11, cheatsheet: 12, quick_recap: 13, glossary: 14
   };
 
+  // Search scopes for exam-focused navigation. null = every type.
+  var SCOPE_TYPES = {
+    all: null,
+    exams: { exam_mode: 1, exam: 1, cheatsheet: 1, formula: 1, hard_question: 1 },
+    cheatsheets: { cheatsheet: 1 },
+    formulas: { formula: 1 },
+    hard: { hard_question: 1 }
+  };
+
   function esc(s) {
     var MAP = {};
     MAP["&"] = "&amp;";
@@ -59,6 +68,8 @@
     focusedIndex: -1,
     debounceTimer: null,
     _currentTokens: [],
+    scope: "all",
+    _examCards: null,
 
     /** Initialise the search UI.
      *  opts.input / opts.results / opts.count / opts.showMore : DOM elements
@@ -71,9 +82,20 @@
       this.showMoreEl = opts.showMore || document.getElementById("search-show-more");
 
       this._bindEvents();
+      this._bindScopeChips();
       this._loadIndex(opts.indexUrl || "search-index.json");
 
       var self = this;
+
+      // Initial scope from ?scope= in the URL.
+      var initScope = this._urlParam("scope");
+      if (initScope && Object.prototype.hasOwnProperty.call(SCOPE_TYPES, initScope)) {
+        this.scope = initScope;
+        var chips = document.querySelectorAll(".scope-chip");
+        chips.forEach(function (c) {
+          c.classList.toggle("scope-on", c.getAttribute("data-scope") === initScope);
+        });
+      }
 
       // ⌘K / Ctrl+K opens the search input focus.
       global.addEventListener("keydown", function (e) {
@@ -127,6 +149,45 @@
       if (q) { this.input.value = q; this._onInput(); }
     },
 
+    // Bind the scope filter chips so the user can narrow results to
+    // exam-relevant content, cheatsheets, formulas or hard questions.
+    _bindScopeChips: function () {
+      var self = this;
+      var chips = document.querySelectorAll(".scope-chip");
+      chips.forEach(function (c) {
+        c.addEventListener("click", function (e) {
+          e.preventDefault();
+          self.scope = c.getAttribute("data-scope") || "all";
+          chips.forEach(function (ch) {
+            ch.classList.toggle("scope-on", ch === c);
+          });
+          self.showing = INITIAL_RESULTS;
+          self._render();
+        });
+      });
+    },
+
+    // Build a map topic-slug -> exam-card record so topic results can link
+    // straight to their exam card in Exam mode.
+    _buildExamCards: function () {
+      this._examCards = {};
+      var self = this;
+      this.index.forEach(function (it) {
+        if (it.type === "exam_mode" && it.topic) {
+          self._examCards[it.topic] = {
+            url: it.url,
+            anchor: it.anchor,
+            title: it.title
+          };
+        }
+      });
+    },
+
+    // Return the exam-card record for a topic slug, or null.
+    _examCardFor: function (topic) {
+      return this._examCards && this._examCards[topic] || null;
+    },
+
     _loadIndex: function (url) {
       var self = this;
       fetch(url, { cache: "no-cache" }).then(function (r) {
@@ -135,6 +196,7 @@
       }).then(function (d) {
         self.index = d.items || [];
         self.ready = true;
+        self._buildExamCards();
         if (self.input.value) self._onInput();
         else self._render();
       }).catch(function (e) {
@@ -160,7 +222,10 @@
 
     _setUrl: function (q) {
       try {
-        var url = location.pathname + (q ? "?q=" + encodeURIComponent(q) : "");
+        var params = [];
+        if (q) params.push("q=" + encodeURIComponent(q));
+        if (this.scope && this.scope !== "all") params.push("scope=" + encodeURIComponent(this.scope));
+        var url = location.pathname + (params.length ? "?" + params.join("&") : "");
         history.replaceState(null, document.title, url);
       } catch (e) { /* ignore */ }
     },
@@ -314,6 +379,20 @@
       var titleHtml = this._highlightSpans(it.title || "(untitled)", this._currentTokens);
       var subtitle = it.subtitle ? ('<div class="search-sub">' + esc(it.subtitle) + '</div>') : '';
       var topic = it.topic ? ('<div class="search-topic">' + esc(it.topic) + '</div>') : '';
+      var meta = it.meta || {};
+      var priorityHtml = meta.priority ? (' <span class="search-priority search-priority-' +
+        esc(String(meta.priority).toLowerCase()) + '">' + esc(meta.priority) + '</span>') : '';
+      var examRelHtml = meta.exam_relevance ? ('<div class="search-examrel">' +
+        esc(meta.exam_relevance) + '</div>') : '';
+      var examCardHtml = "";
+      if (it.type === "topic") {
+        var card = this._examCardFor(it.topic);
+        if (card) {
+          var cardUrl = card.url + (card.anchor ? "#" + card.anchor : "");
+          examCardHtml = '<div class="search-examcard"><a href="' + esc(cardUrl) +
+            '" class="search-examcard-link">📋 Jump to exam card — ' + esc(card.title) + '</a></div>';
+        }
+      }
       var mathHtml = "";
       if (it.type === "formula" && it.equation) {
         mathHtml = '<code class="search-eq">' + esc(it.equation) + '</code>';
@@ -325,9 +404,9 @@
       }
       return '<a class="search-result" href="' + esc(url) + '" tabindex="0" aria-label="' +
         esc(it.title || "") + ', ' + esc(typeLabel) + '">' +
-        '<span class="search-type">' + esc(typeLabel) + '</span>' + level +
-        '<h3>' + titleHtml + '</h3>' + subtitle + topic + mathHtml + explHtml + snippetHtml +
-        '</a>';
+        '<span class="search-type">' + esc(typeLabel) + '</span>' + level + priorityHtml +
+        '<h3>' + titleHtml + '</h3>' + subtitle + topic + examRelHtml + mathHtml + explHtml + snippetHtml +
+        examCardHtml + '</a>';
     },
 
     _render: function () {
@@ -341,6 +420,15 @@
       var q = this.input ? this.input.value : "";
       var tokens = tokenize(q);
       this.results = tokens.length ? this._search(q) : [];
+      // Apply the current scope filter (exams & revision, cheatsheets, ...).
+      if (this.scope && this.scope !== "all") {
+        var allowed = SCOPE_TYPES[this.scope];
+        if (allowed) {
+          this.results = this.results.filter(function (r) {
+            return !!allowed[r.item.type];
+          });
+        }
+      }
       this.showing = Math.min(INITIAL_RESULTS, this.results.length);
       this.focusedIndex = -1;
 

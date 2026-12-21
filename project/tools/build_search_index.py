@@ -454,6 +454,43 @@ def extract_topic(root: Node, rel: str, slug: str, items: list, by_slug: dict):
             TOPIC_EXERCISE_ROWS[key] = (slug, rel, anchor)
 
 
+_BADGE_PRIORITY = re.compile(r"badge-(high|medium|low)\b", re.I)
+_EXAM_RELEVANCE = re.compile(r"Exam relevance:\s*([^·]+)", re.I)
+_EXAM_COUNT = re.compile(
+    r"(?:Exam relevance:\s*|Exams?:\s*)(\d+)\s*questions?\s*in\s*(\d+)\s*papers", re.I
+)
+
+
+def _cheatsheet_exam_meta(root):
+    """Return (priority, exam_relevance) extracted from a cheatsheet page's
+    visible badges and sidebar-foot, or ("", "") when absent.
+
+    Every cheatsheet carries a priority badge (badge-high / badge-medium /
+    badge-low) and an "Exam relevance: ..." / "Exams: N questions in M papers"
+    line, so exam revision can surface high-yield cheatsheets from search."""
+    priority = ""
+    exam_relevance = ""
+    for b in root.find_all(cls="badge"):
+        m = _BADGE_PRIORITY.search(b.get("class", ""))
+        if m:
+            priority = clean(b.text_content()).upper()
+            if priority in ("HIGH", "MEDIUM", "LOW"):
+                break
+    # exam relevance lives in the sidebar-foot paragraph; scope to that node so
+    # we don't swallow the rest of the flattened page text.
+    foot = root.find(cls="sidebar-foot")
+    if foot:
+        text = clean(foot.text_content())
+        m = _EXAM_COUNT.search(text)
+        if m:
+            exam_relevance = f"{m.group(1)} questions in {m.group(2)} papers"
+        else:
+            m = _EXAM_RELEVANCE.search(text)
+            if m:
+                exam_relevance = re.sub(r"\s*(HIGH|MEDIUM|LOW)\s*$", "", m.group(1).strip())
+    return priority, exam_relevance
+
+
 def _next_in_order(root, node):
     """Return the next node in pre-order traversal after `node`."""
     # if node has children, return first child
@@ -804,6 +841,13 @@ def extract_simple_page(root: Node, rel: str, kind: str, items: list):
     title_el = root.find("h1")
     title = clean(title_el.text_content()) if title_el else (desc or Path(rel).stem)
     body = (desc + " " + clean(root.text_content()))[:MAX_BODY]
+    page_meta = {}
+    if kind == "cheatsheet":
+        priority, exam_relevance = _cheatsheet_exam_meta(root)
+        if priority:
+            page_meta["priority"] = priority
+        if exam_relevance:
+            page_meta["exam_relevance"] = exam_relevance
     items.append({
         "id": f"{kind}:{rel}",
         "type": kind,
@@ -815,7 +859,7 @@ def extract_simple_page(root: Node, rel: str, kind: str, items: list):
         "body": body,
         "tags": [kind],
         "level": "",
-        "meta": {},
+        "meta": page_meta,
     })
 
 

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-21T20:02:02.190545+00:00",
+ "generated": "2026-12-21T20:14:04.027255+00:00",
  "counts": {
   "calculator": 118,
   "cheatsheet": 23,
@@ -37938,7 +37938,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "12 questions in 7 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -37954,7 +37957,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "9 questions in 5 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -37970,7 +37976,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "10 questions in 6 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -37986,7 +37995,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "core electromagnetism"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38002,7 +38014,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "7 questions in 4 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38018,7 +38033,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "MEDIUM",
+    "exam_relevance": "5 questions in 4 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38034,7 +38052,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "8 questions in 5 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38050,7 +38071,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "11 questions in 6 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38066,7 +38090,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "no questions in graded papers; lecture only"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38082,7 +38109,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "MEDIUM",
+    "exam_relevance": "4 questions in 3 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38098,7 +38128,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "6 questions in 4 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38114,7 +38147,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "3 questions in 2 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38130,7 +38166,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "7 questions in 5 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38146,7 +38185,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "8 questions in 5 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38162,7 +38204,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "7 questions in 4 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38178,7 +38223,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "6 questions in 4 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38194,7 +38242,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "7 questions in 4 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38210,7 +38261,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "4 questions in 3 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38226,7 +38280,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "MEDIUM",
+    "exam_relevance": "no questions in graded papers; lecture only"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38242,7 +38299,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "9 questions in 5 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38258,7 +38318,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "thermal physics papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38274,7 +38337,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "7 questions in 4 papers"
+   },
    "kind": "cheatsheet"
   },
   {
@@ -38290,7 +38356,10 @@
     "cheatsheet"
    ],
    "level": "",
-   "meta": {},
+   "meta": {
+    "priority": "HIGH",
+    "exam_relevance": "8 questions in 5 papers"
+   },
    "kind": "cheatsheet"
   },
   {

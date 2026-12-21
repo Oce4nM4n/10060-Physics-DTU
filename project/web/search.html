@@ -38,6 +38,44 @@
     font-size: .86rem; color: var(--text-soft);
     border-top: 1px solid var(--border); margin-top: .45rem; padding-top: .45rem;
   }
+  /* Scope filter chips for exam revision navigation. */
+  body.search-page .search-scope {
+    display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 .8rem; align-items: center;
+  }
+  body.search-page .scope-label {
+    font: .7rem var(--mono); color: var(--text-faint);
+  }
+  body.search-page .scope-chip {
+    font: .78rem var(--mono); padding: .28rem .6rem; border: 1px solid var(--border);
+    border-radius: var(--radius-s); background: var(--bg-soft); color: var(--text-soft);
+    cursor: pointer;
+  }
+  body.search-page .scope-chip:hover { border-color: var(--accent); color: var(--accent); }
+  body.search-page .scope-chip.scope-on {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  /* Priority badge on a result card. */
+  body.search-page .search-priority {
+    font: .7rem var(--mono); padding: .1rem .45rem; border-radius: 4px;
+    margin-left: .4rem; border: 1px solid transparent;
+  }
+  body.search-page .search-priority.high { background: #fdecc8; color: #8a5a00; border-color: #e3b34d; }
+  body.search-page .search-priority.medium { background: #e7e9fc; color: #3a4a5a; border-color: #c4c9d4; }
+  body.search-page .search-priority.low { background: #eef6ee; color: #2f6b3a; border-color: #a8c8a8; }
+  /* Exam relevance line on a result card. */
+  body.search-page .search-examrel {
+    font-size: .78rem; color: var(--text-soft); margin-top: .25rem;
+  }
+  /* Jump-to-exam-card link on topic results. */
+  body.search-page .search-examcard { margin-top: .5rem; }
+  body.search-page .search-examcard-link {
+    font: .78rem var(--mono); display: inline-block; padding: .25rem .5rem;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-s);
+    background: var(--bg-soft); color: var(--text); text-decoration: none;
+  }
+  body.search-page .search-examcard-link:hover {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
 </style>
 </head>
 <body class="search-page">
@@ -97,6 +135,15 @@
           to focus, or <span class="search-key">/</span>. Navigate results with
           <span class="search-key">↑/↓</span>, open with <span class="search-key">Enter</span>.
         </div>
+      </div>
+
+      <div class="search-scope">
+        <span class="scope-label">Filter:</span>
+        <button class="scope-chip scope-on" type="button" data-scope="all">All</button>
+        <button class="scope-chip" type="button" data-scope="exams">Exams &amp; revision</button>
+        <button class="scope-chip" type="button" data-scope="cheatsheets">Cheatsheets</button>
+        <button class="scope-chip" type="button" data-scope="formulas">Formulas</button>
+        <button class="scope-chip" type="button" data-scope="hard">Hard questions</button>
       </div>
 
       <div class="search-count" id="search-count"></div>
