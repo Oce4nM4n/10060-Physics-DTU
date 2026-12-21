@@ -123,6 +123,8 @@ def page_kind(rel: str) -> str:
         return "exercises_index"
     if parts[0] == "exams" and len(parts) == 2:
         return "exams_index"
+    if parts[0] == "exam-mode" and len(parts) == 2:
+        return "exam_mode"
     if parts[0] == "hard-questions" and len(parts) == 2:
         return "hard_questions_index"
     if parts[0] == "tools" and len(parts) == 2:
@@ -608,6 +610,57 @@ def extract_exams_index(root: Node, rel: str, items: list):
     return count
 
 
+def extract_exam_mode(root: Node, rel: str, items: list):
+    """Index the Exam Day Kit sections and every topic exam card separately,
+    so a search for a trap, formula or trigger deep-links to the exact card."""
+    count = 0
+    for sec in root.find_all("section"):
+        sid = sec.id()
+        if not sid or sid == "cards":
+            continue
+        h2 = sec.find("h2")
+        title = clean(h2.text_content()) if h2 else sid
+        body = clean(sec.text_content())[:MAX_BODY]
+        items.append({
+            "id": f"exam_mode:kit:{sid}",
+            "type": "exam_mode",
+            "title": cap(title, MAX_TITLE),
+            "subtitle": "Exam Day Kit — in-exam companion",
+            "topic": "",
+            "url": rel,
+            "anchor": sid,
+            "body": body,
+            "tags": ["exam", "exam_mode", "in-exam", sid],
+            "level": "",
+            "meta": {"kind": "kit"},
+        })
+        count += 1
+    for card in root.find_all(cls="ecard"):
+        slug = card.get("data-slug", "")
+        anchor = card.id() or (f"card-{slug}" if slug else "")
+        if not anchor:
+            continue
+        h3 = card.find("h3")
+        title = clean(h3.text_content()) if h3 else slug
+        raw = card.get("data-search") or card.text_content()
+        body = clean(raw)[:MAX_BODY]
+        items.append({
+            "id": f"exam_mode:card:{slug or anchor}",
+            "type": "exam_mode",
+            "title": cap(title + " — exam card", MAX_TITLE),
+            "subtitle": "Triggers, formulas, traps and 60-second check",
+            "topic": slug,
+            "url": rel,
+            "anchor": anchor,
+            "body": body,
+            "tags": ["exam", "exam_card", slug] if slug else ["exam", "exam_card"],
+            "level": "",
+            "meta": {"kind": "card", "slug": slug},
+        })
+        count += 1
+    return count
+
+
 def extract_tools_index(root: Node, rel: str, items: list):
     count = 0
     for row in root.find_all(cls="fn-row"):
@@ -829,6 +882,8 @@ def main():
             extract_hard_questions(root, rel, items)
         elif kind == "exams_index":
             extract_exams_index(root, rel, items)
+        elif kind == "exam_mode":
+            extract_exam_mode(root, rel, items)
         elif kind == "tools_index":
             extract_tools_index(root, rel, items)
         elif kind == "notebooks_index":

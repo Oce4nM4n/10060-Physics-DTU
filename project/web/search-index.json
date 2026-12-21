@@ -1,10 +1,11 @@
 {
  "version": 1,
- "generated": "2026-12-21T09:33:34.065906+00:00",
+ "generated": "2026-12-21T13:53:13.798299+00:00",
  "counts": {
   "calculator": 118,
   "cheatsheet": 23,
   "exam": 16,
+  "exam_mode": 29,
   "exercise": 525,
   "formula": 665,
   "glossary": 1,
@@ -37932,7 +37933,7 @@
    "topic": "",
    "url": "cheatsheets/collisions.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Collisions and Momentum — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Collisions and Momentum — DTU 10060 Physics ☰Collisions and Momentum — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated Forces and Newton's lawsKinematics in 2DWork and energyRotationAll topicsSearch Priority: · Exam relevance: 12 questions in 7 papersHIGH / Collisions and MomentumHomeCollisions and Momentum · Formula cheatsheetCollisions and MomentumOne-page for",
+   "body": "Formula cheatsheet for Collisions and Momentum — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Collisions and Momentum — DTU 10060 Physics ☰Collisions and Momentum — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated Forces and Newton's lawsKinematics in 2DWork and energyRotationAll topicsExam cardSearch Priority: · Exam relevance: 12 questions in 7 papersHIGH / Collisions and MomentumHomeCollisions and Momentum · Formula cheatsheetCollisions and MomentumOne",
    "tags": [
     "cheatsheet"
    ],
@@ -37948,7 +37949,7 @@
    "topic": "",
    "url": "cheatsheets/electric-charges-fields.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Electric Charges and Fields — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Electric Charges and Fields — DTU 10060 Physics ☰Electric Charges and Fields — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated Electric potential and currentsSources of magnetic fieldsUncertaintiesElectricity relationships cheat sheetAll topicsSearch Priority: · Exam relevance: 9 questions in 5 papersHIGH / Electric Charges and FieldsHomeElectric Charges and",
+   "body": "Formula cheatsheet for Electric Charges and Fields — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Electric Charges and Fields — DTU 10060 Physics ☰Electric Charges and Fields — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated Electric potential and currentsSources of magnetic fieldsUncertaintiesElectricity relationships cheat sheetAll topicsExam cardSearch Priority: · Exam relevance: 9 questions in 5 papersHIGH / Electric Charges and FieldsHomeElectric Ch",
    "tags": [
     "cheatsheet"
    ],
@@ -37964,7 +37965,7 @@
    "topic": "",
    "url": "cheatsheets/electric-potential-currents.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Electric Potential and Currents — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Electric Potential and Currents — DTU 10060 Physics ☰Electric Potential and Currents — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsElectricity relationships cheat sheetAll topicsSearch Priority: · Exam relevance: 10 questions in 6 papersHIGH / Electric Potential and CurrentsHomeElectric Potential and Currents · Formula cheatsheetElectric Po",
+   "body": "Formula cheatsheet for Electric Potential and Currents — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Electric Potential and Currents — DTU 10060 Physics ☰Electric Potential and Currents — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsElectricity relationships cheat sheetAll topicsExam cardSearch Priority: · Exam relevance: 10 questions in 6 papersHIGH / Electric Potential and CurrentsHomeElectric Potential and Currents · Formula cheatsheetEl",
    "tags": [
     "cheatsheet"
    ],
@@ -37996,7 +37997,7 @@
    "topic": "",
    "url": "cheatsheets/electromagnetic-induction.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Electromagnetic Induction — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Electromagnetic Induction — DTU 10060 Physics ☰Electromagnetic Induction — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 7 questions in 4 papersHIGH / Electromagnetic InductionHomeElectromagnetic Induction · Formula cheatsheetElectromagnetic InductionOne-page formula cheatsheet for exam revision. Every f",
+   "body": "Formula cheatsheet for Electromagnetic Induction — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Electromagnetic Induction — DTU 10060 Physics ☰Electromagnetic Induction — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 7 questions in 4 papersHIGH / Electromagnetic InductionHomeElectromagnetic Induction · Formula cheatsheetElectromagnetic InductionOne-page formula cheatsheet for exam revision",
    "tags": [
     "cheatsheet"
    ],
@@ -38012,7 +38013,7 @@
    "topic": "",
    "url": "cheatsheets/energy-conservation.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Energy Conservation — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Energy Conservation — DTU 10060 Physics ☰Energy Conservation — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 5 questions in 4 papersMEDIUM / Energy ConservationHomeEnergy Conservation · Formula cheatsheetEnergy ConservationOne-page formula cheatsheet for exam revision. Every formula carries its symbol gloss (n",
+   "body": "Formula cheatsheet for Energy Conservation — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Energy Conservation — DTU 10060 Physics ☰Energy Conservation — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 5 questions in 4 papersMEDIUM / Energy ConservationHomeEnergy Conservation · Formula cheatsheetEnergy ConservationOne-page formula cheatsheet for exam revision. Every formula carries its symbol",
    "tags": [
     "cheatsheet"
    ],
@@ -38028,7 +38029,7 @@
    "topic": "",
    "url": "cheatsheets/equations-of-motion.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Equations of Motion and Numerical Simulation — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Equations of Motion and Numerical Simulation — DTU 10060 Physics ☰Equations of Motion and Numerical Simulation — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 8 questions in 5 papersHIGH / Equations of Motion and Numerical SimulationHomeEquations of Motion and Numerical Simulation · Fo",
+   "body": "Formula cheatsheet for Equations of Motion and Numerical Simulation — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Equations of Motion and Numerical Simulation — DTU 10060 Physics ☰Equations of Motion and Numerical Simulation — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 8 questions in 5 papersHIGH / Equations of Motion and Numerical SimulationHomeEquations of Motion and Numerical Simula",
    "tags": [
     "cheatsheet"
    ],
@@ -38044,7 +38045,7 @@
    "topic": "",
    "url": "cheatsheets/forces.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Forces and Newton's Laws — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Forces and Newton's Laws — DTU 10060 Physics ☰Forces and Newton's Laws — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 11 questions in 6 papersHIGH / Forces and Newton's LawsHomeForces and Newton's Laws · Formula cheatsheetForces and Newton's LawsOne-page formula cheatsheet for exam revision. Every formul",
+   "body": "Formula cheatsheet for Forces and Newton's Laws — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Forces and Newton's Laws — DTU 10060 Physics ☰Forces and Newton's Laws — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 11 questions in 6 papersHIGH / Forces and Newton's LawsHomeForces and Newton's Laws · Formula cheatsheetForces and Newton's LawsOne-page formula cheatsheet for exam revision. Eve",
    "tags": [
     "cheatsheet"
    ],
@@ -38060,7 +38061,7 @@
    "topic": "",
    "url": "cheatsheets/generators-motors.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Generators and Electric Motors — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Generators and Electric Motors — DTU 10060 Physics ☰Generators and Electric Motors — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: no questions in graded papers; lecture onlyHIGH / Generators and Electric MotorsHomeGenerators and Electric Motors · Formula cheatsheetGenerators and Electric MotorsOne-",
+   "body": "Formula cheatsheet for Generators and Electric Motors — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Generators and Electric Motors — DTU 10060 Physics ☰Generators and Electric Motors — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: no questions in graded papers; lecture onlyHIGH / Generators and Electric MotorsHomeGenerators and Electric Motors · Formula cheatsheetGenerators and Electric M",
    "tags": [
     "cheatsheet"
    ],
@@ -38076,7 +38077,7 @@
    "topic": "",
    "url": "cheatsheets/gravitation.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Gravitation — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Gravitation — DTU 10060 Physics ☰Gravitation — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 4 questions in 3 papersMEDIUM / GravitationHomeGravitation · Formula cheatsheetGravitationOne-page formula cheatsheet for exam revision. Every formula carries its symbol gloss (name, unit, meaning), a validity label, and a one",
+   "body": "Formula cheatsheet for Gravitation — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Gravitation — DTU 10060 Physics ☰Gravitation — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 4 questions in 3 papersMEDIUM / GravitationHomeGravitation · Formula cheatsheetGravitationOne-page formula cheatsheet for exam revision. Every formula carries its symbol gloss (name, unit, meaning), a validity label, ",
    "tags": [
     "cheatsheet"
    ],
@@ -38092,7 +38093,7 @@
    "topic": "",
    "url": "cheatsheets/harmonic-motion.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Harmonic Motion and Oscillations — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Harmonic Motion and Oscillations — DTU 10060 Physics ☰Harmonic Motion and Oscillations — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 6 questions in 4 papersHIGH / Harmonic Motion and OscillationsHomeHarmonic Motion and Oscillations · Formula cheatsheetHarmonic Motion and OscillationsOne-page for",
+   "body": "Formula cheatsheet for Harmonic Motion and Oscillations — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Harmonic Motion and Oscillations — DTU 10060 Physics ☰Harmonic Motion and Oscillations — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 6 questions in 4 papersHIGH / Harmonic Motion and OscillationsHomeHarmonic Motion and Oscillations · Formula cheatsheetHarmonic Motion and OscillationsOne",
    "tags": [
     "cheatsheet"
    ],
@@ -38108,7 +38109,7 @@
    "topic": "",
    "url": "cheatsheets/heat-pumps.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Heat Pumps and Refrigerators — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Heat Pumps and Refrigerators — DTU 10060 Physics ☰Heat Pumps and Refrigerators — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 3 questions in 2 papersHIGH / Heat Pumps and RefrigeratorsHomeHeat Pumps and Refrigerators · Formula cheatsheetHeat Pumps and RefrigeratorsOne-page formula cheatsheet for exam",
+   "body": "Formula cheatsheet for Heat Pumps and Refrigerators — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Heat Pumps and Refrigerators — DTU 10060 Physics ☰Heat Pumps and Refrigerators — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 3 questions in 2 papersHIGH / Heat Pumps and RefrigeratorsHomeHeat Pumps and Refrigerators · Formula cheatsheetHeat Pumps and RefrigeratorsOne-page formula cheatsheet",
    "tags": [
     "cheatsheet"
    ],
@@ -38124,7 +38125,7 @@
    "topic": "",
    "url": "cheatsheets/kinematics-1d.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Kinematics in One Dimension — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Kinematics in One Dimension — DTU 10060 Physics ☰Kinematics in One Dimension — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 7 questions in 5 papersHIGH / Kinematics in One DimensionHomeKinematics in One Dimension · Formula cheatsheetKinematics in One DimensionOne-page formula cheatsheet for exam revis",
+   "body": "Formula cheatsheet for Kinematics in One Dimension — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Kinematics in One Dimension — DTU 10060 Physics ☰Kinematics in One Dimension — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 7 questions in 5 papersHIGH / Kinematics in One DimensionHomeKinematics in One Dimension · Formula cheatsheetKinematics in One DimensionOne-page formula cheatsheet for e",
    "tags": [
     "cheatsheet"
    ],
@@ -38140,7 +38141,7 @@
    "topic": "",
    "url": "cheatsheets/kinematics-2d.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Kinematics in Two Dimensions — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Kinematics in Two Dimensions — DTU 10060 Physics ☰Kinematics in Two Dimensions — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 8 questions in 5 papersHIGH / Kinematics in Two DimensionsHomeKinematics in Two Dimensions · Formula cheatsheetKinematics in Two DimensionsOne-page formula cheatsheet for exam",
+   "body": "Formula cheatsheet for Kinematics in Two Dimensions — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Kinematics in Two Dimensions — DTU 10060 Physics ☰Kinematics in Two Dimensions — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 8 questions in 5 papersHIGH / Kinematics in Two DimensionsHomeKinematics in Two Dimensions · Formula cheatsheetKinematics in Two DimensionsOne-page formula cheatsheet",
    "tags": [
     "cheatsheet"
    ],
@@ -38156,7 +38157,7 @@
    "topic": "",
    "url": "cheatsheets/magnetic-fields-forces.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Magnetic Fields and Forces — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Magnetic Fields and Forces — DTU 10060 Physics ☰Magnetic Fields and Forces — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 7 questions in 4 papersHIGH / Magnetic Fields and ForcesHomeMagnetic Fields and Forces · Formula cheatsheetMagnetic Fields and ForcesOne-page formula cheatsheet for exam revision. E",
+   "body": "Formula cheatsheet for Magnetic Fields and Forces — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Magnetic Fields and Forces — DTU 10060 Physics ☰Magnetic Fields and Forces — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 7 questions in 4 papersHIGH / Magnetic Fields and ForcesHomeMagnetic Fields and Forces · Formula cheatsheetMagnetic Fields and ForcesOne-page formula cheatsheet for exam re",
    "tags": [
     "cheatsheet"
    ],
@@ -38172,7 +38173,7 @@
    "topic": "",
    "url": "cheatsheets/potential-energy.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Potential Energy and Conservative Forces — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Potential Energy and Conservative Forces — DTU 10060 Physics ☰Potential Energy and Conservative Forces — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 6 questions in 4 papersHIGH / Potential Energy and Conservative ForcesHomePotential Energy and Conservative Forces · Formula cheatsheetPote",
+   "body": "Formula cheatsheet for Potential Energy and Conservative Forces — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Potential Energy and Conservative Forces — DTU 10060 Physics ☰Potential Energy and Conservative Forces — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 6 questions in 4 papersHIGH / Potential Energy and Conservative ForcesHomePotential Energy and Conservative Forces · Formula cheat",
    "tags": [
     "cheatsheet"
    ],
@@ -38188,7 +38189,7 @@
    "topic": "",
    "url": "cheatsheets/rotation.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Rotation, Torque and Angular Momentum — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Rotation, Torque and Angular Momentum — DTU 10060 Physics ☰Rotation, Torque and Angular Momentum — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 7 questions in 4 papersHIGH / Rotation, Torque and Angular MomentumHomeRotation, Torque and Angular Momentum · Formula cheatsheetRotation, Torque an",
+   "body": "Formula cheatsheet for Rotation, Torque and Angular Momentum — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Rotation, Torque and Angular Momentum — DTU 10060 Physics ☰Rotation, Torque and Angular Momentum — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 7 questions in 4 papersHIGH / Rotation, Torque and Angular MomentumHomeRotation, Torque and Angular Momentum · Formula cheatsheetRotation, ",
    "tags": [
     "cheatsheet"
    ],
@@ -38204,7 +38205,7 @@
    "topic": "",
    "url": "cheatsheets/sources-magnetic-field.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Sources of Magnetic Fields — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Sources of Magnetic Fields — DTU 10060 Physics ☰Sources of Magnetic Fields — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 4 questions in 3 papersHIGH / Sources of Magnetic FieldsHomeSources of Magnetic Fields · Formula cheatsheetSources of Magnetic FieldsOne-page formula cheatsheet for exam revision. E",
+   "body": "Formula cheatsheet for Sources of Magnetic Fields — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Sources of Magnetic Fields — DTU 10060 Physics ☰Sources of Magnetic Fields — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 4 questions in 3 papersHIGH / Sources of Magnetic FieldsHomeSources of Magnetic Fields · Formula cheatsheetSources of Magnetic FieldsOne-page formula cheatsheet for exam re",
    "tags": [
     "cheatsheet"
    ],
@@ -38220,7 +38221,7 @@
    "topic": "",
    "url": "cheatsheets/sustainability-flywheels.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Sustainability and Flywheel Energy Storage — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Sustainability and Flywheel Energy Storage — DTU 10060 Physics ☰Sustainability and Flywheel Energy Storage — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: no questions in graded papers; lecture onlyMEDIUM / Sustainability and Flywheel Energy StorageHomeSustainability and Flywheel Energy ",
+   "body": "Formula cheatsheet for Sustainability and Flywheel Energy Storage — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Sustainability and Flywheel Energy Storage — DTU 10060 Physics ☰Sustainability and Flywheel Energy Storage — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: no questions in graded papers; lecture onlyMEDIUM / Sustainability and Flywheel Energy StorageHomeSustainability and Flywhee",
    "tags": [
     "cheatsheet"
    ],
@@ -38236,7 +38237,7 @@
    "topic": "",
    "url": "cheatsheets/thermodynamics.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Thermodynamics — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Thermodynamics — DTU 10060 Physics ☰Thermodynamics — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated Thermodynamics processes cheat sheetAll topicsAll topicsSearch Priority: · Exam relevance: 9 questions in 5 papersHIGH / ThermodynamicsHomeThermodynamics · Formula cheatsheetThermodynamicsOne-page formula cheatsheet for exam revision. Every formula carries its symbol glos",
+   "body": "Formula cheatsheet for Thermodynamics — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Thermodynamics — DTU 10060 Physics ☰Thermodynamics — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated Thermodynamics processes cheat sheetAll topicsAll topicsExam cardSearch Priority: · Exam relevance: 9 questions in 5 papersHIGH / ThermodynamicsHomeThermodynamics · Formula cheatsheetThermodynamicsOne-page formula cheatsheet for exam revision. Every formula carries its sy",
    "tags": [
     "cheatsheet"
    ],
@@ -38268,7 +38269,7 @@
    "topic": "",
    "url": "cheatsheets/uncertainties.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Uncertainties and Experimental Method — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Uncertainties and Experimental Method — DTU 10060 Physics ☰Uncertainties and Experimental Method — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 7 questions in 4 papersHIGH / Uncertainties and Experimental MethodHomeUncertainties and Experimental Method · Formula cheatsheetUncertainties and E",
+   "body": "Formula cheatsheet for Uncertainties and Experimental Method — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Uncertainties and Experimental Method — DTU 10060 Physics ☰Uncertainties and Experimental Method — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 7 questions in 4 papersHIGH / Uncertainties and Experimental MethodHomeUncertainties and Experimental Method · Formula cheatsheetUncertaint",
    "tags": [
     "cheatsheet"
    ],
@@ -38284,13 +38285,622 @@
    "topic": "",
    "url": "cheatsheets/work-and-energy.html",
    "anchor": "",
-   "body": "Formula cheatsheet for Work, Energy and Power — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Work, Energy and Power — DTU 10060 Physics ☰Work, Energy and Power — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsSearch Priority: · Exam relevance: 8 questions in 5 papersHIGH / Work, Energy and PowerHomeWork, Energy and Power · Formula cheatsheetWork, Energy and PowerOne-page formula cheatsheet for exam revision. Every formula carries its",
+   "body": "Formula cheatsheet for Work, Energy and Power — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Work, Energy and Power — DTU 10060 Physics ☰Work, Energy and Power — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated All topicsAll topicsExam cardSearch Priority: · Exam relevance: 8 questions in 5 papersHIGH / Work, Energy and PowerHomeWork, Energy and Power · Formula cheatsheetWork, Energy and PowerOne-page formula cheatsheet for exam revision. Every formula ca",
    "tags": [
     "cheatsheet"
    ],
    "level": "",
    "meta": {},
    "kind": "cheatsheet"
+  },
+  {
+   "id": "exam_mode:kit:timing",
+   "type": "exam_mode",
+   "title": "Topic exam cards",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "timing",
+   "body": "Timing planner — protect the easy marksThe December sitting is four hours and has recently had 24–26 items; the summer sittings were two hours with about 14–15 items. That is roughly . Your job is not to spend ten minutes on every item—it is to finish the paper with time to check.8–10 minutes per item Nominal time per item from the paper front matter. Check the actual time on the day.SittingItemsTimeMinutes/item December 202426240 min9.2December 202524240 min10.0Summer 202414120 min8.6Summer 202515120 min8.0 Your sitting Questions Minutes 9.2 min/itemUse 35–40% of the time on pass 1, 35–40% on",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "timing"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:kit:final-check",
+   "type": "exam_mode",
+   "title": "Topic exam cards",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "final-check",
+   "body": "Final 60 seconds — the checklistTick these in the last minute; your ticks are saved on this device for the next paper. I answered the quantity the question asked for, not a related one. Units and prefixes: SI, requested unit, cm/mm, km/h, atm/L, eV/kWh. Sign convention written before the equation and kept to the end. Angles in degrees/radians as required; \\(\\omega\\) in rad/s; vector direction checked. Precision, uncertainty notation and option format match the request. Limiting case, dimensions and order of magnitude are plausible. Multi-answer: selected every correct option and only the corre",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "final-check"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:kit:stuck",
+   "type": "exam_mode",
+   "title": "If you get stuck — a fixed ladder",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "stuck",
+   "body": "If you get stuck — a fixed ladder Mark the exact quantity requested, including its unit.Re-read the last sentence. Free-body diagram, p–V diagram, field vectors or a number line. Label givens and unknowns.Draw it. Newton, energy, momentum, first law, Faraday, or a direct definition. Write the law before substituting.Choose the system and the law. A wrong dimension usually eliminates two options immediately.Check dimensions and units. Set a mass, angle or distance to zero or infinity; does the answer behave physically?Try a limiting case or symmetry. Forces stalled? Try energy. Energy stalled? ",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "stuck"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:kit:constants",
+   "type": "exam_mode",
+   "title": "Constants, units and notation",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "constants",
+   "body": "Constants, units and notation Course constants. If the paper states a different value, use the paper's value.SymbolValueUnit / note \\(g\\)9.81m/s² course default; some papers state 9.82 or 9.80665.\\(G\\)6.674 × 10⁻¹¹m³ kg⁻¹ s⁻²\\(k\\)8.9876 × 10⁹N m² C⁻² = \\(1/(4\\pi\\epsilon_0)\\)\\(\\epsilon_0\\)8.854 × 10⁻¹²F/m\\(\\mu_0\\)4π × 10⁻⁷T m/A = N/A²\\(e\\)1.602176634 × 10⁻¹⁹C, exact\\(k_B\\)1.380649 × 10⁻²³J/K, exact\\(N_A\\)6.02214076 × 10²³mol⁻¹, exact\\(R\\)8.314462618J/(mol K), gas constant\\(c\\)2.99792458 × 10⁸m/s, exact\\(h\\)6.62607015 × 10⁻³⁴J s, exact\\(\\sigma_{\\rm SB}\\)5.670374419 × 10⁻⁸W m⁻² K⁻⁴ Conversions th",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "constants"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:kit:uncertainty",
+   "type": "exam_mode",
+   "title": "Uncertainty card — decide before calculating",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "uncertainty",
+   "body": "Uncertainty card — decide before calculating In-exam decision table for the uncertainty questions.SituationUseDo not Two measured inputsindependentAdd contributions in quadrature: \\(\\delta z_{\\rm ind}=\\sqrt{\\sum(\\partial f/\\partial x_i)^2\\delta x_i^2}\\).Add absolute uncertainties linearly.Two outputs share a measured inputErrors are correlated; add signed contributions linearly: \\(\\delta z=\\sum(\\partial f/\\partial x_i)\\delta x_i\\).Treat the shared input as two independent errors.Repeated measurements of one quantityScatter is \\(\\sigma\\); uncertainty of the mean is \\(\\sigma/\\sqrt N\\).Quote \\(\\s",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "uncertainty"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:kit:multi-answer",
+   "type": "exam_mode",
+   "title": "Multi-answer items — judge every option on its own",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "multi-answer",
+   "body": "Multi-answer items — judge every option on its own Do Read the instruction: “select all that apply”, “which be correct”, “which be correct”.canmustMark each option T / F / special-case independently.Select every option you can justify and only those.Check units, signs and limiting cases in each option. Do not Stop after finding one correct option.Reject a statement just because it is unusual or conditional.Add a second option merely to avoid leaving it blank when there is no penalty; a wrong inclusion can lose partial credit.Assume a shared-stem multi-answer item uses the same key as its neigh",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "multi-answer"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:kit:shared-stems",
+   "type": "exam_mode",
+   "title": "Shared-stem workflow — the cheapest marks in the paper",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "shared-stems",
+   "body": "Shared-stem workflow — the cheapest marks in the paperA shared stem is a scenario followed by three or four separate items. Decode the stem once and you have already done most of the work for the group. The largest stems in the corpus are August 2017 Q12–Q15, May 2019 Q1–Q4 and Q16–Q19, May 2020 Q7–Q10 and Q15–Q18, December 2025 Q16–Q18, Q21–Q22 and Q23–Q24, and the training set's Q15–Q17. Write the givens, the geometry, the sign convention and the unknowns on your rough sheet.Decode once. One diagram with labels serves the whole group.Draw once. Each sub-item has its own requested quantity an",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "shared-stems"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:kit:marking",
+   "type": "exam_mode",
+   "title": "Marking rules — how to answer when unsure",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "marking",
+   "body": "Marking rules — how to answer when unsure Format as stated in the papers; the next sitting's rules are on its own front page.RegimeWrong answerBlank / “Do not know”Multi-answerIn-exam strategy May 2017 – Summer 2024Negative markingNeutral “Do not know”Some multi-correct; read the key noteDo not guess blindly. Answer only when you can justify the choice; use “Do not know” when you cannot eliminate enough options. Summer 2025 – December 2025No negative markingNo “Do not know” optionPartial credit for a correct subsetAttempt every item. Select only options you can justify; do not pad a multi-answ",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "marking"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:generators-motors",
+   "type": "exam_mode",
+   "title": "Generators and Electric Motors — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "generators-motors",
+   "url": "exam-mode/index.html",
+   "anchor": "card-generators-motors",
+   "body": "generators and electric motors generators-motors no past-paper evidence: decide whether the device converts mechanical→electrical (generator) or electrical→mechanical (motor), then apply faraday or torque/back-emf. syllabus only rotating coil / generator use \\(\\varepsilon_0=nba\\omega\\), \\(\\omega=2\\pi f\\), \\(\\varepsilon=\\varepsilon_0\\sin\\omega t\\). motional emf / rail use \\(\\varepsilon=b\\ell v\\), \\(i=\\varepsilon/r\\), braking force \\(b^2\\ell^2v/r\\). motor torque use \\(\\tau=niab\\sin\\theta\\) and \\(\\tau_{\\rm max}=niab\\). motor current / back emf use \\(i=(v-\\varepsilon_{\\rm mod})/r\\); at stall \\(i=v",
+   "tags": [
+    "exam",
+    "exam_card",
+    "generators-motors"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "generators-motors"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:sustainability-flywheels",
+   "type": "exam_mode",
+   "title": "Sustainability and Flywheel Energy Storage — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "sustainability-flywheels",
+   "url": "exam-mode/index.html",
+   "anchor": "card-sustainability-flywheels",
+   "body": "sustainability and flywheel energy storage sustainability-flywheels no past-paper evidence: use the stress limit of a thin rotating hoop, and distinguish energy per volume from energy per mass. syllabus only stored rotational energy use \\(e=\\tfrac12i\\omega^2\\); choose hoop or disc \\(i\\). maximum speed from material strength use \\(\\omega_{\\max}=\\sqrt{\\sigma_{\\max}/(\\rho r^2)}\\). energy density of a flywheel use \\(e/v=\\sigma_{\\max}/2\\) and \\(e/m=\\sigma_{\\max}/(2\\rho)\\) for an ideal thin hoop. safety factor use \\(\\sigma_{\\rm allow}=\\sigma_{\\rm tabulated}/n_{\\rm safety}\\). mass or geometry scaling",
+   "tags": [
+    "exam",
+    "exam_card",
+    "sustainability-flywheels"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "sustainability-flywheels"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:equations-of-motion",
+   "type": "exam_mode",
+   "title": "Equations of Motion and Numerical Simulation — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "equations-of-motion",
+   "url": "exam-mode/index.html",
+   "anchor": "card-equations-of-motion",
+   "body": "equations of motion and numerical simulation equations-of-motion no past-paper evidence: update velocity before position (euler–cromer), check the time step and watch energy drift. syllabus only numerical solution / euler method use \\(v_{i+1}=v_i+a(x_i)\\delta t\\), then \\(x_{i+1}=x_i+v_{i+1}\\delta t\\) (euler–cromer). energy drift in an orbit/oscillator explicit euler gains energy systematically; use a symplectic method. damped motion use \\(m\\ddot x+b\\dot x+kx=f(t)\\); linear drag \\(f_d=-bv\\). resonance / forced oscillation use amplitude denominator with \\((\\omega_0^2-\\omega^2)^2+(b\\omega/m)^2\\).",
+   "tags": [
+    "exam",
+    "exam_card",
+    "equations-of-motion"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "equations-of-motion"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:potential-energy",
+   "type": "exam_mode",
+   "title": "Potential Energy and Conservative Forces — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "potential-energy",
+   "url": "exam-mode/index.html",
+   "anchor": "card-potential-energy",
+   "body": "potential energy and conservative forces potential-energy a conservative force has a potential: \\(f=-du/dx\\); use energy conservation for motion and equilibrium from the slope of \\(u\\). light conservative vs nonconservative force check path independence or \\(\\partial f_y/\\partial x=\\partial f_x/\\partial y\\). force from a potential use \\(f_x=-du/dx\\) and \\(f_y=-\\partial u/\\partial y\\) in 2d. equilibrium or stability set \\(du/dx=0\\); stable if \\(u''>0\\), unstable if \\(u''<0\\). turning point or speed at position use \\(k=e-u\\); turning point at \\(k=0\\). spring or gravity use \\(u_s=\\tfrac12kx^2\\), ",
+   "tags": [
+    "exam",
+    "exam_card",
+    "potential-energy"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "potential-energy"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:sources-magnetic-field",
+   "type": "exam_mode",
+   "title": "Sources of Magnetic Fields — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "sources-magnetic-field",
+   "url": "exam-mode/index.html",
+   "anchor": "card-sources-magnetic-field",
+   "body": "sources of magnetic fields sources-magnetic-field find the field of each source at the point, add the vectors, and use right-hand-rule directions before magnitudes. light long straight wire use \\(b=\\mu_0i/(2\\pi r)\\); direction from the right-hand grip rule. circular loop at centre/on axis use \\(b=\\mu_0i/(2r)\\) at the centre; full axis formula off centre. solenoid or toroid use \\(b=\\mu_0ni\\), with \\(n=n/l\\) turns per metre. two parallel wires find each field and add/subtract vectors; force per length \\(\\mu_0i_1i_2/(2\\pi r)\\). finite segment / biot–savart use the segment formula or integrate; di",
+   "tags": [
+    "exam",
+    "exam_card",
+    "sources-magnetic-field"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "sources-magnetic-field"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:electric-potential-currents",
+   "type": "exam_mode",
+   "title": "Electric Potential and Currents — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "electric-potential-currents",
+   "url": "exam-mode/index.html",
+   "anchor": "card-electric-potential-currents",
+   "body": "electric potential and currents electric-potential-currents potential is scalar energy per charge; electric field points from high to low potential. then use current/resistance for circuits. light potential from point charges use \\(v=k\\sum q_i/r_i\\) as a scalar sum with signs. field from potential or potential difference use \\(e=-dv/dx\\) or \\(e=|\\delta v|/d\\) for a uniform field. work or energy of a charge use \\(\\delta u=q\\delta v\\); field work is \\(-q\\delta v\\). current in a wire use \\(i=dq/dt\\), \\(j=i/a\\), \\(i=n|q|av_d\\). resistance of a wire use \\(r=\\rho l/a\\), with \\(a\\) from the diameter.",
+   "tags": [
+    "exam",
+    "exam_card",
+    "electric-potential-currents"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "electric-potential-currents"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:energy-conservation",
+   "type": "exam_mode",
+   "title": "Energy Conservation — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "energy-conservation",
+   "url": "exam-mode/index.html",
+   "anchor": "card-energy-conservation",
+   "body": "energy conservation energy-conservation define the system and write one energy balance: initial mechanical energy + nonconservative work = final mechanical energy + losses. light no friction or external work use \\(k_1+u_1=k_2+u_2\\). friction, drag or other loss use \\(\\delta k+\\delta u=w_{\\rm nc}\\); thermal energy is \\(-w_f\\). loop / track with normal force use energy for speed, then newton's second law for the normal/contact force. mass dropped onto a spring use \\(mg(h+d)=\\tfrac12kd^2\\) with the spring-compression distance \\(d\\). energy graph read total mechanical energy; the gap to \\(k+u\\) is",
+   "tags": [
+    "exam",
+    "exam_card",
+    "energy-conservation"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "energy-conservation"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:electromagnetic-induction",
+   "type": "exam_mode",
+   "title": "Electromagnetic Induction — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "electromagnetic-induction",
+   "url": "exam-mode/index.html",
+   "anchor": "card-electromagnetic-induction",
+   "body": "electromagnetic induction electromagnetic-induction find the flux and differentiate it before deciding the direction; resistance sets current, not emf. light changing magnetic field through a loop use \\(\\varepsilon=-n\\,d\\phi/dt\\), \\(\\phi=ba\\cos\\theta\\). loop area changes, \\(b\\) constant differentiate \\(a(t)\\); watch squares like \\(a=a^2\\). rod moving on rails use \\(\\varepsilon=b\\ell v\\), \\(i=\\varepsilon/r\\), braking force \\(b^2\\ell^2v/r\\). rotating coil / ac generator use \\(\\varepsilon_0=nba\\omega\\) and \\(\\varepsilon=\\varepsilon_0\\sin\\omega t\\). direction of induced current lenz: oppose the ch",
+   "tags": [
+    "exam",
+    "exam_card",
+    "electromagnetic-induction"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "electromagnetic-induction"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:work-and-energy",
+   "type": "exam_mode",
+   "title": "Work, Energy and Power — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "work-and-energy",
+   "url": "exam-mode/index.html",
+   "anchor": "card-work-and-energy",
+   "body": "work, energy and power work-and-energy identify the force, the displacement and the angle between them; use the work–energy theorem for the net work. light constant force at an angle use \\(w=fs\\cos\\varphi\\); only the force component along displacement does work. variable force or force-displacement graph use \\(w=\\int f\\,dx\\); area under the graph. speed changes after a known displacement use \\(w_{\\rm net}=\\delta k\\). power, time or speed relationship use \\(p=fv\\cos\\varphi\\) or \\(p_{\\rm avg}=w/\\delta t\\). friction does negative work use \\(w_f=-\\mu_kns\\) with the normal force for that surface. s",
+   "tags": [
+    "exam",
+    "exam_card",
+    "work-and-energy"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "work-and-energy"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:gravitation",
+   "type": "exam_mode",
+   "title": "Gravitation — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "gravitation",
+   "url": "exam-mode/index.html",
+   "anchor": "card-gravitation",
+   "body": "gravitation gravitation use the inverse-square law and the negative gravitational potential energy with zero at infinity; measure r from the centre. light two masses / weight at altitude use \\(f=gm_1m_2/r^2\\) and \\(g=gm/r^2\\); \\(r\\) includes planet radius. satellite / circular orbit use \\(v=\\sqrt{gm/r}\\), \\(t=2\\pi\\sqrt{r^3/gm}\\), \\(e=-gmm/(2r)\\). escape speed use \\(v_{\\rm esc}=\\sqrt{2gm/r}\\); total energy zero. gravitational potential energy use \\(u=-gmm/r\\) with \\(u(\\infty)=0\\). kepler's third law use \\(t^2/a^3=4\\pi^2/(gm)\\); \\(a\\) is semi-major axis. inside a uniform sphere use \\(g\\propto r\\",
+   "tags": [
+    "exam",
+    "exam_card",
+    "gravitation"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "gravitation"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:electric-charges-fields",
+   "type": "exam_mode",
+   "title": "Electric Charges and Fields — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "electric-charges-fields",
+   "url": "exam-mode/index.html",
+   "anchor": "card-electric-charges-fields",
+   "body": "electric charges and fields electric-charges-fields decide first whether the charge creates the field (source) or feels it (test), then add fields as vectors. standard point charge or small charged sphere use \\(e=k|q|/r^2\\); direction from the sign of the source. force on a test charge use \\(\\vec f=q\\vec e\\), including the sign of the test charge. several charges superpose electric fields as vectors; zero field at the centre does not mean zero everywhere. line, ring, disk or sheet use the standard geometry formula; sheet field is \\(\\sigma/(2\\epsilon_0)\\) per sheet. charge moving in a uniform f",
+   "tags": [
+    "exam",
+    "exam_card",
+    "electric-charges-fields"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "electric-charges-fields"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:harmonic-motion",
+   "type": "exam_mode",
+   "title": "Harmonic Motion and Oscillations — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "harmonic-motion",
+   "url": "exam-mode/index.html",
+   "anchor": "card-harmonic-motion",
+   "body": "harmonic motion and oscillations harmonic-motion if the restoring force is linear and opposite displacement, write \\(\\ddot x=-\\omega^2x\\); then get \\(\\omega,t,a,\\phi\\) from the initial conditions. standard mass on an ideal spring use \\(\\omega=\\sqrt{k/m}\\), \\(t=2\\pi\\sqrt{m/k}\\), independent of amplitude. small-angle pendulum or physical pendulum use \\(t=2\\pi\\sqrt{l/g}\\) or \\(t=2\\pi\\sqrt{i/(mgd)}\\). amplitude and phase from \\(x_0,v_0\\) use \\(a=\\sqrt{x_0^2+(v_0/\\omega)^2}\\) and \\(\\tan\\phi=\\ldots\\). energy at a position/speed use \\(e=\\tfrac12ka^2\\) and \\(x^2+v^2/\\omega^2=a^2\\). damping / damping r",
+   "tags": [
+    "exam",
+    "exam_card",
+    "harmonic-motion"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "harmonic-motion"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:heat-pumps",
+   "type": "exam_mode",
+   "title": "Heat Pumps and Refrigerators — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "heat-pumps",
+   "url": "exam-mode/index.html",
+   "anchor": "card-heat-pumps",
+   "body": "heat pumps and refrigerators heat-pumps a reversed engine: write the energy balance \\(q_h=q_c+w\\) and identify whether the question asks for heating cop or cooling cop. standard refrigerator extracts heat from cold space use \\(k_r=q_c/w\\), not \\(k_p\\). heat pump delivers heat to warm space use \\(k_p=q_h/w=k_r+1\\). ideal/carnot comparison use kelvin temperatures in \\(t_h/(t_h-t_c)\\) or \\(t_c/(t_h-t_c)\\). real device below carnot use the given cop or efficiency; a real cop is below the carnot bound. seasonal or time-averaged heating use scop = total heat delivered / total electrical energy. whic",
+   "tags": [
+    "exam",
+    "exam_card",
+    "heat-pumps"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "heat-pumps"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:magnetic-fields-forces",
+   "type": "exam_mode",
+   "title": "Magnetic Fields and Forces — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "magnetic-fields-forces",
+   "url": "exam-mode/index.html",
+   "anchor": "card-magnetic-fields-forces",
+   "body": "magnetic fields and forces magnetic-fields-forces magnetic force is perpendicular to velocity and does no work: get the direction from the right-hand rule and the charge sign, then use geometry. standard moving charge in a magnetic field use \\(f=|q|vb\\sin\\theta\\); speed stays constant, path curves. charged particle in a circular orbit use \\(r=mv/(|q|b)\\), \\(t=2\\pi m/(|q|b)\\). current-carrying wire in a field use \\(f=ilb\\sin\\theta\\) or the vector cross product. current loop or coil use \\(\\tau=niab\\sin\\theta\\), \\(u=-\\vec\\mu\\cdot\\vec b\\). crossed electric and magnetic fields zero net force when \\",
+   "tags": [
+    "exam",
+    "exam_card",
+    "magnetic-fields-forces"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "magnetic-fields-forces"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:uncertainties",
+   "type": "exam_mode",
+   "title": "Uncertainties and Experimental Method — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "uncertainties",
+   "url": "exam-mode/index.html",
+   "anchor": "card-uncertainties",
+   "body": "uncertainties and experimental method uncertainties write the function and check whether the inputs are independent; quadrature for independent, signed linear combination for shared inputs. standard two independent measured inputs add contributions in quadrature. two outputs share a measured input treat errors as correlated; add signed contributions linearly. repeated measurements distinguish scatter \\(\\sigma\\) from standard error of the mean \\(\\sigma/\\sqrt n\\). compare a result with a reference use \\(z=(x-\\mu)/\\delta x\\); |z| ≤ 2 consistent, 2–3 grey, >3 reject. random and systematic errors c",
+   "tags": [
+    "exam",
+    "exam_card",
+    "uncertainties"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "uncertainties"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:kinematics-2d",
+   "type": "exam_mode",
+   "title": "Kinematics in Two Dimensions — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "kinematics-2d",
+   "url": "exam-mode/index.html",
+   "anchor": "card-kinematics-2d",
+   "body": "kinematics in two dimensions kinematics-2d split the motion into independent x and y equations; time is the link between them. standard projectile motion use \\(a_x=0\\), \\(a_y=-g\\); solve vertical motion for time, then horizontal for range. launched from a height or landing lower use the general \\(y(t)\\) equation; do not assume the range formula for equal heights. circular motion use \\(a_c=v^2/r=\\omega^2r\\); speed constant only if tangential acceleration is zero. relative velocity / river crossing add vectors: \\(\\vec v_{\\rm ground}=\\vec v_{\\rm air}+\\vec v_{\\rm wind}\\). curved path with changing",
+   "tags": [
+    "exam",
+    "exam_card",
+    "kinematics-2d"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "kinematics-2d"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:collisions",
+   "type": "exam_mode",
+   "title": "Collisions and Momentum — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "collisions",
+   "url": "exam-mode/index.html",
+   "anchor": "card-collisions",
+   "body": "collisions and momentum collisions isolated collision: momentum is always conserved; energy only if elastic; check the masses and directions before using special-case formulas. revise first short interaction / impact / explosion use impulse \\(j=\\delta p\\) or momentum conservation. elastic collision conserve momentum and kinetic energy; in 1d use \\(v_{1i}-v_{2i}=-(v_{1f}-v_{2f})\\). perfectly inelastic common final velocity \\(v_f=(m_1v_1+m_2v_2)/(m_1+m_2)\\). 2d collision or explosion conserve momentum separately in \\(x\\) and \\(y\\); draw a vector triangle. energy split / ratio question use \\(k=p^",
+   "tags": [
+    "exam",
+    "exam_card",
+    "collisions"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "collisions"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:rotation",
+   "type": "exam_mode",
+   "title": "Rotation, Torque and Angular Momentum — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "rotation",
+   "url": "exam-mode/index.html",
+   "anchor": "card-rotation",
+   "body": "rotation, torque and angular momentum rotation a rigid body on a fixed axis: find the axis, the moment of inertia about that axis, then use torque or angular momentum. revise first rigid body rotating about an axis find \\(i\\) about that axis; use \\(\\sum\\tau=i\\alpha\\). rolling without slipping use \\(v=r\\omega\\), \\(a=r\\alpha\\), and keep both translational and rotational ke. no external torque / collision conserve \\(l=i\\omega\\); a perfectly inelastic spin-up conserves \\(l\\), not \\(k\\). pulley with mass or hanging block use both \\(\\tau=i\\alpha\\) for the pulley and \\(f=ma\\) for the block. work / po",
+   "tags": [
+    "exam",
+    "exam_card",
+    "rotation"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "rotation"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:kinematics-1d",
+   "type": "exam_mode",
+   "title": "Kinematics in One Dimension — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "kinematics-1d",
+   "url": "exam-mode/index.html",
+   "anchor": "card-kinematics-1d",
+   "body": "kinematics in one dimension kinematics-1d constant acceleration: list the three knowns, choose the equation missing the fourth, and keep one sign convention. revise first constant acceleration / free fall use the four constant-\\(a\\) equations. graph of \\(x(t)\\) or \\(v(t)\\) slope of \\(v(t)\\) is \\(a\\); area under \\(v(t)\\) is \\(\\delta x\\). variable acceleration use \\(v=v_0+\\int a\\,dt\\) and \\(\\delta x=\\int v\\,dt\\); do not use constant-\\(a\\) equations. two objects or relative motion use \\(v_{ab}=v_a-v_b\\) on a common axis. maximum height / apex at the apex \\(v=0\\), but \\(a=-g\\) still acts. piecewis",
+   "tags": [
+    "exam",
+    "exam_card",
+    "kinematics-1d"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "kinematics-1d"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:forces",
+   "type": "exam_mode",
+   "title": "Forces and Newton's Laws — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "forces",
+   "url": "exam-mode/index.html",
+   "anchor": "card-forces",
+   "body": "forces and newton's laws forces choose the system boundary first, draw every real interaction, then write \\(\\sum f=ma\\) along the chosen axes. revise first free-body diagram or number of forces list weight, contacts, applied pulls, then use newton's third law. stack or connected bodies choose the whole system for \\(a\\), then isolate one part for an internal force. incline or rope at an angle resolve perpendicular to the surface first: \\(n=mg\\cos\\theta\\). friction is static or just about to slip use \\(f_s\\le\\mu_s n\\), not \\(f_k=\\mu_k n\\). circular path or banked curve use \\(a_c=v^2/r\\) and \\(\\t",
+   "tags": [
+    "exam",
+    "exam_card",
+    "forces"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "forces"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:card:thermodynamics",
+   "type": "exam_mode",
+   "title": "Thermodynamics — exam card",
+   "subtitle": "Triggers, formulas, traps and 60-second check",
+   "topic": "thermodynamics",
+   "url": "exam-mode/index.html",
+   "anchor": "card-thermodynamics",
+   "body": "thermodynamics thermodynamics a cycle or process problem: label every leg, then apply the first law with the course sign convention. revise first \\(p\\) constant isobaric: \\(w=p\\delta v\\), \\(q=nc_p\\delta t\\). \\(v\\) constant isochoric: \\(w=0\\), \\(q=\\delta e\\). \\(t\\) constant isothermal ideal gas: \\(\\delta e=0\\), \\(w=nrt\\ln(v_2/v_1)\\). \\(q=0\\) stated adiabatic: \\(pv^\\gamma=\\text{const}\\), \\(\\delta e=-w\\). heating curve with a plateau use \\(q=ml\\), not \\(mc\\delta t\\), on the plateau. engine / refrigerator / cop use \\(e=w/q_h\\) or \\(k=q_c/w\\); carnot bound uses kelvin. entropy of system plus surrou",
+   "tags": [
+    "exam",
+    "exam_card",
+    "thermodynamics"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "card",
+    "slug": "thermodynamics"
+   },
+   "kind": "exam_mode"
   },
   {
    "id": "exam:0",
@@ -57447,7 +58057,7 @@
    "topic": "",
    "url": "quick-recaps/collisions.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Collisions and Momentum — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Collisions and Momentum — 5-Minute Recap — DTU 10060 Physics ☰Collisions and Momentum — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Collisions and MomentumHomeCollisions and Momentum · Quick recap (5-minute read)Collisions and MomentumRapid exam-focused revision for C",
+   "body": "Five-minute exam recap for Collisions and Momentum — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Collisions and Momentum — 5-Minute Recap — DTU 10060 Physics ☰Collisions and Momentum — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Collisions and MomentumHomeCollisions and Momentum · Quick recap (5-minute read)Collisions and MomentumRapid exam-focused revis",
    "tags": [
     "quick_recap"
    ],
@@ -57463,7 +58073,7 @@
    "topic": "",
    "url": "quick-recaps/electric-charges-fields.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Electric Charges and Fields — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electric Charges and Fields — 5-Minute Recap — DTU 10060 Physics ☰Electric Charges and Fields — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetElectricity relationships cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Electric Charges and FieldsHomeElectric Charges and Fields · Quick recap (5-minute read)",
+   "body": "Five-minute exam recap for Electric Charges and Fields — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electric Charges and Fields — 5-Minute Recap — DTU 10060 Physics ☰Electric Charges and Fields — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetElectricity relationships cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electric Charges and FieldsHomeElectric Charges and Fields · Quick recap (5-min",
    "tags": [
     "quick_recap"
    ],
@@ -57479,7 +58089,7 @@
    "topic": "",
    "url": "quick-recaps/electric-potential-currents.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Electric Potential and Currents — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electric Potential and Currents — 5-Minute Recap — DTU 10060 Physics ☰Electric Potential and Currents — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetElectricity relationships cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Electric Potential and CurrentsHomeElectric Potential and Currents · Quick r",
+   "body": "Five-minute exam recap for Electric Potential and Currents — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electric Potential and Currents — 5-Minute Recap — DTU 10060 Physics ☰Electric Potential and Currents — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetElectricity relationships cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electric Potential and CurrentsHomeElectric Potential and Currents ",
    "tags": [
     "quick_recap"
    ],
@@ -57495,7 +58105,7 @@
    "topic": "",
    "url": "quick-recaps/electromagnetic-induction.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Electromagnetic Induction — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electromagnetic Induction — 5-Minute Recap — DTU 10060 Physics ☰Electromagnetic Induction — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Electromagnetic InductionHomeElectromagnetic Induction · Quick recap (5-minute read)Electromagnetic InductionRapid exam-focused re",
+   "body": "Five-minute exam recap for Electromagnetic Induction — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electromagnetic Induction — 5-Minute Recap — DTU 10060 Physics ☰Electromagnetic Induction — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electromagnetic InductionHomeElectromagnetic Induction · Quick recap (5-minute read)Electromagnetic InductionRapid exam-f",
    "tags": [
     "quick_recap"
    ],
@@ -57511,7 +58121,7 @@
    "topic": "",
    "url": "quick-recaps/energy-conservation.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Energy Conservation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Energy Conservation — 5-Minute Recap — DTU 10060 Physics ☰Energy Conservation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readMEDIUM / Energy ConservationHomeEnergy Conservation · Quick recap (5-minute read)Energy ConservationRapid exam-focused revision for Energy Conservation. Th",
+   "body": "Five-minute exam recap for Energy Conservation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Energy Conservation — 5-Minute Recap — DTU 10060 Physics ☰Energy Conservation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / Energy ConservationHomeEnergy Conservation · Quick recap (5-minute read)Energy ConservationRapid exam-focused revision for Energy Conserv",
    "tags": [
     "quick_recap"
    ],
@@ -57527,7 +58137,7 @@
    "topic": "",
    "url": "quick-recaps/equations-of-motion.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Equations of Motion and Numerical Simulation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Equations of Motion and Numerical Simulation — 5-Minute Recap — DTU 10060 Physics ☰Equations of Motion and Numerical Simulation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Equations of Motion and Numerical SimulationHomeEquations of Motion and N",
+   "body": "Five-minute exam recap for Equations of Motion and Numerical Simulation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Equations of Motion and Numerical Simulation — 5-Minute Recap — DTU 10060 Physics ☰Equations of Motion and Numerical Simulation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Equations of Motion and Numerical SimulationHomeEquations of Mot",
    "tags": [
     "quick_recap"
    ],
@@ -57543,7 +58153,7 @@
    "topic": "",
    "url": "quick-recaps/forces.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Forces and Newton's Laws — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Forces and Newton's Laws — 5-Minute Recap — DTU 10060 Physics ☰Forces and Newton's Laws — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Forces and Newton's LawsHomeForces and Newton's Laws · Quick recap (5-minute read)Forces and Newton's LawsRapid exam-focused revision",
+   "body": "Five-minute exam recap for Forces and Newton's Laws — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Forces and Newton's Laws — 5-Minute Recap — DTU 10060 Physics ☰Forces and Newton's Laws — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Forces and Newton's LawsHomeForces and Newton's Laws · Quick recap (5-minute read)Forces and Newton's LawsRapid exam-focused",
    "tags": [
     "quick_recap"
    ],
@@ -57559,7 +58169,7 @@
    "topic": "",
    "url": "quick-recaps/generators-motors.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Generators and Electric Motors — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Generators and Electric Motors — 5-Minute Recap — DTU 10060 Physics ☰Generators and Electric Motors — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Generators and Electric MotorsHomeGenerators and Electric Motors · Quick recap (5-minute read)Generators and Electr",
+   "body": "Five-minute exam recap for Generators and Electric Motors — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Generators and Electric Motors — 5-Minute Recap — DTU 10060 Physics ☰Generators and Electric Motors — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Generators and Electric MotorsHomeGenerators and Electric Motors · Quick recap (5-minute read)Generators a",
    "tags": [
     "quick_recap"
    ],
@@ -57575,7 +58185,7 @@
    "topic": "",
    "url": "quick-recaps/gravitation.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Gravitation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Gravitation — 5-Minute Recap — DTU 10060 Physics ☰Gravitation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readMEDIUM / GravitationHomeGravitation · Quick recap (5-minute read)GravitationRapid exam-focused revision for Gravitation. The paragraph summary, three things to remember, formula f",
+   "body": "Five-minute exam recap for Gravitation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Gravitation — 5-Minute Recap — DTU 10060 Physics ☰Gravitation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / GravitationHomeGravitation · Quick recap (5-minute read)GravitationRapid exam-focused revision for Gravitation. The paragraph summary, three things to remember, ",
    "tags": [
     "quick_recap"
    ],
@@ -57591,7 +58201,7 @@
    "topic": "",
    "url": "quick-recaps/harmonic-motion.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Harmonic Motion and Oscillations — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Harmonic Motion and Oscillations — 5-Minute Recap — DTU 10060 Physics ☰Harmonic Motion and Oscillations — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Harmonic Motion and OscillationsHomeHarmonic Motion and Oscillations · Quick recap (5-minute read)Harmonic Mo",
+   "body": "Five-minute exam recap for Harmonic Motion and Oscillations — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Harmonic Motion and Oscillations — 5-Minute Recap — DTU 10060 Physics ☰Harmonic Motion and Oscillations — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Harmonic Motion and OscillationsHomeHarmonic Motion and Oscillations · Quick recap (5-minute read)Ha",
    "tags": [
     "quick_recap"
    ],
@@ -57607,7 +58217,7 @@
    "topic": "",
    "url": "quick-recaps/heat-pumps.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Heat Pumps and Refrigerators — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Heat Pumps and Refrigerators — 5-Minute Recap — DTU 10060 Physics ☰Heat Pumps and Refrigerators — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Heat Pumps and RefrigeratorsHomeHeat Pumps and Refrigerators · Quick recap (5-minute read)Heat Pumps and RefrigeratorsRap",
+   "body": "Five-minute exam recap for Heat Pumps and Refrigerators — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Heat Pumps and Refrigerators — 5-Minute Recap — DTU 10060 Physics ☰Heat Pumps and Refrigerators — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Heat Pumps and RefrigeratorsHomeHeat Pumps and Refrigerators · Quick recap (5-minute read)Heat Pumps and Refrige",
    "tags": [
     "quick_recap"
    ],
@@ -57623,7 +58233,7 @@
    "topic": "",
    "url": "quick-recaps/kinematics-1d.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Kinematics in One Dimension — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Kinematics in One Dimension — 5-Minute Recap — DTU 10060 Physics ☰Kinematics in One Dimension — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Kinematics in One DimensionHomeKinematics in One Dimension · Quick recap (5-minute read)Kinematics in One DimensionRapid exa",
+   "body": "Five-minute exam recap for Kinematics in One Dimension — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Kinematics in One Dimension — 5-Minute Recap — DTU 10060 Physics ☰Kinematics in One Dimension — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Kinematics in One DimensionHomeKinematics in One Dimension · Quick recap (5-minute read)Kinematics in One Dimension",
    "tags": [
     "quick_recap"
    ],
@@ -57639,7 +58249,7 @@
    "topic": "",
    "url": "quick-recaps/kinematics-2d.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Kinematics in Two Dimensions — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Kinematics in Two Dimensions — 5-Minute Recap — DTU 10060 Physics ☰Kinematics in Two Dimensions — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Kinematics in Two DimensionsHomeKinematics in Two Dimensions · Quick recap (5-minute read)Kinematics in Two DimensionsRap",
+   "body": "Five-minute exam recap for Kinematics in Two Dimensions — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Kinematics in Two Dimensions — 5-Minute Recap — DTU 10060 Physics ☰Kinematics in Two Dimensions — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Kinematics in Two DimensionsHomeKinematics in Two Dimensions · Quick recap (5-minute read)Kinematics in Two Dime",
    "tags": [
     "quick_recap"
    ],
@@ -57655,7 +58265,7 @@
    "topic": "",
    "url": "quick-recaps/magnetic-fields-forces.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Magnetic Fields and Forces — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Magnetic Fields and Forces — 5-Minute Recap — DTU 10060 Physics ☰Magnetic Fields and Forces — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Magnetic Fields and ForcesHomeMagnetic Fields and Forces · Quick recap (5-minute read)Magnetic Fields and ForcesRapid exam-focu",
+   "body": "Five-minute exam recap for Magnetic Fields and Forces — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Magnetic Fields and Forces — 5-Minute Recap — DTU 10060 Physics ☰Magnetic Fields and Forces — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Magnetic Fields and ForcesHomeMagnetic Fields and Forces · Quick recap (5-minute read)Magnetic Fields and ForcesRapid ",
    "tags": [
     "quick_recap"
    ],
@@ -57671,7 +58281,7 @@
    "topic": "",
    "url": "quick-recaps/potential-energy.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Potential Energy and Conservative Forces — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Potential Energy and Conservative Forces — 5-Minute Recap — DTU 10060 Physics ☰Potential Energy and Conservative Forces — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Potential Energy and Conservative ForcesHomePotential Energy and Conservative Forces ",
+   "body": "Five-minute exam recap for Potential Energy and Conservative Forces — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Potential Energy and Conservative Forces — 5-Minute Recap — DTU 10060 Physics ☰Potential Energy and Conservative Forces — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Potential Energy and Conservative ForcesHomePotential Energy and Conservativ",
    "tags": [
     "quick_recap"
    ],
@@ -57687,7 +58297,7 @@
    "topic": "",
    "url": "quick-recaps/rotation.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Rotation, Torque and Angular Momentum — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Rotation, Torque and Angular Momentum — 5-Minute Recap — DTU 10060 Physics ☰Rotation, Torque and Angular Momentum — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Rotation, Torque and Angular MomentumHomeRotation, Torque and Angular Momentum · Quick recap (",
+   "body": "Five-minute exam recap for Rotation, Torque and Angular Momentum — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Rotation, Torque and Angular Momentum — 5-Minute Recap — DTU 10060 Physics ☰Rotation, Torque and Angular Momentum — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Rotation, Torque and Angular MomentumHomeRotation, Torque and Angular Momentum · Quic",
    "tags": [
     "quick_recap"
    ],
@@ -57703,7 +58313,7 @@
    "topic": "",
    "url": "quick-recaps/sources-magnetic-field.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Sources of Magnetic Fields — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Sources of Magnetic Fields — 5-Minute Recap — DTU 10060 Physics ☰Sources of Magnetic Fields — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Sources of Magnetic FieldsHomeSources of Magnetic Fields · Quick recap (5-minute read)Sources of Magnetic FieldsRapid exam-focu",
+   "body": "Five-minute exam recap for Sources of Magnetic Fields — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Sources of Magnetic Fields — 5-Minute Recap — DTU 10060 Physics ☰Sources of Magnetic Fields — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Sources of Magnetic FieldsHomeSources of Magnetic Fields · Quick recap (5-minute read)Sources of Magnetic FieldsRapid ",
    "tags": [
     "quick_recap"
    ],
@@ -57719,7 +58329,7 @@
    "topic": "",
    "url": "quick-recaps/sustainability-flywheels.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Sustainability and Flywheel Energy Storage — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Sustainability and Flywheel Energy Storage — 5-Minute Recap — DTU 10060 Physics ☰Sustainability and Flywheel Energy Storage — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readMEDIUM / Sustainability and Flywheel Energy StorageHomeSustainability and Flywheel Ene",
+   "body": "Five-minute exam recap for Sustainability and Flywheel Energy Storage — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Sustainability and Flywheel Energy Storage — 5-Minute Recap — DTU 10060 Physics ☰Sustainability and Flywheel Energy Storage — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / Sustainability and Flywheel Energy StorageHomeSustainability and Fly",
    "tags": [
     "quick_recap"
    ],
@@ -57735,7 +58345,7 @@
    "topic": "",
    "url": "quick-recaps/thermodynamics.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Thermodynamics — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Thermodynamics — 5-Minute Recap — DTU 10060 Physics ☰Thermodynamics — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetVisual cheatsheet (processes)All topicsSearch Priority: · 5-minute readHIGH / ThermodynamicsHomeThermodynamics · Quick recap (5-minute read)ThermodynamicsRapid exam-focused revision for Thermodynamics. The paragr",
+   "body": "Five-minute exam recap for Thermodynamics — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Thermodynamics — 5-Minute Recap — DTU 10060 Physics ☰Thermodynamics — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetVisual cheatsheet (processes)All topicsExam cardSearch Priority: · 5-minute readHIGH / ThermodynamicsHomeThermodynamics · Quick recap (5-minute read)ThermodynamicsRapid exam-focused revision for Thermodynamics. T",
    "tags": [
     "quick_recap"
    ],
@@ -57751,7 +58361,7 @@
    "topic": "",
    "url": "quick-recaps/uncertainties.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Uncertainties and Experimental Method — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Uncertainties and Experimental Method — 5-Minute Recap — DTU 10060 Physics ☰Uncertainties and Experimental Method — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Uncertainties and Experimental MethodHomeUncertainties and Experimental Method · Quick recap (",
+   "body": "Five-minute exam recap for Uncertainties and Experimental Method — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Uncertainties and Experimental Method — 5-Minute Recap — DTU 10060 Physics ☰Uncertainties and Experimental Method — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Uncertainties and Experimental MethodHomeUncertainties and Experimental Method · Quic",
    "tags": [
     "quick_recap"
    ],
@@ -57767,7 +58377,7 @@
    "topic": "",
    "url": "quick-recaps/work-and-energy.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Work, Energy and Power — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Work, Energy and Power — 5-Minute Recap — DTU 10060 Physics ☰Work, Energy and Power — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsSearch Priority: · 5-minute readHIGH / Work, Energy and PowerHomeWork, Energy and Power · Quick recap (5-minute read)Work, Energy and PowerRapid exam-focused revision for Work, E",
+   "body": "Five-minute exam recap for Work, Energy and Power — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Work, Energy and Power — 5-Minute Recap — DTU 10060 Physics ☰Work, Energy and Power — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Work, Energy and PowerHomeWork, Energy and Power · Quick recap (5-minute read)Work, Energy and PowerRapid exam-focused revision fo",
    "tags": [
     "quick_recap"
    ],

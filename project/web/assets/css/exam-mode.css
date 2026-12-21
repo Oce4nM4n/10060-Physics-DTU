@@ -1,0 +1,248 @@
+/* ==========================================================================
+   DTU 10060 Physics — exam mode
+   Styles for project/web/exam-mode/index.html. Loaded after physics.css so
+   the shared design tokens, topbar, sidebar and print rules are available.
+   ========================================================================== */
+
+body.exam-mode .content > .wrap { max-width: 1120px; }
+
+/* ---------- hero and day-kit blocks ---------- */
+.exam-hero .pill-row .btn { text-align: center; }
+.exam-mode .kit-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: .9rem; margin: 1rem 0 1.2rem;
+}
+.exam-mode .kit-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--panel); padding: .95rem 1.05rem; min-width: 0;
+}
+.exam-mode .kit-card h3 {
+  margin: 0 0 .45rem; font-size: .98rem; color: var(--accent-text);
+}
+.exam-mode .kit-card p { font-size: .9rem; color: var(--text-soft); margin: .3rem 0 .55rem; }
+.exam-mode .kit-card ul { margin: .3rem 0 .4rem; padding-left: 1.25rem; }
+.exam-mode .kit-card li { font-size: .9rem; margin: .25rem 0; }
+
+.exam-mode .inline-fields {
+  display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin: .5rem 0 .4rem;
+}
+.exam-mode .inline-fields label {
+  display: grid; gap: .2rem; font-size: .78rem; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--text-faint); font-weight: 700;
+}
+.exam-mode .inline-fields input[type="number"] {
+  width: 7.5rem; max-width: 100%; padding: .4rem .55rem; font: inherit;
+  color: var(--text); background: var(--bg); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+}
+.exam-mode .inline-fields output {
+  font-weight: 700; color: var(--accent-text); font-size: .95rem;
+  padding: .35rem .55rem; background: var(--accent-soft); border-radius: var(--radius-s);
+}
+
+.exam-mode .kit-steps { padding-left: 1.35rem; }
+.exam-mode .kit-steps li { margin: .4rem 0; }
+
+.exam-mode .checklist {
+  display: grid; gap: .35rem; margin: .7rem 0 .8rem;
+}
+.exam-mode .checklist label {
+  display: flex; gap: .55rem; align-items: flex-start; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-s);
+  background: var(--bg-soft); padding: .5rem .65rem; font-size: .91rem;
+}
+.exam-mode .checklist input { margin-top: .28rem; flex: 0 0 auto; accent-color: var(--accent); }
+.exam-mode .checklist label:has(input:checked) {
+  background: var(--ok-soft); border-color: color-mix(in srgb, var(--ok) 35%, transparent);
+  color: var(--text-soft);
+}
+
+/* Keep long tables and inline formulas inside the content column. */
+.exam-mode .table-wrap { max-width: 100%; }
+.exam-mode .table-wrap table { min-width: 560px; }
+.exam-mode .katex-display { max-width: 100%; }
+.exam-mode .katex-mathml { left: 0 !important; }
+.exam-mode td { overflow-wrap: anywhere; }
+
+/* ---------- card filter toolbar ---------- */
+.exam-mode .ec-toolbar {
+  display: flex; flex-wrap: wrap; align-items: end; gap: .6rem .8rem;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--bg-soft); padding: .8rem .9rem; margin: 1rem 0 .4rem;
+}
+.exam-mode .ec-search-label {
+  flex: 1 1 100%; font-size: .78rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--text-faint);
+}
+.exam-mode #ec-search {
+  flex: 1 1 280px; min-width: 0; padding: .48rem .65rem; font: inherit;
+  color: var(--text); background: var(--panel); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+}
+.exam-mode .seg {
+  display: flex; flex-wrap: wrap; gap: .25rem;
+}
+.exam-mode .seg button {
+  font: inherit; font-size: .78rem; font-weight: 650; cursor: pointer;
+  padding: .3rem .55rem; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--text-soft);
+}
+.exam-mode .seg button:hover { border-color: var(--accent); color: var(--accent-text); }
+.exam-mode .seg button.on {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text);
+}
+.exam-mode .ec-count {
+  margin-left: auto; font-size: .82rem; font-weight: 650; color: var(--text-soft);
+  white-space: nowrap;
+}
+.exam-mode .ec-filter-note { margin: .15rem 0 1.1rem; }
+
+/* ---------- topic exam cards ---------- */
+.exam-mode .ecard {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--panel); margin: 0 0 1.1rem; overflow: hidden;
+  scroll-margin-top: 1rem; min-width: 0;
+}
+.exam-mode .ecard[hidden] { display: none !important; }
+.exam-mode .ecard:target { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.exam-mode .ecard-head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: .7rem 1rem; padding: .85rem 1rem; background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+.exam-mode .ecard-title { flex: 1 1 320px; min-width: 0; }
+.exam-mode .ecard-kicker {
+  font-size: .76rem; color: var(--text-faint); font-weight: 650;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
+}
+.exam-mode .ecard-title h3 {
+  margin: .3rem 0 .25rem; font-size: 1.14rem; letter-spacing: -.01em;
+}
+.exam-mode .ecard-archetype {
+  margin: 0; font-size: .9rem; color: var(--text-soft); max-width: 80ch;
+}
+.exam-mode .ecard-links {
+  display: flex; flex-wrap: wrap; gap: .3rem; align-items: center;
+}
+.exam-mode .ecard-links .btn { white-space: nowrap; }
+
+.exam-mode .ecard-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+.exam-mode .ecard-sec {
+  padding: .8rem .95rem; min-width: 0;
+  border-bottom: 1px solid var(--border);
+}
+.exam-mode .ecard-sec:nth-child(odd) { border-right: 1px solid var(--border); }
+.exam-mode .ecard-sec:nth-last-child(-n+2) { border-bottom: 0; }
+.exam-mode .ecard-sec h4 {
+  margin: 0 0 .5rem; font-size: .76rem; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--text-faint);
+}
+
+/* trigger/decision list */
+.exam-mode dl.trig { margin: 0; display: grid; gap: 0; }
+.exam-mode dl.trig dt {
+  font-size: .87rem; font-weight: 700; color: var(--text);
+  padding: .35rem 0 .1rem;
+}
+.exam-mode dl.trig dd {
+  margin: 0 0 .3rem; padding: 0 0 .38rem; font-size: .87rem;
+  color: var(--text-soft); border-bottom: 1px dashed var(--border);
+  overflow-x: auto; max-width: 100%;
+}
+.exam-mode dl.trig dt:last-of-type + dd { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+
+/* core formulas */
+.exam-mode ul.eqlist { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.exam-mode ul.eqlist li {
+  border: 1px solid var(--border); border-radius: var(--radius-s);
+  background: var(--bg-soft); padding: .4rem .55rem; margin: 0; min-width: 0;
+}
+.exam-mode ul.eqlist .eq {
+  display: block; font-family: Georgia, "Times New Roman", serif;
+  font-size: .95rem; color: var(--text); overflow-x: auto;
+  padding-bottom: .1rem; max-width: 100%;
+}
+.exam-mode ul.eqlist .use {
+  display: block; font-size: .77rem; line-height: 1.4; color: var(--text-faint);
+  margin-top: .15rem;
+}
+
+/* traps, checks, stuck */
+.exam-mode .ecard-traps ul.plain-list,
+.exam-mode .ecard-check ul.check-list {
+  margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem;
+}
+.exam-mode .ecard-traps li {
+  border-left: 3px solid var(--high); background: var(--high-soft);
+  border-radius: var(--radius-s); padding: .4rem .55rem; margin: 0; font-size: .86rem;
+}
+.exam-mode .ecard-check li {
+  border: 1px solid var(--border); background: var(--bg-soft);
+  border-radius: var(--radius-s); padding: .4rem .55rem; margin: 0; font-size: .86rem;
+}
+.exam-mode .ecard-check li::before { content: "☐ "; color: var(--accent-text); font-weight: 700; }
+.exam-mode .ecard-check .stuck {
+  margin: .55rem 0 0; padding: .5rem .6rem; font-size: .86rem; color: var(--text-soft);
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-s);
+  background: var(--bg);
+}
+.exam-mode .ecard-check .stuck strong { color: var(--accent-text); }
+
+/* sidebar card list stays compact so all 21 links fit */
+.exam-mode .sb-card-list a { font-size: .8rem; line-height: 1.35; padding-top: .34rem; padding-bottom: .34rem; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 820px) {
+  .exam-mode .ecard-grid { grid-template-columns: 1fr; }
+  .exam-mode .ecard-sec { border-right: 0 !important; border-bottom: 1px solid var(--border) !important; }
+  .exam-mode .ecard-sec:last-child { border-bottom: 0 !important; }
+}
+@media (max-width: 600px) {
+  .exam-mode .ec-toolbar { padding: .65rem .7rem; }
+  .exam-mode .ec-count { margin-left: 0; }
+  .exam-mode .ecard-head { padding: .7rem .75rem; }
+  .exam-mode .ecard-sec { padding: .65rem .75rem; }
+  .exam-mode .ecard-links .btn { font-size: .75rem; padding: .25rem .45rem; }
+  .exam-mode .kit-grid { grid-template-columns: 1fr; }
+  .exam-mode .table-wrap table { min-width: 480px; }
+}
+
+/* ---------- print ---------- */
+@media print {
+  body.exam-mode { background: #fff; color: #000; font-size: 9.5pt; }
+  body.exam-mode .content { padding: 0; }
+  body.exam-mode .content > .wrap { max-width: none; }
+  body.exam-mode .ec-toolbar,
+  body.exam-mode .ec-filter-note,
+  body.exam-mode .ecard-links,
+  body.exam-mode .exam-hero .pill-row,
+  body.exam-mode .page-foot,
+  body.exam-mode #ec-checklist-reset,
+  body.exam-mode .timing-tool { display: none !important; }
+  body.exam-mode .ecard {
+    display: block !important;
+    border: 1px solid #999; box-shadow: none; margin: 0 0 8mm;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  body.exam-mode .ecard-head { background: #fff; border-bottom: 1px solid #999; padding: 3mm 4mm; }
+  body.exam-mode .ecard-title h3 { font-size: 12pt; }
+  body.exam-mode .ecard-grid { grid-template-columns: 1fr 1fr; }
+  body.exam-mode .ecard-sec { padding: 2.5mm 3.5mm; border-color: #bbb !important; }
+  body.exam-mode .ecard-sec:nth-child(odd) { border-right: 1px solid #bbb; }
+  body.exam-mode .ecard-sec:nth-last-child(-n+2) { border-bottom: 0; }
+  body.exam-mode ul.eqlist .eq { font-size: 9pt; overflow: visible; }
+  body.exam-mode ul.eqlist li,
+  body.exam-mode .ecard-traps li,
+  body.exam-mode .ecard-check li { background: #fff; }
+  body.exam-mode .ecard-check li::before { content: ""; }
+  body.exam-mode .ecard-sec h4 { font-size: 7.5pt; }
+  body.exam-mode .ecard-check .stuck { background: #fff; }
+  .exam-mode .table-wrap { overflow: visible; }
+  .exam-mode .table-wrap table { min-width: 0; }
+  .exam-mode a { color: #000; text-decoration: none; }
+  .exam-mode .checklist input { display: inline-block; }
+  .exam-mode .badge { border: 1px solid #777; color: #000; background: #fff; }
+}

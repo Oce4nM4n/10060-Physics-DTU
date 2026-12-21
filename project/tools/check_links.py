@@ -382,7 +382,8 @@ def main() -> int:
     # the topic pages.  They have no topic meta tags and no calculators, so
     # only the common checks apply.
     for rel_path in ("index.html", "exercises/index.html", "exams/index.html",
-                     "notebooks/index.html", "tools/index.html"):
+                     "exam-mode/index.html", "notebooks/index.html",
+                     "tools/index.html"):
         p = WEB / rel_path
         if not p.exists():
             warnings.append(f"project/web/{rel_path}: not built yet")

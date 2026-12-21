@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Mode — Exam Day Kit and Topic Exam Cards — DTU 10060 Physics</title>
+<meta name="description" content="In-exam companion for DTU 10060 Physics: marking rules, timing planner, shared-stem workflow, final 60-second checklist, uncertainty and constants cards, plus one compact exam card for each of the 21 topics.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/physics.css">
+<link rel="stylesheet" href="../assets/css/exam-mode.css">
+</head>
+<body class="exam-mode">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Exam mode — Exam Day Kit</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Exam mode navigation">
+    <a class="sidebar-brand" href="../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Exam mode</span>
+    </a>
+    <h5>Exam Day Kit</h5>
+    <ul>
+      <li><a href="#marking">Marking rules</a></li>
+      <li><a href="#timing">Timing planner</a></li>
+      <li><a href="#shared-stems">Shared stems</a></li>
+      <li><a href="#multi-answer">Multi-answer</a></li>
+      <li><a href="#final-check">Final 60 seconds</a></li>
+      <li><a href="#uncertainty">Uncertainty card</a></li>
+      <li><a href="#constants">Constants &amp; notation</a></li>
+      <li><a href="#stuck">If you get stuck</a></li>
+    </ul>
+    <h5>Topic cards</h5>
+    <ul class="sb-card-list">
+<li><a href="#card-thermodynamics">01 · Thermodynamics</a></li>
+<li><a href="#card-forces">02 · Forces and Newton's Laws</a></li>
+<li><a href="#card-kinematics-1d">03 · Kinematics in One Dimension</a></li>
+<li><a href="#card-rotation">04 · Rotation, Torque and Angular Momentum</a></li>
+<li><a href="#card-collisions">05 · Collisions and Momentum</a></li>
+<li><a href="#card-kinematics-2d">06 · Kinematics in Two Dimensions</a></li>
+<li><a href="#card-uncertainties">07 · Uncertainties and Experimental Method</a></li>
+<li><a href="#card-magnetic-fields-forces">08 · Magnetic Fields and Forces</a></li>
+<li><a href="#card-heat-pumps">09 · Heat Pumps and Refrigerators</a></li>
+<li><a href="#card-harmonic-motion">10 · Harmonic Motion and Oscillations</a></li>
+<li><a href="#card-electric-charges-fields">11 · Electric Charges and Fields</a></li>
+<li><a href="#card-gravitation">12 · Gravitation</a></li>
+<li><a href="#card-work-and-energy">13 · Work, Energy and Power</a></li>
+<li><a href="#card-electromagnetic-induction">14 · Electromagnetic Induction</a></li>
+<li><a href="#card-energy-conservation">15 · Energy Conservation</a></li>
+<li><a href="#card-electric-potential-currents">16 · Electric Potential and Currents</a></li>
+<li><a href="#card-sources-magnetic-field">17 · Sources of Magnetic Fields</a></li>
+<li><a href="#card-potential-energy">18 · Potential Energy and Conservative Forces</a></li>
+<li><a href="#card-equations-of-motion">19 · Equations of Motion and Numerical Simulation</a></li>
+<li><a href="#card-sustainability-flywheels">20 · Sustainability and Flywheel Energy Storage</a></li>
+<li><a href="#card-generators-motors">21 · Generators and Electric Motors</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../exams/index.html">Exam cockpit &amp; past papers</a></li>
+      <li><a href="../exercises/index.html">Exercise index</a></li>
+      <li><a href="../hard-questions/index.html">Hard questions</a></li>
+      <li><a href="../cheatsheets/thermodynamics_cheat_sheet.html">Process visual sheet</a></li>
+      <li><a href="../cheatsheets/electricity_relationships_cheatsheet.html">Electricity visual sheet</a></li>
+      <li><a href="../index.html">Home</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>One card per topic. Print this page and keep the kit beside the paper.</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+
+      <div class="page-head exam-hero">
+        <div class="breadcrumb"><a href="../index.html">Home</a> / Exam mode</div>
+        <div class="eyebrow">IN-EXAM COMPANION</div>
+        <h1>Exam mode</h1>
+        <p class="lede">The exam-day kit plus one compact card per topic: triggers, formulas with validity, traps, checks and a fallback when you are stuck. Terse on purpose—use the linked topic page, quick recap or formula sheet when you have time to learn.</p>
+        <div class="pill-row">
+          <a class="btn btn-primary" href="#marking">Start with the rules</a>
+          <a class="btn" href="#cards">Jump to topic cards</a>
+          <button class="btn" type="button" id="ec-print">Print all cards</button>
+          <a class="btn" href="../exams/index.html">Exam cockpit</a>
+        </div>
+      </div>
+
+      <div class="callout exam">
+        <p class="co-title">The one decision that changes everything</p>
+        <p><strong>Read the front page of the paper before answering anything.</strong> The marking regime changed. Papers up to Summer 2024 penalise wrong answers and offer a neutral “Do not know”; papers from Summer 2025 onward do not penalise wrong answers, remove “Do not know” and can award partial credit for a correct subset of a multi-answer item. Do not import one paper's guessing rule into another.</p>
+      </div>
+
+      <!-- ========================================================= MARKING -->
+      <section id="marking">
+        <h2>Marking rules — how to answer when unsure</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Format as stated in the papers; the next sitting's rules are on its own front page.</caption>
+            <thead><tr><th>Regime</th><th>Wrong answer</th><th>Blank / “Do not know”</th><th>Multi-answer</th><th>In-exam strategy</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>May 2017 – Summer 2024</strong></td>
+                <td>Negative marking</td>
+                <td>Neutral “Do not know”</td>
+                <td>Some multi-correct; read the key note</td>
+                <td>Do not guess blindly. Answer only when you can justify the choice; use “Do not know” when you cannot eliminate enough options.</td>
+              </tr>
+              <tr>
+                <td><strong>Summer 2025 – December 2025</strong></td>
+                <td>No negative marking</td>
+                <td>No “Do not know” option</td>
+                <td>Partial credit for a correct subset</td>
+                <td>Attempt every item. Select only options you can justify; do not pad a multi-answer with a guess you cannot defend.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>If the paper has negative marking</h3>
+            <ul>
+              <li>Use “Do not know” as a real option, not a failure.</li>
+              <li>Eliminate options first; answer if one choice is clearly defensible.</li>
+              <li>Do not guess on a multi-answer item unless you can defend the combination.</li>
+              <li>Write the penalty rule at the top of your rough sheet so you do not forget it mid-paper.</li>
+            </ul>
+          </div>
+          <div class="kit-card">
+            <h3>If the paper has no penalty and partial credit</h3>
+            <ul>
+              <li>Never leave an item blank; there is no “Do not know” escape.</li>
+              <li>For multi-answer, judge each option independently; include every option you can justify, exclude every option you cannot.</li>
+              <li>Read “which <em>can</em> be correct” separately from “which <em>must</em> be correct”.</li>
+              <li>Use the shared stem once, then answer each sub-question on its own ask.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small muted">Sources: <a href="../exams/index.html#format">exam format table</a> and <a href="../exams/index.html#papers">past-paper list</a>. Summer 2024 is a transition paper: read its own key note rather than assuming the older rule.</p>
+      </section>
+
+      <!-- ========================================================= TIMING -->
+      <section id="timing">
+        <h2>Timing planner — protect the easy marks</h2>
+        <p>The December sitting is four hours and has recently had 24–26 items; the summer sittings were two hours with about 14–15 items. That is roughly <strong>8–10 minutes per item</strong>. Your job is not to spend ten minutes on every item—it is to finish the paper with time to check.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Nominal time per item from the paper front matter. Check the actual time on the day.</caption>
+            <thead><tr><th>Sitting</th><th class="num">Items</th><th class="num">Time</th><th class="num">Minutes/item</th></tr></thead>
+            <tbody>
+              <tr><td>December 2024</td><td class="num">26</td><td class="num">240 min</td><td class="num">9.2</td></tr>
+              <tr><td>December 2025</td><td class="num">24</td><td class="num">240 min</td><td class="num">10.0</td></tr>
+              <tr><td>Summer 2024</td><td class="num">14</td><td class="num">120 min</td><td class="num">8.6</td></tr>
+              <tr><td>Summer 2025</td><td class="num">15</td><td class="num">120 min</td><td class="num">8.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kit-card timing-tool" aria-label="Time per question calculator">
+          <h3>Your sitting</h3>
+          <div class="inline-fields">
+            <label>Questions <input type="number" id="tm-q" min="1" value="26" inputmode="numeric"></label>
+            <label>Minutes <input type="number" id="tm-m" min="1" value="240" inputmode="numeric"></label>
+            <output id="tm-out">9.2 min/item</output>
+          </div>
+          <p class="small muted">Use 35–40% of the time on pass 1, 35–40% on pass 2, and keep the last 10 minutes for transfer and checks.</p>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>Pass 1 — harvest</h3>
+            <ul>
+              <li>Answer the items you recognise immediately.</li>
+              <li>Flag long calculations, multi-answer items and shared stems rather than sinking time into them.</li>
+              <li>Write the question number and a one-word cue for each flag.</li>
+            </ul>
+          </div>
+          <div class="kit-card">
+            <h3>Pass 2 — earn</h3>
+            <ul>
+              <li>Return to flagged items in order of confidence.</li>
+              <li>Decode each shared stem once, then answer its sub-items.</li>
+              <li>Use the topic card triggers when you recognise the pattern but not the formula.</li>
+            </ul>
+          </div>
+          <div class="kit-card">
+            <h3>Last 10 minutes — check</h3>
+            <ul>
+              <li>Transfer every answer; a correct answer not transferred scores zero.</li>
+              <li>Check units, signs, prefixes and the quantity actually asked for.</li>
+              <li>For multi-answer, re-read “all that apply” and remove unsupported options.</li>
+              <li>Do not change an answer unless you find a concrete reason.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= SHARED STEMS -->
+      <section id="shared-stems">
+        <h2>Shared-stem workflow — the cheapest marks in the paper</h2>
+        <p>A shared stem is a scenario followed by three or four separate items. Decode the stem once and you have already done most of the work for the group. The largest stems in the corpus are August 2017 Q12–Q15, May 2019 Q1–Q4 and Q16–Q19, May 2020 Q7–Q10 and Q15–Q18, December 2025 Q16–Q18, Q21–Q22 and Q23–Q24, and the training set's Q15–Q17.</p>
+        <ol class="kit-steps">
+          <li><strong>Decode once.</strong> Write the givens, the geometry, the sign convention and the unknowns on your rough sheet.</li>
+          <li><strong>Draw once.</strong> One diagram with labels serves the whole group.</li>
+          <li><strong>Separate the asks.</strong> Each sub-item has its own requested quantity and its own answer; do not reuse the previous answer unless the physics genuinely does.</li>
+          <li><strong>Check continuity.</strong> Shared quantities (mass, field, initial state) stay fixed across sub-items unless the stem says otherwise.</li>
+          <li><strong>Do not let a wrong sub-answer contaminate the next.</strong> Re-derive from the stem if a later sub-item feels inconsistent.</li>
+        </ol>
+      </section>
+
+      <!-- ========================================================= MULTI-ANSWER -->
+      <section id="multi-answer">
+        <h2>Multi-answer items — judge every option on its own</h2>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>Do</h3>
+            <ul>
+              <li>Read the instruction: “select all that apply”, “which <em>can</em> be correct”, “which <em>must</em> be correct”.</li>
+              <li>Mark each option T / F / special-case independently.</li>
+              <li>Select every option you can justify and only those.</li>
+              <li>Check units, signs and limiting cases in each option.</li>
+            </ul>
+          </div>
+          <div class="kit-card">
+            <h3>Do not</h3>
+            <ul>
+              <li>Stop after finding one correct option.</li>
+              <li>Reject a statement just because it is unusual or conditional.</li>
+              <li>Add a second option merely to avoid leaving it blank when there is no penalty; a wrong inclusion can lose partial credit.</li>
+              <li>Assume a shared-stem multi-answer item uses the same key as its neighbour.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout warning">
+          <p class="co-title">“Can be correct” is not “must be correct”</p>
+          <p>December 2025 Q14 sets this trap directly: statements that are only possible at a special value are still true answers to “which can be correct”. Judge the statement as written, not as a universal law.</p>
+        </div>
+      </section>
+
+      <!-- ========================================================= FINAL CHECK -->
+      <section id="final-check">
+        <h2>Final 60 seconds — the checklist</h2>
+        <p>Tick these in the last minute; your ticks are saved on this device for the next paper.</p>
+        <div class="checklist" id="ec-checklist">
+          <label><input type="checkbox" data-ck="ask"> I answered the quantity the question asked for, not a related one.</label>
+          <label><input type="checkbox" data-ck="units"> Units and prefixes: SI, requested unit, cm/mm, km/h, atm/L, eV/kWh.</label>
+          <label><input type="checkbox" data-ck="sign"> Sign convention written before the equation and kept to the end.</label>
+          <label><input type="checkbox" data-ck="angle"> Angles in degrees/radians as required; \(\omega\) in rad/s; vector direction checked.</label>
+          <label><input type="checkbox" data-ck="format"> Precision, uncertainty notation and option format match the request.</label>
+          <label><input type="checkbox" data-ck="limit"> Limiting case, dimensions and order of magnitude are plausible.</label>
+          <label><input type="checkbox" data-ck="multi"> Multi-answer: selected every correct option and only the correct options.</label>
+          <label><input type="checkbox" data-ck="stem"> Shared stem: each part answered its own question; continuity checked.</label>
+          <label><input type="checkbox" data-ck="transfer"> Every answer is transferred to the answer sheet and the numbering matches.</label>
+        </div>
+        <button class="btn btn-sm" type="button" id="ec-checklist-reset">Reset checklist</button>
+      </section>
+
+      <!-- ========================================================= UNCERTAINTY -->
+      <section id="uncertainty">
+        <h2>Uncertainty card — decide before calculating</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>In-exam decision table for the uncertainty questions.</caption>
+            <thead><tr><th>Situation</th><th>Use</th><th>Do not</th></tr></thead>
+            <tbody>
+              <tr><td>Two <strong>independent</strong> measured inputs</td><td>Add contributions in quadrature: \(\delta z_{\rm ind}=\sqrt{\sum(\partial f/\partial x_i)^2\delta x_i^2}\).</td><td>Add absolute uncertainties linearly.</td></tr>
+              <tr><td>Two outputs share a measured input</td><td>Errors are correlated; add signed contributions linearly: \(\delta z=\sum(\partial f/\partial x_i)\delta x_i\).</td><td>Treat the shared input as two independent errors.</td></tr>
+              <tr><td>Repeated measurements of one quantity</td><td>Scatter is \(\sigma\); uncertainty of the mean is \(\sigma/\sqrt N\).</td><td>Quote \(\sigma\) as the uncertainty of the mean.</td></tr>
+              <tr><td>Compare with a reference or another result</td><td>\(z=(x-\mu)/\delta x\); |z| ≤ 2 consistent, 2–3 grey, &gt;3 reject.</td><td>Use the wrong uncertainty in the denominator.</td></tr>
+              <tr><td>Random plus systematic</td><td>Combine standard uncertainties in quadrature; correct a known bias separately.</td><td>Average away a systematic offset by taking more readings.</td></tr>
+              <tr><td>Quadratic equation gives two roots</td><td>List both, then discard the one the physical situation forbids.</td><td>Choose the negative root because it appears in the options.</td></tr>
+              <tr><td>Rounding the final result</td><td>Quote uncertainty to 1–2 significant figures; round the value to match.</td><td>Overstate precision from a calculator display.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Related: <a href="../topics/uncertainties/index.html">Uncertainties topic</a> · <a href="../topics/uncertainties/index.html#formulas">formula cards</a> · <a href="../cheatsheets/uncertainties.html">formula sheet</a>.</p>
+      </section>
+
+      <!-- ========================================================= CONSTANTS -->
+      <section id="constants">
+        <h2>Constants, units and notation</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Course constants. If the paper states a different value, use the paper's value.</caption>
+            <thead><tr><th>Symbol</th><th>Value</th><th>Unit / note</th></tr></thead>
+            <tbody>
+              <tr><td>\(g\)</td><td>9.81</td><td>m/s² course default; some papers state 9.82 or 9.80665.</td></tr>
+              <tr><td>\(G\)</td><td>6.674 × 10⁻¹¹</td><td>m³ kg⁻¹ s⁻²</td></tr>
+              <tr><td>\(k\)</td><td>8.9876 × 10⁹</td><td>N m² C⁻² = \(1/(4\pi\epsilon_0)\)</td></tr>
+              <tr><td>\(\epsilon_0\)</td><td>8.854 × 10⁻¹²</td><td>F/m</td></tr>
+              <tr><td>\(\mu_0\)</td><td>4π × 10⁻⁷</td><td>T m/A = N/A²</td></tr>
+              <tr><td>\(e\)</td><td>1.602176634 × 10⁻¹⁹</td><td>C, exact</td></tr>
+              <tr><td>\(k_B\)</td><td>1.380649 × 10⁻²³</td><td>J/K, exact</td></tr>
+              <tr><td>\(N_A\)</td><td>6.02214076 × 10²³</td><td>mol⁻¹, exact</td></tr>
+              <tr><td>\(R\)</td><td>8.314462618</td><td>J/(mol K), gas constant</td></tr>
+              <tr><td>\(c\)</td><td>2.99792458 × 10⁸</td><td>m/s, exact</td></tr>
+              <tr><td>\(h\)</td><td>6.62607015 × 10⁻³⁴</td><td>J s, exact</td></tr>
+              <tr><td>\(\sigma_{\rm SB}\)</td><td>5.670374419 × 10⁻⁸</td><td>W m⁻² K⁻⁴</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>Conversions that appear in distractors</h3>
+            <ul>
+              <li>km/h → m/s: divide by 3.6.</li>
+              <li>cm → m: ×10⁻²; mm → m: ×10⁻³; g → kg: ×10⁻³.</li>
+              <li>rpm → rad/s: × 2π/60; degrees → radians: × π/180.</li>
+              <li>L → m³: ×10⁻³; atm → Pa: ×101325; bar → Pa: ×10⁵.</li>
+              <li>eV → J: ×1.602 ×10⁻¹⁹; kWh → J: ×3.6 ×10⁶; Ah → C: ×3600.</li>
+            </ul>
+          </div>
+          <div class="kit-card">
+            <h3>Symbols that change meaning by topic</h3>
+            <ul>
+              <li>\(R\): gas constant in thermodynamics; resistance in circuits; radius in geometry.</li>
+              <li>\(k\): Coulomb constant; spring constant; Boltzmann constant; wave number.</li>
+              <li>\(E\): energy; electric field; emf; Young's modulus.</li>
+              <li>\(W\): work; weight; watt (unit).</li>
+              <li>\(\omega\): angular speed in rad/s; not frequency \(f\) in Hz.</li>
+              <li>Always write the local symbol list before substituting.</li>
+            </ul>
+          </div>
+          <div class="kit-card">
+            <h3>Sign conventions</h3>
+            <ul>
+              <li><strong>Thermodynamics:</strong> \(\Delta E=Q-W\), \(Q\) into gas positive, \(W\) by gas positive.</li>
+              <li><strong>Fields:</strong> \(\vec E\) points from high to low potential; force on a negative charge is opposite \(\vec E\).</li>
+              <li><strong>Mechanics:</strong> state which direction is positive before writing components.</li>
+              <li><strong>Angles:</strong> right-handed; into page ⊗, out of page ⊙.</li>
+              <li><strong>Uncertainty:</strong> \(\delta x\ge0\), but a signed difference can be negative.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= STUCK -->
+      <section id="stuck">
+        <h2>If you get stuck — a fixed ladder</h2>
+        <ol class="kit-steps">
+          <li><strong>Re-read the last sentence.</strong> Mark the exact quantity requested, including its unit.</li>
+          <li><strong>Draw it.</strong> Free-body diagram, p–V diagram, field vectors or a number line. Label givens and unknowns.</li>
+          <li><strong>Choose the system and the law.</strong> Newton, energy, momentum, first law, Faraday, or a direct definition. Write the law before substituting.</li>
+          <li><strong>Check dimensions and units.</strong> A wrong dimension usually eliminates two options immediately.</li>
+          <li><strong>Try a limiting case or symmetry.</strong> Set a mass, angle or distance to zero or infinity; does the answer behave physically?</li>
+          <li><strong>Switch method.</strong> Forces stalled? Try energy. Energy stalled? Try momentum or kinematics.</li>
+          <li><strong>Use the marking rule.</strong> Eliminate what you can; answer only if it beats the penalty, or attempt it if there is no penalty.</li>
+        </ol>
+      </section>
+
+      <!-- ========================================================= CARDS -->
+      <section id="cards">
+        <h2>Topic exam cards</h2>
+        <p>Each card is a single-screen working sheet: the question cues, the core formulas with their validity, the traps that make distractors plausible, and the check before you commit. The cards are ordered by exam frequency (the same order as the exam cockpit).</p>
+
+        <div class="ec-toolbar" role="search" aria-label="Filter topic exam cards">
+          <label class="ec-search-label" for="ec-search">Find a trigger, formula or trap</label>
+          <input type="search" id="ec-search" placeholder="e.g. Carnot, rolling, Lenz, quadrature, momentum">
+          <div class="seg" role="group" aria-label="Filter by exam evidence">
+            <button type="button" class="on" data-band="all">All</button>
+            <button type="button" data-band="revise-first">Revise first</button>
+            <button type="button" data-band="standard">Standard</button>
+            <button type="button" data-band="light">Light</button>
+            <button type="button" data-band="syllabus">Syllabus only</button>
+          </div>
+          <span class="ec-count" id="ec-count">21 cards</span>
+        </div>
+        <p class="small muted ec-filter-note">Band meanings: <strong>Revise first</strong> — Frequent and spread across many papers. <strong>Standard</strong> — Several questions; know the decision rules. <strong>Light</strong> — Thin paper evidence; one clean method is enough. <strong>Syllabus only</strong> — No past-paper evidence; revise from the lectures.</p>
+
+        <div id="ec-cards">
+
+    <article class="ecard" id="card-thermodynamics" data-slug="thermodynamics" data-band="revise-first" data-priority="HIGH" data-search="thermodynamics thermodynamics a cycle or process problem: label every leg, then apply the first law with the course sign convention. revise first \(p\) constant isobaric: \(w=p\delta v\), \(q=nc_p\delta t\). \(v\) constant isochoric: \(w=0\), \(q=\delta e\). \(t\) constant isothermal ideal gas: \(\delta e=0\), \(w=nrt\ln(v_2/v_1)\). \(q=0\) stated adiabatic: \(pv^\gamma=\text{const}\), \(\delta e=-w\). heating curve with a plateau use \(q=ml\), not \(mc\delta t\), on the plateau. engine / refrigerator / cop use \(e=w/q_h\) or \(k=q_c/w\); carnot bound uses kelvin. entropy of system plus surroundings write \(\delta s_{\rm univ}=\delta s_{\rm sys}+\delta s_{\rm surr}\ge 0\). \(t_{\rm k}=t_{\rm c}+273.15\) temperature conversion; only differences are equal in k and °c. \(q=mc\delta t,\quad q=ml\) sensible heat away from a phase change; latent heat on a plateau. \(pv=nrt=nk_bt\) ideal gas; absolute temperature, si volume and pressure. \(\delta e=q-w,\quad w=\int p\,dv\) first law; \(w\) is work done by the gas, \(q\) into the gas. \(w_{\rm iso}=nrt\ln\frac{v_2}{v_1},\quad pv^\gamma=\text{const}\) isothermal and reversible adiabatic ideal-gas legs. \(e_c=1-\frac{t_c}{t_h},\quad k_{p,c}=\frac{t_h}{t_h-t_c}\) carnot limits; temperatures in kelvin. \(\delta s=\int\frac{dq_{\rm rev}}{t},\quad \delta s_{\rm univ}\ge 0\) entropy; reversible isothermal \(\delta s=q/t\). work done on the gas is not the sign of \(q\) or of \(\delta s\). the universe&#x27;s entropy does not always increase: it is zero for a reversible process. an adiabatic leg has \(q=0\) by definition; an isochoric leg has \(w=0\). celsius cannot enter \(pv=nrt\), carnot ratios or \(\ln(t_2/t_1)\). are all temperatures absolute (k)? did i label each leg isobaric/isochoric/isothermal/adiabatic before using the first law? is \(w\) positive for expansion and \(q\) positive into the gas? did i use \(\gamma=7/5\) only for a diatomic gas; monatomic is \(5/3\)? draw the p–v diagram, label the legs, write the state variables at each corner, then apply \(\delta e=q-w\) leg by leg.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 01 · <span class="badge badge-high">Revise first</span> · 29 questions · 7 of 9 sources</div>
+          <h3>Thermodynamics</h3>
+          <p class="ecard-archetype">A cycle or process problem: label every leg, then apply the first law with the course sign convention.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/thermodynamics/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/thermodynamics.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/thermodynamics.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/thermodynamics/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/thermodynamics/index.html#calculators">Calculators</a>
+<a class="btn btn-sm" href="../cheatsheets/thermodynamics_cheat_sheet.html">Visual sheet</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>\(P\) constant</dt><dd>Isobaric: \(W=p\Delta V\), \(Q=nC_p\Delta T\).</dd>
+<dt>\(V\) constant</dt><dd>Isochoric: \(W=0\), \(Q=\Delta E\).</dd>
+<dt>\(T\) constant</dt><dd>Isothermal ideal gas: \(\Delta E=0\), \(W=nRT\ln(V_2/V_1)\).</dd>
+<dt>\(Q=0\) stated</dt><dd>Adiabatic: \(pV^\gamma=\text{const}\), \(\Delta E=-W\).</dd>
+<dt>Heating curve with a plateau</dt><dd>Use \(Q=mL\), not \(mc\Delta T\), on the plateau.</dd>
+<dt>Engine / refrigerator / COP</dt><dd>Use \(e=W/Q_h\) or \(K=Q_c/W\); Carnot bound uses kelvin.</dd>
+<dt>Entropy of system plus surroundings</dt><dd>Write \(\Delta S_{\rm univ}=\Delta S_{\rm sys}+\Delta S_{\rm surr}\ge 0\).</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(T_{\rm K}=t_{\rm C}+273.15\)</span><span class="use">Temperature conversion; only differences are equal in K and °C.</span></li>
+<li><span class="eq">\(Q=mc\Delta T,\quad Q=mL\)</span><span class="use">Sensible heat away from a phase change; latent heat on a plateau.</span></li>
+<li><span class="eq">\(pV=nRT=Nk_BT\)</span><span class="use">Ideal gas; absolute temperature, SI volume and pressure.</span></li>
+<li><span class="eq">\(\Delta E=Q-W,\quad W=\int p\,dV\)</span><span class="use">First law; \(W\) is work done by the gas, \(Q\) into the gas.</span></li>
+<li><span class="eq">\(W_{\rm iso}=nRT\ln\frac{V_2}{V_1},\quad pV^\gamma=\text{const}\)</span><span class="use">Isothermal and reversible adiabatic ideal-gas legs.</span></li>
+<li><span class="eq">\(e_C=1-\frac{T_c}{T_h},\quad K_{P,C}=\frac{T_h}{T_h-T_c}\)</span><span class="use">Carnot limits; temperatures in kelvin.</span></li>
+<li><span class="eq">\(\Delta S=\int\frac{dQ_{\rm rev}}{T},\quad \Delta S_{\rm univ}\ge 0\)</span><span class="use">Entropy; reversible isothermal \(\Delta S=Q/T\).</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Work done on the gas is not the sign of \(Q\) or of \(\Delta S\).</li>
+<li>The universe's entropy does not always increase: it is zero for a reversible process.</li>
+<li>An adiabatic leg has \(Q=0\) by definition; an isochoric leg has \(W=0\).</li>
+<li>Celsius cannot enter \(pV=nRT\), Carnot ratios or \(\ln(T_2/T_1)\).</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Are all temperatures absolute (K)?</li>
+<li>Did I label each leg isobaric/isochoric/isothermal/adiabatic before using the first law?</li>
+<li>Is \(W\) positive for expansion and \(Q\) positive into the gas?</li>
+<li>Did I use \(\gamma=7/5\) only for a diatomic gas; monatomic is \(5/3\)?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Draw the p–V diagram, label the legs, write the state variables at each corner, then apply \(\Delta E=Q-W\) leg by leg.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-forces" data-slug="forces" data-band="revise-first" data-priority="HIGH" data-search="forces and newton&#x27;s laws forces choose the system boundary first, draw every real interaction, then write \(\sum f=ma\) along the chosen axes. revise first free-body diagram or number of forces list weight, contacts, applied pulls, then use newton&#x27;s third law. stack or connected bodies choose the whole system for \(a\), then isolate one part for an internal force. incline or rope at an angle resolve perpendicular to the surface first: \(n=mg\cos\theta\). friction is static or just about to slip use \(f_s\le\mu_s n\), not \(f_k=\mu_k n\). circular path or banked curve use \(a_c=v^2/r\) and \(\tan\theta=v^2/(rg)\). drag or terminal speed at terminal speed \(f_{\rm net}=0\), not \(v=0\). \(\vec f_{\rm net}=\sum\vec f_i=m\vec a\) newton&#x27;s second law; component-wise, constant mass. \(w=mg,\quad f_s\le\mu_s n,\quad f_k=\mu_k n\) weight and coulomb friction; \(n\) from the perpendicular balance. \(n=mg\cos\theta,\quad a=g(\sin\theta-\mu_k\cos\theta)\) sliding on an incline; kinetic friction and \(n\) on the slope. \(a=\frac{(m-m)g}{m+m},\quad t=\frac{2mmg}{m+m}\) atwood machine; ideal massless string and pulley. \(a_c=\frac{v^2}{r}=\omega^2r,\quad f_c=ma_c\) uniform circular motion; net force points to the centre. \(\tan\theta=\frac{v^2}{rg}\) banked curve with no friction. friction is a response, not a cause: no friction on a smooth surface. on an incline \(n\ne mg\); use \(n=mg\cos\theta\) unless another perpendicular force acts. do not answer for a part when the question asks for the whole system. friction opposes relative sliding, not necessarily the motion of the body. did i draw only real forces and count each interaction once? is \(n\) perpendicular to the surface and consistent with the perpendicular acceleration? is friction static or kinetic? did i use the right \(\mu\) and sign? did i choose the system before writing the equation? draw the free-body diagram; if several bodies, write the whole-system equation first and then isolate the body whose force is asked for.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 02 · <span class="badge badge-high">Revise first</span> · 26 questions · 9 of 9 sources</div>
+          <h3>Forces and Newton's Laws</h3>
+          <p class="ecard-archetype">Choose the system boundary first, draw every real interaction, then write \(\sum F=ma\) along the chosen axes.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/forces/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/forces.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/forces.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/forces/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/forces/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Free-body diagram or number of forces</dt><dd>List weight, contacts, applied pulls, then use Newton's third law.</dd>
+<dt>Stack or connected bodies</dt><dd>Choose the whole system for \(a\), then isolate one part for an internal force.</dd>
+<dt>Incline or rope at an angle</dt><dd>Resolve perpendicular to the surface first: \(N=mg\cos\theta\).</dd>
+<dt>Friction is static or just about to slip</dt><dd>Use \(f_s\le\mu_s N\), not \(f_k=\mu_k N\).</dd>
+<dt>Circular path or banked curve</dt><dd>Use \(a_c=v^2/r\) and \(\tan\theta=v^2/(rg)\).</dd>
+<dt>Drag or terminal speed</dt><dd>At terminal speed \(F_{\rm net}=0\), not \(v=0\).</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(\vec F_{\rm net}=\sum\vec F_i=m\vec a\)</span><span class="use">Newton's second law; component-wise, constant mass.</span></li>
+<li><span class="eq">\(w=mg,\quad f_s\le\mu_s N,\quad f_k=\mu_k N\)</span><span class="use">Weight and Coulomb friction; \(N\) from the perpendicular balance.</span></li>
+<li><span class="eq">\(N=mg\cos\theta,\quad a=g(\sin\theta-\mu_k\cos\theta)\)</span><span class="use">Sliding on an incline; kinetic friction and \(N\) on the slope.</span></li>
+<li><span class="eq">\(a=\frac{(M-m)g}{M+m},\quad T=\frac{2Mmg}{M+m}\)</span><span class="use">Atwood machine; ideal massless string and pulley.</span></li>
+<li><span class="eq">\(a_c=\frac{v^2}{r}=\omega^2r,\quad F_c=ma_c\)</span><span class="use">Uniform circular motion; net force points to the centre.</span></li>
+<li><span class="eq">\(\tan\theta=\frac{v^2}{rg}\)</span><span class="use">Banked curve with no friction.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Friction is a response, not a cause: no friction on a smooth surface.</li>
+<li>On an incline \(N\ne mg\); use \(N=mg\cos\theta\) unless another perpendicular force acts.</li>
+<li>Do not answer for a part when the question asks for the whole system.</li>
+<li>Friction opposes relative sliding, not necessarily the motion of the body.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I draw only real forces and count each interaction once?</li>
+<li>Is \(N\) perpendicular to the surface and consistent with the perpendicular acceleration?</li>
+<li>Is friction static or kinetic? Did I use the right \(\mu\) and sign?</li>
+<li>Did I choose the system before writing the equation?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Draw the free-body diagram; if several bodies, write the whole-system equation first and then isolate the body whose force is asked for.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-kinematics-1d" data-slug="kinematics-1d" data-band="revise-first" data-priority="HIGH" data-search="kinematics in one dimension kinematics-1d constant acceleration: list the three knowns, choose the equation missing the fourth, and keep one sign convention. revise first constant acceleration / free fall use the four constant-\(a\) equations. graph of \(x(t)\) or \(v(t)\) slope of \(v(t)\) is \(a\); area under \(v(t)\) is \(\delta x\). variable acceleration use \(v=v_0+\int a\,dt\) and \(\delta x=\int v\,dt\); do not use constant-\(a\) equations. two objects or relative motion use \(v_{ab}=v_a-v_b\) on a common axis. maximum height / apex at the apex \(v=0\), but \(a=-g\) still acts. piecewise motion split at every change of acceleration and match position/velocity. \(v=v_0+at\) constant acceleration; no displacement in the equation. \(x=x_0+v_0t+\tfrac12at^2\) constant acceleration; position at time \(t\). \(v^2=v_0^2+2a\,\delta x\) constant acceleration; time not given. \(\delta x=\tfrac12(v_0+v)t=\bar v t\) constant acceleration; average velocity. \(v_{ab}=v_a-v_b,\quad a_{ab}=a_a-a_b\) relative motion on a common axis. a prefix or unit error (cm/mm, km/h, minutes) is often the intended distractor. use the paper&#x27;s stated \(g\); 9.81 m/s² is the course default, 10 is often a wrong option. velocity has sign; speed does not. a negative root may be unphysical for the situation. do not use constant-\(a\) equations when the graph or statement makes \(a\) vary. did i write the positive direction and keep \(a=-g\) for upward-positive free fall? is acceleration actually constant over the whole interval? are all quantities in si units and consistent prefixes? does the answer have the right sign and a plausible magnitude? sketch \(v(t)\) and mark the area/slope the question asks for; then pick the constant-\(a\) equation with the missing variable.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 03 · <span class="badge badge-high">Revise first</span> · 19 questions · 9 of 9 sources</div>
+          <h3>Kinematics in One Dimension</h3>
+          <p class="ecard-archetype">Constant acceleration: list the three knowns, choose the equation missing the fourth, and keep one sign convention.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/kinematics-1d/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/kinematics-1d.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/kinematics-1d.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/kinematics-1d/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/kinematics-1d/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Constant acceleration / free fall</dt><dd>Use the four constant-\(a\) equations.</dd>
+<dt>Graph of \(x(t)\) or \(v(t)\)</dt><dd>Slope of \(v(t)\) is \(a\); area under \(v(t)\) is \(\Delta x\).</dd>
+<dt>Variable acceleration</dt><dd>Use \(v=v_0+\int a\,dt\) and \(\Delta x=\int v\,dt\); do not use constant-\(a\) equations.</dd>
+<dt>Two objects or relative motion</dt><dd>Use \(v_{AB}=v_A-v_B\) on a common axis.</dd>
+<dt>Maximum height / apex</dt><dd>At the apex \(v=0\), but \(a=-g\) still acts.</dd>
+<dt>Piecewise motion</dt><dd>Split at every change of acceleration and match position/velocity.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(v=v_0+at\)</span><span class="use">Constant acceleration; no displacement in the equation.</span></li>
+<li><span class="eq">\(x=x_0+v_0t+\tfrac12at^2\)</span><span class="use">Constant acceleration; position at time \(t\).</span></li>
+<li><span class="eq">\(v^2=v_0^2+2a\,\Delta x\)</span><span class="use">Constant acceleration; time not given.</span></li>
+<li><span class="eq">\(\Delta x=\tfrac12(v_0+v)t=\bar v t\)</span><span class="use">Constant acceleration; average velocity.</span></li>
+<li><span class="eq">\(v_{AB}=v_A-v_B,\quad a_{AB}=a_A-a_B\)</span><span class="use">Relative motion on a common axis.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>A prefix or unit error (cm/mm, km/h, minutes) is often the intended distractor.</li>
+<li>Use the paper's stated \(g\); 9.81 m/s² is the course default, 10 is often a wrong option.</li>
+<li>Velocity has sign; speed does not. A negative root may be unphysical for the situation.</li>
+<li>Do not use constant-\(a\) equations when the graph or statement makes \(a\) vary.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I write the positive direction and keep \(a=-g\) for upward-positive free fall?</li>
+<li>Is acceleration actually constant over the whole interval?</li>
+<li>Are all quantities in SI units and consistent prefixes?</li>
+<li>Does the answer have the right sign and a plausible magnitude?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Sketch \(v(t)\) and mark the area/slope the question asks for; then pick the constant-\(a\) equation with the missing variable.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-rotation" data-slug="rotation" data-band="revise-first" data-priority="HIGH" data-search="rotation, torque and angular momentum rotation a rigid body on a fixed axis: find the axis, the moment of inertia about that axis, then use torque or angular momentum. revise first rigid body rotating about an axis find \(i\) about that axis; use \(\sum\tau=i\alpha\). rolling without slipping use \(v=r\omega\), \(a=r\alpha\), and keep both translational and rotational ke. no external torque / collision conserve \(l=i\omega\); a perfectly inelastic spin-up conserves \(l\), not \(k\). pulley with mass or hanging block use both \(\tau=i\alpha\) for the pulley and \(f=ma\) for the block. work / power of a torque use \(w=\tau\delta\theta\) and \(p=\tau\omega\). graph or scaling question derive the shape from \(v^2=2ay\) and \(\omega=v/r\) before choosing a curve. \(\omega=\frac{d\theta}{dt},\quad v_t=r\omega,\quad a_t=r\alpha\) angular kinematics; radians and rad/s. \(i=\sum m_ir_i^2,\quad i_p=i_{\rm cm}+md^2\) moment of inertia; parallel-axis theorem. \(\sum\tau=i\alpha,\quad \tau=rf\sin\varphi\) rotational newton&#x27;s second law; \(\tau\) about the chosen axis. \(k_{\rm rot}=\tfrac12i\omega^2,\quad k_{\rm tot}=\tfrac12mv_{\rm cm}^2+\tfrac12i_{\rm cm}\omega^2\) rotational and rolling kinetic energy. \(l=i\omega,\quad \frac{dl}{dt}=\tau_{\rm ext}\) angular momentum; conserved when external torque is zero. \(v=r\omega,\quad a=\frac{g\sin\theta}{1+i_{\rm cm}/(mr^2)}\) rolling without slipping down an incline. frictionless bearing does not mean the contact between two discs conserves mechanical energy. a given ratio is usually an output to decode, not the answer; apply the conservation law with masses/radii. do not drop the rotational term \(\tfrac12i\omega^2\) for a rolling body. \(\omega\) is not linear in distance fallen under constant acceleration: \(\omega\propto\sqrt y\). did i take \(i\) about the actual axis, and use the parallel-axis theorem if it is shifted? is the rolling/slipping constraint stated or implied? are torques signed consistently about the chosen axis? does the energy include both translation and rotation? draw the body, mark the axis, write \(i\) for that shape about that axis, then choose torque/angular momentum or energy—not both unless needed.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 04 · <span class="badge badge-high">Revise first</span> · 19 questions · 9 of 9 sources</div>
+          <h3>Rotation, Torque and Angular Momentum</h3>
+          <p class="ecard-archetype">A rigid body on a fixed axis: find the axis, the moment of inertia about that axis, then use torque or angular momentum.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/rotation/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/rotation.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/rotation.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/rotation/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/rotation/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Rigid body rotating about an axis</dt><dd>Find \(I\) about that axis; use \(\sum\tau=I\alpha\).</dd>
+<dt>Rolling without slipping</dt><dd>Use \(v=R\omega\), \(a=R\alpha\), and keep both translational and rotational KE.</dd>
+<dt>No external torque / collision</dt><dd>Conserve \(L=I\omega\); a perfectly inelastic spin-up conserves \(L\), not \(K\).</dd>
+<dt>Pulley with mass or hanging block</dt><dd>Use both \(\tau=I\alpha\) for the pulley and \(F=ma\) for the block.</dd>
+<dt>Work / power of a torque</dt><dd>Use \(W=\tau\Delta\theta\) and \(P=\tau\omega\).</dd>
+<dt>Graph or scaling question</dt><dd>Derive the shape from \(v^2=2ay\) and \(\omega=v/R\) before choosing a curve.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(\omega=\frac{d\theta}{dt},\quad v_t=r\omega,\quad a_t=r\alpha\)</span><span class="use">Angular kinematics; radians and rad/s.</span></li>
+<li><span class="eq">\(I=\sum m_ir_i^2,\quad I_P=I_{\rm cm}+Md^2\)</span><span class="use">Moment of inertia; parallel-axis theorem.</span></li>
+<li><span class="eq">\(\sum\tau=I\alpha,\quad \tau=rF\sin\varphi\)</span><span class="use">Rotational Newton's second law; \(\tau\) about the chosen axis.</span></li>
+<li><span class="eq">\(K_{\rm rot}=\tfrac12I\omega^2,\quad K_{\rm tot}=\tfrac12Mv_{\rm cm}^2+\tfrac12I_{\rm cm}\omega^2\)</span><span class="use">Rotational and rolling kinetic energy.</span></li>
+<li><span class="eq">\(L=I\omega,\quad \frac{dL}{dt}=\tau_{\rm ext}\)</span><span class="use">Angular momentum; conserved when external torque is zero.</span></li>
+<li><span class="eq">\(v=R\omega,\quad a=\frac{g\sin\theta}{1+I_{\rm cm}/(MR^2)}\)</span><span class="use">Rolling without slipping down an incline.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Frictionless bearing does not mean the contact between two discs conserves mechanical energy.</li>
+<li>A given ratio is usually an output to decode, not the answer; apply the conservation law with masses/radii.</li>
+<li>Do not drop the rotational term \(\tfrac12I\omega^2\) for a rolling body.</li>
+<li>\(\omega\) is not linear in distance fallen under constant acceleration: \(\omega\propto\sqrt y\).</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I take \(I\) about the actual axis, and use the parallel-axis theorem if it is shifted?</li>
+<li>Is the rolling/slipping constraint stated or implied?</li>
+<li>Are torques signed consistently about the chosen axis?</li>
+<li>Does the energy include both translation and rotation?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Draw the body, mark the axis, write \(I\) for that shape about that axis, then choose torque/angular momentum or energy—not both unless needed.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-collisions" data-slug="collisions" data-band="revise-first" data-priority="HIGH" data-search="collisions and momentum collisions isolated collision: momentum is always conserved; energy only if elastic; check the masses and directions before using special-case formulas. revise first short interaction / impact / explosion use impulse \(j=\delta p\) or momentum conservation. elastic collision conserve momentum and kinetic energy; in 1d use \(v_{1i}-v_{2i}=-(v_{1f}-v_{2f})\). perfectly inelastic common final velocity \(v_f=(m_1v_1+m_2v_2)/(m_1+m_2)\). 2d collision or explosion conserve momentum separately in \(x\) and \(y\); draw a vector triangle. energy split / ratio question use \(k=p^2/(2m)\) for fixed momentum; do not assume equal masses split equally. impulse from a graph area under \(f(t)\) is impulse \(\delta p\). \(\vec p=m\vec v,\quad \vec j=\int\vec f\,dt=\delta\vec p\) momentum and impulse–momentum theorem. \(m_1\vec v_{1i}+m_2\vec v_{2i}=m_1\vec v_{1f}+m_2\vec v_{2f}\) momentum conservation for an isolated system. \(e=\frac{|v_{1f}-v_{2f}|}{|v_{1i}-v_{2i}|}\) coefficient of restitution; 1 elastic, 0 perfectly inelastic. \(v_f=\frac{m_1v_1+m_2v_2}{m_1+m_2}\) perfectly inelastic, 1d, isolated. \(k=\frac{p^2}{2m},\quad k_1:k_2=\frac1{m_1}:\frac1{m_2}\) kinetic energy at fixed momentum; lighter body gets larger share. \(\vec v_{1f}=\vec v_{1i}-\frac{2m_2}{m_1+m_2}(\vec v_{1i}-\vec v_{2i})\cdot\hat n\,\hat n\) elastic 2d/1d vector form along the line of impact. equal-mass results (velocity exchange, equal energy split) are a special case, not the general rule. the ratio given in the question is usually not the quantity asked for. momentum is a vector: keep signs in 1d and components in 2d. kinetic energy is not conserved in an inelastic collision; missing energy becomes internal/thermal. is the system isolated in the direction of the collision? are velocities signed or resolved into components? did i use the actual masses rather than equal-mass intuition? is the final kinetic energy physically possible (non-negative, not exceeding initial)? write momentum conservation first; only add energy conservation if the collision is explicitly elastic.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 05 · <span class="badge badge-high">Revise first</span> · 12 questions · 7 of 9 sources</div>
+          <h3>Collisions and Momentum</h3>
+          <p class="ecard-archetype">Isolated collision: momentum is always conserved; energy only if elastic; check the masses and directions before using special-case formulas.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/collisions/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/collisions.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/collisions.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/collisions/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/collisions/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Short interaction / impact / explosion</dt><dd>Use impulse \(J=\Delta p\) or momentum conservation.</dd>
+<dt>Elastic collision</dt><dd>Conserve momentum and kinetic energy; in 1D use \(v_{1i}-v_{2i}=-(v_{1f}-v_{2f})\).</dd>
+<dt>Perfectly inelastic</dt><dd>Common final velocity \(v_f=(m_1v_1+m_2v_2)/(m_1+m_2)\).</dd>
+<dt>2D collision or explosion</dt><dd>Conserve momentum separately in \(x\) and \(y\); draw a vector triangle.</dd>
+<dt>Energy split / ratio question</dt><dd>Use \(K=p^2/(2m)\) for fixed momentum; do not assume equal masses split equally.</dd>
+<dt>Impulse from a graph</dt><dd>Area under \(F(t)\) is impulse \(\Delta p\).</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(\vec p=m\vec v,\quad \vec J=\int\vec F\,dt=\Delta\vec p\)</span><span class="use">Momentum and impulse–momentum theorem.</span></li>
+<li><span class="eq">\(m_1\vec v_{1i}+m_2\vec v_{2i}=m_1\vec v_{1f}+m_2\vec v_{2f}\)</span><span class="use">Momentum conservation for an isolated system.</span></li>
+<li><span class="eq">\(e=\frac{|v_{1f}-v_{2f}|}{|v_{1i}-v_{2i}|}\)</span><span class="use">Coefficient of restitution; 1 elastic, 0 perfectly inelastic.</span></li>
+<li><span class="eq">\(v_f=\frac{m_1v_1+m_2v_2}{m_1+m_2}\)</span><span class="use">Perfectly inelastic, 1D, isolated.</span></li>
+<li><span class="eq">\(K=\frac{p^2}{2m},\quad K_1:K_2=\frac1{m_1}:\frac1{m_2}\)</span><span class="use">Kinetic energy at fixed momentum; lighter body gets larger share.</span></li>
+<li><span class="eq">\(\vec v_{1f}=\vec v_{1i}-\frac{2m_2}{m_1+m_2}(\vec v_{1i}-\vec v_{2i})\cdot\hat n\,\hat n\)</span><span class="use">Elastic 2D/1D vector form along the line of impact.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Equal-mass results (velocity exchange, equal energy split) are a special case, not the general rule.</li>
+<li>The ratio given in the question is usually not the quantity asked for.</li>
+<li>Momentum is a vector: keep signs in 1D and components in 2D.</li>
+<li>Kinetic energy is not conserved in an inelastic collision; missing energy becomes internal/thermal.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Is the system isolated in the direction of the collision?</li>
+<li>Are velocities signed or resolved into components?</li>
+<li>Did I use the actual masses rather than equal-mass intuition?</li>
+<li>Is the final kinetic energy physically possible (non-negative, not exceeding initial)?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write momentum conservation first; only add energy conservation if the collision is explicitly elastic.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-kinematics-2d" data-slug="kinematics-2d" data-band="standard" data-priority="HIGH" data-search="kinematics in two dimensions kinematics-2d split the motion into independent x and y equations; time is the link between them. standard projectile motion use \(a_x=0\), \(a_y=-g\); solve vertical motion for time, then horizontal for range. launched from a height or landing lower use the general \(y(t)\) equation; do not assume the range formula for equal heights. circular motion use \(a_c=v^2/r=\omega^2r\); speed constant only if tangential acceleration is zero. relative velocity / river crossing add vectors: \(\vec v_{\rm ground}=\vec v_{\rm air}+\vec v_{\rm wind}\). curved path with changing speed combine tangential and radial acceleration: \(a=\sqrt{a_t^2+a_c^2}\). angle/curve shape question write \(y(x)\) as \(ax-bx^2\) and match the parabola. \(v_{0x}=v_0\cos\theta,\quad v_{0y}=v_0\sin\theta\) resolve the launch velocity; degrees vs radians. \(x=x_0+v_{0x}t,\quad y=y_0+v_{0y}t-\tfrac12gt^2\) projectile components; \(v_x\) constant. \(r=\frac{v_0^2\sin 2\theta}{g},\quad h=y_0+\frac{v_0^2\sin^2\theta}{2g}\) range and maximum height; range formula assumes equal launch/landing heights. \(v_y^2=v_{0y}^2-2g(y-y_0)\) vertical speed at a height; no time needed. \(a_c=\frac{v^2}{r}=\omega^2r=\frac{4\pi^2r}{t^2}\) centripetal acceleration; points to the centre. \(\vec v_{p/a}=\vec v_{p/b}+\vec v_{b/a}\) relative velocity; add vectors, not magnitudes. do not mix horizontal and vertical components; they are independent except through time. range formula \(v_0^2\sin2\theta/g\) only for equal launch and landing heights. centripetal acceleration is not \(\omega^2r\) plus a tangential term unless speed changes. a prefix/unit slip (km/h, cm, degrees) can beat the physics in the option ladder. did i write x and y equations separately with the chosen sign for \(g\)? is the launch/landing height equal? if not, use general \(y(t)\). are angles in the units the formula expects? is the vector direction or only its magnitude asked for? write the x-equation and the y-equation; solve the direction with no acceleration for time, then substitute into the other.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 06 · <span class="badge badge-info">Standard</span> · 11 questions · 7 of 9 sources</div>
+          <h3>Kinematics in Two Dimensions</h3>
+          <p class="ecard-archetype">Split the motion into independent x and y equations; time is the link between them.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/kinematics-2d/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/kinematics-2d.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/kinematics-2d.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/kinematics-2d/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/kinematics-2d/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Projectile motion</dt><dd>Use \(a_x=0\), \(a_y=-g\); solve vertical motion for time, then horizontal for range.</dd>
+<dt>Launched from a height or landing lower</dt><dd>Use the general \(y(t)\) equation; do not assume the range formula for equal heights.</dd>
+<dt>Circular motion</dt><dd>Use \(a_c=v^2/r=\omega^2r\); speed constant only if tangential acceleration is zero.</dd>
+<dt>Relative velocity / river crossing</dt><dd>Add vectors: \(\vec v_{\rm ground}=\vec v_{\rm air}+\vec V_{\rm wind}\).</dd>
+<dt>Curved path with changing speed</dt><dd>Combine tangential and radial acceleration: \(a=\sqrt{a_t^2+a_c^2}\).</dd>
+<dt>Angle/curve shape question</dt><dd>Write \(y(x)\) as \(Ax-Bx^2\) and match the parabola.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(v_{0x}=v_0\cos\theta,\quad v_{0y}=v_0\sin\theta\)</span><span class="use">Resolve the launch velocity; degrees vs radians.</span></li>
+<li><span class="eq">\(x=x_0+v_{0x}t,\quad y=y_0+v_{0y}t-\tfrac12gt^2\)</span><span class="use">Projectile components; \(v_x\) constant.</span></li>
+<li><span class="eq">\(R=\frac{v_0^2\sin 2\theta}{g},\quad H=y_0+\frac{v_0^2\sin^2\theta}{2g}\)</span><span class="use">Range and maximum height; range formula assumes equal launch/landing heights.</span></li>
+<li><span class="eq">\(v_y^2=v_{0y}^2-2g(y-y_0)\)</span><span class="use">Vertical speed at a height; no time needed.</span></li>
+<li><span class="eq">\(a_c=\frac{v^2}{r}=\omega^2r=\frac{4\pi^2r}{T^2}\)</span><span class="use">Centripetal acceleration; points to the centre.</span></li>
+<li><span class="eq">\(\vec v_{P/A}=\vec v_{P/B}+\vec v_{B/A}\)</span><span class="use">Relative velocity; add vectors, not magnitudes.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Do not mix horizontal and vertical components; they are independent except through time.</li>
+<li>Range formula \(v_0^2\sin2\theta/g\) only for equal launch and landing heights.</li>
+<li>Centripetal acceleration is not \(\omega^2r\) plus a tangential term unless speed changes.</li>
+<li>A prefix/unit slip (km/h, cm, degrees) can beat the physics in the option ladder.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I write x and y equations separately with the chosen sign for \(g\)?</li>
+<li>Is the launch/landing height equal? If not, use general \(y(t)\).</li>
+<li>Are angles in the units the formula expects?</li>
+<li>Is the vector direction or only its magnitude asked for?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write the x-equation and the y-equation; solve the direction with no acceleration for time, then substitute into the other.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-uncertainties" data-slug="uncertainties" data-band="standard" data-priority="HIGH" data-search="uncertainties and experimental method uncertainties write the function and check whether the inputs are independent; quadrature for independent, signed linear combination for shared inputs. standard two independent measured inputs add contributions in quadrature. two outputs share a measured input treat errors as correlated; add signed contributions linearly. repeated measurements distinguish scatter \(\sigma\) from standard error of the mean \(\sigma/\sqrt n\). compare a result with a reference use \(z=(x-\mu)/\delta x\); |z| ≤ 2 consistent, 2–3 grey, &gt;3 reject. random and systematic errors combine their standard uncertainties in quadrature; correct a known bias separately. experimental scaling / natural scales use dimensional analysis and dimensionless groups. quadratic equation in time discard the root the physics does not allow. \(\bar x=\frac1n\sum x_i,\quad \sigma=\sqrt{\frac{\sum(x_i-\bar x)^2}{n-1}},\quad \delta\bar x=\frac{\sigma}{\sqrt n}\) mean, sample standard deviation and standard error of the mean. \(\delta z_{\rm ind}=\sqrt{\sum_i\left(\frac{\partial f}{\partial x_i}\delta x_i\right)^2}\) independent inputs: add in quadrature. \(\delta z_{\rm dep}=\sum_i\left|\frac{\partial f}{\partial x_i}\delta x_i\right|\) fully correlated inputs: add magnitudes linearly. \(\frac{\delta z}{z}=\sqrt{(\delta x/x)^2+(\delta y/y)^2}\) independent product/quotient; relative uncertainties in quadrature. \(\delta x_{\rm total}=\sqrt{\delta x_{\rm rand}^2+\delta x_{\rm syst}^2}\) combine random and systematic standard uncertainties. \(z=\frac{x-\mu}{\delta x},\quad z_{\rm pair}=\frac{x-y}{\sqrt{\delta x^2+\delta y^2}}\) compatibility with a reference or between two results. quadrature applies to independent inputs, not to outputs sharing the same measured length. do not confuse the scatter \(\sigma\) with the uncertainty of the mean \(\sigma/\sqrt n\). a negative root or a non-physical solution is not “another answer”. use the tabulated or paper-stated \(g\); do not silently round to 10 m/s². are the input uncertainties independent or correlated? did i use the partial derivative of the actual function, including signs? is the quoted uncertainty one or two significant figures and consistent with the value? does the result use the requested units/prefix and a sensible number of significant figures? write \(f\) and each partial derivative; list each input with its uncertainty, mark shared inputs as correlated, then combine.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 07 · <span class="badge badge-info">Standard</span> · 9 questions · 5 of 9 sources</div>
+          <h3>Uncertainties and Experimental Method</h3>
+          <p class="ecard-archetype">Write the function and check whether the inputs are independent; quadrature for independent, signed linear combination for shared inputs.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/uncertainties/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/uncertainties.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/uncertainties.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/uncertainties/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/uncertainties/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Two independent measured inputs</dt><dd>Add contributions in quadrature.</dd>
+<dt>Two outputs share a measured input</dt><dd>Treat errors as correlated; add signed contributions linearly.</dd>
+<dt>Repeated measurements</dt><dd>Distinguish scatter \(\sigma\) from standard error of the mean \(\sigma/\sqrt N\).</dd>
+<dt>Compare a result with a reference</dt><dd>Use \(z=(x-\mu)/\delta x\); |z| ≤ 2 consistent, 2–3 grey, >3 reject.</dd>
+<dt>Random and systematic errors</dt><dd>Combine their standard uncertainties in quadrature; correct a known bias separately.</dd>
+<dt>Experimental scaling / natural scales</dt><dd>Use dimensional analysis and dimensionless groups.</dd>
+<dt>Quadratic equation in time</dt><dd>Discard the root the physics does not allow.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(\bar x=\frac1N\sum x_i,\quad \sigma=\sqrt{\frac{\sum(x_i-\bar x)^2}{N-1}},\quad \delta\bar x=\frac{\sigma}{\sqrt N}\)</span><span class="use">Mean, sample standard deviation and standard error of the mean.</span></li>
+<li><span class="eq">\(\delta z_{\rm ind}=\sqrt{\sum_i\left(\frac{\partial f}{\partial x_i}\delta x_i\right)^2}\)</span><span class="use">Independent inputs: add in quadrature.</span></li>
+<li><span class="eq">\(\delta z_{\rm dep}=\sum_i\left|\frac{\partial f}{\partial x_i}\delta x_i\right|\)</span><span class="use">Fully correlated inputs: add magnitudes linearly.</span></li>
+<li><span class="eq">\(\frac{\delta z}{z}=\sqrt{(\delta x/x)^2+(\delta y/y)^2}\)</span><span class="use">Independent product/quotient; relative uncertainties in quadrature.</span></li>
+<li><span class="eq">\(\delta x_{\rm total}=\sqrt{\delta x_{\rm rand}^2+\delta x_{\rm syst}^2}\)</span><span class="use">Combine random and systematic standard uncertainties.</span></li>
+<li><span class="eq">\(z=\frac{x-\mu}{\delta x},\quad z_{\rm pair}=\frac{x-y}{\sqrt{\delta x^2+\delta y^2}}\)</span><span class="use">Compatibility with a reference or between two results.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Quadrature applies to independent inputs, not to outputs sharing the same measured length.</li>
+<li>Do not confuse the scatter \(\sigma\) with the uncertainty of the mean \(\sigma/\sqrt N\).</li>
+<li>A negative root or a non-physical solution is not “another answer”.</li>
+<li>Use the tabulated or paper-stated \(g\); do not silently round to 10 m/s².</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Are the input uncertainties independent or correlated?</li>
+<li>Did I use the partial derivative of the actual function, including signs?</li>
+<li>Is the quoted uncertainty one or two significant figures and consistent with the value?</li>
+<li>Does the result use the requested units/prefix and a sensible number of significant figures?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write \(f\) and each partial derivative; list each input with its uncertainty, mark shared inputs as correlated, then combine.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-magnetic-fields-forces" data-slug="magnetic-fields-forces" data-band="standard" data-priority="HIGH" data-search="magnetic fields and forces magnetic-fields-forces magnetic force is perpendicular to velocity and does no work: get the direction from the right-hand rule and the charge sign, then use geometry. standard moving charge in a magnetic field use \(f=|q|vb\sin\theta\); speed stays constant, path curves. charged particle in a circular orbit use \(r=mv/(|q|b)\), \(t=2\pi m/(|q|b)\). current-carrying wire in a field use \(f=ilb\sin\theta\) or the vector cross product. current loop or coil use \(\tau=niab\sin\theta\), \(u=-\vec\mu\cdot\vec b\). crossed electric and magnetic fields zero net force when \(v=e/b\). hall effect or charge density balance electric and magnetic forces; use \(v_h=ib/(n|q|t)\). two wires or a loop near a wire find the field from the source, then the force on the current element. \(\vec f_b=q\vec v\times\vec b,\quad f=|q|vb\sin\theta\) lorentz magnetic force; use the perpendicular velocity component. \(r=\frac{mv_\perp}{|q|b},\quad t=\frac{2\pi m}{|q|b}\) circular motion in a uniform field; radius and period. \(\vec f=i\vec l\times\vec b,\quad f=ilb\sin\theta\) force on a straight current-carrying segment. \(\vec\mu=nia\hat n,\quad \vec\tau=\vec\mu\times\vec b,\quad u=-\vec\mu\cdot\vec b\) magnetic dipole torque and potential energy. \(v=\frac eb\) velocity selector: electric and magnetic forces cancel. \(v_h=\frac{ib}{n|q|t}\) hall voltage across a slab of thickness \(t\). a magnetic field does no work on a free charge: speed is constant, only direction changes. for a negative charge, reverse the force direction from the positive-charge right-hand rule. a tighter circular path means a stronger field or lower momentum, not a faster particle automatically. use the component of \(\vec v\) or \(\vec l\) perpendicular to \(\vec b\) in the magnitude formulas. did i use the right-hand rule and then the sign of the charge? did i take the perpendicular component of velocity/current relative to \(\vec b\)? is the particle&#x27;s speed constant? if not, check whether an electric field is also present. are \(\mu_0\), tesla, centimetres and millitesla converted consistently? draw the velocity/current and field vectors, find the perpendicular plane, determine the force direction, then use the magnitude formula with geometry.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 08 · <span class="badge badge-info">Standard</span> · 8 questions · 3 of 9 sources</div>
+          <h3>Magnetic Fields and Forces</h3>
+          <p class="ecard-archetype">Magnetic force is perpendicular to velocity and does no work: get the direction from the right-hand rule and the charge sign, then use geometry.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/magnetic-fields-forces/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/magnetic-fields-forces.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/magnetic-fields-forces.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/magnetic-fields-forces/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/magnetic-fields-forces/index.html#calculators">Calculators</a>
+<a class="btn btn-sm" href="../cheatsheets/electricity_relationships_cheatsheet.html">Visual sheet</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Moving charge in a magnetic field</dt><dd>Use \(F=|q|vB\sin\theta\); speed stays constant, path curves.</dd>
+<dt>Charged particle in a circular orbit</dt><dd>Use \(r=mv/(|q|B)\), \(T=2\pi m/(|q|B)\).</dd>
+<dt>Current-carrying wire in a field</dt><dd>Use \(F=ILB\sin\theta\) or the vector cross product.</dd>
+<dt>Current loop or coil</dt><dd>Use \(\tau=NIAB\sin\theta\), \(U=-\vec\mu\cdot\vec B\).</dd>
+<dt>Crossed electric and magnetic fields</dt><dd>Zero net force when \(v=E/B\).</dd>
+<dt>Hall effect or charge density</dt><dd>Balance electric and magnetic forces; use \(V_H=IB/(n|q|t)\).</dd>
+<dt>Two wires or a loop near a wire</dt><dd>Find the field from the source, then the force on the current element.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(\vec F_B=q\vec v\times\vec B,\quad F=|q|vB\sin\theta\)</span><span class="use">Lorentz magnetic force; use the perpendicular velocity component.</span></li>
+<li><span class="eq">\(r=\frac{mv_\perp}{|q|B},\quad T=\frac{2\pi m}{|q|B}\)</span><span class="use">Circular motion in a uniform field; radius and period.</span></li>
+<li><span class="eq">\(\vec F=I\vec L\times\vec B,\quad F=ILB\sin\theta\)</span><span class="use">Force on a straight current-carrying segment.</span></li>
+<li><span class="eq">\(\vec\mu=NIA\hat n,\quad \vec\tau=\vec\mu\times\vec B,\quad U=-\vec\mu\cdot\vec B\)</span><span class="use">Magnetic dipole torque and potential energy.</span></li>
+<li><span class="eq">\(v=\frac EB\)</span><span class="use">Velocity selector: electric and magnetic forces cancel.</span></li>
+<li><span class="eq">\(V_H=\frac{IB}{n|q|t}\)</span><span class="use">Hall voltage across a slab of thickness \(t\).</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>A magnetic field does no work on a free charge: speed is constant, only direction changes.</li>
+<li>For a negative charge, reverse the force direction from the positive-charge right-hand rule.</li>
+<li>A tighter circular path means a stronger field or lower momentum, not a faster particle automatically.</li>
+<li>Use the component of \(\vec v\) or \(\vec L\) perpendicular to \(\vec B\) in the magnitude formulas.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I use the right-hand rule and then the sign of the charge?</li>
+<li>Did I take the perpendicular component of velocity/current relative to \(\vec B\)?</li>
+<li>Is the particle's speed constant? If not, check whether an electric field is also present.</li>
+<li>Are \(\mu_0\), tesla, centimetres and millitesla converted consistently?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Draw the velocity/current and field vectors, find the perpendicular plane, determine the force direction, then use the magnitude formula with geometry.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-heat-pumps" data-slug="heat-pumps" data-band="standard" data-priority="HIGH" data-search="heat pumps and refrigerators heat-pumps a reversed engine: write the energy balance \(q_h=q_c+w\) and identify whether the question asks for heating cop or cooling cop. standard refrigerator extracts heat from cold space use \(k_r=q_c/w\), not \(k_p\). heat pump delivers heat to warm space use \(k_p=q_h/w=k_r+1\). ideal/carnot comparison use kelvin temperatures in \(t_h/(t_h-t_c)\) or \(t_c/(t_h-t_c)\). real device below carnot use the given cop or efficiency; a real cop is below the carnot bound. seasonal or time-averaged heating use scop = total heat delivered / total electrical energy. which statement can be correct test each statement independently; cop can exceed 1 because it moves heat, not creates energy. \(q_h=q_c+w\) energy balance of a refrigerator/heat pump cycle. \(k_r=\frac{q_c}{w},\quad k_p=\frac{q_h}{w}=k_r+1\) cooling cop and heating cop; do not swap them. \(k_{p,c}=\frac{t_h}{t_h-t_c},\quad k_{r,c}=\frac{t_c}{t_h-t_c}\) carnot limits; absolute temperatures only. \(\delta t_{\rm lift}=t_h-t_c\) temperature lift; smaller lift means higher cop. \(\mathrm{scop}=\frac{\sum_i e_{{\rm heat},i}}{\sum_i e_{{\rm el},i}}\) seasonal performance; time-weighted. \(\eta_{\rm break\,even}=\frac{1}{(1-f)\,\mathrm{scop}}\) gas-heated heat pump break-even; \(f\) is the gas-to-electric fraction. heating cop and cooling cop are not equal: \(k_p=k_r+1\). carnot ratios require kelvin, not celsius. a cop greater than 1 is normal: a heat pump moves heat rather than converting work directly into heat. a real cop must be below the carnot cop between the same reservoirs. did i identify the useful heat: \(q_h\) for heating or \(q_c\) for cooling? are \(t_h\) and \(t_c\) in kelvin? is the device ideal (carnot) or real (given cop)? is the answer a cop (dimensionless) or a power/energy? write \(q_h=q_c+w\), mark which heat is the product, and use \(k_p\) or \(k_r\) accordingly.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 09 · <span class="badge badge-info">Standard</span> · 5 questions · 3 of 9 sources</div>
+          <h3>Heat Pumps and Refrigerators</h3>
+          <p class="ecard-archetype">A reversed engine: write the energy balance \(Q_h=Q_c+W\) and identify whether the question asks for heating COP or cooling COP.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/heat-pumps/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/heat-pumps.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/heat-pumps.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/heat-pumps/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/heat-pumps/index.html#calculators">Calculators</a>
+<a class="btn btn-sm" href="../cheatsheets/thermodynamics_cheat_sheet.html">Visual sheet</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Refrigerator extracts heat from cold space</dt><dd>Use \(K_R=Q_c/W\), not \(K_P\).</dd>
+<dt>Heat pump delivers heat to warm space</dt><dd>Use \(K_P=Q_h/W=K_R+1\).</dd>
+<dt>Ideal/Carnot comparison</dt><dd>Use kelvin temperatures in \(T_h/(T_h-T_c)\) or \(T_c/(T_h-T_c)\).</dd>
+<dt>Real device below Carnot</dt><dd>Use the given COP or efficiency; a real COP is below the Carnot bound.</dd>
+<dt>Seasonal or time-averaged heating</dt><dd>Use SCOP = total heat delivered / total electrical energy.</dd>
+<dt>Which statement can be correct</dt><dd>Test each statement independently; COP can exceed 1 because it moves heat, not creates energy.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(Q_h=Q_c+W\)</span><span class="use">Energy balance of a refrigerator/heat pump cycle.</span></li>
+<li><span class="eq">\(K_R=\frac{Q_c}{W},\quad K_P=\frac{Q_h}{W}=K_R+1\)</span><span class="use">Cooling COP and heating COP; do not swap them.</span></li>
+<li><span class="eq">\(K_{P,C}=\frac{T_h}{T_h-T_c},\quad K_{R,C}=\frac{T_c}{T_h-T_c}\)</span><span class="use">Carnot limits; absolute temperatures only.</span></li>
+<li><span class="eq">\(\Delta T_{\rm lift}=T_h-T_c\)</span><span class="use">Temperature lift; smaller lift means higher COP.</span></li>
+<li><span class="eq">\(\mathrm{SCOP}=\frac{\sum_i E_{{\rm heat},i}}{\sum_i E_{{\rm el},i}}\)</span><span class="use">Seasonal performance; time-weighted.</span></li>
+<li><span class="eq">\(\eta_{\rm break\,even}=\frac{1}{(1-f)\,\mathrm{SCOP}}\)</span><span class="use">Gas-heated heat pump break-even; \(f\) is the gas-to-electric fraction.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Heating COP and cooling COP are not equal: \(K_P=K_R+1\).</li>
+<li>Carnot ratios require kelvin, not Celsius.</li>
+<li>A COP greater than 1 is normal: a heat pump moves heat rather than converting work directly into heat.</li>
+<li>A real COP must be below the Carnot COP between the same reservoirs.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I identify the useful heat: \(Q_h\) for heating or \(Q_c\) for cooling?</li>
+<li>Are \(T_h\) and \(T_c\) in kelvin?</li>
+<li>Is the device ideal (Carnot) or real (given COP)?</li>
+<li>Is the answer a COP (dimensionless) or a power/energy?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write \(Q_h=Q_c+W\), mark which heat is the product, and use \(K_P\) or \(K_R\) accordingly.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-harmonic-motion" data-slug="harmonic-motion" data-band="standard" data-priority="HIGH" data-search="harmonic motion and oscillations harmonic-motion if the restoring force is linear and opposite displacement, write \(\ddot x=-\omega^2x\); then get \(\omega,t,a,\phi\) from the initial conditions. standard mass on an ideal spring use \(\omega=\sqrt{k/m}\), \(t=2\pi\sqrt{m/k}\), independent of amplitude. small-angle pendulum or physical pendulum use \(t=2\pi\sqrt{l/g}\) or \(t=2\pi\sqrt{i/(mgd)}\). amplitude and phase from \(x_0,v_0\) use \(a=\sqrt{x_0^2+(v_0/\omega)^2}\) and \(\tan\phi=\ldots\). energy at a position/speed use \(e=\tfrac12ka^2\) and \(x^2+v^2/\omega^2=a^2\). damping / damping ratio compare \(b^2\) with \(4mk\); \(\omega_d=\sqrt{\omega_0^2-\alpha^2}\). resonance amplitude peaks near \(\omega_0\); damping lowers the peak and broadens the curve. question asks for the change in angle subtract initial and final values; do not report the new angle alone. \(f_x=-kx,\quad \omega=\sqrt{\frac km},\quad t=2\pi\sqrt{\frac mk}\) simple harmonic motion; ideal spring. \(x=a\cos(\omega t+\phi),\quad v=-a\omega\sin(\omega t+\phi),\quad a=-\omega^2x\) shm kinematics; radians. \(e=\tfrac12kx^2+\tfrac12mv^2=\tfrac12ka^2\) mechanical energy; constant for undamped shm. \(t=2\pi\sqrt{\frac lg},\quad t=2\pi\sqrt{\frac{i}{mgd}}\) simple and physical pendulum; small-angle approximation. \(\omega_d=\sqrt{\omega_0^2-\left(\frac{b}{2m}\right)^2},\quad q=\frac{m\omega_0}{b}\) underdamped oscillator and quality factor. \(\omega_r=\sqrt{\omega_0^2-\frac{b^2}{2m^2}}\) resonant driving frequency for displacement resonance. the trap option may be the new angle rather than the change, or the new amplitude rather than the change. for a small-angle pendulum the period is independent of amplitude only to leading order. \(\omega\) and \(f\) differ by \(2\pi\); \(t\) is a time, not a frequency. at the equilibrium position \(x=0\), the energy is all kinetic; at the turning point it is all potential. is the motion actually shm (linear restoring force, small angle)? did i use radians for \(\omega t\) and consistent units? did i compute the quantity asked for, not a related one? is damping negligible, or should \(\omega_d\) replace \(\omega_0\)? write the equation of motion, identify \(\omega\), find \(a\) from energy or initial conditions, then evaluate the requested instant.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 10 · <span class="badge badge-info">Standard</span> · 4 questions · 3 of 9 sources</div>
+          <h3>Harmonic Motion and Oscillations</h3>
+          <p class="ecard-archetype">If the restoring force is linear and opposite displacement, write \(\ddot x=-\omega^2x\); then get \(\omega,T,A,\phi\) from the initial conditions.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/harmonic-motion/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/harmonic-motion.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/harmonic-motion.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/harmonic-motion/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/harmonic-motion/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Mass on an ideal spring</dt><dd>Use \(\omega=\sqrt{k/m}\), \(T=2\pi\sqrt{m/k}\), independent of amplitude.</dd>
+<dt>Small-angle pendulum or physical pendulum</dt><dd>Use \(T=2\pi\sqrt{L/g}\) or \(T=2\pi\sqrt{I/(mgd)}\).</dd>
+<dt>Amplitude and phase from \(x_0,v_0\)</dt><dd>Use \(A=\sqrt{x_0^2+(v_0/\omega)^2}\) and \(\tan\phi=\ldots\).</dd>
+<dt>Energy at a position/speed</dt><dd>Use \(E=\tfrac12kA^2\) and \(x^2+v^2/\omega^2=A^2\).</dd>
+<dt>Damping / damping ratio</dt><dd>Compare \(b^2\) with \(4mk\); \(\omega_d=\sqrt{\omega_0^2-\alpha^2}\).</dd>
+<dt>Resonance</dt><dd>Amplitude peaks near \(\omega_0\); damping lowers the peak and broadens the curve.</dd>
+<dt>Question asks for the change in angle</dt><dd>Subtract initial and final values; do not report the new angle alone.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(F_x=-kx,\quad \omega=\sqrt{\frac km},\quad T=2\pi\sqrt{\frac mk}\)</span><span class="use">Simple harmonic motion; ideal spring.</span></li>
+<li><span class="eq">\(x=A\cos(\omega t+\phi),\quad v=-A\omega\sin(\omega t+\phi),\quad a=-\omega^2x\)</span><span class="use">SHM kinematics; radians.</span></li>
+<li><span class="eq">\(E=\tfrac12kx^2+\tfrac12mv^2=\tfrac12kA^2\)</span><span class="use">Mechanical energy; constant for undamped SHM.</span></li>
+<li><span class="eq">\(T=2\pi\sqrt{\frac Lg},\quad T=2\pi\sqrt{\frac{I}{mgd}}\)</span><span class="use">Simple and physical pendulum; small-angle approximation.</span></li>
+<li><span class="eq">\(\omega_d=\sqrt{\omega_0^2-\left(\frac{b}{2m}\right)^2},\quad Q=\frac{m\omega_0}{b}\)</span><span class="use">Underdamped oscillator and quality factor.</span></li>
+<li><span class="eq">\(\omega_r=\sqrt{\omega_0^2-\frac{b^2}{2m^2}}\)</span><span class="use">Resonant driving frequency for displacement resonance.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>The trap option may be the new angle rather than the change, or the new amplitude rather than the change.</li>
+<li>For a small-angle pendulum the period is independent of amplitude only to leading order.</li>
+<li>\(\omega\) and \(f\) differ by \(2\pi\); \(T\) is a time, not a frequency.</li>
+<li>At the equilibrium position \(x=0\), the energy is all kinetic; at the turning point it is all potential.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Is the motion actually SHM (linear restoring force, small angle)?</li>
+<li>Did I use radians for \(\omega t\) and consistent units?</li>
+<li>Did I compute the quantity asked for, not a related one?</li>
+<li>Is damping negligible, or should \(\omega_d\) replace \(\omega_0\)?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write the equation of motion, identify \(\omega\), find \(A\) from energy or initial conditions, then evaluate the requested instant.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-electric-charges-fields" data-slug="electric-charges-fields" data-band="standard" data-priority="HIGH" data-search="electric charges and fields electric-charges-fields decide first whether the charge creates the field (source) or feels it (test), then add fields as vectors. standard point charge or small charged sphere use \(e=k|q|/r^2\); direction from the sign of the source. force on a test charge use \(\vec f=q\vec e\), including the sign of the test charge. several charges superpose electric fields as vectors; zero field at the centre does not mean zero everywhere. line, ring, disk or sheet use the standard geometry formula; sheet field is \(\sigma/(2\epsilon_0)\) per sheet. charge moving in a uniform field use constant-acceleration equations with \(a=qe/m\). potential energy of two charges use \(u=kq_1q_2/r\); sign follows the product of the charges. charged pendulum or equilibrium balance electric force against weight/tension. \(f=k\frac{|q_1q_2|}{r^2}=\frac{|q_1q_2|}{4\pi\epsilon_0r^2}\) coulomb magnitude; \(r\) from centre to centre. \(\vec e=\frac{\vec f}{q},\quad \vec e=k\frac{q}{r^2}\hat r,\quad \vec e=\sum_i\vec e_i\) field definition, point charge and superposition. \(e=\frac{\sigma}{2\epsilon_0}\) one infinite sheet; between oppositely charged plates \(e=\sigma/\epsilon_0\). \(\vec a=\frac{q\vec e}{m}\) charge in a uniform field; constant acceleration. \(u(r)=k\frac{q_1q_2}{r},\quad w_{\rm felt}=-\delta u\) electric potential energy; zero at infinity. \(q=ne\quad(n\in\mathbb z)\) charge quantisation; total charge conserved. like charges repel: the force on a negative test charge is opposite to the field direction. a zero field at one point (e.g. the centre of a symmetric arrangement) does not make the field zero elsewhere. do not confuse the source charge that creates \(\vec e\) with the test charge that feels \(\vec f=q\vec e\). use vectors for fields; never add magnitudes without checking directions. did i identify which charge is the source and which is the test charge? are the signs of the charges included in force/potential-energy directions? did i add fields as vectors and use distances from the correct point? are nano/micro coulombs and centimetres converted to si? draw the charges, draw each field vector at the point of interest, add components, then multiply by the test charge for the force.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 11 · <span class="badge badge-info">Standard</span> · 4 questions · 3 of 9 sources</div>
+          <h3>Electric Charges and Fields</h3>
+          <p class="ecard-archetype">Decide first whether the charge creates the field (source) or feels it (test), then add fields as vectors.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/electric-charges-fields/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/electric-charges-fields.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/electric-charges-fields.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/electric-charges-fields/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/electric-charges-fields/index.html#calculators">Calculators</a>
+<a class="btn btn-sm" href="../cheatsheets/electricity_relationships_cheatsheet.html">Visual sheet</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Point charge or small charged sphere</dt><dd>Use \(E=k|q|/r^2\); direction from the sign of the source.</dd>
+<dt>Force on a test charge</dt><dd>Use \(\vec F=q\vec E\), including the sign of the test charge.</dd>
+<dt>Several charges</dt><dd>Superpose electric fields as vectors; zero field at the centre does not mean zero everywhere.</dd>
+<dt>Line, ring, disk or sheet</dt><dd>Use the standard geometry formula; sheet field is \(\sigma/(2\epsilon_0)\) per sheet.</dd>
+<dt>Charge moving in a uniform field</dt><dd>Use constant-acceleration equations with \(a=qE/m\).</dd>
+<dt>Potential energy of two charges</dt><dd>Use \(U=kq_1q_2/r\); sign follows the product of the charges.</dd>
+<dt>Charged pendulum or equilibrium</dt><dd>Balance electric force against weight/tension.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(F=k\frac{|q_1q_2|}{r^2}=\frac{|q_1q_2|}{4\pi\epsilon_0r^2}\)</span><span class="use">Coulomb magnitude; \(r\) from centre to centre.</span></li>
+<li><span class="eq">\(\vec E=\frac{\vec F}{q},\quad \vec E=k\frac{q}{r^2}\hat r,\quad \vec E=\sum_i\vec E_i\)</span><span class="use">Field definition, point charge and superposition.</span></li>
+<li><span class="eq">\(E=\frac{\sigma}{2\epsilon_0}\)</span><span class="use">One infinite sheet; between oppositely charged plates \(E=\sigma/\epsilon_0\).</span></li>
+<li><span class="eq">\(\vec a=\frac{q\vec E}{m}\)</span><span class="use">Charge in a uniform field; constant acceleration.</span></li>
+<li><span class="eq">\(U(r)=k\frac{q_1q_2}{r},\quad W_{\rm felt}=-\Delta U\)</span><span class="use">Electric potential energy; zero at infinity.</span></li>
+<li><span class="eq">\(q=ne\quad(n\in\mathbb Z)\)</span><span class="use">Charge quantisation; total charge conserved.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Like charges repel: the force on a negative test charge is opposite to the field direction.</li>
+<li>A zero field at one point (e.g. the centre of a symmetric arrangement) does not make the field zero elsewhere.</li>
+<li>Do not confuse the source charge that creates \(\vec E\) with the test charge that feels \(\vec F=q\vec E\).</li>
+<li>Use vectors for fields; never add magnitudes without checking directions.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I identify which charge is the source and which is the test charge?</li>
+<li>Are the signs of the charges included in force/potential-energy directions?</li>
+<li>Did I add fields as vectors and use distances from the correct point?</li>
+<li>Are nano/micro coulombs and centimetres converted to SI?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Draw the charges, draw each field vector at the point of interest, add components, then multiply by the test charge for the force.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-gravitation" data-slug="gravitation" data-band="light" data-priority="MEDIUM" data-search="gravitation gravitation use the inverse-square law and the negative gravitational potential energy with zero at infinity; measure r from the centre. light two masses / weight at altitude use \(f=gm_1m_2/r^2\) and \(g=gm/r^2\); \(r\) includes planet radius. satellite / circular orbit use \(v=\sqrt{gm/r}\), \(t=2\pi\sqrt{r^3/gm}\), \(e=-gmm/(2r)\). escape speed use \(v_{\rm esc}=\sqrt{2gm/r}\); total energy zero. gravitational potential energy use \(u=-gmm/r\) with \(u(\infty)=0\). kepler&#x27;s third law use \(t^2/a^3=4\pi^2/(gm)\); \(a\) is semi-major axis. inside a uniform sphere use \(g\propto r\) from the enclosed mass. \(f=g\frac{m_1m_2}{r^2},\quad g=\frac{gm}{r^2}\) newton&#x27;s law and gravitational field; \(r\) from the centre. \(u=-\frac{gmm}{r},\quad \delta u=gmm\left(\frac1{r_1}-\frac1{r_2}\right)\) potential energy; zero at infinity. \(e=\tfrac12mv^2-\frac{gmm}{r}\) mechanical energy in a gravitational field. \(v_{\rm circ}=\sqrt{\frac{gm}{r}},\quad v_{\rm esc}=\sqrt{\frac{2gm}{r}}=\sqrt2\,v_{\rm circ}\) circular orbit speed and escape speed. \(t=2\pi\sqrt{\frac{r^3}{gm}},\quad \frac{t^2}{a^3}=\frac{4\pi^2}{gm}\) orbital period and kepler&#x27;s third law. \(e_{\rm orbit}=-\frac{gmm}{2r}\) circulal orbit total energy; negative and half the potential energy. use the orbital radius from the planet&#x27;s centre, not the altitude above the surface. gravitational potential energy is negative (zero at infinity); a larger (less negative) \(u\) is higher energy. the circular-orbit formulas do not apply to an elliptical orbit; use vis-viva and kepler. \(v_{\rm esc}=\sqrt2\,v_{\rm circ}\), not equal to it. did i add the planet radius to the altitude? is the orbit circular or elliptical? is the sign of \(u\) and \(e\) physically sensible? are masses in kg, distances in m and \(g\) consistent? draw the orbit, mark the centre and radius, then choose force balance (circular) or energy/angular momentum (elliptical).">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 12 · <span class="badge badge-low">Light</span> · 3 questions · 3 of 9 sources</div>
+          <h3>Gravitation</h3>
+          <p class="ecard-archetype">Use the inverse-square law and the negative gravitational potential energy with zero at infinity; measure r from the centre.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/gravitation/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/gravitation.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/gravitation.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/gravitation/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/gravitation/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Two masses / weight at altitude</dt><dd>Use \(F=Gm_1m_2/r^2\) and \(g=GM/r^2\); \(r\) includes planet radius.</dd>
+<dt>Satellite / circular orbit</dt><dd>Use \(v=\sqrt{GM/r}\), \(T=2\pi\sqrt{r^3/GM}\), \(E=-GMm/(2r)\).</dd>
+<dt>Escape speed</dt><dd>Use \(v_{\rm esc}=\sqrt{2GM/r}\); total energy zero.</dd>
+<dt>Gravitational potential energy</dt><dd>Use \(U=-GMm/r\) with \(U(\infty)=0\).</dd>
+<dt>Kepler's third law</dt><dd>Use \(T^2/a^3=4\pi^2/(GM)\); \(a\) is semi-major axis.</dd>
+<dt>Inside a uniform sphere</dt><dd>Use \(g\propto r\) from the enclosed mass.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(F=G\frac{m_1m_2}{r^2},\quad g=\frac{GM}{r^2}\)</span><span class="use">Newton's law and gravitational field; \(r\) from the centre.</span></li>
+<li><span class="eq">\(U=-\frac{GMm}{r},\quad \Delta U=GMm\left(\frac1{r_1}-\frac1{r_2}\right)\)</span><span class="use">Potential energy; zero at infinity.</span></li>
+<li><span class="eq">\(E=\tfrac12mv^2-\frac{GMm}{r}\)</span><span class="use">Mechanical energy in a gravitational field.</span></li>
+<li><span class="eq">\(v_{\rm circ}=\sqrt{\frac{GM}{r}},\quad v_{\rm esc}=\sqrt{\frac{2GM}{r}}=\sqrt2\,v_{\rm circ}\)</span><span class="use">Circular orbit speed and escape speed.</span></li>
+<li><span class="eq">\(T=2\pi\sqrt{\frac{r^3}{GM}},\quad \frac{T^2}{a^3}=\frac{4\pi^2}{GM}\)</span><span class="use">Orbital period and Kepler's third law.</span></li>
+<li><span class="eq">\(E_{\rm orbit}=-\frac{GMm}{2r}\)</span><span class="use">Circulal orbit total energy; negative and half the potential energy.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Use the orbital radius from the planet's centre, not the altitude above the surface.</li>
+<li>Gravitational potential energy is negative (zero at infinity); a larger (less negative) \(U\) is higher energy.</li>
+<li>The circular-orbit formulas do not apply to an elliptical orbit; use vis-viva and Kepler.</li>
+<li>\(v_{\rm esc}=\sqrt2\,v_{\rm circ}\), not equal to it.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I add the planet radius to the altitude?</li>
+<li>Is the orbit circular or elliptical?</li>
+<li>Is the sign of \(U\) and \(E\) physically sensible?</li>
+<li>Are masses in kg, distances in m and \(G\) consistent?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Draw the orbit, mark the centre and radius, then choose force balance (circular) or energy/angular momentum (elliptical).</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-work-and-energy" data-slug="work-and-energy" data-band="light" data-priority="HIGH" data-search="work, energy and power work-and-energy identify the force, the displacement and the angle between them; use the work–energy theorem for the net work. light constant force at an angle use \(w=fs\cos\varphi\); only the force component along displacement does work. variable force or force-displacement graph use \(w=\int f\,dx\); area under the graph. speed changes after a known displacement use \(w_{\rm net}=\delta k\). power, time or speed relationship use \(p=fv\cos\varphi\) or \(p_{\rm avg}=w/\delta t\). friction does negative work use \(w_f=-\mu_kns\) with the normal force for that surface. scaling question write each proportionality chain explicitly before applying the ratio. \(w=fs\cos\varphi=\int_a^b\vec f\cdot d\vec r\) work; constant force or general path. \(k=\tfrac12mv^2=\frac{p^2}{2m}\) kinetic energy; non-relativistic. \(w_{\rm net}=\sum w_i=\delta k\) work–energy theorem. \(w_f=-\mu_kns,\quad f_k=\mu_kn\) kinetic friction; \(n\) from perpendicular balance. \(p=\frac{dw}{dt}=\vec f\cdot\vec v=fv\cos\varphi\) instantaneous power; average \(p=w/\delta t\). \(w_{\rm grav}=-mg\delta y,\quad w_{\rm spring}=-\tfrac12k(x_b^2-x_a^2)\) work by gravity and an ideal spring. a force perpendicular to velocity does no work, even though it changes direction. friction work is negative; do not report its magnitude as positive work done by friction. use displacement, not total distance, for the constant-force formula; for friction use path length. do not assume power is constant unless the question says so. did i include the angle \(\cos\varphi\) and its sign? is the force constant? if not, integrate or take an area. did i use the net work for \(\delta k\), not the work of one force? are units (n, m, j, w) and prefixes consistent? draw the force and displacement arrows, compute each work term with its sign, then equate total work to \(\delta k\).">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 13 · <span class="badge badge-low">Light</span> · 3 questions · 3 of 9 sources</div>
+          <h3>Work, Energy and Power</h3>
+          <p class="ecard-archetype">Identify the force, the displacement and the angle between them; use the work–energy theorem for the net work.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/work-and-energy/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/work-and-energy.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/work-and-energy.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/work-and-energy/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/work-and-energy/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Constant force at an angle</dt><dd>Use \(W=Fs\cos\varphi\); only the force component along displacement does work.</dd>
+<dt>Variable force or force-displacement graph</dt><dd>Use \(W=\int F\,dx\); area under the graph.</dd>
+<dt>Speed changes after a known displacement</dt><dd>Use \(W_{\rm net}=\Delta K\).</dd>
+<dt>Power, time or speed relationship</dt><dd>Use \(P=Fv\cos\varphi\) or \(P_{\rm avg}=W/\Delta t\).</dd>
+<dt>Friction does negative work</dt><dd>Use \(W_f=-\mu_kNs\) with the normal force for that surface.</dd>
+<dt>Scaling question</dt><dd>Write each proportionality chain explicitly before applying the ratio.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(W=Fs\cos\varphi=\int_A^B\vec F\cdot d\vec r\)</span><span class="use">Work; constant force or general path.</span></li>
+<li><span class="eq">\(K=\tfrac12mv^2=\frac{p^2}{2m}\)</span><span class="use">Kinetic energy; non-relativistic.</span></li>
+<li><span class="eq">\(W_{\rm net}=\sum W_i=\Delta K\)</span><span class="use">Work–energy theorem.</span></li>
+<li><span class="eq">\(W_f=-\mu_kNs,\quad f_k=\mu_kN\)</span><span class="use">Kinetic friction; \(N\) from perpendicular balance.</span></li>
+<li><span class="eq">\(P=\frac{dW}{dt}=\vec F\cdot\vec v=Fv\cos\varphi\)</span><span class="use">Instantaneous power; average \(P=W/\Delta t\).</span></li>
+<li><span class="eq">\(W_{\rm grav}=-mg\Delta y,\quad W_{\rm spring}=-\tfrac12k(x_B^2-x_A^2)\)</span><span class="use">Work by gravity and an ideal spring.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>A force perpendicular to velocity does no work, even though it changes direction.</li>
+<li>Friction work is negative; do not report its magnitude as positive work done by friction.</li>
+<li>Use displacement, not total distance, for the constant-force formula; for friction use path length.</li>
+<li>Do not assume power is constant unless the question says so.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I include the angle \(\cos\varphi\) and its sign?</li>
+<li>Is the force constant? If not, integrate or take an area.</li>
+<li>Did I use the net work for \(\Delta K\), not the work of one force?</li>
+<li>Are units (N, m, J, W) and prefixes consistent?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Draw the force and displacement arrows, compute each work term with its sign, then equate total work to \(\Delta K\).</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-electromagnetic-induction" data-slug="electromagnetic-induction" data-band="light" data-priority="HIGH" data-search="electromagnetic induction electromagnetic-induction find the flux and differentiate it before deciding the direction; resistance sets current, not emf. light changing magnetic field through a loop use \(\varepsilon=-n\,d\phi/dt\), \(\phi=ba\cos\theta\). loop area changes, \(b\) constant differentiate \(a(t)\); watch squares like \(a=a^2\). rod moving on rails use \(\varepsilon=b\ell v\), \(i=\varepsilon/r\), braking force \(b^2\ell^2v/r\). rotating coil / ac generator use \(\varepsilon_0=nba\omega\) and \(\varepsilon=\varepsilon_0\sin\omega t\). direction of induced current lenz: oppose the change in flux, not the field itself. point where \(db/dt=0\) induced emf is zero at that instant. power or terminal speed balance magnetic braking with gravity or applied force. \(\phi=ba\cos\theta=\int\vec b\cdot d\vec a\) magnetic flux; \(\theta\) between field and normal. \(\varepsilon=-n\frac{d\phi}{dt}\) faraday&#x27;s law; average \(|\varepsilon|=n|\delta\phi|/\delta t\). \(\varepsilon=b\ell v,\quad i=\frac{\varepsilon}{r},\quad f=\frac{b^2\ell^2v}{r}\) motional emf; perpendicular \(v,b,\ell\); ohmic circuit. \(\varepsilon_0=nba\omega,\quad \omega=2\pi f\) peak emf of a rotating coil; \(\omega\) in rad/s. \(\varepsilon=-n\frac{d(ba\cos\theta)}{dt}\) differentiate whichever of \(b,a,\theta\) varies. \(p=i^2r=i\varepsilon,\quad v_{\rm term}=\frac{mgr}{b^2\ell^2}\) power balance and terminal speed of a falling rod. loop resistance cannot change the induced emf; it only changes the current. lenz&#x27;s law opposes the change in flux, not the field itself. \(a=a^2\) hides a square: doubling the side quadruples the flux and the emf. differentiate \(b(t)\) correctly: \(\varepsilon\propto db/dt\), not \(b\). did i use the normal component \(\cos\theta\) in the flux? did i differentiate the varying quantity (b, a or \(\theta\)) with respect to time? are \(\varepsilon\) and \(i=\varepsilon/r\) kept separate? does the direction obey lenz&#x27;s law? write \(\phi(t)\), differentiate it, then choose the circuit resistance separately; if a rod moves, check the magnetic force direction with lenz.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 14 · <span class="badge badge-low">Light</span> · 3 questions · 2 of 9 sources</div>
+          <h3>Electromagnetic Induction</h3>
+          <p class="ecard-archetype">Find the flux and differentiate it before deciding the direction; resistance sets current, not emf.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/electromagnetic-induction/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/electromagnetic-induction.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/electromagnetic-induction.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/electromagnetic-induction/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/electromagnetic-induction/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Changing magnetic field through a loop</dt><dd>Use \(\varepsilon=-N\,d\Phi/dt\), \(\Phi=BA\cos\theta\).</dd>
+<dt>Loop area changes, \(B\) constant</dt><dd>Differentiate \(A(t)\); watch squares like \(A=a^2\).</dd>
+<dt>Rod moving on rails</dt><dd>Use \(\varepsilon=B\ell v\), \(I=\varepsilon/R\), braking force \(B^2\ell^2v/R\).</dd>
+<dt>Rotating coil / AC generator</dt><dd>Use \(\varepsilon_0=NBA\omega\) and \(\varepsilon=\varepsilon_0\sin\omega t\).</dd>
+<dt>Direction of induced current</dt><dd>Lenz: oppose the change in flux, not the field itself.</dd>
+<dt>Point where \(dB/dt=0\)</dt><dd>Induced emf is zero at that instant.</dd>
+<dt>Power or terminal speed</dt><dd>Balance magnetic braking with gravity or applied force.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(\Phi=BA\cos\theta=\int\vec B\cdot d\vec A\)</span><span class="use">Magnetic flux; \(\theta\) between field and normal.</span></li>
+<li><span class="eq">\(\varepsilon=-N\frac{d\Phi}{dt}\)</span><span class="use">Faraday's law; average \(|\varepsilon|=N|\Delta\Phi|/\Delta t\).</span></li>
+<li><span class="eq">\(\varepsilon=B\ell v,\quad I=\frac{\varepsilon}{R},\quad F=\frac{B^2\ell^2v}{R}\)</span><span class="use">Motional emf; perpendicular \(v,B,\ell\); ohmic circuit.</span></li>
+<li><span class="eq">\(\varepsilon_0=NBA\omega,\quad \omega=2\pi f\)</span><span class="use">Peak emf of a rotating coil; \(\omega\) in rad/s.</span></li>
+<li><span class="eq">\(\varepsilon=-N\frac{d(BA\cos\theta)}{dt}\)</span><span class="use">Differentiate whichever of \(B,A,\theta\) varies.</span></li>
+<li><span class="eq">\(P=I^2R=I\varepsilon,\quad v_{\rm term}=\frac{mgR}{B^2\ell^2}\)</span><span class="use">Power balance and terminal speed of a falling rod.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Loop resistance cannot change the induced emf; it only changes the current.</li>
+<li>Lenz's law opposes the change in flux, not the field itself.</li>
+<li>\(A=a^2\) hides a square: doubling the side quadruples the flux and the emf.</li>
+<li>Differentiate \(B(t)\) correctly: \(\varepsilon\propto dB/dt\), not \(B\).</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I use the normal component \(\cos\theta\) in the flux?</li>
+<li>Did I differentiate the varying quantity (B, A or \(\theta\)) with respect to time?</li>
+<li>Are \(\varepsilon\) and \(I=\varepsilon/R\) kept separate?</li>
+<li>Does the direction obey Lenz's law?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write \(\Phi(t)\), differentiate it, then choose the circuit resistance separately; if a rod moves, check the magnetic force direction with Lenz.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-energy-conservation" data-slug="energy-conservation" data-band="light" data-priority="MEDIUM" data-search="energy conservation energy-conservation define the system and write one energy balance: initial mechanical energy + nonconservative work = final mechanical energy + losses. light no friction or external work use \(k_1+u_1=k_2+u_2\). friction, drag or other loss use \(\delta k+\delta u=w_{\rm nc}\); thermal energy is \(-w_f\). loop / track with normal force use energy for speed, then newton&#x27;s second law for the normal/contact force. mass dropped onto a spring use \(mg(h+d)=\tfrac12kd^2\) with the spring-compression distance \(d\). energy graph read total mechanical energy; the gap to \(k+u\) is dissipated energy. question asks for thermal energy report the difference, not the initial \(mgh\) or final \(\tfrac12mv^2\). \(k=\tfrac12mv^2,\quad u_g=mgh,\quad u_s=\tfrac12kx^2\) mechanical energy components. \(k_1+u_1=k_2+u_2\) conserved mechanical energy; only conservative forces do work. \(\delta k+\delta u=w_{\rm nc}\) general energy balance; \(w_{\rm nc}\) includes friction and applied forces. \(w_f=-\mu_kn\,\delta s\) kinetic friction; negative work equals heat generated. \(e_{\rm mech}=k+u,\quad \delta e_{\rm mech}=w_{\rm nc}\) change in mechanical energy equals nonconservative work. \(e_{\rm thermal}=mgh-\tfrac12mv^2\) energy missing from the mechanical balance; closed system start from rest. do not report \(mgh\) or \(\tfrac12mv^2\) as the thermal energy; report the difference. \(k\) cannot become negative on a graph; the minimum kinetic energy is zero at a turning point. the normal force does no work on a smooth track, but it still determines whether contact is maintained. for a falling mass on a spring, the drop is \(h+d\), not \(h\). is the system closed, and which forces are nonconservative? did i include spring energy and gravitational energy at both states? does thermal energy have a positive sign in the balance? is the reference height chosen consistently? choose initial and final states, write every energy term on both sides, and put friction/thermal loss on the side where it is positive.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 15 · <span class="badge badge-low">Light</span> · 2 questions · 2 of 9 sources</div>
+          <h3>Energy Conservation</h3>
+          <p class="ecard-archetype">Define the system and write one energy balance: initial mechanical energy + nonconservative work = final mechanical energy + losses.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/energy-conservation/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/energy-conservation.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/energy-conservation.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/energy-conservation/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/energy-conservation/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>No friction or external work</dt><dd>Use \(K_1+U_1=K_2+U_2\).</dd>
+<dt>Friction, drag or other loss</dt><dd>Use \(\Delta K+\Delta U=W_{\rm nc}\); thermal energy is \(-W_f\).</dd>
+<dt>Loop / track with normal force</dt><dd>Use energy for speed, then Newton's second law for the normal/contact force.</dd>
+<dt>Mass dropped onto a spring</dt><dd>Use \(mg(h+d)=\tfrac12kd^2\) with the spring-compression distance \(d\).</dd>
+<dt>Energy graph</dt><dd>Read total mechanical energy; the gap to \(K+U\) is dissipated energy.</dd>
+<dt>Question asks for thermal energy</dt><dd>Report the difference, not the initial \(mgh\) or final \(\tfrac12mv^2\).</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(K=\tfrac12mv^2,\quad U_g=mgh,\quad U_s=\tfrac12kx^2\)</span><span class="use">Mechanical energy components.</span></li>
+<li><span class="eq">\(K_1+U_1=K_2+U_2\)</span><span class="use">Conserved mechanical energy; only conservative forces do work.</span></li>
+<li><span class="eq">\(\Delta K+\Delta U=W_{\rm nc}\)</span><span class="use">General energy balance; \(W_{\rm nc}\) includes friction and applied forces.</span></li>
+<li><span class="eq">\(W_f=-\mu_kN\,\Delta s\)</span><span class="use">Kinetic friction; negative work equals heat generated.</span></li>
+<li><span class="eq">\(E_{\rm mech}=K+U,\quad \Delta E_{\rm mech}=W_{\rm nc}\)</span><span class="use">Change in mechanical energy equals nonconservative work.</span></li>
+<li><span class="eq">\(E_{\rm thermal}=mgh-\tfrac12mv^2\)</span><span class="use">Energy missing from the mechanical balance; closed system start from rest.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Do not report \(mgh\) or \(\tfrac12mv^2\) as the thermal energy; report the difference.</li>
+<li>\(K\) cannot become negative on a graph; the minimum kinetic energy is zero at a turning point.</li>
+<li>The normal force does no work on a smooth track, but it still determines whether contact is maintained.</li>
+<li>For a falling mass on a spring, the drop is \(h+d\), not \(h\).</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Is the system closed, and which forces are nonconservative?</li>
+<li>Did I include spring energy and gravitational energy at both states?</li>
+<li>Does thermal energy have a positive sign in the balance?</li>
+<li>Is the reference height chosen consistently?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Choose initial and final states, write every energy term on both sides, and put friction/thermal loss on the side where it is positive.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-electric-potential-currents" data-slug="electric-potential-currents" data-band="light" data-priority="HIGH" data-search="electric potential and currents electric-potential-currents potential is scalar energy per charge; electric field points from high to low potential. then use current/resistance for circuits. light potential from point charges use \(v=k\sum q_i/r_i\) as a scalar sum with signs. field from potential or potential difference use \(e=-dv/dx\) or \(e=|\delta v|/d\) for a uniform field. work or energy of a charge use \(\delta u=q\delta v\); field work is \(-q\delta v\). current in a wire use \(i=dq/dt\), \(j=i/a\), \(i=n|q|av_d\). resistance of a wire use \(r=\rho l/a\), with \(a\) from the diameter. power in a resistor use \(p=iv=i^2r=v^2/r\). temperature dependence of resistance use \(r(t)=r_0[1+\alpha(t-t_0)]\). units on a bill or battery convert kwh→j, ah→c, ev→j. \(v=\frac uq,\quad \delta u=q\delta v,\quad w_{\rm field}=-q\delta v\) potential, potential energy and work; sign of \(q\) matters. \(v=k\sum_i\frac{q_i}{r_i},\quad e=-\frac{dv}{dx}\) potential as a scalar sum; field points high to low \(v\). \(i=\frac{dq}{dt},\quad j=\frac ia,\quad i=n|q|av_d\) current, current density and drift speed. \(r=\frac{\rho l}{a}=\frac{4\rho l}{\pi d^2},\quad v_r=ir\) resistance of a uniform wire; ohm&#x27;s law. \(p=iv_r=i^2r=\frac{v_r^2}{r}\) electrical power; energy \(e=pt=ivt\). \(r(t)=r_0[1+\alpha(t-t_0)]\) linear temperature coefficient; small temperature range. electric field points from high potential to low potential, opposite to the direction of increasing \(v\). for a negative charge, the sign of \(q\) reverses both \(\delta u\) and the force. resistance of an ohmic wire depends on material and geometry, not on the applied voltage. convert diameter to metres and use the cross-sectional area \(\pi d^2/4\), not the diameter itself. did i keep the sign of the charge in \(\delta u=q\delta v\)? is the field uniform? if not, use the derivative/integral rather than \(e=v/d\). are kω, ma, cm and kwh converted consistently? did i use the right power formula for the quantity given (i, v or r)? write the potential as a scalar sum with signs; for a circuit, find i or v first, then use the power/resistance relation that contains the asked quantity.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 16 · <span class="badge badge-low">Light</span> · 2 questions · 2 of 9 sources</div>
+          <h3>Electric Potential and Currents</h3>
+          <p class="ecard-archetype">Potential is scalar energy per charge; electric field points from high to low potential. Then use current/resistance for circuits.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/electric-potential-currents/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/electric-potential-currents.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/electric-potential-currents.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/electric-potential-currents/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/electric-potential-currents/index.html#calculators">Calculators</a>
+<a class="btn btn-sm" href="../cheatsheets/electricity_relationships_cheatsheet.html">Visual sheet</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Potential from point charges</dt><dd>Use \(V=k\sum Q_i/r_i\) as a scalar sum with signs.</dd>
+<dt>Field from potential or potential difference</dt><dd>Use \(E=-dV/dx\) or \(E=|\Delta V|/d\) for a uniform field.</dd>
+<dt>Work or energy of a charge</dt><dd>Use \(\Delta U=q\Delta V\); field work is \(-q\Delta V\).</dd>
+<dt>Current in a wire</dt><dd>Use \(I=dQ/dt\), \(J=I/A\), \(I=n|q|Av_d\).</dd>
+<dt>Resistance of a wire</dt><dd>Use \(R=\rho L/A\), with \(A\) from the diameter.</dd>
+<dt>Power in a resistor</dt><dd>Use \(P=IV=I^2R=V^2/R\).</dd>
+<dt>Temperature dependence of resistance</dt><dd>Use \(R(T)=R_0[1+\alpha(T-T_0)]\).</dd>
+<dt>Units on a bill or battery</dt><dd>Convert kWh→J, Ah→C, eV→J.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(V=\frac Uq,\quad \Delta U=q\Delta V,\quad W_{\rm field}=-q\Delta V\)</span><span class="use">Potential, potential energy and work; sign of \(q\) matters.</span></li>
+<li><span class="eq">\(V=k\sum_i\frac{Q_i}{r_i},\quad E=-\frac{dV}{dx}\)</span><span class="use">Potential as a scalar sum; field points high to low \(V\).</span></li>
+<li><span class="eq">\(I=\frac{dQ}{dt},\quad J=\frac IA,\quad I=n|q|Av_d\)</span><span class="use">Current, current density and drift speed.</span></li>
+<li><span class="eq">\(R=\frac{\rho L}{A}=\frac{4\rho L}{\pi d^2},\quad V_R=IR\)</span><span class="use">Resistance of a uniform wire; Ohm's law.</span></li>
+<li><span class="eq">\(P=IV_R=I^2R=\frac{V_R^2}{R}\)</span><span class="use">Electrical power; energy \(E=Pt=IVt\).</span></li>
+<li><span class="eq">\(R(T)=R_0[1+\alpha(T-T_0)]\)</span><span class="use">Linear temperature coefficient; small temperature range.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Electric field points from high potential to low potential, opposite to the direction of increasing \(V\).</li>
+<li>For a negative charge, the sign of \(q\) reverses both \(\Delta U\) and the force.</li>
+<li>Resistance of an ohmic wire depends on material and geometry, not on the applied voltage.</li>
+<li>Convert diameter to metres and use the cross-sectional area \(\pi d^2/4\), not the diameter itself.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I keep the sign of the charge in \(\Delta U=q\Delta V\)?</li>
+<li>Is the field uniform? If not, use the derivative/integral rather than \(E=V/d\).</li>
+<li>Are kΩ, mA, cm and kWh converted consistently?</li>
+<li>Did I use the right power formula for the quantity given (I, V or R)?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write the potential as a scalar sum with signs; for a circuit, find I or V first, then use the power/resistance relation that contains the asked quantity.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-sources-magnetic-field" data-slug="sources-magnetic-field" data-band="light" data-priority="HIGH" data-search="sources of magnetic fields sources-magnetic-field find the field of each source at the point, add the vectors, and use right-hand-rule directions before magnitudes. light long straight wire use \(b=\mu_0i/(2\pi r)\); direction from the right-hand grip rule. circular loop at centre/on axis use \(b=\mu_0i/(2r)\) at the centre; full axis formula off centre. solenoid or toroid use \(b=\mu_0ni\), with \(n=n/l\) turns per metre. two parallel wires find each field and add/subtract vectors; force per length \(\mu_0i_1i_2/(2\pi r)\). finite segment / biot–savart use the segment formula or integrate; directions from \(d\vec l\times\hat r\). hall probe / carrier density use \(v_h=ib/(n|q|t)\) and the sign of the carriers. magnetic dipole in a field use \(\vec\mu=i\pi r^2\hat n\) and \(u=-\vec\mu\cdot\vec b\). \(db=\frac{\mu_0}{4\pi}\frac{i\,d\vec l\times\hat r}{r^2}\) biot–savart law; direction is the cross product. \(b=\frac{\mu_0i}{2\pi r}\) infinite straight wire; \(r\) is perpendicular distance. \(b_{\rm centre}=\frac{\mu_0i}{2r},\quad b_{\rm axis}(y)=\frac{\mu_0ir^2}{2(r^2+y^2)^{3/2}}\) circular loop at centre and on axis; \(n\) coplanar turns multiplies by \(n\). \(b=\mu_0ni=\mu_0\frac nl i,\quad b_{\rm toroid}=\frac{\mu_0ni}{2\pi r}\) long solenoid and toroid; \(n\) is turns per metre. \(\frac f\ell=\frac{\mu_0i_1i_2}{2\pi r}\) force per length between parallel wires; same currents attract. \(v_h=\frac{ib}{n|q|t}\) hall voltage; \(t\) is thickness along \(b\). use \(n=n/l\) (turns per metre), not the total number of turns \(n\). fields are vectors: opposite contributions subtract, they do not add magnitudes. for two opposite wires, the fields between them point the same way; outside they partially cancel. the field of a long solenoid is approximately uniform inside and near zero outside. did i measure \(r\) perpendicular to the wire/axis and from the correct centre? did i get each field direction from the right-hand rule before adding? is \(n\) turns per metre, and are currents in amperes? does the geometry match the formula (infinite wire, centre vs axis, long solenoid)? sketch each source, draw its field vector at the point, add components, then substitute magnitudes.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 17 · <span class="badge badge-low">Light</span> · 2 questions · 2 of 9 sources</div>
+          <h3>Sources of Magnetic Fields</h3>
+          <p class="ecard-archetype">Find the field of each source at the point, add the vectors, and use right-hand-rule directions before magnitudes.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/sources-magnetic-field/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/sources-magnetic-field.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/sources-magnetic-field.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/sources-magnetic-field/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/sources-magnetic-field/index.html#calculators">Calculators</a>
+<a class="btn btn-sm" href="../cheatsheets/electricity_relationships_cheatsheet.html">Visual sheet</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Long straight wire</dt><dd>Use \(B=\mu_0I/(2\pi r)\); direction from the right-hand grip rule.</dd>
+<dt>Circular loop at centre/on axis</dt><dd>Use \(B=\mu_0I/(2R)\) at the centre; full axis formula off centre.</dd>
+<dt>Solenoid or toroid</dt><dd>Use \(B=\mu_0nI\), with \(n=N/L\) turns per metre.</dd>
+<dt>Two parallel wires</dt><dd>Find each field and add/subtract vectors; force per length \(\mu_0I_1I_2/(2\pi r)\).</dd>
+<dt>Finite segment / Biot–Savart</dt><dd>Use the segment formula or integrate; directions from \(d\vec l\times\hat r\).</dd>
+<dt>Hall probe / carrier density</dt><dd>Use \(V_H=IB/(n|q|t)\) and the sign of the carriers.</dd>
+<dt>Magnetic dipole in a field</dt><dd>Use \(\vec\mu=I\pi R^2\hat n\) and \(U=-\vec\mu\cdot\vec B\).</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(dB=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}\)</span><span class="use">Biot–Savart law; direction is the cross product.</span></li>
+<li><span class="eq">\(B=\frac{\mu_0I}{2\pi r}\)</span><span class="use">Infinite straight wire; \(r\) is perpendicular distance.</span></li>
+<li><span class="eq">\(B_{\rm centre}=\frac{\mu_0I}{2R},\quad B_{\rm axis}(y)=\frac{\mu_0IR^2}{2(R^2+y^2)^{3/2}}\)</span><span class="use">Circular loop at centre and on axis; \(n\) coplanar turns multiplies by \(n\).</span></li>
+<li><span class="eq">\(B=\mu_0nI=\mu_0\frac NL I,\quad B_{\rm toroid}=\frac{\mu_0NI}{2\pi r}\)</span><span class="use">Long solenoid and toroid; \(n\) is turns per metre.</span></li>
+<li><span class="eq">\(\frac F\ell=\frac{\mu_0I_1I_2}{2\pi r}\)</span><span class="use">Force per length between parallel wires; same currents attract.</span></li>
+<li><span class="eq">\(V_H=\frac{IB}{n|q|t}\)</span><span class="use">Hall voltage; \(t\) is thickness along \(B\).</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Use \(n=N/L\) (turns per metre), not the total number of turns \(N\).</li>
+<li>Fields are vectors: opposite contributions subtract, they do not add magnitudes.</li>
+<li>For two opposite wires, the fields between them point the same way; outside they partially cancel.</li>
+<li>The field of a long solenoid is approximately uniform inside and near zero outside.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Did I measure \(r\) perpendicular to the wire/axis and from the correct centre?</li>
+<li>Did I get each field direction from the right-hand rule before adding?</li>
+<li>Is \(n\) turns per metre, and are currents in amperes?</li>
+<li>Does the geometry match the formula (infinite wire, centre vs axis, long solenoid)?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Sketch each source, draw its field vector at the point, add components, then substitute magnitudes.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-potential-energy" data-slug="potential-energy" data-band="light" data-priority="HIGH" data-search="potential energy and conservative forces potential-energy a conservative force has a potential: \(f=-du/dx\); use energy conservation for motion and equilibrium from the slope of \(u\). light conservative vs nonconservative force check path independence or \(\partial f_y/\partial x=\partial f_x/\partial y\). force from a potential use \(f_x=-du/dx\) and \(f_y=-\partial u/\partial y\) in 2d. equilibrium or stability set \(du/dx=0\); stable if \(u&#x27;&#x27;&gt;0\), unstable if \(u&#x27;&#x27;&amp;lt;0\). turning point or speed at position use \(k=e-u\); turning point at \(k=0\). spring or gravity use \(u_s=\tfrac12kx^2\), \(u_g=mgh\) with a chosen reference. friction present use \(e_2=e_1+w_{\rm other}\), not conserved energy. loop/string question use energy for speed, then force balance for tension/normal. \(\delta u=-w_{\rm cons}=-\int_{x_1}^{x_2}f(x)\,dx\) potential energy from a conservative force; reference arbitrary. \(u_g=mgh,\quad u_s=\tfrac12kx^2\) uniform gravity and ideal spring; \(x\) from unstretched length. \(e=k+u,\quad k_2+u_2=k_1+u_1\) mechanical energy conserved when only conservative forces do work. \(k_2+u_2=k_1+u_1+w_{\rm other}\) general energy balance with nonconservative work. \(f_x=-\frac{du}{dx},\quad f_y=-\frac{\partial u}{\partial y}\) force from potential; equilibrium at zero slope. \(k(x)=e-u(x),\quad v=\sqrt{\frac{2(e-u)}{m}}\) allowed motion, turning points and speed. the reference point of \(u\) is arbitrary; only differences matter. the force points downhill in \(u\): \(f=-du/dx\), not \(+du/dx\). mechanical energy is not conserved when friction or an external force does work. for a loop, energy gives speed but cannot give the normal/tension force by itself. is the force conservative? if not, use the work–energy balance with \(w_{\rm other}\). did i choose a reference for \(u\) and use the same one at both states? is the turning point where \(k=0\) and \(e=u\)? did i include spring potential energy if a spring is compressed? sketch \(u(x)\), mark total \(e\), and read allowed regions, turning points and speed from the gap \(e-u\).">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 18 · <span class="badge badge-low">Light</span> · 1 question · 1 of 9 sources</div>
+          <h3>Potential Energy and Conservative Forces</h3>
+          <p class="ecard-archetype">A conservative force has a potential: \(F=-dU/dx\); use energy conservation for motion and equilibrium from the slope of \(U\).</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/potential-energy/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/potential-energy.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/potential-energy.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/potential-energy/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/potential-energy/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Conservative vs nonconservative force</dt><dd>Check path independence or \(\partial F_y/\partial x=\partial F_x/\partial y\).</dd>
+<dt>Force from a potential</dt><dd>Use \(F_x=-dU/dx\) and \(F_y=-\partial U/\partial y\) in 2D.</dd>
+<dt>Equilibrium or stability</dt><dd>Set \(dU/dx=0\); stable if \(U''>0\), unstable if \(U''&lt;0\).</dd>
+<dt>Turning point or speed at position</dt><dd>Use \(K=E-U\); turning point at \(K=0\).</dd>
+<dt>Spring or gravity</dt><dd>Use \(U_s=\tfrac12kx^2\), \(U_g=mgh\) with a chosen reference.</dd>
+<dt>Friction present</dt><dd>Use \(E_2=E_1+W_{\rm other}\), not conserved energy.</dd>
+<dt>Loop/string question</dt><dd>Use energy for speed, then force balance for tension/normal.</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(\Delta U=-W_{\rm cons}=-\int_{x_1}^{x_2}F(x)\,dx\)</span><span class="use">Potential energy from a conservative force; reference arbitrary.</span></li>
+<li><span class="eq">\(U_g=mgh,\quad U_s=\tfrac12kx^2\)</span><span class="use">Uniform gravity and ideal spring; \(x\) from unstretched length.</span></li>
+<li><span class="eq">\(E=K+U,\quad K_2+U_2=K_1+U_1\)</span><span class="use">Mechanical energy conserved when only conservative forces do work.</span></li>
+<li><span class="eq">\(K_2+U_2=K_1+U_1+W_{\rm other}\)</span><span class="use">General energy balance with nonconservative work.</span></li>
+<li><span class="eq">\(F_x=-\frac{dU}{dx},\quad F_y=-\frac{\partial U}{\partial y}\)</span><span class="use">Force from potential; equilibrium at zero slope.</span></li>
+<li><span class="eq">\(K(x)=E-U(x),\quad v=\sqrt{\frac{2(E-U)}{m}}\)</span><span class="use">Allowed motion, turning points and speed.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>The reference point of \(U\) is arbitrary; only differences matter.</li>
+<li>The force points downhill in \(U\): \(F=-dU/dx\), not \(+dU/dx\).</li>
+<li>Mechanical energy is not conserved when friction or an external force does work.</li>
+<li>For a loop, energy gives speed but cannot give the normal/tension force by itself.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Is the force conservative? If not, use the work–energy balance with \(W_{\rm other}\).</li>
+<li>Did I choose a reference for \(U\) and use the same one at both states?</li>
+<li>Is the turning point where \(K=0\) and \(E=U\)?</li>
+<li>Did I include spring potential energy if a spring is compressed?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Sketch \(U(x)\), mark total \(E\), and read allowed regions, turning points and speed from the gap \(E-U\).</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-equations-of-motion" data-slug="equations-of-motion" data-band="syllabus" data-priority="HIGH" data-search="equations of motion and numerical simulation equations-of-motion no past-paper evidence: update velocity before position (euler–cromer), check the time step and watch energy drift. syllabus only numerical solution / euler method use \(v_{i+1}=v_i+a(x_i)\delta t\), then \(x_{i+1}=x_i+v_{i+1}\delta t\) (euler–cromer). energy drift in an orbit/oscillator explicit euler gains energy systematically; use a symplectic method. damped motion use \(m\ddot x+b\dot x+kx=f(t)\); linear drag \(f_d=-bv\). resonance / forced oscillation use amplitude denominator with \((\omega_0^2-\omega^2)^2+(b\omega/m)^2\). time step / stability smaller \(\delta t\) reduces truncation error; check against a conserved quantity or analytic limit. sign convention in code choose positive direction and keep it consistent in \(a\), \(v\), \(x\). \(m\frac{d\vec v}{dt}=\vec f(\vec r,\vec v,t),\quad \frac{d\vec r}{dt}=\vec v\) equations of motion in state-space form. \(v_{i+1}=v_i+a_i\delta t,\quad x_{i+1}=x_i+v_{i+1}\delta t\) euler–cromer (symplectic); update velocity first. \(\omega_0=\sqrt{\frac km},\quad t=2\pi\sqrt{\frac mk}\) simple harmonic oscillator; analytic check. \(m\ddot x+b\dot x+kx=0,\quad \gamma=\frac{b}{2m},\quad \omega_d=\sqrt{\omega_0^2-\gamma^2}\) damped oscillator; underdamped/overdamped from \(b^2\lessgtr4mk\). \(v_\infty=\frac{mg}{b},\quad \tau=\frac mb\) linear drag: terminal speed and exponential timescale. \(e=\tfrac12mv^2+\tfrac12kx^2\) energy check; explicit euler increases it, euler–cromer nearly conserves it. explicit euler can only add energy to an undamped oscillator; that is a numerical artefact, not physics. a constant-\(a\) kinematic equation is not valid when the force depends on position or velocity. a large time step can make a stable physical system numerically unstable. check signs of drag and restoring force: both oppose the relevant motion. is the time step small compared with the fastest timescale \(\tau\) or \(t\)? does the numerical energy stay bounded over many periods? did i update velocity before position (euler–cromer) when using that method? are force, mass and time in si units? write the state as \((x,v)\), list the force law, update velocity first, then position; compare a short run with the analytic limit or energy.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 19 · <span class="badge badge-medium">Syllabus only</span> · 0 exam questions in 9 sources — syllabus only</div>
+          <h3>Equations of Motion and Numerical Simulation</h3>
+          <p class="ecard-archetype">No past-paper evidence: update velocity before position (Euler–Cromer), check the time step and watch energy drift.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/equations-of-motion/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/equations-of-motion.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/equations-of-motion.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/equations-of-motion/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/equations-of-motion/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Numerical solution / Euler method</dt><dd>Use \(v_{i+1}=v_i+a(x_i)\Delta t\), then \(x_{i+1}=x_i+v_{i+1}\Delta t\) (Euler–Cromer).</dd>
+<dt>Energy drift in an orbit/oscillator</dt><dd>Explicit Euler gains energy systematically; use a symplectic method.</dd>
+<dt>Damped motion</dt><dd>Use \(m\ddot x+b\dot x+kx=F(t)\); linear drag \(F_d=-bv\).</dd>
+<dt>Resonance / forced oscillation</dt><dd>Use amplitude denominator with \((\omega_0^2-\omega^2)^2+(b\omega/m)^2\).</dd>
+<dt>Time step / stability</dt><dd>Smaller \(\Delta t\) reduces truncation error; check against a conserved quantity or analytic limit.</dd>
+<dt>Sign convention in code</dt><dd>Choose positive direction and keep it consistent in \(a\), \(v\), \(x\).</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(m\frac{d\vec v}{dt}=\vec F(\vec r,\vec v,t),\quad \frac{d\vec r}{dt}=\vec v\)</span><span class="use">Equations of motion in state-space form.</span></li>
+<li><span class="eq">\(v_{i+1}=v_i+a_i\Delta t,\quad x_{i+1}=x_i+v_{i+1}\Delta t\)</span><span class="use">Euler–Cromer (symplectic); update velocity first.</span></li>
+<li><span class="eq">\(\omega_0=\sqrt{\frac km},\quad T=2\pi\sqrt{\frac mk}\)</span><span class="use">Simple harmonic oscillator; analytic check.</span></li>
+<li><span class="eq">\(m\ddot x+b\dot x+kx=0,\quad \gamma=\frac{b}{2m},\quad \omega_d=\sqrt{\omega_0^2-\gamma^2}\)</span><span class="use">Damped oscillator; underdamped/overdamped from \(b^2\lessgtr4mk\).</span></li>
+<li><span class="eq">\(v_\infty=\frac{mg}{b},\quad \tau=\frac mb\)</span><span class="use">Linear drag: terminal speed and exponential timescale.</span></li>
+<li><span class="eq">\(E=\tfrac12mv^2+\tfrac12kx^2\)</span><span class="use">Energy check; explicit Euler increases it, Euler–Cromer nearly conserves it.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Explicit Euler can only add energy to an undamped oscillator; that is a numerical artefact, not physics.</li>
+<li>A constant-\(a\) kinematic equation is not valid when the force depends on position or velocity.</li>
+<li>A large time step can make a stable physical system numerically unstable.</li>
+<li>Check signs of drag and restoring force: both oppose the relevant motion.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Is the time step small compared with the fastest timescale \(\tau\) or \(T\)?</li>
+<li>Does the numerical energy stay bounded over many periods?</li>
+<li>Did I update velocity before position (Euler–Cromer) when using that method?</li>
+<li>Are force, mass and time in SI units?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write the state as \((x,v)\), list the force law, update velocity first, then position; compare a short run with the analytic limit or energy.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-sustainability-flywheels" data-slug="sustainability-flywheels" data-band="syllabus" data-priority="MEDIUM" data-search="sustainability and flywheel energy storage sustainability-flywheels no past-paper evidence: use the stress limit of a thin rotating hoop, and distinguish energy per volume from energy per mass. syllabus only stored rotational energy use \(e=\tfrac12i\omega^2\); choose hoop or disc \(i\). maximum speed from material strength use \(\omega_{\max}=\sqrt{\sigma_{\max}/(\rho r^2)}\). energy density of a flywheel use \(e/v=\sigma_{\max}/2\) and \(e/m=\sigma_{\max}/(2\rho)\) for an ideal thin hoop. safety factor use \(\sigma_{\rm allow}=\sigma_{\rm tabulated}/n_{\rm safety}\). mass or geometry scaling for a thin hoop at fixed stress limit, specific energy is independent of radius. compare with kinetic energy / wh convert wh to j: \(1\,\mathrm{wh}=3.6\,\mathrm{kj}\). \(e=\tfrac12i\omega^2,\quad v=r\omega\) rotational kinetic energy; rim speed. \(i_{\rm hoop}=mr^2,\quad i_{\rm disc}=\tfrac12mr^2\) moment of inertia for a thin hoop and uniform disc. \(\sigma=\rho r^2\omega^2=\rho v^2\) hoop stress from rotation; stress scales with rim speed squared. \(\omega_{\max}=\sqrt{\frac{\sigma_{\max}}{\rho r^2}},\quad v_{\max}=\sqrt{\frac{\sigma_{\max}}{\rho}}\) stress-limited maximum angular and rim speed. \(\frac ev=\frac{\sigma_{\max}}2,\quad \frac em=\frac{\sigma_{\max}}{2\rho}\) ideal thin-hoop energy density; mass-specific energy. \(\sigma_{\rm allow}=\frac{\sigma_{\rm tabulated}}{n_{\rm safety}},\quad 1\,\mathrm{wh}=3.6\,\mathrm{kj}\) engineering safety factor and unit conversion. hoop and disc have different \(i\): \(mr^2\) versus \(\tfrac12mr^2\). maximum stress scales with rim speed squared, not with radius alone. specific energy of an ideal thin hoop depends on material strength/density, not on its size. a safety factor divides the allowable stress; do not multiply by it. is the shape a hoop, disc, annulus or composite? did i use the stress-limited speed, not an arbitrary operating speed? is the question asking per volume, per mass or total energy? are wh, kj and rpm converted correctly? start from \(e=\tfrac12i\omega^2\); relate \(\omega\) to rim speed and stress; then divide by volume or mass if asked.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 20 · <span class="badge badge-medium">Syllabus only</span> · 0 exam questions in 9 sources — syllabus only</div>
+          <h3>Sustainability and Flywheel Energy Storage</h3>
+          <p class="ecard-archetype">No past-paper evidence: use the stress limit of a thin rotating hoop, and distinguish energy per volume from energy per mass.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/sustainability-flywheels/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/sustainability-flywheels.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/sustainability-flywheels.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/sustainability-flywheels/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/sustainability-flywheels/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Stored rotational energy</dt><dd>Use \(E=\tfrac12I\omega^2\); choose hoop or disc \(I\).</dd>
+<dt>Maximum speed from material strength</dt><dd>Use \(\omega_{\max}=\sqrt{\sigma_{\max}/(\rho R^2)}\).</dd>
+<dt>Energy density of a flywheel</dt><dd>Use \(E/V=\sigma_{\max}/2\) and \(E/m=\sigma_{\max}/(2\rho)\) for an ideal thin hoop.</dd>
+<dt>Safety factor</dt><dd>Use \(\sigma_{\rm allow}=\sigma_{\rm tabulated}/n_{\rm safety}\).</dd>
+<dt>Mass or geometry scaling</dt><dd>For a thin hoop at fixed stress limit, specific energy is independent of radius.</dd>
+<dt>Compare with kinetic energy / Wh</dt><dd>Convert Wh to J: \(1\,\mathrm{Wh}=3.6\,\mathrm{kJ}\).</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(E=\tfrac12I\omega^2,\quad v=R\omega\)</span><span class="use">Rotational kinetic energy; rim speed.</span></li>
+<li><span class="eq">\(I_{\rm hoop}=mR^2,\quad I_{\rm disc}=\tfrac12mR^2\)</span><span class="use">Moment of inertia for a thin hoop and uniform disc.</span></li>
+<li><span class="eq">\(\sigma=\rho R^2\omega^2=\rho v^2\)</span><span class="use">Hoop stress from rotation; stress scales with rim speed squared.</span></li>
+<li><span class="eq">\(\omega_{\max}=\sqrt{\frac{\sigma_{\max}}{\rho R^2}},\quad v_{\max}=\sqrt{\frac{\sigma_{\max}}{\rho}}\)</span><span class="use">Stress-limited maximum angular and rim speed.</span></li>
+<li><span class="eq">\(\frac EV=\frac{\sigma_{\max}}2,\quad \frac Em=\frac{\sigma_{\max}}{2\rho}\)</span><span class="use">Ideal thin-hoop energy density; mass-specific energy.</span></li>
+<li><span class="eq">\(\sigma_{\rm allow}=\frac{\sigma_{\rm tabulated}}{n_{\rm safety}},\quad 1\,\mathrm{Wh}=3.6\,\mathrm{kJ}\)</span><span class="use">Engineering safety factor and unit conversion.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Hoop and disc have different \(I\): \(mR^2\) versus \(\tfrac12mR^2\).</li>
+<li>Maximum stress scales with rim speed squared, not with radius alone.</li>
+<li>Specific energy of an ideal thin hoop depends on material strength/density, not on its size.</li>
+<li>A safety factor divides the allowable stress; do not multiply by it.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Is the shape a hoop, disc, annulus or composite?</li>
+<li>Did I use the stress-limited speed, not an arbitrary operating speed?</li>
+<li>Is the question asking per volume, per mass or total energy?</li>
+<li>Are Wh, kJ and rpm converted correctly?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Start from \(E=\tfrac12I\omega^2\); relate \(\omega\) to rim speed and stress; then divide by volume or mass if asked.</p>
+        </section>
+      </div>
+    </article>
+
+    <article class="ecard" id="card-generators-motors" data-slug="generators-motors" data-band="syllabus" data-priority="HIGH" data-search="generators and electric motors generators-motors no past-paper evidence: decide whether the device converts mechanical→electrical (generator) or electrical→mechanical (motor), then apply faraday or torque/back-emf. syllabus only rotating coil / generator use \(\varepsilon_0=nba\omega\), \(\omega=2\pi f\), \(\varepsilon=\varepsilon_0\sin\omega t\). motional emf / rail use \(\varepsilon=b\ell v\), \(i=\varepsilon/r\), braking force \(b^2\ell^2v/r\). motor torque use \(\tau=niab\sin\theta\) and \(\tau_{\rm max}=niab\). motor current / back emf use \(i=(v-\varepsilon_{\rm mod})/r\); at stall \(i=v/r\). efficiency / power loss use \(p_{\rm mech}=\varepsilon i\), \(p_{\rm loss}=i^2r\), \(\eta=\varepsilon/v\). ac frequency and angular speed use \(\omega=2\pi f\); convert rpm to rad/s with \(2\pi/60\). \(\phi=ba\cos\theta,\quad \varepsilon=-n\frac{d\phi}{dt}\) flux and faraday&#x27;s law; generator emf. \(\varepsilon_0=nba\omega,\quad \omega=2\pi f,\quad \varepsilon=\varepsilon_0\sin\omega t\) rotating-coil generator; peak and instantaneous emf. \(\varepsilon=b\ell v,\quad i=\frac{\varepsilon}{r}\) motional emf and current in a simple circuit. \(\vec\mu=nia\hat n,\quad \tau=niab\sin\theta\) magnetic dipole moment and torque on a coil. \(i=\frac{v-\varepsilon_{\rm mod}}{r},\quad i_{\rm stall}=\frac vr\) motor current with back emf; stall current. \(p_{\rm mech}=\varepsilon_{\rm mod}i,\quad p_{\rm loss}=i^2r,\quad \eta=\frac{\varepsilon_{\rm mod}}v\) motor power balance and efficiency. generator: mechanical input produces emf; motor: electrical input produces torque. they are not the same energy direction. torque is maximal when the coil plane is parallel to the field; it is zero when the normal is parallel to the field. stall current \(v/r\) is much larger than operating current because back emf is zero at rest. \(\omega\) in the emf formula is rad/s, not revolutions per minute. is the device acting as a generator or a motor? did i use \(\omega\) in rad/s and the correct angle \(\sin\theta\)/\(\cos\theta\)? is the back emf included in the motor current? are mechanical and electrical power balanced with losses? write the energy conversion first; for a generator differentiate flux, for a motor write \(v=\varepsilon_{\rm mod}+ir\) and torque.">
+      <header class="ecard-head">
+        <div class="ecard-title">
+          <div class="ecard-kicker">Card 21 · <span class="badge badge-medium">Syllabus only</span> · 0 exam questions in 9 sources — syllabus only</div>
+          <h3>Generators and Electric Motors</h3>
+          <p class="ecard-archetype">No past-paper evidence: decide whether the device converts mechanical→electrical (generator) or electrical→mechanical (motor), then apply Faraday or torque/back-emf.</p>
+        </div>
+        <div class="ecard-links">
+          <a class="btn btn-sm" href="../topics/generators-motors/index.html">Topic</a>
+<a class="btn btn-sm" href="../quick-recaps/generators-motors.html">Quick recap</a>
+<a class="btn btn-sm" href="../cheatsheets/generators-motors.html">Formula sheet</a>
+<a class="btn btn-sm" href="../topics/generators-motors/index.html#exercises">Practice</a>
+<a class="btn btn-sm" href="../topics/generators-motors/index.html#calculators">Calculators</a>
+        </div>
+      </header>
+      <div class="ecard-grid">
+        <section class="ecard-sec ecard-triggers">
+          <h4>Triggers — read the question, choose the tool</h4>
+          <dl class="trig">
+            <dt>Rotating coil / generator</dt><dd>Use \(\varepsilon_0=NBA\omega\), \(\omega=2\pi f\), \(\varepsilon=\varepsilon_0\sin\omega t\).</dd>
+<dt>Motional emf / rail</dt><dd>Use \(\varepsilon=B\ell v\), \(I=\varepsilon/R\), braking force \(B^2\ell^2v/R\).</dd>
+<dt>Motor torque</dt><dd>Use \(\tau=NIAB\sin\theta\) and \(\tau_{\rm max}=NIAB\).</dd>
+<dt>Motor current / back emf</dt><dd>Use \(I=(V-\varepsilon_{\rm mod})/R\); at stall \(I=V/R\).</dd>
+<dt>Efficiency / power loss</dt><dd>Use \(P_{\rm mech}=\varepsilon I\), \(P_{\rm loss}=I^2R\), \(\eta=\varepsilon/V\).</dd>
+<dt>AC frequency and angular speed</dt><dd>Use \(\omega=2\pi f\); convert rpm to rad/s with \(2\pi/60\).</dd>
+          </dl>
+        </section>
+        <section class="ecard-sec ecard-formulas">
+          <h4>Core formulas — validity and units</h4>
+          <ul class="eqlist">
+            <li><span class="eq">\(\Phi=BA\cos\theta,\quad \varepsilon=-N\frac{d\Phi}{dt}\)</span><span class="use">Flux and Faraday's law; generator emf.</span></li>
+<li><span class="eq">\(\varepsilon_0=NBA\omega,\quad \omega=2\pi f,\quad \varepsilon=\varepsilon_0\sin\omega t\)</span><span class="use">Rotating-coil generator; peak and instantaneous emf.</span></li>
+<li><span class="eq">\(\varepsilon=B\ell v,\quad I=\frac{\varepsilon}{R}\)</span><span class="use">Motional emf and current in a simple circuit.</span></li>
+<li><span class="eq">\(\vec\mu=NIA\hat n,\quad \tau=NIAB\sin\theta\)</span><span class="use">Magnetic dipole moment and torque on a coil.</span></li>
+<li><span class="eq">\(I=\frac{V-\varepsilon_{\rm mod}}{R},\quad I_{\rm stall}=\frac VR\)</span><span class="use">Motor current with back emf; stall current.</span></li>
+<li><span class="eq">\(P_{\rm mech}=\varepsilon_{\rm mod}I,\quad P_{\rm loss}=I^2R,\quad \eta=\frac{\varepsilon_{\rm mod}}V\)</span><span class="use">Motor power balance and efficiency.</span></li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-traps">
+          <h4>Top traps</h4>
+          <ul class="plain-list">
+            <li>Generator: mechanical input produces emf; motor: electrical input produces torque. They are not the same energy direction.</li>
+<li>Torque is maximal when the coil plane is parallel to the field; it is zero when the normal is parallel to the field.</li>
+<li>Stall current \(V/R\) is much larger than operating current because back emf is zero at rest.</li>
+<li>\(\omega\) in the emf formula is rad/s, not revolutions per minute.</li>
+          </ul>
+        </section>
+        <section class="ecard-sec ecard-check">
+          <h4>60-second check</h4>
+          <ul class="check-list">
+            <li>Is the device acting as a generator or a motor?</li>
+<li>Did I use \(\omega\) in rad/s and the correct angle \(\sin\theta\)/\(\cos\theta\)?</li>
+<li>Is the back emf included in the motor current?</li>
+<li>Are mechanical and electrical power balanced with losses?</li>
+          </ul>
+          <p class="stuck"><strong>If stuck:</strong> Write the energy conversion first; for a generator differentiate flux, for a motor write \(V=\varepsilon_{\rm mod}+IR\) and torque.</p>
+        </section>
+      </div>
+    </article>
+        </div>
+        <p class="small muted" id="ec-empty" hidden>No card matches that filter. Clear the search or choose “All”.</p>
+      </section>
+
+      <footer class="page-foot">
+        <p>DTU 10060 Physics (PG) · <a href="../index.html">Home</a> · <a href="../exams/index.html">Exam cockpit</a> · <a href="../search.html">Search</a> · <a href="../glossary/index.html">Glossary</a></p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/physics.js"></script>
+<script src="../assets/js/exam-mode.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  Phys.renderMath(document.body);
+  if (window.PhysExamMode) window.PhysExamMode.init();
+})();
+</script>
+</body>
+</html>

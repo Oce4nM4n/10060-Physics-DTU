@@ -24,8 +24,8 @@
   // Rough display order when scores tie.
   var TYPE_ORDER = {
     topic: 0, exercise: 1, hard_question: 2, section: 3, formula: 4,
-    calculator: 5, simulation: 6, tool: 7, notebook: 8, exam: 9, graph_node: 10,
-    cheatsheet: 11, quick_recap: 12, glossary: 13
+    calculator: 5, simulation: 6, tool: 7, notebook: 8, exam: 9, exam_mode: 10,
+    graph_node: 11, cheatsheet: 12, quick_recap: 13, glossary: 14
   };
 
   function esc(s) {
@@ -139,7 +139,14 @@
         else self._render();
       }).catch(function (e) {
         if (self.resultsEl) {
-          self.resultsEl.innerHTML = '<div class="search-error">Could not load the search index.</div>';
+          if (global.location && global.location.protocol === "file:") {
+            self.resultsEl.innerHTML = '<div class="search-error">Search needs a local web server ' +
+              'because its index is loaded with <code>fetch</code>. For offline use, open ' +
+              '<a href="exam-mode/index.html">Exam mode</a> — the Exam Day Kit and all topic ' +
+              'exam cards work directly from <code>file://</code>.</div>';
+          } else {
+            self.resultsEl.innerHTML = '<div class="search-error">Could not load the search index.</div>';
+          }
         }
         if (self.countEl) self.countEl.textContent = "";
         console.error("[PhysicsSearch] " + e);
@@ -300,8 +307,8 @@
     _renderItem: function (res) {
       var it = res.item;
       var url = it.url + (it.anchor ? "#" + it.anchor : "");
-      var typeLabel = String(it.type || "").replace(/_/g, " ");
-      typeLabel = typeLabel.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      var typeLabel = { cheatsheet: "Cheatsheet", quick_recap: "Quick recap", glossary: "Glossary", exam_mode: "Exam mode" }[it.type] ||
+        String(it.type || "").replace(/_/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
       var level = it.level ? (' <span class="search-level search-level-' + esc(it.level) +
         '">' + esc(it.level) + '</span>') : '';
       var titleHtml = this._highlightSpans(it.title || "(untitled)", this._currentTokens);

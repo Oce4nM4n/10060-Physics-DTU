@@ -132,12 +132,12 @@ p  { margin: .75rem 0; }
 ul, ol { margin: .6rem 0 .9rem; padding-left: 1.4rem; }
 li { margin: .28rem 0; }
 code, kbd, pre { font-family: var(--mono); font-size: .875em; }
-code { background: var(--bg-sunk); padding: .12em .36em; border-radius: 4px; border: 1px solid var(--border); }
+code { background: var(--bg-sunk); padding: .12em .36em; border-radius: 4px; border: 1px solid var(--border); overflow-wrap: anywhere; word-break: break-word; }
 pre {
   background: var(--bg-sunk); border: 1px solid var(--border); border-radius: var(--radius-s);
   padding: .9rem 1rem; overflow-x: auto; line-height: 1.5;
 }
-pre code { background: none; border: 0; padding: 0; }
+pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; word-break: normal; }
 table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .93rem; }
 th, td { border: 1px solid var(--border); padding: .48rem .7rem; text-align: left; vertical-align: top; }
 th { background: var(--bg-sunk); font-weight: 640; }
@@ -180,15 +180,17 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
   font-size: .78rem; color: var(--text-faint);
 }
 
-.content { flex: 1 1 auto; min-width: 0; padding: 1.6rem 2.2rem 5rem; }
+.content { flex: 1 1 auto; min-width: 0; padding: 1.6rem 2.2rem 5rem; overflow-wrap: break-word; }
 .content > .wrap { max-width: var(--maxw); margin: 0 auto; }
+.content p, .content li, .content dd, .content td, .content th { overflow-wrap: anywhere; }
 
 .topbar {
   display: none; position: sticky; top: 0; z-index: 40;
   background: var(--bg); border-bottom: 1px solid var(--border);
   padding: .55rem .9rem; align-items: center; gap: .7rem;
 }
-.topbar .tb-title { font-weight: 660; font-size: .95rem; }
+.topbar .tb-title { font-weight: 660; font-size: .95rem; min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar .btn { flex: 0 0 auto; }
 .menu-btn {
   background: var(--panel); border: 1px solid var(--border); color: var(--text);
   border-radius: var(--radius-s); padding: .35rem .6rem; cursor: pointer; font-size: .95rem;
@@ -231,6 +233,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .badge-info   { color: var(--info);   background: var(--info-soft);   border-color: color-mix(in srgb, var(--info) 30%, transparent); }
 
 @media (max-width: 600px) {
+  .sim-readout .kv { display: block; }
+  .sim-readout .kv dd { margin: 0 0 .35rem; }
   .badge { white-space: normal; word-break: break-word; max-width: 100%; }
   .pill-row { flex-wrap: wrap; gap: .25rem; }
   .pill-row .badge { margin-bottom: .2rem; }
@@ -383,6 +387,7 @@ details.calc-method[open] summary { margin-bottom: .4rem; }
   border: 1px solid var(--border); border-radius: var(--radius-s);
   padding: .6rem .75rem; white-space: pre-wrap; line-height: 1.55;
 }
+.sim-readout .kv { white-space: normal; }
 .sim-legend { font-size: .8rem; color: var(--text-soft); margin-top: .5rem; }
 
 /* ---------- table helpers ---------- */
@@ -391,7 +396,7 @@ details.calc-method[open] summary { margin-bottom: .4rem; }
 .table-wrap caption { caption-side: top; text-align: left; font-size: .82rem; color: var(--text-faint); padding-bottom: .4rem; }
 
 /* ---------- key-value list ---------- */
-.kv { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; font-size: .9rem; margin: .7rem 0; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem 1rem; font-size: .9rem; margin: .7rem 0; }
 .kv dt { font-weight: 640; color: var(--text-soft); }
 .kv dd { margin: 0; }
 
@@ -402,14 +407,17 @@ details.calc-method[open] summary { margin-bottom: .4rem; }
   padding: .65rem .85rem; margin: .5rem 0; background: var(--bg-soft);
 }
 .ex-list li .ex-head { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+.ex-list li > * { min-width: 0; max-width: 100%; }
 .ex-list .ex-id { font-family: var(--mono); font-size: .78rem; color: var(--accent-text); font-weight: 700; }
-.ex-list .ex-title { font-weight: 620; }
+.ex-list .ex-title { font-weight: 620; overflow-wrap: anywhere; }
 .ex-list .ex-body { font-size: .88rem; color: var(--text-soft); margin-top: .3rem; }
 .ex-list details { margin-top: .4rem; font-size: .88rem; }
 .ex-list details summary { cursor: pointer; color: var(--accent-text); font-weight: 600; }
 .ex-list details[open] summary { margin-bottom: .3rem; }
 
 /* ---------- homepage ---------- */
+.nb-meta { overflow-wrap: anywhere; word-break: break-word; }
+.nb-list li { min-width: 0; }
 .hero {
   background: linear-gradient(135deg, var(--accent-soft), var(--bg-soft));
   border: 1px solid var(--border); border-radius: var(--radius);
@@ -500,7 +508,13 @@ figcaption { font-size: .82rem; color: var(--text-faint); margin-top: .4rem; }
 
 /* ---------- KaTeX tweaks ---------- */
 .katex { font-size: 1.03em; }
+.content .katex { max-width: 100%; overflow-x: auto; overflow-y: hidden; display: inline-block; vertical-align: middle; }
 .katex-display { margin: .8rem 0; overflow-x: auto; overflow-y: hidden; padding: .15rem 0; }
+.katex-display > .katex { display: block; overflow: visible; vertical-align: baseline; }
+/* KaTeX's hidden MathML copy is absolutely positioned at its inline location;
+   on narrow screens its wide `nowrap` content can widen the whole document.
+   Pin it to the left so it stays clipped and cannot create a horizontal scroll. */
+.katex-mathml { left: 0 !important; }
 
 /* ---------- print ---------- */
 @media print {

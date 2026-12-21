@@ -661,6 +661,31 @@
     else topbar.appendChild(btn);
   }
 
+  /** Inject an "Exam" button into the page topbar. Links to the offline
+   *  in-exam companion (Exam Day Kit + all topic exam cards), one click away
+   *  from any page. Idempotent. */
+  function injectExamButton() {
+    var topbar = $(".topbar");
+    if (!topbar) return;
+    if ($(".exam-btn", topbar)) return; // already injected
+    var onExamMode = /(^|\/)exam-mode\/index\.html(?:[?#]|$)/.test(global.location.pathname);
+    var onLegacy  = /(^|\/)(?:exams\/exam-pack\.html|exams\/exam-day-kit\.html|exams\/cards\/[^/]+\.html)(?:[?#]|$)/.test(global.location.pathname);
+    if (onExamMode || onLegacy) return; // no self-link
+    var btn = el("button", {
+      class: "btn btn-sm exam-btn",
+      type: "button",
+      "aria-label": "Exam mode — in-exam companion",
+      title: "Exam mode: Exam Day Kit, topic exam cards and printing",
+      text: "Exam"
+    });
+    btn.addEventListener("click", function () {
+      global.location.href = SEARCH_ROOT + "exam-mode/index.html";
+    });
+    var toggle = $(".theme-toggle", topbar);
+    if (toggle) topbar.insertBefore(btn, toggle);
+    else topbar.appendChild(btn);
+  }
+
   /** Bind ⌘K / Ctrl+K to focus/open the site search. Ignored while the user is
    *  typing inside an input, textarea or select, and on search.html itself:
    *  the input already lives there and search.js focuses it on ⌘K, so
@@ -791,6 +816,7 @@
 
     // Site-wide search: a button in the topbar plus ⌘K / Ctrl+K.
     injectSearchButton();
+    injectExamButton();
     bindSearchShortcut();
 
     // Sticky "On this page" index with scroll spy (topic pages).
