@@ -1,5 +1,5 @@
 {
-  "pagesChecked": 121,
+  "pagesChecked": 123,
   "calculatorsTotal": 114,
   "pagesWithErrors": 0,
   "pages": [
@@ -26,6 +26,13 @@
     },
     {
       "file": "project/web/cheatsheets/electric-potential-currents.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/electricity_relationships_cheatsheet.html",
       "errors": [],
       "calculators": 0,
       "failedCalculators": [],
@@ -138,6 +145,13 @@
     },
     {
       "file": "project/web/cheatsheets/thermodynamics.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/thermodynamics_cheat_sheet.html",
       "errors": [],
       "calculators": 0,
       "failedCalculators": [],

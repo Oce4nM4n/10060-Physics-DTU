@@ -1,5 +1,5 @@
 {
-  "pages": 74,
+  "pages": 76,
   "errors": [],
   "warnings": [],
   "details": [
@@ -23,7 +23,7 @@
     },
     {
       "file": "project/web/topics/electric-charges-fields/index.html",
-      "bytes": 338054,
+      "bytes": 338471,
       "sections": [
         "calculators",
         "exercises",
@@ -40,7 +40,7 @@
     },
     {
       "file": "project/web/topics/electric-potential-currents/index.html",
-      "bytes": 308064,
+      "bytes": 308481,
       "sections": [
         "calculators",
         "exercises",
@@ -312,7 +312,7 @@
     },
     {
       "file": "project/web/topics/thermodynamics/index.html",
-      "bytes": 379979,
+      "bytes": 380371,
       "sections": [
         "calculators",
         "exercises",
@@ -442,6 +442,22 @@
       "kind": "central"
     },
     {
+      "file": "project/web/cheatsheets/thermodynamics_cheat_sheet.html",
+      "bytes": 15004,
+      "sections": [],
+      "ids": 6,
+      "runtime_ids": 0,
+      "kind": "cheatsheet"
+    },
+    {
+      "file": "project/web/cheatsheets/electricity_relationships_cheatsheet.html",
+      "bytes": 29641,
+      "sections": [],
+      "ids": 1,
+      "runtime_ids": 0,
+      "kind": "cheatsheet"
+    },
+    {
       "file": "project/web/notebooks/Collisions/collisions_main.html",
       "bytes": 705297,
       "sections": [],
@@ -515,9 +531,9 @@
     },
     {
       "file": "project/web/notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.html",
-      "bytes": 582804,
+      "bytes": 589646,
       "sections": [],
-      "ids": 4,
+      "ids": 15,
       "runtime_ids": 0,
       "kind": "notebook"
     },
@@ -531,9 +547,9 @@
     },
     {
       "file": "project/web/notebooks/Course Originals/Problems-in-uncertainty.html",
-      "bytes": 288952,
+      "bytes": 296675,
       "sections": [],
-      "ids": 20,
+      "ids": 31,
       "runtime_ids": 0,
       "kind": "notebook"
     },
@@ -547,9 +563,9 @@
     },
     {
       "file": "project/web/notebooks/Course Originals/Uncertainties-notebook.html",
-      "bytes": 481378,
+      "bytes": 488123,
       "sections": [],
-      "ids": 61,
+      "ids": 72,
       "runtime_ids": 0,
       "kind": "notebook"
     },

@@ -1,14 +1,38 @@
 {
-  "filesScanned": 121,
-  "filesChanged": 1,
-  "occurrences": 2,
+  "filesScanned": 123,
+  "filesChanged": 0,
+  "occurrences": 8,
   "details": [
     {
-      "file": "project/web/knowledge-graph.html",
+      "file": "project/web/notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.html",
       "count": 2,
       "samples": [
-        "md</code>.</p>         <div class=\"kg-wrap\"> <svg viewBox=\"0 0 1900 252\" width=\"100%\" heig",
-        " text-anchor=\"middle\">Electric Motors</text> </svg>         </div>         <div class=\"tab"
+        "\u2014 pendulum dynamics and numerical integration<sa class=\"anchor-link\" href=\"#Concept-explai",
+        "link\" href=\"#Concept-explainer-winter-exam\">\u00b6</sa></h2> <h3 id=\"What-this-concept-is\">What"
+      ]
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Problems-in-uncertainty.html",
+      "count": 2,
+      "samples": [
+        "iner \u2014 uncertainty propagation and comparison<sa class=\"anchor-link\" href=\"#Concept-explai",
+        "link\" href=\"#Concept-explainer-uncertainty\">\u00b6</sa></h2> <h3 id=\"What-this-concept-is\">What"
+      ]
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/Uncertainties-notebook.html",
+      "count": 2,
+      "samples": [
+        "plainer \u2014 uncertainty calculation with Python<sa class=\"anchor-link\" href=\"#Concept-explai",
+        "\"#Concept-explainer-uncertainties-notebook\">\u00b6</sa></h2> <h3 id=\"What-this-concept-is\">What"
+      ]
+    },
+    {
+      "file": "project/web/notebooks/Course Originals/mynotebook.html",
+      "count": 2,
+      "samples": [
+        "rd deviations a value is from the mean; $|z| < 2$ is the \"within two standard deviations\" ",
+        "deviation rule is a convention.</strong> $|z|<2$ is not a law \u2014 it's a commonly used thres"
       ]
     }
   ]

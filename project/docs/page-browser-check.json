@@ -5,8 +5,8 @@
   "date": "2026-12-21",
   "driver": "headless Chromium driven by project/tools/check_pages_browser.py; the site is served by an http.server thread inside the same process (the sandbox blocks cross-process loopback)"
  },
- "pages": 120,
- "clean": 120,
+ "pages": 122,
+ "clean": 122,
  "problems": 0,
  "detail": [
   {
@@ -29,6 +29,14 @@
    "page": "cheatsheets/electric-potential-currents.html",
    "title": "Electric Potential and Currents \u2014 DTU 10060 Physics",
    "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/electricity_relationships_cheatsheet.html",
+   "title": "Electricity \u2014 Field, Force, Potential & Energy",
+   "katex": 0,
    "katexErrors": 0,
    "images": 0,
    "problems": []
@@ -162,6 +170,14 @@
    "problems": []
   },
   {
+   "page": "cheatsheets/thermodynamics_cheat_sheet.html",
+   "title": "Thermodynamics Cheat Sheet",
+   "katex": 0,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
    "page": "cheatsheets/uncertainties.html",
    "title": "Uncertainties and Experimental Method \u2014 DTU 10060 Physics",
    "katex": 9,
@@ -284,7 +300,7 @@
   {
    "page": "notebooks/Course Originals/Newtons-laws-notebook.html",
    "title": "Newtons-laws-notebook",
-   "katex": 60,
+   "katex": 99,
    "katexErrors": 0,
    "images": 3,
    "problems": []
@@ -300,7 +316,7 @@
   {
    "page": "notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.html",
    "title": "Physics_Winter_Exam_2024-a-Carl_Johan",
-   "katex": 12,
+   "katex": 47,
    "katexErrors": 0,
    "images": 3,
    "problems": []
@@ -316,7 +332,7 @@
   {
    "page": "notebooks/Course Originals/Problems-in-uncertainty.html",
    "title": "Problems-in-uncertainty",
-   "katex": 34,
+   "katex": 66,
    "katexErrors": 0,
    "images": 0,
    "problems": []
@@ -332,7 +348,7 @@
   {
    "page": "notebooks/Course Originals/Uncertainties-notebook.html",
    "title": "Uncertainties-notebook",
-   "katex": 55,
+   "katex": 93,
    "katexErrors": 0,
    "images": 2,
    "problems": []
@@ -348,7 +364,7 @@
   {
    "page": "notebooks/Course Originals/exam.html",
    "title": "exam",
-   "katex": 15,
+   "katex": 75,
    "katexErrors": 0,
    "images": 0,
    "problems": []
@@ -356,7 +372,7 @@
   {
    "page": "notebooks/Course Originals/mynotebook.html",
    "title": "mynotebook",
-   "katex": 31,
+   "katex": 96,
    "katexErrors": 0,
    "images": 0,
    "problems": []
@@ -364,7 +380,7 @@
   {
    "page": "notebooks/Course Originals/new.html",
    "title": "new",
-   "katex": 14,
+   "katex": 82,
    "katexErrors": 0,
    "images": 0,
    "problems": []

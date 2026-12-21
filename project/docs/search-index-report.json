@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T23:44:57.623907+00:00",
- "files_parsed": 122,
+ "generated": "2026-12-21T08:40:54.261518+00:00",
+ "files_parsed": 123,
  "records": 2536,
  "counts_by_type": {
   "calculator": 118,
@@ -15,7 +15,7 @@
   "tool": 81,
   "topic": 22
  },
- "bytes": 3186925,
+ "bytes": 3186904,
  "anchors_checked": 2536,
  "anchors_dropped": 0,
  "dropped_examples": [],
@@ -24,6 +24,7 @@
   "cheatsheets/collisions.html",
   "cheatsheets/electric-charges-fields.html",
   "cheatsheets/electric-potential-currents.html",
+  "cheatsheets/electricity_relationships_cheatsheet.html",
   "cheatsheets/electromagnetic-induction.html",
   "cheatsheets/energy-conservation.html",
   "cheatsheets/equations-of-motion.html",
