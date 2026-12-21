@@ -1,5 +1,5 @@
 {
-  "pagesChecked": 148,
+  "pagesChecked": 152,
   "calculatorsTotal": 121,
   "pagesWithErrors": 0,
   "pages": [
@@ -67,6 +67,13 @@
       "ok": true
     },
     {
+      "file": "project/web/cheatsheets/forces_energy_cheatsheet.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
       "file": "project/web/cheatsheets/generators-motors.html",
       "errors": [],
       "calculators": 0,
@@ -95,6 +102,13 @@
       "ok": true
     },
     {
+      "file": "project/web/cheatsheets/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
       "file": "project/web/cheatsheets/kinematics-1d.html",
       "errors": [],
       "calculators": 0,
@@ -103,6 +117,13 @@
     },
     {
       "file": "project/web/cheatsheets/kinematics-2d.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/kinematics-cheatsheet.html",
       "errors": [],
       "calculators": 0,
       "failedCalculators": [],
@@ -124,6 +145,13 @@
     },
     {
       "file": "project/web/cheatsheets/rotation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/rotational_motion_cheatsheet.html",
       "errors": [],
       "calculators": 0,
       "failedCalculators": [],

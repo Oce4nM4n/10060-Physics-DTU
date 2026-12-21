@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive physics reference for forces, Newton's laws, work, energy and conservation of mechanical energy.">
+<title>Forces & Energy — Physics Reference</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f6f8;--panel:#fff;--panel-2:#f8fafb;--ink:#17232d;--muted:#667580;
+  --line:#e1e7eb;--accent:#087f78;--accent-soft:#e2f4f1;--accent-strong:#06665f;
+  --blue:#356fa8;--blue-soft:#eaf2fb;--amber:#9a6511;--amber-soft:#fff4df;
+  --red:#b24b45;--red-soft:#fff0ee;--shadow:0 10px 28px rgba(27,45,57,.06);
+  --sidebar:270px;--radius:18px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;--bg:#11191e;--panel:#19242b;--panel-2:#202d35;--ink:#e7eef1;--muted:#a3b2ba;
+  --line:#30414b;--accent:#5cc7b8;--accent-soft:#1d3b3a;--accent-strong:#8ce0d4;
+  --blue:#8eb9e9;--blue-soft:#24384b;--amber:#e4b867;--amber-soft:#3d3321;
+  --red:#ed928b;--red-soft:#3e2828;--shadow:0 10px 28px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.layout{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--panel);border-right:1px solid var(--line);padding:24px 17px;overflow:auto;z-index:20;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 9px 24px}.brand-mark{height:39px;width:39px;border-radius:13px;background:var(--accent);color:white;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 5px 14px #087f782c}.brand-name{font-weight:760;letter-spacing:-.03em}.brand-sub{display:block;color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase;margin-top:1px}
+.nav-label{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;padding:12px 10px 7px}.nav{display:grid;gap:3px}.nav a{display:flex;align-items:center;gap:11px;color:var(--muted);padding:9px 11px;border-radius:10px;font-size:13px;font-weight:600;transition:.18s}.nav a:hover{background:var(--panel-2);color:var(--ink)}.nav a.active{background:var(--accent-soft);color:var(--accent-strong)}.nav-num{font-size:10px;font-weight:800;opacity:.65;width:18px;font-variant-numeric:tabular-nums}
+.sidebar-foot{margin-top:auto;padding:18px 10px 4px;color:var(--muted);font-size:11px}.sidebar-foot strong{color:var(--ink);font-weight:700}
+.main{margin-left:var(--sidebar);min-width:0}.topbar{position:sticky;top:0;z-index:15;height:70px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,58px);gap:18px}.top-actions{display:flex;align-items:center;gap:9px}.search-wrap{position:relative;width:min(380px,42vw)}.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}.search{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:10px 13px 10px 39px;color:var(--ink);outline:none;font-size:13px}.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;cursor:pointer}.icon-btn:hover{border-color:var(--accent);color:var(--accent)}.menu-btn{display:none}
+.content{max-width:1180px;margin:0 auto;padding:46px clamp(20px,4vw,58px) 90px}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}.hero{padding:10px 0 34px}.hero h1{font-size:clamp(35px,5vw,58px);line-height:1.04;letter-spacing:-.055em;margin:15px 0 15px;max-width:780px}.hero h1 span{color:var(--accent)}.hero p{color:var(--muted);font-size:16px;max-width:680px;margin:0}.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.pill{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 11px;font-size:11px;color:var(--muted);font-weight:650}.pill b{color:var(--ink)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 48px}.principle{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.principle .step{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.principle h3{margin:7px 0 7px;font-size:15px}.principle p{margin:0;color:var(--muted);font-size:12px}.eq-large{font-family:Georgia,"Times New Roman",serif;font-size:clamp(20px,2.4vw,27px);font-weight:600;letter-spacing:.01em;margin:10px 0;color:var(--accent-strong);white-space:nowrap;overflow-x:auto}
+.section{margin:0 0 54px;scroll-margin-top:94px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:19px;padding-bottom:14px;border-bottom:1px solid var(--line)}.section-kicker{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:.16em;text-transform:uppercase}.section h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.04em;line-height:1.12;margin:5px 0 0}.section-intro{font-size:13px;color:var(--muted);max-width:470px;margin:0;text-align:right}.subhead{font-size:18px;letter-spacing:-.025em;margin:26px 0 13px}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;box-shadow:var(--shadow)}.card h3{font-size:14px;margin:0 0 7px;letter-spacing:-.01em}.card p{font-size:12px;color:var(--muted);margin:7px 0 0}.card-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800;margin-bottom:8px}.formula{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.55;letter-spacing:.005em;color:var(--ink);overflow-wrap:anywhere}.formula small{font:11px Inter,system-ui,sans-serif;color:var(--muted);letter-spacing:0}.formula.accent{color:var(--accent-strong)}.formula.blue{color:var(--blue)}.formula-stack{display:grid;gap:4px}.copy-row{display:flex;justify-content:flex-end;margin-top:9px}.copy-btn{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:700;cursor:pointer;padding:4px 7px;border-radius:6px}.copy-btn:hover{background:var(--accent-soft);color:var(--accent-strong)}
+.note{border-radius:13px;padding:14px 16px;margin:14px 0;border:1px solid transparent;font-size:12px}.note strong{display:block;font-size:12px;margin-bottom:3px}.note p{margin:0;color:var(--muted)}.note.teal{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 23%,transparent)}.note.blue{background:var(--blue-soft);border-color:color-mix(in srgb,var(--blue) 23%,transparent)}.note.amber{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 23%,transparent)}.note.red{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 23%,transparent)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:var(--shadow)}table{width:100%;border-collapse:collapse;min-width:520px;font-size:12px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--panel-2);font-weight:800}th,td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}td:first-child{font-weight:700}td:nth-child(2){font-family:Georgia,"Times New Roman",serif;font-size:14px;color:var(--accent-strong)}td:last-child{color:var(--muted)}
+.diagram{background:var(--panel-2);border:1px solid var(--line);border-radius:15px;padding:13px;margin:12px 0}.diagram svg{width:100%;height:auto;max-height:230px;display:block}.diagram-caption{text-align:center;color:var(--muted);font-size:10px;margin-top:3px}.diagram text{font-family:Inter,system-ui,sans-serif;fill:var(--ink);font-size:12px}.diagram .muted-line{stroke:var(--muted)}.diagram .force{stroke:var(--accent);stroke-width:2.5;fill:none;stroke-linecap:round}.diagram .gravity{stroke:var(--red);stroke-width:2.5;fill:none;stroke-linecap:round}.diagram .component{stroke:var(--blue);stroke-width:2;fill:none;stroke-dasharray:4 4}.diagram .surface{stroke:var(--muted);stroke-width:3}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;align-items:start}.mini-list{display:grid;gap:0}.mini-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.mini-row:last-child{border:0}.mini-row span:last-child{font-family:Georgia,"Times New Roman",serif;color:var(--accent-strong);font-size:14px;text-align:right}.equation-panel{background:var(--panel-2);border-radius:13px;padding:15px;margin-top:12px}.equation-panel .formula{font-size:17px}.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:800;background:var(--accent-soft);color:var(--accent-strong)}
+.workflow{counter-reset:work;display:grid;gap:10px}.workflow-item{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:13px 15px;border:1px solid var(--line);background:var(--panel);border-radius:13px}.workflow-item:before{counter-increment:work;content:counter(work,decimal-leading-zero);width:31px;height:31px;border-radius:10px;background:var(--accent-soft);color:var(--accent-strong);font-size:10px;font-weight:850;display:grid;place-items:center}.workflow-item strong{display:block;font-size:12px;margin:1px 0 2px}.workflow-item span{display:block;font-size:11px;color:var(--muted)}
+.quick-search-status{font-size:11px;color:var(--muted);margin:0 0 12px;min-height:16px}.hidden-by-search{display:none!important}.footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.back-top{color:var(--accent);font-weight:750}.toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:var(--panel);padding:10px 15px;border-radius:10px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:50}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1000px){:root{--sidebar:230px}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.principle{padding:15px}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .23s ease;width:270px;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-btn{display:grid}.topbar{padding:0 17px}.content{padding:32px 18px 65px}.principles{grid-template-columns:1fr;gap:9px;margin-bottom:38px}.principle{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px}.principle .step,.principle h3,.principle p{grid-column:1}.principle .eq-large{grid-column:2;grid-row:1/4;margin:0;font-size:20px}.section-head{display:block}.section-intro{text-align:left;margin-top:8px}.split{grid-template-columns:1fr}.grid-2,.grid-3{grid-template-columns:1fr}.search-wrap{width:min(270px,56vw)}.hero{padding-top:4px}}
+@media(max-width:430px){.topbar{height:62px}.search-wrap{width:calc(100vw - 130px)}.hero h1{font-size:37px}.pill{font-size:10px}.formula{font-size:18px}}
+@media print{.sidebar,.topbar,.copy-row,.back-top{display:none!important}.main{margin:0}.content{max-width:none;padding:0}.section{break-inside:avoid}.card,.principle,.table-wrap{box-shadow:none}.hero{padding-top:0}body{background:white;color:#111}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">Forces & Energy</div><span class="brand-sub">Physics reference</span></div></div>
+  <div class="nav-label">Core concepts</div>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#newton" class="active"><span class="nav-num">01</span>Newton's laws</a>
+    <a href="#forces"><span class="nav-num">02</span>Common forces</a>
+    <a href="#inclines"><span class="nav-num">03</span>Inclined planes</a>
+    <a href="#circular"><span class="nav-num">04</span>Circular motion</a>
+    <a href="#work"><span class="nav-num">05</span>Work & kinetic energy</a>
+    <a href="#potential"><span class="nav-num">06</span>Potential energy</a>
+    <a href="#conservation"><span class="nav-num">07</span>Energy conservation</a>
+    <a href="#friction-energy"><span class="nav-num">08</span>Friction & energy</a>
+    <a href="#power"><span class="nav-num">09</span>Power</a>
+  </nav>
+  <div class="nav-label">Exam tools</div>
+  <nav class="nav"><a href="#selector"><span class="nav-num">10</span>Choose a method</a><a href="#shortcuts"><span class="nav-num">11</span>Useful shortcuts</a><a href="#workflow"><span class="nav-num">12</span>Problem checklist</a></nav>
+  <div class="sidebar-foot"><strong>Physics · Mechanics</strong><br>Formula reference and exam shortcuts<br><br>Assume g = 9.81 m/s² near Earth's surface unless stated otherwise.</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="top-actions"><button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation">☰</button><span style="font-size:12px;color:var(--muted);font-weight:700">MECHANICS / REFERENCE</span></div>
+    <div class="top-actions"><div class="search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="search" id="search" type="search" placeholder="Search formulas or topics…" aria-label="Search formulas or topics"></div><button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button></div>
+  </header>
+  <div class="content">
+    <div class="hero">
+      <div class="eyebrow">Mechanics · Formula guide</div>
+      <h1>Forces & <span>conservation</span><br>of energy.</h1>
+      <p>A practical reference for identifying forces, choosing the right equations, and solving mechanics problems. Includes conditions, sign conventions, derivations and high-value shortcuts.</p>
+      <div class="hero-meta"><span class="pill"><b>12</b> topics</span><span class="pill">Newton's laws</span><span class="pill">Work & energy</span><span class="pill">Exam shortcuts</span><span class="pill">Offline · single file</span></div>
+    </div>
+    <div class="principles" aria-label="Three foundational relationships">
+      <article class="principle"><div class="step">01 · Dynamics</div><h3>Forces change motion</h3><div class="eq-large">ΣF⃗ = m a⃗</div><p>Use this to find acceleration, tension, normal force or other unknown forces.</p></article>
+      <article class="principle"><div class="step">02 · Work</div><h3>Work changes kinetic energy</h3><div class="eq-large">W<sub>net</sub> = ΔK</div><p>Use this to connect the work done by forces to a change in speed.</p></article>
+      <article class="principle"><div class="step">03 · Conservation</div><h3>Energy moves between forms</h3><div class="eq-large">K<sub>i</sub> + U<sub>i</sub> = K<sub>f</sub> + U<sub>f</sub></div><p>Mechanical energy is conserved when non-conservative work is zero.</p></article>
+    </div>
+    <p class="quick-search-status" id="searchStatus" aria-live="polite"></p>
+
+    <section class="section" id="newton" data-section="newton laws resultant force equilibrium components">
+      <div class="section-head"><div><div class="section-kicker">01 / Foundations</div><h2>Newton's laws & resultant forces</h2></div><p class="section-intro">Start here when a problem asks about acceleration, equilibrium or unknown forces.</p></div>
+      <div class="grid-3">
+        <article class="card searchable"><div class="card-label">First law · Inertia</div><h3>Equilibrium</h3><div class="formula accent">ΣF⃗ = 0</div><p>An object remains at rest or moves with constant velocity when the net force is zero.</p></article>
+        <article class="card searchable"><div class="card-label">Second law · Dynamics</div><h3>Net force</h3><div class="formula accent">ΣF⃗ = m a⃗</div><p>The resultant force causes acceleration. Apply it separately in each coordinate direction.</p></article>
+        <article class="card searchable"><div class="card-label">Third law · Interactions</div><h3>Action and reaction</h3><div class="formula accent">F⃗<sub>A→B</sub> = −F⃗<sub>B→A</sub></div><p>Equal and opposite forces act on two different objects, so they do not cancel on one object's free-body diagram.</p></article>
+      </div>
+      <h3 class="subhead">Resolve forces into components</h3>
+      <div class="split">
+        <div>
+          <div class="diagram">
+            <svg viewBox="0 0 520 230" role="img" aria-label="A force vector F at angle theta resolved into horizontal Fx and vertical Fy components">
+              <defs><marker id="arrA" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="var(--accent)" stroke-width="1.3"/></marker><marker id="arrB" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="var(--blue)" stroke-width="1.3"/></marker></defs>
+              <path d="M65 184 H450 M65 184 V25" class="muted-line" stroke-width="1.3"/><path d="M65 184 L360 55" class="force" marker-end="url(#arrA)"/><path d="M65 184 H360" class="component" marker-end="url(#arrB)"/><path d="M360 184 V55" class="component" marker-end="url(#arrB)"/><path d="M115 184 A50 50 0 0 0 110 164" fill="none" stroke="var(--amber)" stroke-width="2"/><text x="374" y="54" fill="var(--accent)">F</text><text x="210" y="204">Fₓ = F cos θ</text><text x="374" y="123">Fᵧ</text><text x="120" y="174">θ</text><text x="445" y="199">x</text><text x="48" y="28">y</text>
+            </svg><div class="diagram-caption">Angle θ is measured from the positive horizontal axis.</div>
+          </div>
+          <div class="grid-2"><article class="card searchable"><div class="card-label">Horizontal</div><div class="formula">F<sub>x</sub> = F cos θ</div></article><article class="card searchable"><div class="card-label">Vertical</div><div class="formula">F<sub>y</sub> = F sin θ</div></article></div>
+        </div>
+        <div class="card"><h3>Component method</h3><div class="formula-stack"><div class="formula">ΣF<sub>x</sub> = m a<sub>x</sub></div><div class="formula">ΣF<sub>y</sub> = m a<sub>y</sub></div></div><p>Choose positive directions first, then assign signs to every component.</p><div class="equation-panel"><div class="card-label">Resultant magnitude</div><div class="formula">F<sub>R</sub> = √[(ΣF<sub>x</sub>)² + (ΣF<sub>y</sub>)²]</div><div class="card-label" style="margin-top:12px">Direction</div><div class="formula">θ = tan⁻¹(ΣF<sub>y</sub> / ΣF<sub>x</sub>)</div></div></div>
+      </div>
+      <div class="note teal"><strong>Equilibrium shortcut</strong><p>If an object is stationary or moving at constant velocity, then a = 0 and therefore ΣF<sub>x</sub> = 0 and ΣF<sub>y</sub> = 0. Zero net force does not mean zero individual forces.</p></div>
+    </section>
+
+    <section class="section" id="forces" data-section="common forces gravity weight normal friction static kinetic spring hooke tension rope pulley">
+      <div class="section-head"><div><div class="section-kicker">02 / Force library</div><h2>Common forces</h2></div><p class="section-intro">Identify the physical force first. Then decide its direction and magnitude.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Force</th><th>Formula</th><th>When it applies</th></tr></thead><tbody>
+        <tr><td>Weight / gravity</td><td>F<sub>g</sub> = mg</td><td>Near Earth's surface; acts vertically downward.</td></tr>
+        <tr><td>Normal force</td><td>N</td><td>Contact force perpendicular to the surface. Its value depends on the situation.</td></tr>
+        <tr><td>Static friction</td><td>0 ≤ f<sub>s</sub> ≤ μ<sub>s</sub>N</td><td>Surfaces are not sliding relative to each other.</td></tr>
+        <tr><td>Maximum static friction</td><td>f<sub>s,max</sub> = μ<sub>s</sub>N</td><td>At the threshold of slipping.</td></tr>
+        <tr><td>Kinetic friction</td><td>f<sub>k</sub> = μ<sub>k</sub>N</td><td>Surfaces are sliding relative to each other.</td></tr>
+        <tr><td>Spring force</td><td>F<sub>s</sub> = −kx</td><td>Ideal spring obeying Hooke's law; x is displacement from equilibrium.</td></tr>
+        <tr><td>Tension</td><td>T</td><td>Force transmitted along a taut rope, cord or cable.</td></tr>
+      </tbody></table></div>
+      <div class="grid-2" style="margin-top:14px">
+        <article class="card searchable"><div class="card-label">Normal force</div><h3>Perpendicular contact force</h3><div class="formula accent">N = mg</div><p>Only on a horizontal surface with no other vertical forces and no vertical acceleration.</p><div class="note amber"><strong>Not a universal formula</strong><p>On an incline, N = mg cos θ only when there are no other forces perpendicular to the plane and no perpendicular acceleration.</p></div></article>
+        <article class="card searchable"><div class="card-label">Friction</div><h3>Static versus kinetic</h3><div class="formula">f<sub>s</sub> ≤ μ<sub>s</sub>N</div><div class="formula">f<sub>k</sub> = μ<sub>k</sub>N</div><p>Static friction adjusts as needed up to its maximum. Kinetic friction is used while surfaces slide.</p><div class="note blue"><strong>Direction</strong><p>Friction opposes relative sliding or the tendency to slide at the contact surface.</p></div></article>
+        <article class="card searchable"><div class="card-label">Spring · Hooke's law</div><h3>Restoring force</h3><div class="formula accent">F<sub>s</sub> = −kx</div><div class="formula">U<sub>s</sub> = ½kx²</div><p>Force is proportional to displacement; the minus sign means it acts toward equilibrium. Spring energy is quadratic in x.</p></article>
+        <article class="card searchable"><div class="card-label">Tension · Ideal rope</div><h3>Rope and pulley shortcuts</h3><ul style="padding-left:17px;margin:7px 0 0;color:var(--muted);font-size:12px"><li>Massless rope: same tension throughout one continuous rope.</li><li>Frictionless, massless pulley: changes tension direction, not magnitude.</li><li>Inextensible rope: connected objects share acceleration magnitude along the rope.</li></ul></article>
+      </div>
+      <h3 class="subhead">Atwood machine · two hanging masses</h3>
+      <div class="grid-2"><article class="card searchable"><div class="card-label">Acceleration</div><div class="formula accent">a = [(m₂ − m₁)g] / (m₁ + m₂)</div><p>Take m₂ &gt; m₁. The heavier mass accelerates downward.</p></article><article class="card searchable"><div class="card-label">Rope tension</div><div class="formula accent">T = 2m₁m₂g / (m₁ + m₂)</div><p>Assumes a massless rope and frictionless, massless pulley.</p></article></div>
+    </section>
+
+    <section class="section" id="inclines" data-section="inclined plane ramp slope angle friction gravity components normal acceleration critical angle">
+      <div class="section-head"><div><div class="section-kicker">03 / Applications</div><h2>Inclined planes</h2></div><p class="section-intro">Rotate your coordinate axes so one axis is parallel to the slope and the other is perpendicular.</p></div>
+      <div class="split">
+        <div class="diagram">
+          <svg viewBox="0 0 520 255" role="img" aria-label="Block on an inclined plane showing weight and its parallel and perpendicular components">
+            <defs><marker id="arrC" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="var(--red)" stroke-width="1.3"/></marker><marker id="arrD" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="var(--blue)" stroke-width="1.3"/></marker><marker id="arrE" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="var(--accent)" stroke-width="1.3"/></marker></defs>
+            <path d="M48 211 L448 211 L448 76 Z" fill="none" class="surface"/><path d="M48 211 L448 76" class="surface"/><g transform="translate(260 140) rotate(-18.7)"><rect x="-28" y="-32" width="56" height="32" rx="4" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/></g><path d="M260 124 V224" class="gravity" marker-end="url(#arrC)"/><path d="M260 124 L358 157" class="component" marker-end="url(#arrD)"/><path d="M260 124 L228 218" class="component" marker-end="url(#arrD)"/><path d="M260 124 L226 23" class="force" marker-end="url(#arrE)"/><text x="271" y="228">mg</text><text x="365" y="161">mg sin θ</text><text x="108" y="191">mg cos θ</text><text x="198" y="27">N</text><text x="74" y="232">θ</text>
+          </svg><div class="diagram-caption">Weight mg resolves into components parallel and perpendicular to the ramp.</div>
+        </div>
+        <div class="card"><div class="card-label">Resolve gravity</div><div class="formula-stack"><div class="formula accent">F<sub>g,∥</sub> = mg sin θ</div><div class="formula accent">F<sub>g,⊥</sub> = mg cos θ</div></div><p>θ is the angle of the incline to the horizontal.</p><div class="equation-panel"><div class="card-label">Typical normal force</div><div class="formula">N = mg cos θ</div><p>Valid if no other perpendicular forces or perpendicular acceleration are present.</p></div></div>
+      </div>
+      <h3 class="subhead">Acceleration along the ramp</h3>
+      <div class="grid-3">
+        <article class="card searchable"><div class="card-label">Frictionless · sliding down</div><div class="formula accent">a = g sin θ</div><p>Gravity is the only force component along the plane.</p></article>
+        <article class="card searchable"><div class="card-label">Kinetic friction · sliding down</div><div class="formula accent">a = g(sin θ − μ<sub>k</sub> cos θ)</div><p>Positive direction is down the plane.</p></article>
+        <article class="card searchable"><div class="card-label">Kinetic friction · sliding up</div><div class="formula accent">a = g(sin θ + μ<sub>k</sub> cos θ)</div><p>Acceleration is down the plane: gravity and friction both point downhill.</p></article>
+      </div>
+      <div class="grid-2" style="margin-top:13px"><article class="card searchable"><div class="card-label">Just about to slip</div><div class="formula accent">tan θ<sub>critical</sub> = μ<sub>s</sub></div><p>At the limiting angle, static friction is at its maximum.</p></article><article class="card searchable"><div class="card-label">Vertical height change</div><div class="formula accent">h = s sin θ</div><p>s is distance travelled along the incline. Use this to convert ramp distance into a gravitational height change.</p></article></div>
+    </section>
+
+    <section class="section" id="circular" data-section="circular motion centripetal acceleration force vertical loop top bottom tension normal minimum speed">
+      <div class="section-head"><div><div class="section-kicker">04 / Curved paths</div><h2>Circular motion</h2></div><p class="section-intro">Centripetal means centre-seeking. It describes the direction of the net radial force, not an additional force.</p></div>
+      <div class="grid-3"><article class="card searchable"><div class="card-label">Centripetal acceleration</div><div class="formula accent">a<sub>c</sub> = v²/r</div><div class="formula">a<sub>c</sub> = ω²r</div></article><article class="card searchable"><div class="card-label">Net inward force</div><div class="formula accent">ΣF<sub>in</sub> = mv²/r</div><div class="formula">ΣF<sub>in</sub> = mω²r</div></article><article class="card searchable"><div class="card-label">Linear and angular speed</div><div class="formula accent">v = ωr</div><p>ω is angular velocity in rad/s.</p></article></div>
+      <div class="note blue"><strong>Key idea</strong><p>Write Newton's second law toward the centre. Tension, gravity, normal force or friction may contribute to the inward resultant depending on the position and setup.</p></div>
+      <h3 class="subhead">Vertical circle · string or track</h3>
+      <div class="split">
+        <div class="diagram"><svg viewBox="0 0 520 250" role="img" aria-label="Circular path with force equations at the top and bottom"><circle cx="250" cy="125" r="83" fill="none" stroke="var(--muted)" stroke-width="2"/><circle cx="250" cy="42" r="9" fill="var(--blue)"/><circle cx="250" cy="208" r="9" fill="var(--blue)"/><path d="M250 53 V91 M250 197 V160" class="force" stroke-width="2.5"/><path d="M250 51 V89 M250 199 V161" class="gravity" stroke-width="2.5"/><text x="268" y="42">Top</text><text x="268" y="215">Bottom</text><text x="265" y="78">T + mg inward</text><text x="265" y="180">T inward, mg outward</text><path d="M250 125 V34" class="component"/><text x="93" y="124">Centre</text><path d="M140 125 H239" class="muted-line" stroke-width="1.2"/></svg><div class="diagram-caption">For a string: tension points toward the centre. Gravity always points downward.</div></div>
+        <div class="card"><div class="card-label">At the top</div><div class="formula accent">T + mg = mv<sub>top</sub>²/r</div><p>Both tension and gravity point toward the centre.</p><div class="equation-panel"><div class="card-label">At the bottom</div><div class="formula accent">T − mg = mv<sub>bottom</sub>²/r</div><p>Tension points inward; gravity points outward relative to the centre.</p></div><p>For a block inside a track, use the normal force N in place of T, with the appropriate contact-force direction.</p></div>
+      </div>
+      <div class="grid-2" style="margin-top:13px"><article class="card searchable"><div class="card-label">Minimum speed at top</div><div class="formula accent">v<sub>top,min</sub> = √(gr)</div><p>At the limiting condition T = 0 for a string, or N = 0 for a track. The only inward force is gravity.</p></article><article class="card searchable"><div class="card-label">Minimum release height for a loop</div><div class="formula accent">h<sub>min</sub> = 5r/2</div><p>Released from rest, measured from the bottom of a frictionless loop. The object just maintains contact at the top.</p></article></div>
+    </section>
+
+    <section class="section" id="work" data-section="work kinetic energy work energy theorem force displacement angle graph">
+      <div class="section-head"><div><div class="section-kicker">05 / Energy transfer</div><h2>Work & kinetic energy</h2></div><p class="section-intro">Work measures energy transferred by a force through a displacement.</p></div>
+      <div class="grid-2">
+        <article class="card searchable"><div class="card-label">Work by a constant force</div><div class="formula accent">W = Fs cos θ</div><p>θ is the angle between the force and displacement vectors, not necessarily the incline angle.</p></article>
+        <article class="card searchable"><div class="card-label">Kinetic energy</div><div class="formula accent">K = ½mv²</div><div class="formula">v = √(2K/m)</div><p>Energy associated with translational motion.</p></article>
+      </div>
+      <h3 class="subhead">Sign of work</h3>
+      <div class="table-wrap"><table><thead><tr><th>Angle</th><th>Work</th><th>Interpretation</th></tr></thead><tbody><tr><td>θ = 0°</td><td>W = +Fs</td><td>Force points along displacement; adds kinetic energy.</td></tr><tr><td>θ = 90°</td><td>W = 0</td><td>Force is perpendicular to displacement.</td></tr><tr><td>θ = 180°</td><td>W = −Fs</td><td>Force opposes displacement; removes kinetic energy.</td></tr></tbody></table></div>
+      <div class="note teal"><strong>Work–energy theorem</strong><p>The net work done by all forces equals the change in kinetic energy. This is valid whether or not mechanical energy is conserved.</p><div class="formula" style="margin-top:6px">W<sub>net</sub> = ΔK = ½m(v<sub>f</sub>² − v<sub>i</sub>²)</div></div>
+      <div class="grid-2"><article class="card searchable"><div class="card-label">Constant force along displacement</div><div class="formula accent">Fs = ½m(v<sub>f</sub>² − v<sub>i</sub>²)</div><p>For a constant net force parallel to the displacement.</p></article><article class="card searchable"><div class="card-label">Variable force</div><div class="formula accent">W = ∫<sub>xᵢ</sub><sup>xᶠ</sup> F<sub>x</sub>(x) dx</div><p>Work is the signed area under a force–displacement graph.</p></article></div>
+      <div class="note blue"><strong>Useful connection to kinematics</strong><p>Combining W = Fs, F = ma and the work–energy theorem gives v<sub>f</sub>² = v<sub>i</sub>² + 2as for constant acceleration along a straight line.</p></div>
+    </section>
+
+    <section class="section" id="potential" data-section="potential energy gravitational elastic spring universal gravity height">
+      <div class="section-head"><div><div class="section-kicker">06 / Stored energy</div><h2>Potential energy</h2></div><p class="section-intro">Potential energy depends on the system's configuration. Choose a convenient reference level.</p></div>
+      <div class="grid-2">
+        <article class="card searchable"><div class="card-label">Gravitational · near Earth's surface</div><h3>Gravitational potential energy</h3><div class="formula accent">U<sub>g</sub> = mgh</div><div class="formula">ΔU<sub>g</sub> = mg(h<sub>f</sub> − h<sub>i</sub>)</div><div class="formula">W<sub>g</sub> = −ΔU<sub>g</sub></div><p>Use when height changes are small enough that g is effectively constant. Only the height difference matters.</p></article>
+        <article class="card searchable"><div class="card-label">Elastic · ideal spring</div><h3>Elastic potential energy</h3><div class="formula accent">U<sub>s</sub> = ½kx²</div><div class="formula">ΔU<sub>s</sub> = ½k(x<sub>f</sub>² − x<sub>i</sub>²)</div><div class="formula">W<sub>s</sub> = ½k(x<sub>i</sub>² − x<sub>f</sub>²)</div><p>x is measured from the spring's equilibrium position. The force is F = −kx.</p></article>
+      </div>
+      <article class="card searchable" style="margin-top:13px"><div class="card-label">Universal gravitation · large distances</div><h3>Gravitational potential energy for two masses</h3><div class="formula accent">U<sub>g</sub> = −GMm/r</div><div class="formula">ΔU<sub>g</sub> = −GMm(1/r<sub>f</sub> − 1/r<sub>i</sub>)</div><p>Use when g changes significantly with distance, such as satellites and planets. r is measured between the centres of mass; the zero of potential energy is at infinite separation.</p></article>
+      <div class="note amber"><strong>Reference level</strong><p>The zero of gravitational potential energy is arbitrary in the near-Earth model. Pick a convenient height and stay consistent. Changes in potential energy are independent of that choice.</p></div>
+    </section>
+
+    <section class="section" id="conservation" data-section="conservation mechanical energy kinetic potential no friction gravity spring falling ramp launch height">
+      <div class="section-head"><div><div class="section-kicker">07 / Main energy method</div><h2>Conservation of mechanical energy</h2></div><p class="section-intro">Often the fastest way to find speed or height without calculating acceleration or time.</p></div>
+      <div class="card" style="border-color:color-mix(in srgb,var(--accent) 35%,var(--line));background:linear-gradient(135deg,var(--panel),var(--accent-soft))"><span class="badge">Main formula</span><div class="formula accent" style="font-size:clamp(24px,3vw,32px);margin-top:10px">K<sub>i</sub> + U<sub>i</sub> = K<sub>f</sub> + U<sub>f</sub></div><p style="color:var(--muted);font-size:12px">Applies when the net work done by non-conservative forces is zero. Kinetic and potential energy can transform into each other while their sum remains constant.</p></div>
+      <h3 class="subhead">Gravity near Earth's surface</h3>
+      <div class="card searchable"><div class="formula accent">½mv<sub>i</sub>² + mgh<sub>i</sub> = ½mv<sub>f</sub>² + mgh<sub>f</sub></div><div class="formula">v<sub>f</sub>² = v<sub>i</sub>² + 2g(h<sub>i</sub> − h<sub>f</sub>)</div><p>The second equation follows after the mass cancels. It works for any frictionless path when only the initial and final heights matter.</p></div>
+      <h3 class="subhead">Common energy shortcuts</h3>
+      <div class="grid-2">
+        <article class="card searchable"><div class="card-label">Dropped from rest</div><div class="formula accent">v = √(2gh)</div><p>Object starts from rest and falls through vertical height h; ignore air resistance.</p></article>
+        <article class="card searchable"><div class="card-label">Thrown vertically upwards</div><div class="formula accent">h<sub>max</sub> = v₀²/(2g)</div><p>At maximum height, final speed is zero; ignore air resistance.</p></article>
+        <article class="card searchable"><div class="card-label">Frictionless ramp · released from rest</div><div class="formula accent">v = √(2gh)</div><p>Final speed depends on vertical drop h, not the ramp length or steepness.</p></article>
+        <article class="card searchable"><div class="card-label">Spring launches a block</div><div class="formula accent">v = x√(k/m)</div><p>All spring potential energy converts into translational kinetic energy; no losses.</p></article>
+      </div>
+      <h3 class="subhead">Combining spring and gravitational energy</h3>
+      <article class="card searchable"><div class="formula accent">½mv<sub>i</sub>² + mgh<sub>i</sub> + ½kx<sub>i</sub>²</div><div class="formula accent">= ½mv<sub>f</sub>² + mgh<sub>f</sub> + ½kx<sub>f</sub>²</div><p>Include only energy terms that are relevant to the system. Keep the same height and spring-displacement references throughout.</p></article>
+    </section>
+
+    <section class="section" id="friction-energy" data-section="friction non conservative work energy thermal rough surface sliding">
+      <div class="section-head"><div><div class="section-kicker">08 / Real-world energy</div><h2>Friction & non-conservative work</h2></div><p class="section-intro">Friction changes mechanical energy, but total energy is still conserved when thermal energy is included.</p></div>
+      <div class="card searchable"><div class="formula accent">K<sub>i</sub> + U<sub>i</sub> + W<sub>nc</sub> = K<sub>f</sub> + U<sub>f</sub></div><div class="formula">W<sub>nc</sub> = ΔK + ΔU</div><p>W<sub>nc</sub> is work done by non-conservative forces, such as kinetic friction or an external driving force.</p></div>
+      <div class="grid-2" style="margin-top:13px"><article class="card searchable"><div class="card-label">Friction work</div><div class="formula accent">W<sub>f</sub> = −f<sub>k</sub>d</div><div class="formula">W<sub>f</sub> = −μ<sub>k</sub>Nd</div><p>d is the sliding distance. The work is negative when friction acts opposite the displacement.</p></article><article class="card searchable"><div class="card-label">Horizontal surface</div><div class="formula accent">W<sub>f</sub> = −μ<sub>k</sub>mgd</div><p>Assumes a horizontal surface, N = mg, and no other vertical forces or vertical acceleration.</p></article></div>
+      <h3 class="subhead">Example setup · rough incline</h3>
+      <article class="card searchable"><div class="formula">mgh − μ<sub>k</sub>mg cos θ · d = ½mv<sub>f</sub>²</div><div class="formula accent">v<sub>f</sub> = √(2gh − 2μ<sub>k</sub>g cos θ · d)</div><p>Block starts from rest, drops vertical height h, slides distance d along the incline, and experiences kinetic friction. Assumes no other work or energy transfer.</p></article>
+      <div class="note red"><strong>Do not use the simple conservation equation blindly</strong><p>If friction, air resistance or an external applied force does work, account for that work. The equation K<sub>i</sub> + U<sub>i</sub> = K<sub>f</sub> + U<sub>f</sub> alone is then incomplete.</p></div>
+    </section>
+
+    <section class="section" id="power" data-section="power work time force velocity lifting rate energy">
+      <div class="section-head"><div><div class="section-kicker">09 / Rate of transfer</div><h2>Power</h2></div><p class="section-intro">Power tells you how quickly work is done or energy is transferred.</p></div>
+      <div class="grid-3"><article class="card searchable"><div class="card-label">Average power</div><div class="formula accent">P = W/Δt</div><p>Work done divided by the time interval.</p></article><article class="card searchable"><div class="card-label">Instantaneous power</div><div class="formula accent">P = dW/dt</div><p>Rate of work at a particular instant.</p></article><article class="card searchable"><div class="card-label">Force and velocity</div><div class="formula accent">P = Fv cos θ</div><p>θ is the angle between force and velocity.</p></article></div>
+      <div class="note teal"><strong>Useful shortcut · lifting at constant speed</strong><p>For a vertical lift at constant speed, the applied force balances weight, so P = mgv.</p><div class="formula" style="margin-top:5px">1 W = 1 J/s</div></div>
+    </section>
+
+    <section class="section" id="selector" data-section="method choose formula identify given asked forces energy acceleration speed height tension normal work">
+      <div class="section-head"><div><div class="section-kicker">10 / Exam strategy</div><h2>Which method should you use?</h2></div><p class="section-intro">Match the quantity being asked for to the simplest physical principle.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Question asks for…</th><th>Start with…</th><th>Why / key condition</th></tr></thead><tbody>
+        <tr><td>Acceleration</td><td>ΣF = ma</td><td>Forces determine acceleration.</td></tr>
+        <tr><td>Tension or normal force</td><td>ΣF = ma</td><td>Write the force equation along the rope or radial/perpendicular direction.</td></tr>
+        <tr><td>Speed at another height</td><td>Energy conservation</td><td>Especially effective when friction is absent and time is irrelevant.</td></tr>
+        <tr><td>Speed after sliding with friction</td><td>Energy + friction work</td><td>Include W<sub>f</sub> = −μ<sub>k</sub>Nd.</td></tr>
+        <tr><td>Minimum speed at top of loop</td><td>Radial ΣF = mv²/r</td><td>At the limiting contact condition, N = 0 or T = 0.</td></tr>
+        <tr><td>Work by a force</td><td>W = Fs cos θ</td><td>Use the angle between force and displacement.</td></tr>
+        <tr><td>Work from a graph</td><td>Signed area under F–x</td><td>Integrate if the force varies continuously.</td></tr>
+        <tr><td>Stopping distance</td><td>Work–energy theorem</td><td>Friction's negative work removes the initial kinetic energy.</td></tr>
+        <tr><td>Power delivered</td><td>P = Fv cos θ</td><td>Use instantaneous force and velocity.</td></tr>
+      </tbody></table></div>
+      <div class="note blue"><strong>Combine methods when useful</strong><p>Energy can give the speed at a particular point; Newton's second law can then give the tension or normal force at that same point.</p></div>
+    </section>
+
+    <section class="section" id="shortcuts" data-section="shortcuts special results stopping distance apparent weight elevator falling loop friction incline spring">
+      <div class="section-head"><div><div class="section-kicker">11 / High-value results</div><h2>Useful shortcuts</h2></div><p class="section-intro">Recognise these common setups and avoid rebuilding the derivation every time.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Situation</th><th>Shortcut</th><th>Conditions</th></tr></thead><tbody>
+        <tr><td>Dropped from rest</td><td>v = √(2gh)</td><td>No air resistance; vertical drop h.</td></tr>
+        <tr><td>Thrown straight upwards</td><td>h<sub>max</sub> = v₀²/(2g)</td><td>No air resistance; final speed at top is zero.</td></tr>
+        <tr><td>Frictionless ramp from rest</td><td>v = √(2gh)</td><td>Depends on vertical drop, not ramp length.</td></tr>
+        <tr><td>Frictionless incline acceleration</td><td>a = g sin θ</td><td>Straight incline; no friction.</td></tr>
+        <tr><td>Block just begins to slip</td><td>tan θ = μ<sub>s</sub></td><td>Limiting static friction on an incline.</td></tr>
+        <tr><td>Horizontal friction stopping distance</td><td>d = v₀²/(2μ<sub>k</sub>g)</td><td>Slides to rest; friction is the only horizontal force.</td></tr>
+        <tr><td>Minimum speed at loop top</td><td>v = √(gr)</td><td>Just maintains contact; N = 0 or T = 0 at top.</td></tr>
+        <tr><td>Minimum loop release height</td><td>h = 5r/2</td><td>Frictionless loop, released from rest at the bottom reference.</td></tr>
+        <tr><td>Ideal spring launch</td><td>v = x√(k/m)</td><td>Spring energy becomes kinetic energy; no losses.</td></tr>
+        <tr><td>Constant-speed vertical lift</td><td>P = mgv</td><td>Lift force balances weight.</td></tr>
+      </tbody></table></div>
+      <h3 class="subhead">Stopping distance · where the shortcut comes from</h3>
+      <article class="card searchable"><div class="formula">−μ<sub>k</sub>mgd = 0 − ½mv₀²</div><div class="formula accent">d = v₀²/(2μ<sub>k</sub>g)</div><p>Friction's work equals the change in kinetic energy. Mass cancels, so the stopping distance is independent of mass under these assumptions.</p></article>
+      <h3 class="subhead">Elevator · apparent weight</h3>
+      <p style="font-size:12px;color:var(--muted);margin-top:-4px">The scale reading is the normal force N, not necessarily mg.</p>
+      <div class="table-wrap"><table><thead><tr><th>Elevator motion</th><th>Scale reading</th></tr></thead><tbody><tr><td>Accelerates upward</td><td>N = m(g + a)</td></tr><tr><td>Accelerates downward</td><td>N = m(g − a)</td></tr><tr><td>Constant velocity or at rest</td><td>N = mg</td></tr><tr><td>Free fall</td><td>N = 0</td></tr></tbody></table></div>
+      <div class="note amber"><strong>Sign convention for the elevator</strong><p>These formulas assume the person and elevator accelerate together, and a is the magnitude of the elevator's acceleration in the stated direction.</p></div>
+    </section>
+
+    <section class="section" id="workflow" data-section="problem solving checklist free body diagram system coordinates energy force signs units">
+      <div class="section-head"><div><div class="section-kicker">12 / Repeatable workflow</div><h2>Problem-solving checklist</h2></div><p class="section-intro">A consistent process prevents most sign, direction and formula-selection errors.</p></div>
+      <div class="workflow">
+        <div class="workflow-item"><div><strong>Identify the object or system</strong><span>Decide what object you are analysing. For energy, decide which objects and interactions belong in the system.</span></div></div>
+        <div class="workflow-item"><div><strong>Draw a free-body diagram</strong><span>Include only real forces acting on the chosen object: weight, normal force, friction, tension, spring force and applied forces.</span></div></div>
+        <div class="workflow-item"><div><strong>Choose coordinate directions</strong><span>On an incline, choose axes parallel and perpendicular to the surface. For circular motion, consider radial and tangential directions.</span></div></div>
+        <div class="workflow-item"><div><strong>Choose forces or energy</strong><span>Use Newton's laws for acceleration, tension and normal force. Use energy for speed and height when it simplifies the problem.</span></div></div>
+        <div class="workflow-item"><div><strong>Check friction and external work</strong><span>If present, include non-conservative work. Do not assume mechanical energy is conserved without checking.</span></div></div>
+        <div class="workflow-item"><div><strong>Write the equation symbolically first</strong><span>Rearrange before substituting numbers. Check units, signs, direction and whether the answer is physically reasonable.</span></div></div>
+      </div>
+      <h3 class="subhead">One-page formula recap</h3>
+      <div class="grid-2">
+        <article class="card"><div class="card-label">Forces</div><div class="formula">ΣF⃗ = ma⃗</div><div class="formula">F<sub>g</sub> = mg</div><div class="formula">f<sub>k</sub> = μ<sub>k</sub>N</div><div class="formula">F<sub>s</sub> = −kx</div><div class="formula">F<sub>c</sub> = mv²/r</div></article>
+        <article class="card"><div class="card-label">Work & energy</div><div class="formula">W = Fs cos θ</div><div class="formula">K = ½mv²</div><div class="formula">U<sub>g</sub> = mgh</div><div class="formula">U<sub>s</sub> = ½kx²</div><div class="formula">W<sub>net</sub> = ΔK</div></article>
+        <article class="card"><div class="card-label">Conservation</div><div class="formula">K<sub>i</sub> + U<sub>i</sub> = K<sub>f</sub> + U<sub>f</sub></div><div class="formula">K<sub>i</sub> + U<sub>i</sub> + W<sub>nc</sub> = K<sub>f</sub> + U<sub>f</sub></div></article>
+        <article class="card"><div class="card-label">Power</div><div class="formula">P = W/Δt</div><div class="formula">P = Fv cos θ</div><div class="formula">P = mgv <small>(constant-speed vertical lift)</small></div></article>
+      </div>
+    </section>
+    <footer class="footer"><span>Forces & Energy · Physics mechanics reference</span><a class="back-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a><span>g ≈ 9.81 m/s²</span></footer>
+  </div>
+</main>
+</div>
+<div class="toast" id="toast" role="status">Copied</div>
+<script>
+(() => {
+  const body = document.body;
+  const themeBtn = document.getElementById('themeBtn');
+  const savedTheme = (() => { try { return localStorage.getItem('forces-energy-theme'); } catch { return null; } })();
+  if (savedTheme === 'dark') body.dataset.theme = 'dark';
+  themeBtn.addEventListener('click', () => {
+    const dark = body.dataset.theme !== 'dark';
+    if (dark) body.dataset.theme = 'dark'; else delete body.dataset.theme;
+    try { localStorage.setItem('forces-energy-theme', dark ? 'dark' : 'light'); } catch {}
+  });
+
+  const search = document.getElementById('search');
+  const status = document.getElementById('searchStatus');
+  const sections = [...document.querySelectorAll('.section')];
+  const searchableCards = [...document.querySelectorAll('.searchable')];
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    let matches = 0;
+    searchableCards.forEach(card => {
+      const hay = (card.innerText + ' ' + (card.parentElement?.innerText || '')).toLowerCase();
+      const hit = !q || hay.includes(q);
+      card.classList.toggle('hidden-by-search', !hit);
+      if (hit && q) matches++;
+    });
+    sections.forEach(section => {
+      const visibleCards = [...section.querySelectorAll('.searchable')].some(card => !card.classList.contains('hidden-by-search'));
+      const textHit = (section.dataset.section + ' ' + section.querySelector('.section-head')?.innerText).toLowerCase().includes(q);
+      section.classList.toggle('hidden-by-search', !!q && !visibleCards && !textHit);
+    });
+    status.textContent = q ? `${matches} matching formula card${matches === 1 ? '' : 's'} · clear search to show everything` : '';
+  });
+
+  const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    targets.forEach(target => observer.observe(target));
+  }
+  const sidebar = document.getElementById('sidebar');
+  document.getElementById('menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+  links.forEach(link => link.addEventListener('click', () => sidebar.classList.remove('open')));
+  document.addEventListener('click', event => { if (window.innerWidth <= 760 && sidebar.classList.contains('open') && !sidebar.contains(event.target) && !event.target.closest('#menuBtn')) sidebar.classList.remove('open'); });
+
+  const toast = document.getElementById('toast');
+  document.querySelectorAll('.formula').forEach(formula => {
+    if (formula.closest('.principle') || formula.closest('.formula-panel')) return;
+    const text = formula.innerText.trim();
+    if (!text || formula.querySelector('small')) return;
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copy formula';
+    btn.setAttribute('aria-label', 'Copy ' + text);
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.textContent = 'Formula copied';
+      } catch {
+        const area = document.createElement('textarea'); area.value = text; document.body.appendChild(area); area.select();
+        try { document.execCommand('copy'); toast.textContent = 'Formula copied'; } catch { toast.textContent = 'Select and copy the formula'; }
+        area.remove();
+      }
+      toast.classList.add('show'); window.clearTimeout(window.__toastTimer); window.__toastTimer = window.setTimeout(() => toast.classList.remove('show'), 1500);
+    });
+    const row = document.createElement('div'); row.className = 'copy-row'; row.appendChild(btn); formula.insertAdjacentElement('afterend', row);
+  });
+})();
+</script>
+</body>
+</html>

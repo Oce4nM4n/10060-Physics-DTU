@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-21T20:14:04.027255+00:00",
- "files_parsed": 148,
- "records": 2611,
+ "generated": "2026-12-21T20:54:27.667263+00:00",
+ "files_parsed": 152,
+ "records": 2615,
  "counts_by_type": {
   "calculator": 118,
-  "cheatsheet": 23,
+  "cheatsheet": 27,
   "exam": 16,
   "exam_mode": 30,
   "exercise": 525,
@@ -19,8 +19,8 @@
   "tool": 81,
   "topic": 22
  },
- "bytes": 3331557,
- "anchors_checked": 2611,
+ "bytes": 3335958,
+ "anchors_checked": 2615,
  "anchors_dropped": 0,
  "dropped_examples": [],
  "pages_skipped": [

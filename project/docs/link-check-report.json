@@ -108,7 +108,7 @@
     },
     {
       "file": "project/web/topics/forces/index.html",
-      "bytes": 340119,
+      "bytes": 340222,
       "sections": [
         "calculators",
         "exercises",
@@ -193,7 +193,7 @@
     },
     {
       "file": "project/web/topics/kinematics-1d/index.html",
-      "bytes": 323405,
+      "bytes": 323510,
       "sections": [
         "calculators",
         "exercises",
@@ -210,7 +210,7 @@
     },
     {
       "file": "project/web/topics/kinematics-2d/index.html",
-      "bytes": 315808,
+      "bytes": 315913,
       "sections": [
         "calculators",
         "exercises",
@@ -261,7 +261,7 @@
     },
     {
       "file": "project/web/topics/rotation/index.html",
-      "bytes": 314439,
+      "bytes": 314544,
       "sections": [
         "calculators",
         "exercises",
@@ -346,7 +346,7 @@
     },
     {
       "file": "project/web/topics/work-and-energy/index.html",
-      "bytes": 282785,
+      "bytes": 282888,
       "sections": [
         "calculators",
         "exercises",
@@ -363,8 +363,9 @@
     },
     {
       "file": "project/web/index.html",
-      "bytes": 30119,
+      "bytes": 32616,
       "sections": [
+        "cheatsheets",
         "curriculum",
         "exams",
         "graph",
@@ -374,7 +375,7 @@
         "start",
         "topics"
       ],
-      "ids": 18,
+      "ids": 19,
       "runtime_ids": 0,
       "kind": "central"
     },

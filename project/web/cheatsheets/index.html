@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="All formula cheatsheets and comprehensive formula guides for the DTU 10060 Physics course — per-topic sheets plus comprehensive cross-topic guides, each with validity labels, when-to-use and exam relevance.">
+<title>Formula cheatsheets — DTU 10060 Physics</title>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/physics.css">
+<style>
+  .cheat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 1.2rem 0; }
+  .cheat-card { display: flex; flex-direction: column; height: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); text-decoration: none; color: inherit; }
+  .cheat-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+  .cheat-card h3 { margin: 0 0 .25rem; font-size: 1.05rem; color: var(--text); }
+  .cheat-card .kind { font-size: .7rem; font-weight: 720; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-text); margin-bottom: .4rem; }
+  .cheat-card p { font-size: .88rem; color: var(--text-soft); margin: .25rem 0 .6rem; flex: 1; }
+  .cheat-foot { margin-top: auto; border-top: 1px solid var(--border); padding-top: .55rem; font-size: .78rem; color: var(--text-faint); display: flex; gap: .6rem; flex-wrap: wrap; }
+  .cheat-foot .badge { margin: 0; }
+  .feature { grid-column: 1 / -1; background: linear-gradient(135deg, var(--accent-soft), var(--bg-soft)); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem 1.6rem; margin-bottom: 1.2rem; display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+  .feature .feature-text { flex: 1; min-width: 220px; }
+  .feature h2 { margin: 0 0 .4rem; font-size: 1.3rem; }
+  .feature p { margin: 0 0 .8rem; color: var(--text-soft); font-size: .95rem; }
+  .feature .chips { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .feature .chips a { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem; border: 1px solid var(--border-strong); border-radius: var(--radius-s); background: var(--panel); color: var(--text); font-size: .85rem; text-decoration: none; }
+  .feature .chips a:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); text-decoration: none; }
+  .topic-group { margin: 1.4rem 0; }
+  .topic-group h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .12em; color: var(--text-faint); margin: 0 0 .6rem; padding-bottom: .4rem; border-bottom: 1px solid var(--border); }
+  .topic-list { display: grid; gap: .6rem; }
+  .topic-list .cheat-card { padding: .85rem 1rem; }
+  .topic-list .cheat-card h3 { font-size: 1rem; }
+  .topic-list .cheat-card p { font-size: .85rem; margin: .2rem 0 .5rem; }
+  .topic-list .cheat-foot { font-size: .74rem; }
+  .new-badge { color: var(--accent-text); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  @media (max-width: 600px) { .feature { flex-direction: column; align-items: stretch; } .feature .chips { justify-content: center; } }
+</style>
+</head>
+<body class="topic-cheatsheets">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Formula cheatsheets — DTU 10060 Physics</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Site navigation">
+    <a class="sidebar-brand" href="../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Formula guides</h5>
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../index.html#topics">All topics</a></li>
+      <li><a href="../quick-recaps/">Quick recaps</a></li>
+      <li><a href="../exam-mode/index.html">Exam mode</a></li>
+      <li><a href="../search.html">Search</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Every cheatsheet carries validity labels, symbol glosses, units and when-to-use for each formula — built for exam revision.</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <h1>Formula cheatsheets &amp; guides</h1>
+        <p class="lede">One place for every formula reference on the site. Use the per-topic cheatsheets for focused revision, and the comprehensive guides for cross-topic exam prep. All sheets are printable.</p>
+      </div>
+
+      <!-- Featured comprehensive guides -->
+      <div class="feature">
+        <div class="feature-text">
+          <h2>Comprehensive formula guides</h2>
+          <p>Cross-topic references that group related formulas together, with worked shortcuts, exam traps and interactive selectors. Ideal for final exam revision.</p>
+        </div>
+        <div class="chips">
+          <a href="kinematics-cheatsheet.html">Kinematics guide</a>
+          <a href="forces_energy_cheatsheet.html">Forces &amp; energy</a>
+          <a href="rotational_motion_cheatsheet.html">Rotational motion</a>
+        </div>
+      </div>
+
+      <!-- Per-topic cheatsheets grouped by curriculum area -->
+      <div class="topic-group">
+        <h3>Mechanics</h3>
+        <div class="topic-list">
+          <a class="cheat-card" href="kinematics-1d.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Kinematics in One Dimension</h3>
+            <p>SUVAT equations, free fall, relative motion, constant acceleration.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 7 questions in 5 papers</span></div>
+          </a>
+          <a class="cheat-card" href="kinematics-2d.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Kinematics in Two Dimensions</h3>
+            <p>Projectile motion, circular motion, vectors, relative motion in 2D.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 8 questions in 5 papers</span></div>
+          </a>
+          <a class="cheat-card" href="forces.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Forces and Newton's Laws</h3>
+            <p>Newton's laws, common forces, friction, inclined planes, equilibrium.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 11 questions in 6 papers</span></div>
+          </a>
+          <a class="cheat-card" href="work-and-energy.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Work, Energy and Power</h3>
+            <p>Work, kinetic energy, power, work-energy theorem.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 8 questions in 5 papers</span></div>
+          </a>
+          <a class="cheat-card" href="potential-energy.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Potential Energy and Conservative Forces</h3>
+            <p>Gravitational and elastic potential energy, conservative forces.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 6 questions in 4 papers</span></div>
+          </a>
+          <a class="cheat-card" href="energy-conservation.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Energy Conservation</h3>
+            <p>Conservation of mechanical energy, non-conservative work.</p>
+            <div class="cheat-foot"><span class="badge badge-medium">MEDIUM</span><span>Exam relevance: 5 questions in 4 papers</span></div>
+          </a>
+          <a class="cheat-card" href="collisions.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Collisions and Momentum</h3>
+            <p>Momentum conservation, impulse, elastic and inelastic collisions.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 12 questions in 7 papers</span></div>
+          </a>
+          <a class="cheat-card" href="rotation.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Rotation, Torque and Angular Momentum</h3>
+            <p>Rotational kinematics, torque, moment of inertia, angular momentum.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 7 questions in 4 papers</span></div>
+          </a>
+          <a class="cheat-card" href="equations-of-motion.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Equations of Motion and Simulation</h3>
+            <p>Constant-acceleration equations, numerical integration, oscillators, drag.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 8 questions in 5 papers</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="topic-group">
+        <h3>Electromagnetism</h3>
+        <div class="topic-list">
+          <a class="cheat-card" href="electric-charges-fields.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Electric Charges and Fields</h3>
+            <p>Coulomb's law, electric field, Gauss's law, continuous charge distributions.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 9 questions in 5 papers</span></div>
+          </a>
+          <a class="cheat-card" href="electric-potential-currents.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Electric Potential and Currents</h3>
+            <p>Electric potential, potential difference, current, resistance, circuits.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 10 questions in 6 papers</span></div>
+          </a>
+          <a class="cheat-card" href="electricity_relationships_cheatsheet.html">
+            <div class="kind">Comprehensive guide</div>
+            <h3>Electricity: Field, Force, Potential &amp; Potential Energy</h3>
+            <p>Cross-topic electromagnetism relationships — field, force, potential and energy together.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: core electromagnetism</span></div>
+          </a>
+          <a class="cheat-card" href="magnetic-fields-forces.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Magnetic Fields and Forces</h3>
+            <p>Magnetic force on moving charges and currents, mass spectrometer, cyclotron.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 7 questions in 4 papers</span></div>
+          </a>
+          <a class="cheat-card" href="sources-magnetic-field.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Sources of Magnetic Fields</h3>
+            <p>Biot-Savart law, Ampère's law, solenoids, toroids, Hall effect.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 4 questions in 3 papers</span></div>
+          </a>
+          <a class="cheat-card" href="electromagnetic-induction.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Electromagnetic Induction</h3>
+            <p>Faraday's law, Lenz's law, motional EMF, inductance, energy in fields.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 7 questions in 4 papers</span></div>
+          </a>
+          <a class="cheat-card" href="generators-motors.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Generators and Electric Motors</h3>
+            <p>AC generators, DC motors, back EMF, power in AC circuits.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: lecture only</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="topic-group">
+        <h3>Thermal physics</h3>
+        <div class="topic-list">
+          <a class="cheat-card" href="thermodynamics.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Thermodynamics</h3>
+            <p>First and second laws, heat engines, entropy, Carnot cycle.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 9 questions in 5 papers</span></div>
+          </a>
+          <a class="cheat-card" href="thermodynamics_cheat_sheet.html">
+            <div class="kind">Comprehensive guide</div>
+            <h3>Thermodynamics cheat sheet</h3>
+            <p>Thermal physics relationships and processes in one reference.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: thermal physics papers</span></div>
+          </a>
+          <a class="cheat-card" href="heat-pumps.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Heat Pumps and Refrigerators</h3>
+            <p>Coefficients of performance, heat pump cycles, energy balance.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 3 questions in 2 papers</span></div>
+          </a>
+          <a class="cheat-card" href="sustainability-flywheels.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Sustainability and Flywheel Energy Storage</h3>
+            <p>Flywheel energy storage, rotational kinetic energy, sustainability context.</p>
+            <div class="cheat-foot"><span class="badge badge-medium">MEDIUM</span><span>Exam relevance: lecture only</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="topic-group">
+        <h3>Waves, oscillations and uncertainty</h3>
+        <div class="topic-list">
+          <a class="cheat-card" href="harmonic-motion.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Harmonic Motion and Oscillations</h3>
+            <p>Simple harmonic motion, damping, resonance, driven oscillators.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 6 questions in 4 papers</span></div>
+          </a>
+          <a class="cheat-card" href="gravitation.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Gravitation</h3>
+            <p>Newton's law of gravitation, orbits, gravitational fields and potential.</p>
+            <div class="cheat-foot"><span class="badge badge-medium">MEDIUM</span><span>Exam relevance: 4 questions in 3 papers</span></div>
+          </a>
+          <a class="cheat-card" href="uncertainties.html">
+            <div class="kind">Per-topic sheet</div>
+            <h3>Uncertainties and Experimental Method</h3>
+            <p>Uncertainty propagation, significant figures, experimental method.</p>
+            <div class="cheat-foot"><span class="badge badge-high">HIGH</span><span>Exam relevance: 7 questions in 4 papers</span></div>
+          </a>
+        </div>
+      </div>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../index.html">Home</a> ·
+          <a href="../search.html">Search all formulas</a> ·
+          <a href="../exam-mode/index.html">Exam mode</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/physics.js"></script>
+<script>
+  (function () {
+    Phys.initChrome({ themeKey: "phys-theme" });
+  })();
+</script>
+</body>
+</html>

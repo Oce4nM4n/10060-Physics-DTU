@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A clear, interactive kinematics reference covering SUVAT, projectile motion, circular motion, graphs and exam shortcuts.">
+<title>Kinematics — Formula Guide</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #f0f4fa;
+    --ink: #172033;
+    --muted: #647087;
+    --line: #e1e7f0;
+    --accent: #315fce;
+    --accent-soft: #eaf0ff;
+    --teal: #087f75;
+    --teal-soft: #e6f5f2;
+    --amber: #a45b08;
+    --amber-soft: #fff3df;
+    --rose: #a33b55;
+    --rose-soft: #fff0f3;
+    --shadow: 0 12px 35px rgba(24, 42, 75, .07);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; height: 66px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 0 max(22px, calc((100vw - 1200px)/2));
+    background: rgba(255,255,255,.9); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px);
+  }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.03em; white-space:nowrap; }
+  .brand-mark { display:grid; place-items:center; width:33px; height:33px; border-radius:11px; color:white; background:var(--accent); font-weight:800; }
+  .top-links { display:flex; align-items:center; gap:19px; color:var(--muted); font-size:13px; font-weight:650; }
+  .top-links a:hover { color:var(--accent); }
+  .page { max-width:1200px; margin:0 auto; padding:34px 22px 76px; }
+  .hero {
+    position:relative; overflow:hidden; padding:34px 38px; border-radius:25px;
+    color:white; background:linear-gradient(115deg,#182d59 0%,#244b91 58%,#286c87 100%); box-shadow:var(--shadow);
+  }
+  .hero:after { content:""; position:absolute; width:360px; height:360px; right:-90px; top:-165px; border:1px solid rgba(255,255,255,.18); border-radius:50%; box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025); }
+  .eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:11px; font-weight:800; opacity:.72; }
+  h1 { margin:8px 0 10px; font-size:clamp(34px,5vw,51px); letter-spacing:-.055em; line-height:1.04; }
+  .hero p { max-width:650px; margin:0; color:rgba(255,255,255,.78); font-size:16px; }
+  .hero-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:23px; }
+  .hero-tags span { padding:6px 11px; border:1px solid rgba(255,255,255,.2); border-radius:999px; background:rgba(255,255,255,.08); color:rgba(255,255,255,.9); font-size:12px; font-weight:650; }
+  .toolbar { display:flex; gap:12px; align-items:center; margin:22px 0 26px; }
+  .search-wrap { position:relative; flex:1; }
+  .search-wrap svg { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#8490a5; }
+  #search { width:100%; min-height:47px; padding:11px 15px 11px 43px; border:1px solid var(--line); border-radius:13px; background:var(--surface); color:var(--ink); outline:none; box-shadow:0 3px 12px rgba(27,45,77,.025); }
+  #search:focus { border-color:#9bb3f4; box-shadow:0 0 0 4px var(--accent-soft); }
+  .print-btn { border:1px solid var(--line); border-radius:13px; background:white; padding:11px 15px; color:var(--ink); font-weight:700; cursor:pointer; }
+  .print-btn:hover { border-color:#b9c8e3; background:var(--surface-2); }
+  .layout { display:grid; grid-template-columns:220px minmax(0,1fr); gap:25px; align-items:start; }
+  .sidebar { position:sticky; top:88px; padding:16px 12px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+  .side-label { margin:0 10px 9px; color:#8a95a8; font-size:10px; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+  .sidebar a { display:flex; gap:10px; align-items:center; padding:8px 10px; margin:2px 0; border-radius:9px; color:#59667d; font-size:13px; font-weight:650; }
+  .sidebar a:hover { color:var(--accent); background:var(--accent-soft); }
+  .nav-num { width:21px; color:#9aa5b7; font-size:11px; font-variant-numeric:tabular-nums; }
+  main { min-width:0; }
+  .section { margin-bottom:22px; scroll-margin-top:88px; }
+  .section-head { display:flex; align-items:end; justify-content:space-between; gap:15px; margin:0 1px 12px; }
+  .section-head h2 { margin:0; font-size:22px; letter-spacing:-.04em; line-height:1.2; }
+  .section-head p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .section-no { color:#9ba6b7; font-size:12px; font-weight:800; letter-spacing:.1em; }
+  .card { padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:0 5px 18px rgba(24,42,75,.025); }
+  .card + .card { margin-top:12px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .mini-card { padding:17px; border:1px solid var(--line); border-radius:15px; background:var(--surface); }
+  .mini-card h3 { margin:0 0 7px; font-size:14px; letter-spacing:-.02em; }
+  .mini-card p { margin:0; color:var(--muted); font-size:13px; }
+  .math { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; letter-spacing:.005em; font-size:clamp(17px,2vw,21px); line-height:1.65; color:#182947; }
+  .math.large { font-size:clamp(20px,2.4vw,25px); }
+  .math .muted-math { color:#68778f; }
+  .formula-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .formula {
+    position:relative; min-width:0; padding:13px 42px 13px 15px; border:1px solid var(--line); border-radius:13px; background:#fff;
+  }
+  .formula .label { display:block; margin-bottom:3px; color:var(--muted); font-size:11px; font-weight:750; letter-spacing:.045em; }
+  .formula .math { overflow-wrap:anywhere; }
+  .copy {
+    position:absolute; right:9px; top:10px; width:27px; height:27px; display:grid; place-items:center;
+    border:0; border-radius:8px; color:#748198; background:transparent; cursor:pointer;
+  }
+  .copy:hover { color:var(--accent); background:var(--accent-soft); }
+  .copy svg { width:15px; height:15px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 9px; font-size:11px; font-weight:800; letter-spacing:.025em; }
+  .blue { color:#315fce; background:var(--accent-soft); }
+  .green { color:var(--teal); background:var(--teal-soft); }
+  .amber { color:var(--amber); background:var(--amber-soft); }
+  .rose { color:var(--rose); background:var(--rose-soft); }
+  .note { margin-top:13px; padding:13px 15px; border-left:3px solid #9db5ee; border-radius:0 10px 10px 0; background:#f3f6ff; color:#485976; font-size:13px; }
+  .note strong { color:#263e70; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:13px; }
+  table { width:100%; border-collapse:collapse; min-width:430px; background:#fff; }
+  th,td { padding:11px 13px; text-align:left; border-bottom:1px solid var(--line); }
+  th { color:#647087; background:#f7f9fc; font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+  td { font-size:13px; }
+  tr:last-child td { border-bottom:0; }
+  td .math { font-size:17px; }
+  .selector { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .field label { display:block; margin-bottom:6px; color:#647087; font-size:12px; font-weight:750; }
+  .field select { width:100%; min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:white; color:var(--ink); }
+  .result { margin-top:15px; padding:17px; border:1px solid #cbd8f6; border-radius:13px; background:#f5f8ff; }
+  .result .math { margin-top:5px; font-size:22px; }
+  .result p { margin:5px 0 0; color:#55647d; font-size:13px; }
+  .graph-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .graph { padding:12px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+  .graph h3 { margin:1px 0 3px; font-size:13px; }
+  .graph p { margin:3px 0 0; color:var(--muted); font-size:12px; }
+  .graph svg { width:100%; height:auto; display:block; margin-top:8px; }
+  .graph text { font-family:inherit; }
+  .shortcut-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; }
+  .shortcut { display:flex; justify-content:space-between; gap:12px; padding:10px 2px; border-bottom:1px solid var(--line); font-size:13px; }
+  .shortcut span:first-child { color:#647087; }
+  .shortcut strong { text-align:right; font-family:"Cambria Math","Times New Roman",serif; font-size:15px; font-weight:600; }
+  .mistakes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .mistake { padding:12px 13px; border-radius:12px; background:#fff8f8; border:1px solid #f4e3e7; color:#754353; font-size:13px; }
+  .mistake b { color:#92394f; }
+  .footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line); color:#8994a6; font-size:12px; display:flex; justify-content:space-between; gap:14px; }
+  .hidden { display:none !important; }
+  #no-results { display:none; padding:25px; border:1px dashed #cbd4e2; border-radius:14px; text-align:center; color:var(--muted); background:white; }
+  @media (max-width:900px) {
+    .layout { grid-template-columns:1fr; }
+    .sidebar { position:static; display:flex; overflow-x:auto; gap:3px; padding:8px; }
+    .side-label { display:none; }
+    .sidebar a { flex:0 0 auto; white-space:nowrap; }
+    .nav-num { display:none; }
+  }
+  @media (max-width:650px) {
+    .topbar { height:58px; padding:0 15px; }
+    .top-links { display:none; }
+    .page { padding:18px 13px 50px; }
+    .hero { padding:26px 22px; border-radius:19px; }
+    .hero p { font-size:14px; }
+    .toolbar { margin:15px 0 20px; }
+    .print-btn { padding:10px 11px; font-size:12px; }
+    .grid-2,.grid-3,.formula-list,.graph-grid,.mistakes,.shortcut-grid,.selector { grid-template-columns:1fr; }
+    .card { padding:15px; }
+    .section-head h2 { font-size:20px; }
+    .footer { flex-direction:column; }
+  }
+  @media print {
+    body { background:white; font-size:11px; }
+    .topbar,.toolbar,.sidebar,.copy,.selector-controls { display:none !important; }
+    .page { max-width:none; padding:0; }
+    .hero { padding:18px 22px; box-shadow:none; print-color-adjust:exact; }
+    .layout { display:block; }
+    .card,.mini-card,.formula,.graph { break-inside:avoid; box-shadow:none; }
+    .section { break-inside:avoid; }
+    .section-head { margin-top:14px; }
+    .math { font-size:16px; }
+    a { text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Kinematics home"><span class="brand-mark">K</span><span>Kinematics guide</span></a>
+  <nav class="top-links" aria-label="Main navigation">
+    <a href="#suvat">SUVAT</a><a href="#projectile">Projectiles</a><a href="#circular">Circular motion</a><a href="#quick-reference">Quick reference</a>
+  </nav>
+</header>
+<div class="page" id="top">
+  <section class="hero">
+    <div class="eyebrow">Mechanics · Formula reference</div>
+    <h1>Kinematics,<br>made clear.</h1>
+    <p>The essential equations of motion, when they apply, and the shortcuts that make mechanics problems easier to solve.</p>
+    <div class="hero-tags"><span>Constant acceleration</span><span>2D motion</span><span>Rotation</span><span>Exam shortcuts</span></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="search" type="search" placeholder="Search formulas or topics…  e.g. maximum height, acceleration" aria-label="Search formulas and topics">
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / save PDF</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Page sections">
+      <div class="side-label">On this page</div>
+      <a href="#fundamentals"><span class="nav-num">01</span> Fundamentals</a>
+      <a href="#suvat"><span class="nav-num">02</span> SUVAT</a>
+      <a href="#variable"><span class="nav-num">03</span> Variable acceleration</a>
+      <a href="#vertical"><span class="nav-num">04</span> Free fall</a>
+      <a href="#projectile"><span class="nav-num">05</span> Projectile motion</a>
+      <a href="#circular"><span class="nav-num">06</span> Circular motion</a>
+      <a href="#relative"><span class="nav-num">07</span> Relative motion</a>
+      <a href="#graphs"><span class="nav-num">08</span> Motion graphs</a>
+      <a href="#quick-reference"><span class="nav-num">09</span> Shortcuts</a>
+      <a href="#selector"><span class="nav-num">10</span> Equation selector</a>
+    </aside>
+
+    <main id="content">
+      <div id="no-results">No matching sections. Try a different search term.</div>
+
+      <section class="section searchable" id="fundamentals" data-search="fundamentals position displacement distance velocity speed acceleration time derivative integral">
+        <div class="section-head"><div><h2>01 · The fundamentals</h2><p>Kinematics describes motion without considering the forces causing it.</p></div><span class="section-no">BASICS</span></div>
+        <div class="card">
+          <div class="table-wrap">
+            <table><thead><tr><th>Quantity</th><th>Symbol</th><th>SI unit</th><th>Meaning</th></tr></thead><tbody>
+              <tr><td>Position</td><td><b>x</b></td><td>m</td><td>Where an object is</td></tr>
+              <tr><td>Displacement</td><td><b>Δx</b></td><td>m</td><td>Change in position</td></tr>
+              <tr><td>Distance</td><td><b>s</b></td><td>m</td><td>Total path travelled</td></tr>
+              <tr><td>Velocity</td><td><b>v</b></td><td>m/s</td><td>Rate of change of position</td></tr>
+              <tr><td>Acceleration</td><td><b>a</b></td><td>m/s²</td><td>Rate of change of velocity</td></tr>
+              <tr><td>Time</td><td><b>t</b></td><td>s</td><td>Elapsed time</td></tr>
+            </tbody></table>
+          </div>
+          <div class="note"><strong>Do not mix these up:</strong> distance is a scalar, while displacement is a signed change in position. Speed is the magnitude of velocity.</div>
+        </div>
+        <div class="grid-2" style="margin-top:12px">
+          <div class="mini-card"><h3>Position → velocity</h3><div class="math large">v = <span class="muted-math">dx / dt</span></div><p>Velocity is the derivative (slope) of position.</p></div>
+          <div class="mini-card"><h3>Velocity → acceleration</h3><div class="math large">a = dv / dt = d²x / dt²</div><p>Acceleration is the derivative (slope) of velocity.</p></div>
+          <div class="mini-card"><h3>Acceleration → velocity</h3><div class="math large">v = u + ∫ a dt</div><p>Integrating acceleration gives velocity change.</p></div>
+          <div class="mini-card"><h3>Velocity → position</h3><div class="math large">x = x₀ + ∫ v dt</div><p>Integrating velocity gives displacement.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="suvat" data-search="suvat constant acceleration equations motion time displacement velocity acceleration average velocity nth second">
+        <div class="section-head"><div><h2>02 · Constant acceleration (SUVAT)</h2><p>The five equations used most often in introductory mechanics.</p></div><span class="pill green">Most important</span></div>
+        <div class="card">
+          <div class="grid-2" style="margin-bottom:15px">
+            <div><span class="pill blue">u</span> initial velocity</div><div><span class="pill blue">v</span> final velocity</div>
+            <div><span class="pill blue">a</span> constant acceleration</div><div><span class="pill blue">s</span> displacement</div>
+            <div><span class="pill blue">t</span> elapsed time</div><div><span class="pill blue">Δx</span> displacement in a chosen axis</div>
+          </div>
+          <div class="formula-list">
+            <div class="formula"><span class="label">1 · No displacement</span><div class="math">v = u + at</div><button class="copy" data-copy="v = u + at" aria-label="Copy v equals u plus at"></button></div>
+            <div class="formula"><span class="label">2 · No final velocity</span><div class="math">s = ut + ½at²</div><button class="copy" data-copy="s = ut + 1/2 at^2" aria-label="Copy displacement equation"></button></div>
+            <div class="formula"><span class="label">3 · No initial velocity</span><div class="math">s = vt − ½at²</div><button class="copy" data-copy="s = vt - 1/2 at^2" aria-label="Copy alternative displacement equation"></button></div>
+            <div class="formula"><span class="label">4 · No time</span><div class="math">v² = u² + 2as</div><button class="copy" data-copy="v^2 = u^2 + 2as" aria-label="Copy velocity squared equation"></button></div>
+            <div class="formula"><span class="label">5 · No acceleration</span><div class="math">s = ½(u + v)t</div><button class="copy" data-copy="s = 1/2 (u + v)t" aria-label="Copy average velocity equation"></button></div>
+          </div>
+          <div class="note"><strong>Condition:</strong> acceleration must be constant over the time interval. Choose the equation that contains the known quantities and the unknown you need, while avoiding another unknown.</div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:15px">Which equation is missing which variable?</h3>
+          <div class="table-wrap"><table><thead><tr><th>Equation</th><th>Variable not included</th></tr></thead><tbody>
+            <tr><td class="math">v = u + at</td><td>Displacement, s</td></tr>
+            <tr><td class="math">s = ut + ½at²</td><td>Final velocity, v</td></tr>
+            <tr><td class="math">s = vt − ½at²</td><td>Initial velocity, u</td></tr>
+            <tr><td class="math">v² = u² + 2as</td><td>Time, t</td></tr>
+            <tr><td class="math">s = ½(u + v)t</td><td>Acceleration, a</td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="grid-3" style="margin-top:12px">
+          <div class="mini-card"><h3>Average velocity</h3><div class="math">v̄ = (u + v)/2</div><p>For constant acceleration only.</p></div>
+          <div class="mini-card"><h3>Acceleration</h3><div class="math">a = (v − u)/t</div><p>Also a = (v² − u²)/(2s), when applicable.</p></div>
+          <div class="mini-card"><h3>Displacement in nth second</h3><div class="math">sₙ = u + ½a(2n − 1)</div><p>For the nth one-second interval, starting at t = 0.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="variable" data-search="variable acceleration calculus differential equation derivative integral a v dv dx position dependent acceleration">
+        <div class="section-head"><div><h2>03 · Variable acceleration</h2><p>Use calculus when acceleration changes with time or position.</p></div><span class="section-no">CALCULUS</span></div>
+        <div class="card">
+          <div class="formula-list">
+            <div class="formula"><span class="label">Velocity</span><div class="math">v(t) = dx/dt</div></div>
+            <div class="formula"><span class="label">Acceleration</span><div class="math">a(t) = dv/dt</div></div>
+            <div class="formula"><span class="label">Velocity from acceleration</span><div class="math">v = u + ∫₀ᵗ a(t) dt</div></div>
+            <div class="formula"><span class="label">Position from velocity</span><div class="math">x = x₀ + ∫₀ᵗ v(t) dt</div></div>
+          </div>
+          <div class="note"><strong>Useful chain-rule shortcut:</strong> when acceleration is given as a function of position, use <span class="math">a = v(dv/dx)</span>. It can turn a time-dependent problem into an equation in velocity and position.</div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="vertical" data-search="free fall gravity vertical motion highest point maximum height time up falling rest">
+        <div class="section-head"><div><h2>04 · Free fall and vertical motion</h2><p>Constant acceleration caused by gravity, neglecting air resistance.</p></div><span class="pill amber">g ≈ 9.81 m/s²</span></div>
+        <div class="card">
+          <p style="margin:0 0 13px;color:var(--muted);font-size:13px">Choose upward as positive. Then acceleration is <span class="math">a = −g</span>.</p>
+          <div class="formula-list">
+            <div class="formula"><span class="label">Vertical velocity</span><div class="math">vᵧ = uᵧ − gt</div></div>
+            <div class="formula"><span class="label">Vertical position</span><div class="math">y = y₀ + uᵧt − ½gt²</div></div>
+            <div class="formula"><span class="label">No time</span><div class="math">vᵧ² = uᵧ² − 2g(y − y₀)</div></div>
+            <div class="formula"><span class="label">Dropped from rest</span><div class="math">h = ½gt², &nbsp; v = gt</div></div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:12px">
+          <div class="mini-card"><h3>At the highest point</h3><div class="math">vᵧ = 0</div><p>Vertical velocity is zero for an instant; acceleration is still −g.</p></div>
+          <div class="mini-card"><h3>Time to maximum height</h3><div class="math">t↑ = uᵧ/g</div><p>Measured from launch.</p></div>
+          <div class="mini-card"><h3>Maximum rise</h3><div class="math">hₘₐₓ = uᵧ²/(2g)</div><p>Height above the launch position.</p></div>
+          <div class="mini-card"><h3>Same launch and landing height</h3><div class="math">T = 2uᵧ/g</div><p>Total flight time.</p></div>
+          <div class="mini-card"><h3>Fall from rest through h</h3><div class="math">v = √(2gh)</div><p>Speed after falling a vertical distance h.</p></div>
+          <div class="mini-card"><h3>Time to fall from rest</h3><div class="math">t = √(2h/g)</div><p>For a drop through vertical distance h.</p></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="projectile" data-search="projectile motion two dimensions horizontal vertical launch angle range trajectory maximum range height flight time">
+        <div class="section-head"><div><h2>05 · Projectile motion</h2><p>Split the motion into independent horizontal and vertical components.</p></div><span class="section-no">2D MOTION</span></div>
+        <div class="card">
+          <div class="mini-card" style="background:var(--surface-2);border:0;margin-bottom:14px">
+            <h3>The key idea</h3><p>Horizontal: constant velocity (aₓ = 0). Vertical: constant acceleration (aᵧ = −g). Both components share the same time.</p>
+          </div>
+          <div class="grid-2">
+            <div><span class="pill blue">Resolve the launch velocity</span><div class="math large" style="margin-top:7px">uₓ = u cos θ</div><div class="math large">uᵧ = u sin θ</div></div>
+            <div><span class="pill green">Horizontal motion</span><div class="math large" style="margin-top:7px">x = x₀ + uₓt</div><div class="math large">vₓ = uₓ</div></div>
+          </div>
+          <div style="height:1px;background:var(--line);margin:16px 0"></div>
+          <span class="pill amber">Vertical motion · upward positive</span>
+          <div class="math large" style="margin-top:7px">y = y₀ + uᵧt − ½gt²</div>
+          <div class="math large">vᵧ = uᵧ − gt</div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 5px;font-size:15px">Projectile shortcuts</h3>
+          <p style="margin:0 0 13px;color:var(--muted);font-size:12px">These assume no air resistance and that the projectile lands at the same height from which it was launched.</p>
+          <div class="formula-list">
+            <div class="formula"><span class="label">Total flight time</span><div class="math">T = 2u sin θ / g</div></div>
+            <div class="formula"><span class="label">Maximum height above launch</span><div class="math">H = u² sin²θ / (2g)</div></div>
+            <div class="formula"><span class="label">Horizontal range</span><div class="math">R = u² sin(2θ) / g</div></div>
+            <div class="formula"><span class="label">Time to maximum height</span><div class="math">tₘₐₓ = u sin θ / g</div></div>
+          </div>
+          <div class="note"><strong>Maximum range:</strong> for a fixed launch speed on level ground, the range is greatest at <span class="math">θ = 45°</span>. Complementary angles (e.g. 30° and 60°) give equal ranges under the same assumptions.</div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 7px;font-size:15px">Trajectory equation — eliminate time</h3>
+          <div class="math large">y − y₀ = x tan θ − <span style="white-space:nowrap">gx² / (2u² cos² θ)</span></div>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:13px">Find the height at a particular horizontal distance without first calculating the flight time. Here x is measured from the launch point.</p>
+        </div>
+      </section>
+
+      <section class="section searchable" id="circular" data-search="circular motion rotation angular displacement angular velocity angular acceleration centripetal tangential period frequency revolutions radians">
+        <div class="section-head"><div><h2>06 · Circular motion</h2><p>Speed can be constant while velocity changes direction.</p></div><span class="section-no">ROTATION</span></div>
+        <div class="card">
+          <div class="grid-3" style="margin-bottom:14px">
+            <div class="mini-card"><h3>Angular displacement</h3><div class="math">θ</div><p>Measured in radians.</p></div>
+            <div class="mini-card"><h3>Angular velocity</h3><div class="math">ω = dθ/dt</div><p>Rad/s.</p></div>
+            <div class="mini-card"><h3>Angular acceleration</h3><div class="math">α = dω/dt</div><p>Rad/s².</p></div>
+          </div>
+          <h3 style="margin:0 0 10px;font-size:15px">Angular ↔ linear quantities</h3>
+          <div class="formula-list">
+            <div class="formula"><span class="label">Tangential speed</span><div class="math">v = rω</div></div>
+            <div class="formula"><span class="label">Tangential acceleration</span><div class="math">aₜ = rα</div></div>
+            <div class="formula"><span class="label">Centripetal acceleration</span><div class="math">a꜀ = v²/r = rω²</div></div>
+            <div class="formula"><span class="label">Period and frequency</span><div class="math">f = 1/T</div></div>
+            <div class="formula"><span class="label">Angular speed</span><div class="math">ω = 2πf = 2π/T</div></div>
+            <div class="formula"><span class="label">One full revolution</span><div class="math">Δθ = 2π rad</div></div>
+          </div>
+          <div class="note"><strong>Direction matters:</strong> centripetal acceleration points towards the centre and changes the direction of velocity. Tangential acceleration acts along the tangent and changes the speed.</div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:15px">Constant angular acceleration</h3>
+          <div class="formula-list">
+            <div class="formula"><span class="label">Angular velocity</span><div class="math">ω = ω₀ + αt</div></div>
+            <div class="formula"><span class="label">Angular displacement</span><div class="math">θ = ω₀t + ½αt²</div></div>
+            <div class="formula"><span class="label">No time</span><div class="math">ω² = ω₀² + 2αθ</div></div>
+            <div class="formula"><span class="label">No angular acceleration</span><div class="math">θ = ½(ω₀ + ω)t</div></div>
+          </div>
+          <p style="margin:12px 0 0;color:var(--muted);font-size:12px">These are the rotational equivalents of the constant-acceleration SUVAT equations. Use radians for θ.</p>
+          <div class="math" style="margin-top:10px">a = √(aₜ² + a꜀²)</div>
+          <p style="margin:0;color:var(--muted);font-size:12px">Magnitude of total acceleration when the perpendicular tangential and centripetal components are both present.</p>
+        </div>
+      </section>
+
+      <section class="section searchable" id="relative" data-search="relative motion velocity acceleration separation meeting objects same direction opposite direction">
+        <div class="section-head"><div><h2>07 · Relative motion</h2><p>Describe how one moving object appears from another.</p></div><span class="section-no">TWO OBJECTS</span></div>
+        <div class="card">
+          <div class="formula-list">
+            <div class="formula"><span class="label">Relative velocity</span><div class="math">v⃗₍A/B₎ = v⃗A − v⃗B</div></div>
+            <div class="formula"><span class="label">Relative acceleration</span><div class="math">a⃗₍A/B₎ = a⃗A − a⃗B</div></div>
+          </div>
+          <div class="grid-2" style="margin-top:13px">
+            <div class="mini-card"><h3>Same direction</h3><div class="math">vᵣₑₗ = |vA − vB|</div><p>Subtract the speeds to find how quickly the gap changes.</p></div>
+            <div class="mini-card"><h3>Towards each other</h3><div class="math">vᵣₑₗ = vA + vB</div><p>Add the speeds to find how quickly the gap closes.</p></div>
+          </div>
+          <div class="note"><strong>Meeting time:</strong> if relative velocity is constant, <span class="math">t = initial separation / closing speed</span>. More generally, write both position equations and set them equal.</div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="graphs" data-search="graphs position time velocity time acceleration time slope gradient area displacement velocity change jerk">
+        <div class="section-head"><div><h2>08 · Motion graphs</h2><p>Gradients and areas give physical quantities.</p></div><span class="section-no">VISUALISE</span></div>
+        <div class="graph-grid">
+          <div class="graph"><h3>Position–time (x–t)</h3><svg viewBox="0 0 250 130" role="img" aria-label="Position time graph showing a rising line"><path d="M24 9V108H238" stroke="#98a4b7" stroke-width="1.5" fill="none"/><path d="M30 91 Q112 84 218 22" fill="none" stroke="#168b76" stroke-width="3"/><path d="M30 91L218 22" stroke="#168b76" stroke-dasharray="4 4" opacity=".55"/><text x="222" y="123" font-size="10" fill="#66748a">t</text><text x="8" y="13" font-size="10" fill="#66748a">x</text></svg><p><b>Gradient = velocity</b><br>Curvature indicates changing velocity.</p></div>
+          <div class="graph"><h3>Velocity–time (v–t)</h3><svg viewBox="0 0 250 130" role="img" aria-label="Velocity time graph with positive slope"><path d="M24 9V108H238" stroke="#98a4b7" stroke-width="1.5" fill="none"/><path d="M30 92L218 22" stroke="#315fce" stroke-width="3" fill="none"/><path d="M30 92L218 92L218 22Z" fill="#315fce" opacity=".12"/><text x="222" y="123" font-size="10" fill="#66748a">t</text><text x="8" y="13" font-size="10" fill="#66748a">v</text></svg><p><b>Gradient = acceleration</b><br>Signed area = displacement.</p></div>
+          <div class="graph"><h3>Acceleration–time (a–t)</h3><svg viewBox="0 0 250 130" role="img" aria-label="Constant positive acceleration time graph"><path d="M24 9V108H238" stroke="#98a4b7" stroke-width="1.5" fill="none"/><path d="M30 34H218" stroke="#d58a27" stroke-width="3" fill="none"/><path d="M30 34V108H218V34Z" fill="#d58a27" opacity=".14"/><text x="222" y="123" font-size="10" fill="#66748a">t</text><text x="8" y="13" font-size="10" fill="#66748a">a</text></svg><p><b>Signed area = change in velocity</b><br>Gradient = jerk.</p></div>
+        </div>
+        <div class="note"><strong>Remember:</strong> area below the time axis counts as negative. For total distance from a velocity–time graph, add the magnitudes of the areas instead of using the signed total.</div>
+      </section>
+
+      <section class="section searchable" id="quick-reference" data-search="shortcuts rest starts rest comes rest constant velocity turning point highest point conversion km h m s degrees radians revolutions exam">
+        <div class="section-head"><div><h2>09 · Exam shortcuts</h2><p>Recognise these phrases and translate them into useful conditions.</p></div><span class="section-no">QUICK LOOKUP</span></div>
+        <div class="card">
+          <div class="shortcut-grid">
+            <div class="shortcut"><span>Starts from rest</span><strong>u = 0</strong></div>
+            <div class="shortcut"><span>Comes to rest</span><strong>v = 0</strong></div>
+            <div class="shortcut"><span>Constant velocity</span><strong>a = 0</strong></div>
+            <div class="shortcut"><span>At a 1D turning point</span><strong>v = 0 instantaneously</strong></div>
+            <div class="shortcut"><span>Projectile at highest point</span><strong>vᵧ = 0</strong></div>
+            <div class="shortcut"><span>Projectile at highest point</span><strong>aᵧ = −g</strong></div>
+            <div class="shortcut"><span>Full revolution</span><strong>θ = 2π rad</strong></div>
+            <div class="shortcut"><span>One revolution per second</span><strong>ω = 2π rad/s</strong></div>
+            <div class="shortcut"><span>Objects meet</span><strong>xA = xB</strong></div>
+            <div class="shortcut"><span>Same velocity</span><strong>vA = vB</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:15px">Unit conversions</h3>
+          <div class="grid-2">
+            <div class="mini-card"><h3>Speed</h3><div class="math">km/h → m/s: ÷ 3.6</div><div class="math">m/s → km/h: × 3.6</div></div>
+            <div class="mini-card"><h3>Angles</h3><div class="math">degrees → radians: × π/180</div><div class="math">radians → degrees: × 180/π</div></div>
+            <div class="mini-card"><h3>Revolutions</h3><div class="math">1 revolution = 2π rad = 360°</div></div>
+            <div class="mini-card"><h3>Gravity near Earth</h3><div class="math">g ≈ 9.81 m/s²</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="selector" data-search="equation selector choose formula find solve for unknown target constant acceleration">
+        <div class="section-head"><div><h2>10 · Equation selector</h2><p>Choose the quantity you need to find. Check that the other variables in the equation are known.</p></div><span class="section-no">INTERACTIVE</span></div>
+        <div class="card">
+          <div class="selector selector-controls">
+            <div class="field"><label for="model">Motion model</label><select id="model"><option value="suvat">Straight-line, constant acceleration</option><option value="projectile">Projectile motion</option><option value="circular">Circular motion</option><option value="variable">Variable acceleration</option></select></div>
+            <div class="field"><label for="target">What do you need to find?</label><select id="target"><option value="time">Time</option><option value="velocity">Final velocity</option><option value="displacement">Displacement</option><option value="acceleration">Acceleration</option></select></div>
+          </div>
+          <div class="result" id="selection-result" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section searchable" id="mistakes" data-search="mistakes common errors signs negative direction constant acceleration projectile highest point radians degrees distance displacement">
+        <div class="section-head"><div><h2>Common exam mistakes</h2><p>A quick check before committing to an equation.</p></div><span class="section-no">CHECK</span></div>
+        <div class="mistakes">
+          <div class="mistake"><b>01 ·</b> Using SUVAT when acceleration is not constant.</div>
+          <div class="mistake"><b>02 ·</b> Changing the sign convention halfway through a problem.</div>
+          <div class="mistake"><b>03 ·</b> Confusing total distance with signed displacement.</div>
+          <div class="mistake"><b>04 ·</b> Setting all velocity to zero at a projectile's highest point. Only vᵧ is zero.</div>
+          <div class="mistake"><b>05 ·</b> Assuming acceleration is zero at the highest point. Gravity still acts.</div>
+          <div class="mistake"><b>06 ·</b> Using the level-ground range formula when launch and landing heights differ.</div>
+          <div class="mistake"><b>07 ·</b> Mixing degrees and radians in rotational equations.</div>
+          <div class="mistake"><b>08 ·</b> Mixing up centripetal and tangential acceleration.</div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>Kinematics formula guide · SI units unless stated otherwise</span><span>Tip: use the search box to filter topics, or print to save a PDF.</span></footer>
+    </main>
+  </div>
+</div>
+<script>
+  const search = document.getElementById('search');
+  const sections = [...document.querySelectorAll('.searchable')];
+  const noResults = document.getElementById('no-results');
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    sections.forEach(section => {
+      const haystack = (section.innerText + ' ' + (section.dataset.search || '')).toLowerCase();
+      const match = !q || haystack.includes(q);
+      section.classList.toggle('hidden', !match);
+      if (match) visible++;
+    });
+    noResults.style.display = visible ? 'none' : 'block';
+  });
+
+  const copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
+  document.querySelectorAll('.copy').forEach(button => {
+    button.innerHTML = copyIcon;
+    button.addEventListener('click', async () => {
+      const original = button.innerHTML;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = '✓';
+      } catch {
+        button.textContent = '…';
+      }
+      setTimeout(() => button.innerHTML = original, 1100);
+    });
+  });
+
+  const model = document.getElementById('model');
+  const target = document.getElementById('target');
+  const result = document.getElementById('selection-result');
+  const choices = {
+    suvat: {
+      time: ['Find time', 't = (v − u) / a', 'Use when initial velocity, final velocity and constant acceleration are known. Alternatively, if displacement and both velocities are known: t = 2s / (u + v).'],
+      velocity: ['Find final velocity', 'v = u + at', 'If time is unknown but displacement is known, use v² = u² + 2as. Choose the sign of v from the direction of motion.'],
+      displacement: ['Find displacement', 's = ut + ½at²', 'Use when initial velocity, constant acceleration and elapsed time are known. If time is not known, use s = ½(u + v)t.'],
+      acceleration: ['Find acceleration', 'a = (v − u) / t', 'If time is not known but displacement is known, use a = (v² − u²) / (2s).']
+    },
+    projectile: {
+      time: ['Find time', 't = x / (u cos θ)', 'Use horizontal motion when horizontal displacement x and launch components are known. For the time to the peak, t = u sin θ / g.'],
+      velocity: ['Find velocity components', 'vₓ = u cos θ   ·   vᵧ = u sin θ − gt', 'Calculate the horizontal and vertical components separately, then combine: speed = √(vₓ² + vᵧ²).'],
+      displacement: ['Find displacement components', 'x − x₀ = u cos θ · t', 'y − y₀ = u sin θ · t − ½gt². Use the same time t in both directions.'],
+      acceleration: ['Find acceleration components', 'aₓ = 0   ·   aᵧ = −g', 'For ideal projectile motion, horizontal acceleration is zero and vertical acceleration is constant downward.']
+    },
+    circular: {
+      time: ['Find time for angular motion', 't = (ω − ω₀) / α', 'For constant angular acceleration. If angular displacement is known, θ = ½(ω₀ + ω)t may also be useful.'],
+      velocity: ['Find angular velocity', 'ω = ω₀ + αt', 'Convert to tangential speed with v = rω. For uniform circular motion, ω = 2π/T.'],
+      displacement: ['Find angular displacement', 'θ = ω₀t + ½αt²', 'Applies for constant angular acceleration. Use radians.'],
+      acceleration: ['Find angular acceleration', 'α = (ω − ω₀) / t', 'Tangential acceleration is aₜ = rα. Centripetal acceleration is a꜀ = rω².']
+    },
+    variable: {
+      time: ['Find time', 'Integrate:  dt = dv / a', 'If acceleration is expressed in terms of velocity, separate variables and integrate between the limits.'],
+      velocity: ['Find velocity', 'v(t) = u + ∫₀ᵗ a(τ) dτ', 'Integrate the acceleration function over time, applying the initial velocity.'],
+      displacement: ['Find displacement', 'x(t) = x₀ + ∫₀ᵗ v(τ) dτ', 'First determine velocity if necessary, then integrate velocity over time.'],
+      acceleration: ['Find acceleration', 'a = dv/dt = v(dv/dx)', 'Differentiate velocity with respect to time, or use the chain-rule form when acceleration depends on position.']
+    }
+  };
+  function updateSelection() {
+    const row = choices[model.value] && choices[model.value][target.value];
+    if (!row) return;
+    const [heading, equation, explanation] = row;
+    result.innerHTML = `<span class="pill blue">${heading}</span><div class="math">${equation}</div><p>${explanation}</p>`;
+  }
+  model.addEventListener('change', updateSelection);
+  target.addEventListener('change', updateSelection);
+  updateSelection();
+</script>
+</body>
+</html>

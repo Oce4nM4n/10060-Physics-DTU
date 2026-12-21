@@ -1,9 +1,9 @@
 {
  "version": 1,
- "generated": "2026-12-21T20:14:04.027255+00:00",
+ "generated": "2026-12-21T20:54:27.667263+00:00",
  "counts": {
   "calculator": 118,
-  "cheatsheet": 23,
+  "cheatsheet": 27,
   "exam": 16,
   "exam_mode": 30,
   "exercise": 525,
@@ -38078,6 +38078,22 @@
    "kind": "cheatsheet"
   },
   {
+   "id": "cheatsheet:cheatsheets/forces_energy_cheatsheet.html",
+   "type": "cheatsheet",
+   "title": "Forces & conservationof energy.A practical reference for identifying forces, choosing the right equations, and solving …",
+   "subtitle": "An interactive physics reference for forces, Newton's laws, work, energy and conservation of mechanical energy.",
+   "topic": "",
+   "url": "cheatsheets/forces_energy_cheatsheet.html",
+   "anchor": "",
+   "body": "An interactive physics reference for forces, Newton's laws, work, energy and conservation of mechanical energy. Forces & Energy — Physics Reference :root{ color-scheme:light; --bg:#f4f6f8;--panel:#fff;--panel-2:#f8fafb;--ink:#17232d;--muted:#667580; --line:#e1e7eb;--accent:#087f78;--accent-soft:#e2f4f1;--accent-strong:#06665f; --blue:#356fa8;--blue-soft:#eaf2fb;--amber:#9a6511;--amber-soft:#fff4df; --red:#b24b45;--red-soft:#fff0ee;--shadow:0 10px 28px rgba(27,45,57,.06); --sidebar:270px;--radius:18px; } [data-theme=\"dark\"]{ color-scheme:dark;--bg:#11191e;--panel:#19242b;--panel-2:#202d35;--ink",
+   "tags": [
+    "cheatsheet"
+   ],
+   "level": "",
+   "meta": {},
+   "kind": "cheatsheet"
+  },
+  {
    "id": "cheatsheet:cheatsheets/generators-motors.html",
    "type": "cheatsheet",
    "title": "Generators and Electric Motors",
@@ -38154,6 +38170,24 @@
    "kind": "cheatsheet"
   },
   {
+   "id": "cheatsheet:cheatsheets/index.html",
+   "type": "cheatsheet",
+   "title": "Formula cheatsheets & guides",
+   "subtitle": "All formula cheatsheets and comprehensive formula guides for the DTU 10060 Physics course — per-topic sheets plus comprehensive cross-topic guides, each with v…",
+   "topic": "",
+   "url": "cheatsheets/index.html",
+   "anchor": "",
+   "body": "All formula cheatsheets and comprehensive formula guides for the DTU 10060 Physics course — per-topic sheets plus comprehensive cross-topic guides, each with validity labels, when-to-use and exam relevance. Formula cheatsheets — DTU 10060 Physics .cheat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin: 1.2rem 0; } .cheat-card { display: flex; flex-direction: column; height: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); text-decoration: none; colo",
+   "tags": [
+    "cheatsheet"
+   ],
+   "level": "",
+   "meta": {
+    "priority": "HIGH"
+   },
+   "kind": "cheatsheet"
+  },
+  {
    "id": "cheatsheet:cheatsheets/kinematics-1d.html",
    "type": "cheatsheet",
    "title": "Kinematics in One Dimension",
@@ -38189,6 +38223,22 @@
     "priority": "HIGH",
     "exam_relevance": "8 questions in 5 papers"
    },
+   "kind": "cheatsheet"
+  },
+  {
+   "id": "cheatsheet:cheatsheets/kinematics-cheatsheet.html",
+   "type": "cheatsheet",
+   "title": "Kinematics, made clear.The essential equations of motion, when they apply, and the shortcuts that make mechanics proble…",
+   "subtitle": "A clear, interactive kinematics reference covering SUVAT, projectile motion, circular motion, graphs and exam shortcuts.",
+   "topic": "",
+   "url": "cheatsheets/kinematics-cheatsheet.html",
+   "anchor": "",
+   "body": "A clear, interactive kinematics reference covering SUVAT, projectile motion, circular motion, graphs and exam shortcuts. Kinematics — Formula Guide :root { color-scheme: light; --bg: #f5f7fb; --surface: #ffffff; --surface-2: #f0f4fa; --ink: #172033; --muted: #647087; --line: #e1e7f0; --accent: #315fce; --accent-soft: #eaf0ff; --teal: #087f75; --teal-soft: #e6f5f2; --amber: #a45b08; --amber-soft: #fff3df; --rose: #a33b55; --rose-soft: #fff0f3; --shadow: 0 12px 35px rgba(24, 42, 75, .07); --radius: 18px; } * { box-sizing: border-box; } html { scroll-behavior: smooth; scroll-padding-top: 88px; } ",
+   "tags": [
+    "cheatsheet"
+   ],
+   "level": "",
+   "meta": {},
    "kind": "cheatsheet"
   },
   {
@@ -38246,6 +38296,22 @@
     "priority": "HIGH",
     "exam_relevance": "7 questions in 4 papers"
    },
+   "kind": "cheatsheet"
+  },
+  {
+   "id": "cheatsheet:cheatsheets/rotational_motion_cheatsheet.html",
+   "type": "cheatsheet",
+   "title": "Rotational Motion",
+   "subtitle": "",
+   "topic": "",
+   "url": "cheatsheets/rotational_motion_cheatsheet.html",
+   "anchor": "",
+   "body": " Rotational Motion — Physics Cheatsheet :root{ --bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e5e9f1; --accent:#3459d4;--accent-soft:#edf1ff;--green:#16794b;--green-soft:#eaf7f0; --orange:#a85b12;--orange-soft:#fff4e8;--shadow:0 8px 28px rgba(20,35,70,.06); } *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:90px} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif} header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur",
+   "tags": [
+    "cheatsheet"
+   ],
+   "level": "",
+   "meta": {},
    "kind": "cheatsheet"
   },
   {

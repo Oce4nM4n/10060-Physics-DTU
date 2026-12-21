@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotational Motion — Physics Cheatsheet</title>
+<style>
+:root{
+  --bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e5e9f1;
+  --accent:#3459d4;--accent-soft:#edf1ff;--green:#16794b;--green-soft:#eaf7f0;
+  --orange:#a85b12;--orange-soft:#fff4e8;--shadow:0 8px 28px rgba(20,35,70,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{max-width:1220px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:18px}
+.brand{font-weight:800;letter-spacing:-.03em;white-space:nowrap}.brand span{color:var(--accent)}
+.search{margin-left:auto;max-width:360px;width:100%;position:relative}
+.search input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:11px;background:#f8f9fc;font:inherit;outline:none}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #3459d41c}
+.search:before{content:"⌕";position:absolute;left:13px;top:4px;font-size:23px;color:var(--muted)}
+.layout{max-width:1220px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:30px}
+nav{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 105px);overflow:auto;padding:12px 0}
+nav .navlabel{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#98a1b2;font-weight:800;padding:0 12px;margin:10px 0}
+nav a{display:block;text-decoration:none;color:#596579;padding:8px 12px;border-radius:9px;font-size:14px;margin:2px 0}
+nav a:hover,nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:650}
+main{min-width:0}
+.hero{padding:34px 36px;background:linear-gradient(125deg,#172b60,#3459d4 70%,#7188e7);color:white;border-radius:22px;box-shadow:var(--shadow);margin-bottom:26px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.78}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.045em;margin:10px 0 12px}
+.hero p{max-width:720px;color:#e4eaff;margin:0;font-size:17px}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-meta span{font-size:12px;padding:5px 10px;border:1px solid #ffffff45;border-radius:99px;background:#ffffff12}
+section{margin:30px 0;scroll-margin-top:90px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}
+h2{font-size:25px;letter-spacing:-.035em;margin:0}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+h3{font-size:17px;letter-spacing:-.02em;margin:0 0 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.card p{margin:6px 0;color:var(--muted)}
+.formula{font-family:Cambria,Georgia,serif;font-size:21px;line-height:1.6;letter-spacing:.01em;color:#17264a;overflow-wrap:anywhere}
+.formula.big{font-size:25px}
+.formula-list{display:grid;gap:9px}
+.formula-row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:8px 0;border-bottom:1px solid #eef0f5}
+.formula-row:last-child{border:0}
+.formula-row span:first-child{color:var(--muted);font-size:14px}
+.tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:750;background:var(--accent-soft);color:var(--accent)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.tag.orange{background:var(--orange-soft);color:var(--orange)}
+.callout{padding:14px 16px;border-radius:12px;background:var(--accent-soft);border-left:3px solid var(--accent);margin-top:12px}
+.callout p{margin:3px 0 0;color:#465575;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#667085;font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:#fafbfe}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:white}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800;margin-bottom:8px}
+.equation{background:#f8f9fd;border:1px solid #edf0f6;padding:12px 14px;border-radius:11px;margin:8px 0}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;text-align:center}
+.diagram svg{width:100%;max-width:460px;height:auto}
+.note{font-size:13px;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin:9px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:8px 0 0}
+.quiz-q{padding:17px 0;border-bottom:1px solid var(--line)}
+.quiz-q:last-child{border:0}
+.options{display:grid;gap:7px;margin-top:10px}
+.options label{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.options label:hover{background:#f8f9ff}
+.options input{margin-top:5px;accent-color:var(--accent)}
+.feedback{font-size:13px;padding:9px 11px;border-radius:9px;margin-top:8px;display:none}
+.feedback.show{display:block}.correct{background:var(--green-soft);color:var(--green)}.wrong{background:var(--orange-soft);color:var(--orange)}
+button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.94)}button.secondary{background:#eef1f7;color:#344054}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:35px 10px}
+.hidden{display:none!important}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.layout>nav{position:static;max-height:none;display:flex;gap:4px;overflow:auto;padding:0 0 8px;white-space:nowrap;border-bottom:1px solid var(--line)}nav .navlabel{display:none}nav a{display:inline-block}.grid,.two-col{grid-template-columns:1fr}}
+@media(max-width:560px){.top{padding:11px 14px;flex-wrap:wrap}.search{max-width:none;order:3;flex-basis:100%}.layout{padding:0 14px;margin:18px auto}.hero{padding:25px 22px;border-radius:17px}.card{padding:16px}.formula{font-size:19px}.formula.big{font-size:22px}}
+@media print{header,nav,.search,.actions,#quiz{display:none!important}.layout{display:block;margin:0;padding:0}.hero{background:#fff;color:#111;box-shadow:none;border:1px solid #ddd}.hero p{color:#444}.card{box-shadow:none;break-inside:avoid}body{background:white}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand">PHYSICS<span> / ROTATION</span></div>
+  <div class="search"><input id="search" type="search" placeholder="Search formulas, topics, conditions…" aria-label="Search cheatsheet"></div>
+</div></header>
+<div class="layout">
+<nav aria-label="Page sections">
+  <div class="navlabel">Reference</div>
+  <a href="#analogy">Linear ↔ rotational</a><a href="#kinematics">Angular kinematics</a><a href="#conversion">Linear connections</a>
+  <a href="#torque">Torque</a><a href="#inertia">Moment of inertia</a><a href="#dynamics">Rotational dynamics</a>
+  <a href="#energy">Work, energy & power</a><a href="#rolling">Rolling motion</a><a href="#momentum">Angular momentum</a>
+  <a href="#circular">Circular motion</a><a href="#oscillations">Rotational oscillations</a><a href="#shortcuts">Shortcuts</a><a href="#workflow">Exam workflow</a><a href="#quiz">Quick quiz</a>
+</nav>
+<main id="content">
+  <div class="hero">
+    <div class="eyebrow">Mechanics · Formula reference</div>
+    <h1>Rotational Motion</h1>
+    <p>A visual, searchable cheatsheet covering angular kinematics, torque, moment of inertia, rotational energy, rolling, angular momentum and circular motion.</p>
+    <div class="hero-meta"><span>Formula summary</span><span>Conditions included</span><span>Exam shortcuts</span><span>Interactive quiz</span></div>
+  </div>
+
+  <section id="analogy">
+    <div class="section-head"><div><h2>1. Linear ↔ rotational quantities</h2><p class="sub">The central analogy: rotational motion is the angular equivalent of linear motion.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Linear motion</th><th>Rotational motion</th><th>Connection</th></tr></thead><tbody>
+      <tr><td>Displacement, x</td><td>Angle, θ</td><td>s = rθ</td></tr><tr><td>Velocity, v</td><td>Angular velocity, ω</td><td>v = rω</td></tr>
+      <tr><td>Acceleration, a</td><td>Angular acceleration, α</td><td>aₜ = rα</td></tr><tr><td>Mass, m</td><td>Moment of inertia, I</td><td>Rotational resistance</td></tr>
+      <tr><td>Force, F</td><td>Torque, τ</td><td>τ = Iα</td></tr><tr><td>Momentum, p = mv</td><td>Angular momentum, L</td><td>L = Iω</td></tr>
+      <tr><td>Kinetic energy, ½mv²</td><td>Rotational KE</td><td>K = ½Iω²</td></tr><tr><td>Power, Fv</td><td>Rotational power</td><td>P = τω</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>Radians matter.</strong><p>Use radians in rotational equations: 1 revolution = 2π rad = 360°. Also, ω = 2πf = 2π/T.</p></div>
+  </section>
+
+  <section id="kinematics">
+    <div class="section-head"><div><h2>2. Angular kinematics</h2><p class="sub">Use these equations only when angular acceleration α is constant.</p></div><span class="tag green">Constant α</span></div>
+    <div class="grid">
+      <article class="card"><h3>Angular position</h3><div class="formula big">θ = θ₀ + ω₀t + ½αt²</div><p>Find angular displacement when time is known.</p></article>
+      <article class="card"><h3>Angular velocity</h3><div class="formula big">ω = ω₀ + αt</div><p>Find final angular velocity after time t.</p></article>
+      <article class="card"><h3>No time involved</h3><div class="formula big">ω² = ω₀² + 2αΔθ</div><p>Useful when time is not given or not needed.</p></article>
+      <article class="card"><h3>Average angular velocity</h3><div class="formula big">ωavg = (ω₀ + ω)/2</div><div class="formula">Δθ = ωavg t</div><p>Valid for constant angular acceleration.</p></article>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Quick cases</h3><div class="two-col">
+      <div><span class="tag">Starting from rest · ω₀ = 0</span><div class="formula">ω = αt</div><div class="formula">Δθ = ½αt²</div><div class="formula">ω² = 2αΔθ</div></div>
+      <div><span class="tag orange">Stopping · ω = 0</span><div class="formula">t = −ω₀/α</div><div class="formula">Δθ = −ω₀²/(2α)</div><p class="note">Assumes constant α and signs chosen consistently.</p></div>
+    </div></div>
+  </section>
+
+  <section id="conversion">
+    <div class="section-head"><div><h2>3. Linear and rotational connections</h2><p class="sub">For a point at distance r from the rotation axis.</p></div></div>
+    <div class="diagram">
+      <svg viewBox="0 0 460 190" role="img" aria-label="Wheel showing radius, tangential velocity and centripetal acceleration">
+        <circle cx="150" cy="94" r="67" fill="#edf1ff" stroke="#3459d4" stroke-width="3"/><circle cx="150" cy="94" r="5" fill="#172033"/>
+        <line x1="150" y1="94" x2="217" y2="94" stroke="#172033" stroke-width="2.5"/><circle cx="217" cy="94" r="6" fill="#3459d4"/>
+        <path d="M183 36 A67 67 0 0 1 217 94" fill="none" stroke="#16794b" stroke-width="3" stroke-linecap="round"/>
+        <path d="M207 43 L217 94 L177 68" fill="none" stroke="#16794b" stroke-width="0"/>
+        <line x1="217" y1="94" x2="217" y2="25" stroke="#16794b" stroke-width="3"/><path d="M210 37 L217 25 L224 37" fill="none" stroke="#16794b" stroke-width="3"/>
+        <line x1="217" y1="94" x2="157" y2="94" stroke="#d97706" stroke-width="3"/><path d="M169 87 L157 94 L169 101" fill="none" stroke="#d97706" stroke-width="3"/>
+        <text x="179" y="115" font-size="13" fill="#172033">r</text><text x="229" y="28" font-size="13" fill="#16794b">v (tangent)</text><text x="12" y="82" font-size="13" fill="#a85b12">aᶜ (inward)</text>
+        <text x="150" y="178" text-anchor="middle" font-size="12" fill="#667085">Axis at centre</text>
+      </svg>
+      <p class="note">Tangential velocity is perpendicular to the radius; centripetal acceleration points inward.</p>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <article class="card"><h3>Arc length</h3><div class="formula">s = rθ</div><p>θ must be in radians.</p></article>
+      <article class="card"><h3>Tangential velocity</h3><div class="formula">v = rω</div><p>Linear speed along the circular path.</p></article>
+      <article class="card"><h3>Tangential acceleration</h3><div class="formula">aₜ = rα</div><p>Changes the speed of the point.</p></article>
+      <article class="card"><h3>Centripetal acceleration</h3><div class="formula">a꜀ = rω² = v²/r</div><p>Changes the direction of velocity.</p></article>
+    </div>
+    <div class="callout"><strong>Total acceleration</strong><p>The tangential and centripetal components are perpendicular: a = √(aₜ² + a꜀²). Useful shortcuts: a꜀ = vω and v = rω.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Same rigid wheel, different radii</h3><p>Every point has the same angular velocity ω and angular acceleration α. Points farther from the axis have larger linear speed v and tangential acceleration aₜ.</p></div>
+  </section>
+
+  <section id="torque">
+    <div class="section-head"><div><h2>4. Torque</h2><p class="sub">How effectively a force causes rotation about a chosen pivot.</p></div></div>
+    <div class="grid">
+      <article class="card"><h3>Main formula</h3><div class="formula big">τ = rF sin φ</div><p>φ is the angle between the position vector r and force F.</p></article>
+      <article class="card"><h3>Lever-arm form</h3><div class="formula big">τ = F d⊥</div><p>d⊥ is the perpendicular distance from the pivot to the force's line of action.</p></article>
+    </div>
+    <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Force direction</th><th>Torque magnitude</th><th>Result</th></tr></thead><tbody>
+      <tr><td>Perpendicular to radius (90°)</td><td>rF</td><td>Maximum torque</td></tr><tr><td>Parallel to radius (0°)</td><td>0</td><td>No torque</td></tr><tr><td>At 30°</td><td>0.5rF</td><td>Half maximum</td></tr><tr><td>At 45°</td><td>≈ 0.707rF</td><td>About 71% maximum</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>Net torque</strong><p>τnet = Στᵢ. Choose a sign convention, for example counterclockwise positive and clockwise negative. Rotational equilibrium requires Στ = 0.</p></div>
+    <p class="note">Torque is measured in N·m. Although its dimensions match energy, torque and energy are different physical quantities.</p>
+  </section>
+
+  <section id="inertia">
+    <div class="section-head"><div><h2>5. Moment of inertia</h2><p class="sub">Rotational resistance: depends on both the object's mass distribution and the chosen axis.</p></div></div>
+    <div class="grid">
+      <article class="card"><h3>Discrete masses</h3><div class="formula big">I = Σ mᵢrᵢ²</div><p>For point masses at distances rᵢ from the axis.</p></article>
+      <article class="card"><h3>Continuous object</h3><div class="formula big">I = ∫ r² dm</div><p>Integrate the squared perpendicular distance over the mass.</p></article>
+    </div>
+    <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Object and axis</th><th>Moment of inertia</th></tr></thead><tbody>
+      <tr><td>Thin hoop / ring, central perpendicular axis</td><td class="formula">I = MR²</td></tr>
+      <tr><td>Solid disk / cylinder, symmetry axis</td><td class="formula">I = ½MR²</td></tr>
+      <tr><td>Solid sphere, diameter</td><td class="formula">I = ⅖MR²</td></tr>
+      <tr><td>Thin spherical shell, diameter</td><td class="formula">I = ⅔MR²</td></tr>
+      <tr><td>Thin rod, centre, perpendicular to rod</td><td class="formula">I = ¹⁄₁₂ML²</td></tr>
+      <tr><td>Thin rod, end, perpendicular to rod</td><td class="formula">I = ⅓ML²</td></tr>
+      <tr><td>Rectangular plate, centre, perpendicular to plate</td><td class="formula">I = ¹⁄₁₂M(a² + b²)</td></tr>
+    </tbody></table></div>
+    <div class="grid" style="margin-top:14px">
+      <article class="card"><h3>Parallel-axis theorem</h3><div class="formula big">I = ICM + Md²</div><p>For an axis parallel to the centre-of-mass axis, displaced by distance d.</p></article>
+      <article class="card"><h3>Perpendicular-axis theorem</h3><div class="formula big">Iz = Ix + Iy</div><p>For a planar lamina, with x and y in its plane and z perpendicular to it, all through the same point.</p></article>
+    </div>
+    <div class="callout"><strong>Intuition:</strong><p>Mass farther from the axis contributes more because distance is squared. Double the distance for a point mass and its contribution to I becomes four times larger.</p></div>
+  </section>
+
+  <section id="dynamics">
+    <div class="section-head"><div><h2>6. Rotational dynamics</h2><p class="sub">The rotational version of Newton's second law.</p></div></div>
+    <div class="card"><div class="formula big">Στ = Iα</div><p>For a rigid body rotating about a fixed axis with constant I.</p><div class="formula">α = Στ/I</div></div>
+    <div class="grid" style="margin-top:14px">
+      <article class="card"><h3>Rotational equilibrium</h3><div class="formula">Στ = 0</div><p>No angular acceleration. For complete static equilibrium, also require ΣF = 0.</p></article>
+      <article class="card"><h3>Translation + rotation</h3><div class="formula">ΣF = maCM</div><div class="formula">ΣτCM = ICM α</div><p>Use both equations for a body that translates and rotates.</p></article>
+    </div>
+    <div class="callout"><strong>Example: a force pulls on a pulley</strong><p>If the force is tangential and there are no other torques: FR = Iα. If a resisting friction torque acts, use FR − τf = Iα (with the chosen positive direction).</p></div>
+  </section>
+
+  <section id="energy">
+    <div class="section-head"><div><h2>7. Work, energy and power</h2><p class="sub">Use energy methods when forces or torques act through a displacement.</p></div></div>
+    <div class="grid">
+      <article class="card"><h3>Rotational kinetic energy</h3><div class="formula big">Krot = ½Iω²</div><p>Rigid body rotating about a fixed axis.</p></article>
+      <article class="card"><h3>Work by constant torque</h3><div class="formula big">W = τΔθ</div><p>Torque component along the rotation axis is constant.</p></article>
+      <article class="card"><h3>Variable torque</h3><div class="formula big">W = ∫ τ dθ</div><p>Area under a torque-versus-angle graph.</p></article>
+      <article class="card"><h3>Rotational power</h3><div class="formula big">P = τω</div><p>Instantaneous power for torque and angular velocity along the same axis.</p></article>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Work–energy theorem</h3><div class="formula">Wnet = ΔKrot = ½Iωf² − ½Iωi²</div><p>If the object also translates, include translational kinetic energy too.</p><div class="formula">Ktotal = ½mvCM² + ½ICMω²</div></div>
+    <div class="callout"><strong>Work per revolution</strong><p>One revolution is 2π radians. For constant torque, Wrev = 2πτ. If power and angular speed are known, τ = P/ω.</p></div>
+  </section>
+
+  <section id="rolling">
+    <div class="section-head"><div><h2>8. Rolling motion</h2><p class="sub">Rolling without slipping links translation of the centre to rotation about the centre.</p></div></div>
+    <div class="card"><span class="tag green">No slipping</span><div class="formula big">vCM = Rω</div><div class="formula">aCM = Rα</div><p>For straight-line rolling without slipping. The acceleration relation is along the direction of travel.</p></div>
+    <div class="diagram" style="margin-top:14px">
+      <svg viewBox="0 0 460 180" role="img" aria-label="Rolling wheel velocity at top, centre and bottom">
+        <circle cx="180" cy="87" r="59" fill="#edf1ff" stroke="#3459d4" stroke-width="3"/><circle cx="180" cy="87" r="4" fill="#172033"/>
+        <line x1="180" y1="28" x2="180" y2="5" stroke="#16794b" stroke-width="3"/><path d="M173 16 L180 5 L187 16" fill="none" stroke="#16794b" stroke-width="3"/>
+        <line x1="180" y1="87" x2="180" y2="52" stroke="#3459d4" stroke-width="3"/><path d="M173 63 L180 52 L187 63" fill="none" stroke="#3459d4" stroke-width="3"/>
+        <line x1="180" y1="146" x2="180" y2="169" stroke="#a85b12" stroke-width="3"/><path d="M173 158 L180 169 L187 158" fill="none" stroke="#a85b12" stroke-width="3"/>
+        <line x1="180" y1="87" x2="244" y2="87" stroke="#172033" stroke-width="2"/>
+        <text x="255" y="30" fill="#16794b" font-size="14">Top: 2vCM</text><text x="255" y="88" fill="#3459d4" font-size="14">Centre: vCM</text><text x="255" y="151" fill="#a85b12" font-size="14">Bottom: 0</text>
+        <text x="180" y="177" text-anchor="middle" fill="#667085" font-size="10">Rolling to the right</text>
+      </svg>
+      <p class="note">Velocities relative to the ground. At the top, translation and rotation add; at the contact point, they cancel.</p>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Total kinetic energy</h3><div class="formula">K = ½mvCM² + ½ICMω²</div><p>Substitute ω = v/R:</p><div class="formula">K = ½mv²(1 + I/(mR²))</div></div>
+    <div class="card" style="margin-top:14px"><h3>Rolling down an incline</h3><span class="tag green">No slipping · no energy losses</span><div class="formula">mgh = ½mv² + ½I(v²/R²)</div><div class="formula big">v = √[2gh / (1 + I/(mR²))]</div><div class="formula">a = g sin β / (1 + I/(mR²))</div><p>β is the incline angle. The acceleration result assumes the object rolls freely without slipping.</p></div>
+    <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>Object</th><th>I/(mR²)</th><th>Acceleration down incline</th></tr></thead><tbody>
+      <tr><td>Hoop</td><td>1</td><td>½g sin β</td></tr><tr><td>Solid cylinder / disk</td><td>½</td><td>⅔g sin β</td></tr><tr><td>Solid sphere</td><td>⅖</td><td>⁵⁄₇g sin β</td></tr><tr><td>Hollow sphere</td><td>⅔</td><td>⅗g sin β</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>Shortcut:</strong><p>For the same mass, radius and starting height, a smaller I/(mR²) means a larger acceleration and a greater speed at the bottom.</p></div>
+  </section>
+
+  <section id="momentum">
+    <div class="section-head"><div><h2>9. Angular momentum</h2><p class="sub">The rotational equivalent of linear momentum.</p></div></div>
+    <div class="grid">
+      <article class="card"><h3>Rigid body, fixed principal axis</h3><div class="formula big">L = Iω</div><p>Magnitude along the rotation axis.</p></article>
+      <article class="card"><h3>Particle</h3><div class="formula big">L = rmv sin φ</div><p>φ is the angle between position r and velocity v.</p></article>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Conservation of angular momentum</h3><span class="tag green">Net external torque = 0</span><div class="formula big">Li = Lf</div><div class="formula">Iiωi = Ifωf</div><p>For rotation about the same fixed axis. If I decreases, ω increases to keep angular momentum constant.</p></div>
+    <div class="callout"><strong>Important distinction</strong><p>Angular momentum is conserved when net external torque is zero. Rotational kinetic energy need not be conserved: internal work can change the rotational speed and energy.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Torque changes angular momentum</h3><div class="formula">τnet = dL/dt</div><p>For a fixed axis and constant I, this reduces to τ = Iα.</p></div>
+  </section>
+
+  <section id="circular">
+    <div class="section-head"><div><h2>10. Circular motion</h2><p class="sub">For a particle travelling along a circular path.</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Formula</th></tr></thead><tbody>
+      <tr><td>Period</td><td class="formula">T = 2π/ω</td></tr><tr><td>Frequency</td><td class="formula">f = 1/T</td></tr><tr><td>Angular velocity</td><td class="formula">ω = 2πf</td></tr><tr><td>Linear speed</td><td class="formula">v = 2πrf</td></tr><tr><td>Centripetal acceleration</td><td class="formula">ac = v²/r = ω²r</td></tr><tr><td>Net radial force</td><td class="formula">ΣFradial = mv²/r = mω²r</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>Centripetal force is not an extra force.</strong><p>It is the name for the net inward radial force. Tension, gravity, friction, normal force or a combination can provide it.</p></div>
+    <div class="card" style="margin-top:14px"><h3>Vertical circle — string example</h3>
+      <div class="two-col"><div><span class="tag">At the top</span><div class="formula">T + mg = mvtop²/r</div></div><div><span class="tag">At the bottom</span><div class="formula">T − mg = mvbottom²/r</div></div></div>
+      <p>These signs assume tension points towards the centre and the object is attached to a string.</p>
+      <div class="equation"><strong>Minimum speed at the top for a just-taut string:</strong><div class="formula">T = 0 → vtop,min = √(gr)</div></div>
+      <div class="equation"><strong>Energy from bottom to top (height gain 2r):</strong><div class="formula">½mvb² = ½mvt² + 2mgr</div><div class="formula">vb² = vt² + 4gr</div><div class="formula">vb,min = √(5gr)</div></div>
+      <p class="note">The last result applies to a particle on a string completing a vertical circle, with the string just taut at the top.</p>
+    </div>
+  </section>
+
+  <section id="oscillations">
+    <div class="section-head"><div><h2>11. Rotational springs & oscillations</h2><p class="sub">Restoring torque produces angular simple harmonic motion.</p></div></div>
+    <div class="grid">
+      <article class="card"><h3>Torsional spring</h3><div class="formula big">τ = −κθ</div><p>κ is the torsional spring constant. Negative sign means restoring torque.</p></article>
+      <article class="card"><h3>Angular frequency</h3><div class="formula big">ωSHM = √(κ/I)</div><p>Ideal torsional oscillator.</p></article>
+      <article class="card"><h3>Period</h3><div class="formula big">T = 2π√(I/κ)</div><p>For an ideal torsional oscillator.</p></article>
+      <article class="card"><h3>Physical pendulum</h3><div class="formula big">T = 2π√(I/(mgd))</div><p>Rigid body about a pivot; small oscillations only. d is pivot-to-CM distance.</p></article>
+    </div>
+  </section>
+
+  <section id="shortcuts">
+    <div class="section-head"><div><h2>12. High-value shortcuts</h2><p class="sub">A compact revision panel of equations that solve many multi-step problems.</p></div></div>
+    <div class="grid">
+      <article class="card"><div class="kicker">Kinematics</div><div class="formula">ω = 2πf = 2π/T</div><div class="formula">ω² = ω₀² + 2αΔθ</div><div class="formula">v = rω</div></article>
+      <article class="card"><div class="kicker">Acceleration</div><div class="formula">aₜ = rα</div><div class="formula">a꜀ = rω² = v²/r</div><div class="formula">a = √(aₜ² + a꜀²)</div></article>
+      <article class="card"><div class="kicker">Torque & dynamics</div><div class="formula">τ = rF sin φ = Fd⊥</div><div class="formula">Στ = Iα</div><div class="formula">I = ICM + Md²</div></article>
+      <article class="card"><div class="kicker">Energy & power</div><div class="formula">Krot = ½Iω²</div><div class="formula">W = τΔθ</div><div class="formula">P = τω</div></article>
+      <article class="card"><div class="kicker">Rolling</div><div class="formula">v = Rω</div><div class="formula">a = Rα</div><div class="formula">K = ½mv² + ½Iω²</div></article>
+      <article class="card"><div class="kicker">Angular momentum</div><div class="formula">L = Iω</div><div class="formula">Iiωi = Ifωf</div><div class="note">Use the second when net external torque is zero.</div></article>
+    </div>
+  </section>
+
+  <section id="workflow">
+    <div class="section-head"><div><h2>13. Exam problem workflow</h2><p class="sub">Choose the physical principle before hunting for an equation.</p></div></div>
+    <div class="card">
+      <details open><summary>1. Identify the type of motion</summary><p>Pure rotation, rolling motion, or circular motion of a particle? These have different constraints.</p></details>
+      <details><summary>2. Draw a diagram</summary><p>Mark the pivot, radius, forces, angular direction, centre of mass and relevant distances.</p></details>
+      <details><summary>3. Choose the main principle</summary><p>Kinematics for constant acceleration; Newton's laws and torque for forces; energy for speed/height; angular momentum for zero external torque.</p></details>
+      <details><summary>4. Check the conditions</summary><p>Is α constant? Is there rolling without slipping? Is net external torque zero? Is the axis fixed?</p></details>
+      <details><summary>5. Connect linear and angular quantities</summary><p>Use v = rω, aₜ = rα or ac = v²/r when appropriate. For rolling without slipping use vCM = Rω.</p></details>
+      <details><summary>6. Check units and signs</summary><p>Angles in radians; torque in N·m; moment of inertia in kg·m². Keep clockwise/counterclockwise signs consistent.</p></details>
+    </div>
+    <div class="table-wrap" style="margin-top:14px"><table><thead><tr><th>If the problem describes…</th><th>Start with…</th></tr></thead><tbody>
+      <tr><td>Wheel spinning, time given</td><td>Angular kinematics</td></tr><tr><td>Force on a lever</td><td>τ = rF sin φ</td></tr><tr><td>Rotation caused by forces</td><td>Στ = Iα</td></tr><tr><td>Motor power or torque</td><td>P = τω</td></tr><tr><td>Rolling down a slope</td><td>Energy + v = Rω</td></tr><tr><td>Skater changing spin speed</td><td>Angular momentum conservation</td></tr><tr><td>Vertical loop</td><td>Radial forces + energy</td></tr><tr><td>Rigid body oscillating</td><td>Physical pendulum formula</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head"><div><h2>14. Check your understanding</h2><p class="sub">Five quick questions on choosing the right relationship.</p></div></div>
+    <div class="card" id="quiz-card">
+      <div id="questions"></div>
+      <div class="actions"><button id="check">Check answers</button><button class="secondary" id="reset">Try again</button></div>
+      <p id="score" aria-live="polite" style="font-weight:750"></p>
+    </div>
+  </section>
+  <footer>Rotational Motion · Physics formula reference · Use the conditions beside each equation.</footer>
+</main>
+</div>
+<script>
+const quiz=[
+ {q:"A disk starts from rest and rotates with constant angular acceleration. Which equation gives its angular displacement after time t?",o:["θ = ωt","θ = ½αt²","θ = αt²","θ = ω²/(2α)"],a:1,e:"With ω₀ = 0, the constant-α equation becomes Δθ = ½αt²."},
+ {q:"A wheel rolls without slipping. What is the speed of its topmost point relative to the ground?",o:["0","vCM","2vCM","½vCM"],a:2,e:"At the top, rotational and translational velocities point in the same direction and add."},
+ {q:"A force acts directly along the radius towards the pivot. What is its torque about that pivot?",o:["rF","rF sin 45°","0","Iα"],a:2,e:"The force has no perpendicular lever arm, so its torque is zero."},
+ {q:"The net external torque on a system is zero. Which quantity is conserved?",o:["Angular velocity","Moment of inertia","Angular momentum","Rotational kinetic energy"],a:2,e:"Zero net external torque means angular momentum is conserved. Kinetic energy need not be."},
+ {q:"An object has constant net torque and constant moment of inertia. What happens to angular acceleration?",o:["It increases","It decreases","It remains constant","It becomes zero"],a:2,e:"α = τ/I, so constant torque and I give constant angular acceleration."}
+];
+const qRoot=document.getElementById('questions');
+quiz.forEach((q,i)=>{
+ const box=document.createElement('div');box.className='quiz-q';
+ const title=document.createElement('strong');title.textContent=(i+1)+'. '+q.q;box.appendChild(title);
+ const opts=document.createElement('div');opts.className='options';
+ q.o.forEach((o,j)=>{const label=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name='q'+i;input.value=j;const span=document.createElement('span');span.textContent=o;label.appendChild(input);label.appendChild(span);opts.appendChild(label)});
+ const fb=document.createElement('div');fb.className='feedback';fb.id='fb'+i;box.appendChild(opts);box.appendChild(fb);qRoot.appendChild(box);
+});
+document.getElementById('check').addEventListener('click',()=>{
+ let score=0,answered=0;
+ quiz.forEach((q,i)=>{const chosen=document.querySelector('input[name="q'+i+'"]:checked');const fb=document.getElementById('fb'+i);
+ if(chosen)answered++;const ok=chosen&&Number(chosen.value)===q.a;if(ok)score++;
+ fb.className='feedback show '+(ok?'correct':'wrong');
+ fb.textContent=(ok?'Correct. ':'Not quite. Correct answer: '+q.o[q.a]+'. ')+q.e;
+ });
+ document.getElementById('score').textContent=answered<quiz.length?`You answered ${answered} of ${quiz.length}. Score: ${score}/${quiz.length}.`:`Your score: ${score}/${quiz.length}.`;
+});
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>{x.className='feedback';x.textContent=''});document.getElementById('score').textContent='';});
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+ const term=search.value.trim().toLowerCase();
+ document.querySelectorAll('main section').forEach(sec=>{
+   if(!term){sec.classList.remove('hidden');return}
+   const match=sec.innerText.toLowerCase().includes(term);
+   sec.classList.toggle('hidden',!match);
+ });
+});
+if (typeof IntersectionObserver !== 'undefined') {
+  const links=[...document.querySelectorAll('nav a')];
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section').forEach(s=>observer.observe(s));
+}
+</script>
+</body></html>
