@@ -12,7 +12,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 22,
-      "bytes": 298167,
+      "bytes": 304736,
       "related": [
         "work-and-energy",
         "rotation",
@@ -30,10 +30,10 @@ window.ECOSYSTEM = {
       "lectures": "Lecture 7 (E26_07) — Electromagnetism: Electric Charges and Fields",
       "chapters": "OpenStax University Physics vol. 2 §5.1–5.6 and §7.1; Formula Booklet ch. 12",
       "url": "topics/electric-charges-fields/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 32,
-      "bytes": 306701,
+      "bytes": 338054,
       "related": [
         "electric-potential-currents",
         "magnetic-fields-forces"
@@ -48,10 +48,10 @@ window.ECOSYSTEM = {
       "lectures": "Lecture 8 — Electric potential, current and resistance",
       "chapters": "OpenStax University Physics vol. 2 §§7.2–7.5 and 9.1–9.5; Formula Booklet ch. 13",
       "url": "topics/electric-potential-currents/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 35,
-      "bytes": 278597,
+      "bytes": 308064,
       "related": [
         "electric-charges-fields",
         "magnetic-fields-forces",
@@ -72,7 +72,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 46,
-      "bytes": 263835,
+      "bytes": 276457,
       "related": [
         "sources-magnetic-field",
         "magnetic-fields-forces",
@@ -93,7 +93,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 36,
-      "bytes": 318037,
+      "bytes": 318641,
       "related": [
         "work-and-energy",
         "potential-energy",
@@ -112,10 +112,10 @@ window.ECOSYSTEM = {
       "lectures": "Lecture 7 — Equations of Motion (Mayank Jain, 27/03/2026); Bevægelsesligninger (numeriske løsninger), 10060 Fysik 1 PG F2026",
       "chapters": "University Physics Vol. 1 ch. 13–14 (oscillations, molecular forces); Formula Booklet ch. 1 (Kinematics)",
       "url": "topics/equations-of-motion/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 26,
-      "bytes": 361266,
+      "bytes": 392076,
       "related": [
         "kinematics-1d",
         "forces",
@@ -134,10 +134,10 @@ window.ECOSYSTEM = {
       "lectures": "Lecture 5 (Newtons love), Lecture 6 (Anvendelse af Newtons love)",
       "chapters": "University Physics Vol. 1, Ch. 5-6",
       "url": "topics/forces/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 35,
-      "bytes": 306594,
+      "bytes": 339804,
       "related": [
         "kinematics-1d",
         "kinematics-2d",
@@ -159,7 +159,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 41,
-      "bytes": 295199,
+      "bytes": 303427,
       "related": [
         "electromagnetic-induction",
         "magnetic-fields-forces",
@@ -180,7 +180,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 32,
-      "bytes": 334753,
+      "bytes": 348527,
       "related": [
         "forces",
         "kinematics-2d",
@@ -201,7 +201,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 22,
-      "bytes": 286494,
+      "bytes": 292140,
       "related": [
         "equations-of-motion",
         "rotation",
@@ -219,10 +219,10 @@ window.ECOSYSTEM = {
       "lectures": "Lecture 5 - Thermo, Sustainable Theme",
       "chapters": "OpenStax University Physics vol. 2, Chapter 4",
       "url": "topics/heat-pumps/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 29,
-      "bytes": 269826,
+      "bytes": 292708,
       "related": [
         "thermodynamics",
         "sustainability-flywheels",
@@ -240,10 +240,10 @@ window.ECOSYSTEM = {
       "lectures": "Lecture 1 — Kinematics 1D (05/02-2026); F2026 chapter-3 block (19/02)",
       "chapters": "University Physics Vol. 1 (Young & Freedman), Chapter 3 — Motion Along a Straight Line",
       "url": "topics/kinematics-1d/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 25,
-      "bytes": 300038,
+      "bytes": 323069,
       "related": [
         "kinematics-2d",
         "uncertainties",
@@ -260,10 +260,10 @@ window.ECOSYSTEM = {
       "lectures": "Lecture 2 — Kinematik 2D (Forårsforelæsning #2)",
       "chapters": "Fundamentals of Physics, Chapter 4 — Motion in two and three dimensions",
       "url": "topics/kinematics-2d/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 28,
-      "bytes": 282603,
+      "bytes": 315472,
       "related": [
         "kinematics-1d",
         "forces",
@@ -286,7 +286,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 31,
-      "bytes": 282533,
+      "bytes": 287252,
       "related": [
         "electric-charges-fields",
         "sources-magnetic-field",
@@ -307,7 +307,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 25,
-      "bytes": 289749,
+      "bytes": 290660,
       "related": [
         "work-and-energy",
         "energy-conservation",
@@ -329,7 +329,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 38,
-      "bytes": 296051,
+      "bytes": 314118,
       "related": [
         "collisions",
         "work-and-energy",
@@ -351,7 +351,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 29,
-      "bytes": 327593,
+      "bytes": 346583,
       "related": [
         "magnetic-fields-forces",
         "electric-potential-currents",
@@ -369,10 +369,10 @@ window.ECOSYSTEM = {
       "lectures": "Spring Lecture 13 — Energitema 1 (Energy Theme 1)",
       "chapters": "University Physics (OpenStax) Vol. 1 Ch. 10–11 (Rotation 1–2) and Ch. 7 (Work and Energy); lecture-deck synthesis",
       "url": "topics/sustainability-flywheels/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 21,
-      "bytes": 233724,
+      "bytes": 248593,
       "related": [
         "work-and-energy",
         "rotation",
@@ -393,10 +393,10 @@ window.ECOSYSTEM = {
       "lectures": "E26 weeks 1-4 (Thermodynamics 1-4)",
       "chapters": "OpenStax University Physics Vol. 2, chapters 1-4 (Halliday T1-T4 = chapters 17-20)",
       "url": "topics/thermodynamics/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "simulations": 3,
       "formulas": 61,
-      "bytes": 357477,
+      "bytes": 379979,
       "related": [
         "work-and-energy",
         "equations-of-motion",
@@ -420,7 +420,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 28,
-      "bytes": 287025,
+      "bytes": 295033,
       "related": [
         "equations-of-motion",
         "forces",
@@ -440,7 +440,7 @@ window.ECOSYSTEM = {
       "calculators": 5,
       "simulations": 3,
       "formulas": 23,
-      "bytes": 276521,
+      "bytes": 282443,
       "related": [
         "forces",
         "potential-energy",
@@ -998,7 +998,7 @@ window.ECOSYSTEM = {
   "stats": {
     "topics": 21,
     "notebooks": 48,
-    "calculators": 105,
+    "calculators": 114,
     "simulations": 63,
     "formulas": 665,
     "hardQuestions": 95

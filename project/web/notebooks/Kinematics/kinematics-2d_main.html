@@ -7813,15 +7813,50 @@ a.anchor-link {
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Position vector in the plane</td><td>$\vec r=x\,\hat\imath+y\,\hat\jmath$</td><td>any fixed inertial frame</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Projectile position</td><td>$x=x_0+v_{0x}t$, $y=y_0+v_{0y}t-\tfrac12gt^2$</td><td>point mass, no drag, constant $g$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Range (equal heights)</td><td>$R=\dfrac{v_0^2\sin2\theta}{g}$</td><td>launch and landing at equal heights</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Time of flight</td><td>$T=\dfrac{2v_0\sin\theta}{g}$</td><td>equal heights</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Centripetal acceleration</td><td>$a_c=\dfrac{v^2}{r}=\omega^2r$</td><td>constant $r$, uniform circular motion</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Galilean velocity transform</td><td>$\vec v_{P/A}=\vec v_{P/B}+\vec v_{B/A}$</td><td>velocity: any frames; acceleration: inertial frames only</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
+<tr>
+<td>Position vector in the plane</td>
+<td>$\vec r=x\,\hat\imath+y\,\hat\jmath$</td>
+<td>any fixed inertial frame</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Projectile position</td>
+<td>$x=x_0+v_{0x}t$, $y=y_0+v_{0y}t-\tfrac12gt^2$</td>
+<td>point mass, no drag, constant $g$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Range (equal heights)</td>
+<td>$R=\dfrac{v_0^2\sin2\theta}{g}$</td>
+<td>launch and landing at equal heights</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Time of flight</td>
+<td>$T=\dfrac{2v_0\sin\theta}{g}$</td>
+<td>equal heights</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Centripetal acceleration</td>
+<td>$a_c=\dfrac{v^2}{r}=\omega^2r$</td>
+<td>constant $r$, uniform circular motion</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Galilean velocity transform</td>
+<td>$\vec v_{P/A}=\vec v_{P/B}+\vec v_{B/A}$</td>
+<td>velocity: any frames; acceleration: inertial frames only</td>
+<td><strong>[FUNDAMENTAL LAW]</strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="Key-equations-(all-derived-in-this-notebook)">Key equations (all derived in this notebook)<a class="anchor-link" href="#Key-equations-(all-derived-in-this-notebook)">¶</a></h2><table>
@@ -7902,19 +7937,14 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-kinematics-2d">Concept explainer — kinematics in two dimensions</h2>
-<h3 id="explainer-kinematics-2d-what">What this concept is</h3>
-<p>Two-dimensional kinematics describes motion in a plane using vectors: position $\vec r=(x,y)$, displacement $\Delta\vec r$, velocity $\vec v=d\vec r/dt=(v_x,v_y)$ and acceleration $\vec a=d\vec v/dt=(a_x,a_y)$. The key principle is independence of components: horizontal and vertical motions evolve separately and are linked only by the shared time $t$. The standard case is projectile motion — constant horizontal velocity ($a_x=0$) and constant vertical acceleration $a_y=-g$ — giving a parabolic path, time of flight $t=2v_{0y}/g$, range $R=v_0^2\sin(2\theta)/g$ and maximum height $H=v_{0y}^2/(2g)$. Relative velocity adds by vector addition, $\vec v_{A/C}=\vec v_{A/B}+\vec v_{B/C}$, and uniform circular motion has centripetal acceleration $a_c=v^2/r$ toward the centre.</p>
-<h3 id="explainer-kinematics-2d-why">Why it matters</h3>
-<p>Projectile and two-dimensional motion describe thrown balls, kicked sports projectiles, water jets, launched spacecraft and navigation. It is the first step beyond one dimension and introduces vectors, components and the idea that perpendicular motions are independent — a theme that returns in fields and circuits.</p>
-<h3 id="explainer-kinematics-2d-basics">Basics — a worked numeric example</h3>
-<p>A projectile launches at $v_0=20$ m/s at $\theta=30^\circ$ above horizontal. Take $g=9.81$ m/s² and neglect air resistance. Find time of flight, range and maximum height.</p>
+<h2 id="Concept-explainer-%E2%80%94-kinematics-in-two-dimensions">Concept explainer — kinematics in two dimensions<a class="anchor-link" href="#Concept-explainer-%E2%80%94-kinematics-in-two-dimensions">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Two-dimensional kinematics describes motion in a plane using vectors: position $\vec r=(x,y)$, displacement $\Delta\vec r$, velocity $\vec v=d\vec r/dt=(v_x,v_y)$ and acceleration $\vec a=d\vec v/dt=(a_x,a_y)$. The key principle is independence of components: horizontal and vertical motions evolve separately and are linked only by the shared time $t$. The standard case is projectile motion — constant horizontal velocity ($a_x=0$) and constant vertical acceleration $a_y=-g$ — giving a parabolic path, time of flight $t=2v_{0y}/g$, range $R=v_0^2\sin(2\theta)/g$ and maximum height $H=v_{0y}^2/(2g)$. Relative velocity adds by vector addition, $\vec v_{A/C}=\vec v_{A/B}+\vec v_{B/C}$, and uniform circular motion has centripetal acceleration $a_c=v^2/r$ toward the centre.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Projectile and two-dimensional motion describe thrown balls, kicked sports projectiles, water jets, launched spacecraft and navigation. It is the first step beyond one dimension and introduces vectors, components and the idea that perpendicular motions are independent — a theme that returns in fields and circuits.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A projectile launches at $v_0=20$ m/s at $\theta=30^\circ$ above horizontal. Take $g=9.81$ m/s² and neglect air resistance. Find time of flight, range and maximum height.</p>
 <p>Components: $v_{0x}=v_0\cos\theta=20\cos30^\circ=17.3$ m/s, $v_{0y}=v_0\sin\theta=20\sin30^\circ=10.0$ m/s.</p>
 <p>Time of flight (up and back to launch height): $t=2v_{0y}/g=2(10.0)/9.81=2.04$ s.</p>
 <p>Range: $R=v_{0x}t=(17.3)(2.04)=35.3$ m (equivalently $R=v_0^2\sin60^\circ/g=400\times0.866/9.81=35.3$ m).</p>
 <p>Maximum height: $H=v_{0y}^2/(2g)=(10.0)^2/(2\times9.81)=100/19.62=5.10$ m.</p>
-<h3 id="explainer-kinematics-2d-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Components independent, time shared.</strong> Horizontal motion has constant velocity; vertical has constant acceleration. They are separate equations but the same $t$ connects them — do not mix a horizontal distance into a vertical equation.</li>
 <li><strong>Air resistance neglected.</strong> Real trajectories are shorter, lower and not perfectly parabolic; drag depends on speed and shape.</li>
 <li><strong>Range maximum at 45°.</strong> $R=v_0^2\sin(2\theta)/g$ peaks at $\theta=45^\circ$ (level ground), and complementary angles ($30^\circ$ and $60^\circ$) give the same range.</li>
@@ -7922,21 +7952,55 @@ a.anchor-link {
 <li><strong>Relative velocity is vector addition.</strong> A boat crossing a river or a plane in wind combines velocities as vectors, not speeds.</li>
 <li><strong>Circular motion.</strong> Centripetal acceleration $a_c=v^2/r$ points toward the centre and is supplied by some real force (tension, gravity, friction) — it is not an extra force.</li>
 </ul>
-<h3 id="explainer-kinematics-2d-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\vec r=(x,y),\ \vec v=(v_x,v_y),\ \vec a=(a_x,a_y)$</td><td>Position, velocity and acceleration vectors in a plane</td><td>m, m/s, m/s²</td><td>L, L T⁻¹, L T⁻²</td></tr>
-<tr><td>$v_{0x}=v_0\cos\theta,\ v_{0y}=v_0\sin\theta$</td><td>Launch-velocity components</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$t=2v_{0y}/g$</td><td>Time of flight (level ground)</td><td>second (s)</td><td>T</td></tr>
-<tr><td>$R=v_0^2\sin(2\theta)/g$</td><td>Horizontal range (level ground)</td><td>m</td><td>L</td></tr>
-<tr><td>$H=v_{0y}^2/(2g)$</td><td>Maximum height</td><td>m</td><td>L</td></tr>
-<tr><td>$a_c=v^2/r$</td><td>Centripetal acceleration for uniform circular motion</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr>
+<td>$\vec r=(x,y),\ \vec v=(v_x,v_y),\ \vec a=(a_x,a_y)$</td>
+<td>Position, velocity and acceleration vectors in a plane</td>
+<td>m, m/s, m/s²</td>
+<td>L, L T⁻¹, L T⁻²</td>
+</tr>
+<tr>
+<td>$v_{0x}=v_0\cos\theta,\ v_{0y}=v_0\sin\theta$</td>
+<td>Launch-velocity components</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$t=2v_{0y}/g$</td>
+<td>Time of flight (level ground)</td>
+<td>second (s)</td>
+<td>T</td>
+</tr>
+<tr>
+<td>$R=v_0^2\sin(2\theta)/g$</td>
+<td>Horizontal range (level ground)</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$H=v_{0y}^2/(2g)$</td>
+<td>Maximum height</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$a_c=v^2/r$</td>
+<td>Centripetal acceleration for uniform circular motion</td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-kinematics-2d-recap">Quick recap</h3>
-<p>Two-dimensional kinematics uses vectors with independent horizontal and vertical components linked by shared time. Projectile motion has constant $v_x$ and constant $a_y=-g$, giving $t=2v_{0y}/g$, $R=v_0^2\sin(2\theta)/g$ and $H=v_{0y}^2/(2g)$ for level ground. Air resistance, differing launch/landing heights and relative motion all modify the simple picture; uniform circular motion needs a real inward centripetal force $mv^2/r$.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Two-dimensional kinematics uses vectors with independent horizontal and vertical components linked by shared time. Projectile motion has constant $v_x$ and constant $a_y=-g$, giving $t=2v_{0y}/g$, $R=v_0^2\sin(2\theta)/g$ and $H=v_{0y}^2/(2g)$ for level ground. Air resistance, differing launch/landing heights and relative motion all modify the simple picture; uniform circular motion needs a real inward centripetal force $mv^2/r$.</p>
 </div>
 </div>
 </div>

@@ -7791,45 +7791,76 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Forces-and-Newton's-Laws">Forces and Newton's Laws<a class="anchor-link" href="#Forces-and-Newton's-Laws">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) -- Lecture 5 (<em>Newtons love</em>) and Lecture 6 (<em>Anvendelse af Newtons lov</em>)
-<strong>Textbook:</strong> University Physics Vol. 1, Chapters 5-6
-<strong>Topic website:</strong> <a href="../../topics/forces/index.html">Forces and Newton's Laws</a></p>
+<h1 id="Forces-and-Newton's-Laws">Forces and Newton's Laws<a class="anchor-link" href="#Forces-and-Newton's-Laws">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) -- Lecture 5 (<em>Newtons love</em>) and Lecture 6 (<em>Anvendelse af Newtons lov</em>) <strong>Textbook:</strong> University Physics Vol. 1, Chapters 5-6 <strong>Topic website:</strong> <a href="../../topics/forces/index.html">Forces and Newton's Laws</a></p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to</p>
 <ol>
 <li>draw a correct <strong>free-body diagram</strong> and translate it into component equations;</li>
 <li>apply Newton's first, second and third laws to one body <em>and</em> to a system of bodies;</li>
 <li>decide whether a contact surface gives <strong>static</strong> or <strong>kinetic</strong> friction, and use the right law;</li>
-<li>solve the standard course configurations: Atwood machine, blocks in a row, rough floor with an angled pull,
-block on an incline, conical pendulum, banked curve, coin on a spinning disk, parachute and terminal speed;</li>
+<li>solve the standard course configurations: Atwood machine, blocks in a row, rough floor with an angled pull, block on an incline, conical pendulum, banked curve, coin on a spinning disk, parachute and terminal speed;</li>
 <li>read a velocity-time graph and turn its slope into a net force;</li>
 <li>check your own numbers with the <strong>self-check section</strong> (section 10) before trusting them.</li>
 </ol>
 <h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li>A <strong>force</strong> is an interaction, not a property of a body. It always has an agent and a patient
-(the hand pulls the block; the block pulls the hand back).</li>
-<li>Only the <strong>net</strong> external force on a chosen body changes its momentum:
-$\vec F_{\text{net}} = \sum_i \vec F_i = m\vec a$ for constant mass in an inertial frame.</li>
+<li>A <strong>force</strong> is an interaction, not a property of a body. It always has an agent and a patient (the hand pulls the block; the block pulls the hand back).</li>
+<li>Only the <strong>net</strong> external force on a chosen body changes its momentum: $\vec F_{\text{net}} = \sum_i \vec F_i = m\vec a$ for constant mass in an inertial frame.</li>
 <li>Forces are <strong>vectors</strong>: they must be resolved along chosen axes before they are added.</li>
-<li>The <strong>normal force</strong> and the <strong>friction force</strong> are not separate laws: they are <em>consequences</em> of
-Newton's second law applied perpendicular to the contact surface and along it.</li>
-<li><strong>Static friction is an inequality</strong> ($f_s \le \mu_s n$) that adjusts to whatever value keeps the
-body at rest; <strong>kinetic friction</strong> is an equality ($f_k = \mu_k n$).</li>
-<li>In <strong>uniform circular motion</strong> the speed is constant but the velocity is not, so there <em>is</em> an
-acceleration, $a_c = v^2/R$, directed to the centre. "Centripetal force" is only a <strong>name for the
-net force</strong>, never an extra arrow in the free-body diagram.</li>
+<li>The <strong>normal force</strong> and the <strong>friction force</strong> are not separate laws: they are <em>consequences</em> of Newton's second law applied perpendicular to the contact surface and along it.</li>
+<li><strong>Static friction is an inequality</strong> ($f_s \le \mu_s n$) that adjusts to whatever value keeps the body at rest; <strong>kinetic friction</strong> is an equality ($f_k = \mu_k n$).</li>
+<li>In <strong>uniform circular motion</strong> the speed is constant but the velocity is not, so there <em>is</em> an acceleration, $a_c = v^2/R$, directed to the centre. "Centripetal force" is only a <strong>name for the net force</strong>, never an extra arrow in the free-body diagram.</li>
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Net force</td><td>$\vec F_{\text{net}}=\displaystyle\sum_i\vec F_i$</td><td>Newtonian mechanics, inertial frame</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Newton's second law</td><td>$\vec F_{\text{net}}=m\vec a$</td><td>inertial frame, constant $m$, $v\ll c$</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>Newton's third law</td><td>$\vec F_{A\to B}=-\vec F_{B\to A}$</td><td>simultaneous, different bodies</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>Weight</td><td>$w=mg$</td><td>$g$ uniform over the region, near the surface</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Normal force on an incline</td><td>$n=mg\cos\theta$</td><td>no acceleration perpendicular to the surface</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Coulomb friction</td><td>$f_s\le\mu_s n$, $f_k=\mu_k n$</td><td>body not sliding / body sliding</td><td><strong>[APPROXIMATION]</strong></td></tr>
-<tr><td>Centripetal acceleration</td><td>$a_c=v^2/R$</td><td>uniform circular motion</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr>
+<td>Net force</td>
+<td>$\vec F_{\text{net}}=\displaystyle\sum_i\vec F_i$</td>
+<td>Newtonian mechanics, inertial frame</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Newton's second law</td>
+<td>$\vec F_{\text{net}}=m\vec a$</td>
+<td>inertial frame, constant $m$, $v\ll c$</td>
+<td><strong>[FUNDAMENTAL LAW]</strong></td>
+</tr>
+<tr>
+<td>Newton's third law</td>
+<td>$\vec F_{A\to B}=-\vec F_{B\to A}$</td>
+<td>simultaneous, different bodies</td>
+<td><strong>[FUNDAMENTAL LAW]</strong></td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>$w=mg$</td>
+<td>$g$ uniform over the region, near the surface</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Normal force on an incline</td>
+<td>$n=mg\cos\theta$</td>
+<td>no acceleration perpendicular to the surface</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Coulomb friction</td>
+<td>$f_s\le\mu_s n$, $f_k=\mu_k n$</td>
+<td>body not sliding / body sliding</td>
+<td><strong>[APPROXIMATION]</strong></td>
+</tr>
+<tr>
+<td>Centripetal acceleration</td>
+<td>$a_c=v^2/R$</td>
+<td>uniform circular motion</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="Key-equations-(with-their-validity-conditions)">Key equations (with their validity conditions)<a class="anchor-link" href="#Key-equations-(with-their-validity-conditions)">¶</a></h2><table>
@@ -7933,19 +7964,14 @@ net force</strong>, never an extra arrow in the free-body diagram.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-forces">Concept explainer — forces and Newton's laws</h2>
-<h3 id="explainer-forces-what">What this concept is</h3>
-<p>A force is an interaction that, when unopposed, changes a body's motion: it causes acceleration. Forces are vectors — they have magnitude and direction — and they add by vector addition. Newton's three laws frame the whole subject. The first law (inertia) says a body keeps its velocity unless a net force acts. The second law gives the quantitative rule: the net force on a body equals its mass times its acceleration, $\vec F_{\rm net}=m\vec a$. The third law says forces come in equal-and-opposite pairs between two bodies; crucially, the pair acts on <em>different</em> bodies, so they do not cancel each other on a single body. The normal force is the contact push perpendicular to a surface — it is a response, not a fixed law, and it adjusts to whatever is needed to prevent interpenetration (up to the point of breaking). Friction opposes relative sliding and comes in static (no slip yet) and kinetic (sliding) forms.</p>
-<h3 id="explainer-forces-why">Why it matters</h3>
-<p>Everyday motion — walking, driving, a book resting on a table — is governed by forces. Engineers use Newton's laws to size bridges, design crumple zones that extend impact time and thereby reduce peak force ($F=\Delta p/\Delta t$), and predict whether an object will slide or topple. Understanding that the normal force is not automatically $mg$ (it changes on ramps or in accelerating lifts) prevents a common and costly design error.</p>
-<h3 id="explainer-forces-basics">Basics — a worked numeric example</h3>
-<p>A 5 kg block sits on a frictionless horizontal surface. You push it horizontally with a steady 20 N force. What is its acceleration?</p>
+<h2 id="Concept-explainer-%E2%80%94-forces-and-Newton's-laws">Concept explainer — forces and Newton's laws<a class="anchor-link" href="#Concept-explainer-%E2%80%94-forces-and-Newton's-laws">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A force is an interaction that, when unopposed, changes a body's motion: it causes acceleration. Forces are vectors — they have magnitude and direction — and they add by vector addition. Newton's three laws frame the whole subject. The first law (inertia) says a body keeps its velocity unless a net force acts. The second law gives the quantitative rule: the net force on a body equals its mass times its acceleration, $\vec F_{\rm net}=m\vec a$. The third law says forces come in equal-and-opposite pairs between two bodies; crucially, the pair acts on <em>different</em> bodies, so they do not cancel each other on a single body. The normal force is the contact push perpendicular to a surface — it is a response, not a fixed law, and it adjusts to whatever is needed to prevent interpenetration (up to the point of breaking). Friction opposes relative sliding and comes in static (no slip yet) and kinetic (sliding) forms.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Everyday motion — walking, driving, a book resting on a table — is governed by forces. Engineers use Newton's laws to size bridges, design crumple zones that extend impact time and thereby reduce peak force ($F=\Delta p/\Delta t$), and predict whether an object will slide or topple. Understanding that the normal force is not automatically $mg$ (it changes on ramps or in accelerating lifts) prevents a common and costly design error.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A 5 kg block sits on a frictionless horizontal surface. You push it horizontally with a steady 20 N force. What is its acceleration?</p>
 <p>Net force: the only horizontal force is your 20 N push, so $F_{\rm net}=20$ N.</p>
 <p>Newton's second law: $a = F_{\rm net}/m = 20/5 = 4$ m/s², in the direction of the push.</p>
 <p>After 3 s from rest, the block's speed is $v = at = 4\times3 = 12$ m/s and it has travelled $x = \tfrac12 at^2 = \tfrac12(4)(9) = 18$ m.</p>
 <p>Check the vertical direction: gravity pulls down with $mg = 5\times9.81 \approx 49$ N and the table pushes up with a normal force $N \approx 49$ N. Net vertical force is zero, so no vertical acceleration — the block stays on the surface.</p>
-<h3 id="explainer-forces-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Normal force is not always $mg$.</strong> On an incline of angle $\theta$, $N = mg\cos\theta$; in a lift accelerating upward at $a$, $N = m(g+a)$. Treat $N=mg$ only for a stationary or constant-velocity horizontal surface.</li>
 <li><strong>Static vs kinetic friction.</strong> Static friction matches the applied push up to a maximum $f_{s,\max}=\mu_s N$; once sliding starts, kinetic friction $f_k=\mu_k N$ (usually smaller) takes over. Do not use $\mu_k$ before motion begins.</li>
 <li><strong>Third-law pairs act on different bodies.</strong> Your push on the cart and the cart's push back on you do not cancel — they act on different objects. What cancels for the cart are the forces <em>on</em> the cart.</li>
@@ -7953,22 +7979,61 @@ net force</strong>, never an extra arrow in the free-body diagram.</li>
 <li><strong>Inertial vs non-inertial frames.</strong> Newton's laws hold in inertial frames. In an accelerating frame you must add fictitious (pseudo) forces to make $F=ma$ work.</li>
 <li><strong>Vector addition.</strong> Forces at angles must be resolved into components before summing; do not add magnitudes unless the forces are collinear.</li>
 </ul>
-<h3 id="explainer-forces-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\vec F_{\rm net}=m\vec a$</td><td>Net force equals mass times acceleration (Newton's 2nd law)</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$N$</td><td>Normal contact force perpendicular to a surface</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$f_s\le\mu_s N$</td><td>Static friction, up to its maximum</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$f_k=\mu_k N$</td><td>Kinetic friction during sliding</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$\mu_s,\mu_k$</td><td>Coefficients of static/kinetic friction</td><td>– (dimensionless)</td><td>1</td></tr>
-<tr><td>$F_c=mv^2/r$</td><td>Required centripetal (inward) net force for circular motion</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$g$</td><td>Gravitational field strength / free-fall acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr>
+<td>$\vec F_{\rm net}=m\vec a$</td>
+<td>Net force equals mass times acceleration (Newton's 2nd law)</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>Normal contact force perpendicular to a surface</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$f_s\le\mu_s N$</td>
+<td>Static friction, up to its maximum</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$f_k=\mu_k N$</td>
+<td>Kinetic friction during sliding</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$\mu_s,\mu_k$</td>
+<td>Coefficients of static/kinetic friction</td>
+<td>– (dimensionless)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>$F_c=mv^2/r$</td>
+<td>Required centripetal (inward) net force for circular motion</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$g$</td>
+<td>Gravitational field strength / free-fall acceleration</td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-forces-recap">Quick recap</h3>
-<p>Forces are vector interactions that cause acceleration; the net force obeys $\vec F_{\rm net}=m\vec a$. Newton's third-law pairs act on different bodies and never cancel on one body. The normal force is a responsive contact force, not automatically $mg$, and friction distinguishes static (no slip) from kinetic (sliding) regimes. Circular motion needs an inward net force $mv^2/r$ supplied by some real force. Always resolve forces into components and work in an inertial frame, or add pseudo-forces if you do not.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Forces are vector interactions that cause acceleration; the net force obeys $\vec F_{\rm net}=m\vec a$. Newton's third-law pairs act on different bodies and never cancel on one body. The normal force is a responsive contact force, not automatically $mg$, and friction distinguishes static (no slip) from kinetic (sliding) regimes. Circular motion needs an inward net force $mv^2/r$ supplied by some real force. Always resolve forces into components and work in an inertial frame, or add pseudo-forces if you do not.</p>
 </div>
 </div>
 </div>
@@ -7979,18 +8044,9 @@ net force</strong>, never an extra arrow in the free-body diagram.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="Newton's-three-laws">Newton's three laws<a class="anchor-link" href="#Newton's-three-laws">¶</a></h3><p><strong>First law (inertia).</strong> A body stays at rest, or in uniform straight-line motion, unless a <em>net</em>
-external force acts on it. Inertia is the property that makes a net force necessary to change the
-velocity; it is <strong>not</strong> a force and never appears in a free-body diagram.</p>
-<p><strong>Second law.</strong> $\vec F_{\text{net}} = m\vec a$. The general (variable-mass) statement is
-$\vec F_{\text{net}} = \dfrac{d\vec p}{dt} = m\vec a + \vec v\dfrac{dm}{dt}$; the extra term is the
-force needed to pick up or drop mass. With constant $m$ this reduces to $m\vec a$.
-Applying it to a <em>system</em> replaces the internal forces by nothing: Newton's third law makes each
-internal pair cancel, so $\vec F_{\text{ext}} = (m_A+m_B+m_C)\vec a$ for a train of blocks that moves
-together.</p>
-<p><strong>Third law.</strong> The forces that two bodies exert on each other are equal, opposite and simultaneous.
-They act on <em>different</em> bodies, so they never cancel in the free-body diagram of one single body --
-but they do cancel when both bodies are inside the chosen system.</p>
+<h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="Newton's-three-laws">Newton's three laws<a class="anchor-link" href="#Newton's-three-laws">¶</a></h3><p><strong>First law (inertia).</strong> A body stays at rest, or in uniform straight-line motion, unless a <em>net</em> external force acts on it. Inertia is the property that makes a net force necessary to change the velocity; it is <strong>not</strong> a force and never appears in a free-body diagram.</p>
+<p><strong>Second law.</strong> $\vec F_{\text{net}} = m\vec a$. The general (variable-mass) statement is $\vec F_{\text{net}} = \dfrac{d\vec p}{dt} = m\vec a + \vec v\dfrac{dm}{dt}$; the extra term is the force needed to pick up or drop mass. With constant $m$ this reduces to $m\vec a$. Applying it to a <em>system</em> replaces the internal forces by nothing: Newton's third law makes each internal pair cancel, so $\vec F_{\text{ext}} = (m_A+m_B+m_C)\vec a$ for a train of blocks that moves together.</p>
+<p><strong>Third law.</strong> The forces that two bodies exert on each other are equal, opposite and simultaneous. They act on <em>different</em> bodies, so they never cancel in the free-body diagram of one single body -- but they do cancel when both bodies are inside the chosen system.</p>
 <h3 id="The-method:-nine-steps-(Lecture-6,-slide-4)">The method: nine steps (Lecture 6, slide 4)<a class="anchor-link" href="#The-method:-nine-steps-(Lecture-6,-slide-4)">¶</a></h3><ol>
 <li><strong>Define the system</strong> (one body or a system of bodies).</li>
 <li><strong>Draw the free-body diagram</strong> of that system: only forces acting <em>on</em> it, each labelled.</li>
@@ -8002,32 +8058,20 @@ but they do cancel when both bodies are inside the chosen system.</p>
 <li><strong>Interpret</strong> the answer physically -- can the numbers be right?</li>
 <li><strong>Compare</strong> with the official solution if there is one.</li>
 </ol>
-<h3 id="The-normal-force-is-a-consequence,-not-a-law">The normal force is a consequence, not a law<a class="anchor-link" href="#The-normal-force-is-a-consequence,-not-a-law">¶</a></h3><p>Perpendicular to a smooth contact surface the body cannot accelerate away from the surface, so
-Newton's second law in that direction <em>determines</em> the normal force. On a horizontal floor pulled at
-an angle $\theta$ above the horizontal:</p>
+<h3 id="The-normal-force-is-a-consequence,-not-a-law">The normal force is a consequence, not a law<a class="anchor-link" href="#The-normal-force-is-a-consequence,-not-a-law">¶</a></h3><p>Perpendicular to a smooth contact surface the body cannot accelerate away from the surface, so Newton's second law in that direction <em>determines</em> the normal force. On a horizontal floor pulled at an angle $\theta$ above the horizontal:</p>
 <p>$$0 = F\sin\theta + n - mg \quad\Longrightarrow\quad n = mg - F\sin\theta .$$</p>
-<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the normal force on a horizontal surface with an angled pull, valid while contact is maintained ($n \ge 0$); if $F\sin\theta > mg$ the body lifts off and the formula no longer applies.</p>
-<p>The upward part of the pull <em>reduces</em> the normal force, and therefore reduces the friction.
-The contact is only valid while $n \ge 0$; if $F\sin\theta &gt; mg$ the body lifts off.</p>
-<h3 id="Friction">Friction<a class="anchor-link" href="#Friction">¶</a></h3><p>Static friction is an <strong>inequality</strong>: the force is whatever is needed to prevent sliding, up to the
-limit $f_{s,\max} = \mu_s n$. Kinetic friction is an equality $f_k = \mu_k n$ with $\mu_k &lt; \mu_s$.
-The two laws are different in kind, and exam questions exploit exactly that difference.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the normal force on a horizontal surface with an angled pull, valid while contact is maintained ($n \ge 0$); if $F\sin\theta &gt; mg$ the body lifts off and the formula no longer applies.</p>
+<p>The upward part of the pull <em>reduces</em> the normal force, and therefore reduces the friction. The contact is only valid while $n \ge 0$; if $F\sin\theta &gt; mg$ the body lifts off.</p>
+<h3 id="Friction">Friction<a class="anchor-link" href="#Friction">¶</a></h3><p>Static friction is an <strong>inequality</strong>: the force is whatever is needed to prevent sliding, up to the limit $f_{s,\max} = \mu_s n$. Kinetic friction is an equality $f_k = \mu_k n$ with $\mu_k &lt; \mu_s$. The two laws are different in kind, and exam questions exploit exactly that difference.</p>
 <p><strong>Validity label:</strong> [APPROXIMATION] — Coulomb friction ($f_s \le \mu_s n$, $f_k = \mu_k n$) is an empirical model; it assumes dry contact, constant coefficients independent of speed and contact area, and the normal force unchanged by the friction itself.</p>
-<h3 id="Circular-motion">Circular motion<a class="anchor-link" href="#Circular-motion">¶</a></h3><p>In uniform circular motion the speed is constant but the direction of $\vec v$ changes, so
-$a_c = v^2/R = \omega^2R = 4\pi^2R/T^2$ and the net force must point inwards. Whether the required
-force exists is a question about <em>real</em> forces (tension, the horizontal component of the normal
-force, static friction) -- "centripetal force" is never an additional force.</p>
+<h3 id="Circular-motion">Circular motion<a class="anchor-link" href="#Circular-motion">¶</a></h3><p>In uniform circular motion the speed is constant but the direction of $\vec v$ changes, so $a_c = v^2/R = \omega^2R = 4\pi^2R/T^2$ and the net force must point inwards. Whether the required force exists is a question about <em>real</em> forces (tension, the horizontal component of the normal force, static friction) -- "centripetal force" is never an additional force.</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — centripetal acceleration $a_c=v^2/R=\omega^2R$ requires uniform circular motion (constant speed); for non-uniform circular motion there is also a tangential acceleration $a_t=dv/dt$.</p>
-<h3 id="Drag">Drag<a class="anchor-link" href="#Drag">¶</a></h3><p>At large Reynolds number the drag on a body moving through a fluid is quadratic:
-$\vec F_D = -\tfrac12 C\rho A\, v\,\vec v$. At terminal speed the weight is exactly balanced by the
-drag, $mg = \tfrac12 C\rho A v_T^2$, so $v_T = \sqrt{2mg/(C\rho A)}$ and, for a shared parachute,
-$v_T \propto \sqrt m$.</p>
+<h3 id="Drag">Drag<a class="anchor-link" href="#Drag">¶</a></h3><p>At large Reynolds number the drag on a body moving through a fluid is quadratic: $\vec F_D = -\tfrac12 C\rho A\, v\,\vec v$. At terminal speed the weight is exactly balanced by the drag, $mg = \tfrac12 C\rho A v_T^2$, so $v_T = \sqrt{2mg/(C\rho A)}$ and, for a shared parachute, $v_T \propto \sqrt m$.</p>
 <p><strong>Validity label:</strong> [APPROXIMATION] — quadratic drag $\vec F_D=-\tfrac12 C\rho A v\vec v$ holds at large Reynolds number; at low Reynolds number (tiny/slow objects) Stokes' law $F_D=6\pi\eta r v$ applies instead, giving terminal speed $v_T=mg/(6\pi\eta r)$.</p>
 <h3 id="Numerical-method-used-here">Numerical method used here<a class="anchor-link" href="#Numerical-method-used-here">¶</a></h3><ul>
 <li>Closed-form algebra with <strong>sympy</strong> (<code>solve</code>, <code>dict=True</code>, <code>set=True</code>) for the textbook systems.</li>
 <li><strong>numpy</strong> for vector algebra and for building the plotted curves.</li>
-<li><strong>scipy.integrate.solve_ivp</strong> for the motion with quadratic drag, whose exact elementary solution
-$v(t) = v_T\tanh(g\,t/v_T)$ (derived below) is used to check the numerical result in section 10.</li>
+<li><strong>scipy.integrate.solve_ivp</strong> for the motion with quadratic drag, whose exact elementary solution $v(t) = v_T\tanh(g\,t/v_T)$ (derived below) is used to check the numerical result in section 10.</li>
 <li>Every analytic result that the numerical code reproduces is asserted in the self-check section.</li>
 </ul>
 </div>

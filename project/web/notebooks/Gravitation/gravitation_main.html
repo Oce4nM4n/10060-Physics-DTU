@@ -7791,30 +7791,23 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Gravitation-%E2%80%94-DTU-10060-Physics-(PG)">Gravitation — DTU 10060 Physics (PG)<a class="anchor-link" href="#Gravitation-%E2%80%94-DTU-10060-Physics-(PG)">¶</a></h1><p><strong>Topic website:</strong> <a href="../../topics/gravitation/index.html">../../web/topics/gravitation/index.html</a>
-<strong>Companion notebook:</strong> <a href="gravitation_orbits.ipynb">gravitation_orbits.ipynb</a> — the non-dimensional orbit simulation.</p>
-<p>Gravitation is the course's first <em>field</em>: an inverse-square force between masses that
-governs the fall of a stone, the orbit of the ISS, the escape of a comet and the tides
-of the Bay of Bengal. In this notebook we use the same law three ways — as a formula
-to substitute into, as a potential-energy landscape, and as an ODE to integrate
-numerically — and every number is checked against the course's own solution notebooks.</p>
+<h1 id="Gravitation-%E2%80%94-DTU-10060-Physics-(PG)">Gravitation — DTU 10060 Physics (PG)<a class="anchor-link" href="#Gravitation-%E2%80%94-DTU-10060-Physics-(PG)">¶</a></h1><p><strong>Topic website:</strong> <a href="../../topics/gravitation/index.html">../../web/topics/gravitation/index.html</a> <strong>Companion notebook:</strong> <a href="gravitation_orbits.ipynb">gravitation_orbits.ipynb</a> — the non-dimensional orbit simulation.</p>
+<p>Gravitation is the course's first <em>field</em>: an inverse-square force between masses that governs the fall of a stone, the orbit of the ISS, the escape of a comet and the tides of the Bay of Bengal. In this notebook we use the same law three ways — as a formula to substitute into, as a potential-energy landscape, and as an ODE to integrate numerically — and every number is checked against the course's own solution notebooks.</p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
 <li>Use Newton's law of gravitation to compute the gravitational force between two objects.</li>
 <li>Compute the gravitational field strength <em>g</em> = GM/r², including its surface value <em>g</em><sub>0</sub> ≈ 9.81 m/s².</li>
-<li>Judge when the exact and the approximate gravitational potential energy may be used,
-and apply potential energy in energy-conservation calculations.</li>
+<li>Judge when the exact and the approximate gravitational potential energy may be used, and apply potential energy in energy-conservation calculations.</li>
 <li>Compute the escape velocity from a planet and decide whether a body is bound or unbound.</li>
 <li>Compute the orbital speed and the orbital period of a body in a circular orbit.</li>
 <li>Know Kepler's laws — in particular Kepler's third law — and the limitations of classical gravitation theory.</li>
 </ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
-<ul>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
 <li><strong>Gravity is a field force.</strong> A mass creates a gravitational field around it; another mass placed in that field feels a pull without contact. Field strength is force per unit test mass, <em>g</em> = <em>F</em>/<em>m</em>.</li>
 <li><strong>Inverse-square law.</strong> The force weakens as the square of the separation: doubling the distance cuts the force to one quarter.</li>
 <li><strong>Centre-to-centre separation.</strong> The distance <em>r</em> is measured from the centre of a spherical body (Earth, Sun, …), never from its surface.</li>
 <li><strong>Potential-energy landscape.</strong> <em>U</em> = -GMm/r is negative and rises toward zero at infinity; only differences <em>ΔU</em> are physically meaningful.</li>
-<li><strong>Bound versus unbound orbits.</strong> The sign of the total energy <em>E</em> = <em>K</em> + <em>U</em> decides the fate: <em>E</em> < 0 bound, <em>E</em> = 0 marginal escape, <em>E</em> > 0 unbound.</li>
-<li><strong>Newtonian limit.</strong> Valid for speeds far below light and weak fields (GM/(rc²) << 1); near black holes general relativity is required.</li>
+<li><strong>Bound versus unbound orbits.</strong> The sign of the total energy <em>E</em> = <em>K</em> + <em>U</em> decides the fate: <em>E</em> &lt; 0 bound, <em>E</em> = 0 marginal escape, <em>E</em> &gt; 0 unbound.</li>
+<li><strong>Newtonian limit.</strong> Valid for speeds far below light and weak fields (GM/(rc²) &lt;&lt; 1); near black holes general relativity is required.</li>
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
@@ -7877,13 +7870,9 @@ and apply potential energy in energy-conservation calculations.</li>
 </tbody>
 </table>
 <h2 id="Related-course-material">Related course material<a class="anchor-link" href="#Related-course-material">¶</a></h2><ul>
-<li>Lectures: the E26 week-6 deck (<code>E26__06__gravitation</code>) and <code>Lecture6_Gravity_10060</code>;
-the Danish summary note <code>noter-06-gravitation</code>.</li>
-<li>Course exercises E1–E21 of the topic exercise index (ISS orbit, flyby, escape,
-elliptical orbit, tides, Kepler III inverted, …).</li>
-<li>Source notebooks reused and improved here: <code>Problems in Gravitation.ipynb</code>,
-the official <code>Solutions in Gravitation.ipynb</code>, and
-<code>Unfilled Notebooks/Gravitation notebook.ipynb</code> (Examples 1–3).</li>
+<li>Lectures: the E26 week-6 deck (<code>E26__06__gravitation</code>) and <code>Lecture6_Gravity_10060</code>; the Danish summary note <code>noter-06-gravitation</code>.</li>
+<li>Course exercises E1–E21 of the topic exercise index (ISS orbit, flyby, escape, elliptical orbit, tides, Kepler III inverted, …).</li>
+<li>Source notebooks reused and improved here: <code>Problems in Gravitation.ipynb</code>, the official <code>Solutions in Gravitation.ipynb</code>, and <code>Unfilled Notebooks/Gravitation notebook.ipynb</code> (Examples 1–3).</li>
 </ul>
 </div>
 </div>
@@ -7895,17 +7884,12 @@ the official <code>Solutions in Gravitation.ipynb</code>, and
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-gravitation">Concept explainer — gravitation</h2>
-<h3 id="explainer-gravitation-what">What this concept is</h3>
-<p>Gravitation is the attractive force between any two masses. It is an inverse-square field force: the pull weakens as the square of the separation and acts along the line joining the two centres. Unlike contact forces, gravity needs no touching — the Earth pulls on the ISS, the Sun pulls on the Earth, and you pull back on the Earth, all across empty space. In this course it is the first "field" idea: a mass creates a field around it, and another mass placed in that field feels a force.</p>
-<h3 id="explainer-gravitation-why">Why it matters</h3>
-<p>It explains why a stone falls, why the Moon stays in orbit, why satellites do not fly off into space, and why tides rise and fall. Every orbit in the solar system, and every rocket launch, is governed by the same inverse-square law you will use below.</p>
-<h3 id="explainer-gravitation-basics">Basics — a worked numeric example</h3>
-<p>Take Earth's mass M = 5.97e24 kg, a probe of mass m = 130 kg, and the distance from Earth's centre r = R_earth = 6.37e6 m (the surface). Newton's law gives</p>
+<h2 id="Concept-explainer-%E2%80%94-gravitation">Concept explainer — gravitation<a class="anchor-link" href="#Concept-explainer-%E2%80%94-gravitation">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Gravitation is the attractive force between any two masses. It is an inverse-square field force: the pull weakens as the square of the separation and acts along the line joining the two centres. Unlike contact forces, gravity needs no touching — the Earth pulls on the ISS, the Sun pulls on the Earth, and you pull back on the Earth, all across empty space. In this course it is the first "field" idea: a mass creates a field around it, and another mass placed in that field feels a force.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>It explains why a stone falls, why the Moon stays in orbit, why satellites do not fly off into space, and why tides rise and fall. Every orbit in the solar system, and every rocket launch, is governed by the same inverse-square law you will use below.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>Take Earth's mass M = 5.97e24 kg, a probe of mass m = 130 kg, and the distance from Earth's centre r = R_earth = 6.37e6 m (the surface). Newton's law gives</p>
 <p>$$F = G M m / r^2 = (6.67e-11)(5.97e24)(130)/(6.37e6)^2 \approx 1.28e3\ N.$$</p>
 <p>That is roughly 1.3 kN, about the weight of the probe at the surface (m g0 = 130 × 9.81 ≈ 1.28e3 N). The gravitational field at the surface is g = F/m = GM/r² ≈ 9.81 m/s², pointing toward Earth's centre.</p>
-<h3 id="explainer-gravitation-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Point masses / spherical bodies.</strong> The formula treats each mass as a point. For real bodies it is exact only outside a spherically symmetric body, with r measured from the CENTRE — never from the surface.</li>
 <li><strong>r is centre-to-centre.</strong> A common error is to plug in the altitude above ground instead of the orbital radius R + h.</li>
 <li><strong>m &lt;&lt; M.</strong> The test mass must not disturb the central body; for comparable masses you need the full two-body problem.</li>
@@ -7913,24 +7897,73 @@ the official <code>Solutions in Gravitation.ipynb</code>, and
 <li><strong>Bound versus unbound.</strong> It is the sign of the TOTAL energy E = K + U, not of U alone, that decides whether a body returns: E &lt; 0 bound, E = 0 marginal escape, E &gt; 0 unbound.</li>
 <li><strong>Newtonian limit.</strong> Valid for v &lt;&lt; c and GM/(r c²) &lt;&lt; 1; near black holes you need general relativity.</li>
 </ul>
-<h3 id="explainer-gravitation-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>F</td><td>Gravitational force between two masses</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>G</td><td>Gravitational constant</td><td>N m² kg⁻²</td><td>M⁻¹ L³ T⁻²</td></tr>
-<tr><td>m, M</td><td>Masses (test mass and central mass)</td><td>kilogram (kg)</td><td>M</td></tr>
-<tr><td>r</td><td>Separation, measured from the centre of the source</td><td>metre (m)</td><td>L</td></tr>
-<tr><td>g(r)</td><td>Gravitational field strength (force per unit mass)</td><td>m/s²</td><td>L T⁻²</td></tr>
-<tr><td>U</td><td>Gravitational potential energy, U(∞) = 0</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>v</td><td>Circular-orbit speed</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>T</td><td>Orbital period</td><td>second (s)</td><td>T</td></tr>
-<tr><td>v_esc</td><td>Escape speed (marginal case E = 0)</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr>
+<td>F</td>
+<td>Gravitational force between two masses</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Gravitational constant</td>
+<td>N m² kg⁻²</td>
+<td>M⁻¹ L³ T⁻²</td>
+</tr>
+<tr>
+<td>m, M</td>
+<td>Masses (test mass and central mass)</td>
+<td>kilogram (kg)</td>
+<td>M</td>
+</tr>
+<tr>
+<td>r</td>
+<td>Separation, measured from the centre of the source</td>
+<td>metre (m)</td>
+<td>L</td>
+</tr>
+<tr>
+<td>g(r)</td>
+<td>Gravitational field strength (force per unit mass)</td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
+<tr>
+<td>U</td>
+<td>Gravitational potential energy, U(∞) = 0</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>v</td>
+<td>Circular-orbit speed</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Orbital period</td>
+<td>second (s)</td>
+<td>T</td>
+</tr>
+<tr>
+<td>v_esc</td>
+<td>Escape speed (marginal case E = 0)</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-gravitation-recap">Quick recap</h3>
-<p>Newton's law of gravitation says any two masses attract with F = GMm/r², acting along their line of centres, with r measured from the centre of a spherical source. It produces the field g = GM/r² and the potential energy U = -GMm/r (zero at infinity). From these follow the circular-orbit speed and period, the escape speed, and the vis-viva relation for ellipses. Use it only outside spherical bodies, for r from the centre, with m &lt;&lt; M, and remember that mgh is a surface approximation — the sign of the total energy, not of U, tells you whether an orbit is bound.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Newton's law of gravitation says any two masses attract with F = GMm/r², acting along their line of centres, with r measured from the centre of a spherical source. It produces the field g = GM/r² and the potential energy U = -GMm/r (zero at infinity). From these follow the circular-orbit speed and period, the escape speed, and the vis-viva relation for ellipses. Use it only outside spherical bodies, for r from the centre, with m &lt;&lt; M, and remember that mgh is a surface approximation — the sign of the total energy, not of U, tells you whether an orbit is bound.</p>
 </div>
 </div>
 </div>
@@ -7941,43 +7974,22 @@ the official <code>Solutions in Gravitation.ipynb</code>, and
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="1.-Newton's-law-of-universal-gravitation">1. Newton's law of universal gravitation<a class="anchor-link" href="#1.-Newton's-law-of-universal-gravitation">¶</a></h3><p>Two point masses attract along the line joining them, with a force proportional to the
-product of the masses and inversely proportional to the square of the separation:</p>
+<h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="1.-Newton's-law-of-universal-gravitation">1. Newton's law of universal gravitation<a class="anchor-link" href="#1.-Newton's-law-of-universal-gravitation">¶</a></h3><p>Two point masses attract along the line joining them, with a force proportional to the product of the masses and inversely proportional to the square of the separation:</p>
 <p>$$F = G\frac{m_1 m_2}{r^2}$$</p>
-<p><em>Validity:</em> point masses. For extended bodies the shell theorem guarantees the same
-form <strong>outside</strong> a spherically symmetric body, with $r$ measured <strong>from the centre</strong>,
-and the source must not be perturbed by the test mass ($m \ll M$). <strong>[FUNDAMENTAL LAW]</strong></p>
+<p><em>Validity:</em> point masses. For extended bodies the shell theorem guarantees the same form <strong>outside</strong> a spherically symmetric body, with $r$ measured <strong>from the centre</strong>, and the source must not be perturbed by the test mass ($m \ll M$). <strong>[FUNDAMENTAL LAW]</strong></p>
 <h3 id="2.-The-gravitational-field">2. The gravitational field<a class="anchor-link" href="#2.-The-gravitational-field">¶</a></h3><p>$$g(r) = \frac{GM}{r^2}, \qquad g_0 = \frac{GM_\oplus}{R_\oplus^2} = 9.81\ \mathrm{m/s^2}$$</p>
-<p><em>Validity:</em> $r \ge R$. The field falls as $1/r^2$, so at the ISS altitude (400 km) it is
-still about 89 % of the surface value — the astronaut is weightless because she is in
-free fall, not because gravity is weak. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
+<p><em>Validity:</em> $r \ge R$. The field falls as $1/r^2$, so at the ISS altitude (400 km) it is still about 89 % of the surface value — the astronaut is weightless because she is in free fall, not because gravity is weak. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="3.-Gravitational-potential-energy">3. Gravitational potential energy<a class="anchor-link" href="#3.-Gravitational-potential-energy">¶</a></h3><p>$$U(r) = -\frac{GMm}{r}, \qquad U(\infty)=0, \qquad W_{\rm grav} = -\Delta U$$</p>
-<p><em>Validity:</em> conservative field of a spherical source. The zero of potential is a
-convention; only differences are physical. Near the surface $\Delta U \approx m g_0 h$
-is accurate only for $h \ll R$. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
+<p><em>Validity:</em> conservative field of a spherical source. The zero of potential is a convention; only differences are physical. Near the surface $\Delta U \approx m g_0 h$ is accurate only for $h \ll R$. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="4.-Energy,-escape-velocity,-bound-and-unbound-orbits">4. Energy, escape velocity, bound and unbound orbits<a class="anchor-link" href="#4.-Energy,-escape-velocity,-bound-and-unbound-orbits">¶</a></h3><p>$$E = K + U = \tfrac12 m v^2 - \frac{GMm}{r}$$</p>
-<p><em>Sign stories.</em> (i) $U&lt;0$ always, because the zero was placed at infinity — this is
-what "attractive" means. (ii) $E&lt;0$ is the real bound/unbound test: $E=0$ is the
-parabolic marginal case and $E&gt;0$ is unbound. It is the sign of the <strong>total</strong> energy,
-not of $U$ alone, that decides whether the body returns. (iii) $g$ decreases with
-altitude, so a higher circular orbit is slower yet <strong>more expensive</strong> in energy,
-because $|U|$ grows faster than $K$ falls. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
+<p><em>Sign stories.</em> (i) $U&lt;0$ always, because the zero was placed at infinity — this is what "attractive" means. (ii) $E&lt;0$ is the real bound/unbound test: $E=0$ is the parabolic marginal case and $E&gt;0$ is unbound. It is the sign of the <strong>total</strong> energy, not of $U$ alone, that decides whether the body returns. (iii) $g$ decreases with altitude, so a higher circular orbit is slower yet <strong>more expensive</strong> in energy, because $|U|$ grows faster than $K$ falls. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="5.-Circular-orbits-and-Kepler's-laws">5. Circular orbits and Kepler's laws<a class="anchor-link" href="#5.-Circular-orbits-and-Kepler's-laws">¶</a></h3><p>$$v = \sqrt{\frac{GM}{r}}, \qquad T = 2\pi\sqrt{\frac{r^3}{GM}}$$</p>
-<p><em>Validity:</em> circular orbit, $m \ll M$, no other bodies. For an ellipse,
-$T^2 = 4\pi^2 a^3/(GM)$ with $a$ the semi-major axis, and the vis-viva relation
-$v^2 = GM\,(2/r - 1/a)$ holds at every point of the orbit. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
+<p><em>Validity:</em> circular orbit, $m \ll M$, no other bodies. For an ellipse, $T^2 = 4\pi^2 a^3/(GM)$ with $a$ the semi-major axis, and the vis-viva relation $v^2 = GM\,(2/r - 1/a)$ holds at every point of the orbit. <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="6.-Numerical-method-used-in-this-notebook">6. Numerical method used in this notebook<a class="anchor-link" href="#6.-Numerical-method-used-in-this-notebook">¶</a></h3><p>The planar two-body (test-mass) equation of motion is</p>
 <p>$$\ddot{\vec r} = -\frac{GM}{r^3}\,\vec r$$ <strong>[FUNDAMENTAL LAW]</strong></p>
-<p>which is integrated with <code>scipy.integrate.solve_ivp</code> (DOP853, <code>rtol=1e-12</code>). Because
-the gravitational force is conservative, the <strong>specific</strong> mechanical energy
-$\varepsilon = v^2/2 - GM/r$ must be constant along the trajectory — that is the
-numerical check performed at the end of the notebook.</p>
+<p>which is integrated with <code>scipy.integrate.solve_ivp</code> (DOP853, <code>rtol=1e-12</code>). Because the gravitational force is conservative, the <strong>specific</strong> mechanical energy $\varepsilon = v^2/2 - GM/r$ must be constant along the trajectory — that is the numerical check performed at the end of the notebook.</p>
 <h3 id="7.-Tides-and-the-limits-of-the-Newtonian-picture">7. Tides and the limits of the Newtonian picture<a class="anchor-link" href="#7.-Tides-and-the-limits-of-the-Newtonian-picture">¶</a></h3><p>$$\Delta g \approx \frac{2GM\ell}{r^3}\qquad (\ell \ll r)$$ <strong>[APPROXIMATION]</strong></p>
-<p>The gradient — not the field itself — is what raises a tide, and it falls as $1/r^3$.
-That is why the Moon raises a stronger tide than the Sun despite being 27 million times
-less massive. Newtonian gravity is the weak-field, low-speed limit ($v \ll c$ and
-$GM/(rc^2) \ll 1$). General relativity adds light bending, gravitational time dilation
-and the Schwarzschild radius $R_S = 2GM/c^2$ (quoted here, not derived).</p>
+<p>The gradient — not the field itself — is what raises a tide, and it falls as $1/r^3$. That is why the Moon raises a stronger tide than the Sun despite being 27 million times less massive. Newtonian gravity is the weak-field, low-speed limit ($v \ll c$ and $GM/(rc^2) \ll 1$). General relativity adds light bending, gravitational time dilation and the Schwarzschild radius $R_S = 2GM/c^2$ (quoted here, not derived).</p>
 </div>
 </div>
 </div>
@@ -8468,13 +8480,7 @@ escape speed half-way between Sun and Earth = 59.5 km/s
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>specific energy of an ellipse : -G*M/(2*a)
 vis-viva  v^2 = G*M*(2*a - r)/(a*r)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>v_p^2 = -G*M*(e + 1)/(a*(e - 1))
+v_p^2 = -G*M*(e + 1)/(a*(e - 1))
 v_a^2 = -G*M*(e - 1)/(a*(e + 1))
 v_p^2/v_a^2 = (e + 1)**2/(e - 1)**2   -&gt;  v_p/v_a = (1+e)/(1-e) = r_a/r_p
 (sympy rewrites (1-e) as -(e-1); the physical range of an ellipse is 0 &lt; e &lt; 1)

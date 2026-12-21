@@ -42,7 +42,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path("/Users/ayushman/02-Resources/Physics")
+ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "project/docs/verify/hard-questions"
 
 SEVERITY_ORDER = {"MAJOR": 0, "MINOR": 1, "NIT": 2}

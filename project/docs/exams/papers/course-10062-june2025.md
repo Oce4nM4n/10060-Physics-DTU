@@ -101,7 +101,7 @@ anchor of the `course-10062 June 2025` links in the hard-question set
 The key file gives letters only. Every derivation below was rebuilt from the stem text and then
 checked against the key; where a derivation and the key disagree, the key is reported as the
 answer and the disagreement is recorded in §7 rather than silently reconciled. All numbers were
-re-derived in Python (`/Users/ayushman/02-Resources/Physics/.venv/bin/python -I`).
+re-derived in Python (`.venv/bin/python -I`).
 
 ### 4.2 The items that can be decoded from the text alone
 

@@ -12,7 +12,7 @@ import os
 import subprocess
 from pathlib import Path
 
-T3 = "/Users/ayushman/.t3/bin/t3"
+T3 = str(Path.home() / ".t3" / "bin" / "t3")
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = os.environ.get("PHYSICS_ROOT", str(ROOT))
 STATE = Path(os.environ.get("CHAPTER_TUTOR_STATE", "/tmp"))

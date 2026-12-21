@@ -188,8 +188,8 @@ Summary line: 21 topics checked, 665 formula cards found, 1070 total defects.
 [high] broken anchor — href="#euler-vs-euler-cromer" resolves to no id on the page
 [high] broken anchor — href="#oscillator-period-frequency" resolves to no id on the page
 [high] broken anchor — href="#linear-drag-terminal-velocity" resolves to no id on the page
-[high] broken link — ../../notebooks/Equations%20of%20Motion/equations-of-motion_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Equations%20of%20Motion/equations-of-motion_main.ipynb (missing-file)
-[high] broken link — ../../notebooks/Equations%20of%20Motion/equations-of-motion_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Equations%20of%20Motion/equations-of-motion_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Equations%20of%20Motion/equations-of-motion_main.ipynb -> project/web/notebooks/Equations%20of%20Motion/equations-of-motion_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Equations%20of%20Motion/equations-of-motion_main.ipynb -> project/web/notebooks/Equations%20of%20Motion/equations-of-motion_main.ipynb (missing-file)
 
 ### forces (project/web/topics/forces/index.html)
 [medium] formula card 1 ($$\vec F_{\text{net}} = \sum_i \vec F_i = F_{1x}\hat x + F_{1y}\hat y + F_{1z}\hat z$$ \(\): f-meta missing When to use — .f-meta has no <strong>When to use</strong> paragraph
@@ -590,7 +590,7 @@ clean
 [medium] formula card 31 ($$\vec F = I\,\vec l\times\vec B,\qquad F = I\ell B\sin\theta,\qquad \vec F = \int I\,d\ve): no validity label — equation carries no FUNDAMENTAL LAW / DERIVED FORMULA / APPROXIMATION / MATHEMATICAL IDENTITY / DEFINITION label
 [medium] formula card 31 ($$\vec F = I\,\vec l\times\vec B,\qquad F = I\ell B\sin\theta,\qquad \vec F = \int I\,d\ve): missing term definitions — equation has symbols but no <dl><dt>/<dd> term definitions
 [medium] formula card 31 ($$\vec F = I\,\vec l\times\vec B,\qquad F = I\ell B\sin\theta,\qquad \vec F = \int I\,d\ve): no f-meta block — formula card has no .f-meta block
-[high] broken link — ../../notebooks/Electromagnetism/ -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Electromagnetism (missing-file)
+[high] broken link — ../../notebooks/Electromagnetism/ -> project/web/notebooks/Electromagnetism (missing-file)
 
 ### potential-energy (project/web/topics/potential-energy/index.html)
 [medium] formula card 3 ($$U_g = mgh \tag{G1}$$ $$\Delta U_g = mg(y_2-y_1) = mg\,\Delta y \tag{G2}$$ $$W_{g,A\to B}): f-meta missing Assumptions — .f-meta has no <strong>Assumptions</strong> paragraph
@@ -616,13 +616,13 @@ clean
 [high] broken anchor — href="#potential-energy-smooth-then-rough" resolves to no id on the page
 [high] broken anchor — href="#potential-energy-gravity-speed" resolves to no id on the page
 [high] broken anchor — href="#potential-energy-gravity-speed" resolves to no id on the page
-[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
-[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
-[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
-[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
-[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
-[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
-[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
+[high] broken link — ../../notebooks/Work%20and%20Energy/potential-energy_main.ipynb -> project/web/notebooks/Work%20and%20Energy/potential-energy_main.ipynb (missing-file)
 
 ### rotation (project/web/topics/rotation/index.html)
 [medium] formula card 1 ($$\omega = \frac{d\theta}{dt}, \qquad \alpha = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2}): f-meta missing Assumptions — .f-meta has no <strong>Assumptions</strong> paragraph
@@ -769,7 +769,7 @@ clean
 [high] broken anchor — href="#parallel-wires-force" resolves to no id on the page
 [high] broken anchor — href="#current-loop-axis-field" resolves to no id on the page
 [high] broken anchor — href="#hall-potential" resolves to no id on the page
-[high] broken link — ../../notebooks/Electromagnetism/ -> /Users/ayushman/02-Resources/Physics/project/web/notebooks/Electromagnetism (missing-file)
+[high] broken link — ../../notebooks/Electromagnetism/ -> project/web/notebooks/Electromagnetism (missing-file)
 
 ### sustainability-flywheels (project/web/topics/sustainability-flywheels/index.html)
 [medium] formula card 1 ($$\frac{E}{V} \le \frac{\sigma_{\max}}{2}, \qquad \frac{E}{m} \le \frac{\sigma_{\max}}{2\r): no validity label — equation carries no FUNDAMENTAL LAW / DERIVED FORMULA / APPROXIMATION / MATHEMATICAL IDENTITY / DEFINITION label

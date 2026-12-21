@@ -7791,32 +7791,19 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Electromagnetic-Induction">Electromagnetic Induction<a class="anchor-link" href="#Electromagnetic-Induction">¶</a></h1><p><strong>DTU 10060 Physics (PG) — worked learning notebook</strong>  ·  slug <code>electromagnetic-induction</code></p>
+<h1 id="Electromagnetic-Induction">Electromagnetic Induction<a class="anchor-link" href="#Electromagnetic-Induction">¶</a></h1><p><strong>DTU 10060 Physics (PG) — worked learning notebook</strong> · slug <code>electromagnetic-induction</code></p>
 <p>Topic website: <a href="../../topics/electromagnetic-induction/index.html">Electromagnetic Induction</a></p>
-<h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><p>A static magnetic field does no work on a charge, so it can never push a current around a
-closed loop. What does is a <strong>changing magnetic flux</strong>: whenever the flux through a
-conducting loop changes, an electromotive force (emf) appears around the loop, and an
-ohmic circuit responds with a current. Electromagnetic induction is the bridge between
-"a magnetic field exists" and "a magnetic field does work".</p>
+<h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><p>A static magnetic field does no work on a charge, so it can never push a current around a closed loop. What does is a <strong>changing magnetic flux</strong>: whenever the flux through a conducting loop changes, an electromotive force (emf) appears around the loop, and an ohmic circuit responds with a current. Electromagnetic induction is the bridge between "a magnetic field exists" and "a magnetic field does work".</p>
 <p><strong>Learning objectives.</strong> After working through this notebook you should be able to</p>
 <ol>
-<li>Compute the magnetic flux $\Phi_m = \int \mathbf B\cdot\hat{\mathbf n}\,dA$ through a
-planar surface and use the angle dependence $\Phi_m = BA\cos\theta$.</li>
-<li>Apply Faraday's law $\varepsilon = -N\,d\Phi_m/dt$ (and its average form) to a
-prescribed field or flux history, and recover the induced current $I=\varepsilon/R$.</li>
-<li>Apply Lenz's law with the right-hand rule to decide the <em>direction</em> of the induced
-current in the geometries the course examines.</li>
-<li>Derive the motional emf $\varepsilon = B\ell v$ both from the Lorentz force and from
-Faraday's law, and close the energy balance $Fv = I\varepsilon = I^2R$.</li>
-<li>Compute the non-conservative induced electric field $E(r)$ inside and outside a
-circular region of changing field, and for a solenoid with a decaying current.</li>
-<li>Explain eddy-current braking (Lenz braking, magnet in a copper tube) and the
-rotating-coil generator, including $\varepsilon_0 = NBA\omega$ and
-$\tau_z \propto \sin^2\omega t$.</li>
+<li>Compute the magnetic flux $\Phi_m = \int \mathbf B\cdot\hat{\mathbf n}\,dA$ through a planar surface and use the angle dependence $\Phi_m = BA\cos\theta$.</li>
+<li>Apply Faraday's law $\varepsilon = -N\,d\Phi_m/dt$ (and its average form) to a prescribed field or flux history, and recover the induced current $I=\varepsilon/R$.</li>
+<li>Apply Lenz's law with the right-hand rule to decide the <em>direction</em> of the induced current in the geometries the course examines.</li>
+<li>Derive the motional emf $\varepsilon = B\ell v$ both from the Lorentz force and from Faraday's law, and close the energy balance $Fv = I\varepsilon = I^2R$.</li>
+<li>Compute the non-conservative induced electric field $E(r)$ inside and outside a circular region of changing field, and for a solenoid with a decaying current.</li>
+<li>Explain eddy-current braking (Lenz braking, magnet in a copper tube) and the rotating-coil generator, including $\varepsilon_0 = NBA\omega$ and $\tau_z \propto \sin^2\omega t$.</li>
 </ol>
-<p><strong>Physical concepts.</strong> magnetic flux · Faraday's law · Lenz's law · motional emf ·
-non-conservative induced electric field · eddy currents and Joule heating ·
-rotating-coil generator.</p>
+<p><strong>Physical concepts.</strong> magnetic flux · Faraday's law · Lenz's law · motional emf · non-conservative induced electric field · eddy currents and Joule heating · rotating-coil generator.</p>
 <p><strong>Key equations</strong> (all with their validity conditions in section 2):</p>
 <table>
 <thead>
@@ -7864,11 +7851,7 @@ rotating-coil generator.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Related lectures and exercises.</strong> Lecture 12 (Electromagnetic induction, Luise Theil
-Kuhn) and the E26 11 induction deck (Alexander Simon Thrysøe); the weekly exercise sets
-of 18 and 26 November 2026; the week-5 and week-6 exercise sets with official solutions;
-the December 2024, December 2025 and June 2025 (course 10062) examination papers. The
-full index with official answers is in section 9 of this notebook.</p>
+<p><strong>Related lectures and exercises.</strong> Lecture 12 (Electromagnetic induction, Luise Theil Kuhn) and the E26 11 induction deck (Alexander Simon Thrysøe); the weekly exercise sets of 18 and 26 November 2026; the week-5 and week-6 exercise sets with official solutions; the December 2024, December 2025 and June 2025 (course 10062) examination papers. The full index with official answers is in section 9 of this notebook.</p>
 </div>
 </div>
 </div>
@@ -7896,22 +7879,16 @@ full index with official answers is in section 9 of this notebook.</p>
 <li><strong>Induced electric field</strong>: a changing $\mathbf B$ creates a non-conservative $\mathbf E$ with $\oint\mathbf E\cdot\mathrm d\boldsymbol\ell=-\mathrm d\Phi_m/\mathrm dt$.</li>
 <li><strong>Eddy currents and the generator</strong>: induced currents cause Joule heating/braking; a rotating coil gives $\varepsilon(t)=NBA\omega\sin\omega t$.</li>
 </ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
-</thead>
-<tbody>
-<tr><td>Magnetic flux</td><td>$\Phi_m=\displaystyle\int\mathbf B\cdot\hat{\mathbf n}\,\mathrm dA=BA\cos\theta$</td><td>uniform $\mathbf B$, planar surface</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Faraday's law</td><td>$\varepsilon=-N\,\dfrac{\mathrm d\Phi_m}{\mathrm dt}$</td><td>closed path, differentiable $\Phi_m(t)$</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>Average emf</td><td>$|\varepsilon_{\text{avg}}|=N\dfrac{|\Delta\Phi_m|}{\Delta t}$</td><td>$\Phi_m$ linear in $t$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Induced current</td><td>$I=\dfrac{\varepsilon}{R}$</td><td>ohmic circuit, self-inductance neglected</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Motional emf</td><td>$\varepsilon=B\ell v$</td><td>$\mathbf v\perp\mathbf B\perp\boldsymbol\ell$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Induced electric field</td><td>$E(r)=\dfrac r2\left|\dfrac{\mathrm dB}{\mathrm dt}\right|$ (inside), $E(r)=\dfrac{a^2}{2r}\left|\dfrac{\mathrm dB}{\mathrm dt}\right|$ (outside)</td><td>axial symmetry, $B$ uniform inside $r<a$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Generator emf</td><td>$\varepsilon(t)=NBA\omega\sin\omega t$</td><td>rotating coil in uniform $\mathbf B$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Energy balance</td><td>$Fv=I\varepsilon=I^2R$</td><td>ohmic circuit</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-</tbody>
-</table>
-</div>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><p>| Quantity | Formula | Validity condition | Validity label |
+|----|----|----|----|
+| Magnetic flux | $\Phi_m=\displaystyle\int\mathbf B\cdot\hat{\mathbf n}\,\mathrm dA=BA\cos\theta$ | uniform $\mathbf B$, planar surface | <strong>[DEFINITION]</strong> |
+| Faraday's law | $\varepsilon=-N\,\dfrac{\mathrm d\Phi_m}{\mathrm dt}$ | closed path, differentiable $\Phi_m(t)$ | <strong>[FUNDAMENTAL LAW]</strong> |
+| Average emf | $|\varepsilon_{\text{avg}}|=N\dfrac{|\Delta\Phi_m|}{\Delta t}$ | $\Phi_m$ linear in $t$ | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |
+| Induced current | $I=\dfrac{\varepsilon}{R}$ | ohmic circuit, self-inductance neglected | <strong>[DEFINITION]</strong> |
+| Motional emf | $\varepsilon=B\ell v$ | $\mathbf v\perp\mathbf B\perp\boldsymbol\ell$ | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |
+| Induced electric field | $E(r)=\dfrac r2\left|\dfrac{\mathrm dB}{\mathrm dt}\right|$ (inside), $E(r)=\dfrac{a^2}{2r}\left|\dfrac{\mathrm dB}{\mathrm dt}\right|$ (outside) | axial symmetry, $B$ uniform inside $r&lt;a$ | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |
+| Generator emf | $\varepsilon(t)=NBA\omega\sin\omega t$ | rotating coil in uniform $\mathbf B$ | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |
+| Energy balance | $Fv=I\varepsilon=I^2R$ | ohmic circuit | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |</p>
 </div>
 </div>
 </div>
@@ -7922,18 +7899,13 @@ full index with official answers is in section 9 of this notebook.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-electromagnetic-induction">Concept explainer — electromagnetic induction</h2>
-<h3 id="explainer-electromagnetic-induction-what">What this concept is</h3>
-<p>A changing magnetic flux through a loop induces an electromotive force (EMF): Faraday's law $\mathcal E=-d\Phi_B/dt$, where magnetic flux $\Phi_B=\int\vec B\cdot d\vec A$ counts field lines passing through the loop. The minus sign is Lenz's law: the induced EMF drives a current whose magnetic field opposes the change in flux (nature resists the change). Flux can change because $B$ changes, because the loop area changes, or because the loop's angle to the field changes. For $N$ turns, $\mathcal E=-N\,d\Phi_B/dt$. Motional EMF $\mathcal E=BLv$ arises when a conductor moves through a field.</p>
-<h3 id="explainer-electromagnetic-induction-why">Why it matters</h3>
-<p>Induction is the principle behind electrical power generation (all grid generators), transformers, induction cooktops, wireless charging, and the back EMF of electric motors. It is how mechanical motion becomes electricity and vice versa.</p>
-<h3 id="explainer-electromagnetic-induction-basics">Basics — a worked numeric example</h3>
-<p>A single-loop coil of area $A=0.10$ m² sits with its plane perpendicular to a uniform field that drops from $B_i=0.50$ T to $B_f=0$ in $\Delta t=2.0$ s. Find the induced EMF magnitude and its direction.</p>
+<h2 id="Concept-explainer-%E2%80%94-electromagnetic-induction">Concept explainer — electromagnetic induction<a class="anchor-link" href="#Concept-explainer-%E2%80%94-electromagnetic-induction">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A changing magnetic flux through a loop induces an electromotive force (EMF): Faraday's law $\mathcal E=-d\Phi_B/dt$, where magnetic flux $\Phi_B=\int\vec B\cdot d\vec A$ counts field lines passing through the loop. The minus sign is Lenz's law: the induced EMF drives a current whose magnetic field opposes the change in flux (nature resists the change). Flux can change because $B$ changes, because the loop area changes, or because the loop's angle to the field changes. For $N$ turns, $\mathcal E=-N\,d\Phi_B/dt$. Motional EMF $\mathcal E=BLv$ arises when a conductor moves through a field.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Induction is the principle behind electrical power generation (all grid generators), transformers, induction cooktops, wireless charging, and the back EMF of electric motors. It is how mechanical motion becomes electricity and vice versa.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A single-loop coil of area $A=0.10$ m² sits with its plane perpendicular to a uniform field that drops from $B_i=0.50$ T to $B_f=0$ in $\Delta t=2.0$ s. Find the induced EMF magnitude and its direction.</p>
 <p>Flux change: $\Delta\Phi_B=A\Delta B=(0.10)(0-0.50)=-0.050$ Wb.</p>
 <p>EMF magnitude: $|\mathcal E|=|\Delta\Phi_B|/\Delta t=0.050/2.0=0.025$ V $=25$ mV.</p>
 <p>Direction (Lenz's law): the downward flux is decreasing, so the induced current creates its own field in the same (downward) direction to oppose the decrease — i.e. the induced current circulates to make a downward field inside the loop.</p>
-<h3 id="explainer-electromagnetic-induction-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Any change in flux counts.</strong> Changing $B$, changing area, or changing the loop's angle all induce EMF; do not assume only a changing field strength matters.</li>
 <li><strong>Lenz's law gives direction.</strong> The induced current opposes the flux change; use it (not a guess) to find current direction.</li>
 <li><strong>$N$ turns multiply the EMF.</strong> A coil with $N$ turns has $\mathcal E=-N\,d\Phi_B/dt$; forgetting $N$ underestimates by the turn count.</li>
@@ -7941,20 +7913,49 @@ full index with official answers is in section 9 of this notebook.</p>
 <li><strong>Sign of $\mathcal E$.</strong> The sign encodes direction via Lenz's law; magnitude is what matters for power.</li>
 <li><strong>Eddy currents.</strong> Changing flux through bulk metal induces circulating currents and heating — useful (induction heating) or a loss (transformer cores are laminated to reduce them).</li>
 </ul>
-<h3 id="explainer-electromagnetic-induction-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\mathcal E=-d\Phi_B/dt$</td><td>Faraday's law: induced EMF from changing flux</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
-<tr><td>$\Phi_B=\int\vec B\cdot d\vec A$</td><td>Magnetic flux through a surface</td><td>weber (Wb) = T·m²</td><td>M L² T⁻² I⁻¹</td></tr>
-<tr><td>$\mathcal E=-N\,d\Phi_B/dt$</td><td>EMF for an $N$-turn coil</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
-<tr><td>$\mathcal E=BLv$</td><td>Motional EMF (mutually perpendicular $B,L,v$)</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
-<tr><td>$N$</td><td>Number of turns</td><td>– (dimensionless)</td><td>1</td></tr>
+<tr>
+<td>$\mathcal E=-d\Phi_B/dt$</td>
+<td>Faraday's law: induced EMF from changing flux</td>
+<td>volt (V)</td>
+<td>M L² T⁻³ I⁻¹</td>
+</tr>
+<tr>
+<td>$\Phi_B=\int\vec B\cdot d\vec A$</td>
+<td>Magnetic flux through a surface</td>
+<td>weber (Wb) = T·m²</td>
+<td>M L² T⁻² I⁻¹</td>
+</tr>
+<tr>
+<td>$\mathcal E=-N\,d\Phi_B/dt$</td>
+<td>EMF for an $N$-turn coil</td>
+<td>volt (V)</td>
+<td>M L² T⁻³ I⁻¹</td>
+</tr>
+<tr>
+<td>$\mathcal E=BLv$</td>
+<td>Motional EMF (mutually perpendicular $B,L,v$)</td>
+<td>volt (V)</td>
+<td>M L² T⁻³ I⁻¹</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>Number of turns</td>
+<td>– (dimensionless)</td>
+<td>1</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-electromagnetic-induction-recap">Quick recap</h3>
-<p>A changing magnetic flux induces an EMF, $\mathcal E=-d\Phi_B/dt$, and Lenz's law sets the direction so the induced current opposes the flux change. Flux can change via field, area or angle; $N$ turns multiply the EMF. Motional EMF $\mathcal E=BLv$ comes from a conductor cutting field lines. Induction turns mechanical motion into electricity (generators, transformers) and underlies eddy currents and back EMF.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>A changing magnetic flux induces an EMF, $\mathcal E=-d\Phi_B/dt$, and Lenz's law sets the direction so the induced current opposes the flux change. Flux can change via field, area or angle; $N$ turns multiply the EMF. Motional EMF $\mathcal E=BLv$ comes from a conductor cutting field lines. Induction turns mechanical motion into electricity (generators, transformers) and underlies eddy currents and back EMF.</p>
 </div>
 </div>
 </div>
@@ -7967,66 +7968,37 @@ full index with official answers is in section 9 of this notebook.</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-Magnetic-flux">2.1 Magnetic flux<a class="anchor-link" href="#2.1-Magnetic-flux">¶</a></h3><p>$$\Phi_m = \int_S \mathbf{B}\cdot\hat{\mathbf n}\,dA$$</p>
 <p><strong>Validity label:</strong> [DEFINITION] — magnetic flux is defined as the surface integral of B dot n; the integral form is fully general, while $\Phi_m=BA\cos\theta$ requires a uniform field over a planar surface.</p>
-<p>For a <strong>uniform</strong> field $\mathbf B$ over a <strong>planar</strong> surface of area $A$ inclined at the
-angle $\theta$ between $\mathbf B$ and the chosen unit normal $\hat{\mathbf n}$:</p>
+<p>For a <strong>uniform</strong> field $\mathbf B$ over a <strong>planar</strong> surface of area $A$ inclined at the angle $\theta$ between $\mathbf B$ and the chosen unit normal $\hat{\mathbf n}$:</p>
 <p>$$\Phi_m = BA\cos\theta,\qquad \Phi_m = \pi r^2 B \ \ \text{(circular loop, } \mathbf B \perp \text{ loop)}$$</p>
-<p><em>Assumptions:</em> $\mathbf B$ uniform over the whole surface, surface planar; the integral
-form is general. <strong>The flux belongs to the surface together with its normal</strong>: reversing
-$\hat{\mathbf n}$ reverses its sign, and a field parallel to the <em>plane</em> of the loop
-contributes nothing.</p>
+<p><em>Assumptions:</em> $\mathbf B$ uniform over the whole surface, surface planar; the integral form is general. <strong>The flux belongs to the surface together with its normal</strong>: reversing $\hat{\mathbf n}$ reverses its sign, and a field parallel to the <em>plane</em> of the loop contributes nothing.</p>
 <h3 id="2.2-Faraday's-law-and-Lenz's-law">2.2 Faraday's law and Lenz's law<a class="anchor-link" href="#2.2-Faraday's-law-and-Lenz's-law">¶</a></h3><p>$$\varepsilon = -N\frac{d\Phi_m}{dt},\qquad \oint_C \mathbf E\cdot d\boldsymbol\ell = \varepsilon$$</p>
 <p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Faraday's law of induction is a fundamental law of electromagnetism; valid for any closed loop with well-defined geometry, with Lenz's minus sign giving the direction of the induced emf.</p>
-<p>The emf is a voltage difference (work per unit charge), <strong>not</strong> a force. The minus sign
-is Lenz's law in algebraic form: the induced current opposes the <em>change</em> of flux
-(never the field itself — a decaying field is <em>supported</em>, not opposed, by the induced
-current).</p>
-<p><em>Assumptions:</em> a rigid (or explicitly moving) closed conducting path with well-defined
-geometry; $I=\varepsilon/R$ additionally assumes an ohmic conductor and neglects
-self-inductance (the course assumes this in every generator example).</p>
-<p><strong>Direction procedure (course booklet).</strong> (1) fix the positive surface normal
-$\hat{\mathbf n}$; (2) write $\Phi_m$ with that normal; (3) evaluate $d\Phi_m/dt$
-<em>with its sign</em>; (4) read the current direction from $\varepsilon$ with the right-hand
-rule.</p>
-<h3 id="2.3-Motional-emf">2.3 Motional emf<a class="anchor-link" href="#2.3-Motional-emf">¶</a></h3><p>A rod of length $\ell$ moving with $\mathbf v$ through a static $\mathbf B$ separates its
-charges until $qE = qvB$, i.e. $E = vB$, giving</p>
+<p>The emf is a voltage difference (work per unit charge), <strong>not</strong> a force. The minus sign is Lenz's law in algebraic form: the induced current opposes the <em>change</em> of flux (never the field itself — a decaying field is <em>supported</em>, not opposed, by the induced current).</p>
+<p><em>Assumptions:</em> a rigid (or explicitly moving) closed conducting path with well-defined geometry; $I=\varepsilon/R$ additionally assumes an ohmic conductor and neglects self-inductance (the course assumes this in every generator example).</p>
+<p><strong>Direction procedure (course booklet).</strong> (1) fix the positive surface normal $\hat{\mathbf n}$; (2) write $\Phi_m$ with that normal; (3) evaluate $d\Phi_m/dt$ <em>with its sign</em>; (4) read the current direction from $\varepsilon$ with the right-hand rule.</p>
+<h3 id="2.3-Motional-emf">2.3 Motional emf<a class="anchor-link" href="#2.3-Motional-emf">¶</a></h3><p>A rod of length $\ell$ moving with $\mathbf v$ through a static $\mathbf B$ separates its charges until $qE = qvB$, i.e. $E = vB$, giving</p>
 <p>$$\varepsilon = B\ell v,\qquad I = \frac{B\ell v}{R},\qquad F_{\rm mag} = I\ell B = \frac{B^2\ell^2 v}{R}$$</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — motional emf $\varepsilon=B\ell v$ requires $\mathbf v$, $\mathbf B$ and $\boldsymbol\ell$ mutually perpendicular (in general $\varepsilon=(\mathbf v\times\mathbf B)\cdot\boldsymbol\ell$), a static field, and an ohmic conductor; self-inductance is neglected.</p>
-<p>The same result follows from Faraday's law applied to the loop whose area grows at rate
-$\ell v$. The mechanical power removed from the body equals the electrical power
-delivered: $Fv = I\varepsilon = I^2R$. <em>Assumption:</em> $\mathbf v$, $\mathbf B$ and
-$\boldsymbol\ell$ mutually perpendicular (in general
-$\varepsilon = (\mathbf v\times\mathbf B)\cdot\boldsymbol\ell$).</p>
+<p>The same result follows from Faraday's law applied to the loop whose area grows at rate $\ell v$. The mechanical power removed from the body equals the electrical power delivered: $Fv = I\varepsilon = I^2R$. <em>Assumption:</em> $\mathbf v$, $\mathbf B$ and $\boldsymbol\ell$ mutually perpendicular (in general $\varepsilon = (\mathbf v\times\mathbf B)\cdot\boldsymbol\ell$).</p>
 <h3 id="2.4-Induced-(non-conservative)-electric-field">2.4 Induced (non-conservative) electric field<a class="anchor-link" href="#2.4-Induced-(non-conservative)-electric-field">¶</a></h3><p>$$\oint_C \mathbf E\cdot d\boldsymbol\ell = -\frac{d\Phi_m}{dt}\ \Longrightarrow\
 E(r) = \begin{cases}\tfrac r2\lvert dB/dt\rvert, &amp; r\le a\\[2pt] \tfrac{a^2}{2r}\lvert dB/dt\rvert, &amp; r&gt;a\end{cases}$$</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the induced electric field from a changing magnetic flux follows from Faraday's law; requires axial symmetry, a long solenoid (field confined to radius $a$), and quasi-static fields.</p>
-<p>for a circular region of radius $a$ in which a uniform field changes and which is zero
-outside. For a long solenoid of radius $R$ with $n$ turns per metre and
-$I(t)=I_0 e^{-\alpha t}$:</p>
+<p>for a circular region of radius $a$ in which a uniform field changes and which is zero outside. For a long solenoid of radius $R$ with $n$ turns per metre and $I(t)=I_0 e^{-\alpha t}$:</p>
 <p>$$E_{\rm in} = \tfrac12\alpha\mu_0 n I_0 r\,e^{-\alpha t},\qquad
 E_{\rm out} = \frac{\alpha\mu_0 n I_0 R^2}{2r}e^{-\alpha t}$$</p>
-<p><em>Assumptions:</em> axial symmetry, long solenoid ($B=\mu_0 n I$ inside, $B\approx0$ outside),
-quasi-static fields. The factor $\tfrac12$ is required by Faraday's law — the official
-answer of the 26 November 2026 sheet (opg. 29.36) reproduces only with it.</p>
+<p><em>Assumptions:</em> axial symmetry, long solenoid ($B=\mu_0 n I$ inside, $B\approx0$ outside), quasi-static fields. The factor $\tfrac12$ is required by Faraday's law — the official answer of the 26 November 2026 sheet (opg. 29.36) reproduces only with it.</p>
 <h3 id="2.5-Eddy-currents,-braking-and-the-energy-balance">2.5 Eddy currents, braking and the energy balance<a class="anchor-link" href="#2.5-Eddy-currents,-braking-and-the-energy-balance">¶</a></h3><p>$$P_{\rm heat} = I^2R = I\varepsilon,\qquad P_{\rm mech} = F_{\rm mag}v = \frac{B^2\ell^2v^2}{R}$$</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the braking power balance $P_{\rm heat}=P_{\rm mech}=B^2\ell^2v^2/R$ assumes mutual perpendicularity of $\mathbf v$, $\mathbf B$, $\boldsymbol\ell$ and an ohmic rod on rails; $v_{\rm term}=mgR/(B^2\ell^2)$ is the terminal speed where braking force equals weight.</p>
-<p>The braking force is finite and <em>velocity dependent</em> ($F\propto v$), so a falling magnet
-approaches a terminal speed $v_{\rm term} = mgR/(B^2\ell^2)$ instead of stopping dead.</p>
+<p>The braking force is finite and <em>velocity dependent</em> ($F\propto v$), so a falling magnet approaches a terminal speed $v_{\rm term} = mgR/(B^2\ell^2)$ instead of stopping dead.</p>
 <h3 id="2.6-Rotating-coil-generator">2.6 Rotating-coil generator<a class="anchor-link" href="#2.6-Rotating-coil-generator">¶</a></h3><p>$$\Phi_m(t) = BA\cos\omega t,\qquad \varepsilon(t) = NBA\omega\sin\omega t = \varepsilon_0\sin\omega t$$</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the rotating-coil flux $\Phi_m=BA\cos\omega t$ and emf $\varepsilon=NBA\omega\sin\omega t$ require a rigid coil of $N$ turns and area $A$ rotating at constant $\omega$ in a uniform field; the torque $\tau_z=NIAB\sin\theta$ assumes the field is uniform over the coil area.</p>
 <p>$$\tau_z(t) = N I A B\sin\theta = \frac{N^2\pi r^2 B^2\omega}{R_0}\sin^2\omega t$$</p>
-<p>For a single-turn coil this is the official week-6 result
-$\tau_z = \pi^2r^4B^2\omega\sin^2(\omega t)/R_0$; the mean torque is half the peak
-because $\langle\sin^2\rangle = 1/2$.</p>
+<p>For a single-turn coil this is the official week-6 result $\tau_z = \pi^2r^4B^2\omega\sin^2(\omega t)/R_0$; the mean torque is half the peak because $\langle\sin^2\rangle = 1/2$.</p>
 <h3 id="2.7-Numerical-method-used-here">2.7 Numerical method used here<a class="anchor-link" href="#2.7-Numerical-method-used-here">¶</a></h3><ul>
-<li>Closed-form expressions are used wherever they exist; every number printed below is
-computed in the notebook, never hard-coded.</li>
-<li>Flux derivatives are computed <strong>numerically</strong> with <code>numpy.gradient</code> and compared
-against the analytic derivative — that comparison is the numerical check that matters.</li>
-<li>The two time-dependent problems (a rod on rails pushed by a constant force, and a
-magnet falling through a copper tube) are integrated with
-<code>scipy.integrate.solve_ivp</code> (Runge–Kutta) and compared with their analytic solutions.</li>
-<li>The rotating-coil formulas and the induced-field formulas are re-derived symbolically
-with <code>sympy</code> in section 5.8.</li>
+<li>Closed-form expressions are used wherever they exist; every number printed below is computed in the notebook, never hard-coded.</li>
+<li>Flux derivatives are computed <strong>numerically</strong> with <code>numpy.gradient</code> and compared against the analytic derivative — that comparison is the numerical check that matters.</li>
+<li>The two time-dependent problems (a rod on rails pushed by a constant force, and a magnet falling through a copper tube) are integrated with <code>scipy.integrate.solve_ivp</code> (Runge–Kutta) and compared with their analytic solutions.</li>
+<li>The rotating-coil formulas and the induced-field formulas are re-derived symbolically with <code>sympy</code> in section 5.8.</li>
 </ul>
 </div>
 </div>
@@ -9027,14 +8999,14 @@ algebra used in the code above can be checked independently of any hand arithmet
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>(c) mean torque over 1 rev  : pi*A*B**2*N**2*omega*r**2/(2*R)
-</pre>
+<pre>(c) mean torque over 1 rev  :</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>(d) E inside (r &lt;= a)       : -dBdt*r/2
+<pre> pi*A*B**2*N**2*omega*r**2/(2*R)
+(d) E inside (r &lt;= a)       : -dBdt*r/2
 (e) E outside (r &gt; a)       : -a**2*dBdt/(2*r)
 (f) terminal speed          : g*m/k
 </pre>

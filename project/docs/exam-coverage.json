@@ -10,8 +10,8 @@
         "rotation": 4,
         "thermodynamics": 3,
         "kinematics-1d": 2,
-        "collisions": 2,
         "forces": 2,
+        "collisions": 2,
         "harmonic-motion": 1,
         "gravitation": 1
       },
@@ -88,10 +88,10 @@
         "rotation": 3,
         "thermodynamics": 3,
         "kinematics-1d": 2,
-        "collisions": 2,
         "forces": 2,
-        "kinematics-2d": 1,
+        "collisions": 2,
         "heat-pumps": 1,
+        "kinematics-2d": 1,
         "other": 1
       },
       "questions": [
@@ -353,8 +353,8 @@
         "rotation": 3,
         "uncertainties": 3,
         "kinematics-1d": 2,
-        "kinematics-2d": 1,
-        "collisions": 1
+        "collisions": 1,
+        "kinematics-2d": 1
       },
       "questions": [
         {
@@ -425,8 +425,8 @@
         "kinematics-1d": 3,
         "rotation": 2,
         "harmonic-motion": 2,
-        "collisions": 2,
         "forces": 2,
+        "collisions": 2,
         "uncertainties": 1,
         "work-and-energy": 1,
         "kinematics-2d": 1,
@@ -448,13 +448,13 @@
         "heat-pumps": 2,
         "rotation": 1,
         "sources-magnetic-field": 1,
-        "kinematics-1d": 1,
-        "electric-charges-fields": 1,
         "harmonic-motion": 1,
-        "collisions": 1,
+        "kinematics-1d": 1,
         "electric-potential-currents": 1,
+        "electromagnetic-induction": 1,
+        "collisions": 1,
         "gravitation": 1,
-        "electromagnetic-induction": 1
+        "electric-charges-fields": 1
       },
       "questions": [
         {
@@ -571,18 +571,18 @@
       "countedTotal": 24,
       "perTopic": {
         "thermodynamics": 4,
+        "magnetic-fields-forces": 2,
         "kinematics-1d": 2,
-        "electric-charges-fields": 2,
+        "electromagnetic-induction": 2,
         "uncertainties": 2,
         "forces": 2,
-        "electromagnetic-induction": 2,
-        "magnetic-fields-forces": 2,
         "heat-pumps": 2,
+        "electric-charges-fields": 2,
         "rotation": 1,
         "sources-magnetic-field": 1,
+        "electric-potential-currents": 1,
         "work-and-energy": 1,
         "kinematics-2d": 1,
-        "electric-potential-currents": 1,
         "other": 1
       },
       "questions": [
@@ -694,14 +694,14 @@
         "thermodynamics": 5,
         "forces": 3,
         "rotation": 2,
-        "kinematics-1d": 2,
         "magnetic-fields-forces": 2,
-        "electric-charges-fields": 1,
+        "kinematics-1d": 2,
+        "potential-energy": 1,
         "uncertainties": 1,
         "energy-conservation": 1,
-        "potential-energy": 1,
-        "kinematics-2d": 1,
-        "gravitation": 1
+        "gravitation": 1,
+        "electric-charges-fields": 1,
+        "kinematics-2d": 1
       },
       "questions": [
         {
@@ -1178,22 +1178,22 @@
       "training/examstraening2025": [],
       "training/examtraining2025": [
         {
-          "slug": "work-and-energy",
-          "analysis": 0,
-          "fragment": 1
-        },
-        {
           "slug": "potential-energy",
           "analysis": 1,
           "fragment": 0
+        },
+        {
+          "slug": "work-and-energy",
+          "analysis": 0,
+          "fragment": 1
         }
       ]
     }
   },
   "resolutions": [
     "summer2024 Q6: the fragment files it under 'other', exam-analysis.md \u00a74.3 files it under 'uncertainties' (adopted) - the analysis counts 3 uncertainties here",
-    "training/examtraining2025: work-and-energy filed 1 here but 0 in the adopted reading (exam-analysis.md \u00a74.3 uses examstraening2024.md)",
-    "training/examtraining2025: potential-energy filed 0 here but 1 in the adopted reading (exam-analysis.md \u00a74.3 uses examstraening2024.md)"
+    "training/examtraining2025: potential-energy filed 0 here but 1 in the adopted reading (exam-analysis.md \u00a74.3 uses examstraening2024.md)",
+    "training/examtraining2025: work-and-energy filed 1 here but 0 in the adopted reading (exam-analysis.md \u00a74.3 uses examstraening2024.md)"
   ],
   "warnings": []
 }

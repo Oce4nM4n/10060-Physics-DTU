@@ -1,7 +1,7 @@
 # Completeness review — DTU 10060 Physics (PG) learning ecosystem
 
 **Reviewer role:** COMPLETENESS CRITIC.
-**Reviewed tree:** `/Users/ayushman/02-Resources/Physics/project`
+**Reviewed tree:** `project`
 **Review timestamp:** 2026-12-14 03:53 CET.
 **Method:** every claim below was re-derived from the files on disk at the
 timestamp above, not from the build's own reports. Where a report claimed a
@@ -416,7 +416,7 @@ specification. Do it for all three, not only the two that look unique.
 
 ### P13 — Two fully worked exam solutions live in a repository the site never mentions
 
-**What.** `/Users/ayushman/02-Resources/Physics/DTU-10060-Physics-Tools/`
+**What.** `DTU-10060-Physics-Tools/`
 is a separate git repository (SFSteffensen/DTU-10060-Physics-Tools) containing
 `E24.ipynb` (37 cells, the Summer 2024 exam fully worked), `E25.ipynb`
 (42 cells, the Summer 2025 exam fully worked), `physics_cheatsheet.typ`, and
@@ -662,8 +662,8 @@ status-label gate that has been switched off, a defect ledger that says
 
 ## Part 5 — Commands used, for reproducibility
 
-Run from `/Users/ayushman/02-Resources/Physics/project` with
-`/Users/ayushman/02-Resources/Physics/.venv/bin/python -I` (absolute path,
+Run from `project` with
+`.venv/bin/python -I` (absolute path,
 isolated mode):
 
 ```

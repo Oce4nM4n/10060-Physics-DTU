@@ -7785,22 +7785,100 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-exam">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=exam-sections-001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt"></div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="pendulum-regression-measuring-g">Pendulum regression &mdash; measuring <i>g</i> from <i>T</i><sup>2</sup> versus length</h2>
-<p>This notebook is scratch working from the exam preparation. It takes four measured pendulum lengths and four measured periods, squares the periods, and fits a straight line to <i>T</i><sup>2</sup> against <i>l</i>. Since the slope of that line is <i>k</i> = 4<i>&pi;</i><sup>2</sup>/<i>g</i>, gravity follows as <i>g</i> = 4<i>&pi;</i><sup>2</sup>/<i>k</i>; the slope is wrapped in an <code>uncertainties.ufloat</code> so its standard error propagates into <i>g</i>. No code or stored output is changed by this note.</p>
-<h3>Key relations</h3>
-<ul>
-<li>Pendulum period: \(T = 2\pi\sqrt{l/g}\), equivalently \(T^2 = (4\pi^2/g)\,l\). <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS &mdash; small-angle swing, point mass on a massless string, no drag, fixed pivot; the squared form is a MATHEMATICAL IDENTITY.</em></li>
-<li>Gravity from the fitted slope: \(g = 4\pi^2/k\) with \(k\) the slope of \(T^2\) versus \(l\). <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS &mdash; the linear fit must describe the data; the uncertainty in \(l\) is neglected relative to that in \(T\).</em></li>
-<li>First-order uncertainty propagation: \(u_g = g\,(u_k/k)\). <em>Validity: APPROXIMATION &mdash; first-order Taylor propagation, as <code>ufloat</code> implements it.</em></li>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
+<li>Understand the simple pendulum as a model of periodic motion and the small-angle approximation that makes it isochronous.</li>
+<li>Derive $T = 2\pi\sqrt{l/g}$ and its linearised form $T^2 = (4\pi^2/g)l$ for curve fitting.</li>
+<li>Extract $g$ from the slope of a $T^2$-versus-$l$ fit and propagate fitting uncertainty into $u_g$.</li>
+<li>Recognise the assumptions: point mass, massless string, small angle, no air drag, fixed pivot.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Simple pendulum.</strong> A point mass $m$ on a massless string of length $l$, swinging under gravity. The restoring force is $-mg\sin\theta$, approximately $-mg\theta$ for small angles.</li>
+<li><strong>Small-angle approximation.</strong> $\sin\theta \approx \theta$ (radians) makes the equation linear: $\ddot\theta + (g/l)\theta = 0$, giving angular frequency $\omega = \sqrt{g/l}$ and period $T = 2\pi/\omega = 2\pi\sqrt{l/g}$.</li>
+<li><strong>Isochronicity.</strong> For small angles the period is independent of amplitude — a defining property of simple harmonic motion.</li>
+<li><strong>Curve fitting.</strong> Plotting $T^2$ against $l$ gives a straight line of slope $4\pi^2/g$. The slope yields $g = 4\pi^2/k$.</li>
+<li><strong>Uncertainty propagation.</strong> First-order propagation: if $g = 4\pi^2/k$ then $u_g = g\,(u_k/k)$, assuming the uncertainty in $l$ is negligible compared with the fit uncertainty.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
+<tbody>
+<tr>
+<td>$T = 2\pi\sqrt{l/g}$</td>
+<td>Period of a simple pendulum</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — small angle, point mass, massless string, no drag</td>
+</tr>
+<tr>
+<td>$T^2 = (4\pi^2/g)l$</td>
+<td>Linearised form for fitting $T^2$ vs $l$</td>
+<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span> — algebraically equivalent</td>
+</tr>
+<tr>
+<td>$g = 4\pi^2/k$</td>
+<td>Gravity from the fitted slope $k$ of $T^2$ vs $l$</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — valid when the linear fit describes the data well</td>
+</tr>
+<tr>
+<td>$u_g = g\,(u_k/k)$</td>
+<td>First-order uncertainty in $g$ from slope uncertainty</td>
+<td><span class="badge badge-low">APPROXIMATION</span> — first-order propagation, neglects uncertainty in $l$</td>
+</tr>
+</tbody>
+</table>
+<h2 id="Concept-explainer-exam">Concept explainer — pendulum regression and measuring $g$<a class="anchor-link" href="#Concept-explainer-exam">¶</a></h2>
+<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A simple pendulum is a mass on a string swinging under gravity. For small swings the motion is simple harmonic: the period depends only on length and gravity, not on amplitude or mass. Measuring $T^2$ versus $l$ and fitting a straight line lets you extract $g$ from the slope — a classic lab method for measuring gravitational acceleration.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>This is one of the most common introductory physics experiments. It teaches curve fitting, uncertainty propagation, and the importance of checking assumptions (small angle, no drag, point mass). The result $g \approx 9.81\,\mathrm{m/s^2}$ connects the experiment to a fundamental constant.</p>
+<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Lengths 0.25, 0.50, 0.75, 1.00 m give periods 1.04, 1.43, 1.74, 2.01 s. Squaring: $T^2 \approx 1.08, 2.04, 3.03, 4.04\,\mathrm{s^2}$. A linear fit of $T^2$ vs $l$ gives slope $k \approx 3.943\,\mathrm{s^2/m}$, so $g = 4\pi^2/k \approx 10.01\,\mathrm{m/s^2}$, about 2% above the course standard $9.81\,\mathrm{m/s^2}$ — plausible for four data points.</p>
+<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
+<li><strong>Small angle only.</strong> The period formula fails for large amplitudes; the true period grows with amplitude.</li>
+<li><strong>Point mass, massless string.</strong> A real pendulum has distributed mass and a massive string; use a physical pendulum formula instead.</li>
+<li><strong>Uncertainty in $l$ neglected.</strong> The first-order formula $u_g = g(u_k/k)$ assumes length uncertainty is negligible.</li>
+<li><strong>Small sample.</strong> With only four points the fit uncertainty is large; no strong exam conclusions should be drawn.</li>
+</ul>
+<h3 id="Formula-glossary-exam">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-exam">¶</a></h3><table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$T$</td><td>Period of one swing</td><td>s</td><td>T</td></tr>
+<tr><td>$l$</td><td>Pendulum length (pivot to centre of mass)</td><td>m</td><td>L</td></tr>
+<tr><td>$g$</td><td>Gravitational acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr><td>$k$</td><td>Slope of $T^2$ vs $l$ fit</td><td>s²/m</td><td>T² L⁻¹</td></tr>
+<tr><td>$u_g$</td><td>Uncertainty in $g$</td><td>m/s²</td><td>L T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="Quick-recap-exam">Quick recap<a class="anchor-link" href="#Quick-recap-exam">¶</a></h3><table>
+<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+<tbody>
+<tr><td>$T = 2\pi\sqrt{l/g}$</td><td>Pendulum period for small swings</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$T^2 = (4\pi^2/g)l$</td><td>Linear fit form for $T^2$ vs $l$</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY</span></td>
+</tr>
+<tr><td>$g = 4\pi^2/k$</td><td>Gravity from fitted slope</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$u_g = g(u_k/k)$</td><td>Uncertainty in $g$ from slope uncertainty</td><td><span class="badge badge-low">APPROXIMATION</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-exam">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Pendulum-regression-%E2%80%94-measuring-g-from-T2-versus-length">Pendulum regression — measuring g from T2 versus length<a class="anchor-link" href="#Pendulum-regression-%E2%80%94-measuring-g-from-T2-versus-length">¶</a></h2><p>This notebook is scratch working from the exam preparation. It takes four measured pendulum lengths and four measured periods, squares the periods, and fits a straight line to <em>T</em><sup>2</sup> against <em>l</em>. Since the slope of that line is <em>k</em> = 4<em>π</em><sup>2</sup>/<em>g</em>, gravity follows as <em>g</em> = 4<em>π</em><sup>2</sup>/<em>k</em>; the slope is wrapped in an <code>uncertainties.ufloat</code> so its standard error propagates into <em>g</em>. No code or stored output is changed by this note.</p>
+<h3 id="Key-relations">Key relations<a class="anchor-link" href="#Key-relations">¶</a></h3><ul>
+<li>Pendulum period: $T = 2\pi\sqrt{l/g}$, equivalently $T^2 = (4\pi^2/g)\\,l$. <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS — small-angle swing, point mass on a massless string, no drag, fixed pivot; the squared form is a MATHEMATICAL IDENTITY.</em></li>
+<li>Gravity from the fitted slope: $g = 4\pi^2/k$ with $k$ the slope of $T^2$ versus $l$. <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS — the linear fit must describe the data; the uncertainty in $l$ is neglected relative to that in $T$.</em></li>
+<li>First-order uncertainty propagation: $u_g = g\\,(u_k/k)$. <em>Validity: APPROXIMATION — first-order Taylor propagation, as <code>ufloat</code> implements it.</em></li>
 <li>Linear regression: slope and standard error from <code>scipy.stats.linregress</code>. <em>Validity: DEFINITION of the ordinary-least-squares estimator.</em></li>
 </ul>
-<h3>Worked example (paraphrased from the notebook's own numbers; not an exam statement)</h3>
-<p>Lengths 0.25, 0.50, 0.75 and 1.00 m with periods 1.04, 1.43, 1.74 and 2.01 s give \(T^2 \approx 1.08,\ 2.04,\ 3.03,\ 4.04\ \mathrm{s^2}\). The fit returns slope \(k = 3.943 \pm 0.031\ \mathrm{s^2/m}\), so \(g = 4\pi^2/k \approx 10.01 \pm 0.08\ \mathrm{m/s^2}\). Against the course standard \(g = 9.81\ \mathrm{m/s^2}\) this four-point estimate is roughly 2% high &mdash; plausible for so few points, and no exam statistics are claimed. The notebook prints \(k = 3.9433\ldots\) and \(4\pi^2/k \approx 10.01\).</p>
+<h3 id="Worked-example-(paraphrased-from-the-notebook's-own-numbers;-not-an-exam-statement)">Worked example (paraphrased from the notebook's own numbers; not an exam statement)<a class="anchor-link" href="#Worked-example-(paraphrased-from-the-notebook's-own-numbers;-not-an-exam-statement)">¶</a></h3><p>Lengths 0.25, 0.50, 0.75 and 1.00 m with periods 1.04, 1.43, 1.74 and 2.01 s give $T^2 \approx 1.08,\\ 2.04,\\ 3.03,\\ 4.04\\ \mathrm{s^2}$. The fit returns slope $k = 3.943 \pm 0.031\\ \mathrm{s^2/m}$, so $g = 4\pi^2/k \approx 10.01 \pm 0.08\\ \mathrm{m/s^2}$. Against the course standard $g = 9.81\\ \mathrm{m/s^2}$ this four-point estimate is roughly 2% high — plausible for so few points, and no exam statistics are claimed. The notebook prints $k = 3.9433\ldots$ and $4\pi^2/k \approx 10.01$.</p>
 </div>
 </div>
 </div>

@@ -2,7 +2,7 @@
 
 Auditor: independent QA pass (did not build any part of the ecosystem).
 Date: 2026-12-13/14.
-Root audited: `/Users/ayushman/02-Resources/Physics`
+Root audited: `<repo-root>`
 Scope of this report: the static site under `project/web/`, the notebooks under
 `project/notebooks/`, the extraction/manifest layer under `project/extracted/`,
 the documentation under `project/docs/`, and the tool chain under `project/tools/`.
@@ -58,7 +58,7 @@ verified**. The verdict and the findings above are left as the auditor wrote the
 
 ## 2. Checks performed
 
-All commands were run from `/Users/ayushman/02-Resources/Physics`. Output below is
+All commands were run from `<repo-root>`. Output below is
 the real output, trimmed only where noted with "…".
 
 | # | Check | Command | Result | Evidence |
@@ -262,7 +262,7 @@ same number the homepage shows).
 
 ### 4.1 D1 — Simulation S3 "Energy landscape" never moves the test charge (functional defect)
 
-**File:** `/Users/ayushman/02-Resources/Physics/project/web/topics/electric-charges-fields/index.html`
+**File:** `project/web/topics/electric-charges-fields/index.html`
 **Affected element:** `<section id="simulations">` → S3, `#sim-energy-landscape`,
 canvas `#canvas-energy-landscape`, control `#s3-release` (button, line 2652),
 read-out `#readout-energy-landscape`.
@@ -371,7 +371,7 @@ the `tSim` bound above, otherwise the run still dies on the first step.
 
 ### 4.2 D2 — Stored runtime-audit artefact makes a claim that does not reproduce
 
-**File:** `/Users/ayushman/02-Resources/Physics/project/docs/runtime-audit.json`
+**File:** `project/docs/runtime-audit.json`
 
 The stored file says:
 
@@ -400,7 +400,7 @@ it must be marked as a snapshot with the date and the commit it describes.
 
 ### 4.3 D3 — `CURRICULUM.md` §3.0 category table sums to 428 against a stated 410
 
-**File:** `/Users/ayushman/02-Resources/Physics/project/docs/CURRICULUM.md`
+**File:** `project/docs/CURRICULUM.md`
 (lines 150–163)
 
 The table gives: 185 lecture decks + 11 Danish notes + 18 dex worked examples
@@ -659,13 +659,13 @@ authoritative full-run report is never overwritten.
 
 ## 6. Reproduction
 
-From `/Users/ayushman/02-Resources/Physics` (the `.venv` interpreter is
-`/Users/ayushman/02-Resources/Physics/.venv/bin/python`; use the absolute path
+From `<repo-root>` (the `.venv` interpreter is
+`.venv/bin/python`; use the absolute path
 if the shell's working directory has changed).
 
 ```bash
 # 0. environment
-cd /Users/ayushman/02-Resources/Physics
+cd <repo-root>
 .venv/bin/python --version
 node --version
 
@@ -706,7 +706,7 @@ done
 # 6. inventory reality check
 .venv/bin/python -I - <<'PY'
 import json, pathlib, collections
-R = pathlib.Path("/Users/ayushman/02-Resources/Physics")
+R = pathlib.Path("<repo-root>")
 man = json.loads((R/"project/extracted/text/_manifest.json").read_text())
 print("manifest rows            :", len(man), collections.Counter(e["status"] for e in man))
 print("source-manifest.md rows  :", sum(1 for l in (R/"project/docs/source-manifest.md")
@@ -726,7 +726,7 @@ PY
 # 7. content completeness (7 sections + notebook link per topic)
 .venv/bin/python -I - <<'PY'
 import pathlib
-R = pathlib.Path("/Users/ayushman/02-Resources/Physics")
+R = pathlib.Path("<repo-root>")
 SEC = ["overview","theory","formulas","problems","calculators","simulations","exercises"]
 import re
 for d in sorted((R/"project/web/topics").iterdir()):

@@ -37,7 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BRIEFS = ROOT / "project" / "docs" / "verify" / "repair-briefs"
 
-PATH_RE = re.compile(r"(?:/Users/ayushman/02-Resources/Physics/)?"
+PATH_RE = re.compile(r"(?:" + re.escape(str(ROOT)) + r"/)?"
                       r"(project/[A-Za-z0-9_./\-]+\.(?:html|ipynb|md|json))")
 
 

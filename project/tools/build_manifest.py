@@ -273,7 +273,7 @@ def main() -> int:
     add("## 9. How to rebuild and verify")
     add("")
     add("```bash")
-    add("cd " + str(ROOT))
+    add("cd <repo-root>  # from the repository root")
     add(".venv/bin/python -I project/tools/check_briefs.py")
     add(".venv/bin/python -I project/tools/build_exercise_data.py")
     add(".venv/bin/python -I project/tools/build_index.py")

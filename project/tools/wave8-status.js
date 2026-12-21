@@ -63,7 +63,7 @@ export const meta = {
   ],
 };
 
-const ROOT = '/Users/ayushman/02-Resources/Physics';
+const ROOT = process.env.PHYSICS_ROOT || process.cwd();
 
 const RESULT_SCHEMA = {
   type: 'object',

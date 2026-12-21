@@ -1,10 +1,157 @@
 {
-  "pagesChecked": 77,
-  "calculatorsTotal": 105,
+  "pagesChecked": 121,
+  "calculatorsTotal": 114,
   "pagesWithErrors": 0,
   "pages": [
     {
       "file": "project/web/_qa/runtime_audit.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/collisions.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/electric-charges-fields.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/electric-potential-currents.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/electromagnetic-induction.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/energy-conservation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/equations-of-motion.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/forces.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/generators-motors.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/gravitation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/harmonic-motion.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/heat-pumps.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/kinematics-1d.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/kinematics-2d.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/magnetic-fields-forces.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/potential-energy.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/rotation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/sources-magnetic-field.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/sustainability-flywheels.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/thermodynamics.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/uncertainties.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/cheatsheets/work-and-energy.html",
       "errors": [],
       "calculators": 0,
       "failedCalculators": [],
@@ -19,6 +166,13 @@
     },
     {
       "file": "project/web/exercises/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/glossary/index.html",
       "errors": [],
       "calculators": 0,
       "failedCalculators": [],
@@ -389,6 +543,160 @@
       "ok": true
     },
     {
+      "file": "project/web/quick-recaps/collisions.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/electric-charges-fields.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/electric-potential-currents.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/electromagnetic-induction.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/energy-conservation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/equations-of-motion.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/forces.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/generators-motors.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/gravitation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/harmonic-motion.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/heat-pumps.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/kinematics-1d.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/kinematics-2d.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/magnetic-fields-forces.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/potential-energy.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/rotation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/sources-magnetic-field.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/sustainability-flywheels.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/thermodynamics.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/uncertainties.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/quick-recaps/work-and-energy.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/search.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
       "file": "project/web/tools/index.html",
       "errors": [],
       "calculators": 0,
@@ -405,14 +713,14 @@
     {
       "file": "project/web/topics/electric-charges-fields/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },
     {
       "file": "project/web/topics/electric-potential-currents/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },
@@ -433,14 +741,14 @@
     {
       "file": "project/web/topics/equations-of-motion/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },
     {
       "file": "project/web/topics/forces/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },
@@ -468,21 +776,21 @@
     {
       "file": "project/web/topics/heat-pumps/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },
     {
       "file": "project/web/topics/kinematics-1d/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },
     {
       "file": "project/web/topics/kinematics-2d/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },
@@ -517,14 +825,14 @@
     {
       "file": "project/web/topics/sustainability-flywheels/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },
     {
       "file": "project/web/topics/thermodynamics/index.html",
       "errors": [],
-      "calculators": 5,
+      "calculators": 6,
       "failedCalculators": [],
       "ok": true
     },

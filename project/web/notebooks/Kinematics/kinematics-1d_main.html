@@ -7930,14 +7930,9 @@ surface, in vacuum, over a height $h \ll R_\oplus$.</li>
 </tbody>
 </table>
 <h2 id="Related-lectures,-exercises-and-exam-items">Related lectures, exercises and exam items<a class="anchor-link" href="#Related-lectures,-exercises-and-exam-items">¶</a></h2><ul>
-<li>Course exercise set: <code>content/Kinematics_1d/Problems_in_chapter_3_Physics.pdf</code> (12 problems,
-official solutions alongside) — the notebook applies itself to K3-P04, P06, P09, P10, P11 and P12b.</li>
-<li>Exam items: <strong>Summer Test 2024 Q1</strong> (vertical throw with uncertainties, key <code>I</code> = 1.141 ± 0.011 s),
-<strong>Summer Test 2024 Q3</strong> (area under a $v$–$t$ graph, key <code>I</code> = 68.0 m),
-<strong>Summer Test 2025 Q4</strong> (two balls meeting, key <code>I</code> = 80.4 m).</li>
-<li>Bridge topics: <code>gravitation</code> (where $g$ comes from), <code>equations-of-motion</code> (where $a$ comes
-from Newton's second law), <code>harmonic-motion</code> (the motion inside a uniform Earth),
-<code>work-and-energy</code> (the elastic bounce of Problem 10).</li>
+<li>Course exercise set: <code>content/Kinematics_1d/Problems_in_chapter_3_Physics.pdf</code> (12 problems, official solutions alongside) — the notebook applies itself to K3-P04, P06, P09, P10, P11 and P12b.</li>
+<li>Exam items: <strong>Summer Test 2024 Q1</strong> (vertical throw with uncertainties, key <code>I</code> = 1.141 ± 0.011 s), <strong>Summer Test 2024 Q3</strong> (area under a $v$–$t$ graph, key <code>I</code> = 68.0 m), <strong>Summer Test 2025 Q4</strong> (two balls meeting, key <code>I</code> = 80.4 m).</li>
+<li>Bridge topics: <code>gravitation</code> (where $g$ comes from), <code>equations-of-motion</code> (where $a$ comes from Newton's second law), <code>harmonic-motion</code> (the motion inside a uniform Earth), <code>work-and-energy</code> (the elastic bounce of Problem 10).</li>
 </ul>
 </div>
 </div>
@@ -7949,19 +7944,14 @@ from Newton's second law), <code>harmonic-motion</code> (the motion inside a uni
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-kinematics1d">Concept explainer — kinematics in one dimension</h2>
-<h3 id="explainer-kinematics1d-what">What this concept is</h3>
-<p>Kinematics describes motion without asking what causes it. In one dimension a body moves along a straight line, so position is a single signed coordinate $x(t)$. Displacement $\Delta x = x_f - x_i$ is the change in position (signed), while distance is the total path length (always positive). Average velocity $\bar v=\Delta x/\Delta t$ is displacement over time; instantaneous velocity $v=dx/dt$ is the slope of the $x$-$t$ graph at an instant. Acceleration $a=dv/dt$ is the rate of change of velocity. Free fall is the special case of constant acceleration $a=-g$ near Earth's surface (taking upward as positive). These descriptions are purely geometric — forces and masses play no role.</p>
-<h3 id="explainer-kinematics1d-why">Why it matters</h3>
-<p>Before you can explain <em>why</i> something moves you must describe <em>how</i> it moves. Kinematics gives the language for stopping distances of cars, the flight of a tossed ball, and the timing of moving machinery. It is the prerequisite for dynamics (forces) and for every later topic in mechanics.</p>
-<h3 id="explainer-kinematics1d-basics">Basics — a worked numeric example</h3>
-<p>A car starts from rest and accelerates steadily at $2.0$ m/s² for $5.0$ s along a straight road. Find its final speed and distance travelled.</p>
+<h2 id="Concept-explainer-%E2%80%94-kinematics-in-one-dimension">Concept explainer — kinematics in one dimension<a class="anchor-link" href="#Concept-explainer-%E2%80%94-kinematics-in-one-dimension">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Kinematics describes motion without asking what causes it. In one dimension a body moves along a straight line, so position is a single signed coordinate $x(t)$. Displacement $\Delta x = x_f - x_i$ is the change in position (signed), while distance is the total path length (always positive). Average velocity $\bar v=\Delta x/\Delta t$ is displacement over time; instantaneous velocity $v=dx/dt$ is the slope of the $x$-$t$ graph at an instant. Acceleration $a=dv/dt$ is the rate of change of velocity. Free fall is the special case of constant acceleration $a=-g$ near Earth's surface (taking upward as positive). These descriptions are purely geometric — forces and masses play no role.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Before you can explain <em>why something moves you must describe <em>how it moves. Kinematics gives the language for stopping distances of cars, the flight of a tossed ball, and the timing of moving machinery. It is the prerequisite for dynamics (forces) and for every later topic in mechanics.</em></em></p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A car starts from rest and accelerates steadily at $2.0$ m/s² for $5.0$ s along a straight road. Find its final speed and distance travelled.</p>
 <p>Initial velocity $v_0=0$, acceleration $a=2.0$ m/s², time $t=5.0$ s.</p>
 <p>Final velocity: $v = v_0 + at = 0 + (2.0)(5.0) = 10$ m/s.</p>
 <p>Distance: $x = v_0 t + \tfrac12 at^2 = 0 + \tfrac12(2.0)(5.0^2) = 25$ m.</p>
 <p>Check with average velocity: $\bar v = (v_0+v)/2 = (0+10)/2 = 5.0$ m/s, so distance $=\bar v t = 5.0\times5.0 = 25$ m — consistent.</p>
-<h3 id="explainer-kinematics1d-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Constant acceleration only.</strong> The four kinematic equations require $a$ to be constant. If acceleration changes (e.g. a car whose engine force varies), these equations do not apply; you must integrate or use numerical simulation.</li>
 <li><strong>Displacement is not distance.</strong> If a body reverses direction, displacement can be small or zero while distance accumulates. Average velocity uses displacement; average speed uses distance.</li>
 <li><strong>Instantaneous vs average.</strong> $\bar v=\Delta x/\Delta t$ over an interval is generally not equal to the instantaneous velocity at the midpoint unless acceleration is constant.</li>
@@ -7969,24 +7959,73 @@ from Newton's second law), <code>harmonic-motion</code> (the motion inside a uni
 <li><strong>Free fall ignores air resistance.</strong> $a=-g$ applies only when drag is negligible (dense objects, short falls). For a feather or a long fall, terminal velocity matters and acceleration is not constant.</li>
 <li><strong>Relative motion.</strong> Velocities measured in different frames differ by the frame velocity: $v_{A/C} = v_{A/B} + v_{B/C}$.</li>
 </ul>
-<h3 id="explainer-kinematics1d-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$x$</td><td>Position coordinate along the line</td><td>m</td><td>L</td></tr>
-<tr><td>$\Delta x = x_f-x_i$</td><td>Displacement (change in position)</td><td>m</td><td>L</td></tr>
-<tr><td>$\bar v=\Delta x/\Delta t$</td><td>Average velocity over an interval</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$v=dx/dt$</td><td>Instantaneous velocity</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$a=dv/dt=d^2x/dt^2$</td><td>Acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
-<tr><td>$v=v_0+at$</td><td>Velocity after time $t$ at constant $a$</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>Position after time $t$ at constant $a$</td><td>m</td><td>L</td></tr>
-<tr><td>$v^2=v_0^2+2a\Delta x$</td><td>Velocity-displacement relation at constant $a$</td><td>m²/s²</td><td>L² T⁻²</td></tr>
-<tr><td>$g=9.81$ m/s²</td><td>Free-fall acceleration magnitude near Earth (course default)</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr>
+<td>$x$</td>
+<td>Position coordinate along the line</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$\Delta x = x_f-x_i$</td>
+<td>Displacement (change in position)</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$\bar v=\Delta x/\Delta t$</td>
+<td>Average velocity over an interval</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$v=dx/dt$</td>
+<td>Instantaneous velocity</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$a=dv/dt=d^2x/dt^2$</td>
+<td>Acceleration</td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
+<tr>
+<td>$v=v_0+at$</td>
+<td>Velocity after time $t$ at constant $a$</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$x=x_0+v_0t+\tfrac12at^2$</td>
+<td>Position after time $t$ at constant $a$</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$v^2=v_0^2+2a\Delta x$</td>
+<td>Velocity-displacement relation at constant $a$</td>
+<td>m²/s²</td>
+<td>L² T⁻²</td>
+</tr>
+<tr>
+<td>$g=9.81$ m/s²</td>
+<td>Free-fall acceleration magnitude near Earth (course default)</td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-kinematics1d-recap">Quick recap</h3>
-<p>One-dimensional kinematics describes position $x(t)$, displacement $\Delta x$, velocity $v=dx/dt$ (average $\bar v=\Delta x/\Delta t$) and acceleration $a=dv/dt$, all without reference to forces. For constant acceleration, $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$ and $v^2=v_0^2+2a\Delta x$. Distance differs from displacement when direction reverses; instantaneous and average velocity agree only under constant acceleration. Free fall is $a=-g$ (upward positive) neglecting air resistance. Pick one sign convention and keep it, and remember these equations fail when acceleration is not constant.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>One-dimensional kinematics describes position $x(t)$, displacement $\Delta x$, velocity $v=dx/dt$ (average $\bar v=\Delta x/\Delta t$) and acceleration $a=dv/dt$, all without reference to forces. For constant acceleration, $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$ and $v^2=v_0^2+2a\Delta x$. Distance differs from displacement when direction reverses; instantaneous and average velocity agree only under constant acceleration. Free fall is $a=-g$ (upward positive) neglecting air resistance. Pick one sign convention and keep it, and remember these equations fail when acceleration is not constant.</p>
 </div>
 </div>
 </div>
@@ -7997,36 +8036,23 @@ from Newton's second law), <code>harmonic-motion</code> (the motion inside a uni
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-Position,-displacement-and-distance">2.1 Position, displacement and distance<a class="anchor-link" href="#2.1-Position,-displacement-and-distance">¶</a></h3><p>A point body moving along a single line is fully described by its position $x(t)$ along that
-line. Over an interval $[t_1,t_2]$ the <strong>displacement</strong> is the <em>signed</em> change of position,</p>
-<p>$$\Delta x = x(t_2) - x(t_1),$$</p><p><strong>Validity label:</strong> [DEFINITION] — displacement is the signed change of position; holds for any 1-D motion, no assumption on how x(t) varies in time.</p>
-<p>while the <strong>distance</strong> (path length) is $d = |\Delta x|$ for a single straight-line leg and
-$\int |v|\,\mathrm{d}t$ in general. The two differ whenever the body reverses direction:
-the wolf of Chapter-3 Problem 1d returns to its start, so its <em>displacement</em> is zero while its
-distance is not.</p>
-<p><strong>Assumptions.</strong> This is a definition and holds for any 1-D motion, with no assumption about
-the time dependence of $x$. It becomes useless for extended bodies or for motion in more than
-one dimension, where position is a vector and displacement is a vector difference.</p>
+<h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-Position,-displacement-and-distance">2.1 Position, displacement and distance<a class="anchor-link" href="#2.1-Position,-displacement-and-distance">¶</a></h3><p>A point body moving along a single line is fully described by its position $x(t)$ along that line. Over an interval $[t_1,t_2]$ the <strong>displacement</strong> is the <em>signed</em> change of position,</p>
+<p>$$\Delta x = x(t_2) - x(t_1),$$</p>
+<p><strong>Validity label:</strong> [DEFINITION] — displacement is the signed change of position; holds for any 1-D motion, no assumption on how x(t) varies in time.</p>
+<p>while the <strong>distance</strong> (path length) is $d = |\Delta x|$ for a single straight-line leg and $\int |v|\,\mathrm{d}t$ in general. The two differ whenever the body reverses direction: the wolf of Chapter-3 Problem 1d returns to its start, so its <em>displacement</em> is zero while its distance is not.</p>
+<p><strong>Assumptions.</strong> This is a definition and holds for any 1-D motion, with no assumption about the time dependence of $x$. It becomes useless for extended bodies or for motion in more than one dimension, where position is a vector and displacement is a vector difference.</p>
 <h3 id="2.2-Average-velocity">2.2 Average velocity<a class="anchor-link" href="#2.2-Average-velocity">¶</a></h3><p>$$v_{\text{av}} = \frac{\Delta x}{\Delta t} = \frac{x_2-x_1}{t_2-t_1}$$</p>
-<p>is the slope of the chord of the $x$–$t$ graph between two points. It is a single number that
-characterises a whole interval.</p><p><strong>Validity label:</strong> [DEFINITION] — average velocity is displacement over time; valid for any 1-D motion over any interval. Equals average speed only for unidirectional motion.</p>
-<p><strong>Assumptions and validity.</strong> Valid for any 1-D motion over any interval. It equals the
-<em>average speed</em> only for unidirectional motion. The common claim <em>"the average velocity is the
-midpoint of the initial and final velocities"</em> is true <strong>only</strong> for constant acceleration; in
-general $v_{\text{av}} = \frac{1}{t_2-t_1}\int_{t_1}^{t_2} v\,\mathrm{d}t$, a <em>time average</em>.</p>
+<p>is the slope of the chord of the $x$–$t$ graph between two points. It is a single number that characterises a whole interval.</p>
+<p><strong>Validity label:</strong> [DEFINITION] — average velocity is displacement over time; valid for any 1-D motion over any interval. Equals average speed only for unidirectional motion.</p>
+<p><strong>Assumptions and validity.</strong> Valid for any 1-D motion over any interval. It equals the <em>average speed</em> only for unidirectional motion. The common claim <em>"the average velocity is the midpoint of the initial and final velocities"</em> is true <strong>only</strong> for constant acceleration; in general $v_{\text{av}} = \frac{1}{t_2-t_1}\int_{t_1}^{t_2} v\,\mathrm{d}t$, a <em>time average</em>.</p>
 <h3 id="2.3-Instantaneous-velocity">2.3 Instantaneous velocity<a class="anchor-link" href="#2.3-Instantaneous-velocity">¶</a></h3><p>$$v(t) = \lim_{\Delta t\to 0}\frac{x(t+\Delta t)-x(t)}{\Delta t} = \frac{\mathrm{d}x}{\mathrm{d}t}$$</p>
-<p>is the slope of the tangent to the $x$–$t$ graph. Its <strong>sign</strong> is the direction of motion and
-its <strong>magnitude</strong> is the speed — the course asks students to keep these two apart
-("hastighed" vs "fart").</p><p><strong>Validity label:</strong> [DEFINITION] — instantaneous velocity is the derivative dx/dt; exists only where x(t) is differentiable (no cusp at impact instants).</p>
-<p><strong>Assumptions and validity.</strong> The derivative exists only where $x(t)$ is differentiable. At the
-cusp of the bouncing ball of Problem 10 there is no well-defined $v$ at the instant of impact.</p>
+<p>is the slope of the tangent to the $x$–$t$ graph. Its <strong>sign</strong> is the direction of motion and its <strong>magnitude</strong> is the speed — the course asks students to keep these two apart ("hastighed" vs "fart").</p>
+<p><strong>Validity label:</strong> [DEFINITION] — instantaneous velocity is the derivative dx/dt; exists only where x(t) is differentiable (no cusp at impact instants).</p>
+<p><strong>Assumptions and validity.</strong> The derivative exists only where $x(t)$ is differentiable. At the cusp of the bouncing ball of Problem 10 there is no well-defined $v$ at the instant of impact.</p>
 <h3 id="2.4-Instantaneous-acceleration">2.4 Instantaneous acceleration<a class="anchor-link" href="#2.4-Instantaneous-acceleration">¶</a></h3><p>$$a(t) = \frac{\mathrm{d}v}{\mathrm{d}t} = \frac{\mathrm{d}^2x}{\mathrm{d}t^2}, \qquad
-a_{\text{av}} = \frac{\Delta v}{\Delta t}.$$</p><p><strong>Validity label:</strong> [DEFINITION] — acceleration is the derivative of velocity (second derivative of position); a=0 means constant velocity, not necessarily rest.</p>
-<p>Acceleration is the <strong>slope of the $v$–$t$ graph</strong> and the <strong>curvature of the $x$–$t$ graph</strong>.
-It is signed, so a positive acceleration can correspond to <em>slowing down</em> (when $v&lt;0$). The
-official answer to Chapter-3 Problem 1b is the pair of points where the $v$–$t$ graph has zero
-<em>slope</em> (C and F) — not the points where $v=0$ (A, E, H). And $a=0$ means <em>constant velocity</em>,
-which is not the same as "at rest".</p>
+a_{\text{av}} = \frac{\Delta v}{\Delta t}.$$</p>
+<p><strong>Validity label:</strong> [DEFINITION] — acceleration is the derivative of velocity (second derivative of position); a=0 means constant velocity, not necessarily rest.</p>
+<p>Acceleration is the <strong>slope of the $v$–$t$ graph</strong> and the <strong>curvature of the $x$–$t$ graph</strong>. It is signed, so a positive acceleration can correspond to <em>slowing down</em> (when $v&lt;0$). The official answer to Chapter-3 Problem 1b is the pair of points where the $v$–$t$ graph has zero <em>slope</em> (C and F) — not the points where $v=0$ (A, E, H). And $a=0$ means <em>constant velocity</em>, which is not the same as "at rest".</p>
 </div>
 </div>
 </div>
@@ -8037,34 +8063,17 @@ which is not the same as "at rest".</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="2.5-Motion-with-constant-acceleration-%E2%80%94-the-five-equations">2.5 Motion with constant acceleration — the five equations<a class="anchor-link" href="#2.5-Motion-with-constant-acceleration-%E2%80%94-the-five-equations">¶</a></h3><p>When $a$ is constant, $v$ is linear in time and $x$ is quadratic in time, and integration of
-the definitions gives the closed set</p>
-<p>$$\boxed{v = v_0 + a t} \tag{E8}$$
-$$\boxed{x = x_0 + v_0 t + \tfrac12 a t^2} \tag{E9}$$
-$$\boxed{x = x_0 + v t - \tfrac12 a t^2} \tag{E10}$$
-$$\boxed{v^2 = v_0^2 + 2a\,\Delta x} \tag{E11}$$
-$$\boxed{\Delta x = \tfrac12 (v_0+v)\,t} \tag{E12}$$</p>
-<p><strong>Assumptions and validity.</strong> <em>All five require $a$ constant over the entire interval being
-used.</em> E9 uses the velocity at the <strong>start</strong> of the interval and E10 the velocity at the
-<strong>end</strong> — the sign of the $\tfrac12at^2$ term flips between them, and that is the single most
-common student error. E11 contains no $t$ and is the right choice when time is not asked for.
-E12 is only valid for constant $a$. If $a$ varies, none of them hold and one must integrate.</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — all five kinematic equations (E8–E12) require constant acceleration a over the entire interval; none hold if a varies.</p>
-<p><strong>How to choose.</strong> Has time? → E8/E9/E10. Has distance but not time? → E11. Wants the mean of
-two speeds? → E12. Wants $t$ from $x$? → solve E9 as a quadratic and <strong>reject the root that
-lies before release</strong>.</p>
+<h3 id="2.5-Motion-with-constant-acceleration-%E2%80%94-the-five-equations">2.5 Motion with constant acceleration — the five equations<a class="anchor-link" href="#2.5-Motion-with-constant-acceleration-%E2%80%94-the-five-equations">¶</a></h3><p>When $a$ is constant, $v$ is linear in time and $x$ is quadratic in time, and integration of the definitions gives the closed set</p>
+<p>$$\boxed{v = v_0 + a t} \tag{E8}$$ $$\boxed{x = x_0 + v_0 t + \tfrac12 a t^2} \tag{E9}$$ $$\boxed{x = x_0 + v t - \tfrac12 a t^2} \tag{E10}$$ $$\boxed{v^2 = v_0^2 + 2a\,\Delta x} \tag{E11}$$ $$\boxed{\Delta x = \tfrac12 (v_0+v)\,t} \tag{E12}$$</p>
+<p><strong>Assumptions and validity.</strong> <em>All five require $a$ constant over the entire interval being used.</em> E9 uses the velocity at the <strong>start</strong> of the interval and E10 the velocity at the <strong>end</strong> — the sign of the $\tfrac12at^2$ term flips between them, and that is the single most common student error. E11 contains no $t$ and is the right choice when time is not asked for. E12 is only valid for constant $a$. If $a$ varies, none of them hold and one must integrate.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — all five kinematic equations (E8–E12) require constant acceleration a over the entire interval; none hold if a varies.</p>
+<p><strong>How to choose.</strong> Has time? → E8/E9/E10. Has distance but not time? → E11. Wants the mean of two speeds? → E12. Wants $t$ from $x$? → solve E9 as a quadratic and <strong>reject the root that lies before release</strong>.</p>
 <h3 id="2.6-Free-fall:-$a-=--g$">2.6 Free fall: $a = -g$<a class="anchor-link" href="#2.6-Free-fall:-$a-=--g$">¶</a></h3><p>With the vertical axis positive <strong>upwards</strong>, free fall has $a = -g$ and</p>
 <p>$$v = v_0 - g t, \qquad y = y_0 + v_0 t - \tfrac12 g t^2, \qquad v^2 = v_0^2 - 2g(y-y_0),$$</p>
-<p>with the special cases $t_{\text{fall}}=\sqrt{2h/g}$ and $v_{\text{hit}}=\sqrt{2gh}$ for a
-body dropped from rest through a height $h$.</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — free fall with constant g, negligible air resistance, uniform field, point body; g = 9.81 m/s² is the course default near Earth's surface.</p>
-<p><strong>Assumptions and validity.</strong> Requires (i) $g$ constant over the fall — true only for
-$h \ll R_\oplus \approx 6.37\times10^6$ m; (ii) negligible air resistance; (iii) a uniform
-field, no tidal effects; (iv) a point body. The mass-independence of the fall is <em>not</em> a
-logical consequence of $F=ma$ — it is empirical, and on Earth it is spoiled by air resistance,
-which is exactly why the Apollo 15 hammer and feather fell together on the Moon.</p>
-<p><strong>The two-root discipline.</strong> Setting $y=0$ gives a quadratic in $t$. Both roots must be shown
-and the physical one selected; the second root is the extrapolated instant <em>before</em> release.
-This is worth marks: the option $-0.286$ s in Summer Test 2024 Q1 exists precisely for students
-who mishandle the sign of $v_0$.</p>
+<p>with the special cases $t_{\text{fall}}=\sqrt{2h/g}$ and $v_{\text{hit}}=\sqrt{2gh}$ for a body dropped from rest through a height $h$.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — free fall with constant g, negligible air resistance, uniform field, point body; g = 9.81 m/s² is the course default near Earth's surface.</p>
+<p><strong>Assumptions and validity.</strong> Requires (i) $g$ constant over the fall — true only for $h \ll R_\oplus \approx 6.37\times10^6$ m; (ii) negligible air resistance; (iii) a uniform field, no tidal effects; (iv) a point body. The mass-independence of the fall is <em>not</em> a logical consequence of $F=ma$ — it is empirical, and on Earth it is spoiled by air resistance, which is exactly why the Apollo 15 hammer and feather fell together on the Moon.</p>
+<p><strong>The two-root discipline.</strong> Setting $y=0$ gives a quadratic in $t$. Both roots must be shown and the physical one selected; the second root is the extrapolated instant <em>before</em> release. This is worth marks: the option $-0.286$ s in Summer Test 2024 Q1 exists precisely for students who mishandle the sign of $v_0$.</p>
 </div>
 </div>
 </div>
@@ -8076,11 +8085,9 @@ who mishandle the sign of $v_0$.</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="2.7-Relative-motion-in-one-dimension-(bridge)">2.7 Relative motion in one dimension (bridge)<a class="anchor-link" href="#2.7-Relative-motion-in-one-dimension-(bridge)">¶</a></h3><p>$$v_{AB} = v_A - v_B, \qquad a_{AB} = a_A - a_B$$</p>
-<p>In 1-D all velocities are signed scalars on the same axis, so the velocity of one object
-relative to another is an algebraic difference. For a head-on approach the <em>closing rate</em> is
-$v_1+v_2$ in magnitude, because the two velocities have opposite signs.</p><p><strong>Validity label:</strong> [DEFINITION] — relative velocity/acceleration in 1-D; valid only for inertial frames (the frame itself must not accelerate).</p>
-<p><strong>Assumptions and validity.</strong> Only for inertial frames (Galilean relativity): the frame itself
-must not be accelerating. Two-dimensional relative motion belongs to <code>kinematics-2d</code>.</p>
+<p>In 1-D all velocities are signed scalars on the same axis, so the velocity of one object relative to another is an algebraic difference. For a head-on approach the <em>closing rate</em> is $v_1+v_2$ in magnitude, because the two velocities have opposite signs.</p>
+<p><strong>Validity label:</strong> [DEFINITION] — relative velocity/acceleration in 1-D; valid only for inertial frames (the frame itself must not accelerate).</p>
+<p><strong>Assumptions and validity.</strong> Only for inertial frames (Galilean relativity): the frame itself must not be accelerating. Two-dimensional relative motion belongs to <code>kinematics-2d</code>.</p>
 <h3 id="2.8-Graph-relationships-%E2%80%94-the-highest-yield-revision-item">2.8 Graph relationships — the highest-yield revision item<a class="anchor-link" href="#2.8-Graph-relationships-%E2%80%94-the-highest-yield-revision-item">¶</a></h3><table>
 <thead>
 <tr>
@@ -8117,20 +8124,12 @@ must not be accelerating. Two-dimensional relative motion belongs to <code>kinem
 </tr>
 </tbody>
 </table>
-<p>Every one of the kinematics questions counted across the 2024 and 2025 papers is answered with
-one of these five rules. Note that the total <em>path length</em> is $\int|v|\,\mathrm{d}t$ — a
-different integral from the displacement.</p>
+<p>Every one of the kinematics questions counted across the 2024 and 2025 papers is answered with one of these five rules. Note that the total <em>path length</em> is $\int|v|\,\mathrm{d}t$ — a different integral from the displacement.</p>
 <h3 id="2.9-Numerical-and-analytical-method-used-in-this-notebook">2.9 Numerical and analytical method used in this notebook<a class="anchor-link" href="#2.9-Numerical-and-analytical-method-used-in-this-notebook">¶</a></h3><ul>
 <li><strong>Analytic</strong> formulas for the constant-$a$ motion (exact within the ideal model).</li>
-<li><strong>Symbolic</strong> derivation with SymPy: the five equations are shown to be mutually consistent
-(solve E8 for $v$, substitute into E9, and recover E11 and E12 identically), and the ground
-quadratic is solved exactly.</li>
-<li><strong>Numerical</strong> verification with <code>scipy.integrate.solve_ivp</code> on the ODE system
-$\dot x = v,\ \dot v = a$, which makes no use of the closed-form solution and therefore
-provides an independent check. The course's own notebook idiom of a velocity-Verlet loop is
-kept as well and shown to agree.</li>
-<li><strong>Uncertainty</strong> propagation by quadrature of the partial derivatives of
-$t = (v_0+\sqrt{v_0^2+2gy_0})/g$, reproducing the official $\pm0.011$ s of Summer Test 2024 Q1.</li>
+<li><strong>Symbolic</strong> derivation with SymPy: the five equations are shown to be mutually consistent (solve E8 for $v$, substitute into E9, and recover E11 and E12 identically), and the ground quadratic is solved exactly.</li>
+<li><strong>Numerical</strong> verification with <code>scipy.integrate.solve_ivp</code> on the ODE system $\dot x = v,\ \dot v = a$, which makes no use of the closed-form solution and therefore provides an independent check. The course's own notebook idiom of a velocity-Verlet loop is kept as well and shown to agree.</li>
+<li><strong>Uncertainty</strong> propagation by quadrature of the partial derivatives of $t = (v_0+\sqrt{v_0^2+2gy_0})/g$, reproducing the official $\pm0.011$ s of Summer Test 2024 Q1.</li>
 </ul>
 </div>
 </div>
@@ -8671,7 +8670,7 @@ RC car: L = 500.0 m, v_max = 10.0 m/s, a_acc = 1.00, a_brake = 2.00 m/s^2
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cbb92922">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a9034dca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8752,7 +8751,7 @@ closed form L/vmax + 1/2 vmax(1/a_acc + 1/a_brake) = 57.5000 s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b407af3c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e5c15c48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9619,7 +9618,7 @@ official: v = sqrt(g R) at the centre; the brief quotes 7.91e3 m/s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5d1ed4c0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=623a316f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9771,7 +9770,7 @@ meeting height: 80.380 m  -&gt; official key I) 80.4 m
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=96a0ea4a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ad8c7abf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9911,7 +9910,7 @@ Self-check inputs
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ad2f0c7d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=10c9f2cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10204,7 +10203,7 @@ landing time from sqrt(2h/g)   : 1.609097480 s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e33bdf09">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e1419cbf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

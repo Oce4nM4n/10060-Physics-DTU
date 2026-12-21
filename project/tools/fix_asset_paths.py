@@ -1,33 +1,27 @@
-"""Repair the relative depth of shared-asset and homepage references in topic pages.
+"""Repair the relative depth of shared-asset and homepage references in HTML pages.
 
 WHY THIS EXISTS
 ---------------
-A topic page lives at ``project/web/topics/<slug>/index.html`` - TWO levels below
-``project/web/``.  The shared assets live at ``project/web/assets/...`` and the
-homepage at ``project/web/index.html``.  The correct references are therefore::
+Shared assets live at ``project/web/assets/...`` and the homepage at
+``project/web/index.html``.  A page's reference must climb exactly as many
+levels as the page sits below ``project/web/``:
 
-    ../../assets/css/physics.css
-    ../../assets/js/physics.js
-    ../../assets/vendor/katex/katex.min.css
-    ../../index.html
+  * ``project/web/index.html`` (depth 0)          ->  ``assets/...``, ``index.html``
+  * ``project/web/cheatsheets/x.html`` (depth 1)  ->  ``../assets/...``, ``../index.html``
+  * ``project/web/topics/<slug>/index.html`` (depth 2) -> ``../../assets/...``, ``../../index.html``
 
-The first draft of the topic template (and of the build prompt) used ``../assets/``
-and ``../index.html``, which resolve to ``project/web/topics/assets/...`` and
-``project/web/topics/index.html`` - neither of which exists.  Every page built
-from that template therefore rendered with no stylesheet, no KaTeX and no
-physics.js, so no calculator or simulation worked.
-
-This tool rewrites ONLY the exact wrong forms, in ``href``/``src`` attributes:
-
-    href="../assets/...   ->  href="../../assets/...
-    src="../assets/...    ->  src="../../assets/...
-    href="../index.html  ->  href="../../index.html
-    src="../index.html   ->  src="../../index.html"
+Wrong-depth references point at directories that do not exist, so the page
+renders with no stylesheet, no KaTeX and no physics.js.  The first topic
+template used ``../assets/`` at depth 2; the cheatsheet / quick-recap / glossary
+pages used bare ``assets/`` at depth 1.  This tool computes the required depth
+for every page under the web root and rewrites any ``href``/``src`` whose
+leading ``../`` count does not match.
 
 It deliberately leaves alone:
 
-  * ``../<other-slug>/index.html``  - sibling topic links (one level up is right)
-  * ``../../notebooks/...``          - notebook links (already correct)
+  * ``../<other-slug>/index.html``  - sibling links (the path does not start
+                                       with ``assets/`` or ``index.html``)
+  * ``../../notebooks/...``         - notebook links
   * ``#anchor`` and absolute URLs
 
 Run with:
@@ -48,21 +42,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# (wrong, right) pairs - anchored on the attribute name so sibling links such
-# as href="../kinematics-1d/index.html" can never match.
-RULES = [
-    (re.compile(r'(?P<q>["\'])(\.\./)(assets/)'), r'\g<q>../../\g<3>'),
-    (re.compile(r'(?P<q>["\'])(\.\./)(index\.html)'), r'\g<q>../../\g<3>'),
-]
-
-
-def fix_text(text: str) -> tuple[str, int]:
-    """Apply every rule; return the new text and the number of replacements."""
+def _fix_refs(text: str, depth: int) -> tuple[str, int]:
+    """Rewrite href/src assets/ and index.html refs to the right depth."""
+    prefix = "../" * depth
     n = 0
-    for pat, repl in RULES:
-        text, k = pat.subn(repl, text)
-        n += k
-    return text, n
+
+    def repl(m: re.Match) -> str:
+        nonlocal n
+        quote, value = m.group("q"), m.group("value")
+        target = re.match(r"((?:\.\./)*)(assets/|index\.html(?:$|[#?]))", value)
+        if not target:
+            return m.group(0)
+        fixed = prefix + target.group(2) + value[target.end():]
+        if fixed != value:
+            n += 1
+        return f"{m.group('attr')}={quote}{fixed}{quote}"
+
+    out = re.sub(
+        r'(?P<attr>href|src)\s*=\s*(?P<q>["\'])(?P<value>[^"\']*)(?P=q)',
+        repl, text)
+    return out, n
+
+
+def fix_text(text: str, depth: int = 2) -> tuple[str, int]:
+    """Apply the depth rule for a page ``depth`` levels below the web root."""
+    return _fix_refs(text, depth)
 
 
 def main() -> int:
@@ -85,50 +89,49 @@ def main() -> int:
 
     rows = []
     total = 0
-    for idx in sorted(topics.glob("*/index.html")):
-        raw = idx.read_text(encoding="utf-8", errors="replace")
-        new, k = fix_text(raw)
-        rel = idx.relative_to(ROOT) if idx.is_relative_to(ROOT) else idx
+    for p in sorted(web.rglob("*.html")):
+        try:
+            rel_p = p.relative_to(web)
+        except ValueError:            # pragma: no cover
+            continue
+        depth = len(rel_p.parts) - 1
+        raw = p.read_text(encoding="utf-8", errors="replace")
+        new, k = fix_text(raw, depth)
+        rel = p.relative_to(ROOT) if p.is_relative_to(ROOT) else p
         if k:
             total += k
             rows.append({"file": str(rel), "replacements": k})
             print(f"{'fixed' if args.apply else 'NEEDS FIX':<9s} {k:>3d}  {rel}")
             if args.apply:
-                idx.write_text(new, encoding="utf-8")
-        else:
-            print(f"{'ok':<9s}   0  {rel}")
+                p.write_text(new, encoding="utf-8")
 
     # Any leftover wrong form anywhere under the web root is a hard failure.
-    #
-    # DEPTH MATTERS.  A topic page lives TWO levels below the web root
-    # (web/topics/<slug>/index.html) and therefore needs "../../assets/...".
-    # The central pages live ONE level below it (web/exams/index.html,
-    # web/exercises/index.html, web/notebooks/index.html) and need
-    # "../assets/...".  The homepage itself sits AT the root and needs
-    # "assets/...".  Flagging a correct one-level reference as a leftover
-    # would make this tool report the very pages it must not touch, so the
-    # expected depth is computed per file.
     leftovers = []
     for p in sorted(web.rglob("*.html")):
         try:
-            rel = p.relative_to(web)
+            rel_p = p.relative_to(web)
         except ValueError:            # pragma: no cover
             continue
-        depth = len(rel.parts) - 1      # directories between the file and web/
+        depth = len(rel_p.parts) - 1
         txt = p.read_text(encoding="utf-8", errors="replace")
-        # any "../"*k + "assets/" or "../"*k + "index.html" whose k does not
-        # equal the file's depth points at the wrong directory
-        for m in re.finditer(r'(["\'])((\.\./)+)(assets/|index\.html)', txt):
-            ups = len(m.group(2)) // 3
+        for m in re.finditer(
+                r'(?:href|src)\s*=\s*(["\'])([^"\']+)\1', txt):
+            value = m.group(2)
+            if value.startswith(("http://", "https://", "mailto:", "data:", "javascript:", "//")):
+                continue
+            target = re.match(r"((?:\.\./)*)(assets/|index\.html(?:$|[#?]))", value)
+            if not target:
+                continue
+            ups = target.group(1).count("../")
             if ups != depth:
                 leftovers.append(
-                    f"{p.relative_to(ROOT)}: {m.group(0)} "
+                    f"{p.relative_to(ROOT)}: {value} "
                     f"(this page is {depth} level(s) below the web root)")
 
     out = Path(args.report) if args.report else ROOT / "project" / "docs" / "asset-path-fix-report.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
-        "web_root": str(web),
+        "web_root": str(web.relative_to(ROOT)) if web.is_relative_to(ROOT) else str(web),
         "applied": bool(args.apply),
         "files_changed": rows,
         "total_replacements": total,

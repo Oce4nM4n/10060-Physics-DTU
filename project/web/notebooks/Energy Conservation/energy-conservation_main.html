@@ -7860,8 +7860,7 @@ second (s), radian (rad) unless a cell prints degrees.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2>
-<p>By the end of this notebook you should be able to:</p>
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
 <ul>
 <li>state when mechanical energy is conserved and when it is not, and identify the conservative and non-conservative forces in a problem;</li>
 <li>apply $E = K + U = \text{constant}$ to find speeds, heights and spring compressions from energy bookkeeping;</li>
@@ -7879,8 +7878,7 @@ second (s), radian (rad) unless a cell prints degrees.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
-<ul>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
 <li><strong>Energy is conserved.</strong> The total energy of an isolated system never changes; it only transforms between forms (kinetic, potential, thermal, …).</li>
 <li><strong>Mechanical energy.</strong> When only conservative forces (gravity, ideal springs) act, $E=K+U$ is constant along the motion.</li>
 <li><strong>Potential energy.</strong> Gravitational $U_g=mgh$ (near surface) and elastic $U_s=\tfrac12kx^2$ are energies of position; only differences $\Delta U$ matter since the zero is arbitrary.</li>
@@ -7897,8 +7895,7 @@ second (s), radian (rad) unless a cell prints degrees.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2>
-<table>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
 <tr>
 <th>Quantity</th>
@@ -7962,41 +7959,75 @@ second (s), radian (rad) unless a cell prints degrees.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-energy-conservation">Concept explainer — energy conservation</h2>
-<h3 id="explainer-energy-conservation-what">What this concept is</h3>
-<p>Energy conservation states that the total energy of an isolated system never changes — energy can be transformed from one form to another (kinetic, potential, thermal, electrical, chemical) or transferred between objects, but it is never created or destroyed. For a mass moving under gravity alone, mechanical energy $E = K + U$ stays constant: as the body falls, gravitational potential energy $U=mgh$ converts into kinetic energy $K=\tfrac12mv^2$, and as it rises the reverse happens. The sum $K+U$ is the same at every point, provided only conservative forces (gravity, ideal springs) act.</p>
-<h3 id="explainer-energy-conservation-why">Why it matters</h3>
-<p>Conservation of energy lets you predict motion without ever calculating forces or accelerations — a roller-coaster's speed at the bottom of a hill, a pendulum's height on the far side, or a satellite's orbit all follow from energy bookkeeping. It underlies engines, batteries, food metabolism and climate models: every process is an energy transformation with a fixed total budget.</p>
-<h3 id="explainer-energy-conservation-basics">Basics — a worked numeric example</h3>
-<p>A 2 kg mass is released from rest at a height $h=5.0$ m above the ground. Find its speed just before impact, ignoring air resistance.</p>
+<h2 id="Concept-explainer-%E2%80%94-energy-conservation">Concept explainer — energy conservation<a class="anchor-link" href="#Concept-explainer-%E2%80%94-energy-conservation">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Energy conservation states that the total energy of an isolated system never changes — energy can be transformed from one form to another (kinetic, potential, thermal, electrical, chemical) or transferred between objects, but it is never created or destroyed. For a mass moving under gravity alone, mechanical energy $E = K + U$ stays constant: as the body falls, gravitational potential energy $U=mgh$ converts into kinetic energy $K=\tfrac12mv^2$, and as it rises the reverse happens. The sum $K+U$ is the same at every point, provided only conservative forces (gravity, ideal springs) act.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Conservation of energy lets you predict motion without ever calculating forces or accelerations — a roller-coaster's speed at the bottom of a hill, a pendulum's height on the far side, or a satellite's orbit all follow from energy bookkeeping. It underlies engines, batteries, food metabolism and climate models: every process is an energy transformation with a fixed total budget.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A 2 kg mass is released from rest at a height $h=5.0$ m above the ground. Find its speed just before impact, ignoring air resistance.</p>
 <p>Initial state: $K_i=0$ (released from rest), $U_i=mgh=(2)(9.81)(5.0)=98.1$ J. Total $E_i\approx98$ J.</p>
 <p>Just before impact: $U_f=0$ (taking ground as $h=0$), so by conservation $K_f=E_i\approx98$ J.</p>
 <p>Solve $\tfrac12mv^2=98.1$ J: $v=\sqrt{2\times98.1/2}=\sqrt{98.1}\approx9.9$ m/s downward.</p>
 <p>Check at an intermediate height $h=2.5$ m: $U=(2)(9.81)(2.5)=49.05$ J, so $K=98.1-49.05=49.05\approx49$ J and $v=\sqrt{2\times49.05/2}=\sqrt{49.05}\approx7.0$ m/s — consistent with energy split evenly between potential and kinetic at the halfway point.</p>
-<h3 id="explainer-energy-conservation-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Conservative forces only.</strong> $E=K+U$ is constant only when non-conservative forces (friction, air resistance, applied pushes) do no work. Friction turns mechanical energy into thermal energy, which is not recoverable as bulk motion.</li>
 <li><strong>Potential energy has an arbitrary zero.</strong> Only differences $\Delta U$ matter; choosing the ground, the tabletop or infinity as $U=0$ shifts all values but leaves $\Delta U$ and all predictions unchanged.</li>
 <li><strong>Define the system.</strong> Gravitational potential energy belongs to the mass–Earth system, not the mass alone. If you omit Earth, energy appears not to be conserved for the falling mass.</li>
 <li><strong>Energy conservation $\neq$ "saving energy."</strong> In physics it means total energy is constant; "energy conservation" in everyday usage means reducing consumption, a different idea.</li>
 <li><strong>Work by non-conservative forces.</strong> When friction or a person acts, $\Delta E = W_{\rm nc}$ (change in mechanical energy equals non-conservative work), not $\Delta E=0$.</li>
 </ul>
-<h3 id="explainer-energy-conservation-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$E=K+U$</td><td>Total mechanical energy</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$K=\tfrac12mv^2$</td><td>Kinetic energy</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$U=mgh$</td><td>Gravitational potential energy near Earth's surface</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$U=\tfrac12kx^2$</td><td>Elastic potential energy of an ideal spring</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$W_{\rm nc}$</td><td>Work done by non-conservative forces</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$\Delta E=W_{\rm nc}$</td><td>Change in mechanical energy equals non-conservative work</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$g$</td><td>Gravitational field strength</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr>
+<td>$E=K+U$</td>
+<td>Total mechanical energy</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$K=\tfrac12mv^2$</td>
+<td>Kinetic energy</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$U=mgh$</td>
+<td>Gravitational potential energy near Earth's surface</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$U=\tfrac12kx^2$</td>
+<td>Elastic potential energy of an ideal spring</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$W_{\rm nc}$</td>
+<td>Work done by non-conservative forces</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$\Delta E=W_{\rm nc}$</td>
+<td>Change in mechanical energy equals non-conservative work</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$g$</td>
+<td>Gravitational field strength</td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-energy-conservation-recap">Quick recap</h3>
-<p>For an isolated system acted on only by conservative forces, total mechanical energy $E=K+U$ is constant — potential energy converts to kinetic energy and back as a body moves, with no net loss. Non-conservative forces such as friction convert mechanical energy into thermal energy, so then $\Delta E=W_{\rm nc}$ rather than zero. Potential energy's zero point is arbitrary; only changes matter. Always state the system (include Earth for gravity) and check whether friction or applied forces are present before assuming $K+U$ is fixed.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>For an isolated system acted on only by conservative forces, total mechanical energy $E=K+U$ is constant — potential energy converts to kinetic energy and back as a body moves, with no net loss. Non-conservative forces such as friction convert mechanical energy into thermal energy, so then $\Delta E=W_{\rm nc}$ rather than zero. Potential energy's zero point is arbitrary; only changes matter. Always state the system (include Earth for gravity) and check whether friction or applied forces are present before assuming $K+U$ is fixed.</p>
 </div>
 </div>
 </div>
@@ -8007,36 +8038,25 @@ second (s), radian (rad) unless a cell prints degrees.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><p>Everything below is the content of Chapter 8 of* Fundamentals of Physics *and of Chapter 4 ("Work and
-energy") of the course formula booklet; the notation follows Lecture 9.</p>
+<h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><p>Everything below is the content of Chapter 8 of* Fundamentals of Physics *and of Chapter 4 ("Work and energy") of the course formula booklet; the notation follows Lecture 9.</p>
 <h3 id="2.1-Conservative-and-non-conservative-forces">2.1 Conservative and non-conservative forces<a class="anchor-link" href="#2.1-Conservative-and-non-conservative-forces">¶</a></h3><p>A force is <strong>conservative</strong> if the work it does around <em>any closed path</em> is zero,</p>
 <p>$$\oint_C \vec F\cdot d\vec r = 0 .$$</p>
 <p><strong>Validity label:</strong> [DEFINITION] — a conservative force is defined by zero closed-path work; this is the defining property, not an assumption-dependent formula.</p>
 <p>Two consequences are used all the time in this topic:</p>
 <ul>
-<li><strong>Path independence</strong> — the work of a conservative force between two points <code>A</code> and <code>B</code> is the same
-for every route between them, so a <em>potential energy</em> <code>U</code> exists with <code>ΔU = −W_cons</code>.</li>
-<li><strong>Reversibility</strong> — the work can be stored and given back, so potential energy can be converted into
-kinetic energy and back (gravity going up and coming down). Friction cannot do this: it turns
-mechanical energy into internal energy, which does not flow back.</li>
+<li><strong>Path independence</strong> — the work of a conservative force between two points <code>A</code> and <code>B</code> is the same for every route between them, so a <em>potential energy</em> <code>U</code> exists with <code>ΔU = −W_cons</code>.</li>
+<li><strong>Reversibility</strong> — the work can be stored and given back, so potential energy can be converted into kinetic energy and back (gravity going up and coming down). Friction cannot do this: it turns mechanical energy into internal energy, which does not flow back.</li>
 </ul>
-<p>Gravity (<code>F = − m g</code>) and the Hookean spring (<code>F = − k x</code>) are conservative. Kinetic friction
-(<code>F = − μk N</code>) and air drag are not.</p>
-<h3 id="2.2-The-two-statements-the-exam-asks-for">2.2 The two statements the exam asks for<a class="anchor-link" href="#2.2-The-two-statements-the-exam-asks-for">¶</a></h3><p><strong>Statement A — conservation of mechanical energy.</strong> If <em>every</em> force acting on the body is conservative,
-then</p>
+<p>Gravity (<code>F = − m g</code>) and the Hookean spring (<code>F = − k x</code>) are conservative. Kinetic friction (<code>F = − μk N</code>) and air drag are not.</p>
+<h3 id="2.2-The-two-statements-the-exam-asks-for">2.2 The two statements the exam asks for<a class="anchor-link" href="#2.2-The-two-statements-the-exam-asks-for">¶</a></h3><p><strong>Statement A — conservation of mechanical energy.</strong> If <em>every</em> force acting on the body is conservative, then</p>
 <p>$$\Delta K + \Delta U = 0 \quad\Longleftrightarrow\quad K_1 + U_1 = K_2 + U_2 .$$</p>
 <p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — conservation of mechanical energy holds when only conservative forces act (no friction, no drag, no applied non-conservative forces); near-Earth constant $g$, Hooke's law valid, point-mass model with no rotation.</p>
-<p><em>Validity conditions:</em> all forces conservative (no friction, no drag); constant <code>g</code> (near Earth's
-surface); Hooke's law valid for the spring; point-mass (particle) model, no rotation; <code>U</code> measured
-relative to a fixed reference level.</p>
-<p><strong>Statement B — the extended energy theorem (energy balance).</strong> For a closed system that includes the
-body <em>and</em> its environment,</p>
+<p><em>Validity conditions:</em> all forces conservative (no friction, no drag); constant <code>g</code> (near Earth's surface); Hooke's law valid for the spring; point-mass (particle) model, no rotation; <code>U</code> measured relative to a fixed reference level.</p>
+<p><strong>Statement B — the extended energy theorem (energy balance).</strong> For a closed system that includes the body <em>and</em> its environment,</p>
 <p>$$\Delta K + \Delta U = E_{\text{int}} = W_{\text{nc}},$$</p>
 <p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — the energy balance (first law of thermodynamics for a closed system) holds universally when the system boundary is drawn to include everything exchanging energy with it.</p>
-<p>where <code>E_int</code> is the internal (thermal) energy generated and <code>W_nc</code> is the work done by <em>all</em>
-non-conservative forces along the chosen path.</p>
-<p><em>Validity conditions:</em> the system must be closed (no energy leaves it); <code>E_int ≥ 0</code> for dissipative
-forces; <code>W_nc</code> is path dependent, so it must always be evaluated along the actual route.</p>
+<p>where <code>E_int</code> is the internal (thermal) energy generated and <code>W_nc</code> is the work done by <em>all</em> non-conservative forces along the chosen path.</p>
+<p><em>Validity conditions:</em> the system must be closed (no energy leaves it); <code>E_int ≥ 0</code> for dissipative forces; <code>W_nc</code> is path dependent, so it must always be evaluated along the actual route.</p>
 <h3 id="2.3-The-quantities-used">2.3 The quantities used<a class="anchor-link" href="#2.3-The-quantities-used">¶</a></h3><table>
 <thead>
 <tr>
@@ -8175,7 +8195,7 @@ official course answer is checked against it in section 9.</p>
 
 <span class="n">FIG_DIR</span> <span class="o">=</span> <span class="n">_notebook_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"figures"</span>
 <span class="n">FIG_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"numpy </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">, scipy/sympy ready; figures -&gt; </span><span class="si">{</span><span class="n">FIG_DIR</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"numpy </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">, scipy/sympy ready; figures -&gt; </span><span class="si">{</span><span class="n">FIG_DIR</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">FIG_DIR</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8188,7 +8208,7 @@ official course answer is checked against it in section 9.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>numpy 2.4.6, scipy/sympy ready; figures -&gt; /Users/ayushman/02-Resources/Physics/project/notebooks/Energy Conservation/figures
+<pre>numpy 2.4.6, scipy/sympy ready; figures -&gt; Energy Conservation/figures
 </pre>
 </div>
 </div>

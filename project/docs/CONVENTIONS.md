@@ -7,7 +7,7 @@ Every parallel agent builds against it. Do not deviate without a strong reason.
 
 ## 0. Project root and layout
 
-Repository root: `/Users/ayushman/02-Resources/Physics`
+Repository root: `<repo-root>`
 
 ```
 project/

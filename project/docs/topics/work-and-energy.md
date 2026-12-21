@@ -867,16 +867,16 @@ Caveat: this paper has no answer key in the workspace; the +399 J value is my ow
 
 ## 10. Notebook plan
 
-**Target:** `/Users/ayushman/02-Resources/Physics/project/notebooks/Work and Energy/work-and-energy_main.ipynb`
+**Target:** `project/notebooks/Work and Energy/work-and-energy_main.ipynb`
 (the directory `project/notebooks/Work and Energy/` exists and is currently empty). The nine mandatory
 sections from `project/docs/CONVENTIONS.md` §8 must appear in order.
 
 **Notebooks to reuse as the donors (do not start from scratch):**
-- `/Users/ayushman/02-Resources/Physics/content/Work_and_Energy/Work and Energy.ipynb` — the filled course
+- `content/Work_and_Energy/Work and Energy.ipynb` — the filled course
   notebook (40 cells: 21 code, 7 plots). It already contains every numeric result quoted below.
-- `/Users/ayushman/02-Resources/Physics/Unfilled Notebooks/Work and Energy.ipynb` — the blank student variant
+- `Unfilled Notebooks/Work and Energy.ipynb` — the blank student variant
   of the same notebook (same 662-line structure, same cell order); use it for the "try it yourself" copy.
-- `/Users/ayushman/02-Resources/Physics/springContent/Work and Energy.ipynb` — a third variant to check for
+- `springContent/Work and Energy.ipynb` — a third variant to check for
   extra spring/pendulum material before writing new cells.
 
 **Section-by-section plan (mapping to the existing cells):**

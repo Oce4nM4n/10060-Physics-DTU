@@ -90,7 +90,7 @@ FIX: Print 'n/a (probe within 2 mm of a charge)' when g is null instead of 0.000
 PROBLEM: The symbol definitions do not match the equation: the dl defines r1, r2 as 'distances from the test charge to the two sources' and r-hat1, r-hat2 as 'corresponding unit vectors', but the equation adds F_{2<-1} + F_{3<-2}, i.e. forces on two different charges from two different sources (r1 = r12 between q1 and q2, r2 = r23 between q2 and q3; r-hat1 points from q1 to q2, r-hat2 from q2 to q3).
 FIX: Redefine in the dl: $r_1, r_2$ = separation of the pair in each term ($r_{12}$ and $r_{23}$) [m] [\mathsf{L}]; $\hat r_1, \hat r_2$ = unit vectors along those separations, from the source charge to the charge on which the force acts [dimensionless].
 
---- [NIT] notebook @ /Users/ayushman/02-Resources/Physics/project/notebooks/Electromagnetism/electric-charges-fields_main.ipynb, cell 26 (section 6.5), second subplot ax2
+--- [NIT] notebook @ project/notebooks/Electromagnetism/electric-charges-fields_main.ipynb, cell 26 (section 6.5), second subplot ax2
 PROBLEM: CONVENTIONS §8 requires every plot to have a legend; the ax2 panel (relative deviation of K+U) has a title, both axis labels and a grid but no legend, while its sibling panel ax1 has one.
 FIX: Give the ax2 plot a label and legend: ax2.plot(times_ns, relative_drift, color='purple', linewidth=2.0, label='relative drift of K + U'); then ax2.legend(fontsize=9).
 

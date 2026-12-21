@@ -63,8 +63,8 @@ and the files inside this repository.
 
 ## Additional finding from the GLOBAL verifier (`verify:global`)
 
-[MAJOR] physics @ /Users/ayushman/02-Resources/Physics/project/web/topics/sources-magnetic-field/index.html lines 2019 and 4398 (December 2024 exam item DEC2024-Q24)
-PROBLEM: The official answer for Dec 2024 Q24 is printed as "I = 2Bl/mg" (line 2019: "official answer <strong>B) \(I = 2Bl/mg\)</strong>"; line 4398: "<strong>B)</strong> $I = 2Bl/mg$"). That is the INVERSE of the correct answer: 2Bl/mg has units of A^-1 (B[l]/[m][g] = T*m / (kg*m/s^2) = 1/A), not amperes. The correct value, from the balance B*I*l = 2mg (the lower pulley carries two strands, so the tension is 2mg), is I = 2mg/(Bl), which has units of A. The extracted paper text confirms option B is I = 2mg/(Bl): "/Users/ayushman/02-Resources/Physics/project/extracted/text/10060_Physics_Polytechnical_Foundation_Spring_2026_12102026_601_PM_202412_Exam_pdf.txt" (option B = 2mg/Bl; option C = 2Bl/mg, which is the distractor the page has mistakenly printed as the key). The same page therefore contradicts /Users/ayushman/02-Resources/Physics/project/web/topics/magnetic-fields-forces/index.html, which gives the same item correctly as 2mg/(Bl) (lines 174, 2025, 2955). A student who trusts sources-magnetic-field will compute a dimensionally meaningless current for the exam's most heavily analysed magnetic-force item.
+[MAJOR] physics @ project/web/topics/sources-magnetic-field/index.html lines 2019 and 4398 (December 2024 exam item DEC2024-Q24)
+PROBLEM: The official answer for Dec 2024 Q24 is printed as "I = 2Bl/mg" (line 2019: "official answer <strong>B) \(I = 2Bl/mg\)</strong>"; line 4398: "<strong>B)</strong> $I = 2Bl/mg$"). That is the INVERSE of the correct answer: 2Bl/mg has units of A^-1 (B[l]/[m][g] = T*m / (kg*m/s^2) = 1/A), not amperes. The correct value, from the balance B*I*l = 2mg (the lower pulley carries two strands, so the tension is 2mg), is I = 2mg/(Bl), which has units of A. The extracted paper text confirms option B is I = 2mg/(Bl): "project/extracted/text/10060_Physics_Polytechnical_Foundation_Spring_2026_12102026_601_PM_202412_Exam_pdf.txt" (option B = 2mg/Bl; option C = 2Bl/mg, which is the distractor the page has mistakenly printed as the key). The same page therefore contradicts project/web/topics/magnetic-fields-forces/index.html, which gives the same item correctly as 2mg/(Bl) (lines 174, 2025, 2955). A student who trusts sources-magnetic-field will compute a dimensionally meaningless current for the exam's most heavily analysed magnetic-force item.
 FIX: Replace the expression at both locations with the official value. Line 2019: change "official answer <strong>B) \(I = 2Bl/mg\)</strong>" to "official answer <strong>B) \(I = 2mg/(Bl)\)</strong>". Line 4398: change "<strong>B)</strong> $I = 2Bl/mg$" to "<strong>B)</strong> $I = 2mg/(Bl)$". (Optionally add the one-line balance used: $F = BIl = 2mg \Rightarrow I = 2mg/(Bl)$.)
 
 
@@ -93,5 +93,5 @@ the card's `<div class="f-meta">` block.
   `— (fundamental law)` / `— (definition)` / `— (mathematical identity)` /
   `— (empirical law)`. Match the dialect of THIS brief, not another topic's.
 * Verify with
-  `cd /Users/ayushman/02-Resources/Physics && .venv/bin/python -I project/tools/check_status_labels.py --slug <slug>`
+  `cd <repo-root> && .venv/bin/python -I project/tools/check_status_labels.py --slug <slug>`
   and report the final `gaps` count (it must be 0).

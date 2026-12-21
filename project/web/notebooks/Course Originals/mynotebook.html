@@ -7785,26 +7785,121 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-mynotebook">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=mynotebook-sections-001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt"></div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="four-small-computations-with-uncertainties">Four small computations with uncertainties</h2>
-<p>This notebook is scratch working, not a lesson: four code cells with no explanatory text of their own. It (1) computes the fall time of an object thrown upward from a height with uncertain inputs, (2) checks whether a value lies within two standard deviations of a small measured set, (3) fits a power law by linear regression on logarithmic axes, and (4) extracts <i>g</i> from a pendulum <i>T</i><sup>2</sup>-versus-<i>l</i> regression. Where the code needs a number for <i>g</i> it uses \(9.82\ \mathrm{m/s^2}\); the course standard is \(g = 9.81\ \mathrm{m/s^2}\). This note changes no code or stored output.</p>
-<h3>Key relations</h3>
-<ul>
-<li>Constant-acceleration fall: \(y(t) = H_0 + v_0 t - \tfrac12 g t^2\), solved at \(y = 0\) for the positive root, \(t = \bigl(v_0 + \sqrt{v_0^2 + 2gH_0}\bigr)/g\). <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS &mdash; constant acceleration, no air resistance; the quadratic formula is a MATHEMATICAL IDENTITY and the positive root is the physical one (\(t &gt; 0\)).</em></li>
-<li>Standard score: \(z = (x - \bar x)/s\); &ldquo;within two standard deviations&rdquo; means \(|z| &lt; 2\). <em>Validity: DEFINITION of \(\bar x\), \(s\) and \(z\); the two-standard-deviation rule is a convention, not a law.</em></li>
-<li>Power law by log-log regression: \(y = a x^b \iff \ln y = \ln a + b\ln x\), so the slope of \(\ln y\) versus \(\ln x\) is the exponent \(b\). <em>Validity: MATHEMATICAL IDENTITY for positive \(x, y\); treating the logged data as linear with additive error is an APPROXIMATION.</em></li>
-<li>Pendulum gravity: \(g = 4\pi^2/k\) from the slope \(k\) of \(T^2\) against \(l\), with \(T = 2\pi\sqrt{l/g}\) underneath. <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS &mdash; small-angle pendulum; first-order propagation \(u_g = g(u_k/k)\) is an APPROXIMATION.</em></li>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
+<li>Compute the fall time of an object thrown upward from a height with uncertain inputs.</li>
+<li>Check whether a value lies within two standard deviations of a small measured set.</li>
+<li>Fit a power law by linear regression on logarithmic axes.</li>
+<li>Extract $g$ from a pendulum $T^2$-versus-$l$ regression.</li>
+<li>Apply the course standard $g = 9.81\,\mathrm{m/s^2}$ and recognise when code uses a different value.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Constant-acceleration fall.</strong> An object thrown vertically under gravity has $y(t) = H_0 + v_0t - \tfrac12gt^2$. Solving $y=0$ gives the positive root $t = (v_0 + \sqrt{v_0^2 + 2gH_0})/g$.</li>
+<li><strong>Standard score.</strong> $z = (x - \bar x)/s$ measures how many standard deviations a value is from the mean; $|z| < 2$ is the "within two standard deviations" rule.</li>
+<li><strong>Power law by log-log regression.</strong> $y = ax^b$ becomes $\ln y = \ln a + b\ln x$ — a straight line whose slope is the exponent $b$.</li>
+<li><strong>Pendulum gravity.</strong> $T = 2\pi\sqrt{l/g}$ implies $g = 4\pi^2/k$ from the slope $k$ of $T^2$ vs $l$.</li>
+<li><strong>Uncertainty propagation.</strong> First-order propagation converts fit and measurement uncertainties into uncertainties on derived quantities.</li>
 </ul>
-<h3>Worked examples (paraphrased from the notebook's own numbers)</h3>
-<ul>
-<li>Fall: \(H_0 = 1.60 \pm 0.05\) m, \(v_0 = 4.20 \pm 0.05\) m/s, \(g = 9.82 \pm 0.01\ \mathrm{m/s^2}\) give \(t \approx 1.141 \pm 0.011\) s (the notebook prints 1.141+/-0.011).</li>
-<li>Consistency check: for \([20.1, 20.2, 20.5, 19.8]\) the value 20.6 is about 1.8 standard deviations from the mean &mdash; within two standard deviations.</li>
-<li>Log-log slope: the logged pairs regress to a slope of about \(-0.5006 \pm 0.0002\), consistent with an inverse-square-root dependence.</li>
-<li>Pendulum: lengths 0.25, 0.50, 0.75, 1.00 m and periods 1.04, 1.43, 1.74, 2.01 s give slope \(k = 3.943 \pm 0.031\ \mathrm{s^2/m}\), hence \(g = 4\pi^2/k \approx 10.01 \pm 0.08\ \mathrm{m/s^2}\), versus the course standard \(9.81\ \mathrm{m/s^2}\).</li>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
+<tbody>
+<tr>
+<td>$y(t) = H_0 + v_0t - \tfrac12gt^2$</td>
+<td>Vertical position under constant acceleration</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — constant $g$, no air resistance</td>
+</tr>
+<tr>
+<td>$t = (v_0 + \sqrt{v_0^2 + 2gH_0})/g$</td>
+<td>Positive root for fall time when $y=0$</td>
+<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span> — quadratic formula; physical root is $t>0$</td>
+</tr>
+<tr>
+<td>$z = (x - \bar x)/s$</td>
+<td>Standard score (z-score)</td>
+<td><span class="badge badge-info">DEFINITION</span> of mean and standard deviation</td>
+</tr>
+<tr>
+<td>$y = ax^b \iff \ln y = \ln a + b\ln x$</td>
+<td>Power law linearised by log-log transform</td>
+<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span> for $x,y>0$; linear fit with additive error is an APPROXIMATION</td>
+</tr>
+<tr>
+<td>$g = 4\pi^2/k$</td>
+<td>Gravity from pendulum $T^2$-vs-$l$ slope</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — small-angle pendulum</td>
+</tr>
+<tr>
+<td>$u_g = g(u_k/k)$</td>
+<td>First-order uncertainty in $g$</td>
+<td><span class="badge badge-low">APPROXIMATION</span> — first-order propagation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="Concept-explainer-mynotebook">Concept explainer — computations with uncertainties and pendulum $g$<a class="anchor-link" href="#Concept-explainer-mynotebook">¶</a></h2>
+<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>This notebook runs four small computations: (1) fall time with uncertain inputs, (2) consistency check within two standard deviations, (3) power-law fit by log-log regression, and (4) extracting $g$ from a pendulum $T^2$-versus-$l$ regression. It demonstrates uncertainty propagation and regression techniques.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Uncertainty analysis and regression are essential experimental skills. Knowing how to propagate uncertainties through formulas and how to fit power laws by linearising them is fundamental to lab work and data analysis in physics.</p>
+<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Fall: $H_0 = 1.60 \pm 0.05$ m, $v_0 = 4.20 \pm 0.05$ m/s, $g = 9.82 \pm 0.01\,\mathrm{m/s^2}$ give $t \approx 1.141 \pm 0.011$ s. Consistency: for $[20.1, 20.2, 20.5, 19.8]$ the value 20.6 is about 1.8 standard deviations from the mean — within two standard deviations. Pendulum: lengths 0.25–1.00 m and periods 1.04–2.01 s give $g = 4\pi^2/k \approx 10.01 \pm 0.08\,\mathrm{m/s^2}$, versus the course standard $9.81\,\mathrm{m/s^2}$.</p>
+<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
+<li><strong>Code uses $g=9.82$, course standard is $9.81$.</strong> The notebook's code cells use $9.82\,\mathrm{m/s^2}$; the course standard is $9.81\,\mathrm{m/s^2}$. This note changes no code.</li>
+<li><strong>Two-standard-deviation rule is a convention.</strong> $|z|<2$ is not a law — it's a commonly used threshold.</li>
+<li><strong>Log-log linear fit is approximate.</strong> Treating logged data as linear with additive error is an approximation; the power law itself is exact for positive values.</li>
+<li><strong>Small-angle pendulum.</strong> $g = 4\pi^2/k$ assumes small-angle motion, point mass, massless string, no drag.</li>
+</ul>
+<h3 id="Formula-glossary-mynotebook">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-mynotebook">¶</a></h3><table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$H_0$</td><td>Initial height</td><td>m</td><td>L</td></tr>
+<tr><td>$v_0$</td><td>Initial velocity</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$g$</td><td>Gravitational acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr><td>$t$</td><td>Fall time</td><td>s</td><td>T</td></tr>
+<tr><td>$z$</td><td>Standard score</td><td>—</td><td>1</td></tr>
+<tr><td>$x, \bar x, s$</td><td>Value, mean, standard deviation</td><td>—</td><td>—</td></tr>
+<tr><td>$a, b$</td><td>Power-law coefficient and exponent</td><td>—</td><td>—</td></tr>
+<tr><td>$k$</td><td>Slope of $T^2$ vs $l$ fit</td><td>s²/m</td><td>T² L⁻¹</td></tr>
+<tr><td>$u_g$</td><td>Uncertainty in $g$</td><td>m/s²</td><td>L T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="Quick-recap-mynotebook">Quick recap<a class="anchor-link" href="#Quick-recap-mynotebook">¶</a></h3><table>
+<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+<tbody>
+<tr><td>$y(t) = H_0 + v_0t - \tfrac12gt^2$</td><td>Vertical position under constant acceleration</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$z = (x - \bar x)/s$</td><td>Standard score</td><td><span class="badge badge-info">DEFINITION</span></td>
+</tr>
+<tr><td>$y = ax^b \iff \ln y = \ln a + b\ln x$</td><td>Power law linearised by log-log transform</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY</span></td>
+</tr>
+<tr><td>$g = 4\pi^2/k$</td><td>Gravity from pendulum slope</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$u_g = g(u_k/k)$</td><td>Uncertainty in $g$ from slope uncertainty</td><td><span class="badge badge-low">APPROXIMATION</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-mynotebook">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Four-small-computations-with-uncertainties">Four small computations with uncertainties<a class="anchor-link" href="#Four-small-computations-with-uncertainties">¶</a></h2><p>This notebook is scratch working, not a lesson: four code cells with no explanatory text of their own. It (1) computes the fall time of an object thrown upward from a height with uncertain inputs, (2) checks whether a value lies within two standard deviations of a small measured set, (3) fits a power law by linear regression on logarithmic axes, and (4) extracts <em>g</em> from a pendulum <em>T</em><sup>2</sup>-versus-<em>l</em> regression. Where the code needs a number for <em>g</em> it uses $9.82\\ \mathrm{m/s^2}$; the course standard is $g = 9.81\\ \mathrm{m/s^2}$. This note changes no code or stored output.</p>
+<h3 id="Key-relations">Key relations<a class="anchor-link" href="#Key-relations">¶</a></h3><ul>
+<li>Constant-acceleration fall: $y(t) = H_0 + v_0 t - \tfrac12 g t^2$, solved at $y = 0$ for the positive root, $t = \bigl(v_0 + \sqrt{v_0^2 + 2gH_0}\bigr)/g$. <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS — constant acceleration, no air resistance; the quadratic formula is a MATHEMATICAL IDENTITY and the positive root is the physical one ($t &gt; 0$).</em></li>
+<li>Standard score: $z = (x - \bar x)/s$; “within two standard deviations” means $|z| &lt; 2$. <em>Validity: DEFINITION of $\bar x$, $s$ and $z$; the two-standard-deviation rule is a convention, not a law.</em></li>
+<li>Power law by log-log regression: $y = a x^b \iff \ln y = \ln a + b\ln x$, so the slope of $\ln y$ versus $\ln x$ is the exponent $b$. <em>Validity: MATHEMATICAL IDENTITY for positive $x, y$; treating the logged data as linear with additive error is an APPROXIMATION.</em></li>
+<li>Pendulum gravity: $g = 4\pi^2/k$ from the slope $k$ of $T^2$ against $l$, with $T = 2\pi\sqrt{l/g}$ underneath. <em>Validity: DERIVED FORMULA UNDER ASSUMPTIONS — small-angle pendulum; first-order propagation $u_g = g(u_k/k)$ is an APPROXIMATION.</em></li>
+</ul>
+<h3 id="Worked-examples-(paraphrased-from-the-notebook's-own-numbers)">Worked examples (paraphrased from the notebook's own numbers)<a class="anchor-link" href="#Worked-examples-(paraphrased-from-the-notebook's-own-numbers)">¶</a></h3><ul>
+<li>Fall: $H_0 = 1.60 \pm 0.05$ m, $v_0 = 4.20 \pm 0.05$ m/s, $g = 9.82 \pm 0.01\\ \mathrm{m/s^2}$ give $t \approx 1.141 \pm 0.011$ s (the notebook prints 1.141+/-0.011).</li>
+<li>Consistency check: for $[20.1, 20.2, 20.5, 19.8]$ the value 20.6 is about 1.8 standard deviations from the mean — within two standard deviations.</li>
+<li>Log-log slope: the logged pairs regress to a slope of about $-0.5006 \pm 0.0002$, consistent with an inverse-square-root dependence.</li>
+<li>Pendulum: lengths 0.25, 0.50, 0.75, 1.00 m and periods 1.04, 1.43, 1.74, 2.01 s give slope $k = 3.943 \pm 0.031\\ \mathrm{s^2/m}$, hence $g = 4\pi^2/k \approx 10.01 \pm 0.08\\ \mathrm{m/s^2}$, versus the course standard $9.81\\ \mathrm{m/s^2}$.</li>
 </ul>
 </div>
 </div>

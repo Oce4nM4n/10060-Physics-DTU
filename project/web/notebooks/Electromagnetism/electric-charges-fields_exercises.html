@@ -7870,20 +7870,14 @@ distributions, vacuum (air $\epsilon_r=1.0006$ is treated as vacuum).</p>
 <li><strong>Superposition</strong>: the net field of several charges is the vector sum $\vec E_{\text{net}}=\sum_i\vec E_i$.</li>
 <li><strong>Work and potential</strong>: moving charge $q$ through a potential difference $\Delta V$ changes its energy by $\Delta U=q\Delta V$; the field does work $W=-q\Delta V$.</li>
 </ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
-</thead>
-<tbody>
-<tr><td>Electrostatic force</td><td>$F=k\dfrac{|q_1q_2|}{r^2}$</td><td>point charges or spherical distributions, vacuum, electrostatics</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>Electric field</td><td>$\vec E=\dfrac{\vec F}{q}$</td><td>electrostatics, test charge small enough not to disturb the sources</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Field of a point charge</td><td>$E=\dfrac{kq}{r^2}$</td><td>point charge, vacuum, static field</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Net field (superposition)</td><td>$\vec E_{\text{net}}=\displaystyle\sum_i\vec E_i$</td><td>electrostatics, fields add linearly</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>Force on a charge in a field</td><td>$\vec F=q\vec E$</td><td>electrostatics</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Work by the field</td><td>$W=-q\Delta V$</td><td>electrostatic (conservative) field</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-</tbody>
-</table>
-</div>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><p>| Quantity | Formula | Validity condition | Validity label |
+|----|----|----|----|
+| Electrostatic force | $F=k\dfrac{|q_1q_2|}{r^2}$ | point charges or spherical distributions, vacuum, electrostatics | <strong>[FUNDAMENTAL LAW]</strong> |
+| Electric field | $\vec E=\dfrac{\vec F}{q}$ | electrostatics, test charge small enough not to disturb the sources | <strong>[DEFINITION]</strong> |
+| Field of a point charge | $E=\dfrac{kq}{r^2}$ | point charge, vacuum, static field | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |
+| Net field (superposition) | $\vec E_{\text{net}}=\displaystyle\sum_i\vec E_i$ | electrostatics, fields add linearly | <strong>[FUNDAMENTAL LAW]</strong> |
+| Force on a charge in a field | $\vec F=q\vec E$ | electrostatics | <strong>[DEFINITION]</strong> |
+| Work by the field | $W=-q\Delta V$ | electrostatic (conservative) field | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |</p>
 </div>
 </div>
 </div>
@@ -7894,37 +7888,26 @@ distributions, vacuum (air $\epsilon_r=1.0006$ is treated as vacuum).</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-electric-charges-fields-exercises">Concept explainer — electric charges and fields in worked exercises</h2>
-<h3 id="explainer-electric-charges-fields-exercises-what">What this concept is</h3>
-<p>This notebook applies electric charge, Coulomb's law and the electric field to representative course problems. Charge is quantized and conserved, like charges repel and opposite attract, and the force follows Coulomb's law $F=k|q_1q_2|/r^2$. The field $\vec E=\vec F/q$ is force per unit positive test charge, and fields from several charges add by vector superposition. A point charge gives $E=kq/r^2$ radially. The exercises practise computing forces between charges, fields at points, superposition of multiple contributions, and relating field to force on a placed charge.</p>
-<h3 id="explainer-electric-charges-fields-exercises-why">Why it matters</h3>
-<p>These calculations are the foundation of electrostatics and underlie capacitors, atmospheric electricity, atomic bonding and electronics. Choosing signs correctly, summing fields as vectors and converting between field and force are the skills needed to analyse any configuration of charges.</p>
-<h3 id="explainer-electric-charges-fields-exercises-basics">Basics — a worked numeric example</h3>
-<p>Two charges $q_1=+3.0\,\mu\mathrm{C}$ and $q_2=-2.0\,\mu\mathrm{C}$ are $r=0.40$ m apart. Find the force magnitude and the field magnitude due to $q_1$ at a point $0.20$ m from it.</p>
+<h2 id="Concept-explainer-%E2%80%94-electric-charges-and-fields-in-worked-exercises">Concept explainer — electric charges and fields in worked exercises<a class="anchor-link" href="#Concept-explainer-%E2%80%94-electric-charges-and-fields-in-worked-exercises">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>This notebook applies electric charge, Coulomb's law and the electric field to representative course problems. Charge is quantized and conserved, like charges repel and opposite attract, and the force follows Coulomb's law $F=k|q_1q_2|/r^2$. The field $\vec E=\vec F/q$ is force per unit positive test charge, and fields from several charges add by vector superposition. A point charge gives $E=kq/r^2$ radially. The exercises practise computing forces between charges, fields at points, superposition of multiple contributions, and relating field to force on a placed charge.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>These calculations are the foundation of electrostatics and underlie capacitors, atmospheric electricity, atomic bonding and electronics. Choosing signs correctly, summing fields as vectors and converting between field and force are the skills needed to analyse any configuration of charges.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>Two charges $q_1=+3.0\,\mu\mathrm{C}$ and $q_2=-2.0\,\mu\mathrm{C}$ are $r=0.40$ m apart. Find the force magnitude and the field magnitude due to $q_1$ at a point $0.20$ m from it.</p>
 <p>Force magnitude: $F=k|q_1q_2|/r^2=(8.99\times10^9)(3.0\times10^{-6})(2.0\times10^{-6})/(0.40^2)=(0.05394)/0.16=0.337$ N, attractive (opposite signs).</p>
 <p>Field from $q_1$ at $0.20$ m: $E=k|q_1|/(0.20)^2=(8.99\times10^9)(3.0\times10^{-6})/0.040=26970/0.040=6.74\times10^5$ N/C, directed away from the positive $q_1$.</p>
-<h3 id="explainer-electric-charges-fields-exercises-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Vector superposition.</strong> Add field vectors component by component; magnitudes add only when fields point the same way.</li>
 <li><strong>Field vs force.</strong> $\vec E$ is defined at a point independent of any test charge; $\vec F=q\vec E$ then scales with and follows the sign of the test charge.</li>
 <li><strong>Units.</strong> Convert microcoulombs to coulombs before substituting; forgetting the $10^{-6}$ gives errors of a million.</li>
 <li><strong>Point-charge assumption.</strong> Coulomb's law and $E=kq/r^2$ describe point charges (or outside spherically symmetric distributions), not extended shapes.</li>
 <li><strong>Signs for direction.</strong> Compute magnitudes with absolute values, then assign direction from the charge signs separately.</li>
 </ul>
-<h3 id="explainer-electric-charges-fields-exercises-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
-<tbody>
-<tr><td>$F=k|q_1q_2|/r^2$</td><td>Coulomb force magnitude between two point charges <strong>[FUNDAMENTAL LAW]</strong></td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$\vec E=\vec F/q$</td><td>Electric field as force per unit positive test charge <strong>[DEFINITION]</strong></td><td>N/C</td><td>M L T⁻³ I⁻¹</td></tr>
-<tr><td>$E=kq/r^2$</td><td>Field magnitude of a point charge <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>N/C</td><td>M L T⁻³ I⁻¹</td></tr>
-<tr><td>$k=8.99\times10^9$</td><td>Coulomb constant <strong>[DEFINITION]</strong></td><td>N·m²/C²</td><td>M L³ T⁻⁴ I⁻²</td></tr>
-<tr><td>$q$</td><td>Electric charge</td><td>coulomb (C)</td><td>T I</td></tr>
-</tbody>
-</table>
-<h3 id="explainer-electric-charges-fields-exercises-recap">Quick recap</h3>
-<p>Electric charge is quantized and conserved; like charges repel, opposite attract, with force $F=k|q_1q_2|/r^2$. The field $\vec E=\vec F/q$ is force per unit positive test charge and fields add by vector superposition. A point charge makes $E=kq/r^2$ radially. Convert to coulombs, compute magnitudes with absolute values, assign direction from signs, and keep field and force distinct.</p>
-</div>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><p>| Symbol | Quantity | Unit | Dimension |
+|----|----|----|----|
+| $F=k|q_1q_2|/r^2$ | Coulomb force magnitude between two point charges <strong>[FUNDAMENTAL LAW]</strong> | newton (N) | M L T⁻² |
+| $\vec E=\vec F/q$ | Electric field as force per unit positive test charge <strong>[DEFINITION]</strong> | N/C | M L T⁻³ I⁻¹ |
+| $E=kq/r^2$ | Field magnitude of a point charge <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> | N/C | M L T⁻³ I⁻¹ |
+| $k=8.99\times10^9$ | Coulomb constant <strong>[DEFINITION]</strong> | N·m²/C² | M L³ T⁻⁴ I⁻² |
+| $q$ | Electric charge | coulomb (C) | T I |</p>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Electric charge is quantized and conserved; like charges repel, opposite attract, with force $F=k|q_1q_2|/r^2$. The field $\vec E=\vec F/q$ is force per unit positive test charge and fields add by vector superposition. A point charge makes $E=kq/r^2$ radially. Convert to coulombs, compute magnitudes with absolute values, assign direction from signs, and keep field and force distinct.</p>
 </div>
 </div>
 </div>

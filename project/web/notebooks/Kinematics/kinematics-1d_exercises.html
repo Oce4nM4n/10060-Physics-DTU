@@ -7792,20 +7792,14 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Kinematics-in-One-Dimension-%E2%80%94-Worked-Exercises">Kinematics in One Dimension — Worked Exercises<a class="anchor-link" href="#Kinematics-in-One-Dimension-%E2%80%94-Worked-Exercises">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) / 10018 Physics 1 — Chapter 3, <em>Motion Along a Straight Line</em></p>
-<p><strong>Topic website:</strong> <a href="../../topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a>
-<strong>Main notebook:</strong> <a href="kinematics-1d_main.ipynb">kinematics-1d_main.ipynb</a> — the full theory, the
-visualisations and the 15-point self-check.
-<strong>Numpy primer:</strong> <a href="kinematics-1d_numpy_primer.ipynb">kinematics-1d_numpy_primer.ipynb</a>.</p>
-<p>This notebook is the <em>filled-in</em> companion to the course's student template
-<code>Unfilled Notebooks/Kinematics1D notebook.ipynb</code>. It keeps the <strong>same three problems in the same
-order</strong> as that template, so a student can work through the original and check the working here:</p>
+<p><strong>Topic website:</strong> <a href="../../topics/kinematics-1d/index.html">../../web/topics/kinematics-1d/index.html</a> <strong>Main notebook:</strong> <a href="kinematics-1d_main.ipynb">kinematics-1d_main.ipynb</a> — the full theory, the visualisations and the 15-point self-check. <strong>Numpy primer:</strong> <a href="kinematics-1d_numpy_primer.ipynb">kinematics-1d_numpy_primer.ipynb</a>.</p>
+<p>This notebook is the <em>filled-in</em> companion to the course's student template <code>Unfilled Notebooks/Kinematics1D notebook.ipynb</code>. It keeps the <strong>same three problems in the same order</strong> as that template, so a student can work through the original and check the working here:</p>
 <ol>
 <li>a stone thrown up from a height — solved with <code>sympy</code> in three parts;</li>
 <li>a cyclist with a piecewise-defined velocity — solved with <code>numpy</code> and <code>scipy.integrate</code>;</li>
 <li>two trains on a collision course — solved with <code>sympy</code>, including the two-root discussion.</li>
 </ol>
-<p>Everything is driven by the <strong>USER INPUTS</strong> block in Section 4: change the numbers there and
-re-run the notebook to solve the same three problems with your own values.</p>
+<p>Everything is driven by the <strong>USER INPUTS</strong> block in Section 4: change the numbers there and re-run the notebook to solve the same three problems with your own values.</p>
 <hr/>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>From the F2026 kinematics lecture deck ("Bevægelse i 1D"):</p>
 <ol>
@@ -7823,29 +7817,54 @@ re-run the notebook to solve the same three problems with your own values.</p>
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Velocity at constant acceleration</td><td>$v=v_0+at$</td><td>$a$ constant over the interval</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Position at constant acceleration</td><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>$a$ constant over the interval</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Velocity-displacement relation</td><td>$v^2=v_0^2+2a\Delta x$</td><td>$a$ constant, no time needed</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Displacement from velocity</td><td>$\Delta x=\displaystyle\int v\,\mathrm dt$</td><td>any $v(t)$; signed area under the $v$–$t$ curve</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Free-fall acceleration</td><td>$a=-g$ (upward axis)</td><td>near-surface, vacuum, $h\ll R_\oplus$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr>
+<td>Velocity at constant acceleration</td>
+<td>$v=v_0+at$</td>
+<td>$a$ constant over the interval</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Position at constant acceleration</td>
+<td>$x=x_0+v_0t+\tfrac12at^2$</td>
+<td>$a$ constant over the interval</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Velocity-displacement relation</td>
+<td>$v^2=v_0^2+2a\Delta x$</td>
+<td>$a$ constant, no time needed</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Displacement from velocity</td>
+<td>$\Delta x=\displaystyle\int v\,\mathrm dt$</td>
+<td>any $v(t)$; signed area under the $v$–$t$ curve</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Free-fall acceleration</td>
+<td>$a=-g$ (upward axis)</td>
+<td>near-surface, vacuum, $h\ll R_\oplus$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="The-method-used-throughout">The method used throughout<a class="anchor-link" href="#The-method-used-throughout">¶</a></h2><p>The course notebook's own discipline, kept here:</p>
 <blockquote>
-<p>For each problem we set up one or more symbolic equations in a general form, then substitute
-specific information into the equation(s), and then we solve the equation(s). We print out the
-general solution(s), then select the proper solution (if there are more solutions).</p>
+<p>For each problem we set up one or more symbolic equations in a general form, then substitute specific information into the equation(s), and then we solve the equation(s). We print out the general solution(s), then select the proper solution (if there are more solutions).</p>
 </blockquote>
 <p>Two rules follow from it and both are worth exam marks:</p>
 <ul>
-<li><strong>Print every root, then say which one is physical.</strong> A quadratic in time usually has two roots;
-one of them is usually an extrapolation outside the physical interval.</li>
-<li><strong>State the validity condition.</strong> Every equation used here assumes a <em>constant</em> acceleration over
-the whole interval, and the free-fall equations additionally assume a constant $g$, negligible air
-resistance and a fall height much smaller than the Earth's radius.</li>
+<li><strong>Print every root, then say which one is physical.</strong> A quadratic in time usually has two roots; one of them is usually an extrapolation outside the physical interval.</li>
+<li><strong>State the validity condition.</strong> Every equation used here assumes a <em>constant</em> acceleration over the whole interval, and the free-fall equations additionally assume a constant $g$, negligible air resistance and a fall height much smaller than the Earth's radius.</li>
 </ul>
 </div>
 </div>
@@ -7857,18 +7876,13 @@ resistance and a fall height much smaller than the Earth's radius.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-kinematics-1d-exercises">Concept explainer — one-dimensional kinematics in worked exercises</h2>
-<h3 id="explainer-kinematics-1d-exercises-what">What this concept is</h3>
-<p>This notebook applies one-dimensional kinematics — position, displacement, velocity and acceleration under constant acceleration — to representative course problems. The four relations $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$, $v^2=v_0^2+2a\Delta x$ and $\Delta x=\tfrac12(v_0+v)t$ connect motion variables when acceleration is constant. Free fall is the special case $a=-g$ (upward positive). The exercises practise stopping distances, launch and landing times, and choosing the right equation for the known and unknown quantities.</p>
-<h3 id="explainer-kinematics-1d-exercises-why">Why it matters</h3>
-<p>These are the most common mechanics calculations: how far a car needs to stop, how long a tossed ball is in the air, whether a jumper clears a barrier. Mastering equation selection and sign conventions is the bridge from understanding motion to solving exam and real-world problems.</p>
-<h3 id="explainer-kinematics-1d-exercises-basics">Basics — a worked numeric example</h3>
-<p>A car travelling at $30$ m/s brakes with constant acceleration $a=-5.0$ m/s². Find the stopping distance and stopping time.</p>
+<h2 id="Concept-explainer-%E2%80%94-one-dimensional-kinematics-in-worked-exercises">Concept explainer — one-dimensional kinematics in worked exercises<a class="anchor-link" href="#Concept-explainer-%E2%80%94-one-dimensional-kinematics-in-worked-exercises">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>This notebook applies one-dimensional kinematics — position, displacement, velocity and acceleration under constant acceleration — to representative course problems. The four relations $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$, $v^2=v_0^2+2a\Delta x$ and $\Delta x=\tfrac12(v_0+v)t$ connect motion variables when acceleration is constant. Free fall is the special case $a=-g$ (upward positive). The exercises practise stopping distances, launch and landing times, and choosing the right equation for the known and unknown quantities.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>These are the most common mechanics calculations: how far a car needs to stop, how long a tossed ball is in the air, whether a jumper clears a barrier. Mastering equation selection and sign conventions is the bridge from understanding motion to solving exam and real-world problems.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A car travelling at $30$ m/s brakes with constant acceleration $a=-5.0$ m/s². Find the stopping distance and stopping time.</p>
 <p>Stopping distance (final $v=0$): $v^2=v_0^2+2a\Delta x$ gives $0=(30)^2+2(-5.0)\Delta x$, so $10\,\Delta x=900$ and $\Delta x=90$ m.</p>
 <p>Stopping time: $v=v_0+at$ gives $0=30+(-5.0)t$, so $t=30/5.0=6.0$ s.</p>
 <p>Cross-check average velocity: $\bar v=(30+0)/2=15$ m/s, so $\Delta x=\bar v t=15\times6.0=90$ m — consistent.</p>
-<h3 id="explainer-kinematics-1d-exercises-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Constant acceleration only.</strong> These equations fail once acceleration changes (braking force varies, drag becomes important); then you need numerical simulation.</li>
 <li><strong>Reaction time.</strong> Real stopping distance = reaction distance ($v_0 t_{\rm react}$) + braking distance; forgetting reaction time underestimates the total.</li>
 <li><strong>Sign convention.</strong> Pick one direction positive and keep it; mixing $a=-g$ with upward-positive displacement gives wrong signs.</li>
@@ -7876,20 +7890,49 @@ resistance and a fall height much smaller than the Earth's radius.</li>
 <li><strong>Velocity vs speed.</strong> Use signed velocity in the equations; speed is magnitude only and loses direction information.</li>
 <li><strong>Choose the equation with one unknown.</strong> Each relation omits one variable; pick the one containing your knowns and target.</li>
 </ul>
-<h3 id="explainer-kinematics-1d-exercises-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$v=v_0+at$</td><td>Final velocity under constant acceleration <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>Position under constant acceleration <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>m</td><td>L</td></tr>
-<tr><td>$v^2=v_0^2+2a\Delta x$</td><td>Velocity–displacement relation (no time) <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>m²/s²</td><td>L² T⁻²</td></tr>
-<tr><td>$\Delta x=\tfrac12(v_0+v)t$</td><td>Displacement from average velocity <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>m</td><td>L</td></tr>
-<tr><td>$a=-g$</td><td>Free-fall acceleration (upward positive) <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr>
+<td>$v=v_0+at$</td>
+<td>Final velocity under constant acceleration <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$x=x_0+v_0t+\tfrac12at^2$</td>
+<td>Position under constant acceleration <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$v^2=v_0^2+2a\Delta x$</td>
+<td>Velocity–displacement relation (no time) <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>m²/s²</td>
+<td>L² T⁻²</td>
+</tr>
+<tr>
+<td>$\Delta x=\tfrac12(v_0+v)t$</td>
+<td>Displacement from average velocity <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$a=-g$</td>
+<td>Free-fall acceleration (upward positive) <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-kinematics-1d-exercises-recap">Quick recap</h3>
-<p>One-dimensional kinematics exercises apply $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$, $v^2=v_0^2+2a\Delta x$ and $\Delta x=\tfrac12(v_0+v)t$ to constant-acceleration motion, with free fall as $a=-g$. Pick the equation with a single unknown, keep one sign convention, add reaction distance for real stopping, and choose the physical root of any quadratic. These relations are the workhorse tools of mechanics problem-solving.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>One-dimensional kinematics exercises apply $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$, $v^2=v_0^2+2a\Delta x$ and $\Delta x=\tfrac12(v_0+v)t$ to constant-acceleration motion, with free fall as $a=-g$. Pick the equation with a single unknown, keep one sign convention, add reaction distance for real stopping, and choose the physical root of any quadratic. These relations are the workhorse tools of mechanics problem-solving.</p>
 </div>
 </div>
 </div>
@@ -7901,32 +7944,17 @@ resistance and a fall height much smaller than the Earth's radius.</li>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="The-five-constant-acceleration-equations">The five constant-acceleration equations<a class="anchor-link" href="#The-five-constant-acceleration-equations">¶</a></h3><p>With $a$ constant over the interval in question:</p>
-<p>$$\boxed{v = v_0 + a t} \tag{E8}$$
-$$\boxed{x = x_0 + v_0 t + \tfrac12 a t^2} \tag{E9}$$
-$$\boxed{x = x_0 + v t - \tfrac12 a t^2} \tag{E10}$$
-$$\boxed{v^2 = v_0^2 + 2a\,\Delta x} \tag{E11}$$
-$$\boxed{\Delta x = \tfrac12 (v_0+v)\,t} \tag{E12}$$</p>
-<p>E9 uses the velocity at the <strong>start</strong> of the interval and E10 the velocity at the <strong>end</strong>; that is
-why the sign of the $\tfrac12at^2$ term flips between them. E11 contains no time and is the right
-choice when the time is not asked for. E12 is only valid for constant $a$.</p>
-<p><strong>Validity label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS — all five boxed relations require constant
-acceleration $a$ over the whole interval being used.</p>
+<p>$$\boxed{v = v_0 + a t} \tag{E8}$$ $$\boxed{x = x_0 + v_0 t + \tfrac12 a t^2} \tag{E9}$$ $$\boxed{x = x_0 + v t - \tfrac12 a t^2} \tag{E10}$$ $$\boxed{v^2 = v_0^2 + 2a\,\Delta x} \tag{E11}$$ $$\boxed{\Delta x = \tfrac12 (v_0+v)\,t} \tag{E12}$$</p>
+<p>E9 uses the velocity at the <strong>start</strong> of the interval and E10 the velocity at the <strong>end</strong>; that is why the sign of the $\tfrac12at^2$ term flips between them. E11 contains no time and is the right choice when the time is not asked for. E12 is only valid for constant $a$.</p>
+<p><strong>Validity label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS — all five boxed relations require constant acceleration $a$ over the whole interval being used.</p>
 <h3 id="Free-fall">Free fall<a class="anchor-link" href="#Free-fall">¶</a></h3><p>With the vertical axis positive <strong>upwards</strong>, $a = -g$ and</p>
 <p>$$y = y_0 + v_0 t - \tfrac12 g t^2, \qquad v = v_0 - g t, \qquad v^2 = v_0^2 - 2g(y-y_0).$$</p>
-<p><strong>Validity label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS — constant $a=-g$ (upward axis), near-surface,
-no air resistance.</p>
-<p>Setting $y=0$ gives a quadratic in $t$ whose two roots must both be printed; the later one is the
-physical impact time and the earlier one lies before the release.</p>
+<p><strong>Validity label:</strong> DERIVED FORMULA UNDER ASSUMPTIONS — constant $a=-g$ (upward axis), near-surface, no air resistance.</p>
+<p>Setting $y=0$ gives a quadratic in $t$ whose two roots must both be printed; the later one is the physical impact time and the earlier one lies before the release.</p>
 <h3 id="Displacement-as-an-area">Displacement as an area<a class="anchor-link" href="#Displacement-as-an-area">¶</a></h3><p>$$\Delta x = \int v\,\mathrm{d}t$$</p>
-<p><strong>Validity label:</strong> DEFINITION — displacement is the signed area under the $v$–$t$ curve for any
-velocity $v(t)$. The <em>distance</em> travelled is $\int|v|\,\mathrm{d}t$,
-a different integral. A piecewise-defined velocity is integrated with <code>scipy.integrate.quad</code> when
-the function is known, and with the trapezoidal rule when only sampled data is available.</p>
+<p><strong>Validity label:</strong> DEFINITION — displacement is the signed area under the $v$–$t$ curve for any velocity $v(t)$. The <em>distance</em> travelled is $\int|v|\,\mathrm{d}t$, a different integral. A piecewise-defined velocity is integrated with <code>scipy.integrate.quad</code> when the function is known, and with the trapezoidal rule when only sampled data is available.</p>
 <h3 id="Relative-motion-in-one-dimension">Relative motion in one dimension<a class="anchor-link" href="#Relative-motion-in-one-dimension">¶</a></h3><p>$$v_{AB} = v_A - v_B, \qquad a_{AB} = a_A - a_B$$</p>
-<p><strong>Validity label:</strong> DEFINITION — relative velocity/acceleration in 1-D, valid for inertial frames
-only (Galilean relativity). In 1-D all velocities are signed scalars on one axis, so the velocity of one object relative to
-another is an algebraic difference. For a head-on approach the <em>closing rate</em> is $v_1+v_2$ in
-magnitude, because the two velocities have opposite signs.</p>
+<p><strong>Validity label:</strong> DEFINITION — relative velocity/acceleration in 1-D, valid for inertial frames only (Galilean relativity). In 1-D all velocities are signed scalars on one axis, so the velocity of one object relative to another is an algebraic difference. For a head-on approach the <em>closing rate</em> is $v_1+v_2$ in magnitude, because the two velocities have opposite signs.</p>
 </div>
 </div>
 </div>

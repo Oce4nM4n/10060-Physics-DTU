@@ -6,7 +6,8 @@ export const meta = {
   ],
 }
 
-const OUT = '/Users/ayushman/02-Resources/Physics/project/extracted/text/opgave-transcripts'
+const ROOT = process.env.PHYSICS_ROOT || process.cwd()
+const OUT = `${ROOT}/project/extracted/text/opgave-transcripts`
 const JPG = '/tmp/physdisc/jpg'
 
 // Already transcribed by the earlier run - do not repeat.

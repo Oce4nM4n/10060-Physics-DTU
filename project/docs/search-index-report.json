@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20T12:26:56.882782+00:00",
- "files_parsed": 121,
+ "generated": "2026-12-20T23:44:57.623907+00:00",
+ "files_parsed": 122,
  "records": 2536,
  "counts_by_type": {
   "calculator": 118,
@@ -15,7 +15,7 @@
   "tool": 81,
   "topic": 22
  },
- "bytes": 3202179,
+ "bytes": 3186925,
  "anchors_checked": 2536,
  "anchors_dropped": 0,
  "dropped_examples": [],
@@ -40,6 +40,7 @@
   "cheatsheets/sources-magnetic-field.html",
   "cheatsheets/sustainability-flywheels.html",
   "cheatsheets/thermodynamics.html",
+  "cheatsheets/thermodynamics_cheat_sheet.html",
   "cheatsheets/uncertainties.html",
   "cheatsheets/work-and-energy.html",
   "glossary/index.html",

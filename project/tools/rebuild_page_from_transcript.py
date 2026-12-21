@@ -42,7 +42,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WF_ROOT = (Path.home() / ".claude/projects/-Users-ayushman-02-Resources-Physics"
+WF_ROOT = (Path.home() / ".claude/projects" / str(ROOT).replace("/", "-")
            / "c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows")
 
 

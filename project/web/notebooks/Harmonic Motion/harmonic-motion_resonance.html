@@ -7851,8 +7851,7 @@ the angle by which the displacement trails the driving force.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2>
-<table>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
 <tr>
 <th>Quantity</th>
@@ -7877,7 +7876,7 @@ the angle by which the displacement trails the driving force.</li>
 <tr>
 <td>Damped natural frequency</td>
 <td>$\omega_d=\sqrt{\omega_0^2-(b/2m)^2}$</td>
-<td>underdamped ($b<2\sqrt{mk}$)</td>
+<td>underdamped ($b&lt;2\sqrt{mk}$)</td>
 <td>DERIVED FORMULA UNDER ASSUMPTIONS</td>
 </tr>
 <tr>
@@ -7928,18 +7927,13 @@ the angle by which the displacement trails the driving force.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-resonance">Concept explainer — driven oscillations and resonance</h2>
-<h3 id="explainer-resonance-what">What this concept is</h3>
-<p>When a damped oscillator is driven by a periodic external force $F=F_0\cos(\omega t)$, after transients die out it oscillates at the <em>driving</em> frequency $\omega$, not its natural frequency. The steady-state amplitude is $A(\omega)=\dfrac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(2\beta\omega)^2}}$, where $\omega_0=\sqrt{k/m}$ is the natural frequency and $\beta$ is the damping rate. Resonance is the sharp peak in amplitude when the driving frequency nears the natural frequency — for light damping, at $\omega\approx\omega_0$. The response is delayed by a phase lag $\phi$ that grows from 0 to $\pi$ across resonance. The quality factor $Q=\omega_0/(2\beta)$ measures sharpness; high $Q$ means a narrow, tall peak.</p>
-<h3 id="explainer-resonance-why">Why it matters</h3>
-<p>Resonance is useful (tuning a radio to a station, pushing a swing at its natural rhythm, MRI, musical instruments) and dangerous (bridges and buildings shaken by wind or earthquakes, a wineglass shattered by a matched note). Engineering either exploits resonance or designs to avoid it.</p>
-<h3 id="explainer-resonance-basics">Basics — a worked numeric example</h3>
-<p>A 1 kg mass on a spring with $k=100$ N/m has natural frequency $\omega_0=\sqrt{100/1}=10$ rad/s. Damping rate $\beta=0.5$ s⁻¹. A driving force $F_0=2$ N is applied at resonance ($\omega=\omega_0=10$ rad/s). Find the resonant amplitude and quality factor.</p>
+<h2 id="Concept-explainer-%E2%80%94-driven-oscillations-and-resonance">Concept explainer — driven oscillations and resonance<a class="anchor-link" href="#Concept-explainer-%E2%80%94-driven-oscillations-and-resonance">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>When a damped oscillator is driven by a periodic external force $F=F_0\cos(\omega t)$, after transients die out it oscillates at the <em>driving</em> frequency $\omega$, not its natural frequency. The steady-state amplitude is $A(\omega)=\dfrac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+(2\beta\omega)^2}}$, where $\omega_0=\sqrt{k/m}$ is the natural frequency and $\beta$ is the damping rate. Resonance is the sharp peak in amplitude when the driving frequency nears the natural frequency — for light damping, at $\omega\approx\omega_0$. The response is delayed by a phase lag $\phi$ that grows from 0 to $\pi$ across resonance. The quality factor $Q=\omega_0/(2\beta)$ measures sharpness; high $Q$ means a narrow, tall peak.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Resonance is useful (tuning a radio to a station, pushing a swing at its natural rhythm, MRI, musical instruments) and dangerous (bridges and buildings shaken by wind or earthquakes, a wineglass shattered by a matched note). Engineering either exploits resonance or designs to avoid it.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A 1 kg mass on a spring with $k=100$ N/m has natural frequency $\omega_0=\sqrt{100/1}=10$ rad/s. Damping rate $\beta=0.5$ s⁻¹. A driving force $F_0=2$ N is applied at resonance ($\omega=\omega_0=10$ rad/s). Find the resonant amplitude and quality factor.</p>
 <p>At $\omega=\omega_0$, the denominator term $(\omega_0^2-\omega^2)^2=0$, so $A=\dfrac{F_0/m}{2\beta\omega_0}=\dfrac{2/1}{2(0.5)(10)}=\dfrac{2}{10}=0.20$ m.</p>
 <p>Quality factor: $Q=\omega_0/(2\beta)=10/(2\times0.5)=10$.</p>
 <p>The relatively large amplitude (20 cm for a 2 N drive) reflects $Q=10$: the oscillator stores energy well and responds strongly near its natural frequency.</p>
-<h3 id="explainer-resonance-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Resonance frequency shifts with damping.</strong> With damping the amplitude peak is at $\omega_r=\sqrt{\omega_0^2-2\beta^2}$, slightly below $\omega_0$; only for light damping is $\omega_r\approx\omega_0$.</li>
 <li><strong>Drive frequency, not natural frequency.</strong> The steady-state motion is at the driving $\omega$; the natural $\omega_0$ only sets where the peak sits.</li>
 <li><strong>High $Q$ is a double edge.</strong> Large $Q$ gives a sharp, tall resonance (good for selectivity, bad if the amplitude grows large enough to damage the structure).</li>
@@ -7947,22 +7941,61 @@ the angle by which the displacement trails the driving force.</li>
 <li><strong>Transient vs steady state.</strong> Amplitude builds up over roughly $1/\beta$ seconds; the formula applies only after transients decay.</li>
 <li><strong>Phase lag.</strong> Below resonance the motion is nearly in phase with the drive; at resonance it lags by $\pi/2$; well above it lags by $\pi$ (opposite phase).</li>
 </ul>
-<h3 id="explainer-resonance-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\omega_0=\sqrt{k/m}$</td><td>Natural (undamped) angular frequency</td><td>rad/s</td><td>T⁻¹</td></tr>
-<tr><td>$\omega$</td><td>Driving angular frequency</td><td>rad/s</td><td>T⁻¹</td></tr>
-<tr><td>$\beta$</td><td>Damping rate</td><td>s⁻¹</td><td>T⁻¹</td></tr>
-<tr><td>$A(\omega)$</td><td>Steady-state amplitude at drive frequency $\omega$</td><td>m</td><td>L</td></tr>
-<tr><td>$F_0$</td><td>Driving-force amplitude</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$Q=\omega_0/(2\beta)$</td><td>Quality factor (sharpness of resonance)</td><td>– (dimensionless)</td><td>1</td></tr>
-<tr><td>$\phi$</td><td>Phase lag of response behind drive</td><td>radian (rad)</td><td>1</td></tr>
+<tr>
+<td>$\omega_0=\sqrt{k/m}$</td>
+<td>Natural (undamped) angular frequency</td>
+<td>rad/s</td>
+<td>T⁻¹</td>
+</tr>
+<tr>
+<td>$\omega$</td>
+<td>Driving angular frequency</td>
+<td>rad/s</td>
+<td>T⁻¹</td>
+</tr>
+<tr>
+<td>$\beta$</td>
+<td>Damping rate</td>
+<td>s⁻¹</td>
+<td>T⁻¹</td>
+</tr>
+<tr>
+<td>$A(\omega)$</td>
+<td>Steady-state amplitude at drive frequency $\omega$</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$F_0$</td>
+<td>Driving-force amplitude</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$Q=\omega_0/(2\beta)$</td>
+<td>Quality factor (sharpness of resonance)</td>
+<td>– (dimensionless)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>$\phi$</td>
+<td>Phase lag of response behind drive</td>
+<td>radian (rad)</td>
+<td>1</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-resonance-recap">Quick recap</h3>
-<p>A damped oscillator driven at frequency $\omega$ settles into steady motion at that frequency with amplitude $A(\omega)=(F_0/m)/\sqrt{(\omega_0^2-\omega^2)^2+(2\beta\omega)^2}$. Resonance is the amplitude peak near the natural frequency $\omega_0$ (light damping), with quality factor $Q=\omega_0/(2\beta)$ setting sharpness. The response lags the drive by a phase $\phi$ from 0 to $\pi$. High $Q$ gives a tall narrow peak — useful for tuning, risky for structures. Real resonance frequency shifts slightly below $\omega_0$ when damping matters.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>A damped oscillator driven at frequency $\omega$ settles into steady motion at that frequency with amplitude $A(\omega)=(F_0/m)/\sqrt{(\omega_0^2-\omega^2)^2+(2\beta\omega)^2}$. Resonance is the amplitude peak near the natural frequency $\omega_0$ (light damping), with quality factor $Q=\omega_0/(2\beta)$ setting sharpness. The response lags the drive by a phase $\phi$ from 0 to $\pi$. High $Q$ gives a tall narrow peak — useful for tuning, risky for structures. Real resonance frequency shifts slightly below $\omega_0$ when damping matters.</p>
 </div>
 </div>
 </div>
@@ -8966,7 +8999,7 @@ half-power bandwidth marked;</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65050/1457071051.py:19: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99215/1457071051.py:19: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9018,7 +9051,7 @@ half-power bandwidth marked;</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65050/2127902394.py:25: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99215/2127902394.py:25: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9061,7 +9094,7 @@ half-power bandwidth marked;</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65050/3542431094.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99215/3542431094.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9104,7 +9137,7 @@ half-power bandwidth marked;</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65050/384359702.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99215/384359702.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9355,7 +9388,7 @@ for the strongly damped case b = 1.0 they are no longer accurate.
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65050/2482189115.py:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99215/2482189115.py:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9467,7 +9500,7 @@ exact half-power width of the POWER resonance: 0.200000 rad/s (b/m = 0.200000 ra
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65050/974803938.py:49: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99215/974803938.py:49: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>

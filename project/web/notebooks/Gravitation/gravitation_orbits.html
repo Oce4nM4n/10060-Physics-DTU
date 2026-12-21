@@ -7822,11 +7822,10 @@ statement about energy rather than about speed.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
-<ul>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
 <li><strong>Non-dimensional scaling.</strong> Setting <em>G</em> = <em>M</em> = <em>R</em> = 1 removes units and planet-specific numbers, so one simulation describes any central body; results are rescaled back to physical units at the end.</li>
-<li><strong>Specific energy decides the orbit type.</strong> Bound orbits have specific energy <em>E</em> < 0 (ellipses, including circles), parabolic escape at <em>E</em> = 0, and hyperbolic escape at <em>E</em> > 0.</li>
-<li><strong>Angular momentum.</strong> The specific angular momentum <em>ℓ</em> = <em>x</em><em>v<sub>y</sub></em> − <em>y</em><em>v<sub>x</sub></em> is conserved for a central force and fixes the orbit's shape and orientation.</li>
+<li><strong>Specific energy decides the orbit type.</strong> Bound orbits have specific energy <em>E</em> &lt; 0 (ellipses, including circles), parabolic escape at <em>E</em> = 0, and hyperbolic escape at <em>E</em> &gt; 0.</li>
+<li><strong>Angular momentum.</strong> The specific angular momentum <em>ℓ</em> = <em>xv<sub>y</sub></em> − <em>yv<sub>x</sub></em> is conserved for a central force and fixes the orbit's shape and orientation.</li>
 <li><strong>Kepler's laws.</strong> Orbits are ellipses with the central mass at one focus; equal areas are swept in equal times; <em>T</em>² ∝ <em>a</em>³.</li>
 <li><strong>Non-dimensional caveat.</strong> Scaling helps numerics but hides units — always rescale (multiply by <em>R</em>, <em>v</em><sub>0</sub>, <em>t</em><sub>0</sub>) before quoting physical answers.</li>
 </ul>
@@ -7840,8 +7839,7 @@ statement about energy rather than about speed.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2>
-<table>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
 <tr>
 <th>Quantity</th>
@@ -7899,40 +7897,69 @@ statement about energy rather than about speed.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-gravitation-orbits">Concept explainer — gravitational orbits (companion)</h2>
-<h3 id="explainer-gravitation-orbits-what">What this concept is</h3>
-<p>An orbit is free fall in which a body's sideways speed is large enough that it keeps missing the central mass. Newton's law of gravitation $F=GMm/r^2$ supplies the centripetal force: for a circular orbit, $mv^2/r=GMm/r^2$, giving orbital speed $v=\sqrt{GM/r}$ and period $T=2\pi r/v=2\pi\sqrt{r^3/(GM)}$. The total mechanical energy of a bound circular orbit is $E=-GMm/(2r)$ (negative = bound); escape requires $v_{\rm esc}=\sqrt{2GM/r}$. Real orbits are ellipses (Kepler's first law), sweep equal areas in equal times (second law), and obey $T^2\propto a^3$ (third law). The companion notebook uses non-dimensional variables (scaled distance, time and mass) to keep the numbers tidy and the numerics stable.</p>
-<h3 id="explainer-gravitation-orbits-why">Why it matters</h3>
-<p>Orbital mechanics underlies satellites, GPS, the Moon, planets and spaceflight: knowing orbital speed and period lets you place a satellite, plan a rendezvous, or compute how long a year is on another world. Escape energy tells you how much rocket energy is needed to leave a planet.</p>
-<h3 id="explainer-gravitation-orbits-basics">Basics — a worked numeric example</h3>
-<p>A satellite in low Earth orbit at radius $r=6.77\times10^6$ m (about 400 km altitude) around Earth ($M=5.97\times10^{24}$ kg, $G=6.67\times10^{-11}$ N·m²/kg²). Find orbital speed and period.</p>
+<h2 id="Concept-explainer-%E2%80%94-gravitational-orbits-(companion)">Concept explainer — gravitational orbits (companion)<a class="anchor-link" href="#Concept-explainer-%E2%80%94-gravitational-orbits-(companion)">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>An orbit is free fall in which a body's sideways speed is large enough that it keeps missing the central mass. Newton's law of gravitation $F=GMm/r^2$ supplies the centripetal force: for a circular orbit, $mv^2/r=GMm/r^2$, giving orbital speed $v=\sqrt{GM/r}$ and period $T=2\pi r/v=2\pi\sqrt{r^3/(GM)}$. The total mechanical energy of a bound circular orbit is $E=-GMm/(2r)$ (negative = bound); escape requires $v_{\rm esc}=\sqrt{2GM/r}$. Real orbits are ellipses (Kepler's first law), sweep equal areas in equal times (second law), and obey $T^2\propto a^3$ (third law). The companion notebook uses non-dimensional variables (scaled distance, time and mass) to keep the numbers tidy and the numerics stable.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Orbital mechanics underlies satellites, GPS, the Moon, planets and spaceflight: knowing orbital speed and period lets you place a satellite, plan a rendezvous, or compute how long a year is on another world. Escape energy tells you how much rocket energy is needed to leave a planet.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A satellite in low Earth orbit at radius $r=6.77\times10^6$ m (about 400 km altitude) around Earth ($M=5.97\times10^{24}$ kg, $G=6.67\times10^{-11}$ N·m²/kg²). Find orbital speed and period.</p>
 <p>$GM=(6.67\times10^{-11})(5.97\times10^{24})=3.98\times10^{14}$ m³/s².</p>
 <p>Speed: $v=\sqrt{GM/r}=\sqrt{3.98\times10^{14}/6.77\times10^6}=\sqrt{5.88\times10^7}=7.67\times10^3$ m/s $\approx7.7$ km/s.</p>
 <p>Period: $T=2\pi r/v=2\pi(6.77\times10^6)/(7.67\times10^3)=4.25\times10^7/7.67\times10^3=5.54\times10^3$ s $\approx92$ minutes.</p>
-<h3 id="explainer-gravitation-orbits-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Circular vs elliptical.</strong> $v=\sqrt{GM/r}$ and $T=2\pi\sqrt{r^3/(GM)}$ assume a circle; real orbits are ellipses with semi-major axis $a$ in place of $r$ for the period ($T^2\propto a^3$).</li>
-<li><strong>Energy negative means bound.</strong> $E<0$ is a bound orbit; $E\ge0$ escapes (parabolic at $E=0$, hyperbolic at $E>0$).</li>
+<li><strong>Energy negative means bound.</strong> $E&lt;0$ is a bound orbit; $E\ge0$ escapes (parabolic at $E=0$, hyperbolic at $E&gt;0$).</li>
 <li><strong>Escape speed.</strong> $v_{\rm esc}=\sqrt{2GM/r}=\sqrt2\,v_{\rm orbit}$ at the same radius — about 40% faster than circular orbit.</li>
 <li><strong>Non-dimensionalization.</strong> Scaling $r,t,m$ removes units and large/small numbers, helping numerics, but you must rescale to get physical answers.</li>
 <li><strong>Two-body only.</strong> These formulas ignore the satellite's effect on Earth and third bodies (Sun, Moon); precise orbits need perturbations.</li>
 <li><strong>Geostationary vs LEO.</strong> Higher orbits are slower and longer-period; geostationary is ~42,000 km radius with a 24-hour period.</li>
 </ul>
-<h3 id="explainer-gravitation-orbits-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$F=GMm/r^2$</td><td>Newtonian gravitational force</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$v=\sqrt{GM/r}$</td><td>Circular orbital speed</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$T=2\pi\sqrt{r^3/(GM)}$</td><td>Orbital period</td><td>second (s)</td><td>T</td></tr>
-<tr><td>$E=-GMm/(2r)$</td><td>Total energy of a circular bound orbit</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$v_{\rm esc}=\sqrt{2GM/r}$</td><td>Escape speed</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$\mu=GM$</td><td>Standard gravitational parameter</td><td>m³/s²</td><td>L³ T⁻²</td></tr>
+<tr>
+<td>$F=GMm/r^2$</td>
+<td>Newtonian gravitational force</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$v=\sqrt{GM/r}$</td>
+<td>Circular orbital speed</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$T=2\pi\sqrt{r^3/(GM)}$</td>
+<td>Orbital period</td>
+<td>second (s)</td>
+<td>T</td>
+</tr>
+<tr>
+<td>$E=-GMm/(2r)$</td>
+<td>Total energy of a circular bound orbit</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$v_{\rm esc}=\sqrt{2GM/r}$</td>
+<td>Escape speed</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$\mu=GM$</td>
+<td>Standard gravitational parameter</td>
+<td>m³/s²</td>
+<td>L³ T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-gravitation-orbits-recap">Quick recap</h3>
-<p>An orbit is free fall with enough sideways speed to keep missing the central body. Circular orbits obey $v=\sqrt{GM/r}$ and $T=2\pi\sqrt{r^3/(GM)}$, with bound energy $E=-GMm/(2r)$ and escape speed $v_{\rm esc}=\sqrt{2GM/r}$. Real orbits are elliptical ($T^2\propto a^3$); energy negative means bound. Non-dimensionalization eases numerics but must be rescaled for physical results.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>An orbit is free fall with enough sideways speed to keep missing the central body. Circular orbits obey $v=\sqrt{GM/r}$ and $T=2\pi\sqrt{r^3/(GM)}$, with bound energy $E=-GMm/(2r)$ and escape speed $v_{\rm esc}=\sqrt{2GM/r}$. Real orbits are elliptical ($T^2\propto a^3$); energy negative means bound. Non-dimensionalization eases numerics but must be rescaled for physical results.</p>
 </div>
 </div>
 </div>
@@ -7943,17 +7970,14 @@ statement about energy rather than about speed.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="Non-dimensionalisation">Non-dimensionalisation<a class="anchor-link" href="#Non-dimensionalisation">¶</a></h3><p>Choose the length unit $R$ (the radius of the central body), the mass unit $M$ and
-the time unit $t_0 = \sqrt{R^3/(GM)}$. Then</p>
+<h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="Non-dimensionalisation">Non-dimensionalisation<a class="anchor-link" href="#Non-dimensionalisation">¶</a></h3><p>Choose the length unit $R$ (the radius of the central body), the mass unit $M$ and the time unit $t_0 = \sqrt{R^3/(GM)}$. Then</p>
 <p>$$X = \frac{x}{R}, \qquad Y = \frac{y}{R}, \qquad V_X = \frac{v_x}{v_0}, \qquad
 V_Y = \frac{v_y}{v_0}, \qquad v_0 = \sqrt{\frac{GM}{R}}$$</p>
 <p>and Newton's law of gravitation collapses to</p>
 <p>$$\frac{dX}{dT} = V_X, \qquad \frac{dY}{dT} = V_Y, \qquad
 \frac{dV_X}{dT} = -\frac{X}{(X^2+Y^2)^{3/2}}, \qquad
 \frac{dV_Y}{dT} = -\frac{Y}{(X^2+Y^2)^{3/2}}$$</p>
-<p>with $G=M=R=1$. <em>Validity:</em> the test-mass approximation $m \ll M$ and two-body
-isolation; the central body must not be hit (the Earth's surface is the unit circle
-$X^2+Y^2 = 1$). <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
+<p>with $G=M=R=1$. <em>Validity:</em> the test-mass approximation $m \ll M$ and two-body isolation; the central body must not be hit (the Earth's surface is the unit circle $X^2+Y^2 = 1$). <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <h3 id="The-specific-energy-decides-everything">The specific energy decides everything<a class="anchor-link" href="#The-specific-energy-decides-everything">¶</a></h3><p>In these units the specific mechanical energy is</p>
 <p>$$\varepsilon = \frac{V_X^2+V_Y^2}{2} - \frac{1}{\sqrt{X^2+Y^2}}$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <ul>
@@ -7961,19 +7985,12 @@ $X^2+Y^2 = 1$). <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
 <li>$\varepsilon = 0$: <strong>parabolic</strong> — the marginal escape trajectory.</li>
 <li>$\varepsilon &gt; 0$: <strong>unbound</strong> — the body leaves with a positive speed at infinity.</li>
 </ul>
-<p>Because $\varepsilon$ is a constant of the motion, it is the perfect quantity to
-monitor numerically: the relative drift of $\varepsilon$ along the trajectory measures
-the quality of the integration.</p>
+<p>Because $\varepsilon$ is a constant of the motion, it is the perfect quantity to monitor numerically: the relative drift of $\varepsilon$ along the trajectory measures the quality of the integration.</p>
 <h3 id="The-escape-threshold-for-a-tangential-launch">The escape threshold for a tangential launch<a class="anchor-link" href="#The-escape-threshold-for-a-tangential-launch">¶</a></h3><p>Start at $X = 2$ with $V_X = 0$ and a vertical speed $V_Y$. Then</p>
 <p>$$\varepsilon = \frac{V_Y^2}{2} - \frac{1}{2}$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
-<p>so $\varepsilon = 0$ exactly at $V_Y = 1$: <strong>the body escapes for $V_Y &gt; 1$</strong> (the
-official answer of course exercise 5). The circular orbit at the same starting point
-needs $V_Y = 1/\sqrt{2} \approx 0.707$, because the circular speed at $X = 2$ is
-$v_0/\sqrt2$.</p>
+<p>so $\varepsilon = 0$ exactly at $V_Y = 1$: <strong>the body escapes for $V_Y &gt; 1$</strong> (the official answer of course exercise 5). The circular orbit at the same starting point needs $V_Y = 1/\sqrt{2} \approx 0.707$, because the circular speed at $X = 2$ is $v_0/\sqrt2$.</p>
 <h3 id="The-specific-angular-momentum">The specific angular momentum<a class="anchor-link" href="#The-specific-angular-momentum">¶</a></h3><p>$$\ell = X V_Y - Y V_X$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
-<p>is conserved because the force is central (Kepler's second law: equal areas in equal
-times). $\ell \ne 0$ is also why a flyby can be bound even when its speed exceeds the
-escape speed.</p>
+<p>is conserved because the force is central (Kepler's second law: equal areas in equal times). $\ell \ne 0$ is also why a flyby can be bound even when its speed exceeds the escape speed.</p>
 </div>
 </div>
 </div>

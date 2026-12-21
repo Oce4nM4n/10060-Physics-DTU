@@ -7791,47 +7791,30 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Sustainability-and-Flywheel-Energy-Storage">Sustainability and Flywheel Energy Storage<a class="anchor-link" href="#Sustainability-and-Flywheel-Energy-Storage">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) / 10018 Physics 1 — Spring Lecture 13, <em>Energitema 1</em> (Energy Theme 1).
-Lecturer on the title slide: <strong>Alexander Bagger, Adjunkt, DTU Fysik</strong>. <em>No calendar date is printed on any of the lecture slides, so none is quoted here.</em></p>
+<h1 id="Sustainability-and-Flywheel-Energy-Storage">Sustainability and Flywheel Energy Storage<a class="anchor-link" href="#Sustainability-and-Flywheel-Energy-Storage">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) / 10018 Physics 1 — Spring Lecture 13, <em>Energitema 1</em> (Energy Theme 1). Lecturer on the title slide: <strong>Alexander Bagger, Adjunkt, DTU Fysik</strong>. <em>No calendar date is printed on any of the lecture slides, so none is quoted here.</em></p>
 <p><strong>Topic website:</strong> <a href="../../topics/sustainability-flywheels/index.html">Sustainability and Flywheel Energy Storage</a></p>
-<p><strong>Prerequisites re-used:</strong> <em>University Physics</em> (OpenStax) Vol. 1 Ch. 10–11 (Rotation 1/2) and Ch. 7 (Work and Energy);
-the stress–strain vocabulary $\sigma = F/A$, $\epsilon = \Delta L/L$, $\sigma = Y\epsilon$ introduced with the elastic-energy material.</p>
+<p><strong>Prerequisites re-used:</strong> <em>University Physics</em> (OpenStax) Vol. 1 Ch. 10–11 (Rotation 1/2) and Ch. 7 (Work and Energy); the stress–strain vocabulary $\sigma = F/A$, $\epsilon = \Delta L/L$, $\sigma = Y\epsilon$ introduced with the elastic-energy material.</p>
 <hr/>
 <h2 id="Why-this-lecture-exists">Why this lecture exists<a class="anchor-link" href="#Why-this-lecture-exists">¶</a></h2><p>The Week-13 synthesis lecture answers one question in two halves.</p>
 <ol>
-<li><p><strong>Why store energy at all?</strong> The world energy picture quoted on the lecture slides is $570\ \mathrm{EJ/yr} = 18\ \mathrm{TW}$,
-with a 2021 mix of oil 31.2 %, coal 27.2 %, gas 24.7 %, nuclear 4.3 %, hydro 6.9 % and renewables 5.7 %
-(source given on the slide: <em>BP Statistical Review of World Energy</em>). Renewables need storage because
-<em>"the sun doesn't always shine and the wind doesn't always blow"</em>. The lecture's own storage map spans five time scales:
-summer–winter, weeks, day–night, minute and sub-second. <strong>Flywheels sit in the minute and sub-second columns</strong>
-(grid-frequency instability caused by industrial loads or by clouds over a solar field; grid shocks, spikes, faults and surges),
-with mechanism <em>"Physical, $E = \tfrac12 mv^2$"</em> and the two main disadvantages <em>"Expensive"</em> and <em>"Dangerous"</em>.
-The lecture's own verdict is explicit: <em>"Flywheels are not relevant for large scale energy storage... But they ARE
-relevant for short duration, high power energy storage and delivery. Batteries + flywheels make sense with wind and solar."</em></p>
+<li><p><strong>Why store energy at all?</strong> The world energy picture quoted on the lecture slides is $570\ \mathrm{EJ/yr} = 18\ \mathrm{TW}$, with a 2021 mix of oil 31.2 %, coal 27.2 %, gas 24.7 %, nuclear 4.3 %, hydro 6.9 % and renewables 5.7 % (source given on the slide: <em>BP Statistical Review of World Energy</em>). Renewables need storage because <em>"the sun doesn't always shine and the wind doesn't always blow"</em>. The lecture's own storage map spans five time scales: summer–winter, weeks, day–night, minute and sub-second. <strong>Flywheels sit in the minute and sub-second columns</strong> (grid-frequency instability caused by industrial loads or by clouds over a solar field; grid shocks, spikes, faults and surges), with mechanism <em>"Physical, $E = \tfrac12 mv^2$"</em> and the two main disadvantages <em>"Expensive"</em> and <em>"Dangerous"</em>. The lecture's own verdict is explicit: <em>"Flywheels are not relevant for large scale energy storage... But they ARE relevant for short duration, high power energy storage and delivery. Batteries + flywheels make sense with wind and solar."</em></p>
 </li>
 <li><p><strong>How much energy can a flywheel physically hold?</strong> A first-principles derivation that ends in the headline result</p>
 <p>$$\frac{E}{V} \le \frac{\sigma_{\max}}{2}, \qquad \frac{E}{m} \le \frac{\sigma_{\max}}{2\rho},$$</p>
-<p>where $\sigma_{\max}$ is the allowable tensile stress of the rim material, $\rho$ its density, $V$ the rim volume and $m$ the rim mass.
-As the lecture puts it: <em>"Remarkable result: The energy per volume depends only on the stress in the material!
-I.e. it does not depend on material density, flywheel radius or rotational speed."</em></p>
+<p>where $\sigma_{\max}$ is the allowable tensile stress of the rim material, $\rho$ its density, $V$ the rim volume and $m$ the rim mass. As the lecture puts it: <em>"Remarkable result: The energy per volume depends only on the stress in the material! I.e. it does not depend on material density, flywheel radius or rotational speed."</em></p>
 </li>
 </ol>
 <hr/>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
 <ol>
-<li><strong>Derive</strong> the circumferential tensile stress in a rotating thin hoop, $\sigma = \rho R^2\omega^2 = \rho v^2$, from the
-lecture's spring-chain model (centripetal force + Hooke's law + the definition of stress).</li>
-<li><strong>Derive</strong> the energy-density limits $E/V = \sigma_{\max}/2$ and $E/m = \sigma_{\max}/(2\rho)$ and explain why the radius
-and the rotation rate drop out of them.</li>
-<li><strong>Compute</strong> the critical rotation rate $\omega_{\max}$ and the critical peripheral speed $v_{\max}$ and state which strength
-limit (yield for ductile materials, ultimate for brittle ones) governs each material.</li>
+<li><strong>Derive</strong> the circumferential tensile stress in a rotating thin hoop, $\sigma = \rho R^2\omega^2 = \rho v^2$, from the lecture's spring-chain model (centripetal force + Hooke's law + the definition of stress).</li>
+<li><strong>Derive</strong> the energy-density limits $E/V = \sigma_{\max}/2$ and $E/m = \sigma_{\max}/(2\rho)$ and explain why the radius and the rotation rate drop out of them.</li>
+<li><strong>Compute</strong> the critical rotation rate $\omega_{\max}$ and the critical peripheral speed $v_{\max}$ and state which strength limit (yield for ductile materials, ultimate for brittle ones) governs each material.</li>
 <li><strong>Convert</strong> between J/m³, J/kg and Wh/kg and rank flywheel materials against Li-ion cells and against gravity storage.</li>
 <li><strong>Decide</strong> between hoop and solid-disc geometry using the correct moment of inertia, and quantify the elastic rim expansion.</li>
-<li><strong>Verify</strong> the derivation numerically: a discrete spring-chain simulation of the rim against the continuum formula, and a
-symbolic (SymPy) re-derivation against the numerical result.</li>
+<li><strong>Verify</strong> the derivation numerically: a discrete spring-chain simulation of the rim against the continuum formula, and a symbolic (SymPy) re-derivation against the numerical result.</li>
 </ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
-<ul>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
 <li><strong>Energy storage in a spinning mass.</strong> A flywheel stores energy as rotational kinetic energy, $E = \tfrac12 I\omega^2$; the faster it spins and the more mass sits far from the axis, the more it holds.</li>
 <li><strong>Stress is the limiting factor.</strong> The rim's circumferential tensile stress $\sigma = \rho v^2$ grows with the square of the peripheral speed, so the material's allowable stress caps the speed and hence the stored energy.</li>
 <li><strong>Energy density depends only on stress.</strong> At the stress limit, $E/V = \sigma_{\max}/2$ and $E/m = \sigma_{\max}/(2\rho)$ — radius and rotation rate cancel out.</li>
@@ -7966,18 +7949,10 @@ symbolic (SymPy) re-derivation against the numerical result.</li>
 </tbody>
 </table>
 <hr/>
-<h2 id="Relation-to-the-course-exercises">Relation to the course exercises<a class="anchor-link" href="#Relation-to-the-course-exercises">¶</a></h2><p>This notebook reproduces the <strong>Theme Day 1</strong> exercise set (<code>Exercises and Solutions/Theme Day 1 problems</code>) and the
-<strong>official Theme Day 1 solution</strong> generated by the course's own <code>content/Sustainability/flywheels.ipynb</code>.
-The official solution fixes three material data sets — <em>high-strength steel</em> ($\sigma = 1.5\times10^{9}$ Pa, $\rho = 7850$ kg/m³),
-<em>aluminium alloy</em> ($\sigma = 5.0\times10^{8}$ Pa, $\rho = 2700$ kg/m³) and <em>fibreglass composite</em> ($\sigma = 1.0\times10^{9}$ Pa, $\rho = 1900$ kg/m³) —
-and every official answer is recomputed in Section 9 next to the official value.</p>
-<p>Note on the course's own material table (<code>allSlides/Efter_10060_Flywheel_F13</code>): the $Y$ column is quoted in units of
-$10^{10}$ N/m² — <em>not</em> $10^{11}$. The unit is fixed by the slide's own last column, $\Delta L = FL/(YA)$ in mm
-($F = 5000$ N, $A = 8\times10^{-5}$ m², $L = 1$ m), which is <strong>not</strong> reproduced in this notebook. The density column
-is $10^{3}$ kg/m³ and is used throughout.</p>
+<h2 id="Relation-to-the-course-exercises">Relation to the course exercises<a class="anchor-link" href="#Relation-to-the-course-exercises">¶</a></h2><p>This notebook reproduces the <strong>Theme Day 1</strong> exercise set (<code>Exercises and Solutions/Theme Day 1 problems</code>) and the <strong>official Theme Day 1 solution</strong> generated by the course's own <code>content/Sustainability/flywheels.ipynb</code>. The official solution fixes three material data sets — <em>high-strength steel</em> ($\sigma = 1.5\times10^{9}$ Pa, $\rho = 7850$ kg/m³), <em>aluminium alloy</em> ($\sigma = 5.0\times10^{8}$ Pa, $\rho = 2700$ kg/m³) and <em>fibreglass composite</em> ($\sigma = 1.0\times10^{9}$ Pa, $\rho = 1900$ kg/m³) — and every official answer is recomputed in Section 9 next to the official value.</p>
+<p>Note on the course's own material table (<code>allSlides/Efter_10060_Flywheel_F13</code>): the $Y$ column is quoted in units of $10^{10}$ N/m² — <em>not</em> $10^{11}$. The unit is fixed by the slide's own last column, $\Delta L = FL/(YA)$ in mm ($F = 5000$ N, $A = 8\times10^{-5}$ m², $L = 1$ m), which is <strong>not</strong> reproduced in this notebook. The density column is $10^{3}$ kg/m³ and is used throughout.</p>
 <hr/>
-<p><em>Conventions used throughout:</em> $g = 9.81\ \mathrm{m/s^2}$ (the course value) unless a source states otherwise;
-$1\ \mathrm{Wh} = 3.6\ \mathrm{kJ}$; stresses in the rim are <strong>tensile</strong> and taken as positive.</p>
+<p><em>Conventions used throughout:</em> $g = 9.81\ \mathrm{m/s^2}$ (the course value) unless a source states otherwise; $1\ \mathrm{Wh} = 3.6\ \mathrm{kJ}$; stresses in the rim are <strong>tensile</strong> and taken as positive.</p>
 </div>
 </div>
 </div>
@@ -7988,18 +7963,13 @@ $1\ \mathrm{Wh} = 3.6\ \mathrm{kJ}$; stresses in the rim are <strong>tensile</st
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-sustainability-flywheels">Concept explainer — flywheel energy storage and sustainability</h2>
-<h3 id="explainer-sustainability-flywheels-what">What this concept is</h3>
-<p>A flywheel stores energy as rotational kinetic energy $E=\tfrac12I\omega^2$. For a solid uniform disk of mass $M$ and radius $R$ spinning about its centre, $I=\tfrac12MR^2$, so $E=\tfrac14MR^2\omega^2$. Energy is put in by spinning the rotor up with an electric motor (which acts as a generator) and extracted by reversing the process. A flywheel trades energy for power: discharging over time $t$ delivers average power $P=E/t$. Practical systems use magnetic bearings and a vacuum enclosure to minimise friction and air drag, and strong composite rims because rim stress grows as $\sigma\sim\rho\omega^2R^2$. Round-trip efficiency is high and self-discharge is low but nonzero, so flywheels suit short-duration, high-power applications rather than long-term storage.</p>
-<h3 id="explainer-sustainability-flywheels-why">Why it matters</h3>
-<p>Flywheels smooth the intermittency of wind and solar, support grid frequency, recover energy in regenerative braking (trains, vehicles) and provide uninterruptible power. They are a mechanical alternative to chemical batteries: long cycle life, no toxic chemicals, fast response, and high power — but lower energy density and some self-discharge.</p>
-<h3 id="explainer-sustainability-flywheels-basics">Basics — a worked numeric example</h3>
-<p>A solid-disk flywheel has $M=100$ kg, $R=0.50$ m and spins at $\omega=1000$ rad/s. Find its stored energy and the power if discharged in 10 s.</p>
+<h2 id="Concept-explainer-%E2%80%94-flywheel-energy-storage-and-sustainability">Concept explainer — flywheel energy storage and sustainability<a class="anchor-link" href="#Concept-explainer-%E2%80%94-flywheel-energy-storage-and-sustainability">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A flywheel stores energy as rotational kinetic energy $E=\tfrac12I\omega^2$. For a solid uniform disk of mass $M$ and radius $R$ spinning about its centre, $I=\tfrac12MR^2$, so $E=\tfrac14MR^2\omega^2$. Energy is put in by spinning the rotor up with an electric motor (which acts as a generator) and extracted by reversing the process. A flywheel trades energy for power: discharging over time $t$ delivers average power $P=E/t$. Practical systems use magnetic bearings and a vacuum enclosure to minimise friction and air drag, and strong composite rims because rim stress grows as $\sigma\sim\rho\omega^2R^2$. Round-trip efficiency is high and self-discharge is low but nonzero, so flywheels suit short-duration, high-power applications rather than long-term storage.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Flywheels smooth the intermittency of wind and solar, support grid frequency, recover energy in regenerative braking (trains, vehicles) and provide uninterruptible power. They are a mechanical alternative to chemical batteries: long cycle life, no toxic chemicals, fast response, and high power — but lower energy density and some self-discharge.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A solid-disk flywheel has $M=100$ kg, $R=0.50$ m and spins at $\omega=1000$ rad/s. Find its stored energy and the power if discharged in 10 s.</p>
 <p>Moment of inertia: $I=\tfrac12MR^2=\tfrac12(100)(0.50^2)=12.5$ kg·m².</p>
 <p>Stored energy: $E=\tfrac12I\omega^2=\tfrac12(12.5)(1000^2)=6.25\times10^6$ J $=6.25$ MJ.</p>
 <p>Discharge power over 10 s: $P=E/t=6.25\times10^6/10=6.25\times10^5$ W $=625$ kW.</p>
-<h3 id="explainer-sustainability-flywheels-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Rim stress limits speed.</strong> Stress $\sigma\sim\rho\omega^2R^2$ rises with the square of rim speed; materials (steel vs carbon fibre) set a maximum $\omega$ before the rotor fails catastrophically, so containment matters.</li>
 <li><strong>Energy density vs batteries.</strong> Flywheels store less energy per kilogram than lithium-ion batteries; they excel at power and cycle life, not bulk capacity.</li>
 <li><strong>Self-discharge.</strong> Even with magnetic bearings and vacuum, residual drag and eddy currents drain energy over minutes to hours — unsuitable for seasonal storage.</li>
@@ -8007,21 +7977,55 @@ $1\ \mathrm{Wh} = 3.6\ \mathrm{kJ}$; stresses in the rim are <strong>tensile</st
 <li><strong>Round-trip efficiency.</strong> Motor/generator and bearing losses mean output energy is below input (typically 85–95%); include this in system sizing.</li>
 <li><strong>Solid disk vs rim.</strong> $I=\tfrac12MR^2$ is for a solid disk; a hoop or rim-weighted rotor has $I=MR^2$ and stores more energy at the same mass and speed.</li>
 </ul>
-<h3 id="explainer-sustainability-flywheels-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$E=\tfrac12I\omega^2$</td><td>Rotational kinetic energy stored in the flywheel</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$I=\tfrac12MR^2$</td><td>Moment of inertia of a solid disk</td><td>kg·m²</td><td>M L²</td></tr>
-<tr><td>$P=E/t$</td><td>Average discharge power over time $t$</td><td>watt (W)</td><td>M L² T⁻³</td></tr>
-<tr><td>$\sigma\sim\rho\omega^2R^2$</td><td>Rim stress scale from centrifugal loading</td><td>pascal (Pa)</td><td>M L⁻¹ T⁻²</td></tr>
-<tr><td>$\rho$</td><td>Rotor material density</td><td>kg/m³</td><td>M L⁻³</td></tr>
-<tr><td>$\omega$</td><td>Angular speed</td><td>rad/s</td><td>T⁻¹</td></tr>
+<tr>
+<td>$E=\tfrac12I\omega^2$</td>
+<td>Rotational kinetic energy stored in the flywheel</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$I=\tfrac12MR^2$</td>
+<td>Moment of inertia of a solid disk</td>
+<td>kg·m²</td>
+<td>M L²</td>
+</tr>
+<tr>
+<td>$P=E/t$</td>
+<td>Average discharge power over time $t$</td>
+<td>watt (W)</td>
+<td>M L² T⁻³</td>
+</tr>
+<tr>
+<td>$\sigma\sim\rho\omega^2R^2$</td>
+<td>Rim stress scale from centrifugal loading</td>
+<td>pascal (Pa)</td>
+<td>M L⁻¹ T⁻²</td>
+</tr>
+<tr>
+<td>$\rho$</td>
+<td>Rotor material density</td>
+<td>kg/m³</td>
+<td>M L⁻³</td>
+</tr>
+<tr>
+<td>$\omega$</td>
+<td>Angular speed</td>
+<td>rad/s</td>
+<td>T⁻¹</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-sustainability-flywheels-recap">Quick recap</h3>
-<p>A flywheel stores energy as rotation, $E=\tfrac12I\omega^2$ ($I=\tfrac12MR^2$ for a solid disk), and delivers power $P=E/t$ on discharge. It suits short-duration, high-power uses (grid firming, regenerative braking, UPS) with long life and no chemicals, but lower energy density than batteries and some self-discharge. Rim stress $\sim\rho\omega^2R^2$ caps safe speed, magnetic bearings and vacuum cut losses, and round-trip efficiency is high but not perfect.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>A flywheel stores energy as rotation, $E=\tfrac12I\omega^2$ ($I=\tfrac12MR^2$ for a solid disk), and delivers power $P=E/t$ on discharge. It suits short-duration, high-power uses (grid firming, regenerative braking, UPS) with long life and no chemicals, but lower energy density than batteries and some self-discharge. Rim stress $\sim\rho\omega^2R^2$ caps safe speed, magnetic bearings and vacuum cut losses, and round-trip efficiency is high but not perfect.</p>
 </div>
 </div>
 </div>
@@ -8576,13 +8580,7 @@ step 7 : sigma = R**2*omega**2*rho
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>E at the stress limit :</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> m*sigma_max/(2*rho)
+<pre>E at the stress limit : m*sigma_max/(2*rho)
 E/V                   : sigma_max/2
 E/m                   : sigma_max/(2*rho)
 

@@ -8,7 +8,7 @@ Every number below is read from disk at build time. The only authored inputs are
 
 | node type | count |
 |---|---|
-| calculator | 105 |
+| calculator | 114 |
 | concept | 27 |
 | courseNotebook | 36 |
 | examItem | 151 |
@@ -17,7 +17,7 @@ Every number below is read from disk at build time. The only authored inputs are
 | originalNotebook | 19 |
 | source | 166 |
 | topic | 21 |
-| **total** | **1079** |
+| **total** | **1088** |
 
 | edge type | count |
 |---|---|
@@ -27,11 +27,11 @@ Every number below is read from disk at build time. The only authored inputs are
 | exercises | 525 |
 | method-applies-to | 20 |
 | prerequisite | 24 |
-| provides | 134 |
+| provides | 143 |
 | related | 72 |
 | reuses | 36 |
 | teaches | 74 |
-| **total** | **1273** |
+| **total** | **1282** |
 
 ## 2. The topic graph
 
@@ -39,11 +39,11 @@ The 21 topics in three blocks, with the prerequisite edges of `project/docs/CURR
 
 | topic | block | priority | prerequisites | related | exercises | exam items | formulas | calc | sim | sources |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `kinematics-1d` | Mechanics | HIGH | — | `kinematics-2d`, `uncertainties`, `equations-of-motion`, `forces` | 25 | 16 | 41 | 5 | 3 | 7 |
-| `kinematics-2d` | Mechanics | HIGH | `kinematics-1d`, `uncertainties` | `kinematics-1d`, `forces`, `equations-of-motion`, `gravitation` | 22 | 10 | 35 | 5 | 3 | 7 |
+| `kinematics-1d` | Mechanics | HIGH | — | `kinematics-2d`, `uncertainties`, `equations-of-motion`, `forces` | 25 | 16 | 41 | 6 | 3 | 7 |
+| `kinematics-2d` | Mechanics | HIGH | `kinematics-1d`, `uncertainties` | `kinematics-1d`, `forces`, `equations-of-motion`, `gravitation` | 22 | 10 | 35 | 6 | 3 | 7 |
 | `uncertainties` | Mechanics | HIGH | — | `equations-of-motion`, `forces`, `work-and-energy`, `collisions` | 20 | 7 | 28 | 5 | 3 | 9 |
-| `forces` | Mechanics | HIGH | `kinematics-2d` | `kinematics-1d`, `kinematics-2d`, `gravitation`, `work-and-energy` | 15 | 24 | 35 | 5 | 3 | 12 |
-| `equations-of-motion` | Mechanics | HIGH | `uncertainties` | `kinematics-1d`, `forces`, `harmonic-motion`, `uncertainties` | 21 | 0 | 61 | 5 | 3 | 4 |
+| `forces` | Mechanics | HIGH | `kinematics-2d` | `kinematics-1d`, `kinematics-2d`, `gravitation`, `work-and-energy` | 15 | 24 | 35 | 6 | 3 | 12 |
+| `equations-of-motion` | Mechanics | HIGH | `uncertainties` | `kinematics-1d`, `forces`, `harmonic-motion`, `uncertainties` | 21 | 0 | 61 | 6 | 3 | 4 |
 | `work-and-energy` | Mechanics | HIGH | `forces` | `forces`, `potential-energy`, `energy-conservation`, `collisions` | 32 | 2 | 25 | 5 | 3 | 8 |
 | `potential-energy` | Mechanics | HIGH | `work-and-energy` | `work-and-energy`, `energy-conservation`, `harmonic-motion`, `gravitation` | 25 | 1 | 35 | 5 | 3 | 4 |
 | `energy-conservation` | Mechanics | MEDIUM | `potential-energy` | `work-and-energy`, `potential-energy`, `collisions`, `rotation` | 24 | 2 | 36 | 5 | 3 | 6 |
@@ -51,11 +51,11 @@ The 21 topics in three blocks, with the prerequisite edges of `project/docs/CURR
 | `rotation` | Mechanics | HIGH | `energy-conservation`, `equations-of-motion` | `collisions`, `work-and-energy`, `harmonic-motion` | 13 | 17 | 43 | 5 | 3 | 14 |
 | `harmonic-motion` | Mechanics | HIGH | `equations-of-motion` | `equations-of-motion`, `rotation`, `potential-energy` | 21 | 2 | 22 | 5 | 3 | 5 |
 | `gravitation` | Mechanics | MEDIUM | `forces` | `forces`, `kinematics-2d`, `potential-energy` | 22 | 3 | 60 | 5 | 3 | 4 |
-| `thermodynamics` | Thermal physics | HIGH | `work-and-energy`, `rotation`, `gravitation` | `work-and-energy`, `equations-of-motion`, `heat-pumps`, `rotation` | 51 | 29 | 64 | 5 | 3 | 22 |
-| `heat-pumps` | Thermal physics | HIGH | `thermodynamics` | `thermodynamics`, `sustainability-flywheels`, `energy-conservation` | 25 | 5 | 29 | 5 | 3 | 7 |
-| `sustainability-flywheels` | Thermal physics | MEDIUM | `work-and-energy`, `rotation`, `thermodynamics` | `work-and-energy`, `rotation`, `thermodynamics`, `heat-pumps` | 8 | 0 | 21 | 5 | 3 | 8 |
-| `electric-charges-fields` | Electromagnetism | HIGH | — | `electric-potential-currents`, `magnetic-fields-forces` | 31 | 4 | 32 | 5 | 3 | 10 |
-| `electric-potential-currents` | Electromagnetism | HIGH | `electric-charges-fields` | `electric-charges-fields`, `magnetic-fields-forces`, `sources-magnetic-field` | 21 | 2 | 35 | 5 | 3 | 8 |
+| `thermodynamics` | Thermal physics | HIGH | `work-and-energy`, `rotation`, `gravitation` | `work-and-energy`, `equations-of-motion`, `heat-pumps`, `rotation` | 51 | 29 | 64 | 6 | 3 | 22 |
+| `heat-pumps` | Thermal physics | HIGH | `thermodynamics` | `thermodynamics`, `sustainability-flywheels`, `energy-conservation` | 25 | 5 | 29 | 6 | 3 | 7 |
+| `sustainability-flywheels` | Thermal physics | MEDIUM | `work-and-energy`, `rotation`, `thermodynamics` | `work-and-energy`, `rotation`, `thermodynamics`, `heat-pumps` | 8 | 0 | 21 | 6 | 3 | 8 |
+| `electric-charges-fields` | Electromagnetism | HIGH | — | `electric-potential-currents`, `magnetic-fields-forces` | 31 | 4 | 32 | 6 | 3 | 10 |
+| `electric-potential-currents` | Electromagnetism | HIGH | `electric-charges-fields` | `electric-charges-fields`, `magnetic-fields-forces`, `sources-magnetic-field` | 21 | 2 | 35 | 6 | 3 | 8 |
 | `magnetic-fields-forces` | Electromagnetism | HIGH | `electric-charges-fields` | `electric-charges-fields`, `sources-magnetic-field`, `electromagnetic-induction` | 42 | 8 | 31 | 5 | 3 | 9 |
 | `sources-magnetic-field` | Electromagnetism | HIGH | `magnetic-fields-forces` | `magnetic-fields-forces`, `electric-potential-currents`, `electromagnetic-induction` | 35 | 2 | 56 | 5 | 3 | 7 |
 | `electromagnetic-induction` | Electromagnetism | HIGH | `magnetic-fields-forces` | `sources-magnetic-field`, `magnetic-fields-forces`, `generators-motors` | 19 | 3 | 47 | 5 | 3 | 5 |
@@ -199,11 +199,11 @@ A concept is a body of physics that more than one topic teaches. The footprint i
 
 | topic | source files | course notebooks (reused) | built notebooks | calculators | simulations | formula blocks |
 |---|---|---|---|---|---|---|
-| `kinematics-1d` | 7 | 3 | 3 | 5 | 3 | 41 |
-| `kinematics-2d` | 7 | 2 | 1 | 5 | 3 | 35 |
+| `kinematics-1d` | 7 | 3 | 3 | 6 | 3 | 41 |
+| `kinematics-2d` | 7 | 2 | 1 | 6 | 3 | 35 |
 | `uncertainties` | 9 | 15 | 1 | 5 | 3 | 28 |
-| `forces` | 12 | 3 | 1 | 5 | 3 | 35 |
-| `equations-of-motion` | 4 | 5 | 1 | 5 | 3 | 61 |
+| `forces` | 12 | 3 | 1 | 6 | 3 | 35 |
+| `equations-of-motion` | 4 | 5 | 1 | 6 | 3 | 61 |
 | `work-and-energy` | 8 | 2 | 1 | 5 | 3 | 25 |
 | `potential-energy` | 4 | 1 | 1 | 5 | 3 | 35 |
 | `energy-conservation` | 6 | 0 | 1 | 5 | 3 | 36 |
@@ -211,11 +211,11 @@ A concept is a body of physics that more than one topic teaches. The footprint i
 | `rotation` | 14 | 0 | 1 | 5 | 3 | 43 |
 | `harmonic-motion` | 5 | 1 | 2 | 5 | 3 | 22 |
 | `gravitation` | 4 | 3 | 2 | 5 | 3 | 60 |
-| `thermodynamics` | 22 | 0 | 1 | 5 | 3 | 64 |
-| `heat-pumps` | 7 | 0 | 1 | 5 | 3 | 29 |
-| `sustainability-flywheels` | 8 | 1 | 1 | 5 | 3 | 21 |
-| `electric-charges-fields` | 10 | 0 | 2 | 5 | 3 | 32 |
-| `electric-potential-currents` | 8 | 0 | 1 | 5 | 3 | 35 |
+| `thermodynamics` | 22 | 0 | 1 | 6 | 3 | 64 |
+| `heat-pumps` | 7 | 0 | 1 | 6 | 3 | 29 |
+| `sustainability-flywheels` | 8 | 1 | 1 | 6 | 3 | 21 |
+| `electric-charges-fields` | 10 | 0 | 2 | 6 | 3 | 32 |
+| `electric-potential-currents` | 8 | 0 | 1 | 6 | 3 | 35 |
 | `magnetic-fields-forces` | 9 | 0 | 1 | 5 | 3 | 31 |
 | `sources-magnetic-field` | 7 | 0 | 3 | 5 | 3 | 56 |
 | `electromagnetic-induction` | 5 | 0 | 1 | 5 | 3 | 47 |
@@ -285,8 +285,8 @@ Every (concept, topic) pair the builder found, with the headings that justify it
 | momentum | `collisions` | applies | PC-1 — Elastic head-on (1D) collision, unequal masses; PC-2 — Perfectly inelastic (sticking) collision; PC-6 — Impulse from a force–time graph; PC-8 — Multi-stage collisions (three or more bodies) |
 | circular-motion | `kinematics-2d` | teaches | 2.5 Uniform circular motion; 2.6 Non-uniform circular motion |
 | circular-motion | `kinematics-2d` | applies | 5.6 Uniform circular motion: centripetal acceleration, weightlessness, rotors; 5.7 Non-uniform circular motion and the tangential/radial decomposition |
-| circular-motion | `forces` | teaches | 2.15 (Bridge) Centripetal force is a net force, not a new force |
-| circular-motion | `forces` | applies | 17. Circular motion; 18. Conical pendulum and banked curve; 5.9 Circular motion: centripetal force, conical pendulum, banked curve |
+| circular-motion | `forces` | teaches | 2.15 (Bridge) Centripetal force is a net force, not a new force; 2.16 The banked curve with friction — the full two-branch analysis |
+| circular-motion | `forces` | applies | 17. Circular motion; 18. Conical pendulum and banked curve; 5.9 Circular motion: centripetal force, conical pendulum, banked curve; 5.11 Three fresh worked examples: stacked blocks, the wall-pressed book, the banked curve |
 | circular-motion | `energy-conservation` | applies | 5.4 Circular motion on a smooth track: speed vs angle and loss of contact |
 | circular-motion | `gravitation` | teaches | 2.5 Energy, escape velocity, bound and unbound orbits; 2.6 Circular orbits and satellite motion; 2.7 Kepler's laws, elliptical orbits, tides and the limits of Newtonian gravity |
 | circular-motion | `gravitation` | applies | PC2 — Orbital speed and period of a circular orbit; PC4 — Satellite motion at a given altitude (the ISS problem); PC9 — Central mass from an orbital period (Kepler III inverted); PC10 — Elliptical orbit: geometry, apsis speeds, where is the Earth? ... |

@@ -7791,39 +7791,68 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-generators-motors">Concept explainer — generators and electric motors</h2>
-<h3 id="explainer-generators-motors-what">What this concept is</h3>
-<p>A generator converts mechanical energy into electrical energy: a coil rotated in a magnetic field has changing flux $\Phi_B=NBA\cos(\omega t)$, producing an alternating EMF $\mathcal E=-d\Phi_B/dt=NBA\omega\sin(\omega t)$ with peak $\mathcal E_0=NBA\omega$. An electric motor is the reverse: current through a coil in a field feels a torque $\vec\tau=N I\vec A\times\vec B$ (magnitude $\tau=NIAB\sin\theta$) that spins the shaft. As the motor spins it also acts like a generator and produces a back EMF $\mathcal E_{\rm back}$ opposing the applied voltage, so the current settles to $I=(V-\mathcal E_{\rm back})/R$. AC versus DC and commutators determine whether the output is alternating or rectified.</p>
-<h3 id="explainer-generators-motors-why">Why it matters</h3>
-<p>Generators produce essentially all grid electricity (power stations, wind, hydro); motors drive nearly all machinery (appliances, fans, pumps, electric vehicles). Understanding back EMF explains why a motor draws a large startup current and less current at full speed.</p>
-<h3 id="explainer-generators-motors-basics">Basics — a worked numeric example</h3>
-<p>A generator coil has $N=100$ turns, area $A=0.020$ m², in $B=0.50$ T, rotating at $f=60$ Hz. Find the peak EMF and the rms output.</p>
+<h2 id="Concept-explainer-%E2%80%94-generators-and-electric-motors">Concept explainer — generators and electric motors<a class="anchor-link" href="#Concept-explainer-%E2%80%94-generators-and-electric-motors">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A generator converts mechanical energy into electrical energy: a coil rotated in a magnetic field has changing flux $\Phi_B=NBA\cos(\omega t)$, producing an alternating EMF $\mathcal E=-d\Phi_B/dt=NBA\omega\sin(\omega t)$ with peak $\mathcal E_0=NBA\omega$. An electric motor is the reverse: current through a coil in a field feels a torque $\vec\tau=N I\vec A\times\vec B$ (magnitude $\tau=NIAB\sin\theta$) that spins the shaft. As the motor spins it also acts like a generator and produces a back EMF $\mathcal E_{\rm back}$ opposing the applied voltage, so the current settles to $I=(V-\mathcal E_{\rm back})/R$. AC versus DC and commutators determine whether the output is alternating or rectified.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Generators produce essentially all grid electricity (power stations, wind, hydro); motors drive nearly all machinery (appliances, fans, pumps, electric vehicles). Understanding back EMF explains why a motor draws a large startup current and less current at full speed.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A generator coil has $N=100$ turns, area $A=0.020$ m², in $B=0.50$ T, rotating at $f=60$ Hz. Find the peak EMF and the rms output.</p>
 <p>Angular frequency: $\omega=2\pi f=2\pi(60)=377$ rad/s.</p>
 <p>Peak EMF: $\mathcal E_0=NBA\omega=(100)(0.50)(0.020)(377)=(1.0)(377)=377$ V.</p>
 <p>RMS output: $\mathcal E_{\rm rms}=\mathcal E_0/\sqrt{2}=377/1.414=267$ V.</p>
-<h3 id="explainer-generators-motors-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Back EMF limits motor current.</strong> At startup $\mathcal E_{\rm back}=0$, so current $I=V/R$ is large; as speed rises, back EMF grows and current drops. A stalled motor draws damaging current.</li>
 <li><strong>Torque varies with angle.</strong> $\tau=NIAB\sin\theta$ is maximum at $\theta=90^\circ$ and zero when the coil aligns with the field; real motors use multiple coils/commutation to keep torque smooth.</li>
 <li><strong>AC versus DC.</strong> A simple rotating coil gives AC; a commutator rectifies it to DC (or the reverse for a DC motor). Grid power is AC.</li>
 <li><strong>Generator vs motor are the same machine run in reverse.</strong> Mechanical input → electricity (generator); electricity input → motion (motor).</li>
 <li><strong>Efficiency.</strong> Real machines lose energy to resistance ($I^2R$), friction and magnetic losses, so output power is below input.</li>
 </ul>
-<h3 id="explainer-generators-motors-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\mathcal E_0=NBA\omega$</td><td>Peak EMF of a rotating coil generator</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
-<tr><td>$\mathcal E=NBA\omega\sin(\omega t)$</td><td>Instantaneous AC EMF</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
-<tr><td>$\tau=NIAB\sin\theta$</td><td>Torque on a current coil in a field</td><td>N·m</td><td>M L² T⁻²</td></tr>
-<tr><td>$\mathcal E_{\rm back}$</td><td>Back EMF of a spinning motor</td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
-<tr><td>$I=(V-\mathcal E_{\rm back})/R$</td><td>Motor current accounting for back EMF</td><td>ampere (A)</td><td>T I</td></tr>
-<tr><td>$N,B,A,\omega$</td><td>Turns, field, area, angular speed</td><td>–, T, m², rad/s</td><td>–, M T⁻² I⁻¹, L², T⁻¹</td></tr>
+<tr>
+<td>$\mathcal E_0=NBA\omega$</td>
+<td>Peak EMF of a rotating coil generator</td>
+<td>volt (V)</td>
+<td>M L² T⁻³ I⁻¹</td>
+</tr>
+<tr>
+<td>$\mathcal E=NBA\omega\sin(\omega t)$</td>
+<td>Instantaneous AC EMF</td>
+<td>volt (V)</td>
+<td>M L² T⁻³ I⁻¹</td>
+</tr>
+<tr>
+<td>$\tau=NIAB\sin\theta$</td>
+<td>Torque on a current coil in a field</td>
+<td>N·m</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$\mathcal E_{\rm back}$</td>
+<td>Back EMF of a spinning motor</td>
+<td>volt (V)</td>
+<td>M L² T⁻³ I⁻¹</td>
+</tr>
+<tr>
+<td>$I=(V-\mathcal E_{\rm back})/R$</td>
+<td>Motor current accounting for back EMF</td>
+<td>ampere (A)</td>
+<td>T I</td>
+</tr>
+<tr>
+<td>$N,B,A,\omega$</td>
+<td>Turns, field, area, angular speed</td>
+<td>–, T, m², rad/s</td>
+<td>–, M T⁻² I⁻¹, L², T⁻¹</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-generators-motors-recap">Quick recap</h3>
-<p>A generator makes AC from rotation: $\mathcal E_0=NBA\omega$, $\mathcal E=NBA\omega\sin(\omega t)$. A motor uses current in a field to make torque $\tau=NIAB\sin\theta$, and as it spins it generates a back EMF that limits current to $I=(V-\mathcal E_{\rm back})/R$ — explaining the large startup current. Generator and motor are the same device run in opposite directions; real ones lose energy to resistance, friction and magnetics, and grid output is AC.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>A generator makes AC from rotation: $\mathcal E_0=NBA\omega$, $\mathcal E=NBA\omega\sin(\omega t)$. A motor uses current in a field to make torque $\tau=NIAB\sin\theta$, and as it spins it generates a back EMF that limits current to $I=(V-\mathcal E_{\rm back})/R$ — explaining the large startup current. Generator and motor are the same device run in opposite directions; real ones lose energy to resistance, friction and magnetics, and grid output is AC.</p>
 </div>
 </div>
 </div>
@@ -7834,8 +7863,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Generators-and-Electric-Motors-(DTU-10060-Physics,-PG)">Generators and Electric Motors (DTU 10060 Physics, PG)<a class="anchor-link" href="#Generators-and-Electric-Motors-(DTU-10060-Physics,-PG)">¶</a></h1><p>Week 12 of the Electromagnetism block: course note 12, <em>Generatorer og elektromotorer</em>.
-Topic website: <a href="../../topics/generators-motors/index.html">../../web/topics/generators-motors/index.html</a></p>
+<h1 id="Generators-and-Electric-Motors-(DTU-10060-Physics,-PG)">Generators and Electric Motors (DTU 10060 Physics, PG)<a class="anchor-link" href="#Generators-and-Electric-Motors-(DTU-10060-Physics,-PG)">¶</a></h1><p>Week 12 of the Electromagnetism block: course note 12, <em>Generatorer og elektromotorer</em>. Topic website: <a href="../../topics/generators-motors/index.html">../../web/topics/generators-motors/index.html</a></p>
 <h2 id="Contents">Contents<a class="anchor-link" href="#Contents">¶</a></h2><ol>
 <li>Introduction</li>
 <li>Theory and mathematical background</li>
@@ -7848,56 +7876,25 @@ Topic website: <a href="../../topics/generators-motors/index.html">../../web/top
 <li>Exercise applications</li>
 <li>Self-check</li>
 </ol>
-<h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><p>A generator and a motor are the same machine seen from two sides. A coil that turns in a
-magnetic field has a changing flux, and Faraday's law turns that changing flux into an
-induced emf; the current that the emf drives then feels a magnetic force, and the force on
-the coil is a torque. The torque either <strong>drives</strong> the coil (motor: a battery pays the
-electricity) or <strong>opposes</strong> it (generator: the shaft pays the electricity). Nothing else
-happens: the field only ever <em>redirects</em> the force, and the energy always comes from
-whoever moves the conductor.</p>
+<h2 id="1.-Introduction">1. Introduction<a class="anchor-link" href="#1.-Introduction">¶</a></h2><p>A generator and a motor are the same machine seen from two sides. A coil that turns in a magnetic field has a changing flux, and Faraday's law turns that changing flux into an induced emf; the current that the emf drives then feels a magnetic force, and the force on the coil is a torque. The torque either <strong>drives</strong> the coil (motor: a battery pays the electricity) or <strong>opposes</strong> it (generator: the shaft pays the electricity). Nothing else happens: the field only ever <em>redirects</em> the force, and the energy always comes from whoever moves the conductor.</p>
 <h3 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h3><p>After working through this notebook you should be able to</p>
 <ul>
-<li>compute the <strong>motional emf</strong> <code>eps = B l v</code> of a conductor crossing a uniform field and
-invert it for an unknown field (minigolf hole 8);</li>
-<li>apply <strong>Faraday's law</strong> and <strong>Lenz's law</strong> to a changing flux, including the average
-emf <code>|eps_avg| = N |dPhi| / dt</code> over a linear flux change;</li>
-<li>derive the emf of a <strong>rotating coil</strong>, <code>eps = N B A omega sin(omega t)</code>, and its peak
-value <code>eps0 = N B A omega</code>, and invert it for the angular speed;</li>
-<li>derive the <strong>reaction torque</strong> of a loaded generator, <code>tau_z = N^2 B^2 A^2 omega sin^2(omega t) / R0</code>,
-and explain why it never changes sign;</li>
-<li>compute the <strong>induced electric field</strong> <code>E(r)</code> of a cylindrically symmetric changing field
-and verify <code>oint E dl = -dPhi/dt</code> numerically;</li>
-<li>size a <strong>magnet bicycle light</strong>: the peak emf, the maximum winding resistance and the
-minimum copper wire diameter;</li>
+<li>compute the <strong>motional emf</strong> <code>eps = B l v</code> of a conductor crossing a uniform field and invert it for an unknown field (minigolf hole 8);</li>
+<li>apply <strong>Faraday's law</strong> and <strong>Lenz's law</strong> to a changing flux, including the average emf <code>|eps_avg| = N |dPhi| / dt</code> over a linear flux change;</li>
+<li>derive the emf of a <strong>rotating coil</strong>, <code>eps = N B A omega sin(omega t)</code>, and its peak value <code>eps0 = N B A omega</code>, and invert it for the angular speed;</li>
+<li>derive the <strong>reaction torque</strong> of a loaded generator, <code>tau_z = N^2 B^2 A^2 omega sin^2(omega t) / R0</code>, and explain why it never changes sign;</li>
+<li>compute the <strong>induced electric field</strong> <code>E(r)</code> of a cylindrically symmetric changing field and verify <code>oint E dl = -dPhi/dt</code> numerically;</li>
+<li>size a <strong>magnet bicycle light</strong>: the peak emf, the maximum winding resistance and the minimum copper wire diameter;</li>
 <li>explain the <strong>back emf</strong> of a DC motor and why the running current is not <code>V/R</code>;</li>
 <li>propagate <strong>uncertainties</strong> in the quadrature of independent input errors.</li>
 </ul>
-<h3 id="Key-equations-(all-derived-in-section-2)">Key equations (all derived in section 2)<a class="anchor-link" href="#Key-equations-(all-derived-in-section-2)">¶</a></h3><p>| symbol | equation | validity | label |
-|---|---|---|---|
-| $\Phi$ | $\Phi = BA\cos\theta$ | uniform $B$ over a flat loop, $\theta$ measured to the normal | DEFINITION |
-| $\varepsilon$ | $\varepsilon = -N\dfrac{d\Phi}{dt}$ | quasi-static field, self-inductance neglected | FUNDAMENTAL LAW |
-| $\varepsilon$ | $\varepsilon = B\ell v$ | $\ell,v,B$ pairwise perpendicular, $B$ uniform | DERIVED FORMULA UNDER ASSUMPTIONS |
-| $E$ | $E = vB$ | terminal charge-separation balance inside the bar | DERIVED FORMULA UNDER ASSUMPTIONS |
-| $I$, $F$ | $I = \varepsilon/R$, $F = B^2\ell^2 v/R$ | closed circuit, steady speed | DERIVED FORMULA UNDER ASSUMPTIONS |
-| $P$ | $P_{\rm hand} = Fv = \varepsilon^2/R = P_{\rm heat}$ | the only loss is the ohmic loss | DERIVED FORMULA UNDER ASSUMPTIONS |
-| $E(r)$ | $E = (r/2)\lvert dB/dt\rvert$ for $r\le a$, $E = (a^2/2r)\lvert dB/dt\rvert$ for $r>a$ | cylindrical symmetry | DERIVED FORMULA UNDER ASSUMPTIONS |
-| $\varepsilon(t)$ | $\varepsilon = NBA\omega\sin(\omega t)$, $\varepsilon_0 = NBA\omega$ | rigid coil, uniform field, one pole pair | DERIVED FORMULA UNDER ASSUMPTIONS |
-| $\tau_z$ | $\tau_z = N^2B^2A^2\omega\sin^2(\omega t)/R_0$ | resistive load, no self-inductance | DERIVED FORMULA UNDER ASSUMPTIONS |
-| motor | $I = (V - NBA\omega)/R$, $I_{\rm stall} = V/R$, $\eta = NBA\omega/V$ | steady state, copper loss only | DERIVED FORMULA UNDER ASSUMPTIONS |
-</p>
+<h3 id="Key-equations-(all-derived-in-section-2)">Key equations (all derived in section 2)<a class="anchor-link" href="#Key-equations-(all-derived-in-section-2)">¶</a></h3><p>| symbol | equation | validity | label | |---|---|---|---| | $\Phi$ | $\Phi = BA\cos\theta$ | uniform $B$ over a flat loop, $\theta$ measured to the normal | DEFINITION | | $\varepsilon$ | $\varepsilon = -N\dfrac{d\Phi}{dt}$ | quasi-static field, self-inductance neglected | FUNDAMENTAL LAW | | $\varepsilon$ | $\varepsilon = B\ell v$ | $\ell,v,B$ pairwise perpendicular, $B$ uniform | DERIVED FORMULA UNDER ASSUMPTIONS | | $E$ | $E = vB$ | terminal charge-separation balance inside the bar | DERIVED FORMULA UNDER ASSUMPTIONS | | $I$, $F$ | $I = \varepsilon/R$, $F = B^2\ell^2 v/R$ | closed circuit, steady speed | DERIVED FORMULA UNDER ASSUMPTIONS | | $P$ | $P_{\rm hand} = Fv = \varepsilon^2/R = P_{\rm heat}$ | the only loss is the ohmic loss | DERIVED FORMULA UNDER ASSUMPTIONS | | $E(r)$ | $E = (r/2)\lvert dB/dt\rvert$ for $r\le a$, $E = (a^2/2r)\lvert dB/dt\rvert$ for $r&gt;a$ | cylindrical symmetry | DERIVED FORMULA UNDER ASSUMPTIONS | | $\varepsilon(t)$ | $\varepsilon = NBA\omega\sin(\omega t)$, $\varepsilon_0 = NBA\omega$ | rigid coil, uniform field, one pole pair | DERIVED FORMULA UNDER ASSUMPTIONS | | $\tau_z$ | $\tau_z = N^2B^2A^2\omega\sin^2(\omega t)/R_0$ | resistive load, no self-inductance | DERIVED FORMULA UNDER ASSUMPTIONS | | motor | $I = (V - NBA\omega)/R$, $I_{\rm stall} = V/R$, $\eta = NBA\omega/V$ | steady state, copper loss only | DERIVED FORMULA UNDER ASSUMPTIONS |</p>
 <h3 id="The-three-real-devices-of-the-week-12-sheet">The three real devices of the week-12 sheet<a class="anchor-link" href="#The-three-real-devices-of-the-week-12-sheet">¶</a></h3><ol>
-<li><strong>The wind-turbine generator</strong> (exercise 1): a solenoid with <code>N</code> turns of area <code>A</code> turns
-in the field of a magnet array; the emf drives the grid through a load, and the field
-pushes back on the coil.</li>
-<li><strong>The magnet bicycle light</strong> (exercise 2): a magnet on the wheel passes a fixed coil;
-the changing flux lights two LEDs in series, and the winding resistance has to be
-small enough to pass 20 mA.</li>
-<li><strong>The DC motor</strong> (exercise 3): a battery drives a coil in a field; a commutator
-reverses the current every half turn so that the torque keeps its direction.</li>
+<li><strong>The wind-turbine generator</strong> (exercise 1): a solenoid with <code>N</code> turns of area <code>A</code> turns in the field of a magnet array; the emf drives the grid through a load, and the field pushes back on the coil.</li>
+<li><strong>The magnet bicycle light</strong> (exercise 2): a magnet on the wheel passes a fixed coil; the changing flux lights two LEDs in series, and the winding resistance has to be small enough to pass 20 mA.</li>
+<li><strong>The DC motor</strong> (exercise 3): a battery drives a coil in a field; a commutator reverses the current every half turn so that the torque keeps its direction.</li>
 </ol>
-<p>Related lectures: note 12 (Generatorer og elektromotorer), week-12 exercise sheet
-<em>Electromagnetism for a sustainable future</em>, the lecture decks <em>Lecture 12</em> and the
-competition <em>Turneringen: Elektrisk minigolf</em>.</p>
+<p>Related lectures: note 12 (Generatorer og elektromotorer), week-12 exercise sheet <em>Electromagnetism for a sustainable future</em>, the lecture decks <em>Lecture 12</em> and the competition <em>Turneringen: Elektrisk minigolf</em>.</p>
 </div>
 </div>
 </div>
@@ -7908,7 +7905,7 @@ competition <em>Turneringen: Elektrisk minigolf</em>.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
+<h2 id="Learning-objectives-2">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
 <ol>
 <li>Compute the peak and instantaneous EMF of a rotating coil: $\mathcal E_0=NBA\omega$, $\mathcal E=NBA\omega\sin(\omega t)$.</li>
 <li>Compute the torque on a current-carrying coil, $\vec\tau=NI\vec A\times\vec B$ ($\tau=NIAB\sin\theta$).</li>
@@ -7924,17 +7921,46 @@ competition <em>Turneringen: Elektrisk minigolf</em>.</p>
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Flux through a rotating coil</td><td>$\Phi_B=NBA\cos(\omega t)$</td><td>uniform $\mathbf B$, steady rotation</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Generator EMF</td><td>$\mathcal E=NBA\omega\sin(\omega t)$, peak $\mathcal E_0=NBA\omega$</td><td>uniform $\mathbf B$, constant angular speed</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Torque on a current coil</td><td>$\tau=NIAB\sin\theta$</td><td>$N$-turn coil in uniform $\mathbf B$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Motor current with back EMF</td><td>$I=(V-\mathcal E_{\text{back}})/R$</td><td>motor with coil resistance $R$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>RMS AC EMF</td><td>$\mathcal E_{\text{rms}}=\mathcal E_0/\sqrt2$</td><td>sinusoidal AC</td><td><strong>[MATHEMATICAL IDENTITY]</strong></td></tr>
+<tr>
+<td>Flux through a rotating coil</td>
+<td>$\Phi_B=NBA\cos(\omega t)$</td>
+<td>uniform $\mathbf B$, steady rotation</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Generator EMF</td>
+<td>$\mathcal E=NBA\omega\sin(\omega t)$, peak $\mathcal E_0=NBA\omega$</td>
+<td>uniform $\mathbf B$, constant angular speed</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Torque on a current coil</td>
+<td>$\tau=NIAB\sin\theta$</td>
+<td>$N$-turn coil in uniform $\mathbf B$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Motor current with back EMF</td>
+<td>$I=(V-\mathcal E_{\text{back}})/R$</td>
+<td>motor with coil resistance $R$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>RMS AC EMF</td>
+<td>$\mathcal E_{\text{rms}}=\mathcal E_0/\sqrt2$</td>
+<td>sinusoidal AC</td>
+<td><strong>[MATHEMATICAL IDENTITY]</strong></td>
+</tr>
 </tbody>
 </table>
-</div>
 </div>
 </div>
 </div>
@@ -7945,76 +7971,41 @@ competition <em>Turneringen: Elektrisk minigolf</em>.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-Magnetic-flux-(bridge-concept)">2.1 Magnetic flux (bridge concept)<a class="anchor-link" href="#2.1-Magnetic-flux-(bridge-concept)">¶</a></h3><p><code>Phi = B A cos(theta)</code>, where <code>theta</code> is the angle between the field and the <strong>normal</strong> of
-the loop (not the plane of the loop). <code>theta = 0</code> means maximum flux. The unit is the
-weber, <code>1 Wb = 1 T m^2 = 1 V s</code>.</p>
+<h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-Magnetic-flux-(bridge-concept)">2.1 Magnetic flux (bridge concept)<a class="anchor-link" href="#2.1-Magnetic-flux-(bridge-concept)">¶</a></h3><p><code>Phi = B A cos(theta)</code>, where <code>theta</code> is the angle between the field and the <strong>normal</strong> of the loop (not the plane of the loop). <code>theta = 0</code> means maximum flux. The unit is the weber, <code>1 Wb = 1 T m^2 = 1 V s</code>.</p>
 <p><strong>Validity label:</strong> [DEFINITION] — magnetic flux is defined as the surface integral of B dot n; <code>Phi = B A cos(theta)</code> requires a uniform field over a flat loop.</p>
-<p><em>Validity:</em> <code>B</code> uniform over the whole area <code>A</code>; the loop is flat; <code>A</code> is the area <strong>per
-turn</strong>; the sign of <code>Phi</code> depends on the choice of normal, the physical content is
-<code>|Phi|</code> and <code>|dPhi/dt|</code>.</p>
-<h3 id="2.2-Faraday's-law-and-Lenz's-law-(bridge-concept)">2.2 Faraday's law and Lenz's law (bridge concept)<a class="anchor-link" href="#2.2-Faraday's-law-and-Lenz's-law-(bridge-concept)">¶</a></h3><p><code>eps = -N dPhi/dt</code>. The minus sign <em>is</em> Lenz's law: the induced current opposes the
-<strong>change</strong> of the flux, not the field itself. For a flux that changes linearly in time,
-<code>|eps_avg| = N |Delta Phi| / Delta t</code>.</p>
+<p><em>Validity:</em> <code>B</code> uniform over the whole area <code>A</code>; the loop is flat; <code>A</code> is the area <strong>per turn</strong>; the sign of <code>Phi</code> depends on the choice of normal, the physical content is <code>|Phi|</code> and <code>|dPhi/dt|</code>.</p>
+<h3 id="2.2-Faraday's-law-and-Lenz's-law-(bridge-concept)">2.2 Faraday's law and Lenz's law (bridge concept)<a class="anchor-link" href="#2.2-Faraday's-law-and-Lenz's-law-(bridge-concept)">¶</a></h3><p><code>eps = -N dPhi/dt</code>. The minus sign <em>is</em> Lenz's law: the induced current opposes the <strong>change</strong> of the flux, not the field itself. For a flux that changes linearly in time, <code>|eps_avg| = N |Delta Phi| / Delta t</code>.</p>
 <p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Faraday's law of induction is a fundamental law of electromagnetism; valid for any closed loop with well-defined geometry.</p>
-<p><em>Validity:</em> quasi-static fields, a well-defined closed path, the flux of the <strong>external</strong>
-field through the path, self-inductance and winding resistance neglected.</p>
-<h3 id="2.3-From-Faraday's-law-to-eps-=-B-l-v">2.3 From Faraday's law to <code>eps = B l v</code><a class="anchor-link" href="#2.3-From-Faraday's-law-to-eps-=-B-l-v">¶</a></h3><p>The loop formed by a bar, two rails and a resistor encloses an area <code>A(t) = l x(t)</code> with
-<code>x(t) = v t</code>, so <code>Phi(t) = B l v t</code> and <code>dPhi/dt = B l v</code>, hence <code>|eps| = B l v</code>.</p>
-<p>The same result follows from the charge balance: the magnetic force <code>q v x B</code> pushes the
-free charges to the ends of the bar until the electric force <code>q E</code> balances it, so
-<code>E = v B</code> and the terminal voltage is <code>eps = E l = B l v</code>.</p>
+<p><em>Validity:</em> quasi-static fields, a well-defined closed path, the flux of the <strong>external</strong> field through the path, self-inductance and winding resistance neglected.</p>
+<h3 id="2.3-From-Faraday's-law-to-eps-=-B-l-v">2.3 From Faraday's law to eps = B l v<a class="anchor-link" href="#2.3-From-Faraday's-law-to-eps-=-B-l-v">¶</a></h3><p>The loop formed by a bar, two rails and a resistor encloses an area <code>A(t) = l x(t)</code> with <code>x(t) = v t</code>, so <code>Phi(t) = B l v t</code> and <code>dPhi/dt = B l v</code>, hence <code>|eps| = B l v</code>.</p>
+<p>The same result follows from the charge balance: the magnetic force <code>q v x B</code> pushes the free charges to the ends of the bar until the electric force <code>q E</code> balances it, so <code>E = v B</code> and the terminal voltage is <code>eps = E l = B l v</code>.</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — motional emf <code>eps = B l v</code> requires <code>l</code>, <code>v</code> and <code>B</code> pairwise perpendicular, a uniform field, and an ohmic conductor; self-inductance neglected.</p>
-<p><em>Validity:</em> <code>l</code>, <code>v</code> and <code>B</code> pairwise perpendicular; <code>B</code> uniform over the bar; the bar is a
-good conductor; non-relativistic speeds. A bar pulled <em>along its own length</em> sweeps up no
-new area and induces nothing.</p>
-<h3 id="2.4-Current,-braking-force-and-the-energy-balance">2.4 Current, braking force and the energy balance<a class="anchor-link" href="#2.4-Current,-braking-force-and-the-energy-balance">¶</a></h3><p><code>I = eps/R = B l v / R</code> and <code>F = I l B = B^2 l^2 v / R</code>. The force always opposes the
-motion. At constant speed the driver supplies <code>P_hand = F v = B^2 l^2 v^2 / R</code> and the
-resistor dissipates <code>P_heat = I^2 R = B^2 l^2 v^2 / R</code>. The two are identical: the field
-does no work, so the energy that appears as heat comes from whoever moves the conductor.</p>
+<p><em>Validity:</em> <code>l</code>, <code>v</code> and <code>B</code> pairwise perpendicular; <code>B</code> uniform over the bar; the bar is a good conductor; non-relativistic speeds. A bar pulled <em>along its own length</em> sweeps up no new area and induces nothing.</p>
+<h3 id="2.4-Current,-braking-force-and-the-energy-balance">2.4 Current, braking force and the energy balance<a class="anchor-link" href="#2.4-Current,-braking-force-and-the-energy-balance">¶</a></h3><p><code>I = eps/R = B l v / R</code> and <code>F = I l B = B^2 l^2 v / R</code>. The force always opposes the motion. At constant speed the driver supplies <code>P_hand = F v = B^2 l^2 v^2 / R</code> and the resistor dissipates <code>P_heat = I^2 R = B^2 l^2 v^2 / R</code>. The two are identical: the field does no work, so the energy that appears as heat comes from whoever moves the conductor.</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — braking force <code>F = B^2 l^2 v / R</code> and power balance require steady speed, closed circuit, ohmic resistance as the only loss, friction neglected.</p>
-<p><em>Validity:</em> steady speed, closed circuit, the only loss is the ohmic loss, friction
-neglected. With an acceleration the two powers differ by the rate of change of kinetic
-energy.</p>
-<h3 id="2.5-The-induced-electric-field">2.5 The induced electric field<a class="anchor-link" href="#2.5-The-induced-electric-field">¶</a></h3><p><code>eps = oint E dl = -dPhi/dt</code> holds for any closed path, conductor or not. For a
-cylindrically symmetric region of radius <code>a</code> in which <code>B</code> changes and is zero outside,
-the field is tangential and constant on a circle of radius <code>r</code>:</p>
+<p><em>Validity:</em> steady speed, closed circuit, the only loss is the ohmic loss, friction neglected. With an acceleration the two powers differ by the rate of change of kinetic energy.</p>
+<h3 id="2.5-The-induced-electric-field">2.5 The induced electric field<a class="anchor-link" href="#2.5-The-induced-electric-field">¶</a></h3><p><code>eps = oint E dl = -dPhi/dt</code> holds for any closed path, conductor or not. For a cylindrically symmetric region of radius <code>a</code> in which <code>B</code> changes and is zero outside, the field is tangential and constant on a circle of radius <code>r</code>:</p>
 <ul>
 <li><code>r &lt;= a</code>: <code>2 pi r E = -pi r^2 dB/dt</code> gives <code>E = (r/2)|dB/dt|</code>;</li>
 <li><code>r &gt; a</code>: <code>2 pi r E = -pi a^2 dB/dt</code> gives <code>E = (a^2/2r)|dB/dt|</code>.</li>
 </ul>
-<p>Both branches agree at <code>r = a</code>, where <code>E = (a/2)|dB/dt|</code>. Inside a long solenoid,
-<code>B = mu0 n I</code> and <code>E = (1/2) r mu0 n |dI/dt|</code>.</p>
+<p>Both branches agree at <code>r = a</code>, where <code>E = (a/2)|dB/dt|</code>. Inside a long solenoid, <code>B = mu0 n I</code> and <code>E = (1/2) r mu0 n |dI/dt|</code>.</p>
 <p><em>Validity:</em> cylindrical symmetry, uniform <code>B</code> inside the region and zero outside.</p>
-<h3 id="2.6-The-rotating-coil:-emf,-phase-and-reaction-torque">2.6 The rotating coil: emf, phase and reaction torque<a class="anchor-link" href="#2.6-The-rotating-coil:-emf,-phase-and-reaction-torque">¶</a></h3><p><code>Phi(t) = B A cos(omega t)</code>, so <code>eps = -N dPhi/dt = N B A omega sin(omega t) = eps0 sin(omega t)</code>
-with <code>eps0 = N B A omega</code> and <code>omega = 2 pi f</code>. The emf is a sine <strong>90 degrees behind the
-flux</strong>: it is zero where the flux is maximal (the flux is stationary there) and maximal
-a quarter turn later, where the flux crosses zero.</p>
-<p>A loaded coil carries <code>I(t) = eps(t)/R0</code>, so its magnetic moment is <code>mu = N I A</code> and
-<code>|tau| = N I A B |sin(theta)|</code>. With <code>theta = omega t</code>:</p>
+<h3 id="2.6-The-rotating-coil:-emf,-phase-and-reaction-torque">2.6 The rotating coil: emf, phase and reaction torque<a class="anchor-link" href="#2.6-The-rotating-coil:-emf,-phase-and-reaction-torque">¶</a></h3><p><code>Phi(t) = B A cos(omega t)</code>, so <code>eps = -N dPhi/dt = N B A omega sin(omega t) = eps0 sin(omega t)</code> with <code>eps0 = N B A omega</code> and <code>omega = 2 pi f</code>. The emf is a sine <strong>90 degrees behind the flux</strong>: it is zero where the flux is maximal (the flux is stationary there) and maximal a quarter turn later, where the flux crosses zero.</p>
+<p>A loaded coil carries <code>I(t) = eps(t)/R0</code>, so its magnetic moment is <code>mu = N I A</code> and <code>|tau| = N I A B |sin(theta)|</code>. With <code>theta = omega t</code>:</p>
 <p><code>tau_z(t) = (N^2 B^2 A^2 omega / R0) sin^2(omega t)</code>.</p>
-<p>The torque is always braking and always at <strong>double</strong> the rotation frequency. The energy
-balance <code>tau_z omega = eps I</code> closes exactly, which is what fixes the second factor <code>B</code>
-(the printed official solution omits it, see the note in section 9).</p>
+<p>The torque is always braking and always at <strong>double</strong> the rotation frequency. The energy balance <code>tau_z omega = eps I</code> closes exactly, which is what fixes the second factor <code>B</code> (the printed official solution omits it, see the note in section 9).</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — rotating-coil emf <code>eps0 = N B A omega</code> requires a rigid coil of N turns and area A rotating at constant angular speed omega in a uniform field; torque <code>tau = N I A B sin(theta)</code> assumes uniform field over the coil.</p>
-<p><em>Validity:</em> rigid coil, uniform field, resistive load, no self-inductance, one pole pair
-(with <code>p</code> pole pairs the electrical frequency is <code>p f</code>).</p>
-<h3 id="2.7-The-DC-motor">2.7 The DC motor<a class="anchor-link" href="#2.7-The-DC-motor">¶</a></h3><p><code>V = eps_mod + I R</code> with the back emf <code>eps_mod = N B A omega</code>, so
-<code>I = (V - N B A omega)/R</code>. At stall (<code>omega = 0</code>) the current is the largest possible,
-<code>I_stall = V/R</code>. The mechanical power is <code>P_mech = eps_mod I</code>, the copper loss is <code>I^2 R</code>
-and the efficiency is <code>eta = eps_mod / V</code>. A commutator reverses the current every half
-turn so that the torque keeps its direction.</p>
+<p><em>Validity:</em> rigid coil, uniform field, resistive load, no self-inductance, one pole pair (with <code>p</code> pole pairs the electrical frequency is <code>p f</code>).</p>
+<h3 id="2.7-The-DC-motor">2.7 The DC motor<a class="anchor-link" href="#2.7-The-DC-motor">¶</a></h3><p><code>V = eps_mod + I R</code> with the back emf <code>eps_mod = N B A omega</code>, so <code>I = (V - N B A omega)/R</code>. At stall (<code>omega = 0</code>) the current is the largest possible, <code>I_stall = V/R</code>. The mechanical power is <code>P_mech = eps_mod I</code>, the copper loss is <code>I^2 R</code> and the efficiency is <code>eta = eps_mod / V</code>. A commutator reverses the current every half turn so that the torque keeps its direction.</p>
 <p><em>Validity:</em> steady state, friction, iron and brush losses ignored.</p>
-<h3 id="2.8-Numerical-method">2.8 Numerical method<a class="anchor-link" href="#2.8-Numerical-method">¶</a></h3><p>The flux route, the conductor route and the field route are three independent ways of
-computing the same physics, and they are compared numerically in section 5:</p>
+<h3 id="2.8-Numerical-method">2.8 Numerical method<a class="anchor-link" href="#2.8-Numerical-method">¶</a></h3><p>The flux route, the conductor route and the field route are three independent ways of computing the same physics, and they are compared numerically in section 5:</p>
 <ul>
-<li>the <strong>flux route</strong> builds <code>Phi(t)</code> and differentiates it numerically with
-<code>numpy.gradient</code> (second-order accurate in the interior);</li>
+<li>the <strong>flux route</strong> builds <code>Phi(t)</code> and differentiates it numerically with <code>numpy.gradient</code> (second-order accurate in the interior);</li>
 <li>the <strong>conductor route</strong> uses <code>eps = B l v</code>, <code>I = eps/R</code>, <code>F = I l B</code> and the power balance;</li>
 <li>the <strong>field route</strong> integrates <code>E(r)</code> around a circle and compares with <code>|dPhi/dt|</code>.</li>
 </ul>
-<p>Time-dependent problems (a bar with self-inductance, a magnet falling in a copper tube, a
-generator with an inductive load) are integrated with <code>scipy.integrate.solve_ivp</code>, and the
-symbolic routes are checked with <code>sympy</code>.</p>
+<p>Time-dependent problems (a bar with self-inductance, a magnet falling in a copper tube, a generator with an inductive load) are integrated with <code>scipy.integrate.solve_ivp</code>, and the symbolic routes are checked with <code>sympy</code>.</p>
 </div>
 </div>
 </div>

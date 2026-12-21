@@ -7792,29 +7792,18 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Work,-Energy-and-Power-%E2%80%94-DTU-10060-Physics-(PG)">Work, Energy and Power — DTU 10060 Physics (PG)<a class="anchor-link" href="#Work,-Energy-and-Power-%E2%80%94-DTU-10060-Physics-(PG)">¶</a></h1><p><strong>Course notebook — Chapter 7: Work, Energy and Power.</strong></p>
-<p>This notebook rebuilds and extends the filled course notebook
-<code>content/Work and Energy.ipynb</code> (the 40-cell student notebook that ships with
-the course). Everything that worked there still works here: the symbolic
-dot-product work, the piecewise force curve, the work along a general path, the
-spring problems and the trapezoidal-rule study. What is added is a self-check
-section, the full Chapter-7 exercise solutions with their official answers, the
-power chapter, and the two exam items that re-use this material.</p>
+<p>This notebook rebuilds and extends the filled course notebook <code>content/Work and Energy.ipynb</code> (the 40-cell student notebook that ships with the course). Everything that worked there still works here: the symbolic dot-product work, the piecewise force curve, the work along a general path, the spring problems and the trapezoidal-rule study. What is added is a self-check section, the full Chapter-7 exercise solutions with their official answers, the power chapter, and the two exam items that re-use this material.</p>
 <p>Companion website: <a href="../../topics/work-and-energy/index.html">Work, Energy and Power</a>.</p>
 <hr/>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
 <ol>
-<li><strong>Compute the work of a force</strong> with the definition $W=\int\vec F\cdot d\vec r$, for a constant
-force, for a position-dependent force, and along a curved path.</li>
-<li><strong>State the validity conditions</strong> of every equation you use: constant force, uniform gravity,
-Hooke's law, Coulomb friction, Newtonian mechanics, point-mass approximation.</li>
-<li><strong>Apply the work–energy theorem</strong> $\sum W = \Delta K$ to the course's standard problem types
-(constant force at an angle, gravity over a height change, friction, springs, coupled blocks).</li>
-<li><strong>Recognise the sign of the work</strong> of each individual force — the single most-missed concept in
-the lecture quizzes.</li>
+<li><strong>Compute the work of a force</strong> with the definition $W=\int\vec F\cdot d\vec r$, for a constant force, for a position-dependent force, and along a curved path.</li>
+<li><strong>State the validity conditions</strong> of every equation you use: constant force, uniform gravity, Hooke's law, Coulomb friction, Newtonian mechanics, point-mass approximation.</li>
+<li><strong>Apply the work–energy theorem</strong> $\sum W = \Delta K$ to the course's standard problem types (constant force at an angle, gravity over a height change, friction, springs, coupled blocks).</li>
+<li><strong>Recognise the sign of the work</strong> of each individual force — the single most-missed concept in the lecture quizzes.</li>
 <li><strong>Distinguish average and instantaneous power</strong>, and compute the power delivered by friction.</li>
 <li><strong>Use energy as a shortcut</strong>: replace the equations of motion by one bookkeeping equation.</li>
-<li><strong>Solve the quadratic</strong> that a spring-compression problem produces, keep the physical root, and
-discard the other one.</li>
+<li><strong>Solve the quadratic</strong> that a spring-compression problem produces, keep the physical root, and discard the other one.</li>
 </ol>
 <h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
 <li><strong>Work</strong> $W=\int\vec F\cdot\mathrm d\vec r$: only the force component along the displacement does work, so the sign of each force's work matters.</li>
@@ -7825,15 +7814,50 @@ discard the other one.</li>
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Work of a force</td><td>$W=\displaystyle\int\vec F\cdot\mathrm d\vec r$</td><td>path integral; force evaluated along the path</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Work–energy theorem</td><td>$W_{\text{tot}}=\Delta K=\tfrac12m(v_2^2-v_1^2)$</td><td>Newtonian mechanics, point mass, non-relativistic</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Gravitational potential energy</td><td>$U=mgh$</td><td>near-surface, constant $g$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Spring potential energy</td><td>$U=\tfrac12kx^2$</td><td>Hooke's law, ideal spring</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Power</td><td>$P=\dfrac{\mathrm dW}{\mathrm dt}=\vec F\cdot\vec v$</td><td>work done at the moving point of application</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Friction work</td><td>$W_f=-f_kd$</td><td>kinetic friction, constant force over distance $d$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr>
+<td>Work of a force</td>
+<td>$W=\displaystyle\int\vec F\cdot\mathrm d\vec r$</td>
+<td>path integral; force evaluated along the path</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Work–energy theorem</td>
+<td>$W_{\text{tot}}=\Delta K=\tfrac12m(v_2^2-v_1^2)$</td>
+<td>Newtonian mechanics, point mass, non-relativistic</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Gravitational potential energy</td>
+<td>$U=mgh$</td>
+<td>near-surface, constant $g$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Spring potential energy</td>
+<td>$U=\tfrac12kx^2$</td>
+<td>Hooke's law, ideal spring</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Power</td>
+<td>$P=\dfrac{\mathrm dW}{\mathrm dt}=\vec F\cdot\vec v$</td>
+<td>work done at the moving point of application</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Friction work</td>
+<td>$W_f=-f_kd$</td>
+<td>kinetic friction, constant force over distance $d$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
 </tbody>
 </table>
 <hr/>
@@ -7865,13 +7889,10 @@ discard the other one.</li>
 </table>
 <hr/>
 <h2 id="Related-material">Related material<a class="anchor-link" href="#Related-material">¶</a></h2><ul>
-<li>Lecture decks: 24 March 2026 (DTU Energy, English), 25 March 2026 (Anders Henry Nielsen),
-Alexander Bagger's <em>Arbejde og Energi</em> deck — all under <code>allSlides/</code>.</li>
+<li>Lecture decks: 24 March 2026 (DTU Energy, English), 25 March 2026 (Anders Henry Nielsen), Alexander Bagger's <em>Arbejde og Energi</em> deck — all under <code>allSlides/</code>.</li>
 <li>Problem set: <code>Exercises and Solutions/Problems in chapter 7 Physics.pdf</code> (ids <code>ch7-p1</code> … <code>ch7-p8</code>).</li>
-<li>Official answers: <code>Exercises and Solutions/Problems in chapter 7 answers Physics.pdf</code>
-and <code>… solutions Physics.pdf</code> — these are the authority on every numerical answer below.</li>
-<li>Exam items that re-use this chapter: <code>exam-jun2025-q14</code>, <code>exam-dec2025-q8</code>, and the May-2019
-paper (<code>exam-2019-q6</code>, <code>exam-2019-q7</code>).</li>
+<li>Official answers: <code>Exercises and Solutions/Problems in chapter 7 answers Physics.pdf</code> and <code>… solutions Physics.pdf</code> — these are the authority on every numerical answer below.</li>
+<li>Exam items that re-use this chapter: <code>exam-jun2025-q14</code>, <code>exam-dec2025-q8</code>, and the May-2019 paper (<code>exam-2019-q6</code>, <code>exam-2019-q7</code>).</li>
 <li>Concept-level topic: <a href="../../topics/potential-energy/index.html">potential energy</a>.</li>
 </ul>
 </div>
@@ -7884,42 +7905,71 @@ paper (<code>exam-2019-q6</code>, <code>exam-2019-q7</code>).</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-work-and-energy">Concept explainer — work and energy</h2>
-<h3 id="explainer-work-and-energy-what">What this concept is</h3>
-<p>Work is the mechanism by which energy is transferred to or from a body: a force does work when it acts through a displacement, $W=\int \vec F\cdot d\vec x = Fd\cos\theta$, where $\theta$ is the angle between the force and the displacement. Work is a scalar and can be positive (force aids motion), negative (force opposes motion) or zero (force perpendicular to motion, or no displacement). The work–energy theorem states that the net work done on a body equals its change in kinetic energy, $W_{\rm net}=\Delta K$. Power is the rate of doing work, $P=W/t=\vec F\cdot\vec v$.</p>
-<h3 id="explainer-work-and-energy-why">Why it matters</h3>
-<p>Work and energy connect force to motion through a scalar account, avoiding vector complexity. It explains how engines deliver energy, how brakes remove kinetic energy as heat, how lifting stores energy, and how efficient a machine is. Power tells you how quickly energy is transferred — the difference between a slow lift and a fast one.</p>
-<h3 id="explainer-work-and-energy-basics">Basics — a worked numeric example</h3>
-<p>A 10 kg crate is pushed 6.0 m across a floor by a steady 40 N force directed along the motion, while kinetic friction of 10 N opposes the slide. The crate starts from rest. Find its final speed.</p>
+<h2 id="Concept-explainer-%E2%80%94-work-and-energy">Concept explainer — work and energy<a class="anchor-link" href="#Concept-explainer-%E2%80%94-work-and-energy">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Work is the mechanism by which energy is transferred to or from a body: a force does work when it acts through a displacement, $W=\int \vec F\cdot d\vec x = Fd\cos\theta$, where $\theta$ is the angle between the force and the displacement. Work is a scalar and can be positive (force aids motion), negative (force opposes motion) or zero (force perpendicular to motion, or no displacement). The work–energy theorem states that the net work done on a body equals its change in kinetic energy, $W_{\rm net}=\Delta K$. Power is the rate of doing work, $P=W/t=\vec F\cdot\vec v$.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Work and energy connect force to motion through a scalar account, avoiding vector complexity. It explains how engines deliver energy, how brakes remove kinetic energy as heat, how lifting stores energy, and how efficient a machine is. Power tells you how quickly energy is transferred — the difference between a slow lift and a fast one.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A 10 kg crate is pushed 6.0 m across a floor by a steady 40 N force directed along the motion, while kinetic friction of 10 N opposes the slide. The crate starts from rest. Find its final speed.</p>
 <p>Work by the push: $W_{\rm push}=Fd\cos0^\circ=(40)(6.0)(1)=240$ J.</p>
 <p>Work by friction: angle $180^\circ$, so $W_{\rm fr}=(10)(6.0)\cos180^\circ=-60$ J.</p>
 <p>Normal force and gravity are perpendicular to the horizontal displacement, so each does zero work.</p>
 <p>Net work: $W_{\rm net}=240-60=180$ J. By the work–energy theorem, $\Delta K=180$ J.</p>
 <p>Starting from rest, $\tfrac12mv^2=180$, so $v=\sqrt{2\times180/10}=\sqrt{36}=6.0$ m/s.</p>
-<h3 id="explainer-work-and-energy-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Work depends on the angle.</strong> Only the force component along the displacement does work; $\theta=90^\circ$ means zero work (normal force on level ground does no work).</li>
 <li><strong>Friction converts energy, it does not "destroy" it.</strong> Friction's negative work turns mechanical energy into thermal energy; total energy is still conserved.</li>
 <li><strong>Conservative vs non-conservative work.</strong> Gravity and ideal springs store recoverable potential energy; friction and applied forces are path-dependent and dissipative.</li>
 <li><strong>Work vs power.</strong> Work is total energy transferred; power is how fast. Two jobs can require the same work at very different powers.</li>
-<li><strong>Sign of net work.</strong> Positive net work speeds a body up ($\Delta K>0$); negative net work slows it down; zero net work means constant kinetic energy.</li>
+<li><strong>Sign of net work.</strong> Positive net work speeds a body up ($\Delta K&gt;0$); negative net work slows it down; zero net work means constant kinetic energy.</li>
 <li><strong>Variable force.</strong> $W=Fd\cos\theta$ assumes constant force; for a varying force you must integrate $W=\int\vec F\cdot d\vec x$ (e.g. a spring).</li>
 </ul>
-<h3 id="explainer-work-and-energy-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$W=\vec F\cdot d\vec x=Fd\cos\theta$</td><td>Work done by a force through a displacement</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$W_{\rm net}=\Delta K$</td><td>Work–energy theorem: net work equals kinetic-energy change</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$P=W/t=\vec F\cdot\vec v$</td><td>Power, rate of doing work</td><td>watt (W)</td><td>M L² T⁻³</td></tr>
-<tr><td>$\Delta K=\tfrac12m(v_f^2-v_i^2)$</td><td>Change in kinetic energy</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$\theta$</td><td>Angle between force and displacement vectors</td><td>radian (rad)</td><td>1 (dimensionless)</td></tr>
-<tr><td>$\eta$</td><td>Efficiency, useful energy out / energy in</td><td>– (dimensionless)</td><td>1</td></tr>
+<tr>
+<td>$W=\vec F\cdot d\vec x=Fd\cos\theta$</td>
+<td>Work done by a force through a displacement</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$W_{\rm net}=\Delta K$</td>
+<td>Work–energy theorem: net work equals kinetic-energy change</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$P=W/t=\vec F\cdot\vec v$</td>
+<td>Power, rate of doing work</td>
+<td>watt (W)</td>
+<td>M L² T⁻³</td>
+</tr>
+<tr>
+<td>$\Delta K=\tfrac12m(v_f^2-v_i^2)$</td>
+<td>Change in kinetic energy</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$\theta$</td>
+<td>Angle between force and displacement vectors</td>
+<td>radian (rad)</td>
+<td>1 (dimensionless)</td>
+</tr>
+<tr>
+<td>$\eta$</td>
+<td>Efficiency, useful energy out / energy in</td>
+<td>– (dimensionless)</td>
+<td>1</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-work-and-energy-recap">Quick recap</h3>
-<p>Work transfers energy when a force acts through a displacement: $W=Fd\cos\theta$, and it is positive, negative or zero depending on the force's direction relative to motion. The work–energy theorem $W_{\rm net}=\Delta K$ is the scalar bridge between force and motion. Normal and gravity forces do no work when perpendicular to displacement; friction dissipates mechanical energy into heat. Power $P=W/t$ measures how quickly work is done. Keep the angle and sign conventions straight, and integrate when the force varies.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Work transfers energy when a force acts through a displacement: $W=Fd\cos\theta$, and it is positive, negative or zero depending on the force's direction relative to motion. The work–energy theorem $W_{\rm net}=\Delta K$ is the scalar bridge between force and motion. Normal and gravity forces do no work when perpendicular to displacement; friction dissipates mechanical energy into heat. Power $P=W/t$ measures how quickly work is done. Keep the angle and sign conventions straight, and integrate when the force varies.</p>
 </div>
 </div>
 </div>
@@ -9354,7 +9404,7 @@ exact integral 9/2 : 4.500000
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[19]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;matplotlib.legend.Legend at 0x113b4df10&gt;</pre>
+<pre>&lt;matplotlib.legend.Legend at 0x110480c80&gt;</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">

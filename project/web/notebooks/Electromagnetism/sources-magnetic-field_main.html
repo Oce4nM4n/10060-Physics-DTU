@@ -7794,24 +7794,14 @@ a.anchor-link {
 <h1 id="Sources-of-Magnetic-Fields-%E2%80%94-DTU-10060-Physics-(PG)">Sources of Magnetic Fields — DTU 10060 Physics (PG)<a class="anchor-link" href="#Sources-of-Magnetic-Fields-%E2%80%94-DTU-10060-Physics-(PG)">¶</a></h1><p><em>Electromagnetism block · topic notebook · slug <code>sources-magnetic-field</code></em></p>
 <p><strong>Topic website:</strong> <a href="../../topics/sources-magnetic-field/index.html">Sources of Magnetic Fields</a></p>
 <hr/>
-<h2 id="What-this-topic-is-about">What this topic is about<a class="anchor-link" href="#What-this-topic-is-about">¶</a></h2><p>The previous topic, <em>magnetic-fields-forces</em>, taught what a magnetic field <strong>does</strong>: the Lorentz force
-$\vec F_B = q\,\vec v\times\vec B$, the force on a current-carrying conductor $\vec F = I\vec l\times\vec B$,
-circular motion, the velocity selector and the mass spectrometer. This notebook answers the inverse
-question: <strong>given a current distribution, what magnetic field does it produce?</strong></p>
-<p>The course states the goal itself (Lecture 10, E26 10, A. S. Thrysøe): <em>"Understand the relation between
-the current in a conductor and the resulting magnetic field through the Biot–Savart law"</em> and <em>"Apply the
-Biot–Savart law to calculate the magnetic field from a thin straight wire, and use it to find the force
-between two wires."</em></p>
+<h2 id="What-this-topic-is-about">What this topic is about<a class="anchor-link" href="#What-this-topic-is-about">¶</a></h2><p>The previous topic, <em>magnetic-fields-forces</em>, taught what a magnetic field <strong>does</strong>: the Lorentz force $\vec F_B = q\,\vec v\times\vec B$, the force on a current-carrying conductor $\vec F = I\vec l\times\vec B$, circular motion, the velocity selector and the mass spectrometer. This notebook answers the inverse question: <strong>given a current distribution, what magnetic field does it produce?</strong></p>
+<p>The course states the goal itself (Lecture 10, E26 10, A. S. Thrysøe): <em>"Understand the relation between the current in a conductor and the resulting magnetic field through the Biot–Savart law"</em> and <em>"Apply the Biot–Savart law to calculate the magnetic field from a thin straight wire, and use it to find the force between two wires."</em></p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to</p>
 <ol>
-<li><strong>Reproduce</strong> the field of a long straight wire and of a circular current loop from the Biot–Savart law,
-including the finite-length correction factor.</li>
-<li><strong>Superpose</strong> the fields of several conductors, and explain why a two-conductor power cable is nearly
-field-free far from the cable although each conductor alone is not.</li>
-<li><strong>Compute</strong> the force per unit length between two parallel currents, and the external work needed to
-turn a magnetic dipole through $180^\circ$.</li>
-<li><strong>Use the Hall effect</strong> to measure an unknown magnetic field, a carrier density, and the sign of the
-carriers (electrons or holes).</li>
+<li><strong>Reproduce</strong> the field of a long straight wire and of a circular current loop from the Biot–Savart law, including the finite-length correction factor.</li>
+<li><strong>Superpose</strong> the fields of several conductors, and explain why a two-conductor power cable is nearly field-free far from the cable although each conductor alone is not.</li>
+<li><strong>Compute</strong> the force per unit length between two parallel currents, and the external work needed to turn a magnetic dipole through $180^\circ$.</li>
+<li><strong>Use the Hall effect</strong> to measure an unknown magnetic field, a carrier density, and the sign of the carriers (electrons or holes).</li>
 </ol>
 <h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
 <li><strong>Biot–Savart law</strong> $\mathrm d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,\mathrm d\vec l\times\hat{\mathbf r}}{r^2}$: the field from a current element; superpose over the whole current distribution.</li>
@@ -7886,32 +7876,22 @@ carriers (electrons or holes).</li>
 </tr>
 </tbody>
 </table>
-<p>Constants: $\mu_0 = 4\pi\times10^{-7}\,\mathrm{T\,m/A}$ (since the 2019 SI redefinition a <em>measured</em>
-constant, within $10^{-9}$ of this value) and $e = 1.602\times10^{-19}\,\mathrm{C}$ (exact by definition).</p>
+<p>Constants: $\mu_0 = 4\pi\times10^{-7}\,\mathrm{T\,m/A}$ (since the 2019 SI redefinition a <em>measured</em> constant, within $10^{-9}$ of this value) and $e = 1.602\times10^{-19}\,\mathrm{C}$ (exact by definition).</p>
 <h2 id="Course-material-this-notebook-follows">Course material this notebook follows<a class="anchor-link" href="#Course-material-this-notebook-follows">¶</a></h2><ul>
-<li><strong>Lecture 10</strong> — <em>Magnetic Fields from Electric Currents</em>, A. S. Thrysøe (week 10 of autumn 2026):
-the Hall probe, the Biot–Savart law, the field of a long wire, the force between two wires.</li>
-<li><strong>Lecture 11</strong> — <em>Sources of magnetic fields (12.4, 12.6–7)</em>, L. T. Kuhn, 17 November 2026:
-the field of a current loop, solenoids, toroids.</li>
+<li><strong>Lecture 10</strong> — <em>Magnetic Fields from Electric Currents</em>, A. S. Thrysøe (week 10 of autumn 2026): the Hall probe, the Biot–Savart law, the field of a long wire, the force between two wires.</li>
+<li><strong>Lecture 11</strong> — <em>Sources of magnetic fields (12.4, 12.6–7)</em>, L. T. Kuhn, 17 November 2026: the field of a current loop, solenoids, toroids.</li>
 <li><strong>EM week 5 exercise sheet</strong> (<code>Exercises_and_Solutions_Exercises_EM_week5.pdf</code>) — exercises 1–5.</li>
-<li><strong>Weekly problem sets</strong> <em>Opgaver fra forelæsningen</em> of <strong>2026-11-11</strong> (Exercises 27.46, 28.12, 28.30)
-and <strong>2026-11-18</strong> (Exercise 28.45). Several of these sheets carry a handwritten solution only, so the
-problem statements are reconstructed; that is stated wherever it matters below.</li>
-<li><strong>Textbook (pensum):</strong> OpenStax <em>University Physics</em> vol. 2 §§ 11.6–11.7 and 12.1–12.3. The course
-problem sheets use the chapter numbering of <em>Fundamentals of Physics</em> (Halliday/Resnick/Walker):
-ch. 27 <em>Magnetic Fields</em> (Hall voltage), ch. 28 <em>Sources of Magnetic Fields</em>, ch. 29 <em>Electromagnetic Induction</em>.</li>
+<li><strong>Weekly problem sets</strong> <em>Opgaver fra forelæsningen</em> of <strong>2026-11-11</strong> (Exercises 27.46, 28.12, 28.30) and <strong>2026-11-18</strong> (Exercise 28.45). Several of these sheets carry a handwritten solution only, so the problem statements are reconstructed; that is stated wherever it matters below.</li>
+<li><strong>Textbook (pensum):</strong> OpenStax <em>University Physics</em> vol. 2 §§ 11.6–11.7 and 12.1–12.3. The course problem sheets use the chapter numbering of <em>Fundamentals of Physics</em> (Halliday/Resnick/Walker): ch. 27 <em>Magnetic Fields</em> (Hall voltage), ch. 28 <em>Sources of Magnetic Fields</em>, ch. 29 <em>Electromagnetic Induction</em>.</li>
 </ul>
 <h2 id="Companion-notebooks">Companion notebooks<a class="anchor-link" href="#Companion-notebooks">¶</a></h2><ul>
-<li><a href="sources-magnetic-field_biot-savart.ipynb">The Biot–Savart integral</a> — the numerical Biot–Savart sum, the
-$1/r$ scaling argument and the finite-length factor.</li>
-<li><a href="sources-magnetic-field_hall-effect.ipynb">The Hall effect and Hall probes</a> — $V_H(B)$, the carrier density, the
-electron/hole test and the link to the mass spectrometer.</li>
+<li><a href="sources-magnetic-field_biot-savart.ipynb">The Biot–Savart integral</a> — the numerical Biot–Savart sum, the $1/r$ scaling argument and the finite-length factor.</li>
+<li><a href="sources-magnetic-field_hall-effect.ipynb">The Hall effect and Hall probes</a> — $V_H(B)$, the carrier density, the electron/hole test and the link to the mass spectrometer.</li>
 </ul>
 <h2 id="How-to-use-this-notebook">How to use this notebook<a class="anchor-link" href="#How-to-use-this-notebook">¶</a></h2><ol>
 <li>Edit the <strong>USER INPUTS</strong> block and re-run that cell and everything after it.</li>
 <li>Work through the <em>Calculations and solution</em> section; each sub-part names the course exercise it comes from.</li>
-<li>The <strong>self-check</strong> section at the end of the calculations asserts the physics against the official
-course answers and prints a PASS/FAIL line for every check.</li>
+<li>The <strong>self-check</strong> section at the end of the calculations asserts the physics against the official course answers and prints a PASS/FAIL line for every check.</li>
 <li>The <em>Visualisations</em> section produces the figures; every axis carries a unit.</li>
 </ol>
 <p><em>Units used throughout:</em> A (ampere), T (tesla), m (metre), N (newton), V (volt), J (joule), $\mu$T, nT.</p>
@@ -7925,18 +7905,13 @@ course answers and prints a PASS/FAIL line for every check.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-sources-of-magnetic-field">Concept explainer — sources of magnetic fields</h2>
-<h3 id="explainer-sources-magnetic-field-what">What this concept is</h3>
-<p>Moving charges and currents are the sources of magnetic fields (Oersted's discovery). A long straight wire carrying current $I$ produces a field $B=\mu_0 I/(2\pi r)$ at perpendicular distance $r$, circling the wire by the right-hand grip rule, with $\mu_0=4\pi\times10^{-7}$ T·m/A. The Biot–Savart law $d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$ gives the field from any current element, and Ampère's law $\oint\vec B\cdot d\vec l=\mu_0 I_{\rm enc}$ relates the field around a loop to enclosed current. Parallel currents in the same direction attract; opposite directions repel. Inside an ideal solenoid the field is nearly uniform, $B=\mu_0 n I$ ($n$ = turns per length).</p>
-<h3 id="explainer-sources-magnetic-field-why">Why it matters</h3>
-<p>This is how electromagnets, motors, transformers, MRI scanners and magnetic lifting work: a current creates a field that acts on other currents or magnets. Because $\mu_0$ is tiny, strong fields need large currents or many coil turns — a key design constraint.</p>
-<h3 id="explainer-sources-magnetic-field-basics">Basics — a worked numeric example</h3>
-<p>A long straight wire carries $I=10$ A. Find the magnetic field at $r=0.20$ m from the wire.</p>
+<h2 id="Concept-explainer-%E2%80%94-sources-of-magnetic-fields">Concept explainer — sources of magnetic fields<a class="anchor-link" href="#Concept-explainer-%E2%80%94-sources-of-magnetic-fields">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Moving charges and currents are the sources of magnetic fields (Oersted's discovery). A long straight wire carrying current $I$ produces a field $B=\mu_0 I/(2\pi r)$ at perpendicular distance $r$, circling the wire by the right-hand grip rule, with $\mu_0=4\pi\times10^{-7}$ T·m/A. The Biot–Savart law $d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$ gives the field from any current element, and Ampère's law $\oint\vec B\cdot d\vec l=\mu_0 I_{\rm enc}$ relates the field around a loop to enclosed current. Parallel currents in the same direction attract; opposite directions repel. Inside an ideal solenoid the field is nearly uniform, $B=\mu_0 n I$ ($n$ = turns per length).</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>This is how electromagnets, motors, transformers, MRI scanners and magnetic lifting work: a current creates a field that acts on other currents or magnets. Because $\mu_0$ is tiny, strong fields need large currents or many coil turns — a key design constraint.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A long straight wire carries $I=10$ A. Find the magnetic field at $r=0.20$ m from the wire.</p>
 <p>$B=\mu_0 I/(2\pi r)=(4\pi\times10^{-7})(10)/(2\pi\times0.20)=(4\pi\times10^{-6})/(0.4\pi)=1.0\times10^{-5}$ T $=10\,\mu$T.</p>
 <p>Direction: point the right thumb along the current; the curled fingers show the field circles the wire. At a point to the right of the wire with current flowing upward, the field points into the page.</p>
 <p>For context, Earth's field is about $50\,\mu$T, so this wire's field at 20 cm is comparable to Earth's.</p>
-<h3 id="explainer-sources-magnetic-field-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Field circles the wire.</strong> $\vec B$ is tangential around the wire, not radial or along the wire; use the right-hand grip rule for direction.</li>
 <li><strong>Superposition.</strong> Fields from multiple wires add as vectors; between two wires the fields can reinforce or cancel depending on current directions.</li>
 <li><strong>Parallel currents attract (same direction) / repel (opposite).</strong> Each wire sits in the other's field and feels $I\vec L\times\vec B$.</li>
@@ -7944,21 +7919,55 @@ course answers and prints a PASS/FAIL line for every check.</li>
 <li><strong>$\mu_0$ is small.</strong> Ordinary currents produce microtesla-scale fields; strong fields need large $I$ or many turns (or ferromagnetic cores).</li>
 <li><strong>Biot–Savart vs Ampère.</strong> Ampère's law needs symmetry (straight wire, solenoid, toroid); Biot–Savart works for any shape but is harder to integrate.</li>
 </ul>
-<h3 id="explainer-sources-magnetic-field-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$B=\mu_0 I/(2\pi r)$</td><td>Field around a long straight current-carrying wire</td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
-<tr><td>$d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$</td><td>Biot–Savart field from a current element</td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
-<tr><td>$\oint\vec B\cdot d\vec l=\mu_0 I_{\rm enc}$</td><td>Ampère's law: circulation equals enclosed current</td><td>T·m</td><td>M L T⁻² I⁻¹</td></tr>
-<tr><td>$B=\mu_0 n I$</td><td>Field inside an ideal solenoid</td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
-<tr><td>$\mu_0=4\pi\times10^{-7}$</td><td>Permeability of free space</td><td>T·m/A</td><td>M L T⁻² I⁻²</td></tr>
-<tr><td>$n$</td><td>Turns per unit length (solenoid)</td><td>m⁻¹</td><td>L⁻¹</td></tr>
+<tr>
+<td>$B=\mu_0 I/(2\pi r)$</td>
+<td>Field around a long straight current-carrying wire</td>
+<td>tesla (T)</td>
+<td>M T⁻² I⁻¹</td>
+</tr>
+<tr>
+<td>$d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$</td>
+<td>Biot–Savart field from a current element</td>
+<td>tesla (T)</td>
+<td>M T⁻² I⁻¹</td>
+</tr>
+<tr>
+<td>$\oint\vec B\cdot d\vec l=\mu_0 I_{\rm enc}$</td>
+<td>Ampère's law: circulation equals enclosed current</td>
+<td>T·m</td>
+<td>M L T⁻² I⁻¹</td>
+</tr>
+<tr>
+<td>$B=\mu_0 n I$</td>
+<td>Field inside an ideal solenoid</td>
+<td>tesla (T)</td>
+<td>M T⁻² I⁻¹</td>
+</tr>
+<tr>
+<td>$\mu_0=4\pi\times10^{-7}$</td>
+<td>Permeability of free space</td>
+<td>T·m/A</td>
+<td>M L T⁻² I⁻²</td>
+</tr>
+<tr>
+<td>$n$</td>
+<td>Turns per unit length (solenoid)</td>
+<td>m⁻¹</td>
+<td>L⁻¹</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-sources-magnetic-field-recap">Quick recap</h3>
-<p>Currents create magnetic fields: a long straight wire gives $B=\mu_0 I/(2\pi r)$ circling the wire (right-hand grip rule); parallel currents attract if same-direction and repel if opposite. The Biot–Savart law handles any current shape; Ampère's law needs symmetry. Inside a solenoid $B=\mu_0 n I$ is nearly uniform. Because $\mu_0$ is tiny, strong fields need large current or many turns.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Currents create magnetic fields: a long straight wire gives $B=\mu_0 I/(2\pi r)$ circling the wire (right-hand grip rule); parallel currents attract if same-direction and repel if opposite. The Biot–Savart law handles any current shape; Ampère's law needs symmetry. Inside a solenoid $B=\mu_0 n I$ is nearly uniform. Because $\mu_0$ is tiny, strong fields need large current or many turns.</p>
 </div>
 </div>
 </div>
@@ -7972,43 +7981,29 @@ course answers and prints a PASS/FAIL line for every check.</li>
 <h2 id="1.-Theory-and-mathematical-background-(part-1:-wires-and-parallel-currents)">1. Theory and mathematical background (part 1: wires and parallel currents)<a class="anchor-link" href="#1.-Theory-and-mathematical-background-(part-1:-wires-and-parallel-currents)">¶</a></h2><h3 id="1.1-The-Biot%E2%80%93Savart-law">1.1 The Biot–Savart law<a class="anchor-link" href="#1.1-The-Biot%E2%80%93Savart-law">¶</a></h3><p>A steady current element $I\,\mathrm d\vec l$ produces a magnetic field at a point $P$</p>
 <p>$$\mathrm d\vec B=\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm d\vec l\times\hat r}{r^2},
 \qquad
-\mathrm dB=\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm dl\,\sin\theta}{r^2},$$</p><p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — the Biot–Savart law for magnetostatics: steady currents, thin wires, vacuum; the magnetic analogue of Coulomb's law for charges.</p>
-<p>where $\hat r$ points <strong>from the current element to the field point</strong>, $r=|\vec r|$, and $\theta$ is the
-angle between $\mathrm d\vec l$ and $\hat r$. The direction of $\mathrm d\vec B$ is fixed by the
-right-hand rule: $\mathrm d\vec l\times\hat r$.</p>
-<p><em>Assumptions and validity:</em> the current is <strong>steady</strong> (magnetostatics — Biot–Savart says nothing about
-time-varying currents), the wire is <strong>thin</strong> compared with the distances involved, and the current is
-distributed along the wire in the direction of $\mathrm d\vec l$. With $\mu_0$ in $\mathrm{T\,m/A}$, the
-result has units of tesla. Physically the law is the magnetic analogue of Coulomb's law for charges.</p>
-<h3 id="1.2-The-field-of-a-long-straight-wire">1.2 The field of a long straight wire<a class="anchor-link" href="#1.2-The-field-of-a-long-straight-wire">¶</a></h3><p>Let the wire lie along $x$ from $-L$ to $+L$ and let $P$ sit at perpendicular distance $r$ on the
-bisector. Then $r_{\text{elem}}=\sqrt{x^2+r^2}$, $\sin\theta = r/r_{\text{elem}}$, and every element
-contributes in the same direction ($\mathrm d\vec l\times\hat r\parallel\hat z$), so magnitudes add:</p>
+\mathrm dB=\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm dl\,\sin\theta}{r^2},$$</p>
+<p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — the Biot–Savart law for magnetostatics: steady currents, thin wires, vacuum; the magnetic analogue of Coulomb's law for charges.</p>
+<p>where $\hat r$ points <strong>from the current element to the field point</strong>, $r=|\vec r|$, and $\theta$ is the angle between $\mathrm d\vec l$ and $\hat r$. The direction of $\mathrm d\vec B$ is fixed by the right-hand rule: $\mathrm d\vec l\times\hat r$.</p>
+<p><em>Assumptions and validity:</em> the current is <strong>steady</strong> (magnetostatics — Biot–Savart says nothing about time-varying currents), the wire is <strong>thin</strong> compared with the distances involved, and the current is distributed along the wire in the direction of $\mathrm d\vec l$. With $\mu_0$ in $\mathrm{T\,m/A}$, the result has units of tesla. Physically the law is the magnetic analogue of Coulomb's law for charges.</p>
+<h3 id="1.2-The-field-of-a-long-straight-wire">1.2 The field of a long straight wire<a class="anchor-link" href="#1.2-The-field-of-a-long-straight-wire">¶</a></h3><p>Let the wire lie along $x$ from $-L$ to $+L$ and let $P$ sit at perpendicular distance $r$ on the bisector. Then $r_{\text{elem}}=\sqrt{x^2+r^2}$, $\sin\theta = r/r_{\text{elem}}$, and every element contributes in the same direction ($\mathrm d\vec l\times\hat r\parallel\hat z$), so magnitudes add:</p>
 <p>$$B=\frac{\mu_0 I}{4\pi}\int_{-L}^{L}\frac{r\,\mathrm dx}{(x^2+r^2)^{3/2}}
 =\frac{\mu_0 I}{4\pi}\cdot\frac{2L}{r\sqrt{L^2+r^2}}
 =\frac{\mu_0 I}{2\pi r}\,\frac{L}{\sqrt{L^2+r^2}} .$$</p>
 <p>For $L\gg r$ the geometric factor $\to1$ and</p>
-<p>$$\boxed{B=\frac{\mu_0 I}{2\pi r}}\qquad\text{(long straight wire, }L\gg r\text{)} .$$</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long straight wire, thin wire, \(L\gg r\), steady current, vacuum; field falls as \(1/r\), not \(1/r^2\).</p>
-<p><em>Validity:</em> thin wire, $L\gg r$, steady current, vacuum. The field lines are <strong>circles</strong> around the wire
-(never arrows pointing away from it — one of the note's four typical mistakes). The field falls as $1/r$,
-not $1/r^2$, because doubling every length halves each element's contribution but doubles the number of
-elements that matter for an infinitely long wire.</p>
-<p>With $L=3r$ the factor $L/\sqrt{L^2+r^2}=0.9487$, i.e. a wire running $3r$ to each side of the observation
-point already delivers <strong>95 %</strong> of the infinite-wire field (note 10, Figure 10.9).</p>
-<h3 id="1.3-Superposition-and-the-return-conductor">1.3 Superposition and the return conductor<a class="anchor-link" href="#1.3-Superposition-and-the-return-conductor">¶</a></h3><p>Magnetic fields add as vectors: $\vec B_{\text{tot}}=\sum_i\vec B_i$. For two long parallel wires with
-<strong>opposite</strong> currents $I$ separated by $s$, at a point on the line through both wires at distances
-$r_1$ and $r_2$ the two contributions are equal in magnitude and opposite in direction:</p>
+<p>$$\boxed{B=\frac{\mu_0 I}{2\pi r}}\qquad\text{(long straight wire, }L\gg r\text{)} .$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long straight wire, thin wire, $L\gg r$, steady current, vacuum; field falls as $1/r$, not $1/r^2$.</p>
+<p><em>Validity:</em> thin wire, $L\gg r$, steady current, vacuum. The field lines are <strong>circles</strong> around the wire (never arrows pointing away from it — one of the note's four typical mistakes). The field falls as $1/r$, not $1/r^2$, because doubling every length halves each element's contribution but doubles the number of elements that matter for an infinitely long wire.</p>
+<p>With $L=3r$ the factor $L/\sqrt{L^2+r^2}=0.9487$, i.e. a wire running $3r$ to each side of the observation point already delivers <strong>95 %</strong> of the infinite-wire field (note 10, Figure 10.9).</p>
+<h3 id="1.3-Superposition-and-the-return-conductor">1.3 Superposition and the return conductor<a class="anchor-link" href="#1.3-Superposition-and-the-return-conductor">¶</a></h3><p>Magnetic fields add as vectors: $\vec B_{\text{tot}}=\sum_i\vec B_i$. For two long parallel wires with <strong>opposite</strong> currents $I$ separated by $s$, at a point on the line through both wires at distances $r_1$ and $r_2$ the two contributions are equal in magnitude and opposite in direction:</p>
 <p>$$B=\frac{\mu_0 I}{2\pi}\left(\frac{1}{r_1}-\frac{1}{r_2}\right)
 \;\xrightarrow[r\gg s]{}\;
 \frac{\mu_0 I s}{2\pi r^2}.$$</p>
 <p>A power cable therefore falls off as $1/r^2$, not $1/r$ — the reason mains cables are paired and twisted.</p>
-<h3 id="1.4-Force-between-two-parallel-currents">1.4 Force between two parallel currents<a class="anchor-link" href="#1.4-Force-between-two-parallel-currents">¶</a></h3><p>The field of wire 1 at wire 2 is $B_1=\mu_0I_1/(2\pi r)$ and is perpendicular to both wires, so a segment
-of length $\ell$ of wire 2 feels $F_2=I_2\ell B_1$:</p>
-<p>$$\boxed{\frac{F_2}{\ell}=\frac{\mu_0 I_1I_2}{2\pi r}} .$$</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long, straight, thin, parallel wires carrying steady currents; field of wire 1 taken uniform across wire 2's cross-section.</p>
-<p><strong>Direction:</strong> equal (co-directed) currents <strong>attract</strong>, opposite currents <strong>repel</strong> — the opposite of what
-happens between two equal charges, which is the note's fourth typical mistake. For $I_1=I_2=1$ A and
-$r=1$ m this is $2\times10^{-7}\,\mathrm{N/m}$, the pre-2019 definition of the ampere.</p>
-<p><em>Validity:</em> long, straight, thin, parallel wires carrying steady currents; the field of wire 1 is taken
-uniform across the cross-section of wire 2.</p>
+<h3 id="1.4-Force-between-two-parallel-currents">1.4 Force between two parallel currents<a class="anchor-link" href="#1.4-Force-between-two-parallel-currents">¶</a></h3><p>The field of wire 1 at wire 2 is $B_1=\mu_0I_1/(2\pi r)$ and is perpendicular to both wires, so a segment of length $\ell$ of wire 2 feels $F_2=I_2\ell B_1$:</p>
+<p>$$\boxed{\frac{F_2}{\ell}=\frac{\mu_0 I_1I_2}{2\pi r}} .$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long, straight, thin, parallel wires carrying steady currents; field of wire 1 taken uniform across wire 2's cross-section.</p>
+<p><strong>Direction:</strong> equal (co-directed) currents <strong>attract</strong>, opposite currents <strong>repel</strong> — the opposite of what happens between two equal charges, which is the note's fourth typical mistake. For $I_1=I_2=1$ A and $r=1$ m this is $2\times10^{-7}\,\mathrm{N/m}$, the pre-2019 definition of the ampere.</p>
+<p><em>Validity:</em> long, straight, thin, parallel wires carrying steady currents; the field of wire 1 is taken uniform across the cross-section of wire 2.</p>
 </div>
 </div>
 </div>
@@ -8019,42 +8014,31 @@ uniform across the cross-section of wire 2.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Theory-and-mathematical-background-(part-2:-loops,-coils-and-the-Hall-effect)">2. Theory and mathematical background (part 2: loops, coils and the Hall effect)<a class="anchor-link" href="#2.-Theory-and-mathematical-background-(part-2:-loops,-coils-and-the-Hall-effect)">¶</a></h2><h3 id="2.1-Field-of-a-circular-current-loop-on-its-axis">2.1 Field of a circular current loop on its axis<a class="anchor-link" href="#2.1-Field-of-a-circular-current-loop-on-its-axis">¶</a></h3><p>For a planar circular loop of radius $R$ carrying a uniform current $I$, evaluated at a point $P$ on the
-axis at distance $y$ from the centre: every element is at the same distance $\sqrt{R^2+y^2}$, the element
-is perpendicular to the line of sight ($\sin\theta=1$), and the transverse components cancel pairwise.
-Each element contributes its axial component reduced by $\cos\phi=R/\sqrt{R^2+y^2}$, so</p>
+<h2 id="2.-Theory-and-mathematical-background-(part-2:-loops,-coils-and-the-Hall-effect)">2. Theory and mathematical background (part 2: loops, coils and the Hall effect)<a class="anchor-link" href="#2.-Theory-and-mathematical-background-(part-2:-loops,-coils-and-the-Hall-effect)">¶</a></h2><h3 id="2.1-Field-of-a-circular-current-loop-on-its-axis">2.1 Field of a circular current loop on its axis<a class="anchor-link" href="#2.1-Field-of-a-circular-current-loop-on-its-axis">¶</a></h3><p>For a planar circular loop of radius $R$ carrying a uniform current $I$, evaluated at a point $P$ on the axis at distance $y$ from the centre: every element is at the same distance $\sqrt{R^2+y^2}$, the element is perpendicular to the line of sight ($\sin\theta=1$), and the transverse components cancel pairwise. Each element contributes its axial component reduced by $\cos\phi=R/\sqrt{R^2+y^2}$, so</p>
 <p>$$B(y)=\frac{\mu_0 I}{4\pi}\frac{2\pi R\cdot R}{(R^2+y^2)^{3/2}}
-=\boxed{\frac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}}.$$</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — planar thin loop carrying uniform current, field point on the axis; off-axis the field is not this dipole form.</p>
-<p>At the centre ($y=0$) this is $B=\mu_0I/(2R)$, and for $n$ coplanar turns of the same radius the fields
-add: $B=\mu_0 nI/(2R)$. <em>Validity:</em> the loop is planar, thin and carries a uniform current, and the point
-is on the axis. Off the axis the transverse components no longer cancel and the field is <strong>not</strong> the
-dipole field (the full off-axis result needs elliptic integrals and is outside this course).</p>
+=\boxed{\frac{\mu_0 I R^2}{2(R^2+y^2)^{3/2}}}.$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — planar thin loop carrying uniform current, field point on the axis; off-axis the field is not this dipole form.</p>
+<p>At the centre ($y=0$) this is $B=\mu_0I/(2R)$, and for $n$ coplanar turns of the same radius the fields add: $B=\mu_0 nI/(2R)$. <em>Validity:</em> the loop is planar, thin and carries a uniform current, and the point is on the axis. Off the axis the transverse components no longer cancel and the field is <strong>not</strong> the dipole field (the full off-axis result needs elliptic integrals and is outside this course).</p>
 <h3 id="2.2-Far-field:-the-loop-is-a-magnetic-dipole">2.2 Far field: the loop is a magnetic dipole<a class="anchor-link" href="#2.2-Far-field:-the-loop-is-a-magnetic-dipole">¶</a></h3><p>For $y\gg R$ the denominator becomes $y^3$, and with the magnetic moment $\vec\mu = I\,\pi R^2\,\hat n$</p>
 <p>$$B\simeq\frac{\mu_0 I R^2}{2y^3}=\frac{\mu_0}{4\pi}\frac{2\mu}{y^3},$$</p>
-<p>which is exactly the axial field of a <strong>point magnetic dipole</strong> — the field of a tiny bar magnet. A loop
-turns to align its moment with the field because $U=-\vec\mu\cdot\vec B$; flipping it by $180^\circ$ costs
-the external agent $W=\Delta U=2\mu B$ (field uniform over the loop).</p>
-<h3 id="2.3-Amp%C3%A8re's-law,-solenoids-and-toroids">2.3 Ampère's law, solenoids and toroids<a class="anchor-link" href="#2.3-Amp%C3%A8re's-law,-solenoids-and-toroids">¶</a></h3><p>$$\oint\vec B\cdot\mathrm d\vec l=\mu_0 I_{\text{enc}}.$$</p><p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Ampère's circuital law; always holds for steady currents, but the symmetry that makes the integral trivial breaks down for short solenoids or outside a toroid.</p>
+<p>which is exactly the axial field of a <strong>point magnetic dipole</strong> — the field of a tiny bar magnet. A loop turns to align its moment with the field because $U=-\vec\mu\cdot\vec B$; flipping it by $180^\circ$ costs the external agent $W=\Delta U=2\mu B$ (field uniform over the loop).</p>
+<h3 id="2.3-Amp%C3%A8re's-law,-solenoids-and-toroids">2.3 Ampère's law, solenoids and toroids<a class="anchor-link" href="#2.3-Amp%C3%A8re's-law,-solenoids-and-toroids">¶</a></h3><p>$$\oint\vec B\cdot\mathrm d\vec l=\mu_0 I_{\text{enc}}.$$</p>
+<p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Ampère's circuital law; always holds for steady currents, but the symmetry that makes the integral trivial breaks down for short solenoids or outside a toroid.</p>
 <ul>
-<li><strong>Long solenoid</strong> ($L\gg2R$): a rectangular Amperian loop inside the solenoid gives $B\ell=\mu_0 n\ell I$,
-hence $B=\mu_0 nI=\mu_0 NI/L$. The field inside is uniform, outside nearly zero.</li>
-<li><strong>Toroid</strong> (tightly wound, $r$ between the inner and outer winding radius): a circular Amperian loop of
-radius $r$ gives $B\cdot2\pi r=\mu_0 NI$, hence $B=\mu_0 NI/(2\pi r)$.</li>
+<li><strong>Long solenoid</strong> ($L\gg2R$): a rectangular Amperian loop inside the solenoid gives $B\ell=\mu_0 n\ell I$, hence $B=\mu_0 nI=\mu_0 NI/L$. The field inside is uniform, outside nearly zero.</li>
+<li><strong>Toroid</strong> (tightly wound, $r$ between the inner and outer winding radius): a circular Amperian loop of radius $r$ gives $B\cdot2\pi r=\mu_0 NI$, hence $B=\mu_0 NI/(2\pi r)$.</li>
 </ul>
-<p><em>Validity:</em> Ampère's law itself always holds for steady currents — it is the <strong>symmetry</strong> that makes the
-integral trivial, and the symmetry is what breaks down for a short solenoid or outside a toroid.</p> <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — tightly wound toroid, $r$ between the inner and outer winding radius.</p> <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long solenoid ($L\gg 2R$); field uniform inside, nearly zero outside.</p>
-<h3 id="2.4-The-Hall-effect">2.4 The Hall effect<a class="anchor-link" href="#2.4-The-Hall-effect">¶</a></h3><p>A carrier of charge $q$ drifting with velocity $\vec v_d$ in a perpendicular field $\vec B$ feels
-$q\,\vec v_d\times\vec B$. Charge accumulates on one edge until the resulting Hall field balances it:
-$|q|E_H=|q|v_dB$, so $v_d=E_H/B$. With $I=n|q|v_d\,w\,t$ and $V_H=E_Hw$:</p>
+<p><em>Validity:</em> Ampère's law itself always holds for steady currents — it is the <strong>symmetry</strong> that makes the integral trivial, and the symmetry is what breaks down for a short solenoid or outside a toroid.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — tightly wound toroid, $r$ between the inner and outer winding radius.</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — long solenoid ($L\gg 2R$); field uniform inside, nearly zero outside.</p>
+<h3 id="2.4-The-Hall-effect">2.4 The Hall effect<a class="anchor-link" href="#2.4-The-Hall-effect">¶</a></h3><p>A carrier of charge $q$ drifting with velocity $\vec v_d$ in a perpendicular field $\vec B$ feels $q\,\vec v_d\times\vec B$. Charge accumulates on one edge until the resulting Hall field balances it: $|q|E_H=|q|v_dB$, so $v_d=E_H/B$. With $I=n|q|v_d\,w\,t$ and $V_H=E_Hw$:</p>
 <p>$$\boxed{V_H=\frac{IB}{n\,|q|\,t}}
 \qquad\Longleftrightarrow\qquad
 n=\frac{IB}{|q|\,t\,|V_H|},
 \qquad
-B=\frac{n\,|q|\,t\,V_H}{I}.$$</p><p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — one dominant carrier species, \(\vec B\) uniform and perpendicular to \(\vec I\), carriers in local equilibrium, classical (not quantum) Hall effect.</p>
-<p><em>Validity:</em> one dominant carrier species, $\vec B$ uniform and perpendicular to $\vec I$, the carriers in
-local equilibrium, classical (not quantum) Hall effect. The <strong>sign</strong> of $V_H$ identifies the carriers:
-electrons and holes are pushed toward the <strong>same</strong> edge (both $q$ and $v_d$ change sign) but accumulate
-opposite charge there.</p>
+B=\frac{n\,|q|\,t\,V_H}{I}.$$</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — one dominant carrier species, $\vec B$ uniform and perpendicular to $\vec I$, carriers in local equilibrium, classical (not quantum) Hall effect.</p>
+<p><em>Validity:</em> one dominant carrier species, $\vec B$ uniform and perpendicular to $\vec I$, the carriers in local equilibrium, classical (not quantum) Hall effect. The <strong>sign</strong> of $V_H$ identifies the carriers: electrons and holes are pushed toward the <strong>same</strong> edge (both $q$ and $v_d$ change sign) but accumulate opposite charge there.</p>
 </div>
 </div>
 </div>
@@ -9053,13 +9037,7 @@ far-field coefficient (lim y-&gt;inf of B y^3) = pi*I*R**2/5000000   equals mu0 
 [PASS] Biot-Savart element: dB = 1.02e-07 T (WPS 2026-11-11, Ex. 28.12)  (1.02e-07 T)
 [PASS] parallel currents: F/l = 2.0e-04 N/m (note 10, Example 6)  (0.0002 N/m)
 [PASS] Hall voltage: V_H = 12.5 mV (note 10, Example 3)  (12.5 mV)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[PASS] numeric Biot-Savart sum = analytic finite-wire field (rel. error &lt; 1e-3)  (rel. error 1.25e-11)
+[PASS] numeric Biot-Savart sum = analytic finite-wire field (rel. error &lt; 1e-3)  (rel. error 1.25e-11)
 </pre>
 </div>
 </div>

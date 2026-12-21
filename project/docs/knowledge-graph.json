@@ -4,7 +4,7 @@
   "topic-sources.json": 21834,
   "exercise-data.json": 314424,
   "exam-coverage.json": 23594,
-  "interactive-counts.json": 8144,
+  "interactive-counts.json": 8463,
   "ecosystem-data.js": 36058
  },
  "stats": {
@@ -15,11 +15,11 @@
    "examItem": 151,
    "source": 166,
    "courseNotebook": 36,
-   "calculator": 105,
+   "calculator": 114,
    "notebook": 29,
    "originalNotebook": 19
   },
-  "nodesTotal": 1079,
+  "nodesTotal": 1088,
   "edges": {
    "prerequisite": 24,
    "related": 72,
@@ -29,10 +29,10 @@
    "covers": 147,
    "derived-from": 166,
    "reuses": 36,
-   "provides": 134,
+   "provides": 143,
    "method-applies-to": 20
   },
-  "edgesTotal": 1273,
+  "edgesTotal": 1282,
   "topics": 21,
   "concepts": 27
  },
@@ -56,19 +56,20 @@
     "project/extracted/notebooks/content_Kinematics_1d_Numpy_notebook_ipynb.txt",
     "project/extracted/notebooks/Unfilled_Notebooks_Kinematics1D_notebook_ipynb.txt"
    ],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
     "kinematics1d-braking-distance",
     "kinematics1d-vertical-throw-time",
     "kinematics1d-constant-acceleration",
     "kinematics1d-measure-g",
-    "kinematics1d-closing-gap"
+    "kinematics1d-closing-gap",
+    "kinematics1d-window-transit"
    ],
    "simulations": 3,
    "formulas": 41,
    "exercises": 25,
    "examItems": 16,
-   "pageBytes": 300038
+   "pageBytes": 323069
   },
   "kinematics-2d": {
    "title": "Kinematics in Two Dimensions",
@@ -88,19 +89,20 @@
     "project/extracted/notebooks/content_Kinematics_2d_Kinematics_2D_notebook_ipynb.txt",
     "project/extracted/notebooks/Unfilled_Notebooks_Kinematics_2D_notebook_ipynb.txt"
    ],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
     "projectile-range-height-time",
     "projectile-launch-speed-to-target",
     "projectile-minimum-speed-for-range",
     "circular-motion-acceleration",
-    "relative-velocity-crosswind"
+    "relative-velocity-crosswind",
+    "falling-target-intercept"
    ],
    "simulations": 3,
    "formulas": 35,
    "exercises": 22,
    "examItems": 10,
-   "pageBytes": 282603
+   "pageBytes": 315472
   },
   "uncertainties": {
    "title": "Uncertainties and Experimental Method",
@@ -147,7 +149,7 @@
    "formulas": 28,
    "exercises": 20,
    "examItems": 7,
-   "pageBytes": 287025
+   "pageBytes": 295033
   },
   "forces": {
    "title": "Forces and Newton's Laws",
@@ -173,19 +175,20 @@
     "project/extracted/notebooks/Unfilled_Notebooks_Newtons_laws_notebook_ipynb.txt",
     "project/extracted/notebooks/Notebooks_physics_toolkit_kinematics_forces_uncertainty_ipynb.txt"
    ],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
     "forces-atwood-machine",
     "forces-incline-block",
     "forces-friction-angled-pull",
     "forces-terminal-speed",
-    "forces-three-block-tensions"
+    "forces-three-block-tensions",
+    "forces-banked-with-friction"
    ],
    "simulations": 3,
    "formulas": 35,
    "exercises": 15,
    "examItems": 24,
-   "pageBytes": 306594
+   "pageBytes": 339804
   },
   "equations-of-motion": {
    "title": "Equations of Motion and Numerical Simulation",
@@ -205,19 +208,20 @@
     "project/extracted/notebooks/Unfilled_Notebooks_Simulation_notebook_ipynb.txt",
     "project/extracted/notebooks/Exercises_and_Solutions_Simulation_notebook_ipynb.txt"
    ],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
     "oscillator-period-frequency",
     "euler-vs-euler-cromer",
     "linear-drag-terminal-velocity",
     "quadratic-drag-projectile-range",
-    "lennard-jones-oscillator"
+    "lennard-jones-oscillator",
+    "eom-bouncing-ball-restitution"
    ],
    "simulations": 3,
    "formulas": 61,
    "exercises": 21,
    "examItems": 0,
-   "pageBytes": 361266
+   "pageBytes": 392076
   },
   "work-and-energy": {
    "title": "Work, Energy and Power",
@@ -250,7 +254,7 @@
    "formulas": 25,
    "exercises": 32,
    "examItems": 2,
-   "pageBytes": 276521
+   "pageBytes": 282443
   },
   "potential-energy": {
    "title": "Potential Energy and Conservative Forces",
@@ -278,7 +282,7 @@
    "formulas": 35,
    "exercises": 25,
    "examItems": 1,
-   "pageBytes": 289749
+   "pageBytes": 290660
   },
   "energy-conservation": {
    "title": "Energy Conservation",
@@ -306,7 +310,7 @@
    "formulas": 36,
    "exercises": 24,
    "examItems": 2,
-   "pageBytes": 318037
+   "pageBytes": 318641
   },
   "collisions": {
    "title": "Collisions and Momentum",
@@ -335,7 +339,7 @@
    "formulas": 24,
    "exercises": 21,
    "examItems": 10,
-   "pageBytes": 298167
+   "pageBytes": 304736
   },
   "rotation": {
    "title": "Rotation, Torque and Angular Momentum",
@@ -371,7 +375,7 @@
    "formulas": 43,
    "exercises": 13,
    "examItems": 17,
-   "pageBytes": 296051
+   "pageBytes": 314118
   },
   "harmonic-motion": {
    "title": "Harmonic Motion and Oscillations",
@@ -400,7 +404,7 @@
    "formulas": 22,
    "exercises": 21,
    "examItems": 2,
-   "pageBytes": 286494
+   "pageBytes": 292140
   },
   "gravitation": {
    "title": "Gravitation",
@@ -430,7 +434,7 @@
    "formulas": 60,
    "exercises": 22,
    "examItems": 3,
-   "pageBytes": 334753
+   "pageBytes": 348527
   },
   "thermodynamics": {
    "title": "Thermodynamics",
@@ -462,8 +466,9 @@
     "project/extracted/text/allSlides_E25_05b_b_redygtig_termodynamik_10060_alec_pptx.txt"
    ],
    "courseNotebooks": [],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
+    "thermo-adiabatic-endpoint",
     "thermo-ideal-gas-state",
     "thermo-heat-transfer",
     "thermo-pv-cycle-work",
@@ -474,7 +479,7 @@
    "formulas": 64,
    "exercises": 51,
    "examItems": 29,
-   "pageBytes": 357477
+   "pageBytes": 379979
   },
   "heat-pumps": {
    "title": "Heat Pumps and Refrigerators",
@@ -491,19 +496,20 @@
     "project/extracted/text/allSlides_E25_05b_b_redygtig_termodynamik_10060_alec_pptx.txt"
    ],
    "courseNotebooks": [],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
     "heat-pump-cop-balance",
     "heat-pump-carnot-limit",
     "heat-pump-ph-diagram",
     "heat-pump-scop-season",
-    "heat-pump-gas-comparison"
+    "heat-pump-gas-comparison",
+    "heat-pump-second-law-check"
    ],
    "simulations": 3,
    "formulas": 29,
    "exercises": 25,
    "examItems": 5,
-   "pageBytes": 269826
+   "pageBytes": 292708
   },
   "sustainability-flywheels": {
    "title": "Sustainability and Flywheel Energy Storage",
@@ -523,19 +529,20 @@
    "courseNotebooks": [
     "project/extracted/notebooks/content_Sustainability_flywheels_ipynb.txt"
    ],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
     "flywheel-energy-density",
     "flywheel-critical-speed",
     "flywheel-stored-energy",
     "flywheel-vs-gravity",
-    "flywheel-rim-expansion"
+    "flywheel-rim-expansion",
+    "flywheel-self-discharge"
    ],
    "simulations": 3,
    "formulas": 21,
    "exercises": 8,
    "examItems": 0,
-   "pageBytes": 233724
+   "pageBytes": 248593
   },
   "electric-charges-fields": {
    "title": "Electric Charges and Fields",
@@ -555,19 +562,20 @@
     "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
    ],
    "courseNotebooks": [],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
     "coulomb-force",
     "field-superposition",
     "surface-field",
     "pair-energy",
-    "uniform-field-motion"
+    "uniform-field-motion",
+    "null-points"
    ],
    "simulations": 3,
    "formulas": 32,
    "exercises": 31,
    "examItems": 4,
-   "pageBytes": 306701
+   "pageBytes": 338054
   },
   "electric-potential-currents": {
    "title": "Electric Potential and Currents",
@@ -585,19 +593,20 @@
     "project/extracted/text/Notebooks_FormulaBooklet_pdf.txt"
    ],
    "courseNotebooks": [],
-   "calculators": 5,
+   "calculators": 6,
    "calculatorIds": [
     "calc-point-charge-potential",
     "calc-ohm-resistance",
     "calc-drift-velocity",
     "calc-joule-power",
-    "calc-field-from-potential"
+    "calc-field-from-potential",
+    "calc-hvdc-line-loss"
    ],
    "simulations": 3,
    "formulas": 35,
    "exercises": 21,
    "examItems": 2,
-   "pageBytes": 278597
+   "pageBytes": 308064
   },
   "magnetic-fields-forces": {
    "title": "Magnetic Fields and Forces",
@@ -628,7 +637,7 @@
    "formulas": 31,
    "exercises": 42,
    "examItems": 8,
-   "pageBytes": 282533
+   "pageBytes": 287252
   },
   "sources-magnetic-field": {
    "title": "Sources of Magnetic Fields",
@@ -657,7 +666,7 @@
    "formulas": 56,
    "exercises": 35,
    "examItems": 2,
-   "pageBytes": 327593
+   "pageBytes": 346583
   },
   "electromagnetic-induction": {
    "title": "Electromagnetic Induction",
@@ -684,7 +693,7 @@
    "formulas": 47,
    "exercises": 19,
    "examItems": 3,
-   "pageBytes": 263835
+   "pageBytes": 276457
   },
   "generators-motors": {
    "title": "Generators and Electric Motors",
@@ -709,7 +718,7 @@
    "formulas": 46,
    "exercises": 32,
    "examItems": 0,
-   "pageBytes": 295199
+   "pageBytes": 303427
   }
  },
  "concepts": {
@@ -1359,7 +1368,7 @@
    "exercises": 25,
    "examItems": 16,
    "formulas": 41,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 7,
    "courseNotebooks": 3
@@ -1374,7 +1383,7 @@
    "exercises": 22,
    "examItems": 10,
    "formulas": 35,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 7,
    "courseNotebooks": 2
@@ -1404,7 +1413,7 @@
    "exercises": 15,
    "examItems": 24,
    "formulas": 35,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 12,
    "courseNotebooks": 3
@@ -1419,7 +1428,7 @@
    "exercises": 21,
    "examItems": 0,
    "formulas": 61,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 4,
    "courseNotebooks": 5
@@ -1539,7 +1548,7 @@
    "exercises": 51,
    "examItems": 29,
    "formulas": 64,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 22,
    "courseNotebooks": 0
@@ -1554,7 +1563,7 @@
    "exercises": 25,
    "examItems": 5,
    "formulas": 29,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 7,
    "courseNotebooks": 0
@@ -1569,7 +1578,7 @@
    "exercises": 8,
    "examItems": 0,
    "formulas": 21,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 8,
    "courseNotebooks": 1
@@ -1584,7 +1593,7 @@
    "exercises": 31,
    "examItems": 4,
    "formulas": 32,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 10,
    "courseNotebooks": 0
@@ -1599,7 +1608,7 @@
    "exercises": 21,
    "examItems": 2,
    "formulas": 35,
-   "calculators": 5,
+   "calculators": 6,
    "simulations": 3,
    "sources": 8,
    "courseNotebooks": 0
@@ -8179,6 +8188,12 @@
    "slug": "kinematics-1d"
   },
   {
+   "id": "calculator:kinematics1d-window-transit",
+   "type": "calculator",
+   "label": "kinematics1d-window-transit",
+   "slug": "kinematics-1d"
+  },
+  {
    "id": "source:project/extracted/text/Slides_Lecture_Kinematics_2D_Copy_pdf.txt",
    "type": "source",
    "label": "Slides_Lecture_Kinematics_2D_Copy_pdf.txt",
@@ -8260,6 +8275,12 @@
    "id": "calculator:relative-velocity-crosswind",
    "type": "calculator",
    "label": "relative-velocity-crosswind",
+   "slug": "kinematics-2d"
+  },
+  {
+   "id": "calculator:falling-target-intercept",
+   "type": "calculator",
+   "label": "falling-target-intercept",
    "slug": "kinematics-2d"
   },
   {
@@ -8557,6 +8578,12 @@
    "slug": "forces"
   },
   {
+   "id": "calculator:forces-banked-with-friction",
+   "type": "calculator",
+   "label": "forces-banked-with-friction",
+   "slug": "forces"
+  },
+  {
    "id": "source:project/extracted/text/Slides_Lecture7_Eq_of_Motion_after_pdf.txt",
    "type": "source",
    "label": "Slides_Lecture7_Eq_of_Motion_after_pdf.txt",
@@ -8638,6 +8665,12 @@
    "id": "calculator:lennard-jones-oscillator",
    "type": "calculator",
    "label": "lennard-jones-oscillator",
+   "slug": "equations-of-motion"
+  },
+  {
+   "id": "calculator:eom-bouncing-ball-restitution",
+   "type": "calculator",
+   "label": "eom-bouncing-ball-restitution",
    "slug": "equations-of-motion"
   },
   {
@@ -9313,6 +9346,12 @@
    "path": "project/extracted/text/allSlides_E25_05b_b_redygtig_termodynamik_10060_alec_pptx.txt"
   },
   {
+   "id": "calculator:thermo-adiabatic-endpoint",
+   "type": "calculator",
+   "label": "thermo-adiabatic-endpoint",
+   "slug": "thermodynamics"
+  },
+  {
    "id": "calculator:thermo-ideal-gas-state",
    "type": "calculator",
    "label": "thermo-ideal-gas-state",
@@ -9415,6 +9454,12 @@
    "slug": "heat-pumps"
   },
   {
+   "id": "calculator:heat-pump-second-law-check",
+   "type": "calculator",
+   "label": "heat-pump-second-law-check",
+   "slug": "heat-pumps"
+  },
+  {
    "id": "source:project/extracted/text/Slides_flywheels_pdf.txt",
    "type": "source",
    "label": "Slides_flywheels_pdf.txt",
@@ -9496,6 +9541,12 @@
    "id": "calculator:flywheel-rim-expansion",
    "type": "calculator",
    "label": "flywheel-rim-expansion",
+   "slug": "sustainability-flywheels"
+  },
+  {
+   "id": "calculator:flywheel-self-discharge",
+   "type": "calculator",
+   "label": "flywheel-self-discharge",
    "slug": "sustainability-flywheels"
   },
   {
@@ -9589,6 +9640,12 @@
    "slug": "electric-charges-fields"
   },
   {
+   "id": "calculator:null-points",
+   "type": "calculator",
+   "label": "null-points",
+   "slug": "electric-charges-fields"
+  },
+  {
    "id": "source:project/extracted/text/Slides_Lecture_8_Electric_potential_and_Currents_pdf.txt",
    "type": "source",
    "label": "Slides_Lecture_8_Electric_potential_and_Currents_pdf.txt",
@@ -9664,6 +9721,12 @@
    "id": "calculator:calc-field-from-potential",
    "type": "calculator",
    "label": "calc-field-from-potential",
+   "slug": "electric-potential-currents"
+  },
+  {
+   "id": "calculator:calc-hvdc-line-loss",
+   "type": "calculator",
+   "label": "calc-hvdc-line-loss",
    "slug": "electric-potential-currents"
   },
   {
@@ -11158,15 +11221,15 @@
    "source": "topic:forces",
    "target": "concept:circular-motion",
    "type": "teaches",
-   "evidence": "2.15 (Bridge) Centripetal force is a net force, not a new force",
-   "sections": 1
+   "evidence": "2.15 (Bridge) Centripetal force is a net force, not a new force; 2.16 The banked curve with friction — the full two-branch analysis",
+   "sections": 2
   },
   {
    "source": "topic:forces",
    "target": "concept:circular-motion",
    "type": "applies",
-   "evidence": "17. Circular motion; 18. Conical pendulum and banked curve; 5.9 Circular motion: centripetal force, conical pendulum, banked curve",
-   "sections": 3
+   "evidence": "17. Circular motion; 18. Conical pendulum and banked curve; 5.9 Circular motion: centripetal force, conical pendulum, banked curve; 5.11 Three fresh worked examples: stacked blocks, the wall-pressed book, the banked curve",
+   "sections": 4
   },
   {
    "source": "topic:energy-conservation",
@@ -11313,7 +11376,7 @@
    "target": "concept:oscillations",
    "type": "teaches",
    "evidence": "2.1 · Hooke's law, the restoring force, and the SHM condition; 2.2 · The simple harmonic oscillator solution; 2.3 · Energy in simple harmonic motion; 2.4 · Pendulums: simple, physical and torsional; 2.5 · Damped oscillations; 2.6 · Forced oscillations and resonance",
-   "sections": 8
+   "sections": 9
   },
   {
    "source": "topic:harmonic-motion",
@@ -15227,6 +15290,11 @@
    "type": "provides"
   },
   {
+   "source": "topic:kinematics-1d",
+   "target": "calculator:kinematics1d-window-transit",
+   "type": "provides"
+  },
+  {
    "source": "topic:kinematics-2d",
    "target": "source:project/extracted/text/Slides_Lecture_Kinematics_2D_Copy_pdf.txt",
    "type": "derived-from"
@@ -15294,6 +15362,11 @@
   {
    "source": "topic:kinematics-2d",
    "target": "calculator:relative-velocity-crosswind",
+   "type": "provides"
+  },
+  {
+   "source": "topic:kinematics-2d",
+   "target": "calculator:falling-target-intercept",
    "type": "provides"
   },
   {
@@ -15542,6 +15615,11 @@
    "type": "provides"
   },
   {
+   "source": "topic:forces",
+   "target": "calculator:forces-banked-with-friction",
+   "type": "provides"
+  },
+  {
    "source": "topic:equations-of-motion",
    "target": "source:project/extracted/text/Slides_Lecture7_Eq_of_Motion_after_pdf.txt",
    "type": "derived-from"
@@ -15609,6 +15687,11 @@
   {
    "source": "topic:equations-of-motion",
    "target": "calculator:lennard-jones-oscillator",
+   "type": "provides"
+  },
+  {
+   "source": "topic:equations-of-motion",
+   "target": "calculator:eom-bouncing-ball-restitution",
    "type": "provides"
   },
   {
@@ -16173,6 +16256,11 @@
   },
   {
    "source": "topic:thermodynamics",
+   "target": "calculator:thermo-adiabatic-endpoint",
+   "type": "provides"
+  },
+  {
+   "source": "topic:thermodynamics",
    "target": "calculator:thermo-ideal-gas-state",
    "type": "provides"
   },
@@ -16257,6 +16345,11 @@
    "type": "provides"
   },
   {
+   "source": "topic:heat-pumps",
+   "target": "calculator:heat-pump-second-law-check",
+   "type": "provides"
+  },
+  {
    "source": "topic:sustainability-flywheels",
    "target": "source:project/extracted/text/Slides_flywheels_pdf.txt",
    "type": "derived-from"
@@ -16324,6 +16417,11 @@
   {
    "source": "topic:sustainability-flywheels",
    "target": "calculator:flywheel-rim-expansion",
+   "type": "provides"
+  },
+  {
+   "source": "topic:sustainability-flywheels",
+   "target": "calculator:flywheel-self-discharge",
    "type": "provides"
   },
   {
@@ -16402,6 +16500,11 @@
    "type": "provides"
   },
   {
+   "source": "topic:electric-charges-fields",
+   "target": "calculator:null-points",
+   "type": "provides"
+  },
+  {
    "source": "topic:electric-potential-currents",
    "target": "source:project/extracted/text/Slides_Lecture_8_Electric_potential_and_Currents_pdf.txt",
    "type": "derived-from"
@@ -16464,6 +16567,11 @@
   {
    "source": "topic:electric-potential-currents",
    "target": "calculator:calc-field-from-potential",
+   "type": "provides"
+  },
+  {
+   "source": "topic:electric-potential-currents",
+   "target": "calculator:calc-hvdc-line-loss",
    "type": "provides"
   },
   {

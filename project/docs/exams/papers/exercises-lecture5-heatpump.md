@@ -11,7 +11,7 @@ paper.** No exam date, no session number, no multiple-choice options, no marking
 
 | Field | `Problems_Lecture5.pdf` (problems **with** solutions) | `Problems_Lecture5_heatpump.pdf` (problems only) |
 |---|---|---|
-| Original file | `/Users/ayushman/02-Resources/Physics/Exercises and Solutions/Problems_Lecture5.pdf` | `/Users/ayushman/02-Resources/Physics/Exercises and Solutions/Problems_Lecture5_heatpump.pdf` |
+| Original file | `Exercises and Solutions/Problems_Lecture5.pdf` | `Exercises and Solutions/Problems_Lecture5_heatpump.pdf` |
 | Extracted text read | `project/extracted/text/Exercises_and_Solutions_Problems_Lecture5_pdf.txt` (10 531 bytes) | `project/extracted/text/Exercises_and_Solutions_Problems_Lecture5_heatpump_pdf.txt` (4 578 bytes) |
 | Language | English | English |
 | Pages | 9 (from `project/extracted/text/_manifest.json`, i.e. the `pdfinfo` page count) | 5 |

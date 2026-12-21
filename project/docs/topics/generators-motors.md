@@ -1400,8 +1400,8 @@ course already uses and that students will meet again:
 
 | existing notebook (absolute path) | what to reuse |
 |---|---|
-| `/Users/ayushman/02-Resources/Physics/Notebooks/physics_toolkit_kinematics_forces_uncertainty.ipynb` (dump: `project/extracted/notebooks/Notebooks_physics_toolkit_kinematics_forces_uncertainty_ipynb.txt`) | the uncertainty-propagation helper pattern (independent input uncertainties combined in quadrature) and the standard matplotlib house style used in the course's notebooks |
-| `/Users/ayushman/02-Resources/Physics/content/Sustainability_flywheels.ipynb` (dump: `project/extracted/notebooks/content_Sustainability_flywheels_ipynb.txt`) | the "green transition" USER INPUTS block + PASS/FAIL self-check layout, which is the same theme as the week-12 sheet (*Electromagnetism for a sustainable future*) |
+| `Notebooks/physics_toolkit_kinematics_forces_uncertainty.ipynb` (dump: `project/extracted/notebooks/Notebooks_physics_toolkit_kinematics_forces_uncertainty_ipynb.txt`) | the uncertainty-propagation helper pattern (independent input uncertainties combined in quadrature) and the standard matplotlib house style used in the course's notebooks |
+| `content/Sustainability_flywheels.ipynb` (dump: `project/extracted/notebooks/content_Sustainability_flywheels_ipynb.txt`) | the "green transition" USER INPUTS block + PASS/FAIL self-check layout, which is the same theme as the week-12 sheet (*Electromagnetism for a sustainable future*) |
 
 Do **not** import across notebooks — copy the helper functions into the notebook's own
 "Imports and configuration" cell so the file stands alone.

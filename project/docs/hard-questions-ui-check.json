@@ -2,7 +2,7 @@
  "tool": "project/tools/check_hard_questions_ui.py",
  "method": "the hard-question page is opened in headless Chromium and every control is exercised; the DOM is read back after each step and compared with what the status line claims",
  "run": {
-  "date": "2026-12-17",
+  "date": "2026-12-21",
   "driver": "headless Chromium driven by project/tools/check_hard_questions_ui.py"
  },
  "steps": [

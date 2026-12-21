@@ -69,7 +69,7 @@ and the files inside this repository.
 
 ## Additional finding from the GLOBAL verifier (`verify:global`)
 
-[MINOR] content @ /Users/ayushman/02-Resources/Physics/project/web/topics/magnetic-fields-forces/index.html line 2035 (Category 5.4 worked-examples table, "Hard" row)
+[MINOR] content @ project/web/topics/magnetic-fields-forces/index.html line 2035 (Category 5.4 worked-examples table, "Hard" row)
 PROBLEM: The worked example prints the correct numeric expression but labels it with the wrong quantity: "<strong>B</strong> — $F = 2mg/(Bl)$; the lower pulley carries two strands". $2mg/(Bl)$ is a current (A), not a force (N); the force in the balance is $F = BIl = 2mg$. As written, a student reading the row learns that a force equals 2mg/(Bl). The surrounding rows in the same table (lines 2033-2034) correctly use "$F = ...$ N" for forces.
 FIX: Change line 2035 to read: "<strong>B</strong> — $I = 2mg/(Bl)$, so the magnetic force $F = BIl = 2mg$; the lower pulley carries two strands".
 
@@ -100,5 +100,5 @@ the card's `<div class="f-meta">` block.
   `— (fundamental law)` / `— (definition)` / `— (mathematical identity)` /
   `— (empirical law)`. Match the dialect of THIS brief, not another topic's.
 * Verify with
-  `cd /Users/ayushman/02-Resources/Physics && .venv/bin/python -I project/tools/check_status_labels.py --slug <slug>`
+  `cd <repo-root> && .venv/bin/python -I project/tools/check_status_labels.py --slug <slug>`
   and report the final `gaps` count (it must be 0).

@@ -27,7 +27,7 @@ export const meta = {
   ],
 }
 
-const ROOT = '/Users/ayushman/02-Resources/Physics';
+const ROOT = process.env.PHYSICS_ROOT || process.cwd();
 const DOCS = `${ROOT}/project/docs`;
 const WEB = `${ROOT}/project/web`;
 const NBDIR = `${ROOT}/project/notebooks`;

@@ -7792,17 +7792,13 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="The-Biot%E2%80%93Savart-Integral-%E2%80%94-Sources-of-Magnetic-Fields">The Biot–Savart Integral — Sources of Magnetic Fields<a class="anchor-link" href="#The-Biot%E2%80%93Savart-Integral-%E2%80%94-Sources-of-Magnetic-Fields">¶</a></h1><p><em>DTU 10060 Physics (PG) · Electromagnetism · companion notebook to <code>sources-magnetic-field_main.ipynb</code></em></p>
-<p><strong>Topic website:</strong> <a href="../../topics/sources-magnetic-field/index.html">Sources of Magnetic Fields</a> ·
-<strong>Main notebook:</strong> <a href="sources-magnetic-field_main.ipynb">Sources of Magnetic Fields</a></p>
+<p><strong>Topic website:</strong> <a href="../../topics/sources-magnetic-field/index.html">Sources of Magnetic Fields</a> · <strong>Main notebook:</strong> <a href="sources-magnetic-field_main.ipynb">Sources of Magnetic Fields</a></p>
 <hr/>
-<h2 id="What-this-notebook-does">What this notebook does<a class="anchor-link" href="#What-this-notebook-does">¶</a></h2><p>The main notebook uses the <em>finished</em> formulas of the Biot–Savart law. This companion notebook goes back to
-the <strong>integral</strong> itself: it evaluates the Biot–Savart sum numerically along a straight wire, compares it with
-the exact analytic result, and shows <em>why</em> the field of a wire falls as $1/r$ instead of $1/r^2$.</p>
+<h2 id="What-this-notebook-does">What this notebook does<a class="anchor-link" href="#What-this-notebook-does">¶</a></h2><p>The main notebook uses the <em>finished</em> formulas of the Biot–Savart law. This companion notebook goes back to the <strong>integral</strong> itself: it evaluates the Biot–Savart sum numerically along a straight wire, compares it with the exact analytic result, and shows <em>why</em> the field of a wire falls as $1/r$ instead of $1/r^2$.</p>
 <p>The three results to take away:</p>
 <ol>
 <li><strong>One element.</strong> A short piece of wire acts as a point source: $\mathrm dB=\frac{\mu_0}{4\pi}\frac{I\,\mathrm dl\sin\theta}{r^2}$.</li>
-<li><strong>A whole wire.</strong> Summing the elements gives $B=\frac{\mu_0 I}{2\pi r}\frac{L}{\sqrt{L^2+r^2}}$, which tends to
-$\frac{\mu_0 I}{2\pi r}$ for $L\gg r$. A wire reaching $3r$ to each side already gives <strong>95 %</strong> of that value.</li>
+<li><strong>A whole wire.</strong> Summing the elements gives $B=\frac{\mu_0 I}{2\pi r}\frac{L}{\sqrt{L^2+r^2}}$, which tends to $\frac{\mu_0 I}{2\pi r}$ for $L\gg r$. A wire reaching $3r$ to each side already gives <strong>95 %</strong> of that value.</li>
 <li><strong>The scaling argument.</strong> Doubling <em>every</em> length of the geometry halves the field: $B\propto1/r$.</li>
 </ol>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ul>
@@ -7820,20 +7816,49 @@ $\frac{\mu_0 I}{2\pi r}$ for $L\gg r$. A wire reaching $3r$ to each side already
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Biot–Savart field of an element</td><td>$\mathrm d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,\mathrm d\vec l\times\hat{\mathbf r}}{r^2}$</td><td>magnetostatics, thin wire, steady current</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>Infinite straight wire</td><td>$B=\dfrac{\mu_0 I}{2\pi r}$</td><td>thin wire, $L\gg r$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Finite segment on the bisector</td><td>$B=\dfrac{\mu_0 I}{2\pi r}\dfrac{L}{\sqrt{L^2+r^2}}$</td><td>point on the perpendicular bisector</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Field at centre of a loop</td><td>$B=\dfrac{\mu_0 I}{2R}$</td><td>centre of a circular loop</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Length scaling</td><td>$B\propto 1/r$</td><td>all lengths of the geometry scaled together</td><td><strong>[MATHEMATICAL IDENTITY]</strong></td></tr>
+<tr>
+<td>Biot–Savart field of an element</td>
+<td>$\mathrm d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,\mathrm d\vec l\times\hat{\mathbf r}}{r^2}$</td>
+<td>magnetostatics, thin wire, steady current</td>
+<td><strong>[FUNDAMENTAL LAW]</strong></td>
+</tr>
+<tr>
+<td>Infinite straight wire</td>
+<td>$B=\dfrac{\mu_0 I}{2\pi r}$</td>
+<td>thin wire, $L\gg r$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Finite segment on the bisector</td>
+<td>$B=\dfrac{\mu_0 I}{2\pi r}\dfrac{L}{\sqrt{L^2+r^2}}$</td>
+<td>point on the perpendicular bisector</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Field at centre of a loop</td>
+<td>$B=\dfrac{\mu_0 I}{2R}$</td>
+<td>centre of a circular loop</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Length scaling</td>
+<td>$B\propto 1/r$</td>
+<td>all lengths of the geometry scaled together</td>
+<td><strong>[MATHEMATICAL IDENTITY]</strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="Course-material">Course material<a class="anchor-link" href="#Course-material">¶</a></h2><ul>
 <li>Lecture 10 (A. S. Thrysøe): the Biot–Savart law and the field of a long straight wire.</li>
-<li>Note 10 (the Danish note, <em>Magnetfeltet fra en strøm</em>): equations (10.5) and (10.6), Examples 4 and 5,
-Figure 10.9 (the 95 % rule) and Figure 10.8 (the single element).</li>
+<li>Note 10 (the Danish note, <em>Magnetfeltet fra en strøm</em>): equations (10.5) and (10.6), Examples 4 and 5, Figure 10.9 (the 95 % rule) and Figure 10.8 (the single element).</li>
 <li>Weekly problem set 2026-11-11, Exercise 28.12 (statement reconstructed; the sheet carries a solution only).</li>
 </ul>
 </div>
@@ -7846,37 +7871,61 @@ Figure 10.9 (the 95 % rule) and Figure 10.8 (the single element).</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-biot-savart">Concept explainer — the Biot–Savart law</h2>
-<h3 id="explainer-biot-savart-what">What this concept is</h3>
-<p>The Biot–Savart law gives the magnetic field produced by a current element: $d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$, where $I\,d\vec l$ is the current element, $\hat r$ points from the element to the field point and $r$ is the distance. Integrating over the whole wire gives the total field, with contributions added by vector superposition. The field circles around the current element (cross-product direction), falls as $1/r^2$, and is proportional to current. Useful results built from it: infinite straight wire $B=\mu_0 I/(2\pi r)$ and the centre of a circular loop $B=\mu_0 I/(2R)$.</p>
-<h3 id="explainer-biot-savart-why">Why it matters</h3>
-<p>It is the fundamental tool for calculating magnetic fields of arbitrary current shapes — electromagnet coils, motor windings, MRI magnets — whenever symmetry is not enough for Ampère's law. It tells you both the strength and the direction of the field at any point.</p>
-<h3 id="explainer-biot-savart-basics">Basics — a worked numeric example</h3>
-<p>A circular loop of radius $R=0.10$ m carries current $I=5.0$ A. Find the magnetic field at its centre.</p>
+<h2 id="Concept-explainer-%E2%80%94-the-Biot%E2%80%93Savart-law">Concept explainer — the Biot–Savart law<a class="anchor-link" href="#Concept-explainer-%E2%80%94-the-Biot%E2%80%93Savart-law">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>The Biot–Savart law gives the magnetic field produced by a current element: $d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$, where $I\,d\vec l$ is the current element, $\hat r$ points from the element to the field point and $r$ is the distance. Integrating over the whole wire gives the total field, with contributions added by vector superposition. The field circles around the current element (cross-product direction), falls as $1/r^2$, and is proportional to current. Useful results built from it: infinite straight wire $B=\mu_0 I/(2\pi r)$ and the centre of a circular loop $B=\mu_0 I/(2R)$.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>It is the fundamental tool for calculating magnetic fields of arbitrary current shapes — electromagnet coils, motor windings, MRI magnets — whenever symmetry is not enough for Ampère's law. It tells you both the strength and the direction of the field at any point.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A circular loop of radius $R=0.10$ m carries current $I=5.0$ A. Find the magnetic field at its centre.</p>
 <p>Every element $I\,d\vec l$ is perpendicular to $\hat r$ at the centre ($\sin90^\circ=1$) and all elements are the same distance $R$, so the integral gives $B=\mu_0 I/(2R)=(4\pi\times10^{-7})(5.0)/(2\times0.10)=(2\pi\times10^{-6})/0.20=\pi\times10^{-5}=3.14\times10^{-5}$ T $\approx31\,\mu$T.</p>
 <p>Direction: curl the right fingers in the current's circulation direction; the thumb points along the loop axis (out of the page for counterclockwise current viewed from the front).</p>
-<h3 id="explainer-biot-savart-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Cross-product direction.</strong> $d\vec B$ is perpendicular to both the current element and the displacement to the field point; use the right-hand rule for each element.</li>
 <li><strong>Off-axis points are hard.</strong> The Biot–Savart integral is simple at symmetric points (centre of loop, axis) but difficult off-axis; numerical integration is often needed.</li>
 <li><strong>Superposition.</strong> Split a wire into segments and add their vector fields; fields can reinforce or cancel.</li>
 <li><strong>Steady current only.</strong> The law assumes a continuous steady current; changing currents (induction) need the full Maxwell equations.</li>
 <li><strong>$1/r^2$ with vector geometry.</strong> The magnitude falls as $1/r^2$ but direction and the $\sin\theta$ factor vary with position.</li>
 </ul>
-<h3 id="explainer-biot-savart-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$</td><td>Field from a current element (Biot–Savart) <strong>[FUNDAMENTAL LAW]</strong></td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
-<tr><td>$B=\mu_0 I/(2\pi r)$</td><td>Field of a long straight wire <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
-<tr><td>$B=\mu_0 I/(2R)$</td><td>Field at centre of a circular loop <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>tesla (T)</td><td>M T⁻² I⁻¹</td></tr>
-<tr><td>$\mu_0=4\pi\times10^{-7}$</td><td>Permeability of free space <strong>[DEFINITION]</strong></td><td>T·m/A</td><td>M L T⁻² I⁻²</td></tr>
-<tr><td>$I$</td><td>Current</td><td>ampere (A)</td><td>T I</td></tr>
+<tr>
+<td>$d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$</td>
+<td>Field from a current element (Biot–Savart) <strong>[FUNDAMENTAL LAW]</strong></td>
+<td>tesla (T)</td>
+<td>M T⁻² I⁻¹</td>
+</tr>
+<tr>
+<td>$B=\mu_0 I/(2\pi r)$</td>
+<td>Field of a long straight wire <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>tesla (T)</td>
+<td>M T⁻² I⁻¹</td>
+</tr>
+<tr>
+<td>$B=\mu_0 I/(2R)$</td>
+<td>Field at centre of a circular loop <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>tesla (T)</td>
+<td>M T⁻² I⁻¹</td>
+</tr>
+<tr>
+<td>$\mu_0=4\pi\times10^{-7}$</td>
+<td>Permeability of free space <strong>[DEFINITION]</strong></td>
+<td>T·m/A</td>
+<td>M L T⁻² I⁻²</td>
+</tr>
+<tr>
+<td>$I$</td>
+<td>Current</td>
+<td>ampere (A)</td>
+<td>T I</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-biot-savart-recap">Quick recap</h3>
-<p>The Biot–Savart law sums the field from every current element: $d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$, with direction by cross product and strength $\propto I/r^2$. At symmetric points it reduces to $B=\mu_0 I/(2\pi r)$ (straight wire) or $B=\mu_0 I/(2R)$ (loop centre). Off-axis fields need integration or superposition; the law assumes steady current.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>The Biot–Savart law sums the field from every current element: $d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec l\times\hat r}{r^2}$, with direction by cross product and strength $\propto I/r^2$. At symmetric points it reduces to $B=\mu_0 I/(2\pi r)$ (straight wire) or $B=\mu_0 I/(2R)$ (loop centre). Off-axis fields need integration or superposition; the law assumes steady current.</p>
 </div>
 </div>
 </div>
@@ -8302,7 +8351,13 @@ log-log slope of B(r) for an infinite wire = -1.00000 (expected -1.00000)
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>B(x0, y) = 1.0e-7*I*((L - x0)*sqrt(y**2 + (L + x0)**2) + (L + x0)*sqrt(y**2 + (L - x0)**2))/(y*sqrt(y**2 + (L - x0)**2)*sqrt(y**2 + (L + x0)**2))
 on the axis (x0 = 0): 2.0e-7*I*L/(y*sqrt(L**2 + y**2))
-limit L -&gt; infinity : I/(5000000*y) (expected mu0 I /(2 pi y))
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>limit L -&gt; infinity : I/(5000000*y) (expected mu0 I /(2 pi y))
 </pre>
 </div>
 </div>

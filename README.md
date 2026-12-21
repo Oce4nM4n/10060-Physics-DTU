@@ -85,7 +85,7 @@ The build is a fixed sequence of deterministic scripts. Nothing is edited by
 hand after a rebuild.
 
 ```bash
-cd /Users/ayushman/02-Resources/Physics
+cd <repo-root>
 .venv/bin/python -I project/tools/final_pass.py            # everything
 .venv/bin/python -I project/tools/final_pass.py --no-exec  # skip the notebook runs
 ```

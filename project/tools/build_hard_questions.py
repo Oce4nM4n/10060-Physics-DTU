@@ -53,7 +53,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path("/Users/ayushman/02-Resources/Physics")
+ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = ROOT / "project/docs/hard-questions"
 OUT_PAGE = ROOT / "project/web/hard-questions/index.html"
 OUT_README = ROOT / "project/docs/hard-questions/README.md"

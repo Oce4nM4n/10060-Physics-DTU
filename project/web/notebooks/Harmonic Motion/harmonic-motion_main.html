@@ -7792,46 +7792,23 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Harmonic-Motion-and-Oscillations">Harmonic Motion and Oscillations<a class="anchor-link" href="#Harmonic-Motion-and-Oscillations">¶</a></h1><p><strong>DTU 10060 Physics (PG) - oscillations, pendulums and driven oscillators.</strong></p>
-<p>Topic website: <a href="../../topics/harmonic-motion/index.html">Harmonic Motion and Oscillations</a>
-(theory: <a href="../../topics/harmonic-motion/index.html#theory">theory</a>,
-formulas: <a href="../../topics/harmonic-motion/index.html#formulas">formulas</a>,
-problems: <a href="../../topics/harmonic-motion/index.html#problems">problems</a>,
-calculators: <a href="../../topics/harmonic-motion/index.html#calculators">calculators</a>,
-simulations: <a href="../../topics/harmonic-motion/index.html#simulations">simulations</a>,
-exercises: <a href="../../topics/harmonic-motion/index.html#exercises">exercises</a>).</p>
+<p>Topic website: <a href="../../topics/harmonic-motion/index.html">Harmonic Motion and Oscillations</a> (theory: <a href="../../topics/harmonic-motion/index.html#theory">theory</a>, formulas: <a href="../../topics/harmonic-motion/index.html#formulas">formulas</a>, problems: <a href="../../topics/harmonic-motion/index.html#problems">problems</a>, calculators: <a href="../../topics/harmonic-motion/index.html#calculators">calculators</a>, simulations: <a href="../../topics/harmonic-motion/index.html#simulations">simulations</a>, exercises: <a href="../../topics/harmonic-motion/index.html#exercises">exercises</a>).</p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>After working through this notebook you should be able to</p>
 <ol>
-<li><strong>derive</strong> the oscillator equation $m\ddot x+kx=0$ from Newton's second law and Hooke's law,
-and read off $\omega_0=\sqrt{k/m}$, $T=2\pi\sqrt{m/k}$ and $f=\frac{1}{2\pi}\sqrt{k/m}$;</li>
-<li><strong>state the validity conditions</strong> of every formula used here (linear spring, undamped and
-unforced for the closed form; small angle for the pendulum; linear drag for the damping model);</li>
-<li><strong>match initial conditions</strong> to the closed-form solution, i.e. compute $A=\sqrt{x_0^2+(v_0/\omega_0)^2}$
-and $\phi=\operatorname{atan2}(-v_0/(\omega_0A),x_0/A)$;</li>
-<li><strong>use energy</strong> to find the speed at a given displacement, $|v|=\sqrt{\frac{k}{m}(A^2-x^2)}$, and to
-recognise the phase-plane ellipse $x^2+v^2/\omega_0^2=A^2$;</li>
-<li><strong>decide when the small-angle pendulum formula is allowed</strong> and apply the finite-amplitude
-correction $T=T_0[1+\frac14\sin^2\frac{\theta_0}{2}+\frac{9}{64}\sin^4\frac{\theta_0}{2}+\frac{25}{256}\sin^6\frac{\theta_0}{2}]$;</li>
-<li><strong>distinguish the three numerical integrators</strong> (explicit Euler, Euler-Cromer, <code>solve_ivp</code>) by the
-energy error they produce, and explain <em>why</em> explicit Euler adds energy;</li>
-<li><strong>compute</strong> the steady-state amplitude and phase lag of a driven, damped oscillator and locate the
-resonance, $\omega_r=\sqrt{\omega_0^2-b^2/(2m^2)}=\omega_0\sqrt{1-1/(2Q^2)}=4.4699$ rad/s for the
-course parameters (0.050 % below $\omega_0$), together with the peak height
-$A_{\max}=F_0/(b\omega_d)=F_0/(b\sqrt{\omega_0^2-b^2/(4m^2)})$, the half-power bandwidth
-$\Delta\omega=b/m$ and the quality factor $Q=m\omega_0/b$. The course's
-$\sqrt{\omega_0^2-b^2/(4m^2)}$ is the damped natural frequency $\omega_d$ - the weak-damping
-approximation to the peak - not the peak itself.</li>
+<li><strong>derive</strong> the oscillator equation $m\ddot x+kx=0$ from Newton's second law and Hooke's law, and read off $\omega_0=\sqrt{k/m}$, $T=2\pi\sqrt{m/k}$ and $f=\frac{1}{2\pi}\sqrt{k/m}$;</li>
+<li><strong>state the validity conditions</strong> of every formula used here (linear spring, undamped and unforced for the closed form; small angle for the pendulum; linear drag for the damping model);</li>
+<li><strong>match initial conditions</strong> to the closed-form solution, i.e. compute $A=\sqrt{x_0^2+(v_0/\omega_0)^2}$ and $\phi=\operatorname{atan2}(-v_0/(\omega_0A),x_0/A)$;</li>
+<li><strong>use energy</strong> to find the speed at a given displacement, $|v|=\sqrt{\frac{k}{m}(A^2-x^2)}$, and to recognise the phase-plane ellipse $x^2+v^2/\omega_0^2=A^2$;</li>
+<li><strong>decide when the small-angle pendulum formula is allowed</strong> and apply the finite-amplitude correction $T=T_0[1+\frac14\sin^2\frac{\theta_0}{2}+\frac{9}{64}\sin^4\frac{\theta_0}{2}+\frac{25}{256}\sin^6\frac{\theta_0}{2}]$;</li>
+<li><strong>distinguish the three numerical integrators</strong> (explicit Euler, Euler-Cromer, <code>solve_ivp</code>) by the energy error they produce, and explain <em>why</em> explicit Euler adds energy;</li>
+<li><strong>compute</strong> the steady-state amplitude and phase lag of a driven, damped oscillator and locate the resonance, $\omega_r=\sqrt{\omega_0^2-b^2/(2m^2)}=\omega_0\sqrt{1-1/(2Q^2)}=4.4699$ rad/s for the course parameters (0.050 % below $\omega_0$), together with the peak height $A_{\max}=F_0/(b\omega_d)=F_0/(b\sqrt{\omega_0^2-b^2/(4m^2)})$, the half-power bandwidth $\Delta\omega=b/m$ and the quality factor $Q=m\omega_0/b$. The course's $\sqrt{\omega_0^2-b^2/(4m^2)}$ is the damped natural frequency $\omega_d$ - the weak-damping approximation to the peak - not the peak itself.</li>
 </ol>
 <h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li>A <strong>restoring force</strong> proportional to displacement ($F_x=-kx$) produces sinusoidal motion:
-the further you push, the harder the spring pulls back.</li>
-<li>The <strong>period of the ideal linear oscillator depends only on $m$ and $k$</strong> - not on the amplitude and
-not on how the motion was started. This "isochronism" is the signature of simple harmonic motion.</li>
-<li>Energy is <strong>exchanged</strong> between spring potential energy $\tfrac12 kx^2$ and kinetic energy
-$\tfrac12 mv^2$; their sum is constant only if no dissipation is present.</li>
-<li>A <strong>pendulum is not a harmonic oscillator</strong> - its restoring torque contains $\sin\theta$, so the
-period grows with amplitude. The exam loves this trap (December 2024, Q4).</li>
-<li><strong>Damping</strong> removes energy ($\dot E=-b\dot x^2$) and lowers the oscillation frequency; a <strong>periodic
-drive</strong> at a frequency near the natural one produces a large steady-state amplitude - resonance.</li>
+<li>A <strong>restoring force</strong> proportional to displacement ($F_x=-kx$) produces sinusoidal motion: the further you push, the harder the spring pulls back.</li>
+<li>The <strong>period of the ideal linear oscillator depends only on $m$ and $k$</strong> - not on the amplitude and not on how the motion was started. This "isochronism" is the signature of simple harmonic motion.</li>
+<li>Energy is <strong>exchanged</strong> between spring potential energy $\tfrac12 kx^2$ and kinetic energy $\tfrac12 mv^2$; their sum is constant only if no dissipation is present.</li>
+<li>A <strong>pendulum is not a harmonic oscillator</strong> - its restoring torque contains $\sin\theta$, so the period grows with amplitude. The exam loves this trap (December 2024, Q4).</li>
+<li><strong>Damping</strong> removes energy ($\dot E=-b\dot x^2$) and lowers the oscillation frequency; a <strong>periodic drive</strong> at a frequency near the natural one produces a large steady-state amplitude - resonance.</li>
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
@@ -7930,8 +7907,7 @@ drive</strong> at a frequency near the natural one produces a large steady-state
 </tbody>
 </table>
 <h2 id="Related-course-material">Related course material<a class="anchor-link" href="#Related-course-material">¶</a></h2><ul>
-<li>Lecture 7 ("Simulation of Motion"): Euler's method, Euler-Cromer's method, <code>solve_ivp</code>, event
-functions, the damped/forced oscillator.</li>
+<li>Lecture 7 ("Simulation of Motion"): Euler's method, Euler-Cromer's method, <code>solve_ivp</code>, event functions, the damped/forced oscillator.</li>
 <li>Chapter 8 exercise sheet (energy conservation): problems 5, 7 and 8 are worked in section 9 below.</li>
 <li>Exam items: 2017 Q8-Q9 (physical pendulum), 2019 Q9-Q10, December 2024 Q4, June 2025 Q3.</li>
 </ul>
@@ -7945,19 +7921,14 @@ functions, the damped/forced oscillator.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-harmonic-motion">Concept explainer — simple harmonic motion</h2>
-<h3 id="explainer-harmonic-motion-what">What this concept is</h3>
-<p>Simple harmonic motion (SHM) is oscillation caused by a restoring force proportional to displacement and directed toward equilibrium: $F=-kx$. The motion is sinusoidal, $x(t)=A\cos(\omega t+\phi)$, with amplitude $A$, angular frequency $\omega=\sqrt{k/m}$ and phase constant $\phi$ set by initial conditions. Velocity and acceleration follow $v=-A\omega\sin(\omega t+\phi)$ and $a=-\omega^2x$ — acceleration is always opposite displacement, which is what produces the oscillation. Energy $E=\tfrac12kA^2=\tfrac12m\omega^2A^2$ is constant, sloshing between kinetic and potential twice per cycle. The period is $T=2\pi/\omega=2\pi\sqrt{m/k}$, independent of amplitude.</p>
-<h3 id="explainer-harmonic-motion-why">Why it matters</h3>
-<p>SHM is the simplest repeating motion and a building block of nearly all vibrations: mass–springs, pendulums (small swing), molecular bonds, musical strings, quartz clocks and bridge sway. Any stable equilibrium behaves like SHM for small disturbances, so it is the default model for oscillating systems.</p>
-<h3 id="explainer-harmonic-motion-basics">Basics — a worked numeric example</h3>
-<p>A 0.50 kg mass is attached to a spring with $k=20$ N/m and pulled to $A=0.10$ m then released. Find the angular frequency, period and maximum speed.</p>
+<h2 id="Concept-explainer-%E2%80%94-simple-harmonic-motion">Concept explainer — simple harmonic motion<a class="anchor-link" href="#Concept-explainer-%E2%80%94-simple-harmonic-motion">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Simple harmonic motion (SHM) is oscillation caused by a restoring force proportional to displacement and directed toward equilibrium: $F=-kx$. The motion is sinusoidal, $x(t)=A\cos(\omega t+\phi)$, with amplitude $A$, angular frequency $\omega=\sqrt{k/m}$ and phase constant $\phi$ set by initial conditions. Velocity and acceleration follow $v=-A\omega\sin(\omega t+\phi)$ and $a=-\omega^2x$ — acceleration is always opposite displacement, which is what produces the oscillation. Energy $E=\tfrac12kA^2=\tfrac12m\omega^2A^2$ is constant, sloshing between kinetic and potential twice per cycle. The period is $T=2\pi/\omega=2\pi\sqrt{m/k}$, independent of amplitude.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>SHM is the simplest repeating motion and a building block of nearly all vibrations: mass–springs, pendulums (small swing), molecular bonds, musical strings, quartz clocks and bridge sway. Any stable equilibrium behaves like SHM for small disturbances, so it is the default model for oscillating systems.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A 0.50 kg mass is attached to a spring with $k=20$ N/m and pulled to $A=0.10$ m then released. Find the angular frequency, period and maximum speed.</p>
 <p>Angular frequency: $\omega=\sqrt{k/m}=\sqrt{20/0.50}=\sqrt{40}=6.32$ rad/s.</p>
 <p>Period: $T=2\pi/\omega=2\pi/6.32=0.993$ s (about one second per cycle).</p>
 <p>Maximum speed (at equilibrium): $v_{\max}=A\omega=(0.10)(6.32)=0.632$ m/s.</p>
 <p>Total energy: $E=\tfrac12kA^2=\tfrac12(20)(0.10^2)=0.10$ J — at the turning points all potential, at equilibrium all kinetic.</p>
-<h3 id="explainer-harmonic-motion-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Linear restoring force.</strong> SHM needs $F\propto x$. Real springs are only approximately linear, and a pendulum is SHM only for small angles ($\sin\theta\approx\theta$).</li>
 <li><strong>Amplitude does not change period.</strong> In ideal SHM, $T$ is fixed by $m$ and $k$; larger swings have higher speeds but the same period.</li>
 <li><strong>Phase constant.</strong> $\phi$ is fixed by where and how the motion starts; do not assume $t=0$ is always at maximum displacement.</li>
@@ -7965,22 +7936,61 @@ functions, the damped/forced oscillator.</li>
 <li><strong>Energy splits.</strong> $E=\tfrac12kA^2$ is constant only without damping; at any instant $E=\tfrac12mv^2+\tfrac12kx^2$.</li>
 <li><strong>Angular vs ordinary frequency.</strong> $\omega$ is in rad/s; ordinary frequency $f=\omega/2\pi$ is in Hz. Do not mix them in $T=2\pi/\omega$ versus $T=1/f$.</li>
 </ul>
-<h3 id="explainer-harmonic-motion-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$F=-kx$</td><td>Restoring force proportional to displacement</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$x(t)=A\cos(\omega t+\phi)$</td><td>Position in simple harmonic motion</td><td>m</td><td>L</td></tr>
-<tr><td>$\omega=\sqrt{k/m}$</td><td>Angular (natural) frequency</td><td>rad/s</td><td>T⁻¹</td></tr>
-<tr><td>$T=2\pi/\omega=2\pi\sqrt{m/k}$</td><td>Period of one cycle</td><td>second (s)</td><td>T</td></tr>
-<tr><td>$v_{\max}=A\omega$</td><td>Maximum speed, at equilibrium</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$E=\tfrac12kA^2=\tfrac12m\omega^2A^2$</td><td>Total mechanical energy (constant, no damping)</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$a=-\omega^2x$</td><td>Acceleration, opposite displacement</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr>
+<td>$F=-kx$</td>
+<td>Restoring force proportional to displacement</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$x(t)=A\cos(\omega t+\phi)$</td>
+<td>Position in simple harmonic motion</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$\omega=\sqrt{k/m}$</td>
+<td>Angular (natural) frequency</td>
+<td>rad/s</td>
+<td>T⁻¹</td>
+</tr>
+<tr>
+<td>$T=2\pi/\omega=2\pi\sqrt{m/k}$</td>
+<td>Period of one cycle</td>
+<td>second (s)</td>
+<td>T</td>
+</tr>
+<tr>
+<td>$v_{\max}=A\omega$</td>
+<td>Maximum speed, at equilibrium</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$E=\tfrac12kA^2=\tfrac12m\omega^2A^2$</td>
+<td>Total mechanical energy (constant, no damping)</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$a=-\omega^2x$</td>
+<td>Acceleration, opposite displacement</td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-harmonic-motion-recap">Quick recap</h3>
-<p>Simple harmonic motion is oscillation under a linear restoring force $F=-kx$, giving $x(t)=A\cos(\omega t+\phi)$ with $\omega=\sqrt{k/m}$ and period $T=2\pi\sqrt{m/k}$ independent of amplitude. Energy $E=\tfrac12kA^2$ is constant, trading between kinetic and potential. SHM applies near any stable equilibrium for small disturbances; real systems damp, and $\omega$ (rad/s) is distinct from $f$ (Hz). Phase $\phi$ is set by initial conditions.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Simple harmonic motion is oscillation under a linear restoring force $F=-kx$, giving $x(t)=A\cos(\omega t+\phi)$ with $\omega=\sqrt{k/m}$ and period $T=2\pi\sqrt{m/k}$ independent of amplitude. Energy $E=\tfrac12kA^2$ is constant, trading between kinetic and potential. SHM applies near any stable equilibrium for small disturbances; real systems damp, and $\omega$ (rad/s) is distinct from $f$ (Hz). Phase $\phi$ is set by initial conditions.</p>
 </div>
 </div>
 </div>
@@ -7991,78 +8001,41 @@ functions, the damped/forced oscillator.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-From-Newton's-law-to-the-oscillator-equation">2.1 From Newton's law to the oscillator equation<a class="anchor-link" href="#2.1-From-Newton's-law-to-the-oscillator-equation">¶</a></h3><p>For a mass on a frictionless surface attached to a spring, Newton's second law along the direction of
-motion reads $F_x=m\ddot x$. Hooke's law gives $F_x=-kx$, where $x$ is measured <strong>from the equilibrium
-position</strong> (for a vertical spring the static stretch $mg/k$ is already subtracted). Combining:</p>
+<h2 id="2.-Theory-and-mathematical-background">2. Theory and mathematical background<a class="anchor-link" href="#2.-Theory-and-mathematical-background">¶</a></h2><h3 id="2.1-From-Newton's-law-to-the-oscillator-equation">2.1 From Newton's law to the oscillator equation<a class="anchor-link" href="#2.1-From-Newton's-law-to-the-oscillator-equation">¶</a></h3><p>For a mass on a frictionless surface attached to a spring, Newton's second law along the direction of motion reads $F_x=m\ddot x$. Hooke's law gives $F_x=-kx$, where $x$ is measured <strong>from the equilibrium position</strong> (for a vertical spring the static stretch $mg/k$ is already subtracted). Combining:</p>
 <p>$$m\ddot x+kx=0\quad\Longrightarrow\quad \ddot x+\frac{k}{m}x=0 .$$</p>
 <p><strong>Validity label:</strong> [FUNDAMENTAL LAW] — Hooke's law combined with Newton's second law; valid for a massless linear spring with no friction and a point mass (or negligible spring inertia). With a massive spring the motion is no longer exactly sinusoidal.</p>
-<p>Comparing with the standard form $\ddot x+\omega_0^2x=0$ gives $\omega_0=\sqrt{k/m}$, hence
-$T=2\pi/\omega_0=2\pi\sqrt{m/k}$ and $f=1/T$. <strong>Assumptions:</strong> the spring is massless, its force law is
-linear over the whole motion, there is no friction, and the mass is a point mass (or the spring has
-negligible inertia). If the spring has appreciable mass the equation becomes non-local and the motion
-is no longer exactly sinusoidal.</p>
-<h3 id="2.2-The-closed-form-solution">2.2 The closed-form solution<a class="anchor-link" href="#2.2-The-closed-form-solution">¶</a></h3><p>Substituting the trial solution $x=A\cos(\omega t+\phi)$ gives
-$A\cos(\omega t+\phi)(\omega_0^2-\omega^2)=0$, so the frequency is <strong>not a free parameter</strong>: it is fixed
-by the system, $\omega=\omega_0$. The two remaining constants follow from the initial conditions
-$x_0=A\cos\phi$, $v_0=-A\omega_0\sin\phi$:</p>
+<p>Comparing with the standard form $\ddot x+\omega_0^2x=0$ gives $\omega_0=\sqrt{k/m}$, hence $T=2\pi/\omega_0=2\pi\sqrt{m/k}$ and $f=1/T$. <strong>Assumptions:</strong> the spring is massless, its force law is linear over the whole motion, there is no friction, and the mass is a point mass (or the spring has negligible inertia). If the spring has appreciable mass the equation becomes non-local and the motion is no longer exactly sinusoidal.</p>
+<h3 id="2.2-The-closed-form-solution">2.2 The closed-form solution<a class="anchor-link" href="#2.2-The-closed-form-solution">¶</a></h3><p>Substituting the trial solution $x=A\cos(\omega t+\phi)$ gives $A\cos(\omega t+\phi)(\omega_0^2-\omega^2)=0$, so the frequency is <strong>not a free parameter</strong>: it is fixed by the system, $\omega=\omega_0$. The two remaining constants follow from the initial conditions $x_0=A\cos\phi$, $v_0=-A\omega_0\sin\phi$:</p>
 <p>$$A=\sqrt{x_0^2+\left(\frac{v_0}{\omega_0}\right)^2},\qquad
 \phi=\operatorname{atan2}\!\left(-\frac{v_0}{\omega_0A},\,\frac{x_0}{A}\right)$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
-<p>The two-argument <code>atan2</code> is essential: the single-argument $\arctan$ cannot resolve the quadrant.
-Differentiating gives $v=-A\omega_0\sin(\omega_0t+\phi)$ and $a=-\omega_0^2x$, so the acceleration is
-in antiphase with the displacement, and $v_{\max}=A\omega_0$, $a_{\max}=A\omega_0^2$.</p>
-<h3 id="2.3-Energy-and-the-phase-plane-ellipse">2.3 Energy and the phase-plane ellipse<a class="anchor-link" href="#2.3-Energy-and-the-phase-plane-ellipse">¶</a></h3><p>The spring force is conservative, $W_{A\to B}=-\frac{k}{2}(x_B^2-x_A^2)$, so we may define
-$U(x)=\tfrac12kx^2$. With no other force doing work,</p>
+<p>The two-argument <code>atan2</code> is essential: the single-argument $\arctan$ cannot resolve the quadrant. Differentiating gives $v=-A\omega_0\sin(\omega_0t+\phi)$ and $a=-\omega_0^2x$, so the acceleration is in antiphase with the displacement, and $v_{\max}=A\omega_0$, $a_{\max}=A\omega_0^2$.</p>
+<h3 id="2.3-Energy-and-the-phase-plane-ellipse">2.3 Energy and the phase-plane ellipse<a class="anchor-link" href="#2.3-Energy-and-the-phase-plane-ellipse">¶</a></h3><p>The spring force is conservative, $W_{A\to B}=-\frac{k}{2}(x_B^2-x_A^2)$, so we may define $U(x)=\tfrac12kx^2$. With no other force doing work,</p>
 <p>$$E=\tfrac12mv^2+\tfrac12kx^2=\tfrac12kA^2=\text{constant}$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
-<p>which rearranges to $v^2=\frac{k}{m}(A^2-x^2)$, the <strong>speed</strong> from the displacement (the velocity has
-two branches, one for each direction of travel). Dividing by $A^2$ gives the phase ellipse
-$x^2+v^2/\omega_0^2=A^2$, traversed clockwise when $v$ is plotted against $x$.</p>
-<h3 id="2.4-Pendulums:-simple-and-physical">2.4 Pendulums: simple and physical<a class="anchor-link" href="#2.4-Pendulums:-simple-and-physical">¶</a></h3><p>Resolving Newton's law tangentially for a bob on a massless string gives the exact equation
-$\ddot\theta=-\frac{g}{L}\sin\theta$. Linearising ($\sin\theta\approx\theta$, a $1\%$ error below
-$15^\circ$) yields the simple pendulum $T_0=2\pi\sqrt{L/g}$. For larger amplitudes the exact period
-is given by the complete elliptic integral $T=4\sqrt{L/g}\,K(\sin(\theta_0/2))$, whose expansion is</p>
+<p>which rearranges to $v^2=\frac{k}{m}(A^2-x^2)$, the <strong>speed</strong> from the displacement (the velocity has two branches, one for each direction of travel). Dividing by $A^2$ gives the phase ellipse $x^2+v^2/\omega_0^2=A^2$, traversed clockwise when $v$ is plotted against $x$.</p>
+<h3 id="2.4-Pendulums:-simple-and-physical">2.4 Pendulums: simple and physical<a class="anchor-link" href="#2.4-Pendulums:-simple-and-physical">¶</a></h3><p>Resolving Newton's law tangentially for a bob on a massless string gives the exact equation $\ddot\theta=-\frac{g}{L}\sin\theta$. Linearising ($\sin\theta\approx\theta$, a $1\%$ error below $15^\circ$) yields the simple pendulum $T_0=2\pi\sqrt{L/g}$. For larger amplitudes the exact period is given by the complete elliptic integral $T=4\sqrt{L/g}\,K(\sin(\theta_0/2))$, whose expansion is</p>
 <p>$$T=T_0\left[1+\tfrac14\sin^2\tfrac{\theta_0}{2}+\tfrac{9}{64}\sin^4\tfrac{\theta_0}{2}
 +\tfrac{25}{256}\sin^6\tfrac{\theta_0}{2}+\cdots\right]$$ <strong>[APPROXIMATION]</strong></p>
-<p><strong>Validity label:</strong> [APPROXIMATION] — the simple-pendulum period $T_0=2\pi\sqrt{L/g}$ is the small-angle approximation ($\sin\theta\approx\theta$, error $<1\%$ below $15^\circ$); the exact period uses the elliptic integral and grows with amplitude.</p>
-<p>A <strong>physical (compound) pendulum</strong> is a rigid body on a fixed horizontal axis:
-$I\ddot\theta=-mgd\sin\theta$, so in the small-angle limit $T=2\pi\sqrt{I/(mgd)}$. The mass cancels
-through the combination $I/(md)$: only the <em>distribution</em> of mass matters. A rod of length $\ell$
-pivoted at its end gives $I=\tfrac13m\ell^2$, $d=\ell/2$ and $T=2\pi\sqrt{2\ell/(3g)}$.</p>
+<p><strong>Validity label:</strong> [APPROXIMATION] — the simple-pendulum period $T_0=2\pi\sqrt{L/g}$ is the small-angle approximation ($\sin\theta\approx\theta$, error $&lt;1\%$ below $15^\circ$); the exact period uses the elliptic integral and grows with amplitude.</p>
+<p>A <strong>physical (compound) pendulum</strong> is a rigid body on a fixed horizontal axis: $I\ddot\theta=-mgd\sin\theta$, so in the small-angle limit $T=2\pi\sqrt{I/(mgd)}$. The mass cancels through the combination $I/(md)$: only the <em>distribution</em> of mass matters. A rod of length $\ell$ pivoted at its end gives $I=\tfrac13m\ell^2$, $d=\ell/2$ and $T=2\pi\sqrt{2\ell/(3g)}$.</p>
 <p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the physical-pendulum period $T=2\pi\sqrt{I/(mgd)}$ assumes small-angle oscillations of a rigid body on a fixed axis; $d$ is the distance from the axis to the centre of mass.</p>
-<h3 id="2.5-Damping-and-driving">2.5 Damping and driving<a class="anchor-link" href="#2.5-Damping-and-driving">¶</a></h3><p>With linear viscous drag $F=-bv$ the equation is $m\ddot x+b\dot x+kx=0$. The characteristic equation
-$mr^2+br+k=0$ has roots $r=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$ with $\alpha=b/(2m)$:</p>
+<h3 id="2.5-Damping-and-driving">2.5 Damping and driving<a class="anchor-link" href="#2.5-Damping-and-driving">¶</a></h3><p>With linear viscous drag $F=-bv$ the equation is $m\ddot x+b\dot x+kx=0$. The characteristic equation $mr^2+br+k=0$ has roots $r=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$ with $\alpha=b/(2m)$:</p>
 <ul>
-<li><strong>underdamped</strong> ($b^2<4mk$): $x=A_0e^{-\alpha t}\cos(\omega_dt+\phi)$, $\omega_d=\sqrt{\omega_0^2-\alpha^2}$<ul>
+<li><strong>underdamped</strong> ($b^2&lt;4mk$): $x=A_0e^{-\alpha t}\cos(\omega_dt+\phi)$, $\omega_d=\sqrt{\omega_0^2-\alpha^2}$<ul>
 <li>the damped frequency is <em>lower</em> than $\omega_0$, so the damped period is <em>longer</em>;</li>
 </ul>
 </li>
 <li><strong>critically damped</strong> ($b^2=4mk$): $x=(C_1+C_2t)e^{-\alpha t}$, no oscillation;</li>
-<li><strong>overdamped</strong> ($b^2>4mk$): two real roots, a sum of decaying exponentials.</li>
+<li><strong>overdamped</strong> ($b^2&gt;4mk$): two real roots, a sum of decaying exponentials.</li>
 </ul>
-<p>The energy loss rate is $\dot E=-b\dot x^2\le0$, so the amplitude decays like $e^{-\alpha t}$ and the
-energy like $e^{-2\alpha t}$. Adding a sinusoidal drive gives the steady state</p>
+<p>The energy loss rate is $\dot E=-b\dot x^2\le0$, so the amplitude decays like $e^{-\alpha t}$ and the energy like $e^{-2\alpha t}$. Adding a sinusoidal drive gives the steady state</p>
 <p>$$A(\omega)=\frac{F_0}{\sqrt{m^2(\omega^2-\omega_0^2)^2+b^2\omega^2}},\qquad
 \tan\phi=\frac{b\omega}{m(\omega_0^2-\omega^2)}$$ <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></p>
-<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the driven-damped amplitude $A(\omega)$ and phase $\tan\phi$ describe the <strong>steady state only</strong> of a linearly damped, sinusoidally driven oscillator; the transient must die out first, and the peak exists only while $b^2<2mk$.</p>
-<p>with the maximum of $A(\omega)$ at
-$\omega_r=\sqrt{\omega_0^2-b^2/(2m^2)}=\omega_0\sqrt{1-1/(2Q^2)}=4.4699$ rad/s for the course
-parameters ($m=0.5$ kg, $k=10$ N/m, $b=0.1$ kg/s, $F_0=1$ N), i.e. 0.050 % below $\omega_0$, a peak
-height $A_{\max}=F_0/(b\omega_d)=F_0/(b\sqrt{\omega_0^2-b^2/(4m^2)})$, a half-power bandwidth
-$\Delta\omega=b/m$ and a quality factor $Q=m\omega_0/b$. The course's
-$\sqrt{\omega_0^2-b^2/(4m^2)}$ is the <strong>damped natural frequency</strong> $\omega_d$, the weak-damping
-approximation to the peak; the exact peak of the displacement amplitude sits slightly lower, because
-the drag $F=-bv$ (with $b&gt;0$) always opposes the motion and removes energy, and such a peak exists
-only while $b^2&lt;2mk$. The formula describes the <strong>steady state only</strong> - a simulation must discard the
-transient.</p>
-<h3 id="2.6-Numerical-method-used-here">2.6 Numerical method used here<a class="anchor-link" href="#2.6-Numerical-method-used-here">¶</a></h3><p>The second-order equation is written as a first-order system $\dot y=f(t,y)$ with $y=(x,v)$ and
-integrated with <code>scipy.integrate.solve_ivp</code> (adaptive Runge-Kutta, <code>rtol=atol=1e-12</code> for the
-reference solution). The course's own Lecture-7 experiment with the two fixed-step schemes is
-reproduced and <strong>quantified</strong> here:</p>
+<p><strong>Validity label:</strong> [DERIVED FORMULA UNDER ASSUMPTIONS] — the driven-damped amplitude $A(\omega)$ and phase $\tan\phi$ describe the <strong>steady state only</strong> of a linearly damped, sinusoidally driven oscillator; the transient must die out first, and the peak exists only while $b^2&lt;2mk$.</p>
+<p>with the maximum of $A(\omega)$ at $\omega_r=\sqrt{\omega_0^2-b^2/(2m^2)}=\omega_0\sqrt{1-1/(2Q^2)}=4.4699$ rad/s for the course parameters ($m=0.5$ kg, $k=10$ N/m, $b=0.1$ kg/s, $F_0=1$ N), i.e. 0.050 % below $\omega_0$, a peak height $A_{\max}=F_0/(b\omega_d)=F_0/(b\sqrt{\omega_0^2-b^2/(4m^2)})$, a half-power bandwidth $\Delta\omega=b/m$ and a quality factor $Q=m\omega_0/b$. The course's $\sqrt{\omega_0^2-b^2/(4m^2)}$ is the <strong>damped natural frequency</strong> $\omega_d$, the weak-damping approximation to the peak; the exact peak of the displacement amplitude sits slightly lower, because the drag $F=-bv$ (with $b&gt;0$) always opposes the motion and removes energy, and such a peak exists only while $b^2&lt;2mk$. The formula describes the <strong>steady state only</strong> - a simulation must discard the transient.</p>
+<h3 id="2.6-Numerical-method-used-here">2.6 Numerical method used here<a class="anchor-link" href="#2.6-Numerical-method-used-here">¶</a></h3><p>The second-order equation is written as a first-order system $\dot y=f(t,y)$ with $y=(x,v)$ and integrated with <code>scipy.integrate.solve_ivp</code> (adaptive Runge-Kutta, <code>rtol=atol=1e-12</code> for the reference solution). The course's own Lecture-7 experiment with the two fixed-step schemes is reproduced and <strong>quantified</strong> here:</p>
 <ul>
-<li><strong>explicit Euler</strong>: $v_{n+1}=v_n+a(x_n)\Delta t$, $x_{n+1}=x_n+v_n\Delta t$. Expanding the energy
-after one step gives $\Delta E_n=\tfrac12m\omega_0^2\Delta t^2(\omega_0^2x_n^2+v_n^2)&gt;0$: the
-numerical energy can only <strong>increase</strong>, so the amplitude grows secularly.</li>
-<li><strong>Euler-Cromer (semi-implicit)</strong>: the <em>new</em> velocity is used for the position,
-$x_{n+1}=x_n+v_{n+1}\Delta t$. The energy error is now bounded and oscillatory instead of growing.</li>
+<li><strong>explicit Euler</strong>: $v_{n+1}=v_n+a(x_n)\Delta t$, $x_{n+1}=x_n+v_n\Delta t$. Expanding the energy after one step gives $\Delta E_n=\tfrac12m\omega_0^2\Delta t^2(\omega_0^2x_n^2+v_n^2)&gt;0$: the numerical energy can only <strong>increase</strong>, so the amplitude grows secularly.</li>
+<li><strong>Euler-Cromer (semi-implicit)</strong>: the <em>new</em> velocity is used for the position, $x_{n+1}=x_n+v_{n+1}\Delta t$. The energy error is now bounded and oscillatory instead of growing.</li>
 </ul>
 <p>Both statements are checked numerically in the self-check section.</p>
 </div>
@@ -8790,7 +8763,7 @@ the finite-amplitude curve.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/385795426.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/385795426.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8834,7 +8807,7 @@ the finite-amplitude curve.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/1958360972.py:17: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/1958360972.py:17: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8877,7 +8850,7 @@ the finite-amplitude curve.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/3898751192.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/3898751192.py:16: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8938,7 +8911,7 @@ the finite-amplitude curve.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/3862936424.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/3862936424.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9123,7 +9096,7 @@ the restoring force vanishes at x = sqrt(k1/k3) = 1.644 m
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/1638549372.py:31: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/1638549372.py:31: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9200,9 +9173,9 @@ the nonlinear period is LONGER: at large extension the restoring force is weaker
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/2522077276.py:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/2522077276.py:23: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
-/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/2522077276.py:35: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/2522077276.py:35: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9269,7 +9242,7 @@ T_dimless = 2*pi/omega  = 4.0718   (course value 4.0718)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/3097607471.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/3097607471.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9334,7 +9307,7 @@ official answers: small amplitudes look like ellipses, r0 = 2.0 is 'far from sin
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65029/3395203583.py:21: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99191/3395203583.py:21: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>

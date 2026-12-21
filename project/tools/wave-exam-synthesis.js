@@ -4,7 +4,7 @@ export const meta = {
   phases: [{ title: 'Synthesis', detail: 'one analyst merges the 13 per-paper fragments' }],
 }
 
-const ROOT = '/Users/ayushman/02-Resources/Physics'
+const ROOT = process.env.PHYSICS_ROOT || process.cwd()
 const EXDIR = `${ROOT}/project/docs/exams`
 const PAPERS = `${EXDIR}/papers`
 const OUTFILE = `${EXDIR}/exam-analysis.md`

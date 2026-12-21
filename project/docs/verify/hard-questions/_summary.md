@@ -1,15 +1,15 @@
 # Hard-questions critique — run summary
 
 *Run directories:*
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_ec786c1f-5be`
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_72ba468b-965`
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_67a2f8bd-21d`
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_301fe79c-5d9`
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_eaac5718-6c7`
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_5b09b2cc-448`
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_9baa324a-8d6`
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_933c5e64-af7`
-  * `/Users/ayushman/.claude/projects/-Users-ayushman-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_0b1097bf-493`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_ec786c1f-5be`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_72ba468b-965`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_67a2f8bd-21d`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_301fe79c-5d9`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_eaac5718-6c7`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_5b09b2cc-448`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_9baa324a-8d6`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_933c5e64-af7`
+  * `~/.claude/projects/-Users-<user>-02-Resources-Physics/c5cf9a5b-abc4-4a78-b0e4-159cbfd1a3cf/subagents/workflows/wf_0b1097bf-493`
 
 *Topics critiqued in this run:* 21
 

@@ -1,12 +1,14 @@
 {
   "notebooksChecked": 29,
   "errors": [],
-  "warnings": [],
+  "warnings": [
+    "equations-of-motion_main.ipynb: the USER INPUTS block is in cell 13 (the convention suggests cell 12 or earlier), though it still precedes the calculations"
+  ],
   "details": {
     "kinematics-1d": {
       "file": "project/notebooks/Kinematics/kinematics-1d_main.ipynb",
       "stats": {
-        "cells": 43,
+        "cells": 44,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -16,51 +18,51 @@
           },
           {
             "section": "theory",
-            "cell": 2,
+            "cell": 3,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 6,
+            "cell": 7,
             "evidence": "docstring: Imports and configuration for the 1-D kinematics notebook."
           },
           {
             "section": "USER INPUTS",
-            "cell": 10,
+            "cell": 11,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 11,
+            "cell": 12,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 18,
+            "cell": 19,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 23,
+            "cell": 24,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 24,
+            "cell": 25,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 27,
+            "cell": 28,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 15,
-        "userInputsCell": 10,
-        "agg": 13934,
-        "pyplot": 14011,
+        "userInputsCell": 11,
+        "agg": 19758,
+        "pyplot": 19835,
         "codeCells": 32,
-        "markdownCells": 11
+        "markdownCells": 12
       },
       "errors": [],
       "warnings": []
@@ -68,7 +70,7 @@
     "kinematics-2d": {
       "file": "project/notebooks/Kinematics/kinematics-2d_main.ipynb",
       "stats": {
-        "cells": 46,
+        "cells": 47,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -78,51 +80,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 4,
             "evidence": "heading: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 9,
+            "cell": 10,
             "evidence": "heading: USER INPUTS"
           },
           {
             "section": "calculations/solution",
-            "cell": 11,
+            "cell": 12,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 24,
+            "cell": 25,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 31,
+            "cell": 32,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 32,
+            "cell": 33,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 35,
+            "cell": 36,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 29,
-        "userInputsCell": 10,
-        "agg": 8695,
-        "pyplot": 9121,
+        "userInputsCell": 11,
+        "agg": 14933,
+        "pyplot": 15359,
         "codeCells": 30,
-        "markdownCells": 16
+        "markdownCells": 17
       },
       "errors": [],
       "warnings": []
@@ -130,7 +132,7 @@
     "uncertainties": {
       "file": "project/notebooks/Uncertainties/uncertainties_main.ipynb",
       "stats": {
-        "cells": 41,
+        "cells": 42,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -140,51 +142,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 3,
             "evidence": "docstring: Imports and configuration for the Uncertainties and Experimental Method notebook."
           },
           {
             "section": "USER INPUTS",
-            "cell": 4,
+            "cell": 5,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 5,
+            "cell": 6,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 22,
+            "cell": 23,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 27,
+            "cell": 28,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 28,
+            "cell": 29,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 33,
+            "cell": 34,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 11,
-        "userInputsCell": 4,
-        "agg": 8400,
-        "pyplot": 8475,
+        "userInputsCell": 5,
+        "agg": 13451,
+        "pyplot": 13526,
         "codeCells": 26,
-        "markdownCells": 15
+        "markdownCells": 16
       },
       "errors": [],
       "warnings": []
@@ -192,7 +194,7 @@
     "forces": {
       "file": "project/notebooks/Forces/forces_main.ipynb",
       "stats": {
-        "cells": 44,
+        "cells": 45,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -202,51 +204,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 3,
             "evidence": "banner: Setup and conventions"
           },
           {
             "section": "USER INPUTS",
-            "cell": 8,
+            "cell": 9,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 9,
+            "cell": 10,
             "evidence": "heading: Calculations and solution - Free-body diagram toolkit"
           },
           {
             "section": "visualisations",
-            "cell": 28,
+            "cell": 29,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 34,
+            "cell": 35,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 42,
+            "cell": 43,
             "evidence": "heading: Additional experiments (try them)"
           },
           {
             "section": "exercise applications",
-            "cell": 43,
+            "cell": 44,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 14,
-        "userInputsCell": 8,
-        "agg": 7998,
-        "pyplot": 8081,
+        "userInputsCell": 9,
+        "agg": 15170,
+        "pyplot": 15253,
         "codeCells": 30,
-        "markdownCells": 14
+        "markdownCells": 15
       },
       "errors": [],
       "warnings": []
@@ -254,7 +256,7 @@
     "equations-of-motion": {
       "file": "project/notebooks/Equations of Motion/equations-of-motion_main.ipynb",
       "stats": {
-        "cells": 86,
+        "cells": 87,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -264,59 +266,61 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 3,
             "evidence": "heading: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 11,
+            "cell": 12,
             "evidence": "heading: USER INPUTS"
           },
           {
             "section": "calculations/solution",
-            "cell": 13,
+            "cell": 14,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 40,
+            "cell": 41,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 65,
+            "cell": 66,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 66,
+            "cell": 67,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 73,
+            "cell": 74,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 11,
-        "userInputsCell": 12,
-        "agg": 12469,
-        "pyplot": 12491,
+        "userInputsCell": 13,
+        "agg": 18347,
+        "pyplot": 18369,
         "codeCells": 48,
-        "markdownCells": 38
+        "markdownCells": 39
       },
       "errors": [],
-      "warnings": []
+      "warnings": [
+        "equations-of-motion_main.ipynb: the USER INPUTS block is in cell 13 (the convention suggests cell 12 or earlier), though it still precedes the calculations"
+      ]
     },
     "work-and-energy": {
       "file": "project/notebooks/Work and Energy/work-and-energy_main.ipynb",
       "stats": {
-        "cells": 49,
+        "cells": 50,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -326,51 +330,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 4,
             "evidence": "structural: first code cell with an import"
           },
           {
             "section": "USER INPUTS",
-            "cell": 4,
+            "cell": 5,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 7,
+            "cell": 8,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 23,
+            "cell": 24,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 33,
+            "cell": 34,
             "evidence": "heading: Interpretation \u2014 what the numbers mean"
           },
           {
             "section": "additional experiments",
-            "cell": 34,
+            "cell": 35,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 38,
+            "cell": 39,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 10,
-        "userInputsCell": 4,
-        "agg": 9790,
-        "pyplot": 9868,
+        "userInputsCell": 5,
+        "agg": 15502,
+        "pyplot": 15580,
         "codeCells": 32,
-        "markdownCells": 17
+        "markdownCells": 18
       },
       "errors": [],
       "warnings": []
@@ -378,7 +382,7 @@
     "potential-energy": {
       "file": "project/notebooks/Work and Energy/potential-energy_main.ipynb",
       "stats": {
-        "cells": 55,
+        "cells": 57,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -388,51 +392,51 @@
           },
           {
             "section": "theory",
-            "cell": 2,
+            "cell": 4,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 5,
             "evidence": "structural: first code cell with an import"
           },
           {
             "section": "USER INPUTS",
-            "cell": 6,
+            "cell": 8,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 8,
+            "cell": 10,
             "evidence": "heading: Calculations and solution - Section A: Is this force conservative? A numerical path-independence test"
           },
           {
             "section": "visualisations",
-            "cell": 30,
+            "cell": 32,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 39,
+            "cell": 41,
             "evidence": "heading: Interpretation - what the numbers and the figures mean"
           },
           {
             "section": "additional experiments",
-            "cell": 40,
+            "cell": 42,
             "evidence": "heading: Additional experiments - four variations to try"
           },
           {
             "section": "exercise applications",
-            "cell": 45,
+            "cell": 47,
             "evidence": "heading: Exercise applications - four representative course problems"
           }
         ],
         "userInputs": 13,
-        "userInputsCell": 6,
-        "agg": 6549,
-        "pyplot": 6626,
+        "userInputsCell": 8,
+        "agg": 11301,
+        "pyplot": 11378,
         "codeCells": 37,
-        "markdownCells": 18
+        "markdownCells": 20
       },
       "errors": [],
       "warnings": []
@@ -440,7 +444,7 @@
     "energy-conservation": {
       "file": "project/notebooks/Energy Conservation/energy-conservation_main.ipynb",
       "stats": {
-        "cells": 44,
+        "cells": 48,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -450,51 +454,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 5,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 7,
             "evidence": "banner: IMPORTS AND CONFIGURATION"
           },
           {
             "section": "USER INPUTS",
-            "cell": 4,
+            "cell": 8,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 5,
+            "cell": 9,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 14,
+            "cell": 18,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 23,
+            "cell": 27,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 25,
+            "cell": 29,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 31,
+            "cell": 35,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 31,
-        "userInputsCell": 4,
-        "agg": 7525,
-        "pyplot": 7606,
+        "userInputsCell": 8,
+        "agg": 14489,
+        "pyplot": 14570,
         "codeCells": 29,
-        "markdownCells": 15
+        "markdownCells": 19
       },
       "errors": [],
       "warnings": []
@@ -502,7 +506,7 @@
     "collisions": {
       "file": "project/notebooks/Collisions/collisions_main.ipynb",
       "stats": {
-        "cells": 53,
+        "cells": 54,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -512,51 +516,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 3,
             "evidence": "structural: first code cell with an import"
           },
           {
             "section": "USER INPUTS",
-            "cell": 3,
+            "cell": 4,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 9,
+            "cell": 10,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 36,
+            "cell": 37,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 38,
+            "cell": 39,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 39,
+            "cell": 40,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 43,
+            "cell": 44,
             "evidence": "heading: Exercise applications \u2014 the nine Chapter 9 problems"
           }
         ],
         "userInputs": 22,
-        "userInputsCell": 3,
-        "agg": 8710,
-        "pyplot": 8790,
+        "userInputsCell": 4,
+        "agg": 16078,
+        "pyplot": 16158,
         "codeCells": 38,
-        "markdownCells": 15
+        "markdownCells": 16
       },
       "errors": [],
       "warnings": []
@@ -564,7 +568,7 @@
     "rotation": {
       "file": "project/notebooks/Rotation/rotation_main.ipynb",
       "stats": {
-        "cells": 47,
+        "cells": 48,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -574,51 +578,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 4,
             "evidence": "banner: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 9,
+            "cell": 10,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 10,
+            "cell": 11,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 19,
+            "cell": 20,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 26,
+            "cell": 27,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 27,
+            "cell": 28,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 31,
+            "cell": 32,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 23,
-        "userInputsCell": 9,
-        "agg": 9297,
-        "pyplot": 9380,
+        "userInputsCell": 10,
+        "agg": 16767,
+        "pyplot": 16850,
         "codeCells": 37,
-        "markdownCells": 10
+        "markdownCells": 11
       },
       "errors": [],
       "warnings": []
@@ -626,7 +630,7 @@
     "harmonic-motion": {
       "file": "project/notebooks/Harmonic Motion/harmonic-motion_main.ipynb",
       "stats": {
-        "cells": 38,
+        "cells": 39,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -636,51 +640,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 3,
             "evidence": "structural: first code cell with an import"
           },
           {
             "section": "USER INPUTS",
-            "cell": 6,
+            "cell": 7,
             "evidence": "heading: USER INPUTS"
           },
           {
             "section": "calculations/solution",
-            "cell": 8,
+            "cell": 9,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 16,
+            "cell": 17,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 21,
+            "cell": 22,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 22,
+            "cell": 23,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 27,
+            "cell": 28,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 12,
-        "userInputsCell": 7,
-        "agg": 10814,
-        "pyplot": 10836,
+        "userInputsCell": 8,
+        "agg": 16072,
+        "pyplot": 16094,
         "codeCells": 26,
-        "markdownCells": 12
+        "markdownCells": 13
       },
       "errors": [],
       "warnings": []
@@ -688,7 +692,7 @@
     "gravitation": {
       "file": "project/notebooks/Gravitation/gravitation_main.ipynb",
       "stats": {
-        "cells": 34,
+        "cells": 35,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -698,51 +702,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 3,
             "evidence": "structural: first code cell with an import"
           },
           {
             "section": "USER INPUTS",
-            "cell": 4,
+            "cell": 5,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 6,
+            "cell": 7,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 17,
+            "cell": 18,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 24,
+            "cell": 25,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 25,
+            "cell": 26,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 29,
+            "cell": 30,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 10,
-        "userInputsCell": 4,
-        "agg": 5424,
-        "pyplot": 5504,
+        "userInputsCell": 5,
+        "agg": 10642,
+        "pyplot": 10722,
         "codeCells": 26,
-        "markdownCells": 8
+        "markdownCells": 9
       },
       "errors": [],
       "warnings": []
@@ -750,61 +754,61 @@
     "thermodynamics": {
       "file": "project/notebooks/Thermodynamics/thermodynamics_main.ipynb",
       "stats": {
-        "cells": 52,
+        "cells": 53,
         "sectionsFound": 9,
         "sectionOrder": [
           {
             "section": "title/introduction",
-            "cell": 0,
+            "cell": 1,
             "evidence": "Thermodynamics \u2014 DTU 10060 Physics (PG)"
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 4,
             "evidence": "banner: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 9,
+            "cell": 10,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 10,
+            "cell": 11,
             "evidence": "heading: Calculations and solutions"
           },
           {
             "section": "visualisations",
-            "cell": 35,
+            "cell": 36,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 42,
+            "cell": 43,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 43,
+            "cell": 44,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 46,
+            "cell": 47,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 11,
-        "userInputsCell": 9,
-        "agg": 9358,
-        "pyplot": 9443,
+        "userInputsCell": 10,
+        "agg": 15309,
+        "pyplot": 15394,
         "codeCells": 34,
-        "markdownCells": 18
+        "markdownCells": 19
       },
       "errors": [],
       "warnings": []
@@ -812,7 +816,7 @@
     "heat-pumps": {
       "file": "project/notebooks/Thermodynamics/heat-pumps_main.ipynb",
       "stats": {
-        "cells": 41,
+        "cells": 42,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -822,51 +826,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 4,
             "evidence": "banner: IMPORTS AND CONFIGURATION"
           },
           {
             "section": "USER INPUTS",
-            "cell": 7,
+            "cell": 8,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 8,
+            "cell": 9,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 17,
+            "cell": 18,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 22,
+            "cell": 23,
             "evidence": "heading: Interpretation \u2014 what the numbers mean"
           },
           {
             "section": "additional experiments",
-            "cell": 23,
+            "cell": 24,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 29,
+            "cell": 30,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 24,
-        "userInputsCell": 7,
-        "agg": 12597,
-        "pyplot": 12678,
+        "userInputsCell": 8,
+        "agg": 17727,
+        "pyplot": 17808,
         "codeCells": 32,
-        "markdownCells": 9
+        "markdownCells": 10
       },
       "errors": [],
       "warnings": []
@@ -874,7 +878,7 @@
     "sustainability-flywheels": {
       "file": "project/notebooks/Sustainability/sustainability-flywheels_main.ipynb",
       "stats": {
-        "cells": 39,
+        "cells": 40,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -884,51 +888,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 3,
             "evidence": "banner: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 5,
+            "cell": 6,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 6,
+            "cell": 7,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 13,
+            "cell": 14,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 19,
+            "cell": 20,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 20,
+            "cell": 21,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 26,
+            "cell": 27,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 11,
-        "userInputsCell": 5,
-        "agg": 13662,
-        "pyplot": 13748,
+        "userInputsCell": 6,
+        "agg": 19039,
+        "pyplot": 19125,
         "codeCells": 30,
-        "markdownCells": 9
+        "markdownCells": 10
       },
       "errors": [],
       "warnings": []
@@ -936,7 +940,7 @@
     "electric-charges-fields": {
       "file": "project/notebooks/Electromagnetism/electric-charges-fields_main.ipynb",
       "stats": {
-        "cells": 41,
+        "cells": 42,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -946,51 +950,51 @@
           },
           {
             "section": "theory",
-            "cell": 2,
+            "cell": 3,
             "evidence": "heading: Theory \u2014 charge, Coulomb's law, superposition, the electric field"
           },
           {
             "section": "imports/config",
-            "cell": 5,
+            "cell": 6,
             "evidence": "banner: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 9,
+            "cell": 10,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 10,
+            "cell": 11,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 20,
+            "cell": 21,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 27,
+            "cell": 28,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 28,
+            "cell": 29,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 31,
+            "cell": 32,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 8,
-        "userInputsCell": 9,
-        "agg": 12269,
-        "pyplot": 12354,
+        "userInputsCell": 10,
+        "agg": 19005,
+        "pyplot": 19090,
         "codeCells": 30,
-        "markdownCells": 11
+        "markdownCells": 12
       },
       "errors": [],
       "warnings": []
@@ -998,7 +1002,7 @@
     "electric-potential-currents": {
       "file": "project/notebooks/Electromagnetism/electric-potential-currents_main.ipynb",
       "stats": {
-        "cells": 35,
+        "cells": 37,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -1008,51 +1012,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 3,
             "evidence": "heading: Theory \u2014 potential, field, current and power"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 4,
             "evidence": "heading: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 7,
+            "cell": 9,
             "evidence": "heading: USER INPUTS"
           },
           {
             "section": "calculations/solution",
-            "cell": 9,
+            "cell": 11,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 15,
+            "cell": 17,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 20,
+            "cell": 22,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 21,
+            "cell": 23,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 25,
+            "cell": 27,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 36,
-        "userInputsCell": 8,
-        "agg": 8623,
-        "pyplot": 8705,
+        "userInputsCell": 10,
+        "agg": 17145,
+        "pyplot": 17227,
         "codeCells": 24,
-        "markdownCells": 11
+        "markdownCells": 13
       },
       "errors": [],
       "warnings": []
@@ -1060,7 +1064,7 @@
     "magnetic-fields-forces": {
       "file": "project/notebooks/Electromagnetism/magnetic-fields-forces_main.ipynb",
       "stats": {
-        "cells": 36,
+        "cells": 37,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -1070,51 +1074,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 4,
             "evidence": "banner: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 5,
+            "cell": 6,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 6,
+            "cell": 7,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 13,
+            "cell": 14,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 24,
+            "cell": 25,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 25,
+            "cell": 26,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 27,
+            "cell": 28,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 13,
-        "userInputsCell": 5,
-        "agg": 9149,
-        "pyplot": 9232,
+        "userInputsCell": 6,
+        "agg": 15436,
+        "pyplot": 15519,
         "codeCells": 27,
-        "markdownCells": 9
+        "markdownCells": 10
       },
       "errors": [],
       "warnings": []
@@ -1122,7 +1126,7 @@
     "sources-magnetic-field": {
       "file": "project/notebooks/Electromagnetism/sources-magnetic-field_main.ipynb",
       "stats": {
-        "cells": 36,
+        "cells": 37,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -1132,51 +1136,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background (part 1: wires and parallel currents)"
           },
           {
             "section": "imports/config",
-            "cell": 3,
+            "cell": 4,
             "evidence": "docstring: Imports and configuration for the Sources of Magnetic Fields notebook."
           },
           {
             "section": "USER INPUTS",
-            "cell": 5,
+            "cell": 6,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 9,
+            "cell": 10,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 24,
+            "cell": 25,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 30,
+            "cell": 31,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 31,
+            "cell": 32,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 34,
+            "cell": 35,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 11,
-        "userInputsCell": 5,
-        "agg": 11777,
-        "pyplot": 11854,
+        "userInputsCell": 6,
+        "agg": 17956,
+        "pyplot": 18033,
         "codeCells": 27,
-        "markdownCells": 9
+        "markdownCells": 10
       },
       "errors": [],
       "warnings": []
@@ -1184,7 +1188,7 @@
     "electromagnetic-induction": {
       "file": "project/notebooks/Electromagnetism/electromagnetic-induction_main.ipynb",
       "stats": {
-        "cells": 41,
+        "cells": 43,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -1194,51 +1198,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 3,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 4,
             "evidence": "banner: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 3,
+            "cell": 5,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 4,
+            "cell": 6,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 27,
+            "cell": 29,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 32,
+            "cell": 34,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 33,
+            "cell": 35,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 35,
+            "cell": 37,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 32,
-        "userInputsCell": 3,
-        "agg": 7715,
-        "pyplot": 7798,
+        "userInputsCell": 5,
+        "agg": 16124,
+        "pyplot": 16207,
         "codeCells": 26,
-        "markdownCells": 15
+        "markdownCells": 17
       },
       "errors": [],
       "warnings": []
@@ -1246,61 +1250,61 @@
     "generators-motors": {
       "file": "project/notebooks/Electromagnetism/generators-motors_main.ipynb",
       "stats": {
-        "cells": 37,
+        "cells": 39,
         "sectionsFound": 9,
         "sectionOrder": [
           {
             "section": "title/introduction",
-            "cell": 0,
+            "cell": 1,
             "evidence": "Generators and Electric Motors (DTU 10060 Physics, PG)"
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 3,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 4,
             "evidence": "heading: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 7,
+            "cell": 9,
             "evidence": "heading: USER INPUTS"
           },
           {
             "section": "calculations/solution",
-            "cell": 9,
+            "cell": 11,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 18,
+            "cell": 20,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 24,
+            "cell": 26,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 25,
+            "cell": 27,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 31,
+            "cell": 33,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 35,
-        "userInputsCell": 8,
-        "agg": 9681,
-        "pyplot": 9763,
+        "userInputsCell": 10,
+        "agg": 16741,
+        "pyplot": 16823,
         "codeCells": 27,
-        "markdownCells": 10
+        "markdownCells": 12
       },
       "errors": [],
       "warnings": []
@@ -1308,7 +1312,7 @@
     "project/notebooks/Electromagnetism/electric-charges-fields_exercises.ipynb": {
       "file": "project/notebooks/Electromagnetism/electric-charges-fields_exercises.ipynb",
       "stats": {
-        "cells": 23,
+        "cells": 25,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -1318,80 +1322,18 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 3,
             "evidence": "heading: Theory needed for these exercises"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 4,
             "evidence": "banner: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 4,
+            "cell": 6,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
-          },
-          {
-            "section": "calculations/solution",
-            "cell": 5,
-            "evidence": "heading: Calculations and solution"
-          },
-          {
-            "section": "visualisations",
-            "cell": 12,
-            "evidence": "heading: Visualisations"
-          },
-          {
-            "section": "interpretation",
-            "cell": 16,
-            "evidence": "heading: Interpretation \u2014 what these six exercises are actually testing"
-          },
-          {
-            "section": "additional experiments",
-            "cell": 17,
-            "evidence": "heading: Additional experiments"
-          },
-          {
-            "section": "exercise applications",
-            "cell": 22,
-            "evidence": "heading: Exercise applications \u2014 how to use this material"
-          }
-        ],
-        "userInputs": 20,
-        "userInputsCell": 4,
-        "agg": 3142,
-        "pyplot": 3227,
-        "codeCells": 16,
-        "markdownCells": 7
-      },
-      "errors": [],
-      "warnings": []
-    },
-    "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb": {
-      "file": "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
-      "stats": {
-        "cells": 23,
-        "sectionsFound": 9,
-        "sectionOrder": [
-          {
-            "section": "title/introduction",
-            "cell": 0,
-            "evidence": "Generators and Electric Motors - Worked Course Exercises (DTU 10060 Physics, PG)"
-          },
-          {
-            "section": "theory",
-            "cell": 1,
-            "evidence": "heading: Theory and mathematical background"
-          },
-          {
-            "section": "imports/config",
-            "cell": 2,
-            "evidence": "heading: Imports and configuration"
-          },
-          {
-            "section": "USER INPUTS",
-            "cell": 5,
-            "evidence": "heading: USER INPUTS"
           },
           {
             "section": "calculations/solution",
@@ -1400,245 +1342,59 @@
           },
           {
             "section": "visualisations",
-            "cell": 12,
-            "evidence": "heading: Visualisations"
-          },
-          {
-            "section": "interpretation",
-            "cell": 16,
-            "evidence": "heading: Interpretation"
-          },
-          {
-            "section": "additional experiments",
-            "cell": 17,
-            "evidence": "heading: Additional experiments"
-          },
-          {
-            "section": "exercise applications",
-            "cell": 19,
-            "evidence": "heading: Exercise applications"
-          }
-        ],
-        "userInputs": 52,
-        "userInputsCell": 6,
-        "agg": 3423,
-        "pyplot": 3505,
-        "codeCells": 13,
-        "markdownCells": 10
-      },
-      "errors": [],
-      "warnings": []
-    },
-    "project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb": {
-      "file": "project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb",
-      "stats": {
-        "cells": 20,
-        "sectionsFound": 9,
-        "sectionOrder": [
-          {
-            "section": "title/introduction",
-            "cell": 0,
-            "evidence": "The Biot\u2013Savart Integral \u2014 Sources of Magnetic Fields"
-          },
-          {
-            "section": "theory",
-            "cell": 1,
-            "evidence": "heading: Theory and mathematical background"
-          },
-          {
-            "section": "imports/config",
-            "cell": 2,
-            "evidence": "docstring: Imports and configuration for the Biot-Savart companion notebook."
-          },
-          {
-            "section": "USER INPUTS",
-            "cell": 3,
-            "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
-          },
-          {
-            "section": "calculations/solution",
-            "cell": 4,
-            "evidence": "heading: Calculations and solution"
-          },
-          {
-            "section": "visualisations",
-            "cell": 11,
-            "evidence": "heading: Visualisations"
-          },
-          {
-            "section": "interpretation",
-            "cell": 15,
-            "evidence": "heading: Interpretation"
-          },
-          {
-            "section": "additional experiments",
-            "cell": 16,
-            "evidence": "heading: Additional experiments"
-          },
-          {
-            "section": "exercise applications",
-            "cell": 18,
-            "evidence": "heading: Exercise applications"
-          }
-        ],
-        "userInputs": 8,
-        "userInputsCell": 3,
-        "agg": 4607,
-        "pyplot": 4684,
-        "codeCells": 13,
-        "markdownCells": 7
-      },
-      "errors": [],
-      "warnings": []
-    },
-    "project/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb": {
-      "file": "project/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb",
-      "stats": {
-        "cells": 20,
-        "sectionsFound": 9,
-        "sectionOrder": [
-          {
-            "section": "title/introduction",
-            "cell": 0,
-            "evidence": "The Hall Effect and Hall Probes \u2014 Sources of Magnetic Fields"
-          },
-          {
-            "section": "theory",
-            "cell": 1,
-            "evidence": "heading: Theory and mathematical background"
-          },
-          {
-            "section": "imports/config",
-            "cell": 2,
-            "evidence": "docstring: Imports and configuration for the Hall-effect companion notebook."
-          },
-          {
-            "section": "USER INPUTS",
-            "cell": 3,
-            "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
-          },
-          {
-            "section": "calculations/solution",
-            "cell": 4,
-            "evidence": "heading: Calculations and solution"
-          },
-          {
-            "section": "visualisations",
-            "cell": 11,
-            "evidence": "heading: Visualisations"
-          },
-          {
-            "section": "interpretation",
-            "cell": 15,
-            "evidence": "heading: Interpretation"
-          },
-          {
-            "section": "additional experiments",
-            "cell": 16,
-            "evidence": "heading: Additional experiments"
-          },
-          {
-            "section": "exercise applications",
-            "cell": 18,
-            "evidence": "heading: Exercise applications"
-          }
-        ],
-        "userInputs": 6,
-        "userInputsCell": 3,
-        "agg": 4454,
-        "pyplot": 4531,
-        "codeCells": 13,
-        "markdownCells": 7
-      },
-      "errors": [],
-      "warnings": []
-    },
-    "project/notebooks/Gravitation/gravitation_orbits.ipynb": {
-      "file": "project/notebooks/Gravitation/gravitation_orbits.ipynb",
-      "stats": {
-        "cells": 22,
-        "sectionsFound": 9,
-        "sectionOrder": [
-          {
-            "section": "title/introduction",
-            "cell": 0,
-            "evidence": "Gravitation \u2014 non-dimensional orbits (companion notebook)"
-          },
-          {
-            "section": "theory",
-            "cell": 1,
-            "evidence": "heading: Theory and mathematical background"
-          },
-          {
-            "section": "imports/config",
-            "cell": 2,
-            "evidence": "structural: first code cell with an import"
-          },
-          {
-            "section": "USER INPUTS",
-            "cell": 3,
-            "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
-          },
-          {
-            "section": "calculations/solution",
-            "cell": 6,
-            "evidence": "heading: Calculations and solution"
-          },
-          {
-            "section": "visualisations",
-            "cell": 10,
-            "evidence": "heading: Visualisations"
-          },
-          {
-            "section": "interpretation",
             "cell": 14,
-            "evidence": "heading: Interpretation"
+            "evidence": "heading: Visualisations"
+          },
+          {
+            "section": "interpretation",
+            "cell": 18,
+            "evidence": "heading: Interpretation \u2014 what these six exercises are actually testing"
           },
           {
             "section": "additional experiments",
-            "cell": 15,
+            "cell": 19,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 17,
-            "evidence": "heading: Exercise applications"
+            "cell": 24,
+            "evidence": "heading: Exercise applications \u2014 how to use this material"
           }
         ],
-        "userInputs": 8,
-        "userInputsCell": 3,
-        "agg": 3522,
-        "pyplot": 3602,
-        "codeCells": 14,
-        "markdownCells": 8
+        "userInputs": 20,
+        "userInputsCell": 6,
+        "agg": 8559,
+        "pyplot": 8644,
+        "codeCells": 16,
+        "markdownCells": 9
       },
       "errors": [],
       "warnings": []
     },
-    "project/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb": {
-      "file": "project/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb",
+    "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb": {
+      "file": "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
       "stats": {
-        "cells": 36,
+        "cells": 25,
         "sectionsFound": 9,
         "sectionOrder": [
           {
             "section": "title/introduction",
-            "cell": 0,
-            "evidence": "Driven, damped oscillations and the resonance curve"
+            "cell": 1,
+            "evidence": "Generators and Electric Motors - Worked Course Exercises (DTU 10060 Physics, PG)"
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 3,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
-            "evidence": "structural: first code cell with an import"
+            "cell": 4,
+            "evidence": "heading: Imports and configuration"
           },
           {
             "section": "USER INPUTS",
-            "cell": 6,
+            "cell": 7,
             "evidence": "heading: USER INPUTS"
           },
           {
@@ -1648,69 +1404,69 @@
           },
           {
             "section": "visualisations",
-            "cell": 16,
+            "cell": 14,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 21,
+            "cell": 18,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 22,
+            "cell": 19,
             "evidence": "heading: Additional experiments"
           },
           {
             "section": "exercise applications",
-            "cell": 28,
+            "cell": 21,
             "evidence": "heading: Exercise applications"
           }
         ],
-        "userInputs": 10,
-        "userInputsCell": 7,
-        "agg": 9445,
-        "pyplot": 9535,
-        "codeCells": 25,
-        "markdownCells": 11
+        "userInputs": 52,
+        "userInputsCell": 8,
+        "agg": 8851,
+        "pyplot": 8933,
+        "codeCells": 13,
+        "markdownCells": 12
       },
       "errors": [],
       "warnings": []
     },
-    "project/notebooks/Kinematics/kinematics-1d_exercises.ipynb": {
-      "file": "project/notebooks/Kinematics/kinematics-1d_exercises.ipynb",
+    "project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb": {
+      "file": "project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb",
       "stats": {
-        "cells": 24,
+        "cells": 21,
         "sectionsFound": 9,
         "sectionOrder": [
           {
             "section": "title/introduction",
             "cell": 0,
-            "evidence": "Kinematics in One Dimension \u2014 Worked Exercises"
+            "evidence": "The Biot\u2013Savart Integral \u2014 Sources of Magnetic Fields"
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 2,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
-            "evidence": "docstring: Imports and configuration for the worked-exercises notebook."
+            "cell": 3,
+            "evidence": "docstring: Imports and configuration for the Biot-Savart companion notebook."
           },
           {
             "section": "USER INPUTS",
-            "cell": 3,
+            "cell": 4,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 4,
+            "cell": 5,
             "evidence": "heading: Calculations and solution"
           },
           {
             "section": "visualisations",
-            "cell": 14,
+            "cell": 12,
             "evidence": "heading: Visualisations"
           },
           {
@@ -1729,12 +1485,260 @@
             "evidence": "heading: Exercise applications"
           }
         ],
-        "userInputs": 10,
-        "userInputsCell": 3,
-        "agg": 4303,
-        "pyplot": 4380,
+        "userInputs": 8,
+        "userInputsCell": 4,
+        "agg": 9680,
+        "pyplot": 9757,
+        "codeCells": 13,
+        "markdownCells": 8
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "project/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb": {
+      "file": "project/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb",
+      "stats": {
+        "cells": 21,
+        "sectionsFound": 9,
+        "sectionOrder": [
+          {
+            "section": "title/introduction",
+            "cell": 0,
+            "evidence": "The Hall Effect and Hall Probes \u2014 Sources of Magnetic Fields"
+          },
+          {
+            "section": "theory",
+            "cell": 2,
+            "evidence": "heading: Theory and mathematical background"
+          },
+          {
+            "section": "imports/config",
+            "cell": 3,
+            "evidence": "docstring: Imports and configuration for the Hall-effect companion notebook."
+          },
+          {
+            "section": "USER INPUTS",
+            "cell": 4,
+            "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
+          },
+          {
+            "section": "calculations/solution",
+            "cell": 5,
+            "evidence": "heading: Calculations and solution"
+          },
+          {
+            "section": "visualisations",
+            "cell": 12,
+            "evidence": "heading: Visualisations"
+          },
+          {
+            "section": "interpretation",
+            "cell": 16,
+            "evidence": "heading: Interpretation"
+          },
+          {
+            "section": "additional experiments",
+            "cell": 17,
+            "evidence": "heading: Additional experiments"
+          },
+          {
+            "section": "exercise applications",
+            "cell": 19,
+            "evidence": "heading: Exercise applications"
+          }
+        ],
+        "userInputs": 6,
+        "userInputsCell": 4,
+        "agg": 9432,
+        "pyplot": 9509,
+        "codeCells": 13,
+        "markdownCells": 8
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "project/notebooks/Gravitation/gravitation_orbits.ipynb": {
+      "file": "project/notebooks/Gravitation/gravitation_orbits.ipynb",
+      "stats": {
+        "cells": 25,
+        "sectionsFound": 9,
+        "sectionOrder": [
+          {
+            "section": "title/introduction",
+            "cell": 0,
+            "evidence": "Gravitation \u2014 non-dimensional orbits (companion notebook)"
+          },
+          {
+            "section": "theory",
+            "cell": 4,
+            "evidence": "heading: Theory and mathematical background"
+          },
+          {
+            "section": "imports/config",
+            "cell": 5,
+            "evidence": "structural: first code cell with an import"
+          },
+          {
+            "section": "USER INPUTS",
+            "cell": 6,
+            "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
+          },
+          {
+            "section": "calculations/solution",
+            "cell": 9,
+            "evidence": "heading: Calculations and solution"
+          },
+          {
+            "section": "visualisations",
+            "cell": 13,
+            "evidence": "heading: Visualisations"
+          },
+          {
+            "section": "interpretation",
+            "cell": 17,
+            "evidence": "heading: Interpretation"
+          },
+          {
+            "section": "additional experiments",
+            "cell": 18,
+            "evidence": "heading: Additional experiments"
+          },
+          {
+            "section": "exercise applications",
+            "cell": 20,
+            "evidence": "heading: Exercise applications"
+          }
+        ],
+        "userInputs": 8,
+        "userInputsCell": 6,
+        "agg": 9149,
+        "pyplot": 9229,
         "codeCells": 14,
-        "markdownCells": 10
+        "markdownCells": 11
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "project/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb": {
+      "file": "project/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb",
+      "stats": {
+        "cells": 38,
+        "sectionsFound": 9,
+        "sectionOrder": [
+          {
+            "section": "title/introduction",
+            "cell": 0,
+            "evidence": "Driven, damped oscillations and the resonance curve"
+          },
+          {
+            "section": "theory",
+            "cell": 3,
+            "evidence": "heading: Theory and mathematical background"
+          },
+          {
+            "section": "imports/config",
+            "cell": 4,
+            "evidence": "structural: first code cell with an import"
+          },
+          {
+            "section": "USER INPUTS",
+            "cell": 8,
+            "evidence": "heading: USER INPUTS"
+          },
+          {
+            "section": "calculations/solution",
+            "cell": 11,
+            "evidence": "heading: Calculations and solution"
+          },
+          {
+            "section": "visualisations",
+            "cell": 18,
+            "evidence": "heading: Visualisations"
+          },
+          {
+            "section": "interpretation",
+            "cell": 23,
+            "evidence": "heading: Interpretation"
+          },
+          {
+            "section": "additional experiments",
+            "cell": 24,
+            "evidence": "heading: Additional experiments"
+          },
+          {
+            "section": "exercise applications",
+            "cell": 30,
+            "evidence": "heading: Exercise applications"
+          }
+        ],
+        "userInputs": 10,
+        "userInputsCell": 9,
+        "agg": 14666,
+        "pyplot": 14756,
+        "codeCells": 25,
+        "markdownCells": 13
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "project/notebooks/Kinematics/kinematics-1d_exercises.ipynb": {
+      "file": "project/notebooks/Kinematics/kinematics-1d_exercises.ipynb",
+      "stats": {
+        "cells": 25,
+        "sectionsFound": 9,
+        "sectionOrder": [
+          {
+            "section": "title/introduction",
+            "cell": 0,
+            "evidence": "Kinematics in One Dimension \u2014 Worked Exercises"
+          },
+          {
+            "section": "theory",
+            "cell": 2,
+            "evidence": "heading: Theory and mathematical background"
+          },
+          {
+            "section": "imports/config",
+            "cell": 3,
+            "evidence": "docstring: Imports and configuration for the worked-exercises notebook."
+          },
+          {
+            "section": "USER INPUTS",
+            "cell": 4,
+            "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
+          },
+          {
+            "section": "calculations/solution",
+            "cell": 5,
+            "evidence": "heading: Calculations and solution"
+          },
+          {
+            "section": "visualisations",
+            "cell": 15,
+            "evidence": "heading: Visualisations"
+          },
+          {
+            "section": "interpretation",
+            "cell": 17,
+            "evidence": "heading: Interpretation"
+          },
+          {
+            "section": "additional experiments",
+            "cell": 18,
+            "evidence": "heading: Additional experiments"
+          },
+          {
+            "section": "exercise applications",
+            "cell": 20,
+            "evidence": "heading: Exercise applications"
+          }
+        ],
+        "userInputs": 10,
+        "userInputsCell": 4,
+        "agg": 9811,
+        "pyplot": 9888,
+        "codeCells": 14,
+        "markdownCells": 11
       },
       "errors": [],
       "warnings": []
@@ -1742,7 +1746,7 @@
     "project/notebooks/Kinematics/kinematics-1d_numpy_primer.ipynb": {
       "file": "project/notebooks/Kinematics/kinematics-1d_numpy_primer.ipynb",
       "stats": {
-        "cells": 32,
+        "cells": 34,
         "sectionsFound": 9,
         "sectionOrder": [
           {
@@ -1752,51 +1756,51 @@
           },
           {
             "section": "theory",
-            "cell": 1,
+            "cell": 3,
             "evidence": "heading: Theory and mathematical background"
           },
           {
             "section": "imports/config",
-            "cell": 2,
+            "cell": 4,
             "evidence": "docstring: Imports and configuration for the numpy primer."
           },
           {
             "section": "USER INPUTS",
-            "cell": 3,
+            "cell": 5,
             "evidence": "banner: USER INPUTS  \u2014 edit these values and re-run this cell"
           },
           {
             "section": "calculations/solution",
-            "cell": 4,
+            "cell": 6,
             "evidence": "heading: Calculations and solution \u2014 the numpy operations"
           },
           {
             "section": "visualisations",
-            "cell": 18,
+            "cell": 20,
             "evidence": "heading: Visualisations"
           },
           {
             "section": "interpretation",
-            "cell": 20,
+            "cell": 22,
             "evidence": "heading: Interpretation"
           },
           {
             "section": "additional experiments",
-            "cell": 21,
+            "cell": 23,
             "evidence": "heading: Additional experiments \u2014 the same array operations implement the kinematics helpers"
           },
           {
             "section": "exercise applications",
-            "cell": 25,
+            "cell": 27,
             "evidence": "heading: Exercise applications"
           }
         ],
         "userInputs": 9,
-        "userInputsCell": 3,
-        "agg": 4036,
-        "pyplot": 4113,
+        "userInputsCell": 5,
+        "agg": 8451,
+        "pyplot": 8528,
         "codeCells": 18,
-        "markdownCells": 14
+        "markdownCells": 16
       },
       "errors": [],
       "warnings": []

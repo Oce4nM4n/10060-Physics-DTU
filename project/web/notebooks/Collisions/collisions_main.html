@@ -7791,57 +7791,71 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Collisions-and-Momentum">Collisions and Momentum<a class="anchor-link" href="#Collisions-and-Momentum">¶</a></h1><p><strong>DTU 10060 Physics (PG) — Spring 2026</strong>
-Topic website: <a href="../../topics/collisions/index.html">Collisions and Momentum</a></p>
-<h2 id="What-this-topic-is">What this topic is<a class="anchor-link" href="#What-this-topic-is">¶</a></h2><p>Lectures 1–9 treated a <strong>single body</strong>: its position, its velocity, its energy.
-Lecture 10 (<em>Stød og impulsbevarelse</em>) changes the unit of analysis to a <strong>system</strong>.
-The whole lecture hangs on one claim:</p>
+<h1 id="Collisions-and-Momentum">Collisions and Momentum<a class="anchor-link" href="#Collisions-and-Momentum">¶</a></h1><p><strong>DTU 10060 Physics (PG) — Spring 2026</strong> Topic website: <a href="../../topics/collisions/index.html">Collisions and Momentum</a></p>
+<h2 id="What-this-topic-is">What this topic is<a class="anchor-link" href="#What-this-topic-is">¶</a></h2><p>Lectures 1–9 treated a <strong>single body</strong>: its position, its velocity, its energy. Lecture 10 (<em>Stød og impulsbevarelse</em>) changes the unit of analysis to a <strong>system</strong>. The whole lecture hangs on one claim:</p>
 <blockquote>
-<p>When two bodies interact, the interaction forces are <em>internal</em> and equal-and-opposite,
-so the total momentum of the pair is unchanged.</p>
+<p>When two bodies interact, the interaction forces are <em>internal</em> and equal-and-opposite, so the total momentum of the pair is unchanged.</p>
 </blockquote>
-<p>Impulse, average impact force, the three collision types and the elastic-collision
-algebra are all consequences of that claim plus the energy statement that tells the
-collision types apart.</p>
+<p>Impulse, average impact force, the three collision types and the elastic-collision algebra are all consequences of that claim plus the energy statement that tells the collision types apart.</p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to</p>
 <ol>
-<li><strong>compute an impulse from a force–time graph</strong> (the area under the curve) and turn it
-into a velocity change, and explain why a soft and a hard crash deliver the <em>same</em>
-impulse but very different average forces;</li>
-<li><strong>apply momentum conservation in 1D and 2D</strong>, component by component, and say when it
-is valid (isolated system) and when it is not;</li>
-<li><strong>distinguish elastic, inelastic and sticking outcomes</strong>, and predict the outcome of a
-two-body collision from masses, velocities and (for real collisions) the coefficient of
-restitution.</li>
+<li><strong>compute an impulse from a force–time graph</strong> (the area under the curve) and turn it into a velocity change, and explain why a soft and a hard crash deliver the <em>same</em> impulse but very different average forces;</li>
+<li><strong>apply momentum conservation in 1D and 2D</strong>, component by component, and say when it is valid (isolated system) and when it is not;</li>
+<li><strong>distinguish elastic, inelastic and sticking outcomes</strong>, and predict the outcome of a two-body collision from masses, velocities and (for real collisions) the coefficient of restitution.</li>
 </ol>
 <h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
 <li><strong>Momentum and impulse</strong>: $\vec p=m\vec v$; impulse $\vec J=\int\vec F\,\mathrm dt=\Delta\vec p$ is the area under a force–time graph.</li>
 <li><strong>Momentum conservation</strong>: for an isolated system (net external force zero), total momentum is constant — interaction forces are internal and cancel by Newton's third law.</li>
 <li><strong>Collision types</strong>: elastic (kinetic energy conserved), inelastic (kinetic energy lost), perfectly sticking (maximum kinetic-energy loss consistent with momentum conservation).</li>
-<li><strong>Coefficient of restitution</strong> $e=-(v_{A2}-v_{B2})/(v_{A1}-v_{B1})$: $e=1$ elastic, $e=0$ perfectly sticking, $0<e<1$ inelastic.</li>
+<li><strong>Coefficient of restitution</strong> $e=-(v_{A2}-v_{B2})/(v_{A1}-v_{B1})$: $e=1$ elastic, $e=0$ perfectly sticking, $0&lt;e&lt;1$ inelastic.</li>
 <li><strong>Centre-of-mass frame</strong>: total momentum is zero there, which simplifies two-body collision algebra.</li>
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Momentum</td><td>$\vec p=m\vec v$</td><td>classical, non-relativistic</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Impulse</td><td>$\vec J=\displaystyle\int\vec F\,\mathrm dt=\Delta\vec p$</td><td>force history over the collision interval</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Momentum conservation</td><td>$\sum\vec p_{\text{before}}=\sum\vec p_{\text{after}}$</td><td>isolated system, net external force zero</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>Kinetic energy</td><td>$K=\tfrac12mv^2$</td><td>classical, non-relativistic</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Coefficient of restitution</td><td>$e=-\dfrac{v_{A2}-v_{B2}}{v_{A1}-v_{B1}}$</td><td>one-dimensional collision</td><td><strong>[DEFINITION]</strong></td></tr>
+<tr>
+<td>Momentum</td>
+<td>$\vec p=m\vec v$</td>
+<td>classical, non-relativistic</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Impulse</td>
+<td>$\vec J=\displaystyle\int\vec F\,\mathrm dt=\Delta\vec p$</td>
+<td>force history over the collision interval</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Momentum conservation</td>
+<td>$\sum\vec p_{\text{before}}=\sum\vec p_{\text{after}}$</td>
+<td>isolated system, net external force zero</td>
+<td><strong>[FUNDAMENTAL LAW]</strong></td>
+</tr>
+<tr>
+<td>Kinetic energy</td>
+<td>$K=\tfrac12mv^2$</td>
+<td>classical, non-relativistic</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Coefficient of restitution</td>
+<td>$e=-\dfrac{v_{A2}-v_{B2}}{v_{A1}-v_{B1}}$</td>
+<td>one-dimensional collision</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="Sources-used">Sources used<a class="anchor-link" href="#Sources-used">¶</a></h2><ul>
-<li>Lecture 10 deck (<code>content/Collisions</code>, 10060) and the F2026 impulse deck
-<code>allSlides/Efter_10060_Impuls_F10</code> for the notation (<code>p₁</code> before, <code>p₂</code> after; bodies
-called A, B, C) and for the "smart trick" $v_{A1}-v_{B1}=-(v_{A2}-v_{B2})$.</li>
-<li>The Energy-programme deck <code>content/Collisions/Collisions and Momentum</code> (14 April 2026) for
-the three-way collision taxonomy and the equal-mass 90° rule.</li>
-<li>Course exercise set <code>Exercises and Solutions/Problems_in_chapter_9_Physics.pdf</code> with the
-official answers in <code>Problems_in_chapter_9_solution_Physics.pdf</code> (11 pages) — the
-"official answers" quoted in this notebook are taken from that solutions file.</li>
+<li>Lecture 10 deck (<code>content/Collisions</code>, 10060) and the F2026 impulse deck <code>allSlides/Efter_10060_Impuls_F10</code> for the notation (<code>p₁</code> before, <code>p₂</code> after; bodies called A, B, C) and for the "smart trick" $v_{A1}-v_{B1}=-(v_{A2}-v_{B2})$.</li>
+<li>The Energy-programme deck <code>content/Collisions/Collisions and Momentum</code> (14 April 2026) for the three-way collision taxonomy and the equal-mass 90° rule.</li>
+<li>Course exercise set <code>Exercises and Solutions/Problems_in_chapter_9_Physics.pdf</code> with the official answers in <code>Problems_in_chapter_9_solution_Physics.pdf</code> (11 pages) — the "official answers" quoted in this notebook are taken from that solutions file.</li>
 </ul>
 <h2 id="Notation-and-sign-conventions">Notation and sign conventions<a class="anchor-link" href="#Notation-and-sign-conventions">¶</a></h2><table>
 <thead>
@@ -7894,10 +7908,7 @@ official answers in <code>Problems_in_chapter_9_solution_Physics.pdf</code> (11 
 </tr>
 </tbody>
 </table>
-<p><em>One dimension:</em> the $x$-axis is the line of impact and the <strong>sign of $v$ carries the
-direction</strong>.  <em>Two dimensions:</em> $x$ is east, $y$ is north, and momentum is conserved
-<strong>component by component</strong>.  Throughout, $g = 9.81\ \mathrm{m/s^2}$ (the course default; the
-F2026 deck uses 9.82 in one unrelated example).</p>
+<p><em>One dimension:</em> the $x$-axis is the line of impact and the <strong>sign of $v$ carries the direction</strong>. <em>Two dimensions:</em> $x$ is east, $y$ is north, and momentum is conserved <strong>component by component</strong>. Throughout, $g = 9.81\ \mathrm{m/s^2}$ (the course default; the F2026 deck uses 9.82 in one unrelated example).</p>
 </div>
 </div>
 </div>
@@ -7908,41 +7919,75 @@ F2026 deck uses 9.82 in one unrelated example).</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-collisions">Concept explainer — collisions and momentum</h2>
-<h3 id="explainer-collisions-what">What this concept is</h3>
-<p>Up to now the course has tracked a <strong>single body</strong>. A collision changes the unit of analysis to a <strong>system</strong> of two (or more) bodies that push on each other. The key insight is that those push-forces are internal and equal-and-opposite (Newton's third law), so they cancel when you add the equations for the whole system. As a result the <strong>total momentum</strong> of the pair stays fixed throughout the interaction — before, during and after the collision — provided no outside force interferes. Impulse is the book-keeping of a force history: the area under a force–time curve equals the change in momentum it produces.</p>
-<h3 id="explainer-collisions-why">Why it matters</h3>
-<p>Collisions are everywhere: car crashes, sports, billiards, particle accelerators. The same momentum balance that predicts two carts on a track also underlies rocket propulsion and the safety design of crumple zones (a soft crash and a hard crash deliver the same impulse but very different average forces, because force = impulse / time).</p>
-<h3 id="explainer-collisions-basics">Basics — a worked numeric example</h3>
-<p>Consider a 1 kg cart A moving at 2 m/s that hits a stationary 1 kg cart B in a perfectly elastic head-on collision.</p>
+<h2 id="Concept-explainer-%E2%80%94-collisions-and-momentum">Concept explainer — collisions and momentum<a class="anchor-link" href="#Concept-explainer-%E2%80%94-collisions-and-momentum">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Up to now the course has tracked a <strong>single body</strong>. A collision changes the unit of analysis to a <strong>system</strong> of two (or more) bodies that push on each other. The key insight is that those push-forces are internal and equal-and-opposite (Newton's third law), so they cancel when you add the equations for the whole system. As a result the <strong>total momentum</strong> of the pair stays fixed throughout the interaction — before, during and after the collision — provided no outside force interferes. Impulse is the book-keeping of a force history: the area under a force–time curve equals the change in momentum it produces.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Collisions are everywhere: car crashes, sports, billiards, particle accelerators. The same momentum balance that predicts two carts on a track also underlies rocket propulsion and the safety design of crumple zones (a soft crash and a hard crash deliver the same impulse but very different average forces, because force = impulse / time).</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>Consider a 1 kg cart A moving at 2 m/s that hits a stationary 1 kg cart B in a perfectly elastic head-on collision.</p>
 <p>Momentum: m<sub>A</sub>v<sub>A1</sub> + m<sub>B</sub>v<sub>B1</sub> = (1)(2) + (1)(0) = 2 kg·m/s before.</p>
 <p>For equal masses in a 1-D elastic collision the bodies exchange velocities, so after the collision A stops (v<sub>A2</sub> = 0) and B moves off at 2 m/s. Momentum after: (1)(0) + (1)(2) = 2 kg·m/s — unchanged.</p>
 <p>Kinetic energy: ½(1)(2²) = 2 J before; ½(1)(2²) = 2 J after — also unchanged, which is the definition of elastic.</p>
 <p>Had the carts stuck together (perfectly inelastic), momentum would still give 2 = (1+1)v, so v = 1 m/s, but the kinetic energy after would be ½(2)(1²) = 1 J — half the original energy, turned into heat and sound.</p>
-<h3 id="explainer-collisions-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Isolated system only.</strong> Momentum is conserved only when the net external impulse during the collision is negligible. On a rough table, or over a long push, friction/gravity add an external impulse and momentum is not fixed.</li>
 <li><strong>Kinetic energy is not generally conserved.</strong> It is conserved only in elastic collisions. In real collisions some kinetic energy becomes heat, sound and deformation.</li>
 <li><strong>Coefficient of restitution e.</strong> e = 1 elastic, e = 0 perfectly inelastic, 0 &lt; e &lt; 1 in between; it measures how much of the relative approach speed is recovered as separation speed.</li>
 <li><strong>Two dimensions.</strong> Momentum is conserved component by component. In an elastic collision of equal masses with one initially at rest, the two final velocity vectors are at 90° to each other.</li>
 <li><strong>Centre-of-mass frame.</strong> The CM moves at constant velocity (like a free particle) when no external force acts; switching to the CM frame often makes the collision algebra much simpler.</li>
 </ul>
-<h3 id="explainer-collisions-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\vec p=m\vec v$</td><td>Linear momentum of a body <strong>[DEFINITION]</strong></td><td>kg·m/s</td><td>M L T⁻¹</td></tr>
-<tr><td>$\vec J=\int\vec F\,dt$</td><td>Impulse of a force history (area under F–t curve) <strong>[DEFINITION]</strong></td><td>N·s</td><td>M L T⁻¹</td></tr>
-<tr><td>$F_{\rm av}$</td><td>Average force over an interval <strong>[DEFINITION]</strong></td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$\Delta\vec p$</td><td>Change in momentum, equals impulse <strong>[DEFINITION]</strong></td><td>kg·m/s</td><td>M L T⁻¹</td></tr>
-<tr><td>$e$</td><td>Coefficient of restitution (separation speed / approach speed) <strong>[DEFINITION]</strong></td><td>– (dimensionless)</td><td>1</td></tr>
-<tr><td>$\vec v_{\rm CM}$</td><td>Centre-of-mass velocity of the system <strong>[DEFINITION]</strong></td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$K=\tfrac12mv^2$</td><td>Kinetic energy <strong>[DEFINITION]</strong></td><td>joule (J)</td><td>M L² T⁻²</td></tr>
+<tr>
+<td>$\vec p=m\vec v$</td>
+<td>Linear momentum of a body <strong>[DEFINITION]</strong></td>
+<td>kg·m/s</td>
+<td>M L T⁻¹</td>
+</tr>
+<tr>
+<td>$\vec J=\int\vec F\,dt$</td>
+<td>Impulse of a force history (area under F–t curve) <strong>[DEFINITION]</strong></td>
+<td>N·s</td>
+<td>M L T⁻¹</td>
+</tr>
+<tr>
+<td>$F_{\rm av}$</td>
+<td>Average force over an interval <strong>[DEFINITION]</strong></td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$\Delta\vec p$</td>
+<td>Change in momentum, equals impulse <strong>[DEFINITION]</strong></td>
+<td>kg·m/s</td>
+<td>M L T⁻¹</td>
+</tr>
+<tr>
+<td>$e$</td>
+<td>Coefficient of restitution (separation speed / approach speed) <strong>[DEFINITION]</strong></td>
+<td>– (dimensionless)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>$\vec v_{\rm CM}$</td>
+<td>Centre-of-mass velocity of the system <strong>[DEFINITION]</strong></td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$K=\tfrac12mv^2$</td>
+<td>Kinetic energy <strong>[DEFINITION]</strong></td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-collisions-recap">Quick recap</h3>
-<p>For two interacting bodies with no net external impulse, total momentum $\vec p_{A1}+\vec p_{B1}=\vec p_{A2}+\vec p_{B2}$ is constant — during the collision as well as before and after. Impulse $\vec J=\int\vec F\,dt=\Delta\vec p$ is the force-history book-keeping. Kinetic energy is conserved only in elastic collisions; in inelastic collisions it is lost to heat and deformation, while momentum still holds. Use the centre-of-mass frame to simplify, work component by component in 2-D, and remember that momentum conservation requires an isolated system.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>For two interacting bodies with no net external impulse, total momentum $\vec p_{A1}+\vec p_{B1}=\vec p_{A2}+\vec p_{B2}$ is constant — during the collision as well as before and after. Impulse $\vec J=\int\vec F\,dt=\Delta\vec p$ is the force-history book-keeping. Kinetic energy is conserved only in elastic collisions; in inelastic collisions it is lost to heat and deformation, while momentum still holds. Use the centre-of-mass frame to simplify, work component by component in 2-D, and remember that momentum conservation requires an isolated system.</p>
 </div>
 </div>
 </div>
@@ -7956,42 +8001,22 @@ F2026 deck uses 9.82 in one unrelated example).</p>
 <h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="1.-Momentum,-impulse-and-the-impulse%E2%80%93momentum-theorem">1. Momentum, impulse and the impulse–momentum theorem<a class="anchor-link" href="#1.-Momentum,-impulse-and-the-impulse%E2%80%93momentum-theorem">¶</a></h3><p>$$\vec p = m\vec v,\qquad
 \vec J = \int_{t_1}^{t_2}\vec F(t)\,\mathrm dt = \Delta\vec p = \vec p_2-\vec p_1,
 \qquad \vec F_{\mathrm{av}}\,\Delta t = \Delta\vec p$$</p>
-<p><strong>Validity label:</strong> $\vec p=m\vec v$ and $\vec J=\Delta\vec p$ are DEFINITIONS; the impulse–momentum
-theorem $\int\vec F\,dt=\Delta\vec p$ is a DERIVED FORMULA UNDER ASSUMPTIONS (constant mass, inertial frame).
-The average-force relation is exact as a definition.</p>
-<p>The second identity is Newton's second law integrated over time for a body of <strong>constant
-mass</strong> in an <strong>inertial frame</strong>: $\sum\vec F = m\vec a = \mathrm d\vec p/\mathrm dt$.
-Multiplying by $\mathrm dt$ and integrating gives $\int\vec F\,\mathrm dt = \Delta\vec p$.</p>
-<p><em>Validity.</em> The integral form is exact for any force history. The average-force form is
-exact as the <em>definition</em> of the mean force, but it only predicts a result if the collision
-duration $\Delta t$ is known — knowing $\Delta\vec p$ and $\Delta t$ gives $F_{\mathrm{av}}$,
-never the reverse. The form $\vec F_{\mathrm{av}}\Delta t=\Delta\vec p$ needs a coordinate
-system: impulse is a <strong>vector</strong>, so work component by component.</p>
-<p><em>Physical content.</em> Momentum is the <em>accumulated</em> effect of force; the impulse is the
-book-keeping of a force history. A car brought to rest against a rigid wall and against a
-gelatine tank receives the <strong>same impulse</strong> — the same change of momentum — but the wall
-delivers it in 1 ms and the tank in 100 ms, so the average forces differ by a factor of 100.</p>
+<p><strong>Validity label:</strong> $\vec p=m\vec v$ and $\vec J=\Delta\vec p$ are DEFINITIONS; the impulse–momentum theorem $\int\vec F\,dt=\Delta\vec p$ is a DERIVED FORMULA UNDER ASSUMPTIONS (constant mass, inertial frame). The average-force relation is exact as a definition.</p>
+<p>The second identity is Newton's second law integrated over time for a body of <strong>constant mass</strong> in an <strong>inertial frame</strong>: $\sum\vec F = m\vec a = \mathrm d\vec p/\mathrm dt$. Multiplying by $\mathrm dt$ and integrating gives $\int\vec F\,\mathrm dt = \Delta\vec p$.</p>
+<p><em>Validity.</em> The integral form is exact for any force history. The average-force form is exact as the <em>definition</em> of the mean force, but it only predicts a result if the collision duration $\Delta t$ is known — knowing $\Delta\vec p$ and $\Delta t$ gives $F_{\mathrm{av}}$, never the reverse. The form $\vec F_{\mathrm{av}}\Delta t=\Delta\vec p$ needs a coordinate system: impulse is a <strong>vector</strong>, so work component by component.</p>
+<p><em>Physical content.</em> Momentum is the <em>accumulated</em> effect of force; the impulse is the book-keeping of a force history. A car brought to rest against a rigid wall and against a gelatine tank receives the <strong>same impulse</strong> — the same change of momentum — but the wall delivers it in 1 ms and the tank in 100 ms, so the average forces differ by a factor of 100.</p>
 <h3 id="2.-Conservation-of-linear-momentum">2. Conservation of linear momentum<a class="anchor-link" href="#2.-Conservation-of-linear-momentum">¶</a></h3><p>$$\vec p_{A1}+\vec p_{B1}=\vec p_{A2}+\vec p_{B2}
 \quad\Longleftrightarrow\quad
 m_1\vec v_{01}+m_2\vec v_{02}=m_1\vec v_1+m_2\vec v_2$$</p>
-<p><strong>Validity label:</strong> FUNDAMENTAL LAW — conservation of total linear momentum for an isolated
-system (no net external impulse), in any inertial frame.</p>
-<p><em>Derivation (Newton's third law).</em> Integrate Newton's second law for A and for B over the
-interaction and add: the internal forces cancel <strong>at every instant</strong>, so the total momentum
-is constant — not merely before and after the collision, but <em>during</em> it.</p>
-<p><em>Validity.</em> The system must be <strong>isolated</strong>: no net external force during the collision. In a
-laboratory frame that means a smooth horizontal table, or a collision short enough that
-gravity's impulse is negligible. Momentum is conserved in <strong>every</strong> inertial frame; kinetic
-energy is not. On a rough table the friction impulse is external and must be subtracted.</p>
-<p><em>Misconception.</em> "Momentum is conserved because no force acts during the collision." Large
-forces <strong>do</strong> act; they are internal and cancel in the sum over the system.</p>
+<p><strong>Validity label:</strong> FUNDAMENTAL LAW — conservation of total linear momentum for an isolated system (no net external impulse), in any inertial frame.</p>
+<p><em>Derivation (Newton's third law).</em> Integrate Newton's second law for A and for B over the interaction and add: the internal forces cancel <strong>at every instant</strong>, so the total momentum is constant — not merely before and after the collision, but <em>during</em> it.</p>
+<p><em>Validity.</em> The system must be <strong>isolated</strong>: no net external force during the collision. In a laboratory frame that means a smooth horizontal table, or a collision short enough that gravity's impulse is negligible. Momentum is conserved in <strong>every</strong> inertial frame; kinetic energy is not. On a rough table the friction impulse is external and must be subtracted.</p>
+<p><em>Misconception.</em> "Momentum is conserved because no force acts during the collision." Large forces <strong>do</strong> act; they are internal and cancel in the sum over the system.</p>
 <h3 id="3.-Centre-of-mass-%E2%80%94-the-bridge">3. Centre of mass — the bridge<a class="anchor-link" href="#3.-Centre-of-mass-%E2%80%94-the-bridge">¶</a></h3><p>$$\vec r_{\mathrm{CM}}=\frac{\sum_i m_i\vec r_i}{\sum_i m_i},\qquad
 \vec v_{\mathrm{CM}}=\frac{\sum_i m_i\vec v_i}{M}=\frac{\vec P}{M},\qquad
 M\vec a_{\mathrm{CM}}=\sum_i\vec F_i=\sum\vec F_{\mathrm{ext}}$$</p>
 <p><strong>Validity label:</strong> $\vec r_{\mathrm{CM}}$ and $\vec v_{\mathrm{CM}}$ are [DEFINITIONS] of the centre-of-mass position and velocity; $M\vec a_{\mathrm{CM}}=\sum\vec F_{\mathrm{ext}}$ is [FUNDAMENTAL LAW] (Newton's second law for a system), valid for any system of particles in an inertial frame, internal forces cancelling pairwise.</p>
-<p>The centre of mass is the <strong>mass-weighted</strong> average position (not the geometric centre unless
-the mass is uniformly distributed). It moves as a free particle only when the net external
-force vanishes.</p>
+<p>The centre of mass is the <strong>mass-weighted</strong> average position (not the geometric centre unless the mass is uniformly distributed). It moves as a free particle only when the net external force vanishes.</p>
 <h3 id="4.-The-three-collision-types">4. The three collision types<a class="anchor-link" href="#4.-The-three-collision-types">¶</a></h3><table>
 <thead>
 <tr>
@@ -8022,44 +8047,29 @@ force vanishes.</p>
 </tr>
 </tbody>
 </table>
-<h3 id="5.-Elastic-head-on-collision-(1D)">5. Elastic head-on collision (1D)<a class="anchor-link" href="#5.-Elastic-head-on-collision-(1D)">¶</a></h3><p>Momentum <strong>and</strong> kinetic energy are conserved. Dividing the two conservation equations
-gives the <strong>relative-velocity reversal</strong> (the course's "smart trick")</p>
+<h3 id="5.-Elastic-head-on-collision-(1D)">5. Elastic head-on collision (1D)<a class="anchor-link" href="#5.-Elastic-head-on-collision-(1D)">¶</a></h3><p>Momentum <strong>and</strong> kinetic energy are conserved. Dividing the two conservation equations gives the <strong>relative-velocity reversal</strong> (the course's "smart trick")</p>
 <p>$$v_{A1}-v_{B1}=-(v_{A2}-v_{B2}),$$</p>
 <p>whose closed-form solution is</p>
 <p>$$v_{A2}=\frac{(m_A-m_B)v_{A1}+2m_Bv_{B1}}{m_A+m_B},\qquad
 v_{B2}=\frac{2m_Av_{A1}+(m_B-m_A)v_{B1}}{m_A+m_B}.$$</p>
 <p><strong>Validity label:</strong> $v_{A1}-v_{B1}=-(v_{A2}-v_{B2})$ (relative-velocity reversal) is a [DERIVED FORMULA UNDER ASSUMPTIONS] for a 1-D elastic collision of an isolated system; it is false for non-elastic collisions and does not hold component-wise in 2-D. The closed-form velocities above share the same assumptions.</p>
-<p><em>Validity.</em> Head-on (1D, central) impact, isolated system, elastic, no rotation, no losses.
-The relative-velocity identity is <strong>false</strong> for a non-elastic collision (then
-$v_{A2}-v_{B2}=-e\,(v_{A1}-v_{B1})$) and it does <strong>not</strong> hold component-wise in 2D.</p>
-<p><em>Two limit checks.</em> $m_A=m_B$ → the bodies <strong>exchange velocities</strong>. $m_B\gg m_A$ (ping-pong
-ball against a bowling ball) → $v_{B2}\to 2v_{A1}$, $v_{A2}\to -v_{A1}$.</p>
+<p><em>Validity.</em> Head-on (1D, central) impact, isolated system, elastic, no rotation, no losses. The relative-velocity identity is <strong>false</strong> for a non-elastic collision (then $v_{A2}-v_{B2}=-e\,(v_{A1}-v_{B1})$) and it does <strong>not</strong> hold component-wise in 2D.</p>
+<p><em>Two limit checks.</em> $m_A=m_B$ → the bodies <strong>exchange velocities</strong>. $m_B\gg m_A$ (ping-pong ball against a bowling ball) → $v_{B2}\to 2v_{A1}$, $v_{A2}\to -v_{A1}$.</p>
 <h3 id="6.-Perfectly-inelastic-collision-and-the-CM-decomposition">6. Perfectly inelastic collision and the CM decomposition<a class="anchor-link" href="#6.-Perfectly-inelastic-collision-and-the-CM-decomposition">¶</a></h3><p>$$v_f=\frac{m_Av_{A1}+m_Bv_{B1}}{m_A+m_B},\qquad
 K_i=\frac12 Mv_{\mathrm{CM}}^2+\frac12\mu v_{\mathrm{rel}}^2,\qquad
 K_f=\frac12 Mv_{\mathrm{CM}}^2,\qquad
 \Delta K=-\frac12\mu(1-e^2)v_{\mathrm{rel}}^2$$</p>
 <p><strong>Validity label:</strong> $v_f=\frac{m_Av_{A1}+m_Bv_{B1}}{m_A+m_B}$ is [DERIVED FORMULA UNDER ASSUMPTIONS] (momentum conservation, perfectly inelastic/sticking); $\Delta K=-\tfrac12\mu(1-e^2)v_{\mathrm{rel}}^2$ is [DERIVED FORMULA UNDER ASSUMPTIONS] for any 1-D collision with coefficient of restitution $e$; $\mu=m_Am_B/(m_A+m_B)$ is the [DEFINITION] of reduced mass.</p>
-<p>with $\mu=m_Am_B/(m_A+m_B)$ the <strong>reduced mass</strong> and $v_{\mathrm{rel}}=v_{A1}-v_{B1}$.
-A sticking collision does not destroy the CM kinetic energy — it destroys the <em>relative</em>
-kinetic energy, which is the energy of the internal relative motion.</p>
+<p>with $\mu=m_Am_B/(m_A+m_B)$ the <strong>reduced mass</strong> and $v_{\mathrm{rel}}=v_{A1}-v_{B1}$. A sticking collision does not destroy the CM kinetic energy — it destroys the <em>relative</em> kinetic energy, which is the energy of the internal relative motion.</p>
 <h3 id="7.-Coefficient-of-restitution-and-the-oblique-(2D)-case">7. Coefficient of restitution and the oblique (2D) case<a class="anchor-link" href="#7.-Coefficient-of-restitution-and-the-oblique-(2D)-case">¶</a></h3><p>$$e=\frac{v_{\mathrm{separation}}}{v_{\mathrm{approach}}}
 =\frac{|v_{A2}-v_{B2}|}{|v_{A1}-v_{B1}|},\qquad
 e=1\ \text{elastic},\quad 0&lt;e&lt;1\ \text{inelastic},\quad e=0\ \text{sticking}$$</p>
-<p><strong>Validity label:</strong> $e=\frac{v_{\mathrm{separation}}}{v_{\mathrm{approach}}}$ is a [DEFINITION] of the coefficient of restitution, defined along the line of impact for a 1-D collision; $e$ is empirical (measured). $e=1$ elastic, $0<e<1$ inelastic, $e=0$ sticking.</p>
-<p>$e$ is <strong>empirical</strong> (measured), defined along the line of impact; for an oblique impact it
-characterises the <strong>normal</strong> component only — the tangential component is untouched because
-the contact force acts along the line of centres.</p>
-<p>For <strong>equal masses</strong> in an elastic collision the outgoing velocities are perpendicular,
-$\vec v_{A2}\cdot\vec v_{B2}=0$ (proved by squaring the momentum equation and using energy
-conservation). For unequal masses the rule fails.</p>
+<p><strong>Validity label:</strong> $e=\frac{v_{\mathrm{separation}}}{v_{\mathrm{approach}}}$ is a [DEFINITION] of the coefficient of restitution, defined along the line of impact for a 1-D collision; $e$ is empirical (measured). $e=1$ elastic, $0&lt;e&lt;1$ inelastic, $e=0$ sticking.</p>
+<p>$e$ is <strong>empirical</strong> (measured), defined along the line of impact; for an oblique impact it characterises the <strong>normal</strong> component only — the tangential component is untouched because the contact force acts along the line of centres.</p>
+<p>For <strong>equal masses</strong> in an elastic collision the outgoing velocities are perpendicular, $\vec v_{A2}\cdot\vec v_{B2}=0$ (proved by squaring the momentum equation and using energy conservation). For unequal masses the rule fails.</p>
 <h3 id="Numerical-/-analytical-method-used-here">Numerical / analytical method used here<a class="anchor-link" href="#Numerical-/-analytical-method-used-here">¶</a></h3><ul>
-<li>Closed forms (1D elastic, sticking, COR) are evaluated directly and cross-checked
-against a <strong>sympy</strong> symbolic solution.</li>
-<li>The <em>time evolution</em> of a contact is obtained by integrating the coupled equations of
-motion of two bodies joined by a <strong>massless contact spring</strong> with <code>scipy.integrate.solve_ivp</code>.
-The force is along the line of centres only, so the simulation reproduces the frictionless
-contact model exactly; a damper coefficient switches the simulation from elastic to
-inelastic and yields a measurable coefficient of restitution.</li>
+<li>Closed forms (1D elastic, sticking, COR) are evaluated directly and cross-checked against a <strong>sympy</strong> symbolic solution.</li>
+<li>The <em>time evolution</em> of a contact is obtained by integrating the coupled equations of motion of two bodies joined by a <strong>massless contact spring</strong> with <code>scipy.integrate.solve_ivp</code>. The force is along the line of centres only, so the simulation reproduces the frictionless contact model exactly; a damper coefficient switches the simulation from elastic to inelastic and yields a measurable coefficient of restitution.</li>
 <li>Impulses are obtained from force histories with <code>numpy.trapezoid</code> (trapezoidal rule).</li>
 </ul>
 </div>
@@ -8098,8 +8108,8 @@ inelastic and yields a measurable coefficient of restitution.</li>
 <span class="n">NOTEBOOK_DIR</span> <span class="o">=</span> <span class="n">find_notebook_dir</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">())</span>
 <span class="n">FIG_DIR</span> <span class="o">=</span> <span class="n">NOTEBOOK_DIR</span> <span class="o">/</span> <span class="s2">"figures"</span>
 <span class="n">FIG_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"notebook directory : </span><span class="si">{</span><span class="n">NOTEBOOK_DIR</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"figures directory  : </span><span class="si">{</span><span class="n">FIG_DIR</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"notebook directory : </span><span class="si">{</span><span class="n">NOTEBOOK_DIR</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">NOTEBOOK_DIR</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"figures directory  : </span><span class="si">{</span><span class="n">FIG_DIR</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">NOTEBOOK_DIR</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"numpy </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">, sympy </span><span class="si">{</span><span class="n">sp</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">, matplotlib </span><span class="si">{</span><span class="n">plt</span><span class="o">.</span><span class="n">matplotlib</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -8113,8 +8123,8 @@ inelastic and yields a measurable coefficient of restitution.</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>notebook directory : /Users/ayushman/02-Resources/Physics/project/notebooks/Collisions
-figures directory  : /Users/ayushman/02-Resources/Physics/project/notebooks/Collisions/figures
+<pre>notebook directory : notebooks/Collisions
+figures directory  : notebooks/Collisions/figures
 numpy 2.4.6, sympy 1.14.0, matplotlib 3.10.9
 </pre>
 </div>
@@ -8579,7 +8589,7 @@ m*Delta v                  = 75.000000 kg*m/s  (must equal J)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64201/181599452.py:40: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98230/181599452.py:40: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8762,7 +8772,7 @@ outgoing angle between v_A2 and v_B2 = 109.1066 deg  (masses 1.0 kg and 4.0 kg -
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64201/3396795191.py:26: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98230/3396795191.py:26: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -8958,7 +8968,7 @@ relative-velocity identity  v_A2 - v_B2 + (v_A1 - v_B1) = 0  (must be 0)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64201/246845604.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98230/246845604.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9091,7 +9101,7 @@ CM decomposition of K_i:
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64201/2675351731.py:24: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98230/2675351731.py:24: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9220,7 +9230,7 @@ CM momentum  : m_A v'_A + m_B v'_B = +0.000e+00 kg*m/s (must be 0)
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64201/1928026306.py:22: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98230/1928026306.py:22: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9470,7 +9480,7 @@ masses 1 : 4.0 : outgoing angle = 91.2003 .. 176.6691 deg
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64201/3260821463.py:19: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98230/3260821463.py:19: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9687,7 +9697,7 @@ Every damped simulation agrees with the closed-form COR solution.
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64201/1667944746.py:26: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98230/1667944746.py:26: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9821,7 +9831,7 @@ computed above and does not re-run any simulation.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64201/1763093183.py:49: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98230/1763093183.py:49: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>

@@ -7791,39 +7791,63 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-generators-motors-exercises">Concept explainer — generators and motors in worked exercises</h2>
-<h3 id="explainer-generators-motors-exercises-what">What this concept is</h3>
-<p>This notebook applies generator and motor theory to representative course problems. A generator turns rotation into electricity through changing flux, $\mathcal E=NBA\omega\sin(\omega t)$; a motor turns electricity into rotation through torque $\tau=NIAB\sin\theta$, limited by back EMF $\mathcal E_{\rm back}$ so that $I=(V-\mathcal E_{\rm back})/R$. The exercises practise computing peak and rms EMF, torque at a given coil angle, startup versus running current, and the effect of turn count, field strength and speed on output.</p>
-<h3 id="explainer-generators-motors-exercises-why">Why it matters</h3>
-<p>Working through numbers builds the intuition that engineers use when sizing a generator for a target voltage, choosing a motor for a required torque, or estimating a motor's running current. It also reveals the practical trade-offs: more turns or a stronger field raises EMF but costs more and adds resistance; faster rotation raises EMF but also back EMF and losses.</p>
-<h3 id="explainer-generators-motors-exercises-basics">Basics — a worked numeric example</h3>
-<p>A generator coil: $N=200$ turns, $A=0.015$ m², $B=0.40$ T, spinning at $f=50$ Hz. Find peak and rms EMF.</p>
+<h2 id="Concept-explainer-%E2%80%94-generators-and-motors-in-worked-exercises">Concept explainer — generators and motors in worked exercises<a class="anchor-link" href="#Concept-explainer-%E2%80%94-generators-and-motors-in-worked-exercises">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>This notebook applies generator and motor theory to representative course problems. A generator turns rotation into electricity through changing flux, $\mathcal E=NBA\omega\sin(\omega t)$; a motor turns electricity into rotation through torque $\tau=NIAB\sin\theta$, limited by back EMF $\mathcal E_{\rm back}$ so that $I=(V-\mathcal E_{\rm back})/R$. The exercises practise computing peak and rms EMF, torque at a given coil angle, startup versus running current, and the effect of turn count, field strength and speed on output.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Working through numbers builds the intuition that engineers use when sizing a generator for a target voltage, choosing a motor for a required torque, or estimating a motor's running current. It also reveals the practical trade-offs: more turns or a stronger field raises EMF but costs more and adds resistance; faster rotation raises EMF but also back EMF and losses.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A generator coil: $N=200$ turns, $A=0.015$ m², $B=0.40$ T, spinning at $f=50$ Hz. Find peak and rms EMF.</p>
 <p>$\omega=2\pi f=2\pi(50)=314$ rad/s.</p>
 <p>Peak EMF: $\mathcal E_0=NBA\omega=(200)(0.40)(0.015)(314)=(1.2)(314)=377$ V.</p>
 <p>RMS: $\mathcal E_{\rm rms}=377/\sqrt{2}=267$ V.</p>
 <p>If instead the same coil is used as a motor connected to $V=240$ V with $R=4\,\Omega$ and running back EMF $\mathcal E_{\rm back}=200$ V, the running current is $I=(240-200)/4=10$ A. At startup ($\mathcal E_{\rm back}=0$) it would be $I=240/4=60$ A — six times larger, which is why motors need soft starters.</p>
-<h3 id="explainer-generators-motors-exercises-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Peak versus rms.</strong> $\mathcal E_0$ is the maximum; rms is $\mathcal E_0/\sqrt2$ for a sine and is what AC meters read. Do not confuse them when rating devices.</li>
 <li><strong>Back EMF depends on speed.</strong> It is zero at startup and grows with speed, so a motor's current falls as it comes up to speed.</li>
 <li><strong>Torque angle.</strong> $\tau=NIAB\sin\theta$ is zero when the coil is aligned with the field; real motors keep torque smooth with multiple coils and commutation.</li>
 <li><strong>AC versus DC.</strong> A plain rotating coil yields AC; a commutator rectifies it. Grid and most generators are AC.</li>
 <li><strong>Resistance matters.</strong> The coil's own $R$ drops voltage ($IR$) and creates $I^2R$ losses, reducing efficiency and output.</li>
 </ul>
-<h3 id="explainer-generators-motors-exercises-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\mathcal E_0=NBA\omega$</td><td>Peak EMF of a rotating coil <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
-<tr><td>$\mathcal E_{\rm rms}=\mathcal E_0/\sqrt2$</td><td>Root-mean-square AC EMF <strong>[MATHEMATICAL IDENTITY]</strong></td><td>volt (V)</td><td>M L² T⁻³ I⁻¹</td></tr>
-<tr><td>$\tau=NIAB\sin\theta$</td><td>Torque on a motor coil <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>N·m</td><td>M L² T⁻²</td></tr>
-<tr><td>$I=(V-\mathcal E_{\rm back})/R$</td><td>Motor current with back EMF <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td><td>ampere (A)</td><td>T I</td></tr>
-<tr><td>$\omega=2\pi f$</td><td>Angular rotation rate <strong>[MATHEMATICAL IDENTITY]</strong></td><td>rad/s</td><td>T⁻¹</td></tr>
+<tr>
+<td>$\mathcal E_0=NBA\omega$</td>
+<td>Peak EMF of a rotating coil <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>volt (V)</td>
+<td>M L² T⁻³ I⁻¹</td>
+</tr>
+<tr>
+<td>$\mathcal E_{\rm rms}=\mathcal E_0/\sqrt2$</td>
+<td>Root-mean-square AC EMF <strong>[MATHEMATICAL IDENTITY]</strong></td>
+<td>volt (V)</td>
+<td>M L² T⁻³ I⁻¹</td>
+</tr>
+<tr>
+<td>$\tau=NIAB\sin\theta$</td>
+<td>Torque on a motor coil <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>N·m</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$I=(V-\mathcal E_{\rm back})/R$</td>
+<td>Motor current with back EMF <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+<td>ampere (A)</td>
+<td>T I</td>
+</tr>
+<tr>
+<td>$\omega=2\pi f$</td>
+<td>Angular rotation rate <strong>[MATHEMATICAL IDENTITY]</strong></td>
+<td>rad/s</td>
+<td>T⁻¹</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-generators-motors-exercises-recap">Quick recap</h3>
-<p>Generator exercises use $\mathcal E_0=NBA\omega$ (peak) and rms $=\mathcal E_0/\sqrt2$; motor exercises use $\tau=NIAB\sin\theta$ and $I=(V-\mathcal E_{\rm back})/R$. Back EMF grows with speed, so startup current is large and running current smaller. Keep peak/rms distinct, remember torque vanishes at coil-field alignment, and include coil resistance for realistic efficiency.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Generator exercises use $\mathcal E_0=NBA\omega$ (peak) and rms $=\mathcal E_0/\sqrt2$; motor exercises use $\tau=NIAB\sin\theta$ and $I=(V-\mathcal E_{\rm back})/R$. Back EMF grows with speed, so startup current is large and running current smaller. Keep peak/rms distinct, remember torque vanishes at coil-field alignment, and include coil resistance for realistic efficiency.</p>
 </div>
 </div>
 </div>
@@ -7905,17 +7929,46 @@ answer of the solution file is printed next to it.</p>
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Flux through a rotating coil</td><td>$\Phi_B=NBA\cos(\omega t)$</td><td>uniform $\mathbf B$, steady rotation</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Generator EMF</td><td>$\mathcal E=NBA\omega\sin(\omega t)$, peak $\mathcal E_0=NBA\omega$</td><td>uniform $\mathbf B$, constant angular speed</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>RMS AC EMF</td><td>$\mathcal E_{\text{rms}}=\mathcal E_0/\sqrt2$</td><td>sinusoidal AC</td><td><strong>[MATHEMATICAL IDENTITY]</strong></td></tr>
-<tr><td>Torque on a current coil</td><td>$\tau=NIAB\sin\theta$</td><td>$N$-turn coil in uniform $\mathbf B$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Motor current with back EMF</td><td>$I=(V-\mathcal E_{\text{back}})/R$</td><td>motor with coil resistance $R$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr>
+<td>Flux through a rotating coil</td>
+<td>$\Phi_B=NBA\cos(\omega t)$</td>
+<td>uniform $\mathbf B$, steady rotation</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Generator EMF</td>
+<td>$\mathcal E=NBA\omega\sin(\omega t)$, peak $\mathcal E_0=NBA\omega$</td>
+<td>uniform $\mathbf B$, constant angular speed</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>RMS AC EMF</td>
+<td>$\mathcal E_{\text{rms}}=\mathcal E_0/\sqrt2$</td>
+<td>sinusoidal AC</td>
+<td><strong>[MATHEMATICAL IDENTITY]</strong></td>
+</tr>
+<tr>
+<td>Torque on a current coil</td>
+<td>$\tau=NIAB\sin\theta$</td>
+<td>$N$-turn coil in uniform $\mathbf B$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Motor current with back EMF</td>
+<td>$I=(V-\mathcal E_{\text{back}})/R$</td>
+<td>motor with coil resistance $R$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
 </tbody>
 </table>
-</div>
 </div>
 </div>
 </div>

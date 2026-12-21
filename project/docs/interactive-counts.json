@@ -16,13 +16,14 @@
     },
     "electric-charges-fields": {
       "slug": "electric-charges-fields",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
         "coulomb-force",
         "field-superposition",
         "surface-field",
         "pair-energy",
-        "uniform-field-motion"
+        "uniform-field-motion",
+        "null-points"
       ],
       "failedCalculators": [],
       "simulations": 3,
@@ -30,13 +31,14 @@
     },
     "electric-potential-currents": {
       "slug": "electric-potential-currents",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
         "calc-point-charge-potential",
         "calc-ohm-resistance",
         "calc-drift-velocity",
         "calc-joule-power",
-        "calc-field-from-potential"
+        "calc-field-from-potential",
+        "calc-hvdc-line-loss"
       ],
       "failedCalculators": [],
       "simulations": 3,
@@ -72,13 +74,14 @@
     },
     "equations-of-motion": {
       "slug": "equations-of-motion",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
         "oscillator-period-frequency",
         "euler-vs-euler-cromer",
         "linear-drag-terminal-velocity",
         "quadratic-drag-projectile-range",
-        "lennard-jones-oscillator"
+        "lennard-jones-oscillator",
+        "eom-bouncing-ball-restitution"
       ],
       "failedCalculators": [],
       "simulations": 3,
@@ -86,13 +89,14 @@
     },
     "forces": {
       "slug": "forces",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
         "forces-atwood-machine",
         "forces-incline-block",
         "forces-friction-angled-pull",
         "forces-terminal-speed",
-        "forces-three-block-tensions"
+        "forces-three-block-tensions",
+        "forces-banked-with-friction"
       ],
       "failedCalculators": [],
       "simulations": 3,
@@ -142,13 +146,14 @@
     },
     "heat-pumps": {
       "slug": "heat-pumps",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
         "heat-pump-cop-balance",
         "heat-pump-carnot-limit",
         "heat-pump-ph-diagram",
         "heat-pump-scop-season",
-        "heat-pump-gas-comparison"
+        "heat-pump-gas-comparison",
+        "heat-pump-second-law-check"
       ],
       "failedCalculators": [],
       "simulations": 3,
@@ -156,13 +161,14 @@
     },
     "kinematics-1d": {
       "slug": "kinematics-1d",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
         "kinematics1d-braking-distance",
         "kinematics1d-vertical-throw-time",
         "kinematics1d-constant-acceleration",
         "kinematics1d-measure-g",
-        "kinematics1d-closing-gap"
+        "kinematics1d-closing-gap",
+        "kinematics1d-window-transit"
       ],
       "failedCalculators": [],
       "simulations": 3,
@@ -170,13 +176,14 @@
     },
     "kinematics-2d": {
       "slug": "kinematics-2d",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
         "projectile-range-height-time",
         "projectile-launch-speed-to-target",
         "projectile-minimum-speed-for-range",
         "circular-motion-acceleration",
-        "relative-velocity-crosswind"
+        "relative-velocity-crosswind",
+        "falling-target-intercept"
       ],
       "failedCalculators": [],
       "simulations": 3,
@@ -240,13 +247,14 @@
     },
     "sustainability-flywheels": {
       "slug": "sustainability-flywheels",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
         "flywheel-energy-density",
         "flywheel-critical-speed",
         "flywheel-stored-energy",
         "flywheel-vs-gravity",
-        "flywheel-rim-expansion"
+        "flywheel-rim-expansion",
+        "flywheel-self-discharge"
       ],
       "failedCalculators": [],
       "simulations": 3,
@@ -254,8 +262,9 @@
     },
     "thermodynamics": {
       "slug": "thermodynamics",
-      "calculators": 5,
+      "calculators": 6,
       "calculatorIds": [
+        "thermo-adiabatic-endpoint",
         "thermo-ideal-gas-state",
         "thermo-heat-transfer",
         "thermo-pv-cycle-work",
@@ -296,7 +305,7 @@
     }
   },
   "totals": {
-    "calculators": 105,
+    "calculators": 114,
     "simulations": 63
   }
 }

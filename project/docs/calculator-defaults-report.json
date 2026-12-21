@@ -1,6 +1,6 @@
 {
   "pages": 21,
-  "calculators": 105,
+  "calculators": 114,
   "degenerate": [],
   "warningOnDefaults": [
     {
@@ -92,12 +92,20 @@
       "warning": "The arithmetic mean of the COPs is NOT the SCOP: SCOP is a ratio of sums (equivalently an electricity-weighted mean). Here the mean would be 3.6 while the SCOP is 3.428."
     },
     {
+      "id": "heat-pump-second-law-check",
+      "warning": "The operating point is thermodynamically possible."
+    },
+    {
       "id": "kinematics1d-vertical-throw-time",
       "warning": "The second root $t = -0.2857\\,\\mathrm{s}$ lies **before** the release instant and is discarded; reporting it is the classic error in this question type."
     },
     {
       "id": "kinematics1d-measure-g",
       "warning": "The measured time agrees with the vacuum prediction to within 0.0561 % (1.61 s measured against 1.609 s predicted) \u2014 the fall is consistent with vacuum free fall at the reference value of g."
+    },
+    {
+      "id": "kinematics1d-window-transit",
+      "warning": "The mean speed over the opening (10 m/s) always equals the naive constant-speed value h/\u0394t \u2014 that coincidence is exactly why the shortcut trap is so seductive."
     },
     {
       "id": "magnetic-force-on-charge",
@@ -144,6 +152,14 @@
       "warning": "The other root $\\omega=-\\omega_{\\max}$ is discarded: the wheel must spin in the positive sense."
     },
     {
+      "id": "flywheel-self-discharge",
+      "warning": "The result is an idealized mechanical-storage estimate and excludes generator and power-electronics losses."
+    },
+    {
+      "id": "thermo-adiabatic-endpoint",
+      "warning": "This is an expansion, so the gas does positive work and cools."
+    },
+    {
       "id": "uncertainties-mean-sdom",
       "warning": "Dimensional check: $\\bar{x}$, $\\sigma$ and $\\delta\\bar{x}$ all carry the unit of the measured quantity. Limiting check: the trial scatter $\\sigma = 0.0611$ m/s\u00b2 is 2.45 times the uncertainty of the me"
     },
@@ -174,7 +190,7 @@
     },
     {
       "file": "project/web/topics/electric-charges-fields/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
       "warned": [
         {
@@ -194,7 +210,7 @@
     },
     {
       "file": "project/web/topics/electric-potential-currents/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
       "warned": [],
       "ok": true
@@ -241,7 +257,7 @@
     },
     {
       "file": "project/web/topics/equations-of-motion/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
       "warned": [
         {
@@ -265,7 +281,7 @@
     },
     {
       "file": "project/web/topics/forces/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
       "warned": [],
       "ok": true
@@ -328,19 +344,23 @@
     },
     {
       "file": "project/web/topics/heat-pumps/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
       "warned": [
         {
           "id": "heat-pump-scop-season",
           "warning": "The arithmetic mean of the COPs is NOT the SCOP: SCOP is a ratio of sums (equivalently an electricity-weighted mean). Here the mean would be 3.6 while the SCOP is 3.428."
+        },
+        {
+          "id": "heat-pump-second-law-check",
+          "warning": "The operating point is thermodynamically possible."
         }
       ],
       "ok": true
     },
     {
       "file": "project/web/topics/kinematics-1d/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
       "warned": [
         {
@@ -350,13 +370,17 @@
         {
           "id": "kinematics1d-measure-g",
           "warning": "The measured time agrees with the vacuum prediction to within 0.0561 % (1.61 s measured against 1.609 s predicted) \u2014 the fall is consistent with vacuum free fall at the reference value of g."
+        },
+        {
+          "id": "kinematics1d-window-transit",
+          "warning": "The mean speed over the opening (10 m/s) always equals the naive constant-speed value h/\u0394t \u2014 that coincidence is exactly why the shortcut trap is so seductive."
         }
       ],
       "ok": true
     },
     {
       "file": "project/web/topics/kinematics-2d/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
       "warned": [],
       "ok": true
@@ -434,21 +458,30 @@
     },
     {
       "file": "project/web/topics/sustainability-flywheels/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
       "warned": [
         {
           "id": "flywheel-critical-speed",
           "warning": "The other root $\\omega=-\\omega_{\\max}$ is discarded: the wheel must spin in the positive sense."
+        },
+        {
+          "id": "flywheel-self-discharge",
+          "warning": "The result is an idealized mechanical-storage estimate and excludes generator and power-electronics losses."
         }
       ],
       "ok": true
     },
     {
       "file": "project/web/topics/thermodynamics/index.html",
-      "calculators": 5,
+      "calculators": 6,
       "bad": [],
-      "warned": [],
+      "warned": [
+        {
+          "id": "thermo-adiabatic-endpoint",
+          "warning": "This is an expansion, so the gas does positive work and cools."
+        }
+      ],
       "ok": true
     },
     {

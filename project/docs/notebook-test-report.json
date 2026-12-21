@@ -4,73 +4,73 @@
     {
       "notebook": "project/notebooks/Collisions/collisions_main.ipynb",
       "status": "PASS",
-      "seconds": 6.9,
+      "seconds": 7.2,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/electric-charges-fields_exercises.ipynb",
       "status": "PASS",
-      "seconds": 4.5,
+      "seconds": 4.6,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/electric-charges-fields_main.ipynb",
       "status": "PASS",
-      "seconds": 5.2,
+      "seconds": 5.3,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/electric-potential-currents_main.ipynb",
       "status": "PASS",
-      "seconds": 5.8,
+      "seconds": 6.0,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/electromagnetic-induction_main.ipynb",
       "status": "PASS",
-      "seconds": 5.0,
+      "seconds": 5.3,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/generators-motors_exercises.ipynb",
       "status": "PASS",
-      "seconds": 4.7,
+      "seconds": 4.9,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/generators-motors_main.ipynb",
       "status": "PASS",
-      "seconds": 8.8,
+      "seconds": 9.1,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/magnetic-fields-forces_main.ipynb",
       "status": "PASS",
-      "seconds": 13.8,
+      "seconds": 14.6,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_biot-savart.ipynb",
       "status": "PASS",
-      "seconds": 7.5,
+      "seconds": 8.3,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_hall-effect.ipynb",
       "status": "PASS",
-      "seconds": 4.1,
+      "seconds": 4.2,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Electromagnetism/sources-magnetic-field_main.ipynb",
       "status": "PASS",
-      "seconds": 6.3,
+      "seconds": 6.8,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Energy Conservation/energy-conservation_main.ipynb",
       "status": "PASS",
-      "seconds": 4.8,
+      "seconds": 5.5,
       "errors": []
     },
     {
@@ -82,49 +82,49 @@
     {
       "notebook": "project/notebooks/Forces/forces_main.ipynb",
       "status": "PASS",
-      "seconds": 4.7,
+      "seconds": 5.1,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Gravitation/gravitation_main.ipynb",
       "status": "PASS",
-      "seconds": 5.3,
+      "seconds": 5.6,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Gravitation/gravitation_orbits.ipynb",
       "status": "PASS",
-      "seconds": 4.2,
+      "seconds": 4.4,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Harmonic Motion/harmonic-motion_main.ipynb",
       "status": "PASS",
-      "seconds": 10.6,
+      "seconds": 10.7,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Harmonic Motion/harmonic-motion_resonance.ipynb",
       "status": "PASS",
-      "seconds": 35.4,
+      "seconds": 36.2,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Kinematics/kinematics-1d_exercises.ipynb",
       "status": "PASS",
-      "seconds": 4.4,
+      "seconds": 4.9,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Kinematics/kinematics-1d_main.ipynb",
       "status": "PASS",
-      "seconds": 4.7,
+      "seconds": 5.0,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Kinematics/kinematics-1d_numpy_primer.ipynb",
       "status": "PASS",
-      "seconds": 3.9,
+      "seconds": 4.0,
       "errors": []
     },
     {
@@ -136,7 +136,7 @@
     {
       "notebook": "project/notebooks/Rotation/rotation_main.ipynb",
       "status": "PASS",
-      "seconds": 4.6,
+      "seconds": 4.9,
       "errors": []
     },
     {
@@ -148,31 +148,31 @@
     {
       "notebook": "project/notebooks/Thermodynamics/heat-pumps_main.ipynb",
       "status": "PASS",
-      "seconds": 4.8,
+      "seconds": 4.9,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Thermodynamics/thermodynamics_main.ipynb",
       "status": "PASS",
-      "seconds": 4.9,
+      "seconds": 5.0,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Uncertainties/uncertainties_main.ipynb",
       "status": "PASS",
-      "seconds": 4.9,
+      "seconds": 5.9,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Work and Energy/potential-energy_main.ipynb",
       "status": "PASS",
-      "seconds": 6.4,
+      "seconds": 7.3,
       "errors": []
     },
     {
       "notebook": "project/notebooks/Work and Energy/work-and-energy_main.ipynb",
       "status": "PASS",
-      "seconds": 6.7,
+      "seconds": 7.5,
       "errors": []
     }
   ]

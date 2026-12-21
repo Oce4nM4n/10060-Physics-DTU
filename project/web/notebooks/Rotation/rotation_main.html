@@ -7791,10 +7791,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Rotation,-Torque-and-Angular-Momentum">Rotation, Torque and Angular Momentum<a class="anchor-link" href="#Rotation,-Torque-and-Angular-Momentum">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) -- Lecture 11 <em>Rotation 1</em> (22 April 2026) and Lecture 12 <em>Rotation 2</em> (29 April 2026)
-<strong>Textbook:</strong> University Physics Vol. 1, Chapters 9-11; Formula Booklet chapters 7-8 (moment-of-inertia table)
-<strong>Topic website:</strong> <a href="../../topics/rotation/index.html">Rotation, Torque and Angular Momentum</a>
-<strong>Exercises:</strong> <em>Problems in chapter 10 Physics</em> (6 problems) and <em>Problems in chapter 11 Physics</em> (7 problems)</p>
+<h1 id="Rotation,-Torque-and-Angular-Momentum">Rotation, Torque and Angular Momentum<a class="anchor-link" href="#Rotation,-Torque-and-Angular-Momentum">¶</a></h1><p><strong>Course:</strong> DTU 10060 Physics (PG) -- Lecture 11 <em>Rotation 1</em> (22 April 2026) and Lecture 12 <em>Rotation 2</em> (29 April 2026) <strong>Textbook:</strong> University Physics Vol. 1, Chapters 9-11; Formula Booklet chapters 7-8 (moment-of-inertia table) <strong>Topic website:</strong> <a href="../../topics/rotation/index.html">Rotation, Torque and Angular Momentum</a> <strong>Exercises:</strong> <em>Problems in chapter 10 Physics</em> (6 problems) and <em>Problems in chapter 11 Physics</em> (7 problems)</p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to</p>
 <ol>
 <li>compute the moment of inertia <code>I</code> of standard bodies about a symmetry axis and move it to a <strong>parallel</strong> axis with the Steiner (parallel-axis) theorem;</li>
@@ -7893,8 +7890,7 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p><strong>Sign convention:</strong> counter-clockwise is positive throughout, angles are in radians unless a name ends in <code>_deg</code>,
-and every torque is taken about the axis that the moment of inertia refers to.</p>
+<p><strong>Sign convention:</strong> counter-clockwise is positive throughout, angles are in radians unless a name ends in <code>_deg</code>, and every torque is taken about the axis that the moment of inertia refers to.</p>
 </div>
 </div>
 </div>
@@ -7905,19 +7901,14 @@ and every torque is taken about the axis that the moment of inertia refers to.</
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-rotation">Concept explainer — rotation, torque and angular momentum</h2>
-<h3 id="explainer-rotation-what">What this concept is</h3>
-<p>Rotation extends the ideas of linear motion to bodies that spin about an axis. Angular position $\theta$, angular velocity $\omega = d\theta/dt$ and angular acceleration $\alpha = d\omega/dt$ play the roles of $x$, $v$ and $a$. The rotational analogue of mass is the moment of inertia $I = \sum m_i r_i^2$, which measures how resistant a body is to angular acceleration — mass farther from the axis matters more. Torque $\tau = rF\sin\theta$ is the turning effect of a force about the axis, and rotational Newton's second law states $\tau_{\rm net}=I\alpha$. Angular momentum $L=I\omega$ is conserved when the net external torque is zero. For rolling without slipping, the contact point is instantaneously at rest, giving the constraint $v=\omega r$.</p>
-<h3 id="explainer-rotation-why">Why it matters</h3>
-<p>Wheels, gears, turbines, flywheels and celestial bodies all rotate. The moment of inertia determines how hard a flywheel is to spin up and how much energy it stores; conservation of angular momentum explains why a spinning figure skater speeds up when pulling in her arms; rolling constraints link a car's engine rotation to its road speed. These ideas underlie engines, gyroscopes and planetary orbits.</p>
-<h3 id="explainer-rotation-basics">Basics — a worked numeric example</h3>
-<p>A solid uniform disk of mass $M=2$ kg and radius $R=0.30$ m rotates about its central axis. A constant torque of $3.0$ N·m is applied. Find the angular acceleration and the speed after 4 s starting from rest.</p>
+<h2 id="Concept-explainer-%E2%80%94-rotation,-torque-and-angular-momentum">Concept explainer — rotation, torque and angular momentum<a class="anchor-link" href="#Concept-explainer-%E2%80%94-rotation,-torque-and-angular-momentum">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Rotation extends the ideas of linear motion to bodies that spin about an axis. Angular position $\theta$, angular velocity $\omega = d\theta/dt$ and angular acceleration $\alpha = d\omega/dt$ play the roles of $x$, $v$ and $a$. The rotational analogue of mass is the moment of inertia $I = \sum m_i r_i^2$, which measures how resistant a body is to angular acceleration — mass farther from the axis matters more. Torque $\tau = rF\sin\theta$ is the turning effect of a force about the axis, and rotational Newton's second law states $\tau_{\rm net}=I\alpha$. Angular momentum $L=I\omega$ is conserved when the net external torque is zero. For rolling without slipping, the contact point is instantaneously at rest, giving the constraint $v=\omega r$.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Wheels, gears, turbines, flywheels and celestial bodies all rotate. The moment of inertia determines how hard a flywheel is to spin up and how much energy it stores; conservation of angular momentum explains why a spinning figure skater speeds up when pulling in her arms; rolling constraints link a car's engine rotation to its road speed. These ideas underlie engines, gyroscopes and planetary orbits.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A solid uniform disk of mass $M=2$ kg and radius $R=0.30$ m rotates about its central axis. A constant torque of $3.0$ N·m is applied. Find the angular acceleration and the speed after 4 s starting from rest.</p>
 <p>Moment of inertia of a solid disk about its centre: $I = \tfrac12 MR^2 = \tfrac12(2)(0.30^2) = 0.090$ kg·m².</p>
 <p>Rotational Newton's second law: $\alpha = \tau_{\rm net}/I = 3.0/0.090 = 33.3$ rad/s².</p>
 <p>Angular speed after 4 s from rest: $\omega = \alpha t = 33.3\times4 = 133$ rad/s.</p>
 <p>Tangential speed at the rim: $v = \omega R = 133\times0.30 = 40$ m/s.</p>
-<h3 id="explainer-rotation-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>$I$ depends on the axis.</strong> The same body has different moments of inertia about different axes (e.g. a rod about its end vs its centre). Use the parallel-axis theorem $I = I_{\rm CM}+Md^2$ to shift axes.</li>
 <li><strong>Torque is about a chosen point.</strong> $\tau=rF\sin\theta$ needs a specified pivot; changing the pivot changes torques (though $\tau_{\rm net}=I\alpha$ about the CM or a fixed axis is safest).</li>
 <li><strong>Rolling without slipping vs slipping.</strong> The constraint $v=\omega r$ holds only when there is no slipping; kinetic friction then does no work at the contact point. With slipping, use $f_k=\mu_k N$ and $v\neq\omega r$.</li>
@@ -7925,23 +7916,67 @@ and every torque is taken about the axis that the moment of inertia refers to.</
 <li><strong>Radians, not degrees.</strong> All rotational formulas use radians; $\omega$ in rad/s and $\alpha$ in rad/s².</li>
 <li><strong>Kinetic energy of rotation</strong> is $K=\tfrac12 I\omega^2$, and a rolling object has both translational ($\tfrac12 mv^2$) and rotational ($\tfrac12 I\omega^2$) kinetic energy.</li>
 </ul>
-<h3 id="explainer-rotation-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\theta$</td><td>Angular position</td><td>radian (rad)</td><td>1 (dimensionless)</td></tr>
-<tr><td>$\omega=d\theta/dt$</td><td>Angular velocity</td><td>rad/s</td><td>T⁻¹</td></tr>
-<tr><td>$\alpha=d\omega/dt$</td><td>Angular acceleration</td><td>rad/s²</td><td>T⁻²</td></tr>
-<tr><td>$\tau=rF\sin\theta$</td><td>Torque about an axis</td><td>N·m</td><td>M L² T⁻²</td></tr>
-<tr><td>$I=\sum m_ir_i^2$</td><td>Moment of inertia about an axis</td><td>kg·m²</td><td>M L²</td></tr>
-<tr><td>$\tau_{\rm net}=I\alpha$</td><td>Rotational Newton's second law</td><td>N·m</td><td>M L² T⁻²</td></tr>
-<tr><td>$L=I\omega$</td><td>Angular momentum about an axis</td><td>kg·m²/s</td><td>M L² T⁻¹</td></tr>
-<tr><td>$v=\omega r$</td><td>Rolling-without-slipping constraint</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr>
+<td>$\theta$</td>
+<td>Angular position</td>
+<td>radian (rad)</td>
+<td>1 (dimensionless)</td>
+</tr>
+<tr>
+<td>$\omega=d\theta/dt$</td>
+<td>Angular velocity</td>
+<td>rad/s</td>
+<td>T⁻¹</td>
+</tr>
+<tr>
+<td>$\alpha=d\omega/dt$</td>
+<td>Angular acceleration</td>
+<td>rad/s²</td>
+<td>T⁻²</td>
+</tr>
+<tr>
+<td>$\tau=rF\sin\theta$</td>
+<td>Torque about an axis</td>
+<td>N·m</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$I=\sum m_ir_i^2$</td>
+<td>Moment of inertia about an axis</td>
+<td>kg·m²</td>
+<td>M L²</td>
+</tr>
+<tr>
+<td>$\tau_{\rm net}=I\alpha$</td>
+<td>Rotational Newton's second law</td>
+<td>N·m</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$L=I\omega$</td>
+<td>Angular momentum about an axis</td>
+<td>kg·m²/s</td>
+<td>M L² T⁻¹</td>
+</tr>
+<tr>
+<td>$v=\omega r$</td>
+<td>Rolling-without-slipping constraint</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-rotation-recap">Quick recap</h3>
-<p>Rotation mirrors linear motion with angular position $\theta$, velocity $\omega$ and acceleration $\alpha$. Moment of inertia $I$ is the rotational mass (axis-dependent), torque $\tau=rF\sin\theta$ is the turning effect, and $\tau_{\rm net}=I\alpha$ governs angular acceleration. Angular momentum $L=I\omega$ is conserved with zero net external torque. Rolling without slipping imposes $v=\omega r$. Use radians throughout, pick torques about the CM or a fixed axis, and remember a rolling object carries both translational and rotational kinetic energy.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>Rotation mirrors linear motion with angular position $\theta$, velocity $\omega$ and acceleration $\alpha$. Moment of inertia $I$ is the rotational mass (axis-dependent), torque $\tau=rF\sin\theta$ is the turning effect, and $\tau_{\rm net}=I\alpha$ governs angular acceleration. Angular momentum $L=I\omega$ is conserved with zero net external torque. Rolling without slipping imposes $v=\omega r$. Use radians throughout, pick torques about the CM or a fixed axis, and remember a rolling object carries both translational and rotational kinetic energy.</p>
 </div>
 </div>
 </div>
@@ -7952,20 +7987,13 @@ and every torque is taken about the axis that the moment of inertia refers to.</
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="Angular-kinematics-and-the-radian">Angular kinematics and the radian<a class="anchor-link" href="#Angular-kinematics-and-the-radian">¶</a></h3><p>For a rigid body turning about a fixed axis, every material point sweeps out the same angle <code>theta</code>,
-so the whole body shares one <code>omega = dtheta/dt</code> and one <code>alpha = d omega/dt</code>. Only the <em>linear</em>
-quantities differ between points, and they differ through the radius:</p>
+<h2 id="Theory-and-mathematical-background">Theory and mathematical background<a class="anchor-link" href="#Theory-and-mathematical-background">¶</a></h2><h3 id="Angular-kinematics-and-the-radian">Angular kinematics and the radian<a class="anchor-link" href="#Angular-kinematics-and-the-radian">¶</a></h3><p>For a rigid body turning about a fixed axis, every material point sweeps out the same angle <code>theta</code>, so the whole body shares one <code>omega = dtheta/dt</code> and one <code>alpha = d omega/dt</code>. Only the <em>linear</em> quantities differ between points, and they differ through the radius:</p>
 <p>$$v_t = r\omega,\qquad a_t = r\alpha,\qquad a_{rad} = \omega^2 r .$$</p>
-<p><code>r</code> is the perpendicular distance from the axis to the point. The identity <code>s = r theta</code> (arc
-length = angle x radius) is only true with the angle in <strong>radians</strong>; degrees break it by a factor
-<code>pi/180</code>. The radial acceleration <code>omega^2 r</code> is the <em>radial part</em> of the acceleration only -- for a
-body whose <code>omega</code> changes, the total acceleration is the vector sum <code>sqrt(a_t^2 + a_rad^2)</code>.</p>
+<p><code>r</code> is the perpendicular distance from the axis to the point. The identity <code>s = r theta</code> (arc length = angle x radius) is only true with the angle in <strong>radians</strong>; degrees break it by a factor <code>pi/180</code>. The radial acceleration <code>omega^2 r</code> is the <em>radial part</em> of the acceleration only -- for a body whose <code>omega</code> changes, the total acceleration is the vector sum <code>sqrt(a_t^2 + a_rad^2)</code>.</p>
 <p><strong>Validity label:</strong> $v_t=r\omega$, $a_t=r\alpha$ and $a_{rad}=\omega^2r$ are [DEFINITIONS] of the kinematic quantities of a point on a rigid body rotating about a fixed axis; valid when the angle is measured in radians and $r$ is the perpendicular distance to the axis. The arc-length identity $s=r\theta$ is a [MATHEMATICAL IDENTITY] that holds only when $\theta$ is in radians.</p>
 <h3 id="Moment-of-inertia----the-mass-distribution-scalar">Moment of inertia -- the mass-distribution scalar<a class="anchor-link" href="#Moment-of-inertia----the-mass-distribution-scalar">¶</a></h3><p>$$I = \sum_i m_i r_i^2 \quad\text{(discrete)},\qquad I = \int r_\perp^2\,\rho\,dV \quad\text{(continuous)}.$$</p>
 <p><strong>Validity label:</strong> $I=\sum_i m_ir_i^2$ and $I=\int r_\perp^2\rho\,dV$ are [DEFINITIONS] of the moment of inertia about a chosen axis; valid for a rigid body (fixed mass distribution) rotating about that axis, with $r_\perp$ the perpendicular distance to the axis.</p>
-<p><code>I</code> measures how far the mass sits <em>from the axis</em>, not how much of it there is. A body of mass <code>M</code>
-is dynamically equivalent, for rotation about that axis, to a point mass <code>I</code> sitting at a distance
-<code>sqrt(I/M)</code>.</p>
+<p><code>I</code> measures how far the mass sits <em>from the axis</em>, not how much of it there is. A body of mass <code>M</code> is dynamically equivalent, for rotation about that axis, to a point mass <code>I</code> sitting at a distance <code>sqrt(I/M)</code>.</p>
 <table>
 <thead>
 <tr>
@@ -8022,22 +8050,14 @@ is dynamically equivalent, for rotation about that axis, to a point mass <code>I
 </tr>
 </tbody>
 </table>
-<p><strong>Parallel-axis (Steiner) theorem.</strong> <code>I_P = I_cm + M d^2</code>, where <code>d</code> is the separation between the two
-<strong>parallel</strong> axes. The <code>M d^2</code> term is always an <em>increase</em>: moving the axis away from the centre of
-mass can only make the body harder to spin up. The theorem does <strong>not</strong> apply to perpendicular axes
-and does not apply to a deformable body. A body with a hole is handled by computing the complete
-body, computing the missing piece, and <strong>subtracting</strong> -- the route used by the official Chapter 10
-Problem 2 solution.</p>
+<p><strong>Parallel-axis (Steiner) theorem.</strong> <code>I_P = I_cm + M d^2</code>, where <code>d</code> is the separation between the two <strong>parallel</strong> axes. The <code>M d^2</code> term is always an <em>increase</em>: moving the axis away from the centre of mass can only make the body harder to spin up. The theorem does <strong>not</strong> apply to perpendicular axes and does not apply to a deformable body. A body with a hole is handled by computing the complete body, computing the missing piece, and <strong>subtracting</strong> -- the route used by the official Chapter 10 Problem 2 solution.</p>
 <p><strong>Validity label:</strong> $I_P=I_{cm}+Md^2$ (parallel-axis/Steiner theorem) is a [DERIVED FORMULA UNDER ASSUMPTIONS]; valid for two <strong>parallel</strong> axes of a rigid body, where $d$ is their separation and $I_{cm}$ is about the centre-of-mass axis. It does not apply to perpendicular axes or to a deformable body.</p>
 <h3 id="Torque-and-the-rotational-Newton's-second-law">Torque and the rotational Newton's second law<a class="anchor-link" href="#Torque-and-the-rotational-Newton's-second-law">¶</a></h3><p>$$\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F},\qquad \tau = r F\sin\varphi = F\,\ell ,$$</p>
 <p><strong>Validity label:</strong> $\boldsymbol{\tau}=\mathbf{r}\times\mathbf{F}$ and $\tau=rF\sin\varphi=F\ell$ are [DEFINITIONS] of torque about a chosen axis/origin; $\varphi$ is the angle between $\mathbf r$ and $\mathbf F$, and $\ell=r\sin\varphi$ is the lever arm (perpendicular distance from the axis to the line of action of $F$).</p>
-<p>where <code>l = r sin(varphi)</code> is the <strong>lever arm</strong>: the perpendicular distance from the axis to the line of
-action of <code>F</code>. A force whose line of action passes through the axis has <code>l = 0</code> and produces no
-torque, however large it is.</p>
+<p>where <code>l = r sin(varphi)</code> is the <strong>lever arm</strong>: the perpendicular distance from the axis to the line of action of <code>F</code>. A force whose line of action passes through the axis has <code>l = 0</code> and produces no torque, however large it is.</p>
 <p>$$\sum\tau = I\alpha\qquad\text{(fixed axis, constant }I).$$</p>
 <p><strong>Validity label:</strong> $\sum\tau=I\alpha$ is [FUNDAMENTAL LAW] (rotational Newton's second law); valid for a rigid body rotating about a fixed axis with constant moment of inertia $I$, in an inertial frame, with $\tau$ the net external torque about that axis.</p>
-<p><code>tau</code> is the rotational analogue of force and <code>I</code> the rotational analogue of mass: the <em>same</em> <code>I</code>
-that sets the rotational inertia sets how hard it is to spin up.</p>
+<p><code>tau</code> is the rotational analogue of force and <code>I</code> the rotational analogue of mass: the <em>same</em> <code>I</code> that sets the rotational inertia sets how hard it is to spin up.</p>
 </div>
 </div>
 </div>
@@ -8054,31 +8074,19 @@ W_{rot} = \int \tau\,d\theta = \tau\,\Delta\theta,\qquad P_{rot} = \tau\omega .$
 <p>A rolling body has the split kinetic energy</p>
 <p>$$K_{tot} = \tfrac12 M v_{cm}^2 + \tfrac12 I_{cm}\omega^2 .$$</p>
 <p><strong>Validity label:</strong> $K_{tot}=\tfrac12 Mv_{cm}^2+\tfrac12 I_{cm}\omega^2$ is a [DERIVED FORMULA UNDER ASSUMPTIONS]; valid for a rigid body in general plane motion, split into translation of the centre of mass plus rotation about the centre of mass.</p>
-<p>In <strong>pure rolling</strong> the contact point is instantaneously at rest, so the static friction force does
-<strong>zero</strong> work: the energy method is exact, and friction matters only dynamically (it is what
-provides the torque).</p>
+<p>In <strong>pure rolling</strong> the contact point is instantaneously at rest, so the static friction force does <strong>zero</strong> work: the energy method is exact, and friction matters only dynamically (it is what provides the torque).</p>
 <h3 id="Angular-momentum">Angular momentum<a class="anchor-link" href="#Angular-momentum">¶</a></h3><p>$$\mathbf{L} = \mathbf{r}\times\mathbf{p},\qquad L = I\omega,\qquad \frac{d\mathbf{L}}{dt} = \boldsymbol{\tau}_{ext}.$$</p>
 <p><strong>Validity label:</strong> $\mathbf{L}=\mathbf{r}\times\mathbf{p}$ and $L=I\omega$ are [DEFINITIONS] of angular momentum (about a point / about a fixed axis respectively); $\frac{d\mathbf L}{dt}=\boldsymbol{\tau}_{ext}$ is [FUNDAMENTAL LAW] (angular impulse–momentum), valid about a fixed axis or about the centre of mass in an inertial frame.</p>
-<p>Angular momentum depends on the <strong>line</strong> of motion, not only the speed. Because the net external
-torque is <code>dL/dt</code>, angular momentum about an axis is conserved whenever the net external torque
-about <em>that same axis</em> is zero. This is far weaker than "no external forces": a pivoted rod conserves
-<code>L</code> although the pivot exerts a large external force. Linear momentum is generally <strong>not</strong> conserved
-in such problems, and mechanical energy is <strong>not</strong> conserved in an inelastic impact.</p>
+<p>Angular momentum depends on the <strong>line</strong> of motion, not only the speed. Because the net external torque is <code>dL/dt</code>, angular momentum about an axis is conserved whenever the net external torque about <em>that same axis</em> is zero. This is far weaker than "no external forces": a pivoted rod conserves <code>L</code> although the pivot exerts a large external force. Linear momentum is generally <strong>not</strong> conserved in such problems, and mechanical energy is <strong>not</strong> conserved in an inelastic impact.</p>
 <h3 id="Rolling-without-slipping">Rolling without slipping<a class="anchor-link" href="#Rolling-without-slipping">¶</a></h3><p>$$v_{cm} = R\omega,\qquad a_{cm} = R\alpha,\qquad
 a_{cm} = \frac{g\sin\theta}{1 + I_{cm}/(M R^2)} .$$</p>
 <p><strong>Validity label:</strong> $v_{cm}=R\omega$ and $a_{cm}=R\alpha$ are [DEFINITIONS] of the pure-rolling (no-slip) constraint, valid only when static friction prevents slipping; the acceleration formula is [DERIVED FORMULA UNDER ASSUMPTIONS] for a rigid body rolling without slipping down a fixed incline of angle $\theta$.</p>
-<p>The rolling constraint is <em>geometric</em>, and it is what makes the two "masses" (<code>M</code> for translation,
-<code>I/R^2</code> for rotation) appear together in the denominator.</p>
+<p>The rolling constraint is <em>geometric</em>, and it is what makes the two "masses" (<code>M</code> for translation, <code>I/R^2</code> for rotation) appear together in the denominator.</p>
 <h3 id="Method-used-in-this-notebook">Method used in this notebook<a class="anchor-link" href="#Method-used-in-this-notebook">¶</a></h3><ul>
-<li><strong>Analytic</strong> routes: Newton's laws, the work-energy theorem and the impulse-momentum theorem are
-written out in closed form and evaluated directly.</li>
-<li><strong>Numerical</strong> routes: the same physics is integrated with <code>scipy.integrate.solve_ivp</code> (a
-high-accuracy Runge-Kutta solver) and compared with the analytic result.</li>
-<li><strong>Symbolic</strong> routes: <code>sympy</code> is used to re-derive <code>tau = I alpha</code> from <code>dL/dt = tau</code> and to solve
-the symbolic Newton pair for the rolling acceleration, so that the algebra can be inspected.</li>
-<li>Every published number is cross-checked against the official course solutions in the
-<em>Exercise applications</em> section, and the <strong>self-check</strong> section at the end asserts the physically
-expected results.</li>
+<li><strong>Analytic</strong> routes: Newton's laws, the work-energy theorem and the impulse-momentum theorem are written out in closed form and evaluated directly.</li>
+<li><strong>Numerical</strong> routes: the same physics is integrated with <code>scipy.integrate.solve_ivp</code> (a high-accuracy Runge-Kutta solver) and compared with the analytic result.</li>
+<li><strong>Symbolic</strong> routes: <code>sympy</code> is used to re-derive <code>tau = I alpha</code> from <code>dL/dt = tau</code> and to solve the symbolic Newton pair for the rolling acceleration, so that the algebra can be inspected.</li>
+<li>Every published number is cross-checked against the official course solutions in the <em>Exercise applications</em> section, and the <strong>self-check</strong> section at the end asserts the physically expected results.</li>
 </ul>
 </div>
 </div>
@@ -8960,13 +8968,7 @@ For omega2 = 0.60 omega1 the added inertia must be I2 = 0.166667 kg m^2
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>L(t) = I omega(t)</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>
+<pre>L(t) = I omega(t)
 dL/dt = I*Derivative(omega(t), t)
 Setting dL/dt = tau_ext and solving for d omega/dt gives
    alpha = d omega/dt = tau/I
@@ -9117,7 +9119,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/3061668658.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99358/3061668658.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9168,7 +9170,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/2435528941.py:24: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99358/2435528941.py:24: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9227,7 +9229,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/2502962464.py:32: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99358/2502962464.py:32: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9302,7 +9304,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/3782019269.py:48: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99358/3782019269.py:48: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9414,7 +9416,7 @@ axis labels <strong>with units</strong>, a legend and a grid.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_65371/3060890179.py:25: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_99358/3060890179.py:25: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>

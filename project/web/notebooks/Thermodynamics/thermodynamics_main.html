@@ -7791,40 +7791,74 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-thermodynamics">Concept explainer — thermodynamics</h2>
-<h3 id="explainer-thermodynamics-what">What this concept is</h3>
-<p>Thermodynamics is the study of energy, heat and work in macroscopic systems. The first law is energy conservation for a system: $\Delta U=Q-W$, where $\Delta U$ is the change in internal energy, $Q$ is heat added to the system and $W$ is work done <em>by</em> the system. The second law says entropy of an isolated system never decreases and heat flows spontaneously hot to cold, which sets direction on processes and limits engine efficiency. Temperature measures the average thermal energy; thermal equilibrium means no net heat flow between bodies in contact.</p>
-<h3 id="explainer-thermodynamics-why">Why it matters</h3>
-<p>Thermodynamics governs every energy-conversion device: car engines, power stations, refrigerators, heat pumps, even the human body. It tells you the maximum work extractable from heat (Carnot limit), why perpetual motion machines are impossible, and why waste heat is unavoidable.</p>
-<h3 id="explainer-thermodynamics-basics">Basics — a worked numeric example</h3>
-<p>A gas in a cylinder absorbs $Q=500$ J of heat from a flame and does $W=200$ J of work by pushing a piston outward. Find the change in internal energy.</p>
+<h2 id="Concept-explainer-%E2%80%94-thermodynamics">Concept explainer — thermodynamics<a class="anchor-link" href="#Concept-explainer-%E2%80%94-thermodynamics">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Thermodynamics is the study of energy, heat and work in macroscopic systems. The first law is energy conservation for a system: $\Delta U=Q-W$, where $\Delta U$ is the change in internal energy, $Q$ is heat added to the system and $W$ is work done <em>by</em> the system. The second law says entropy of an isolated system never decreases and heat flows spontaneously hot to cold, which sets direction on processes and limits engine efficiency. Temperature measures the average thermal energy; thermal equilibrium means no net heat flow between bodies in contact.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Thermodynamics governs every energy-conversion device: car engines, power stations, refrigerators, heat pumps, even the human body. It tells you the maximum work extractable from heat (Carnot limit), why perpetual motion machines are impossible, and why waste heat is unavoidable.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A gas in a cylinder absorbs $Q=500$ J of heat from a flame and does $W=200$ J of work by pushing a piston outward. Find the change in internal energy.</p>
 <p>First law: $\Delta U=Q-W=500-200=300$ J.</p>
 <p>So the gas's internal energy rises by 300 J: 500 J entered as heat, 200 J left as work, and 300 J stayed in the gas. Check: $Q=\Delta U+W=300+200=500$ J — balances.</p>
-<h3 id="explainer-thermodynamics-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
-<li><strong>Sign conventions vary.</strong> Here $Q>0$ means heat into the system and $W>0$ means work done by the system. Other texts use $\Delta U=Q+W$ with $W$ = work done on the system. State your convention and stay consistent.</li>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
+<li><strong>Sign conventions vary.</strong> Here $Q&gt;0$ means heat into the system and $W&gt;0$ means work done by the system. Other texts use $\Delta U=Q+W$ with $W$ = work done on the system. State your convention and stay consistent.</li>
 <li><strong>First law is energy bookkeeping; second law sets direction.</strong> The first law allows heat to flow cold to hot if work is supplied; the second law says spontaneous heat flow is hot to cold and sets the Carnot efficiency ceiling.</li>
 <li><strong>Entropy is not conserved.</strong> Entropy is created in irreversible processes (friction, unrestrained expansion, heat transfer across a temperature difference); reversible processes are idealizations.</li>
 <li><strong>Heat and work are path-dependent.</strong> $\Delta U$ depends only on endpoints, but $Q$ and $W$ individually depend on the process taken.</li>
 <li><strong>Carnot efficiency.</strong> $\eta_{\max}=1-T_C/T_H$ (kelvin); no real engine reaches it, and $T_C,T_H$ must be absolute temperatures.</li>
 <li><strong>Quasi-static vs real.</strong> Clean formulas assume quasi-static (infinitely slow) processes; real processes are finite-rate and irreversible.</li>
 </ul>
-<h3 id="explainer-thermodynamics-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\Delta U=Q-W$</td><td>First law: internal-energy change = heat in minus work out</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$U$</td><td>Internal energy</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$Q$</td><td>Heat transferred into the system</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$W$</td><td>Work done by the system</td><td>joule (J)</td><td>M L² T⁻²</td></tr>
-<tr><td>$S$</td><td>Entropy</td><td>J/K</td><td>M L² T⁻² Θ⁻¹</td></tr>
-<tr><td>$\eta=W/Q_H$</td><td>Heat-engine efficiency</td><td>– (dimensionless)</td><td>1</td></tr>
-<tr><td>$\eta_{\max}=1-T_C/T_H$</td><td>Carnot efficiency limit (kelvin)</td><td>– (dimensionless)</td><td>1</td></tr>
+<tr>
+<td>$\Delta U=Q-W$</td>
+<td>First law: internal-energy change = heat in minus work out</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$U$</td>
+<td>Internal energy</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$Q$</td>
+<td>Heat transferred into the system</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$W$</td>
+<td>Work done by the system</td>
+<td>joule (J)</td>
+<td>M L² T⁻²</td>
+</tr>
+<tr>
+<td>$S$</td>
+<td>Entropy</td>
+<td>J/K</td>
+<td>M L² T⁻² Θ⁻¹</td>
+</tr>
+<tr>
+<td>$\eta=W/Q_H$</td>
+<td>Heat-engine efficiency</td>
+<td>– (dimensionless)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>$\eta_{\max}=1-T_C/T_H$</td>
+<td>Carnot efficiency limit (kelvin)</td>
+<td>– (dimensionless)</td>
+<td>1</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-thermodynamics-recap">Quick recap</h3>
-<p>The first law, $\Delta U=Q-W$, conserves energy for heat and work crossing the system boundary. The second law gives processes a direction (entropy rises, heat flows hot to cold) and caps engine efficiency at the Carnot limit $1-T_C/T_H$. Heat and work depend on path; internal energy depends only on state. State your sign convention, use kelvin for temperatures, and remember real processes are irreversible and fall short of ideal limits.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>The first law, $\Delta U=Q-W$, conserves energy for heat and work crossing the system boundary. The second law gives processes a direction (entropy rises, heat flows hot to cold) and caps engine efficiency at the Carnot limit $1-T_C/T_H$. Heat and work depend on path; internal energy depends only on state. State your sign convention, use kelvin for temperatures, and remember real processes are irreversible and fall short of ideal limits.</p>
 </div>
 </div>
 </div>
@@ -7835,22 +7869,11 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Thermodynamics-%E2%80%94-DTU-10060-Physics-(PG)">Thermodynamics — DTU 10060 Physics (PG)<a class="anchor-link" href="#Thermodynamics-%E2%80%94-DTU-10060-Physics-(PG)">¶</a></h1><p><strong>Course:</strong> 10060 Physics (PG) — lectures L1 <em>Temperature and Heat</em> (1 Sep 2026),
-L2 <em>Kinetic Theory of Gases</em> (8 Sep 2026), L3 <em>The First Law of Thermodynamics</em>
-(15 Sep 2026) and L4 <em>The Second Law of Thermodynamics</em> (22 Sep 2026).</p>
-<p><strong>Textbook:</strong> OpenStax <em>University Physics Volume 2</em>, chapters 1–4. The course notes state
-that <strong>the book, not the notes, is the pensum for the exam</strong>. The weekly problem sets and the
-formula booklet use the Halliday/Walker numbering: <code>T1</code> → ch. 17, <code>T2</code> → ch. 18,
-<code>T3</code> → ch. 19, <code>T4</code> → ch. 20.</p>
-<p><strong>Formula booklet:</strong> Karras, <em>Physics formula booklet</em> — "Temperature and Heat (Chapter 17)",
-"Thermal properties of matter (Chapter 18)", "First law of thermodynamics (Chapter 19)",
-"Second law of thermodynamics (Chapter 20)".</p>
-<p><strong>Topic website:</strong> <a href="../../topics/thermodynamics/index.html">Thermodynamics</a> ·
-<a href="../../topics/thermodynamics/index.html#calculators">calculators</a> ·
-<a href="../../topics/thermodynamics/index.html#simulations">simulations</a> ·
-<a href="../../topics/thermodynamics/index.html#problems">problem sets</a></p>
-<h2 id="What-thermodynamics-is-for">What thermodynamics is for<a class="anchor-link" href="#What-thermodynamics-is-for">¶</a></h2><p>Thermodynamics is the four-week autumn block that links the microscopic particle model of
-matter to bulk energy transfers. It runs in a fixed order:</p>
+<h1 id="Thermodynamics-%E2%80%94-DTU-10060-Physics-(PG)">Thermodynamics — DTU 10060 Physics (PG)<a class="anchor-link" href="#Thermodynamics-%E2%80%94-DTU-10060-Physics-(PG)">¶</a></h1><p><strong>Course:</strong> 10060 Physics (PG) — lectures L1 <em>Temperature and Heat</em> (1 Sep 2026), L2 <em>Kinetic Theory of Gases</em> (8 Sep 2026), L3 <em>The First Law of Thermodynamics</em> (15 Sep 2026) and L4 <em>The Second Law of Thermodynamics</em> (22 Sep 2026).</p>
+<p><strong>Textbook:</strong> OpenStax <em>University Physics Volume 2</em>, chapters 1–4. The course notes state that <strong>the book, not the notes, is the pensum for the exam</strong>. The weekly problem sets and the formula booklet use the Halliday/Walker numbering: <code>T1</code> → ch. 17, <code>T2</code> → ch. 18, <code>T3</code> → ch. 19, <code>T4</code> → ch. 20.</p>
+<p><strong>Formula booklet:</strong> Karras, <em>Physics formula booklet</em> — "Temperature and Heat (Chapter 17)", "Thermal properties of matter (Chapter 18)", "First law of thermodynamics (Chapter 19)", "Second law of thermodynamics (Chapter 20)".</p>
+<p><strong>Topic website:</strong> <a href="../../topics/thermodynamics/index.html">Thermodynamics</a> · <a href="../../topics/thermodynamics/index.html#calculators">calculators</a> · <a href="../../topics/thermodynamics/index.html#simulations">simulations</a> · <a href="../../topics/thermodynamics/index.html#problems">problem sets</a></p>
+<h2 id="What-thermodynamics-is-for">What thermodynamics is for<a class="anchor-link" href="#What-thermodynamics-is-for">¶</a></h2><p>Thermodynamics is the four-week autumn block that links the microscopic particle model of matter to bulk energy transfers. It runs in a fixed order:</p>
 <ol>
 <li><em>Temperature and heat</em> — thermal equilibrium, expansion, phase changes, heat transport.</li>
 <li><em>Kinetic gas theory</em> — the ideal gas law, molecular speeds, equipartition.</li>
@@ -7860,17 +7883,14 @@ matter to bulk energy transfers. It runs in a fixed order:</p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to</p>
 <ol>
 <li>predict the state of a gas from <code>p</code>, <code>V</code>, <code>n</code>, <code>T</code> and check the result with <code>pV = nRT</code>;</li>
-<li>compute <code>W</code>, <code>Q</code> and <code>ΔE_int</code> for the four standard processes and close the books with
-<code>ΔE_int = Q − W</code>;</li>
+<li>compute <code>W</code>, <code>Q</code> and <code>ΔE_int</code> for the four standard processes and close the books with <code>ΔE_int = Q − W</code>;</li>
 <li>read work off a <code>p–V</code> diagram as an area, including cycles;</li>
 <li>decide whether a proposed engine is legal, using <code>e ≤ 1 − T_c/T_h</code> and <code>ΔS_univ ≥ 0</code>;</li>
-<li>compute entropy changes along reversible paths and the entropy generated by an irreversible
-one;</li>
+<li>compute entropy changes along reversible paths and the entropy generated by an irreversible one;</li>
 <li>connect the macroscopic gas laws to the microscopic Maxwell–Boltzmann picture;</li>
 <li>verify your own numbers with the <strong>self-check section</strong> (section 15) before trusting them.</li>
 </ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2>
-<ul>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
 <li><strong>Temperature and thermal equilibrium.</strong> Temperature is the measurable state variable that the zeroth law makes transitive; bodies in contact with no net heat flow are in thermal equilibrium.</li>
 <li><strong>Heat and work are energy in transit.</strong> A system contains internal energy, not "heat" or "work"; heat ($Q$) and work ($W$) cross the boundary and depend on the path taken.</li>
 <li><strong>The first law.</strong> Energy is conserved: $\Delta E_{\text{int}} = Q - W$ (heat in minus work done by the system).</li>
@@ -7878,8 +7898,7 @@ one;</li>
 <li><strong>Ideal gases.</strong> $pV=nRT$ relates pressure, volume and temperature; molecular mean kinetic energy scales with $T$.</li>
 <li><strong>Reversibility.</strong> Clean formulas assume quasi-static, reversible processes; real processes are irreversible and generate entropy.</li>
 </ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2>
-<table>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
 <tr>
 <th>Quantity</th>
@@ -7964,9 +7983,7 @@ one;</li>
 </tbody>
 </table>
 <h2 id="Sign-convention-(used-everywhere-in-this-notebook)">Sign convention (used everywhere in this notebook)<a class="anchor-link" href="#Sign-convention-(used-everywhere-in-this-notebook)">¶</a></h2><p>$$\Delta E_{\text{int}} = Q - W$$</p>
-<p><code>Q &gt; 0</code> is heat <strong>into</strong> the system, <code>W &gt; 0</code> is work done <strong>by</strong> the system
-(<code>W = ∫ p dV</code>, positive for expansion). This is the OpenStax / note-3 convention and the
-one used in the official answer files and the exam papers.</p>
+<p><code>Q &gt; 0</code> is heat <strong>into</strong> the system, <code>W &gt; 0</code> is work done <strong>by</strong> the system (<code>W = ∫ p dV</code>, positive for expansion). This is the OpenStax / note-3 convention and the one used in the official answer files and the exam papers.</p>
 <h2 id="Notation">Notation<a class="anchor-link" href="#Notation">¶</a></h2><table>
 <thead>
 <tr>
@@ -8018,8 +8035,7 @@ one used in the official answer files and the exam papers.</p>
 </tr>
 </tbody>
 </table>
-<p>Throughout, <strong>temperatures inside a formula are in kelvin</strong> unless the formula explicitly
-says otherwise; only <em>differences</em> may be given in °C.</p>
+<p>Throughout, <strong>temperatures inside a formula are in kelvin</strong> unless the formula explicitly says otherwise; only <em>differences</em> may be given in °C.</p>
 </div>
 </div>
 </div>
@@ -9884,17 +9900,12 @@ Carnot cycle: relative difference   = 6.119e-10
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Visualisations">Visualisations<a class="anchor-link" href="#Visualisations">¶</a></h2><p>Six figures, all produced with the default <code>USER INPUTS</code>:</p>
 <ol>
-<li>the four standard processes from a common start state, with the isothermal work area
-shaded;</li>
-<li>the adiabatic and isothermal families for 1 mol of helium (<code>T3-77</code>), plus the log–log
-fit of the official table that measures <code>γ</code> (<code>T3-69</code>);</li>
-<li>the entropy gained by 1 kg of water between 273.15 K and 373.15 K, the area under
-<code>dS/dT = mc/T</code> being <code>mc ln(T₂/T₁)</code> (<code>wk-20260923-2b</code>);</li>
+<li>the four standard processes from a common start state, with the isothermal work area shaded;</li>
+<li>the adiabatic and isothermal families for 1 mol of helium (<code>T3-77</code>), plus the log–log fit of the official table that measures <code>γ</code> (<code>T3-69</code>);</li>
+<li>the entropy gained by 1 kg of water between 273.15 K and 373.15 K, the area under <code>dS/dT = mc/T</code> being <code>mc ln(T₂/T₁)</code> (<code>wk-20260923-2b</code>);</li>
 <li>the entropy balance of <code>T4-57</code>;</li>
-<li>the Maxwell–Boltzmann speed distribution of O₂ at 250 K with the 100–150 m/s band
-shaded (<code>T2-70</code>);</li>
-<li>the thermal-expansion family for steel, aluminium and copper, and the 1 km water
-column of <code>T1-54</code>.</li>
+<li>the Maxwell–Boltzmann speed distribution of O₂ at 250 K with the 100–150 m/s band shaded (<code>T2-70</code>);</li>
+<li>the thermal-expansion family for steel, aluminium and copper, and the 1 km water column of <code>T1-54</code>.</li>
 </ol>
 </div>
 </div>
@@ -9951,7 +9962,7 @@ column of <code>T1-54</code>.</li>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[23]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;_io.BytesIO at 0x1176a23e0&gt;</pre>
+<pre>&lt;_io.BytesIO at 0x1127d6110&gt;</pre>
 </div>
 </div>
 </div>
@@ -10017,7 +10028,7 @@ column of <code>T1-54</code>.</li>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[24]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;_io.BytesIO at 0x117906750&gt;</pre>
+<pre>&lt;_io.BytesIO at 0x112a3de40&gt;</pre>
 </div>
 </div>
 </div>
@@ -10067,7 +10078,7 @@ column of <code>T1-54</code>.</li>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[25]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;_io.BytesIO at 0x117a53ec0&gt;</pre>
+<pre>&lt;_io.BytesIO at 0x112b836f0&gt;</pre>
 </div>
 </div>
 </div>
@@ -10126,7 +10137,7 @@ column of <code>T1-54</code>.</li>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[26]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;_io.BytesIO at 0x117afdfd0&gt;</pre>
+<pre>&lt;_io.BytesIO at 0x112c29800&gt;</pre>
 </div>
 </div>
 </div>
@@ -10180,7 +10191,7 @@ column of <code>T1-54</code>.</li>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[27]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;_io.BytesIO at 0x117bb4d10&gt;</pre>
+<pre>&lt;_io.BytesIO at 0x112ce44a0&gt;</pre>
 </div>
 </div>
 </div>
@@ -10237,7 +10248,7 @@ column of <code>T1-54</code>.</li>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-OutputPrompt jp-OutputArea-prompt">Out[28]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>&lt;_io.BytesIO at 0x117cb59e0&gt;</pre>
+<pre>&lt;_io.BytesIO at 0x112ddd440&gt;</pre>
 </div>
 </div>
 </div>
@@ -10250,32 +10261,13 @@ column of <code>T1-54</code>.</li>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Interpretation">Interpretation<a class="anchor-link" href="#Interpretation">¶</a></h2><ul>
-<li><strong>Expansion is small but not negligible.</strong> The Eiffel Tower grows by 5.8 cm on a 15 K
-day — invisible, but the same coefficient applied to a 1158 m bridge over a 100 K swing
-gives 1.4 m, which is why bridges have expansion joints. The 1 km ocean water column
-grows by 21 cm <strong>per kelvin</strong>, which is why warming oceans raise sea level.</li>
-<li><strong>Heat and work are path-dependent, internal energy is not.</strong> On the isobaric leg of the
-generic run, the same temperature rise that costs 7949 J of heat in an isobaric
-expansion costs only 5677 J at constant volume — the difference 2271 J is the expansion
-work. On an isotherm the internal energy does not change at all, so <em>all</em> of the heat
-becomes work.</li>
-<li><strong>Adiabatic expansion cools the gas.</strong> Doubling the volume adiabatically drops the
-temperature from 273.15 K to 207 K for a diatomic gas (<code>γ = 1.4</code>); the same doubling
-isothermally leaves the temperature unchanged but the pressure halves.</li>
-<li><strong>A bigger <code>γ</code> means a steeper adiabat.</strong> The measured <code>γ = 1.39</code> of the official table
-identifies a diatomic gas; a monatomic gas (<code>γ = 5/3</code>) cools much faster under the same
-expansion.</li>
-<li><strong>Work is an area, and the area depends on the path.</strong> Between the same two states the
-work can be 200 J or 600 J (the <code>T3-28</code> figure) — the state function is <code>ΔE_int</code>, not
-<code>W</code>.</li>
-<li><strong>The second law is a sign, not a number.</strong> In <code>T4-57</code> the water gains 215 J/K and the
-reservoir loses 190 J/K, so the universe gains 25 J/K. Any proposed process with a
-negative <code>ΔS_univ</code> is impossible.</li>
-<li><strong>Carnot is a ceiling.</strong> An engine between 20 °C and 200 °C cannot do more than 381 J
-of work per 1000 J of heat taken from the hot reservoir — no matter how clever the
-design. Heat pumps and refrigerators are treated in the separate
-<a href="../../topics/heat-pumps/index.html">heat-pumps</a> topic; here only the engine side
-(efficiency, cycle work, <code>ΔS_univ</code>) is covered.</li>
+<li><strong>Expansion is small but not negligible.</strong> The Eiffel Tower grows by 5.8 cm on a 15 K day — invisible, but the same coefficient applied to a 1158 m bridge over a 100 K swing gives 1.4 m, which is why bridges have expansion joints. The 1 km ocean water column grows by 21 cm <strong>per kelvin</strong>, which is why warming oceans raise sea level.</li>
+<li><strong>Heat and work are path-dependent, internal energy is not.</strong> On the isobaric leg of the generic run, the same temperature rise that costs 7949 J of heat in an isobaric expansion costs only 5677 J at constant volume — the difference 2271 J is the expansion work. On an isotherm the internal energy does not change at all, so <em>all</em> of the heat becomes work.</li>
+<li><strong>Adiabatic expansion cools the gas.</strong> Doubling the volume adiabatically drops the temperature from 273.15 K to 207 K for a diatomic gas (<code>γ = 1.4</code>); the same doubling isothermally leaves the temperature unchanged but the pressure halves.</li>
+<li><strong>A bigger <code>γ</code> means a steeper adiabat.</strong> The measured <code>γ = 1.39</code> of the official table identifies a diatomic gas; a monatomic gas (<code>γ = 5/3</code>) cools much faster under the same expansion.</li>
+<li><strong>Work is an area, and the area depends on the path.</strong> Between the same two states the work can be 200 J or 600 J (the <code>T3-28</code> figure) — the state function is <code>ΔE_int</code>, not <code>W</code>.</li>
+<li><strong>The second law is a sign, not a number.</strong> In <code>T4-57</code> the water gains 215 J/K and the reservoir loses 190 J/K, so the universe gains 25 J/K. Any proposed process with a negative <code>ΔS_univ</code> is impossible.</li>
+<li><strong>Carnot is a ceiling.</strong> An engine between 20 °C and 200 °C cannot do more than 381 J of work per 1000 J of heat taken from the hot reservoir — no matter how clever the design. Heat pumps and refrigerators are treated in the separate <a href="../../topics/heat-pumps/index.html">heat-pumps</a> topic; here only the engine side (efficiency, cycle work, <code>ΔS_univ</code>) is covered.</li>
 </ul>
 </div>
 </div>

@@ -7791,12 +7791,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Magnetic-Fields-and-Forces">Magnetic Fields and Forces<a class="anchor-link" href="#Magnetic-Fields-and-Forces">¶</a></h1><p>DTU 10060 Physics (PG) / 10018 Physics 1 - week 9 of the Electromagnetism block.
-Companion to course note 9, <em>Magnetiske krafter og felter</em> (Danish note) and lecture
-E26 09 (4 November 2026). The reading list (pensum) is OpenStax <em>University Physics</em>
-vol. 2, sections 11.1-11.5; the note itself says explicitly that it is not the
-reading list, so every formula quoted here is written from scratch and checked
-against the note's own worked solutions.</p>
+<h1 id="Magnetic-Fields-and-Forces">Magnetic Fields and Forces<a class="anchor-link" href="#Magnetic-Fields-and-Forces">¶</a></h1><p>DTU 10060 Physics (PG) / 10018 Physics 1 - week 9 of the Electromagnetism block. Companion to course note 9, <em>Magnetiske krafter og felter</em> (Danish note) and lecture E26 09 (4 November 2026). The reading list (pensum) is OpenStax <em>University Physics</em> vol. 2, sections 11.1-11.5; the note itself says explicitly that it is not the reading list, so every formula quoted here is written from scratch and checked against the note's own worked solutions.</p>
 <p>Topic website: <a href="../../topics/magnetic-fields-forces/index.html">Magnetic Fields and Forces</a></p>
 <h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><p>By the end of this notebook you should be able to:</p>
 <ol>
@@ -7812,32 +7807,22 @@ against the note's own worked solutions.</p>
 <li><strong>Force on a current</strong> $F=I\ell B\sin\theta$ for a straight segment in a uniform field.</li>
 <li><strong>Magnetic dipole</strong> $\vec\mu=IA\hat n$ feels torque $\vec\tau=\vec\mu\times\vec B$ and has potential energy $U=-\vec\mu\cdot\vec B$.</li>
 </ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
-</thead>
-<tbody>
-<tr><td>Magnetic force on a charge</td><td>$F=qvB\sin\theta$</td><td>point charge, non-relativistic, $\theta$ between $\vec v$ and $\vec B$</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>Orbit radius</td><td>$r=\dfrac{mv_\perp}{|q|B}$</td><td>uniform static field, $v_\perp=v\sin\theta$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Cyclotron period</td><td>$T=\dfrac{2\pi m}{|q|B}$</td><td>uniform static field; independent of speed</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Force on a current segment</td><td>$F=I\ell B\sin\theta$</td><td>steady current, uniform field over the segment</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Torque on a magnetic dipole</td><td>$\vec\tau=\vec\mu\times\vec B$</td><td>rigid loop, constant current, uniform field</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Dipole potential energy</td><td>$U=-\vec\mu\cdot\vec B$</td><td>same assumptions; $U$ defined up to a constant</td><td><strong>[DEFINITION]</strong></td></tr>
-</tbody>
-</table>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><p>| Quantity | Formula | Validity condition | Validity label |
+|----|----|----|----|
+| Magnetic force on a charge | $F=qvB\sin\theta$ | point charge, non-relativistic, $\theta$ between $\vec v$ and $\vec B$ | <strong>[FUNDAMENTAL LAW]</strong> |
+| Orbit radius | $r=\dfrac{mv_\perp}{|q|B}$ | uniform static field, $v_\perp=v\sin\theta$ | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |
+| Cyclotron period | $T=\dfrac{2\pi m}{|q|B}$ | uniform static field; independent of speed | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |
+| Force on a current segment | $F=I\ell B\sin\theta$ | steady current, uniform field over the segment | <strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong> |
+| Torque on a magnetic dipole | $\vec\tau=\vec\mu\times\vec B$ | rigid loop, constant current, uniform field | <strong>[DEFINITION]</strong> |
+| Dipole potential energy | $U=-\vec\mu\cdot\vec B$ | same assumptions; $U$ defined up to a constant | <strong>[DEFINITION]</strong> |</p>
 <h2 id="What-you-should-be-able-to-do-after-this-notebook">What you should be able to do after this notebook<a class="anchor-link" href="#What-you-should-be-able-to-do-after-this-notebook">¶</a></h2><p>The four learning objectives of lecture E26 09 are the syllabus:</p>
 <ol>
 <li>Draw and interpret the magnetic field of a magnet (field lines, tesla vs. gauss).</li>
-<li>Compute the magnetic force on a charged particle and describe its path in a
-uniform field (circle, helix, trochoid).</li>
-<li>Compute the magnitude and direction of the magnetic force on a current-carrying
-conductor.</li>
+<li>Compute the magnetic force on a charged particle and describe its path in a uniform field (circle, helix, trochoid).</li>
+<li>Compute the magnitude and direction of the magnetic force on a current-carrying conductor.</li>
 <li>Compute the magnitude and direction of the force and of the torque on a magnetic dipole.</li>
 </ol>
-<p>On top of that the note adds the operational content: compute the radius, the period
-and the pitch of a charged particle in a uniform field; explain why the field cannot
-change the particle's speed; compute the magnetic dipole moment, the torque and the
-potential energy of a current loop; explain how an electric motor turns.</p>
+<p>On top of that the note adds the operational content: compute the radius, the period and the pitch of a charged particle in a uniform field; explain why the field cannot change the particle's speed; compute the magnetic dipole moment, the torque and the potential energy of a current loop; explain how an electric motor turns.</p>
 <h2 id="The-six-key-equations">The six key equations<a class="anchor-link" href="#The-six-key-equations">¶</a></h2><table>
 <thead>
 <tr>
@@ -7880,15 +7865,12 @@ potential energy of a current loop; explain how an electric motor turns.</p>
 </tbody>
 </table>
 <h2 id="Related-course-material">Related course material<a class="anchor-link" href="#Related-course-material">¶</a></h2><ul>
-<li>Exercises: EM week 3 sheet (exercises 1-6) and EM week 4 sheet (exercises 1-6),
-both with official solution files.</li>
+<li>Exercises: EM week 3 sheet (exercises 1-6) and EM week 4 sheet (exercises 1-6), both with official solution files.</li>
 <li>Course note 9, examples 1-4 and regneovelser A-F.</li>
 <li>Digital experiment DEX 9, <em>Hvorfor loefter spolen ikke?</em> (coil that fails to lift its load).</li>
-<li>Weekly problem sets 2026-11-04 and 2026-11-11, and exam papers December 2024,
-December 2025 and the 2024/2025 training papers.</li>
+<li>Weekly problem sets 2026-11-04 and 2026-11-11, and exam papers December 2024, December 2025 and the 2024/2025 training papers.</li>
 </ul>
-<p>Sources for every number in this notebook are named next to it. Where the note and an
-official solution file disagree, the solution file wins.</p>
+<p>Sources for every number in this notebook are named next to it. Where the note and an official solution file disagree, the solution file wins.</p>
 </div>
 </div>
 </div>
@@ -7899,18 +7881,13 @@ official solution file disagree, the solution file wins.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-magnetic-fields-forces">Concept explainer — magnetic fields and forces</h2>
-<h3 id="explainer-magnetic-fields-forces-what">What this concept is</h3>
-<p>A magnetic field $\vec B$ exerts a force on a moving charge: $\vec F=q\,\vec v\times\vec B$ (the magnetic part of the Lorentz force). The magnitude is $F=qvB\sin\theta$, where $\theta$ is the angle between velocity and field, and the direction is perpendicular to both $\vec v$ and $\vec B$ (right-hand rule; reverse for a negative charge). Because the force is always perpendicular to the velocity, a magnetic field changes a charge's direction but never its speed, so it does no work. A charge moving perpendicular to a uniform field follows a circle of radius $r=mv/(qB)$ at the cyclotron frequency $f=qB/(2\pi m)$. A current-carrying wire feels $\vec F=I\,\vec L\times\vec B$.</p>
-<h3 id="explainer-magnetic-fields-forces-why">Why it matters</h3>
-<p>Magnetic forces on currents drive electric motors and loudspeakers; magnetic steering of beams underlies particle accelerators and mass spectrometers; MRI uses strong fields; Earth's field guides compasses and traps charged particles in the Van Allen belts. The no-work property means magnets steer particles without adding energy.</p>
-<h3 id="explainer-magnetic-fields-forces-basics">Basics — a worked numeric example</h3>
-<p>A proton ($q=+1.602\times10^{-19}$ C, $m=1.67\times10^{-27}$ kg) moves at $v=2.0\times10^6$ m/s perpendicular to a uniform field $B=0.50$ T. Find the force, radius of the circular path and cyclotron frequency.</p>
+<h2 id="Concept-explainer-%E2%80%94-magnetic-fields-and-forces">Concept explainer — magnetic fields and forces<a class="anchor-link" href="#Concept-explainer-%E2%80%94-magnetic-fields-and-forces">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A magnetic field $\vec B$ exerts a force on a moving charge: $\vec F=q\,\vec v\times\vec B$ (the magnetic part of the Lorentz force). The magnitude is $F=qvB\sin\theta$, where $\theta$ is the angle between velocity and field, and the direction is perpendicular to both $\vec v$ and $\vec B$ (right-hand rule; reverse for a negative charge). Because the force is always perpendicular to the velocity, a magnetic field changes a charge's direction but never its speed, so it does no work. A charge moving perpendicular to a uniform field follows a circle of radius $r=mv/(qB)$ at the cyclotron frequency $f=qB/(2\pi m)$. A current-carrying wire feels $\vec F=I\,\vec L\times\vec B$.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Magnetic forces on currents drive electric motors and loudspeakers; magnetic steering of beams underlies particle accelerators and mass spectrometers; MRI uses strong fields; Earth's field guides compasses and traps charged particles in the Van Allen belts. The no-work property means magnets steer particles without adding energy.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A proton ($q=+1.602\times10^{-19}$ C, $m=1.67\times10^{-27}$ kg) moves at $v=2.0\times10^6$ m/s perpendicular to a uniform field $B=0.50$ T. Find the force, radius of the circular path and cyclotron frequency.</p>
 <p>Force (perpendicular, $\sin90^\circ=1$): $F=qvB=(1.602\times10^{-19})(2.0\times10^6)(0.50)=1.60\times10^{-13}$ N, directed perpendicular to both velocity and field.</p>
 <p>Radius: $r=mv/(qB)=(1.67\times10^{-27})(2.0\times10^6)/\big((1.602\times10^{-19})(0.50)\big)=(3.34\times10^{-21})/(8.01\times10^{-20})=0.0417$ m $\approx 4.2$ cm.</p>
 <p>Cyclotron frequency: $f=qB/(2\pi m)=(1.602\times10^{-19})(0.50)/(2\pi\times1.67\times10^{-27})=7.65\times10^6$ Hz $\approx 7.7$ MHz.</p>
-<h3 id="explainer-magnetic-fields-forces-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Magnetic force does no work.</strong> Since $\vec F\perp\vec v$, kinetic energy and speed are constant; only direction changes. Any speed change comes from an electric field or other force.</li>
 <li><strong>Direction depends on charge sign.</strong> The right-hand rule gives the force for a positive charge; reverse it for a negative charge.</li>
 <li><strong>Parallel motion gives no force.</strong> If $\vec v\parallel\vec B$ ($\theta=0$), $F=0$ and the charge travels straight. At an angle, the path is a helix (constant $v_\parallel$ plus circular $v_\perp$).</li>
@@ -7918,21 +7895,55 @@ official solution file disagree, the solution file wins.</p>
 <li><strong>Units.</strong> Magnetic field is in tesla (1 T = 1 N/(A·m)); Earth's field is only about $50\,\mu$T, so everyday fields are weak compared with lab magnets.</li>
 <li><strong>No force on a stationary charge.</strong> $F=qvB$ requires motion; a charge at rest in a magnetic field feels nothing.</li>
 </ul>
-<h3 id="explainer-magnetic-fields-forces-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$\vec F=q\,\vec v\times\vec B$</td><td>Magnetic Lorentz force on a moving charge</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$F=qvB\sin\theta$</td><td>Magnitude of the magnetic force</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$r=mv/(qB)$</td><td>Radius of circular motion perpendicular to $\vec B$</td><td>m</td><td>L</td></tr>
-<tr><td>$f=qB/(2\pi m)$</td><td>Cyclotron frequency</td><td>hertz (Hz)</td><td>T⁻¹</td></tr>
-<tr><td>$\vec F=I\,\vec L\times\vec B$</td><td>Force on a straight current-carrying wire</td><td>newton (N)</td><td>M L T⁻²</td></tr>
-<tr><td>$B$</td><td>Magnetic field</td><td>tesla (T) = N/(A·m)</td><td>M T⁻² I⁻¹</td></tr>
+<tr>
+<td>$\vec F=q\,\vec v\times\vec B$</td>
+<td>Magnetic Lorentz force on a moving charge</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$F=qvB\sin\theta$</td>
+<td>Magnitude of the magnetic force</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$r=mv/(qB)$</td>
+<td>Radius of circular motion perpendicular to $\vec B$</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$f=qB/(2\pi m)$</td>
+<td>Cyclotron frequency</td>
+<td>hertz (Hz)</td>
+<td>T⁻¹</td>
+</tr>
+<tr>
+<td>$\vec F=I\,\vec L\times\vec B$</td>
+<td>Force on a straight current-carrying wire</td>
+<td>newton (N)</td>
+<td>M L T⁻²</td>
+</tr>
+<tr>
+<td>$B$</td>
+<td>Magnetic field</td>
+<td>tesla (T) = N/(A·m)</td>
+<td>M T⁻² I⁻¹</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-magnetic-fields-forces-recap">Quick recap</h3>
-<p>A magnetic field exerts $\vec F=q\,\vec v\times\vec B$ on a moving charge — perpendicular to both velocity and field — so it changes direction but not speed and does no work. Perpendicular motion gives a circle of radius $r=mv/(qB)$ at cyclotron frequency $f=qB/(2\pi m)$; angled motion gives a helix; parallel motion gives no force. A wire carrying current feels $I\vec L\times\vec B$. Use the right-hand rule (reverse for negative charges), SI tesla, and remember magnets steer without adding energy.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>A magnetic field exerts $\vec F=q\,\vec v\times\vec B$ on a moving charge — perpendicular to both velocity and field — so it changes direction but not speed and does no work. Perpendicular motion gives a circle of radius $r=mv/(qB)$ at cyclotron frequency $f=qB/(2\pi m)$; angled motion gives a helix; parallel motion gives no force. A wire carrying current feels $I\vec L\times\vec B$. Use the right-hand rule (reverse for negative charges), SI tesla, and remember magnets steer without adding energy.</p>
 </div>
 </div>
 </div>

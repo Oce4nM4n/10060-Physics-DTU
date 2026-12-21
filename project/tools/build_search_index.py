@@ -431,19 +431,19 @@ def extract_topic(root: Node, rel: str, slug: str, items: list, by_slug: dict):
             "meta": {},
         })
 
-    # exercises on the topic page: record the row ids so central-table records
-    # can deep-link to the topic page (official answer). One entry per eid.
-    for tr in root.find_all("tr"):
-        eid_span = None
-        for s in tr.find_all("span"):
-            if s.has_class("ex-id"):
-                eid_span = s
-                break
-        if eid_span is None:
+    # exercises on the topic page: record the marker ids so central-table
+    # records can deep-link to the topic page (official answer).  Exercises
+    # live in tables on some topics and in lists/rows on others; every marker
+    # span carries an id.  Key by (slug, eid) so identical exercise ids in
+    # different topics cannot hijack each other's deep link.
+    for eid_span in root.find_all("span"):
+        if not eid_span.has_class("ex-id"):
             continue
         eid = clean(eid_span.text_content())
-        if eid and eid not in TOPIC_EXERCISE_ROWS:
-            TOPIC_EXERCISE_ROWS[eid] = (slug, rel)
+        anchor = eid_span.id() or eid
+        key = (slug, eid)
+        if eid and key not in TOPIC_EXERCISE_ROWS:
+            TOPIC_EXERCISE_ROWS[key] = (slug, rel, anchor)
 
 
 def _next_in_order(root, node):
@@ -483,15 +483,17 @@ def extract_exercises_index(root: Node, rel: str, items: list):
                 break
         eid_span = None
         for s in tr.find_all("span"):
-            if s.has_class("ex-id"):
+            if s.has_class("ex-idx-id") or s.has_class("ex-id"):
                 eid_span = s
                 break
         eid = clean(eid_span.text_content()) if eid_span else ""
-        # deep-link to the topic-page row (official answer) when one exists
+        # deep-link to the topic-page row (official answer) when one exists;
+        # key by (topic, eid) so identical ids in different topics cannot
+        # hijack each other's link, and use the span's actual id attribute.
         anchor = ""
-        deep = TOPIC_EXERCISE_ROWS.get(eid)
+        deep = TOPIC_EXERCISE_ROWS.get((topic, eid))
         if deep:
-            anchor = eid
+            anchor = deep[2]
         title = eid or (desc[:70] if desc else f"Exercise {count}")
         items.append({
             "id": f"exercise:{topic}:{eid or count}",
@@ -762,7 +764,12 @@ def anchor_exists(rel: str, anchor: str) -> bool:
 # main
 # --------------------------------------------------------------------------- #
 def main():
-    html_files = sorted(WEB.rglob("*.html"))
+    # Topic pages must be visited before the central exercise index so that
+    # TOPIC_EXERCISE_ROWS is populated when central rows are deep-linked.
+    html_files = sorted(
+        WEB.rglob("*.html"),
+        key=lambda p: (0 if page_kind(p.relative_to(WEB).as_posix()) == "topic" else 1,
+                       p.as_posix()))
     items = []
     counts = {}
     pages_skipped = []

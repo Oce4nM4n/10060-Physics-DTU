@@ -156,6 +156,19 @@ def find_stray_lt(raw: str) -> list[int]:
     return out
 
 
+def static_html(raw: str) -> str:
+    """HTML with scripts, styles and comments removed.
+
+    IDs and classes inside inline JavaScript (for example
+    ``const id = "potential-energy-gravity-speed"``) are not elements and must
+    not count as page ids for duplicate-id or anchor checks.
+    """
+    raw = re.sub(r"<script\b.*?</script\s*>", " ", raw, flags=re.S | re.I)
+    raw = re.sub(r"<style\b.*?</style\s*>", " ", raw, flags=re.S | re.I)
+    raw = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)
+    return raw
+
+
 def check_common(path: Path, errors: list[str], warnings: list[str], *,
                  prose: bool = True) -> dict:
     """Checks that apply to EVERY page of the site, topic or central.
@@ -171,7 +184,8 @@ def check_common(path: Path, errors: list[str], warnings: list[str], *,
     """
     rel = path.relative_to(ROOT)
     raw = path.read_text(encoding="utf-8", errors="replace")
-    ids = set(ID_RE.findall(raw))
+    static = static_html(raw)
+    ids = set(ID_RE.findall(static))
     sections = {s.lower() for s in SECTION_RE.findall(raw)}
 
     # ---- stray '<' in text content ---------------------------------------
@@ -199,7 +213,7 @@ def check_common(path: Path, errors: list[str], warnings: list[str], *,
             runtime_ids.add(rid + "-eq")
 
     # ---- asset + relative link targets ------------------------------------
-    for target in HREF_RE.findall(raw):
+    for target in HREF_RE.findall(static):
         if target.startswith(("http://", "https://", "mailto:", "data:", "javascript:")):
             continue
         if target.startswith("#"):
@@ -258,7 +272,7 @@ def check_common(path: Path, errors: list[str], warnings: list[str], *,
     # Two elements with the same id make every link to that id jump to the
     # first one, so the second is unreachable.
     seen: set[str] = set()
-    for m in ID_RE.finditer(raw):
+    for m in ID_RE.finditer(static):
         value = m.group(1)
         if value in seen:
             errors.append(f"{rel}: duplicate id {value!r} - links to it are ambiguous")
@@ -279,7 +293,7 @@ def check_page(path: Path, errors: list[str], warnings: list[str]) -> dict:
     rel = path.relative_to(ROOT)
     raw = path.read_text(encoding="utf-8", errors="replace")
     info = check_common(path, errors, warnings)
-    ids = set(ID_RE.findall(raw))
+    ids = set(ID_RE.findall(static_html(raw)))
     sections = {s.lower() for s in SECTION_RE.findall(raw)}
 
     # ---- meta tags ---------------------------------------------------------
@@ -335,7 +349,8 @@ def main() -> int:
         errors.append("project/web/index.html is missing")
     else:
         raw = home.read_text(encoding="utf-8", errors="replace")
-        for target in HREF_RE.findall(raw):
+        static_home = static_html(raw)
+        for target in HREF_RE.findall(static_home):
             if target.startswith(("http://", "https://", "mailto:", "data:", "javascript:")):
                 continue
             filepart = target.split("#", 1)[0].split("?", 1)[0]

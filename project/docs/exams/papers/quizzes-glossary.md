@@ -11,8 +11,8 @@ paper.** No exam paper, no exam date, no session number.
 
 | Field | `Exams/all quizzes.pdf` | `examTraining/ordliste_fysik.pdf` |
 |---|---|---|
-| Original file | `/Users/ayushman/02-Resources/Physics/Exams/all quizzes.pdf` | `/Users/ayushman/02-Resources/Physics/examTraining/ordliste_fysik.pdf` |
-| Extracted text read | `/Users/ayushman/02-Resources/Physics/project/extracted/text/Exams_all_quizzes_pdf.txt` (407 bytes) | `/Users/ayushman/02-Resources/Physics/project/extracted/text/examTraining_ordliste_fysik_pdf.txt` (5 461 bytes) |
+| Original file | `Exams/all quizzes.pdf` | `examTraining/ordliste_fysik.pdf` |
+| Extracted text read | `project/extracted/text/Exams_all_quizzes_pdf.txt` (407 bytes) | `project/extracted/text/examTraining_ordliste_fysik_pdf.txt` (5 461 bytes) |
 | Language | English (quiz titles) | Danish–English bilingual; column headers are Danish (*Engelsk udtryk* / *Dansk udtryk* / *Type*) |
 | Pages | 9 (from `project/extracted/text/_manifest.json`, i.e. `pdfinfo` page count) | 2 |
 | Pages claimed by the document itself | none — the extract contains no running header, footer or page-number string | none |

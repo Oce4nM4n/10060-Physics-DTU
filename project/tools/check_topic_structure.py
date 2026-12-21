@@ -262,9 +262,14 @@ def check_page(path: Path) -> dict:
 
     # --- calculators
     calc_s = sec["calculators"]
-    # A calculator panel is mounted into a placeholder whose id starts with
-    # "calc"; the panel itself is built at run time by Phys.calculator.
-    n_panels = len(re.findall(r'<div[^>]*\bid="calc[^"]*"', calc_s))
+    # A calculator panel is mounted into an empty placeholder <div id="..."></div>;
+    # the panel itself is built at run time by Phys.calculator.  Older pages
+    # used ids starting with "calc-", newer ones use descriptive semantic ids
+    # (coulomb-force, gravitation-force-between-masses, ...), so count every
+    # empty id-bearing placeholder inside #calculators.
+    n_panels = len(re.findall(
+        r'<div\b[^>]*\bid="calc-slot[^"]*"[^>]*>'
+        r'|<div\b[^>]*\bid="[^"]+"[^>]*>\s*</div\s*>', calc_s, re.I))
     if n_panels < 2:
         problems.append(f"only {n_panels} calculator placeholder(s) in #calculators "
                         f"(at least 2 required)")

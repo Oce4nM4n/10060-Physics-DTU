@@ -5,9 +5,9 @@
 | Field | Value |
 |---|---|
 | Role | DTU **training / exam-practice** paper (`Eksamenstræning`) **plus** a full official solution document with worked answers. Not a graded exam sitting. |
-| Paper PDF | `/Users/ayushman/02-Resources/Physics/examTraining/Eksamenstræning_Fysik_PG_10060_2025 - Copy.pdf` (529.0 kB, md5 `9a78be2e6d6794ecd0a29112bb9f1074`) |
-| Solution PDF | `/Users/ayushman/02-Resources/Physics/examTraining/Eksamenstræning_Fysik_PG_10060_2025_løsninger.pdf` (650.5 kB, md5 `b2a9401aa25cbdbf9492eb70f7d67df8`) |
-| Text actually read | `/Users/ayushman/02-Resources/Physics/project/extracted/text/examTraining_Eksamenstr_ning_Fysik_PG_10060_2025_Copy_pdf.txt` (paper, 532 lines) and `/Users/ayushman/02-Resources/Physics/project/extracted/text/examTraining_Eksamenstr_ning_Fysik_PG_10060_2025_l_sninger_pdf.txt` (solutions, 830 lines). Both are `pdftotext -layout` output. **No PDF was opened.** |
+| Paper PDF | `examTraining/Eksamenstræning_Fysik_PG_10060_2025 - Copy.pdf` (529.0 kB, md5 `9a78be2e6d6794ecd0a29112bb9f1074`) |
+| Solution PDF | `examTraining/Eksamenstræning_Fysik_PG_10060_2025_løsninger.pdf` (650.5 kB, md5 `b2a9401aa25cbdbf9492eb70f7d67df8`) |
+| Text actually read | `project/extracted/text/examTraining_Eksamenstr_ning_Fysik_PG_10060_2025_Copy_pdf.txt` (paper, 532 lines) and `project/extracted/text/examTraining_Eksamenstr_ning_Fysik_PG_10060_2025_l_sninger_pdf.txt` (solutions, 830 lines). Both are `pdftotext -layout` output. **No PDF was opened.** |
 | Language | **Danish only.** No English twin of this paper exists in the workspace (the English-language training set is a *different* paper — see `examtraining2025.md`). |
 | Institution | Danmarks Tekniske Universitet (Technical University of Denmark), course 10060 Fysik PG / Physics (Polytechnical Foundation) |
 | Stated title and date | Both documents are headed **"Eksamenstræning Fysik PG December 2024"** (the solution adds a comma: "… PG, December 2024"). The *file names* say 2025; the *content* says December 2024. No exact calendar date is printed anywhere. |

@@ -140,7 +140,23 @@ function buildSandbox(pageFile) {
     removeEventListener() {},
     dispatchEvent() { return true; },
     navigator: { userAgent: "node-harness" },
-    location: { pathname: pageFile, href: "file://" + pageFile },
+    location: { pathname: pageFile, href: "file://" + pageFile, search: "", hash: "" },
+    // search.html and similar pages load a local JSON index with fetch(); the
+    // harness has no network, so resolve relative URLs against the page file.
+    fetch: (url) => {
+      const target = path.resolve(path.dirname(pageFile), String(url).split("#")[0].split("?")[0]);
+      try {
+        const text = fs.readFileSync(target, "utf8");
+        return Promise.resolve({
+          ok: true, status: 200, url: String(url),
+          text: () => Promise.resolve(text),
+          json: () => Promise.resolve(JSON.parse(text)),
+        });
+      } catch (e) {
+        return Promise.resolve({ ok: false, status: 404, url: String(url),
+          text: () => Promise.resolve(""), json: () => Promise.reject(e) });
+      }
+    },
     devicePixelRatio: 1,
     innerWidth: 1200,
     innerHeight: 800,

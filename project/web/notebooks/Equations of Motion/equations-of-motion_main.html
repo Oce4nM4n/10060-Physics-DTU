@@ -7810,21 +7810,47 @@ a.anchor-link {
 </ul>
 <h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
 <thead>
-<tr><th>Quantity</th><th>Formula</th><th>Validity condition</th><th>Validity label</th></tr>
+<tr>
+<th>Quantity</th>
+<th>Formula</th>
+<th>Validity condition</th>
+<th>Validity label</th>
+</tr>
 </thead>
 <tbody>
-<tr><td>Newton's second law</td><td>$m\ddot x=F(x,v,t)$</td><td>point mass/rigid body, negligible rotation, Newtonian frame</td><td><strong>[FUNDAMENTAL LAW]</strong></td></tr>
-<tr><td>First-order split</td><td>$\dot x=v,\quad \dot v=F/m$</td><td>$F$ smooth in $(t,x,v)$</td><td><strong>[DEFINITION]</strong></td></tr>
-<tr><td>Explicit Euler step</td><td>$x_{n+1}=x_n+v_nh,\quad v_{n+1}=v_n+a_nh$</td><td>$h$ small; global error $O(h)$</td><td><strong>[APPROXIMATION]</strong></td></tr>
-<tr><td>Harmonic oscillator</td><td>$\ddot x+\omega_0^2x=0$</td><td>Hooke's law, small amplitude, no damping</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
-<tr><td>Linear drag</td><td>$m\dot v=-kv-mg$</td><td>drag proportional to speed; constant $g$</td><td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td></tr>
+<tr>
+<td>Newton's second law</td>
+<td>$m\ddot x=F(x,v,t)$</td>
+<td>point mass/rigid body, negligible rotation, Newtonian frame</td>
+<td><strong>[FUNDAMENTAL LAW]</strong></td>
+</tr>
+<tr>
+<td>First-order split</td>
+<td>$\dot x=v,\quad \dot v=F/m$</td>
+<td>$F$ smooth in $(t,x,v)$</td>
+<td><strong>[DEFINITION]</strong></td>
+</tr>
+<tr>
+<td>Explicit Euler step</td>
+<td>$x_{n+1}=x_n+v_nh,\quad v_{n+1}=v_n+a_nh$</td>
+<td>$h$ small; global error $O(h)$</td>
+<td><strong>[APPROXIMATION]</strong></td>
+</tr>
+<tr>
+<td>Harmonic oscillator</td>
+<td>$\ddot x+\omega_0^2x=0$</td>
+<td>Hooke's law, small amplitude, no damping</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
+<tr>
+<td>Linear drag</td>
+<td>$m\dot v=-kv-mg$</td>
+<td>drag proportional to speed; constant $g$</td>
+<td><strong>[DERIVED FORMULA UNDER ASSUMPTIONS]</strong></td>
+</tr>
 </tbody>
 </table>
-<h2 id="The-physical-idea-in-one-sentence">The physical idea in one sentence<a class="anchor-link" href="#The-physical-idea-in-one-sentence">¶</a></h2><p>In Newtonian mechanics the <strong>state</strong> of a particle is fixed by its position and
-velocity; the <strong>dynamics</strong> tell it how that state changes. Velocity determines
-how position changes, force determines how velocity changes - and together
-they determine the next step of the motion. Everything in this notebook is a
-careful implementation of that single sentence.</p>
+<h2 id="The-physical-idea-in-one-sentence">The physical idea in one sentence<a class="anchor-link" href="#The-physical-idea-in-one-sentence">¶</a></h2><p>In Newtonian mechanics the <strong>state</strong> of a particle is fixed by its position and velocity; the <strong>dynamics</strong> tell it how that state changes. Velocity determines how position changes, force determines how velocity changes - and together they determine the next step of the motion. Everything in this notebook is a careful implementation of that single sentence.</p>
 <h2 id="Key-equations-and-when-they-are-valid">Key equations and when they are valid<a class="anchor-link" href="#Key-equations-and-when-they-are-valid">¶</a></h2><table>
 <thead>
 <tr>
@@ -7892,15 +7918,9 @@ careful implementation of that single sentence.</p>
 </tbody>
 </table>
 <h2 id="Related-lectures-and-exercises">Related lectures and exercises<a class="anchor-link" href="#Related-lectures-and-exercises">¶</a></h2><ul>
-<li>Lecture 7 ("Simulation of motion"), English deck of 27/03/2026 and the Danish
-companion deck, slides 17-60.</li>
-<li>The course's own teaching notebook <code>content/SimulatingMotion/Simulation notebook.ipynb</code>
-(36 cells, 27 plots). This notebook re-implements its spine and adds the
-assertions it lacked.</li>
-<li>The problem sheet <code>content/SimulatingMotion/Simulation Problems.ipynb</code>:
-P1 the stone in a straight tunnel through the Earth, P2 the tennis ball and
-the shuttlecock, P3 the Lennard-Jones pair. Worked versions of all three are
-in section 9, <em>Exercise applications</em>.</li>
+<li>Lecture 7 ("Simulation of motion"), English deck of 27/03/2026 and the Danish companion deck, slides 17-60.</li>
+<li>The course's own teaching notebook <code>content/SimulatingMotion/Simulation notebook.ipynb</code> (36 cells, 27 plots). This notebook re-implements its spine and adds the assertions it lacked.</li>
+<li>The problem sheet <code>content/SimulatingMotion/Simulation Problems.ipynb</code>: P1 the stone in a straight tunnel through the Earth, P2 the tennis ball and the shuttlecock, P3 the Lennard-Jones pair. Worked versions of all three are in section 9, <em>Exercise applications</em>.</li>
 </ul>
 </div>
 </div>
@@ -7912,19 +7932,14 @@ in section 9, <em>Exercise applications</em>.</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Concept-explainer-equations-of-motion">Concept explainer — equations of motion and numerical simulation</h2>
-<h3 id="explainer-equations-of-motion-what">What this concept is</h3>
-<p>The equations of motion describe how position and velocity evolve under constant acceleration: $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$, $v^2=v_0^2+2a\Delta x$, and $\Delta x=\tfrac12(v_0+v)t$. They are exact only when acceleration is constant. When acceleration varies — as it does for a falling object with air resistance, a rocket burning fuel, or a car whose throttle changes — there is no closed-form solution, so we use numerical simulation: advance the state in small time steps $\Delta t$ with $x_{n+1}=x_n+v_n\Delta t$ and $v_{n+1}=v_n+a_n\Delta t$, recomputing acceleration at each step from the forces at that instant.</p>
-<h3 id="explainer-equations-of-motion-why">Why it matters</h3>
-<p>Constant-acceleration equations handle idealized textbook problems (free fall, braking distance). Numerical simulation handles the real world: rocket launches, planetary orbits, bouncing balls with drag, and projectiles with wind. It is the tool engineers use whenever forces depend on position or velocity in a way that blocks analytic integration.</p>
-<h3 id="explainer-equations-of-motion-basics">Basics — a worked numeric example</h3>
-<p>A ball is dropped from rest from a height $H=45$ m. Take $g=9.81$ m/s² downward positive. Find the fall time and impact speed using the constant-acceleration equations.</p>
+<h2 id="Concept-explainer-%E2%80%94-equations-of-motion-and-numerical-simulation">Concept explainer — equations of motion and numerical simulation<a class="anchor-link" href="#Concept-explainer-%E2%80%94-equations-of-motion-and-numerical-simulation">¶</a></h2><h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>The equations of motion describe how position and velocity evolve under constant acceleration: $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$, $v^2=v_0^2+2a\Delta x$, and $\Delta x=\tfrac12(v_0+v)t$. They are exact only when acceleration is constant. When acceleration varies — as it does for a falling object with air resistance, a rocket burning fuel, or a car whose throttle changes — there is no closed-form solution, so we use numerical simulation: advance the state in small time steps $\Delta t$ with $x_{n+1}=x_n+v_n\Delta t$ and $v_{n+1}=v_n+a_n\Delta t$, recomputing acceleration at each step from the forces at that instant.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Constant-acceleration equations handle idealized textbook problems (free fall, braking distance). Numerical simulation handles the real world: rocket launches, planetary orbits, bouncing balls with drag, and projectiles with wind. It is the tool engineers use whenever forces depend on position or velocity in a way that blocks analytic integration.</p>
+<h3 id="Basics-%E2%80%94-a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics-%E2%80%94-a-worked-numeric-example">¶</a></h3><p>A ball is dropped from rest from a height $H=45$ m. Take $g=9.81$ m/s² downward positive. Find the fall time and impact speed using the constant-acceleration equations.</p>
 <p>$v_0=0$, $a=g=9.81$ m/s², $\Delta x=H=45$ m.</p>
 <p>From $\Delta x=v_0t+\tfrac12at^2$: $45=0+\tfrac12(9.81)t^2$, so $t^2=90/9.81=9.17$ and $t=3.03$ s.</p>
 <p>Impact speed: $v=v_0+at=0+(9.81)(3.03)=29.7$ m/s.</p>
 <p>Cross-check with $v^2=v_0^2+2a\Delta x$: $v^2=0+2(9.81)(45)=882.9$, so $v=\sqrt{882.9}=29.7$ m/s — agrees.</p>
-<h3 id="explainer-equations-of-motion-complicated">Complicated stuff — assumptions, limits, common mistakes</h3>
-<ul>
+<h3 id="Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff-%E2%80%94-assumptions,-limits,-common-mistakes">¶</a></h3><ul>
 <li><strong>Constant acceleration only.</strong> The four equations fail if $a$ changes during the motion (drag, thrust, springs). Switch to numerical integration in that case.</li>
 <li><strong>Time step size.</strong> In numerical simulation, too-large $\Delta t$ causes error and even instability (the ball can tunnel through the ground or energy can blow up). Halve $\Delta t$ until results stop changing — that is convergence.</li>
 <li><strong>Euler error accumulation.</strong> The simple Euler update $x_{n+1}=x_n+v_n\Delta t$ accumulates error; better schemes (semi-implicit Euler, Verlet, Runge–Kutta) preserve energy and stability much better.</li>
@@ -7932,22 +7947,61 @@ in section 9, <em>Exercise applications</em>.</li>
 <li><strong>Validate against analytics.</strong> Always test a numerical code against a case with a known analytic answer (e.g. free fall) before trusting it for drag or orbits.</li>
 <li><strong>Signs and frames.</strong> Be consistent: choosing downward positive makes $a=+g$ for free fall; choosing upward positive makes $a=-g$. Mixing conventions gives wrong answers.</li>
 </ul>
-<h3 id="explainer-equations-of-motion-glossary">Formula glossary — symbol, meaning, unit, dimension</h3>
-<table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<h3 id="Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-%E2%80%94-symbol,-meaning,-unit,-dimension">¶</a></h3><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Quantity</th>
+<th>Unit</th>
+<th>Dimension</th>
+</tr>
+</thead>
 <tbody>
-<tr><td>$v=v_0+at$</td><td>Final velocity under constant acceleration</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$x=x_0+v_0t+\tfrac12at^2$</td><td>Position under constant acceleration</td><td>m</td><td>L</td></tr>
-<tr><td>$v^2=v_0^2+2a\Delta x$</td><td>Velocity–displacement relation, time-independent</td><td>m²/s²</td><td>L² T⁻²</td></tr>
-<tr><td>$x_{n+1}=x_n+v_n\Delta t$</td><td>Numerical position update (one time step)</td><td>m</td><td>L</td></tr>
-<tr><td>$v_{n+1}=v_n+a_n\Delta t$</td><td>Numerical velocity update (one time step)</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$\Delta t$</td><td>Time step of the numerical integration</td><td>s</td><td>T</td></tr>
-<tr><td>$a_n$</td><td>Acceleration at step $n$, recomputed from forces</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr>
+<td>$v=v_0+at$</td>
+<td>Final velocity under constant acceleration</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$x=x_0+v_0t+\tfrac12at^2$</td>
+<td>Position under constant acceleration</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$v^2=v_0^2+2a\Delta x$</td>
+<td>Velocity–displacement relation, time-independent</td>
+<td>m²/s²</td>
+<td>L² T⁻²</td>
+</tr>
+<tr>
+<td>$x_{n+1}=x_n+v_n\Delta t$</td>
+<td>Numerical position update (one time step)</td>
+<td>m</td>
+<td>L</td>
+</tr>
+<tr>
+<td>$v_{n+1}=v_n+a_n\Delta t$</td>
+<td>Numerical velocity update (one time step)</td>
+<td>m/s</td>
+<td>L T⁻¹</td>
+</tr>
+<tr>
+<td>$\Delta t$</td>
+<td>Time step of the numerical integration</td>
+<td>s</td>
+<td>T</td>
+</tr>
+<tr>
+<td>$a_n$</td>
+<td>Acceleration at step $n$, recomputed from forces</td>
+<td>m/s²</td>
+<td>L T⁻²</td>
+</tr>
 </tbody>
 </table>
-<h3 id="explainer-equations-of-motion-recap">Quick recap</h3>
-<p>For constant acceleration, $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$ and $v^2=v_0^2+2a\Delta x$ exactly relate velocity, position and displacement. When acceleration varies, use numerical time-stepping: $x_{n+1}=x_n+v_n\Delta t$, $v_{n+1}=v_n+a_n\Delta t$, recomputing $a$ from forces each step. Choose $\Delta t$ small enough that results converge, prefer better integrators over raw Euler, check energy drift, and validate against a known analytic case. Keep one sign convention throughout.</p>
-</div>
+<h3 id="Quick-recap">Quick recap<a class="anchor-link" href="#Quick-recap">¶</a></h3><p>For constant acceleration, $v=v_0+at$, $x=x_0+v_0t+\tfrac12at^2$ and $v^2=v_0^2+2a\Delta x$ exactly relate velocity, position and displacement. When acceleration varies, use numerical time-stepping: $x_{n+1}=x_n+v_n\Delta t$, $v_{n+1}=v_n+a_n\Delta t$, recomputing $a$ from forces each step. Choose $\Delta t$ small enough that results converge, prefer better integrators over raw Euler, check energy drift, and validate against a known analytic case. Keep one sign convention throughout.</p>
 </div>
 </div>
 </div>
@@ -8201,7 +8255,7 @@ checked in this notebook.)</em></p>
         <span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">FIG_DIR</span> <span class="o">/</span> <span class="n">filename</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">dpi</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="n">panel</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"saved figure -&gt;"</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">"figures -&gt;"</span><span class="p">,</span> <span class="n">FIG_DIR</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"figures -&gt;"</span><span class="p">,</span> <span class="n">FIG_DIR</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">FIG_DIR</span><span class="o">.</span><span class="n">parents</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
 </pre></div>
 </div>
 </div>
@@ -8219,7 +8273,7 @@ scipy       1.17.1
 matplotlib  3.10.9
 sympy       1.14.0
 uncertainties package available: True
-figures -&gt; /Users/ayushman/02-Resources/Physics/project/notebooks/Equations of Motion/figures
+figures -&gt; Equations of Motion/figures
 </pre>
 </div>
 </div>
@@ -9802,7 +9856,7 @@ Each figure is also written to the <code>figures/</code> folder next to this not
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/3101108956.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/3101108956.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9865,7 +9919,7 @@ Each figure is also written to the <code>figures/</code> folder next to this not
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/2634865627.py:18: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/2634865627.py:18: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -9930,7 +9984,7 @@ Each figure is also written to the <code>figures/</code> folder next to this not
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/2737983388.py:20: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/2737983388.py:20: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10008,7 +10062,7 @@ Each figure is also written to the <code>figures/</code> folder next to this not
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/749911852.py:33: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/749911852.py:33: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10084,7 +10138,7 @@ Each figure is also written to the <code>figures/</code> folder next to this not
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/4148605371.py:31: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/4148605371.py:31: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10165,7 +10219,7 @@ Each figure is also written to the <code>figures/</code> folder next to this not
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/4007346426.py:22: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/4007346426.py:22: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10242,7 +10296,7 @@ Each figure is also written to the <code>figures/</code> folder next to this not
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/2366505227.py:32: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/2366505227.py:32: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10327,7 +10381,7 @@ Each figure is also written to the <code>figures/</code> folder next to this not
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/2555626816.py:33: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/2555626816.py:33: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10406,7 +10460,7 @@ saved figure -&gt; resonance-sweep.png
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/571746698.py:33: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/571746698.py:33: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10480,7 +10534,7 @@ saved figure -&gt; resonance-sweep.png
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/455055645.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/455055645.py:29: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10564,7 +10618,7 @@ saved figure -&gt; resonance-sweep.png
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/899275160.py:39: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/899275160.py:39: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10628,7 +10682,7 @@ saved figure -&gt; resonance-sweep.png
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/647751899.py:19: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/647751899.py:19: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10798,14 +10852,14 @@ out the way they do.</p>
 <pre>    h (s)   max|x| (m)    E(t)/E(0)  Euler err (m) Euler-Cromer err (m)   Heun err (m)
    0.0400     0.726724      52.8965      6.289e-01        8.328e-03      7.996e-03
    0.0200     0.270006       7.3596      1.704e-01        3.661e-03      1.994e-03
-   0.0100     0.164334       2.7169      6.442e-02        1.706e-03      4.980e-04
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>   0.0050     0.128193       1.6486      2.822e-02        8.217e-04      1.245e-04
+<pre>   0.0100     0.164334       2.7169      6.442e-02        1.706e-03      4.980e-04
+   0.0050     0.128193       1.6486      2.822e-02        8.217e-04      1.245e-04
 
 Halving h divides the Euler energy gain by about four and the Euler
 error by about two (first order); Heun's error falls by about four
@@ -10863,7 +10917,7 @@ error by about two (first order); Heun's error falls by about four
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/4268719777.py:21: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/4268719777.py:21: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>
@@ -10923,7 +10977,7 @@ error by about two (first order); Heun's error falls by about four
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_64882/2556046199.py:15: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+<pre>/var/folders/6m/6pz250jj5c78m_pb1jjpf3ww0000gn/T/ipykernel_98709/2556046199.py:15: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
   plt.show()
 </pre>
 </div>

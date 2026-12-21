@@ -111,5 +111,5 @@ the card's `<div class="f-meta">` block.
   `— (fundamental law)` / `— (definition)` / `— (mathematical identity)` /
   `— (empirical law)`. Match the dialect of THIS brief, not another topic's.
 * Verify with
-  `cd /Users/ayushman/02-Resources/Physics && .venv/bin/python -I project/tools/check_status_labels.py --slug <slug>`
+  `cd <repo-root> && .venv/bin/python -I project/tools/check_status_labels.py --slug <slug>`
   and report the final `gaps` count (it must be 0).

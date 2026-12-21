@@ -4,7 +4,8 @@ export const meta = {
   phases: [{ title: 'Transcribe', detail: 'two pages, one agent' }],
 }
 
-const OUT = '/Users/ayushman/02-Resources/Physics/project/extracted/text/opgave-transcripts'
+const ROOT = process.env.PHYSICS_ROOT || process.cwd()
+const OUT = `${ROOT}/project/extracted/text/opgave-transcripts`
 const JPG = '/tmp/physdisc/jpg'
 const PAGES = [
   '20260930__Opgaver_fra_forelsningen-1',
