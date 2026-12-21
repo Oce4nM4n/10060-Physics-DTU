@@ -116,6 +116,7 @@ li link main map mark menu meta meter nav noscript object ol optgroup option
 output p param picture pre progress q rp rt ruby s samp script search section
 select slot small source span strong style sub summary sup table tbody td
 template textarea tfoot th thead time title tr track u ul var video wbr
+svg desc clippath lineargradient radialgradient mask pattern image tspan
 path circle rect line polygon polyline text g defs symbol use marker ellipse
 stop
 """.split())
@@ -391,6 +392,20 @@ def main() -> int:
         if "katex" not in raw.lower() and rel_path != "index.html":
             warnings.append(f"project/web/{rel_path}: no KaTeX reference")
         info["kind"] = "central"
+        pages.append(info)
+
+    # ---- the standalone visual cheatsheets ---------------------------------
+    # These pages are self-contained (their own CSS and, in one case, inline
+    # SVG), so they do not load KaTeX.  They are linked from the topic pages
+    # and quick recaps, and their own navigation links must resolve.
+    for rel_path in ("cheatsheets/thermodynamics_cheat_sheet.html",
+                     "cheatsheets/electricity_relationships_cheatsheet.html"):
+        p = WEB / rel_path
+        if not p.exists():
+            warnings.append(f"project/web/{rel_path}: not present")
+            continue
+        info = check_common(p, errors, warnings)
+        info["kind"] = "cheatsheet"
         pages.append(info)
 
     # ---- the rendered notebooks --------------------------------------------

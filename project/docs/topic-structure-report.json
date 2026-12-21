@@ -24,11 +24,11 @@
     },
     {
       "slug": "electric-charges-fields",
-      "bytes": 338054,
+      "bytes": 338471,
       "sections": {
         "overview": 9339,
         "theory": 43546,
-        "formulas": 54495,
+        "formulas": 54666,
         "problems": 19450,
         "calculators": 506,
         "simulations": 5778,
@@ -44,11 +44,11 @@
     },
     {
       "slug": "electric-potential-currents",
-      "bytes": 308064,
+      "bytes": 308481,
       "sections": {
         "overview": 8415,
         "theory": 30605,
-        "formulas": 31779,
+        "formulas": 31950,
         "problems": 25257,
         "calculators": 2606,
         "simulations": 12809,
@@ -364,11 +364,11 @@
     },
     {
       "slug": "thermodynamics",
-      "bytes": 379979,
+      "bytes": 380371,
       "sections": {
         "overview": 9494,
         "theory": 33079,
-        "formulas": 45462,
+        "formulas": 45629,
         "problems": 41220,
         "calculators": 1190,
         "simulations": 12257,

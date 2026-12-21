@@ -52,6 +52,7 @@ li link main map mark menu meta meter nav noscript object ol optgroup option
 output p param picture pre progress q rp rt ruby s samp script search section
 select slot small source span strong style sub summary sup table tbody td
 template textarea tfoot th thead time title tr track u ul var video wbr
+svg desc clippath lineargradient radialgradient mask pattern image tspan
 path circle rect line polygon polyline text g defs symbol use marker ellipse
 stop
 """.split())

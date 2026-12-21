@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-20T23:44:57.623907+00:00",
+ "generated": "2026-12-21T08:40:54.261518+00:00",
  "counts": {
   "calculator": 118,
   "exam": 16,
@@ -1783,7 +1783,7 @@
    "topic": "electric-charges-fields",
    "url": "topics/electric-charges-fields/index.html",
    "anchor": "",
-   "body": "One block per relation used in this topic. Each states its status (, , or ), the units and SI dimensions of every symbol, the assumptions, how to recognise an applicable problem, the rearrangements, a worked example with its final number, and the usual mistakes. FUNDAMENTAL LAW DERIVED FORMULA UNDER ASSUMPTIONS APPROXIMATION MATHEMATICAL IDENTITY $$q = ne,\\quad n \\in \\mathbb{Z};\\qquad q_{\\text{tot}} = \\text{constant}$$ \\(q\\) electric charge [C] [\\(\\mathsf{Q}\\)] \\(e\\) elementary charge $1.602\\times10^{-19}\\,\\mathrm{C}$ [C] [\\(\\mathsf{Q}\\)] \\(n\\) integer charge number [–] [dimensionless] \\(q_{\\t",
+   "body": "the connects electric field, force, electric potential and potential energy in one concept map with derivations. Visual cheat sheet: Electricity relationships cheat sheet One block per relation used in this topic. Each states its status (, , or ), the units and SI dimensions of every symbol, the assumptions, how to recognise an applicable problem, the rearrangements, a worked example with its final number, and the usual mistakes. FUNDAMENTAL LAW DERIVED FORMULA UNDER ASSUMPTIONS APPROXIMATION MATHEMATICAL IDENTITY $$q = ne,\\quad n \\in \\mathbb{Z};\\qquad q_{\\text{tot}} = \\text{constant}$$ \\(q\\) ",
    "tags": [
     "electric-charges-fields",
     "section"
@@ -3366,7 +3366,7 @@
    "topic": "electric-potential-currents",
    "url": "topics/electric-potential-currents/index.html",
    "anchor": "",
-   "body": "One block per relation, with the units and dimensions you are expected to be able to reproduce, the assumptions, and a fully worked example whose final number is the one the official solution sheet gives. Constants used throughout: $k = 8.99\\times10^{9}\\,\\mathrm{N\\,m^2/C^2}$, $e = 1.602\\times10^{-19}\\,\\mathrm{C}$, $m_e = 9.11\\times10^{-31}\\,\\mathrm{kg}$, $N_A = 6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$, $c = 2.998\\times10^8\\,\\mathrm{m/s}$. No mechanical-motion constant enters this topic. $g = 9.81\\,\\mathrm{m/s^2}$ belongs to the mechanics blocks of the course, but every problem here is electrical",
+   "body": "the connects electric field, force, electric potential and potential energy in one concept map with derivations. Visual cheat sheet: Electricity relationships cheat sheet One block per relation, with the units and dimensions you are expected to be able to reproduce, the assumptions, and a fully worked example whose final number is the one the official solution sheet gives. Constants used throughout: $k = 8.99\\times10^{9}\\,\\mathrm{N\\,m^2/C^2}$, $e = 1.602\\times10^{-19}\\,\\mathrm{C}$, $m_e = 9.11\\times10^{-31}\\,\\mathrm{kg}$, $N_A = 6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$, $c = 2.998\\times10^8\\,\\ma",
    "tags": [
     "electric-potential-currents",
     "section"
@@ -31252,7 +31252,7 @@
    "topic": "thermodynamics",
    "url": "topics/thermodynamics/index.html",
    "anchor": "",
-   "body": "One block per relation, with the units, the dimension, the assumptions, the rearrangements, a fully worked numerical example and the mistake that loses the mark. Every worked example below is computable from the numbers printed in it. A few letters carry two different meanings in this cheatsheet, and the local symbol list of each card decides which one applies: is the curvature radius of the bent bimetal strip in F5 and the building R-value (thermal resistance) in F11; is the thickness of each bimetal layer in F5 and the convection coefficient in F12; is the Stefan–Boltzmann constant in F13 an",
+   "body": "open the for a compact PV-diagram overview of the four ideal-gas processes, a formula table and a quick quiz. Visual cheat sheet: Thermodynamics processes cheat sheet One block per relation, with the units, the dimension, the assumptions, the rearrangements, a fully worked numerical example and the mistake that loses the mark. Every worked example below is computable from the numbers printed in it. A few letters carry two different meanings in this cheatsheet, and the local symbol list of each card decides which one applies: is the curvature radius of the bent bimetal strip in F5 and the build",
    "tags": [
     "thermodynamics",
     "section"
