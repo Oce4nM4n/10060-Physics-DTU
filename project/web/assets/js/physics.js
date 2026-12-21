@@ -678,6 +678,70 @@
     });
   }
 
+  /* ------------------------------------------------------------ section index
+   * Keeps the "On this page" index visible while scrolling long topic pages
+   * and highlights the section currently in view. Runs on every page that
+   * carries a .section-index.
+   */
+  function sectionIndexSpy() {
+    var index = document.querySelector(".section-index");
+    if (!index || index.dataset.sectionSpy) return;
+    index.dataset.sectionSpy = "1";
+
+    // Collapse toggle (keeps the index out of the way on small screens).
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "toc-toggle";
+    toggle.setAttribute("aria-label", "Collapse section index");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.textContent = "▾";
+    toggle.addEventListener("click", function () {
+      var collapsed = index.classList.toggle("collapsed");
+      toggle.textContent = collapsed ? "▸" : "▾";
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+    });
+    var h4 = index.querySelector("h4");
+    if (h4 && h4.nextSibling) h4.parentNode.insertBefore(toggle, h4.nextSibling);
+
+    var entries = [];
+    index.querySelectorAll("ol a[href^='#']").forEach(function (a) {
+      var target = document.getElementById(a.hash.slice(1));
+      if (target) entries.push({ link: a, target: target });
+    });
+    if (!entries.length) return;
+
+    // Stick the index just below the topbar when it is visible (mobile),
+    // otherwise a short distance below the viewport top (desktop).
+    var topbar = $(".topbar");
+    function setStickyTop() {
+      var showTB = topbar && getComputedStyle(topbar).display !== "none";
+      index.style.top = (showTB ? topbar.offsetHeight : 16) + 8 + "px";
+    }
+    setStickyTop();
+    global.addEventListener("resize", setStickyTop);
+
+    var raf = null;
+    function refresh() {
+      raf = null;
+      var top = (window.pageYOffset || document.documentElement.scrollTop)
+        + parseFloat(index.style.top || "0") + 6;
+      var active = null;
+      for (var i = entries.length - 1; i >= 0; i--) {
+        if (entries[i].target.offsetTop <= top) { active = entries[i]; break; }
+      }
+      if (!active && entries.length) active = entries[0];
+      entries.forEach(function (e) {
+        var on = active && e.target.id === active.target.id;
+        e.link.classList.toggle("active", on);
+      });
+    }
+    refresh();
+    global.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = global.requestAnimationFrame(refresh);
+    }, { passive: true });
+  }
+
   /* ------------------------------------------------------------ page chrome */
 
   /** Wire the mobile sidebar + theme toggle on every page. */
@@ -728,6 +792,9 @@
     // Site-wide search: a button in the topbar plus ⌘K / Ctrl+K.
     injectSearchButton();
     bindSearchShortcut();
+
+    // Sticky "On this page" index with scroll spy (topic pages).
+    sectionIndexSpy();
   }
 
   /* --------------------------------------------------------------- exports */

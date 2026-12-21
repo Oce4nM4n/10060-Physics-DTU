@@ -279,12 +279,21 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .section-index {
   background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius);
   padding: .9rem 1.1rem; margin: 1.3rem 0;
+  position: sticky;
 }
 .section-index h4 { margin: 0 0 .45rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-faint); }
 .section-index ol { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 2rem; font-size: .89rem; }
 @media (max-width: 700px) { .section-index ol { columns: 1; } }
 .section-index a { color: var(--text-soft); }
 .section-index a:hover { color: var(--accent-text); }
+.section-index ol a.active { color: var(--accent-text); font-weight: 700; }
+.section-index.collapsed ol { display: none; }
+.toc-toggle {
+  float: right; border: 1px solid var(--border); background: var(--bg);
+  color: var(--text-soft); font-size: .72rem; line-height: 1; padding: .14rem .5rem;
+  border-radius: var(--radius-s); cursor: pointer; margin-top: .05rem;
+}
+.toc-toggle:hover { border-color: var(--accent-text); color: var(--accent-text); }
 
 /* ---------- formula block ---------- */
 .formula {

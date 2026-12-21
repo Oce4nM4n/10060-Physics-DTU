@@ -252,7 +252,7 @@
   {
    "page": "notebooks/Course Originals/Data-analysis-notebook.html",
    "title": "Data-analysis-notebook",
-   "katex": 43,
+   "katex": 76,
    "katexErrors": 0,
    "images": 20,
    "problems": []
@@ -260,7 +260,7 @@
   {
    "page": "notebooks/Course Originals/Experiments-notebook.html",
    "title": "Experiments-notebook",
-   "katex": 44,
+   "katex": 78,
    "katexErrors": 0,
    "images": 2,
    "problems": []
@@ -268,7 +268,7 @@
   {
    "page": "notebooks/Course Originals/Graphs-notebook.html",
    "title": "Graphs-notebook",
-   "katex": 0,
+   "katex": 46,
    "katexErrors": 0,
    "images": 32,
    "problems": []
@@ -276,7 +276,7 @@
   {
    "page": "notebooks/Course Originals/Gravitation-notebook.html",
    "title": "Gravitation-notebook",
-   "katex": 19,
+   "katex": 60,
    "katexErrors": 0,
    "images": 3,
    "problems": []
@@ -284,7 +284,7 @@
   {
    "page": "notebooks/Course Originals/Kinematics-2D-notebook.html",
    "title": "Kinematics-2D-notebook",
-   "katex": 32,
+   "katex": 74,
    "katexErrors": 0,
    "images": 1,
    "problems": []
@@ -292,7 +292,7 @@
   {
    "page": "notebooks/Course Originals/Kinematics1D-notebook.html",
    "title": "Kinematics1D-notebook",
-   "katex": 28,
+   "katex": 81,
    "katexErrors": 0,
    "images": 5,
    "problems": []
@@ -324,7 +324,7 @@
   {
    "page": "notebooks/Course Originals/Problems-in-uncertainty-Solutions.html",
    "title": "Problems-in-uncertainty-Solutions",
-   "katex": 48,
+   "katex": 74,
    "katexErrors": 0,
    "images": 0,
    "problems": []
@@ -340,7 +340,7 @@
   {
    "page": "notebooks/Course Originals/Simulation-notebook.html",
    "title": "Simulation-notebook",
-   "katex": 48,
+   "katex": 80,
    "katexErrors": 0,
    "images": 27,
    "problems": []
@@ -356,7 +356,7 @@
   {
    "page": "notebooks/Course Originals/Work-and-Energy.html",
    "title": "Work-and-Energy",
-   "katex": 85,
+   "katex": 119,
    "katexErrors": 0,
    "images": 9,
    "problems": []
@@ -388,7 +388,7 @@
   {
    "page": "notebooks/Course Originals/physics_python_cheatsheet.html",
    "title": "physics_python_cheatsheet",
-   "katex": 0,
+   "katex": 10,
    "katexErrors": 0,
    "images": 0,
    "problems": []
@@ -396,7 +396,7 @@
   {
    "page": "notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.html",
    "title": "physics_toolkit_kinematics_forces_uncertainty",
-   "katex": 0,
+   "katex": 27,
    "katexErrors": 0,
    "images": 0,
    "problems": []
