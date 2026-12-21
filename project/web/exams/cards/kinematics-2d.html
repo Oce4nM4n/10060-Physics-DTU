@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kinematics in 2D exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Kinematics in 2D — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-kinematics-2d">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Kinematics in 2D — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/kinematics-2d/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/kinematics-2d.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/kinematics-2d.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span> · In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Kinematics in 2D Exam Card</div>
+        <div class="eyebrow">Kinematics in 2D · In-exam decision card</div>
+        <h1>Kinematics in 2D — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/kinematics-2d/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Projectile and relative-motion papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Projectile: x and y independent; x constant velocity, y constant acceleration (−g). Angles counter-clockwise from +x.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Projectile</b> (launched at angle θ)</td><td>Resolve u into u_x = u cosθ, u_y = u sinθ; treat x and y separately</td></tr>
+            <tr><td><b>Time of flight</b></td><td>Set y = 0 in y-motion; t = 2u_y/g (level ground)</td></tr>
+            <tr><td><b>Range</b></td><td>R = u_x · t_flight = u² sin(2θ)/g (level ground)</td></tr>
+            <tr><td><b>Max height</b></td><td>H = u_y²/(2g); at top v_y = 0</td></tr>
+            <tr><td><b>Velocity at time t</b></td><td>v_x = u_x (constant); v_y = u_y − gt</td></tr>
+            <tr><td><b>Relative velocity</b></td><td>v_AB = v_A − v_B (vector subtraction)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">x right, y up; angles counter-clockwise from +x; g = 9.81 m/s²; air resistance neglected unless stated.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(u_x = u\cos\theta,\quad u_y = u\sin\theta\)</td><td>Components of launch velocity</td><td><span class="badge badge-info">DEFINITION</span></td><td>m/s</td></tr>
+            <tr><td class="f-eq">\(x = u_xt\)</td><td>Horizontal position (constant v_x)</td><td><span class="badge badge-medium">DERIVED (no a_x)</span></td><td>m</td></tr>
+            <tr><td class="f-eq">\(y = u_yt - \tfrac12 gt^2\)</td><td>Vertical position</td><td><span class="badge badge-medium">DERIVED (a_y = −g)</span></td><td>m</td></tr>
+            <tr><td class="f-eq">\(v_x = u_x,\quad v_y = u_y - gt\)</td><td>Velocity components at time t</td><td><span class="badge badge-medium">DERIVED (a_y = −g)</span></td><td>m/s</td></tr>
+            <tr><td class="f-eq">\(R = u^2\sin(2\theta)/g\)</td><td>Range on level ground</td><td><span class="badge badge-medium">DERIVED (level, no drag)</span></td><td>m</td></tr>
+            <tr><td class="f-eq">\(H = u_y^2/(2g)\)</td><td>Maximum height</td><td><span class="badge badge-medium">DERIVED (v_y = 0 at top)</span></td><td>m</td></tr>
+            <tr><td class="f-eq">\(t_{flight} = 2u_y/g\)</td><td>Time of flight (level ground)</td><td><span class="badge badge-medium">DERIVED (level, no drag)</span></td><td>s</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">x and y independent</span>Time is shared, but x-motion and y-motion use their own velocity/acceleration.</li>
+          <li><span class="trap-tag">v_x constant</span>Horizontal velocity never changes (no drag); only v_y changes.</li>
+          <li><span class="trap-tag">g sign</span>a_y = −g = −9.81 m/s² (up positive); g itself is positive 9.81.</li>
+          <li><span class="trap-tag">Launch angle</span>θ measured counter-clockwise from +x; resolve u = u cosθ, u sinθ.</li>
+          <li><span class="trap-tag">Range formula limits</span>R = u²sin(2θ)/g only for level ground (launch height = landing height).</li>
+          <li><span class="trap-tag">At the top</span>v_y = 0 but v_x = u_x ≠ 0; velocity is horizontal, not zero.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> u in m/s, x,y in m, t in s, g in m/s², θ in degrees/radians as stated.</li>
+          <li><b>Sign:</b> y up positive → a_y = −g; downward displacement is negative y.</li>
+          <li><b>Magnitude:</b> max range at θ = 45°; doubling u quadruples range (R ∝ u²).</li>
+          <li><b>Dimensions:</b> x = u_xt → m = (m/s)·s ✓; y = u_yt − ½gt² → m ✓.</li>
+          <li><b>Format:</b> Give velocity as (v_x, v_y) or magnitude + angle as asked.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Resolve u into u_x = u cosθ and u_y = u sinθ.</li>
+          <li>Write x(t) = u_x t and y(t) = u_y t − ½gt² separately.</li>
+          <li>For time of flight, set y = 0 and solve for t.</li>
+          <li>For velocity, combine v_x = u_x and v_y = u_y − gt as a vector.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. A projectile launched at angle θ on level ground. Max range angle?</p>
+          <p class="a">Answer: <b>θ = 45°</b> — sin(2θ) max at 2θ = 90°.</p>
+          <p class="why">Trap: not 30° or 60° for range; 45° maximises sin(2θ).</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. At the top of a projectile's flight, which velocity component is zero?</p>
+          <p class="a">Answer: <b>v_y = 0</b> (vertical); v_x = u_x still (horizontal, unchanged).</p>
+          <p class="why">Trap: velocity isn't zero at the top — only the vertical component is.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Time of flight on level ground?</p>
+          <p class="a">Answer: <b>t = 2u_y/g = 2u sinθ/g</b>.</p>
+          <p class="why">Trap: depends on u_y (vertical component), not total speed u.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-kinematics-2d"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/kinematics-2d/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+})();
+</script>
+</body>
+</html>

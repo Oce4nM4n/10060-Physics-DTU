@@ -1,11 +1,12 @@
 {
- "generated": "2026-12-21T09:33:34.065906+00:00",
- "files_parsed": 123,
- "records": 2581,
+ "generated": "2026-12-21T13:48:30.638989+00:00",
+ "files_parsed": 127,
+ "records": 2610,
  "counts_by_type": {
   "calculator": 118,
   "cheatsheet": 23,
   "exam": 16,
+  "exam_mode": 29,
   "exercise": 525,
   "formula": 665,
   "glossary": 1,
@@ -18,12 +19,13 @@
   "tool": 81,
   "topic": 22
  },
- "bytes": 3296278,
- "anchors_checked": 2581,
+ "bytes": 3328339,
+ "anchors_checked": 2610,
  "anchors_dropped": 0,
  "dropped_examples": [],
  "pages_skipped": [
   "_qa/runtime_audit.html",
+  "exams/cards/thermodynamics.html",
   "search.html"
  ],
  "notes": [

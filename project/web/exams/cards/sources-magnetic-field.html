@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sources of Magnetic Field exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Sources of Magnetic Field — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-sources-magnetic-field">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Sources of Magnetic Field — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/sources-magnetic-field/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/sources-magnetic-field.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/sources-magnetic-field.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Sources of Magnetic Field Exam Card</div>
+        <div class="eyebrow">Sources of Magnetic Field · In-exam decision card</div>
+        <h1>Sources of Magnetic Field — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/sources-magnetic-field/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-info">Electromagnetism papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Currents create B (right-hand grip wire rule); force between parallel wires; B inside solenoid is uniform; loop at centre.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Straight long wire</b></td><td><b>B = μ₀I/(2πr)</b> at distance r from wire</td></tr>
+            <tr><td><b>Circular loop at centre</b></td><td><b>B = μ₀I/(2R)</b> at centre of loop</td></tr>
+            <tr><td><b>Solenoid (inside, long)</b></td><td><b>B = μ₀nI</b>, n = turns per unit length</td></tr>
+            <tr><td><b>Two parallel wires</b></td><td>Force per length: <b>F/L = μ₀I₁I₂/(2πd)</b>; same currents attract, opposite repel</td></tr>
+            <tr><td><b>General current element</b></td><td>Biot–Savart: \(d\mathbf B = \tfrac{\mu_0}{4\pi}\tfrac{I\,d\mathbf l \times \hat{\mathbf r}}{r^2}\)</td></tr>
+            <tr><td><b>Ampère's law symmetry</b></td><td>\(\oint \mathbf B \cdot d\mathbf l = \mu_0 I_{\text{enc}}\)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">Right-hand grip rule: thumb in current direction, fingers curl in B direction. μ₀ = 4π×10⁻⁷ T·m/A.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(B = \mu_0 I/(2\pi r)\)</td><td>Field of long straight wire</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>T</td></tr>
+            <tr><td class="f-eq">\(B = \mu_0 I/(2R)\)</td><td>Field at centre of loop</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>T</td></tr>
+            <tr><td class="f-eq">\(B = \mu_0 n I\)</td><td>Field inside long solenoid</td><td><span class="badge badge-medium">APPROXIMATION (long solenoid)</span></td><td>T</td></tr>
+            <tr><td class="f-eq">\(F/L = \mu_0 I_1 I_2/(2\pi d)\)</td><td>Force per length between wires</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>N/m</td></tr>
+            <tr><td class="f-eq">\(\oint \mathbf B \cdot d\mathbf l = \mu_0 I_{\text{enc}}\)</td><td>Ampère's law</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>T·m</td></tr>
+            <tr><td class="f-eq">\(\mu_0 = 4\pi \times 10^{-7}\)</td><td>Permeability of free space</td><td><span class="badge badge-high">DEFINITION</span></td><td>T·m/A</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">Right-hand grip rule</span>Thumb = current; curled fingers = B direction (circles around wire).</li>
+          <li><span class="trap-tag">Attraction/repulsion</span>Currents in same direction attract; opposite directions repel.</li>
+          <li><span class="trap-tag">Solenoid: n = N/L</span>Turns per unit length, not total turns — divide by length.</li>
+          <li><span class="trap-tag">B falls as 1/r for wire</span>Not 1/r² — that's for point charges/fields in electrostatics.</li>
+          <li><span class="trap-tag">Ampère needs symmetry</span>Use only with high symmetry (infinite wire, solenoid, toroid, sheet).</li>
+          <li><span class="trap-tag">Units</span>I in A, r/R/d in m, B in T, μ₀ in T·m/A.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> I in A, distances in m, B in T, μ₀ = 4π×10⁻⁷ T·m/A.</li>
+          <li><b>Direction:</b> right-hand grip rule; between wires, same current → attract.</li>
+          <li><b>Magnitude:</b> wire B ∝ I/r; solenoid B ∝ nI.</li>
+          <li><b>Dimensions:</b> μ₀I/(2πr) → (T·m/A)·A/m = T ✓.</li>
+          <li><b>Applicability:</b> long wire/solenoid approximations; Ampère only with symmetry.</li>
+          <li><b>Format:</b> give B direction (into/out of page, clockwise around wire).</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Sketch the wire/loop/solenoid; mark current direction; apply right-hand grip rule.</li>
+          <li>Match geometry to formula: straight wire → μ₀I/2πr; centre of loop → μ₀I/2R; solenoid → μ₀nI.</li>
+          <li>For two wires: force on wire 2 from field of wire 1; same direction → attract.</li>
+          <li>If symmetric closed path: try Ampère's law \(\oint B·dl = \mu_0 I_\text{enc}\).</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. Long wire, I = 10 A, r = 0.2 m. B = ?</p>
+          <p class="a">Answer: <b>B = μ₀I/(2πr) = (4π×10⁻⁷ × 10)/(2π × 0.2) = 1×10⁻⁵ T</b>.</p>
+          <p class="why">Trap: π cancels; check μ₀ value and powers of ten.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. Solenoid, n = 1000 turns/m, I = 2 A. B inside?</p>
+          <p class="a">Answer: <b>B = μ₀nI = 4π×10⁻⁷ × 1000 × 2 ≈ 2.51×10⁻³ T</b>.</p>
+          <p class="why">Trap: use turns per metre n, not total turns N.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Two wires, currents same direction. Force?</p>
+        <p class="a">Answer: <b>Attractive</b> — parallel currents attract.</p>
+          <p class="why">Trap: opposite currents repel — don't flip the rule.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-sources-magnetic-field"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/sources-magnetic-field/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+})();
+</script>
+</body>
+</html>

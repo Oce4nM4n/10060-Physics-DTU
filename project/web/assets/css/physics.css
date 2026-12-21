@@ -516,12 +516,113 @@ figcaption { font-size: .82rem; color: var(--text-faint); margin-top: .4rem; }
    Pin it to the left so it stays clipped and cannot create a horizontal scroll. */
 .katex-mathml { left: 0 !important; }
 
+/* ---------- exam cards ---------- */
+.exam-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--panel); margin: 0 0 1.4rem; break-inside: avoid;
+}
+.exam-card > section { padding: 1rem 1.1rem; border-bottom: 1px solid var(--border); }
+.exam-card > section:last-child { border-bottom: 0; }
+.exam-card h3 {
+  margin: 0 0 .55rem; font-size: .95rem; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--text-faint); display: flex;
+  align-items: center; gap: .5rem;
+}
+.exam-card h3 .n {
+  font-size: .8rem; font-weight: 700; color: var(--accent-text);
+  border: 1px solid var(--accent); border-radius: 6px; padding: .08rem .45rem;
+  background: var(--accent-soft);
+}
+.exam-card p.exam-lede { font-size: .92rem; color: var(--text-soft); margin: 0 0 .9rem; max-width: 90ch; }
+.exam-card .step { font-weight: 700; color: var(--accent-text); }
+.exam-card ul, .exam-card ol { margin: .3rem 0 .7rem; padding-left: 1.3rem; }
+.exam-card li { margin: .28rem 0; color: var(--text); font-size: .93rem; }
+.exam-card li b { color: var(--text); }
+
+/* trigger / if-then table */
+.exam-triggers table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .2rem 0 .6rem; }
+.exam-triggers th, .exam-triggers td {
+  border: 1px solid var(--border); padding: .5rem .65rem; text-align: left; vertical-align: top;
+}
+.exam-triggers th { background: var(--bg-soft); color: var(--text-faint); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; width: 42%; }
+.exam-triggers td { color: var(--text); }
+.exam-triggers td b { color: var(--accent-text); }
+
+/* formula table */
+.exam-formulas table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: .2rem 0 .6rem; }
+.exam-formulas th, .exam-formulas td {
+  border: 1px solid var(--border); padding: .5rem .65rem; text-align: left; vertical-align: top;
+}
+.exam-formulas th { background: var(--bg-soft); color: var(--text-faint); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+.exam-formulas td .f-eq { font-size: 1rem; margin: 0; overflow-x: auto; }
+.exam-formulas td .valid { font-size: .75rem; white-space: nowrap; }
+
+/* traps */
+.exam-traps ul { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+.exam-traps li {
+  border-left: 3px solid var(--high); background: var(--high-soft);
+  border-radius: var(--radius-s); padding: .55rem .75rem; margin: .35rem 0;
+  font-size: .92rem;
+}
+.exam-traps li .trap-tag {
+  font-size: .72rem; font-weight: 700; color: var(--high); text-transform: uppercase;
+  letter-spacing: .05em; display: block; margin-bottom: .18rem;
+}
+
+/* 60-second check */
+.exam-check ol { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; display: grid; gap: .4rem; }
+.exam-check li {
+  border: 1px solid var(--border); border-radius: var(--radius-s);
+  background: var(--bg-soft); padding: .55rem .75rem; font-size: .92rem;
+}
+.exam-check li b { color: var(--accent-text); }
+
+/* if stuck */
+.exam-stuck ul { list-style: none; padding-left: 0; margin: .2rem 0 .6rem; }
+.exam-stuck li {
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-s);
+  background: var(--bg); padding: .55rem .75rem; margin: .35rem 0; font-size: .92rem;
+}
+
+/* rapid check */
+.rapid-q {
+  border: 1px solid var(--border); border-radius: var(--radius-s);
+  background: var(--panel); padding: .75rem .9rem; margin: .4rem 0;
+}
+.rapid-q .q { font-weight: 700; color: var(--text); margin: 0 0 .25rem; font-size: .95rem; }
+.rapid-q .a { font-size: .88rem; color: var(--text-soft); margin: 0 0 .2rem; }
+.rapid-q .a b { color: var(--ok); }
+.rapid-q .why { font-size: .84rem; color: var(--text-faint); font-style: italic; margin-top: .2rem; }
+
+/* deep link */
+.exam-deep { text-align: center; }
+.exam-deep .btn { font-size: .88rem; padding: .55rem 1rem; }
+
+/* exam kit & pack */
+.exam-kit { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.exam-kit .kit-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--panel); padding: 1rem 1.1rem; break-inside: avoid;
+}
+.exam-kit .kit-card h3 { margin: 0 0 .5rem; font-size: 1rem; color: var(--text); }
+.exam-kit .kit-card p { font-size: .9rem; color: var(--text-soft); margin: .25rem 0 .6rem; }
+.exam-kit .kit-card ul { margin: .3rem 0 .5rem; padding-left: 1.3rem; font-size: .9rem; color: var(--text); }
+.exam-kit .kit-card li { margin: .22rem 0; }
+.exam-pack { max-width: 900px; margin: 0 auto; }
+.exam-pack .pack-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: 1rem 0; }
+.exam-pack .pack-item {
+  border: 1px solid var(--border); border-radius: var(--radius-s);
+  background: var(--bg-soft); padding: .8rem .95rem; font-size: .9rem;
+}
+.exam-pack .pack-item b { display: block; margin-bottom: .2rem; color: var(--text); }
+
 /* ---------- print ---------- */
 @media print {
   .sidebar, .topbar, .calc-actions, .sim-controls, .scrim { display: none !important; }
   .content { padding: 0; }
   .layout { display: block; }
   body { font-size: 11pt; }
-  .card, .calc, .sim, .callout { break-inside: avoid; box-shadow: none; }
+  .card, .calc, .sim, .callout, .exam-card { break-inside: avoid; box-shadow: none; }
+  .exam-card > section { break-inside: avoid; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }
 }

@@ -636,7 +636,7 @@ CARDS = [
         [
             ("Conservative vs nonconservative force", "Check path independence or \\(\\partial F_y/\\partial x=\\partial F_x/\\partial y\\)."),
             ("Force from a potential", "Use \\(F_x=-dU/dx\\) and \\(F_y=-\\partial U/\\partial y\\) in 2D."),
-            ("Equilibrium or stability", "Set \\(dU/dx=0\\); stable if \\(U''>0\\), unstable if \\(U''&lt;0\\)."),
+            ("Equilibrium or stability", "Set \\(dU/dx=0\\); stable if \\(U''>0\\), unstable if \\(U''\\lt 0\\)."),
             ("Turning point or speed at position", "Use \\(K=E-U\\); turning point at \\(K=0\\)."),
             ("Spring or gravity", "Use \\(U_s=\\tfrac12kx^2\\), \\(U_g=mgh\\) with a chosen reference."),
             ("Friction present", "Use \\(E_2=E_1+W_{\\rm other}\\), not conserved energy."),
@@ -892,6 +892,7 @@ def build_sidebar():
       <li><a href="#timing">Timing planner</a></li>
       <li><a href="#shared-stems">Shared stems</a></li>
       <li><a href="#multi-answer">Multi-answer</a></li>
+      <li><a href="#answer-format">Answer format</a></li>
       <li><a href="#final-check">Final 60 seconds</a></li>
       <li><a href="#uncertainty">Uncertainty card</a></li>
       <li><a href="#constants">Constants &amp; notation</a></li>
@@ -968,6 +969,7 @@ def build_page():
         <div class="pill-row">
           <a class="btn btn-primary" href="#marking">Start with the rules</a>
           <a class="btn" href="#cards">Jump to topic cards</a>
+          <button class="btn" type="button" id="ec-print-kit">Print Day Kit</button>
           <button class="btn" type="button" id="ec-print">Print all cards</button>
           <a class="btn" href="../exams/index.html">Exam cockpit</a>
         </div>
@@ -1042,14 +1044,23 @@ def build_page():
             </tbody>
           </table>
         </div>
-        <div class="kit-card timing-tool" aria-label="Time per question calculator">
+        <div class="kit-card timing-tool" aria-label="Time per question calculator and exam timer">
           <h3>Your sitting</h3>
           <div class="inline-fields">
             <label>Questions <input type="number" id="tm-q" min="1" value="26" inputmode="numeric"></label>
             <label>Minutes <input type="number" id="tm-m" min="1" value="240" inputmode="numeric"></label>
             <output id="tm-out">9.2 min/item</output>
           </div>
-          <p class="small muted">Use 35–40% of the time on pass 1, 35–40% on pass 2, and keep the last 10 minutes for transfer and checks.</p>
+          <div class="exam-clock" aria-label="Exam countdown timer">
+            <span class="clock-readout" id="tm-clock" role="timer" aria-live="off">4:00:00</span>
+            <div class="clock-actions">
+              <button class="btn btn-sm btn-primary" type="button" id="tm-start">Start timer</button>
+              <button class="btn btn-sm" type="button" id="tm-pause" hidden>Pause</button>
+              <button class="btn btn-sm" type="button" id="tm-reset" hidden>Reset</button>
+            </div>
+            <p class="small muted clock-hint" id="tm-clock-hint">Start uses the minutes field above. The timer keeps running if you reload this page.</p>
+          </div>
+          <p class="small muted">Use 35–40% of the time on pass 1, 35–40% on pass 2, and keep the last 10 minutes for transfer and checks. Any remaining time is buffer.</p>
         </div>
         <div class="kit-grid">
           <div class="kit-card">
@@ -1122,6 +1133,47 @@ def build_page():
         </div>
       </section>
 
+      <!-- ========================================================= ANSWER FORMAT -->
+      <section id="answer-format">
+        <h2>Answer format — make the option match the ask</h2>
+        <p>A correct calculation in the wrong unit, precision or notation still matches a distractor. Check the requested form before you select an option.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Format checks for numeric, uncertainty, vector, graph and symbolic answers.</caption>
+            <thead><tr><th>If the answer is…</th><th>Check</th><th>Common distractor</th></tr></thead>
+            <tbody>
+              <tr><td>Numeric multiple choice</td><td>Same quantity asked, converted to the option's unit, with a plausible sign and magnitude; round only at the end.</td><td>Correct number in the wrong unit or prefix; unrounded intermediate used as the answer.</td></tr>
+              <tr><td>Uncertainty / repeated data</td><td>Quote \\(x\\pm\\delta x\\) with matching decimal places; \\(\\delta x\\) to 1–2 significant figures; percentage only if asked.</td><td>More decimals than the uncertainty supports; quoting \\(\\sigma\\) instead of \\(\\sigma/\\sqrt N\\).</td></tr>
+              <tr><td>Vector or direction</td><td>Magnitude and direction, or signed component, exactly as asked; state the angle reference and use degrees or radians as requested.</td><td>Magnitude only; a component with the wrong sign; radians mixed with degrees.</td></tr>
+              <tr><td>Graph or table reading</td><td>Slope or intercept with units from the axis labels; area under the curve with the product of the axes' units.</td><td>Reading a point instead of the slope; dropping the axis multiplier or prefix.</td></tr>
+              <tr><td>“Which is…” / multi-answer</td><td>Judge every option independently; select all and only defensible options; distinguish “can” from “must”.</td><td>Stopping at the first correct option; padding with an unsupported option.</td></tr>
+              <tr><td>Formula / symbolic option</td><td>Dimensions, sign and limiting case match the setup; verify the direction of a ratio, not just its variables.</td><td>A dimensionally consistent expression that is inverted or misses a factor of 2.</td></tr>
+              <tr><td>Scientific notation / prefixes</td><td>One leading digit unless the options show otherwise; exponent, sign and unit prefix included.</td><td>1 atm taken as 10⁵ Pa; 1 kWh converted as 10³ J instead of 3.6 × 10⁶ J; cm² vs m².</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>Read the ask literally</h3>
+            <ul>
+              <li>Underline the noun: speed or velocity, energy or power, charge or current, magnitude or vector.</li>
+              <li>Check “per unit length”, “per mole”, “per metre”, “per second” in the prompt and in the options.</li>
+              <li>If two options differ only by a factor of 10, 2 or a sign, check prefixes and a limiting case first.</li>
+              <li>When a question asks for a ratio, confirm whether it is larger/smaller or first/second before selecting.</li>
+            </ul>
+          </div>
+          <div class="kit-card">
+            <h3>Precision and notation</h3>
+            <ul>
+              <li>Keep extra digits through the calculation; round once at the end to match the data or the options.</li>
+              <li>Uncertainty notation: \\(x = (a\\pm b)\\,\\text{unit}\\), with the last digit of \\(a\\) in the same decimal place as \\(b\\).</li>
+              <li>Write negative numbers in brackets when substituting: \\((-2)^2=4\\), not \\(-2^2\\).</li>
+              <li>For graph answers, units of slope are (y-unit)/(x-unit), even when the axes carry powers or prefixes.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <!-- ========================================================= FINAL CHECK -->
       <section id="final-check">
         <h2>Final 60 seconds — the checklist</h2>
@@ -1137,7 +1189,10 @@ def build_page():
           <label><input type="checkbox" data-ck="stem"> Shared stem: each part answered its own question; continuity checked.</label>
           <label><input type="checkbox" data-ck="transfer"> Every answer is transferred to the answer sheet and the numbering matches.</label>
         </div>
-        <button class="btn btn-sm" type="button" id="ec-checklist-reset">Reset checklist</button>
+        <div class="checklist-actions">
+          <button class="btn btn-sm" type="button" id="ec-checklist-reset">Reset checklist</button>
+          <span class="checklist-status" id="ec-checklist-status" role="status" aria-live="polite">0 of 9 done</span>
+        </div>
       </section>
 
       <!-- ========================================================= UNCERTAINTY -->
@@ -1248,14 +1303,14 @@ def build_page():
             <button type="button" data-band="light">Light</button>
             <button type="button" data-band="syllabus">Syllabus only</button>
           </div>
-          <span class="ec-count" id="ec-count">21 cards</span>
+          <span class="ec-count" id="ec-count" role="status" aria-live="polite">21 cards</span>
         </div>
-        <p class="small muted ec-filter-note">Band meanings: %%BAND_HELP%%</p>
+        <p class="small muted ec-filter-note">Band meanings: %%BAND_HELP%% · Press <kbd>/</kbd> to jump to the search box, <kbd>Esc</kbd> to clear it.</p>
 
         <div id="ec-cards">
 %%CARDS%%
         </div>
-        <p class="small muted" id="ec-empty" hidden>No card matches that filter. Clear the search or choose “All”.</p>
+        <p class="small muted" id="ec-empty" role="status" hidden>No card matches that filter. Clear the search or choose “All”.</p>
       </section>
 
       <footer class="page-foot">

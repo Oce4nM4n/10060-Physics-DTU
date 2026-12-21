@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Equations of Motion exam card — SUVAT, Euler integrator, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Equations of Motion — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-equations-of-motion">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Equations of Motion — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/equations-of-motion/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/equations-of-motion.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/equations-of-motion.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span> · In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Equations of Motion Exam Card</div>
+        <div class="eyebrow">Equations of Motion and Numerical Simulation · In-exam decision card</div>
+        <h1>Equations of Motion — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/equations-of-motion/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Kinematics and numerical papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Constant acceleration → SUVAT. Changing acceleration / numerical → Euler step. Take direction of motion as positive.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Constant acceleration</b>, find v from u, a, t</td><td><b>v = u + at</b></td></tr>
+            <tr><td><b>Constant acceleration</b>, find s from u, a, t</td><td><b>s = ut + ½at²</b></td></tr>
+            <tr><td><b>Constant acceleration</b>, find v from u, a, s (no t)</td><td><b>v² = u² + 2as</b></td></tr>
+            <tr><td><b>Constant acceleration</b>, find s from u, v, t</td><td><b>s = ½(u + v)t</b></td></tr>
+            <tr><td><b>Acceleration changes</b> / numerical integration</td><td>Euler: x_{n+1} = x_n + v_nΔt, v_{n+1} = v_n + a_nΔt</td></tr>
+            <tr><td><b>Free fall</b> (no air resistance)</td><td>a = −g = −9.81 m/s² (up positive)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">SUVAT requires constant acceleration (including free fall with a = −g). g = 9.81 m/s² unless stated otherwise.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(v = u + at\)</td><td>Final velocity</td><td><span class="badge badge-medium">DERIVED (constant a)</span></td><td>m/s</td></tr>
+            <tr><td class="f-eq">\(s = ut + \tfrac12 at^2\)</td><td>Displacement</td><td><span class="badge badge-medium">DERIVED (constant a)</span></td><td>m</td></tr>
+            <tr><td class="f-eq">\(v^2 = u^2 + 2as\)</td><td>Velocity without time</td><td><span class="badge badge-medium">DERIVED (constant a)</span></td><td>m²/s²</td></tr>
+            <tr><td class="f-eq">\(s = \tfrac12(u+v)t\)</td><td>Displacement from average velocity</td><td><span class="badge badge-medium">DERIVED (constant a)</span></td><td>m</td></tr>
+            <tr><td class="f-eq">\(x_{n+1} = x_n + v_n\Delta t\)</td><td>Euler position step</td><td><span class="badge badge-low">APPROXIMATION (small Δt)</span></td><td>m</td></tr>
+            <tr><td class="f-eq">\(v_{n+1} = v_n + a_n\Delta t\)</td><td>Euler velocity step</td><td><span class="badge badge-low">APPROXIMATION (small Δt)</span></td><td>m/s</td></tr>
+            <tr><td class="f-eq">\(a = -g\)</td><td>Free-fall acceleration</td><td><span class="badge badge-info">COURSE STANDARD</span></td><td>m/s²</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">Constant acceleration only</span>SUVAT fails if a changes (use Euler/numerical or split into constant-a segments).</li>
+          <li><span class="trap-tag">Sign convention</span>Take one direction as positive; g = −9.81 m/s² if up is positive.</li>
+          <li><span class="trap-tag">SUVAT missing a variable</span>Each SUVAT equation uses 4 of 5 variables (u,v,a,s,t); pick the one with your knowns + target.</li>
+          <li><span class="trap-tag">Euler error</span>Euler is approximate; error grows with Δt and over long times.</li>
+          <li><span class="trap-tag">Units</span>Convert km/h → m/s (÷3.6) before substituting.</li>
+          <li><span class="trap-tag">Displacement vs distance</span>s is displacement (signed); distance is total path length.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> u,v in m/s, a in m/s², s in m, t in s. Convert km/h → m/s.</li>
+          <li><b>Sign:</b> up/down (or left/right) consistent; a = −g for free fall with up positive.</li>
+          <li><b>Magnitude:</b> stopping distance s = v²/(2a); falling from h: v = √(2gh).</li>
+          <li><b>Dimensions:</b> v = u + at → m/s = m/s + (m/s²)·s ✓.</li>
+          <li><b>Format:</b> Decimals/radians as requested; acceleration signed.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>List u, v, a, s, t — which three do you know, which one do you need?</li>
+          <li>Pick the SUVAT equation containing exactly those four.</li>
+          <li>For free fall, set a = −9.81 m/s² (up positive).</li>
+          <li>If acceleration isn't constant, use Euler steps or split the motion.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. A car accelerates from rest at 2 m/s² for 5 s. Final velocity?</p>
+          <p class="a">Answer: <b>v = u + at = 0 + 2×5 = 10 m/s</b>.</p>
+          <p class="why">Trap: u = 0 (from rest), don't omit it.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. An object falls from rest from 20 m (no air resistance). Impact speed? (g = 9.81)</p>
+          <p class="a">Answer: <b>v = √(2gh) = √(2×9.81×20) ≈ 19.8 m/s</b>.</p>
+          <p class="why">Trap: use v² = u² + 2as with u = 0, s = h, a = g; mass irrelevant.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Euler step: x_{n+1} = x_n + v_nΔt. What does Δt need to be for accuracy?</p>
+          <p class="a">Answer: <b>Small</b> — Euler is an approximation; error grows with large Δt.</p>
+          <p class="why">Trap: Euler is not exact; smaller Δt = better accuracy, more steps.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-equations-of-motion"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/equations-of-motion/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+  var slot = document.getElementById("calc-slot-equations-of-motion");
+  if (slot && Phys.calculator) {
+    var calc = Phys.calculator({
+      id: "calc-equations-of-motion",
+      title: "Constant acceleration — final velocity",
+      equation: "v = u + at",
+      description: "One of the constant-acceleration kinematic equations; use when acceleration is constant and you know u, a and t.",
+      fields: [
+        { key: "u", label: "Initial velocity", unit: "m/s", value: 0, step: "0.01" },
+        { key: "a", label: "Acceleration", unit: "m/s^2", value: 2, step: "0.01" },
+        { key: "t", label: "Time", unit: "s", value: 5, step: "0.01", min: 0 }
+      ],
+      solve: (v) => {
+        if (!finite(v.u) || !finite(v.a) || !finite(v.t)) return { error: "All inputs must be numbers." };
+        if (v.t < 0) return { error: "Time must be non-negative." };
+        var vf = v.u + v.a * v.t;
+        var steps = [];
+        steps.push("Constant-acceleration relation: $v = u + at$");
+        steps.push("$v = " + v.u + " + " + v.a + " \\\\cdot " + v.t + " = " + vf.toFixed(3) + "\\,\\mathrm{m/s}$");
+        return {
+          result: vf.toFixed(3) + " m/s",
+          steps: steps,
+          method: "Valid only for constant acceleration. For changing acceleration use the equations-of-motion topic page (numerical integration)."
+        };
+      }
+    });
+    slot.appendChild(calc.node);
+  }
+})();
+</script>
+</body>
+</html>

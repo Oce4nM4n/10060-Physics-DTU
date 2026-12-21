@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Electric Charges and Fields exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Electric Charges and Fields — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-electric-charges-fields">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Electric Charges and Fields — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/electric-charges-fields/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/electric-charges-fields.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/electric-charges-fields.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span> · In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Electric Charges and Fields Exam Card</div>
+        <div class="eyebrow">Electric Charges and Fields · In-exam decision card</div>
+        <h1>Electric Charges and Fields — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/electric-charges-fields/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Electrostatics papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Decide whether the question gives a source charge (creates field/potential) or a test charge (feels force/energy), scalar vs vector, and work by vs against the field.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Force between two point charges</b></td><td>Coulomb's law: <b>F = k|q₁q₂|/r²</b> (vector along the line joining them)</td></tr>
+            <tr><td><b>Field of a source charge</b> Q at distance r</td><td><b>E = kQ/r²</b>, radially outward (Q>0) or inward (Q<0)</td></tr>
+            <tr><td><b>Force on a test charge q</b> in field E</td><td><b>F = qE</b> — sign of q sets direction relative to E</td></tr>
+            <tr><td><b>Superposition</b> of several source charges</td><td>Add fields <b>vectorially</b>: E_net = Σ E_i</td></tr>
+            <tr><td><b>Field lines / continuous distribution</b></td><td>Integrate or use symmetry; field tangent to line, density ∝ strength</td></tr>
+            <tr><td><b>Work moving q</b> in a field</td><td><b>W = −qΔV</b> (by field) or <b>ΔU = qΔV</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">Source charge creates field/potential; test charge experiences force/energy. k = 8.99×10⁹ N·m²/C².</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(F = k\frac{|q_1q_2|}{r^2}\)</td><td>Coulomb force magnitude</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>N</td></tr>
+            <tr><td class="f-eq">\(\vec E = k\frac{Q}{r^2}\hat r\)</td><td>E-field of point source charge</td><td><span class="badge badge-medium">DERIVED (point charge)</span></td><td>N/C</td></tr>
+            <tr><td class="f-eq">\(\vec F = q\vec E\)</td><td>Force on test charge q</td><td><span class="badge badge-info">DEFINITION of E</span></td><td>N</td></tr>
+            <tr><td class="f-eq">\(\vec E_{net} = \sum_i \vec E_i\)</td><td>Superposition of fields</td><td><span class="badge badge-info">DEFINITION / linearity</span></td><td>N/C</td></tr>
+            <tr><td class="f-eq">\(V = k\frac{Q}{r}\)</td><td>Electric potential of point charge</td><td><span class="badge badge-medium">DERIVED (point charge, V(∞)=0)</span></td><td>V = J/C</td></tr>
+            <tr><td class="f-eq">\(U = qV\)</td><td>Potential energy of test charge</td><td><span class="badge badge-info">DEFINITION</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(W_{field} = -q\Delta V = -\Delta U\)</td><td>Work done by the field</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(E = -\Delta V/\Delta s\)</td><td>Field from potential (uniform)</td><td><span class="badge badge-medium">DERIVED (uniform field)</span></td><td>V/m = N/C</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">Source vs test charge</span>Q creates the field; q feels it. Don't mix them up — E depends only on Q, F depends on both.</li>
+          <li><span class="trap-tag">Field is a vector</span>Add fields component-wise; field direction = force on a <em>positive</em> test charge.</li>
+          <li><span class="trap-sign">Sign of q</span>A negative test charge feels force <em>opposite</em> to E.</li>
+          <li><span class="trap-tag">Work by vs against field</span>W_field = −qΔV; work <em>against</em> the field is +qΔV = ΔU.</li>
+          <li><span class="trap-tag">Potential is scalar</span>V adds as numbers (no direction), unlike E.</li>
+          <li><span class="trap-tag">Microcoulombs</span>Convert µC → C before substituting (×10⁻⁶).</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> q in C, r in m, F in N, E in N/C (or V/m), V in V, U in J.</li>
+          <li><b>Sign:</b> Like charges repel, unlike attract; field points away from +Q, toward −Q.</li>
+          <li><b>Magnitude:</b> Field falls as 1/r²; potential as 1/r. Doubling r quarters E, halves V.</li>
+          <li><b>Dimensions:</b> E = F/q (N/C), V = U/q (J/C), kqQ/r² → N.</li>
+          <li><b>Format:</b> Give E as vector (magnitude + direction), V as scalar.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Identify source charge(s) and test charge; draw the field vector for a positive test charge.</li>
+          <li>For several charges, draw each E-field vector then add components.</li>
+          <li>If asked about energy/potential, use scalar V = kQ/r (add as numbers).</li>
+          <li>Check whether the question wants force (vector) or potential energy (scalar).</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. Two like charges are moved twice as far apart. How does the force change?</p>
+          <p class="a">Answer: <b>It becomes one-quarter</b> — Coulomb's law is inverse-square (1/r²).</p>
+          <p class="why">Trap: force doesn't halve; it falls with the square of distance.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. A negative test charge is placed in an electric field pointing right. Which way is the force?</p>
+          <p class="a">Answer: <b>Left</b> — F = qE and q <  0, so force is opposite to E.</p>
+          <p class="why">Trap: field direction is force on a positive charge; negative flips it.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Is electric potential a vector or scalar?</p>
+          <p class="a">Answer: <b>Scalar</b> — potentials from multiple charges add as ordinary numbers.</p>
+          <p class="why">Trap: don't add potentials component-wise like fields.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-electric-charges-fields"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/electric-charges-fields/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+  var slot = document.getElementById("calc-slot-electric-charges-fields");
+  if (slot && Phys.calculator) {
+    var calc = Phys.calculator({
+      id: "calc-electric-charges-fields",
+      title: "Coulomb force between two charges",
+      equation: "F = k\\\\frac{|q_1q_2|}{r^2},\\\\quad k = 8.99\\\\times10^9\\\\,\\mathrm{N\\\\cdot m^2/C^2}",
+      description: "Force between two point charges. Like charges repel, opposite attract; force falls off with the square of distance.",
+      fields: [
+        { key: "q1", label: "Charge 1", unit: "C", value: 1e-6, step: "any", min: 0 },
+        { key: "q2", label: "Charge 2", unit: "C", value: 1e-6, step: "any", min: 0 },
+        { key: "r", label: "Separation", unit: "m", value: 0.1, step: "0.001", min: 0.001 }
+      ],
+      solve: (v) => {
+        if (!finite(v.q1) || !finite(v.q2) || !finite(v.r)) return { error: "All inputs must be numbers." };
+        if (v.r <= 0) return { error: "Separation must be positive." };
+        var k = 8.99e9;
+        var F = k * Math.abs(v.q1 * v.q2) / (v.r * v.r);
+        var steps = [];
+        steps.push("Coulomb's law: $F = k\\\\frac{|q_1q_2|}{r^2}$ with $k = 8.99\\\\times10^9\\,\\mathrm{N\\\\cdot m^2/C^2}$");
+        steps.push("$F = 8.99\\\\times10^9 \\\\cdot \\\\dfrac{|" + v.q1 + "\\\\cdot " + v.q2 + "|}{" + v.r + "^2} = " + F.toExponential(3) + "\\,\\mathrm{N}$");
+        return {
+          result: F.toExponential(3) + " N",
+          steps: steps,
+          warning: v.q1 * v.q2 < 0 ? "Charges have opposite signs — the force is attractive (toward each other)." : "Charges have the same sign — the force is repulsive (away from each other)."
+        };
+      }
+    });
+    slot.appendChild(calc.node);
+  }
+})();
+</script>
+</body>
+</html>

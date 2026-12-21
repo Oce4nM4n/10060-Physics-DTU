@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Harmonic Motion exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Harmonic Motion — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-harmonic-motion">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Harmonic Motion — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/harmonic-motion/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/harmonic-motion.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/harmonic-motion.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Harmonic Motion Exam Card</div>
+        <div class="eyebrow">Harmonic Motion and Oscillations · In-exam decision card</div>
+        <h1>Harmonic Motion — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/harmonic-motion/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-info">Oscillation and waves papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Restoring force ∝ −displacement → SHM; ω = √(k/m) or √(g/L); resonance when drive = natural frequency.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Mass on a spring</b> (SHM)</td><td>ω = √(k/m), T = 2π√(m/k)</td></tr>
+            <tr><td><b>Simple pendulum</b> (small angle)</td><td>ω = √(g/L), T = 2π√(L/g)</td></tr>
+            <tr><td><b>Displacement / velocity / acceleration</b> vs time</td><td>x = A cos(ωt + φ); v = −Aω sin(ωt + φ); a = −ω²x</td></tr>
+            <tr><td><b>Energy in SHM</b></td><td>E = ½kA² = ½mv² + ½kx² (conserved, undamped)</td></tr>
+            <tr><td><b>Resonance</b></td><td>Drive frequency = natural frequency → max amplitude</td></tr>
+            <tr><td><b>Damped motion</b></td><td>Amplitude decays exponentially; Q-factor measures sharpness</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">Small-angle pendulum: sinθ ≈ θ. Angles in radians for ω formulas.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(x = A\cos(\omega t + \phi)\)</td><td>SHM displacement</td><td><span class="badge badge-medium">DERIVED (SHM)</span></td><td>m</td></tr>
+            <tr><td class="f-eq">\(a = -\omega^2 x\)</td><td>SHM acceleration (restoring)</td><td><span class="badge badge-high">FUNDAMENTAL (SHM def.)</span></td><td>m/s²</td></tr>
+            <tr><td class="f-eq">\(\omega = \sqrt{k/m}\)</td><td>Angular frequency, mass-spring</td><td><span class="badge badge-medium">DERIVED (ideal spring)</span></td><td>rad/s</td></tr>
+            <tr><td class="f-eq">\(\omega = \sqrt{g/L}\)</td><td>Angular frequency, pendulum</td><td><span class="badge badge-medium">DERIVED (small angle)</span></td><td>rad/s</td></tr>
+            <tr><td class="f-eq">\(T = 2\pi/\omega\)</td><td>Period</td><td><span class="badge badge-info">DEFINITION</span></td><td>s</td></tr>
+            <tr><td class="f-eq">\(E = \tfrac12 kA^2\)</td><td>Total SHM energy (undamped)</td><td><span class="badge badge-medium">DERIVED (no damping)</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(v_{max} = A\omega\)</td><td>Maximum speed</td><td><span class="badge badge-medium">DERIVED (SHM)</span></td><td>m/s</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">a = −ω²x</span>Acceleration is opposite to displacement; max at the extremes, zero at equilibrium.</li>
+          <li><span class="trap-tag">ω vs f</span>ω is angular frequency (rad/s); f = ω/2π is ordinary frequency (Hz). Don't mix.</li>
+          <li><span class="trap-tag">Radians</span>ωt in the cosine must be in radians.</li>
+          <li><span class="trap-tag">Pendulum small angle</span>T = 2π√(L/g) only for small θ (sinθ ≈ θ).</li>
+          <li><span class="trap-tag">Mass-spring mass</span>ω = √(k/m) — stiffer spring or lighter mass → higher frequency.</li>
+          <li><span class="trap-tag">Energy constant</span>E = ½kA² depends on amplitude, not on position; at any point E = ½mv² + ½kx².</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> m in kg, k in N/m, L in m, A in m, T in s, ω in rad/s.</li>
+          <li><b>Sign:</b> restoring force/acceleration opposite displacement.</li>
+          <li><b>Magnitude:</b> T = 2π√(m/k); doubling mass gives √2 × period.</li>
+          <li><b>Dimensions:</b> √(k/m) = √((N/m)/kg) = √(1/s²) = 1/s = rad/s ✓.</li>
+          <li><b>Format:</b> Give period in seconds; frequency in Hz if asked.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Identify the oscillator: mass-spring (ω = √(k/m)) or pendulum (ω = √(g/L)).</li>
+          <li>Write x = A cos(ωt + φ); read off A, ω, φ from the statement.</li>
+          <li>For energy: E = ½kA²; at any point ½mv² + ½kx² = E.</li>
+          <li>For resonance: drive frequency = natural frequency.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. A mass-spring system: mass doubled, same spring. Period?</p>
+          <p class="a">Answer: <b>T' = √2 × T</b> — T = 2π√(m/k), so T ∝ √m.</p>
+          <p class="why">Trap: period ∝ √m, not m (doubling mass gives √2, not 2).</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. In SHM, where is acceleration zero?</p>
+          <p class="a">Answer: <b>At equilibrium (x = 0)</b> — a = −ω²x, so a = 0 when x = 0.</p>
+          <p class="why">Trap: acceleration max at extremes, not zero there.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Resonance occurs when?</p>
+          <p class="a">Answer: <b>Drive frequency = natural frequency</b> (ω_drive = ω₀).</p>
+          <p class="why">Trap: resonance is a frequency match, not an amplitude condition.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-harmonic-motion"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/harmonic-motion/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+})();
+</script>
+</body>
+</html>

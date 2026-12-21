@@ -1,7 +1,7 @@
 {
-  "pagesChecked": 123,
-  "calculatorsTotal": 114,
-  "pagesWithErrors": 0,
+  "pagesChecked": 148,
+  "calculatorsTotal": 121,
+  "pagesWithErrors": 1,
   "pages": [
     {
       "file": "project/web/_qa/runtime_audit.html",
@@ -172,11 +172,188 @@
       "ok": true
     },
     {
+      "file": "project/web/exam-mode/index.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/collisions.html",
+      "errors": [],
+      "calculators": 1,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/electric-charges-fields.html",
+      "errors": [],
+      "calculators": 1,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/electric-potential-currents.html",
+      "errors": [],
+      "calculators": 1,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/electromagnetic-induction.html",
+      "errors": [],
+      "calculators": 1,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/energy-conservation.html",
+      "errors": [],
+      "calculators": 1,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/equations-of-motion.html",
+      "errors": [],
+      "calculators": 1,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/forces.html",
+      "errors": [],
+      "calculators": 1,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/generators-motors.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/gravitation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/harmonic-motion.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/heat-pumps.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/kinematics-1d.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/kinematics-2d.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/magnetic-fields-forces.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/potential-energy.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/rotation.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/sources-magnetic-field.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/sustainability-flywheels.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/thermodynamics.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/uncertainties.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/cards/work-and-energy.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/exam-day-kit.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
+      "file": "project/web/exams/exam-pack.html",
+      "errors": [],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": true
+    },
+    {
       "file": "project/web/exams/index.html",
       "errors": [],
       "calculators": 0,
       "failedCalculators": [],
       "ok": true
+    },
+    {
+      "file": "project/web/exams/search.html",
+      "errors": [
+        "block 0: Unexpected token ':'"
+      ],
+      "calculators": 0,
+      "failedCalculators": [],
+      "ok": false
     },
     {
       "file": "project/web/exercises/index.html",

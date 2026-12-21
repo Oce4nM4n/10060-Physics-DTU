@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Energy Conservation exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Energy Conservation — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-energy-conservation">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Energy Conservation — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/energy-conservation/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/energy-conservation.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/energy-conservation.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-medium">MEDIUM</span> · In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Energy Conservation Exam Card</div>
+        <div class="eyebrow">Energy Conservation · In-exam decision card</div>
+        <h1>Energy Conservation — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/energy-conservation/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-medium">MEDIUM PRIORITY</span>
+          <span class="badge badge-info">Work-energy papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Conservative forces → mechanical energy conserved; friction/drag moves energy into internal energy.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Only conservative forces</b> (gravity, spring)</td><td><b>K + U = constant</b> (mechanical energy conserved)</td></tr>
+            <tr><td><b>Friction / drag / non-conservative</b> present</td><td><b>W_nc = ΔE_mech</b>; energy lost = f_k·d</td></tr>
+            <tr><td><b>Object falls / rises</b> under gravity</td><td><b>ΔU_g = mgΔh</b>, swap between KE and U_g</td></tr>
+            <tr><td><b>Spring compressed / stretched</b></td><td><b>U_s = ½kx²</b></td></tr>
+            <tr><td><b>Speed from height</b> (no friction)</td><td>½mv² = mgh → v = √(2gh)</td></tr>
+            <tr><td><b>Work-energy theorem</b></td><td><b>W_net = ΔK</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">Take the direction of motion as positive; mechanical energy conserved only with no non-conservative work.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(K = \tfrac12 mv^2\)</td><td>Kinetic energy</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(U_g = mgh\)</td><td>Gravitational potential energy</td><td><span class="badge badge-medium">DERIVED (uniform g)</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(U_s = \tfrac12 kx^2\)</td><td>Elastic potential energy</td><td><span class="badge badge-medium">DERIVED (Hooke's law)</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(W = Fd\cos\theta\)</td><td>Work by a constant force</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(W_{net} = \Delta K\)</td><td>Work–energy theorem</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(E_{mech} = K + U = \text{const}\)</td><td>Conservation of mechanical energy</td><td><span class="badge badge-medium">DERIVED (conservative only)</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(W_{nc} = \Delta E_{mech}\)</td><td>Energy change from non-conservative work</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">Conserved only if conservative</span>K+U is constant only with no friction/drag/applied non-conservative work.</li>
+          <li><span class="trap-tag">Work sign</span>W = Fd cosθ; force opposing motion does negative work.</li>
+          <li><span class="trap-tag">Reference height</span>U_g = mgh needs a chosen h = 0; only ΔU matters.</li>
+          <li><span class="trap-tag">Spring energy</span>U_s = ½kx², not kx; x is displacement from equilibrium.</li>
+          <li><span class="trap-tag">Friction energy</span>Energy lost to friction = f_k · d (converted to internal energy).</li>
+          <li><span class="trap-tag">Mass cancels</span>For fall from height, v = √(2gh) is independent of mass.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> m in kg, h in m, k in N/m, x in m, energy in J, work in J.</li>
+          <li><b>Sign:</b> gravity does positive work falling, negative rising; friction always removes mechanical energy.</li>
+          <li><b>Magnitude:</b> speed from height v = √(2gh); doubling height gives √2 × speed, not 2×.</li>
+          <li><b>Dimensions:</b> mgh = kg·m²/s² = J; ½kx² = N/m · m² = J.</li>
+          <li><b>Format:</b> Give speed (scalar) or velocity (vector) as asked.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Draw before/after; mark heights, speeds, spring compression.</li>
+          <li>If no friction: E_before = E_after (K+U each side).</li>
+          <li>If friction: E_before − E_after = f_k·d.</li>
+          <li>Use W_net = ΔK when forces and distances are given.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. A mass drops from height h (no friction). What is its speed just before hitting the ground?</p>
+          <p class="a">Answer: <b>v = √(2gh)</b> — mgh = ½mv², mass cancels.</p>
+          <p class="why">Trap: don't keep m; it cancels out.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. A spring of constant k is compressed by x. Stored energy?</p>
+          <p class="a">Answer: <b>U_s = ½kx²</b>.</p>
+          <p class="why">Trap: not kx² or ½kx — the ½ and the square both matter.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Friction acts over distance d. Mechanical energy change?</p>
+          <p class="a">Answer: <b>ΔE_mech = −f_k·d</b> — friction removes mechanical energy.</p>
+          <p class="why">Trap: sign — mechanical energy decreases (lost to heat).</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-energy-conservation"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/energy-conservation/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+  var slot = document.getElementById("calc-slot-energy-conservation");
+  if (slot && Phys.calculator) {
+    var calc = Phys.calculator({
+      id: "calc-energy-conservation",
+      title: "Free-fall impact speed (no air resistance)",
+      equation: "v = \\\\sqrt{2gh},\\\\quad g = 9.81\\\\,\\mathrm{m/s^2}",
+      description: "An object dropped from height h converts gravitational potential energy into kinetic energy; mass cancels.",
+      fields: [
+        { key: "h", label: "Height", unit: "m", value: 5, step: "0.01", min: 0 }
+      ],
+      solve: (v) => {
+        if (!finite(v.h) || v.h < 0) return { error: "Height must be a non-negative number." };
+        var g = 9.81;
+        var speed = Math.sqrt(2 * g * v.h);
+        var t = Math.sqrt(2 * v.h / g);
+        var steps = [];
+        steps.push("Energy conservation: $mgh = \\\\tfrac12 mv^2 \\\\Rightarrow v = \\\\sqrt{2gh}$ (mass cancels)");
+        steps.push("$v = \\\\sqrt{2 \\\\cdot 9.81 \\\\cdot " + v.h + "} = " + speed.toFixed(3) + "\\,\\mathrm{m/s}$");
+        steps.push("Fall time: $t = \\\\sqrt{2h/g} = " + t.toFixed(3) + "\\,\\mathrm{s}$");
+        return {
+          result: speed.toFixed(3) + " m/s",
+          steps: steps,
+          warning: "Assumes no air resistance and $g = 9.81\\,\\mathrm{m/s^2}$ (course standard)."
+        };
+      }
+    });
+    slot.appendChild(calc.node);
+  }
+})();
+</script>
+</body>
+</html>

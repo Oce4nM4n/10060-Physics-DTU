@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Collisions and Momentum exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Collisions — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-collisions">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Collisions — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/collisions/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/collisions.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/collisions.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span> · In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Collisions Exam Card</div>
+        <div class="eyebrow">Collisions and Momentum · In-exam decision card</div>
+        <h1>Collisions and Momentum — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/collisions/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Momentum and impulse papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Read the stem for collisions, impulses and explosions, then jump to that row.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Collision / explosion</b>, no external force during impact</td><td><b>Momentum conserved</b>: Σp before = Σp after</td></tr>
+            <tr><td><b>Impulse</b> J or force×time given</td><td><b>J = Δp = F_avg Δt</b> · impulse-momentum theorem</td></tr>
+            <tr><td><b>Elastic collision</b> stated</td><td>Momentum <b>and</b> kinetic energy both conserved</td></tr>
+            <tr><td><b>Inelastic / perfectly inelastic</b> (objects stick)</td><td>Momentum conserved; KE <b>not</b> conserved (lost to heat/deformation)</td></tr>
+            <tr><td><b>2D collision</b> (angles given)</td><td>Conserve momentum <b>component-wise</b>: x and y separately</td></tr>
+            <tr><td><b>Centre-of-mass frame</b> asked</td><td>V_cm = (m1v1 + m2v2)/(m1 + m2); in CM frame total p = 0</td></tr>
+            <tr><td><b>Energy split</b> asked (how much KE lost)</td><td>KE_before − KE_after; fraction lost = ΔKE / KE_before</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">One dimension unless stated; take direction of motion as positive. 2D: resolve into x and y components.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(p = mv\)</td><td>Momentum of one particle</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>kg·m/s</td></tr>
+            <tr><td class="f-eq">\(\sum p_i = \sum p_f\)</td><td>Total momentum conserved</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>kg·m/s</td></tr>
+            <tr><td class="f-eq">\(J = F_{avg}\Delta t = \Delta p\)</td><td>Impulse = change in momentum</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>N·s = kg·m/s</td></tr>
+            <tr><td class="f-eq">\(KE = \tfrac12 mv^2 = \tfrac{p^2}{2m}\)</td><td>Kinetic energy</td><td><span class="badge badge-info">DEFINITION</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(v_{1f},v_{2f}\) (1D elastic)</td><td>Final velocities, elastic</td><td><span class="badge badge-medium">DERIVED (elastic, 1D)</span></td><td>m/s</td></tr>
+            <tr><td class="f-eq">\(v_f = \frac{m_1v_1 + m_2v_2}{m_1+m_2}\)</td><td>Common velocity, perfectly inelastic</td><td><span class="badge badge-medium">DERIVED (perfectly inelastic)</span></td><td>m/s</td></tr>
+            <tr><td class="f-eq">\(V_{cm} = \frac{\sum m_iv_i}{\sum m_i}\)</td><td>Centre-of-mass velocity</td><td><span class="badge badge-info">DEFINITION</span></td><td>m/s</td></tr>
+            <tr><td class="f-eq">\(\text{fraction KE lost} = \frac{KE_i - KE_f}{KE_i}\)</td><td>Energy lost in inelastic collision</td><td><span class="badge badge-info">DEFINITION</span></td><td>dimensionless</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">Momentum is a vector</span>Signs matter. Opposite directions get opposite signs; don't add speeds as if same direction.</li>
+          <li><span class="trap-tag">KE is a scalar</span>Kinetic energy is always positive — never cancels by sign; use speeds, not velocities.</li>
+          <li><span class="trap-tag">Elastic vs inelastic</span>Only elastic conserves KE. Inelastic loses KE — check whether the question says "stick together".</li>
+          <li><span class="trap-tag">2D components</span>Conserve p_x and p_y separately — don't mix components in one equation.</li>
+          <li><span class="trap-tag">Impulse direction</span>J = Δp = p_f − p_i; direction of impulse = direction of Δp, not necessarily of motion.</li>
+          <li><span class="trap-tag">External forces</span>Momentum conservation needs no net external force <em>during</em> the impact (gravity is negligible during the short collision).</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> masses in kg, speeds in m/s, momentum kg·m/s, impulse N·s, energy J.</li>
+          <li><b>Sign:</b> Opposite directions have opposite signs; did you assign + and − consistently?</li>
+          <li><b>Magnitude:</b> Is final speed plausible? In a perfectly inelastic collision, objects move together at an intermediate speed.</li>
+          <li><b>Dimensions:</b> p = mv (kg·m/s), J = F·t (N·s = kg·m/s), KE = ½mv² (J).</li>
+          <li><b>Format:</b> Velocity (vector, with sign/direction) vs speed (scalar) — give what's asked.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Draw before/after sketches with arrows and signs; label each object's mass and velocity.</li>
+          <li>Write Σp_before = Σp_after explicitly, then substitute.</li>
+          <li>If elastic, add KE conservation as a second equation.</li>
+          <li>In 2D, write separate x and y equations before solving.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. Two trolleys stick together after colliding. Is kinetic energy conserved?</p>
+          <p class="a">Answer: <b>No</b> — perfectly inelastic collision; momentum is conserved but KE is lost to heat/deformation.</p>
+          <p class="why">Trap: don't assume KE conserved just because momentum is.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. A 2 kg ball moving at 3 m/s hits a stationary 1 kg ball and they stick. What is their final speed?</p>
+          <p class="a">Answer: <b>2 m/s</b> — p_i = 6 kg·m/s, total mass 3 kg, v_f = 6/3 = 2 m/s.</p>
+          <p class="why">Trap: don't forget to add the masses in the denominator.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. In an elastic collision, which two quantities are conserved?</p>
+          <p class="a">Answer: <b>Momentum and kinetic energy</b> (both).</p>
+          <p class="why">Trap: in inelastic collisions only momentum is conserved.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-collisions"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/collisions/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+  var slot = document.getElementById("calc-slot-collisions");
+  if (slot && Phys.calculator) {
+    var calc = Phys.calculator({
+      id: "calc-collisions",
+      title: "Perfectly inelastic collision — final speed",
+      equation: "v_f = \\\\dfrac{m_1v_1 + m_2v_2}{m_1 + m_2}",
+      description: "Two objects stick together after colliding. Momentum is conserved; kinetic energy is not.",
+      fields: [
+        { key: "m1", label: "Mass 1", unit: "kg", value: 2, step: "0.01", min: 0 },
+        { key: "v1", label: "Velocity 1", unit: "m/s", value: 3, step: "0.01" },
+        { key: "m2", label: "Mass 2", unit: "kg", value: 1, step: "0.01", min: 0 },
+        { key: "v2", label: "Velocity 2", unit: "m/s", value: 0, step: "0.01" }
+      ],
+      solve: (v) => {
+        if (!finite(v.m1) || v.m1 <= 0) return { error: "Mass 1 must be positive." };
+        if (!finite(v.m2) || v.m2 <= 0) return { error: "Mass 2 must be positive." };
+        if (!finite(v.v1) || !finite(v.v2)) return { error: "Both velocities must be numbers." };
+        var vf = (v.m1 * v.v1 + v.m2 * v.v2) / (v.m1 + v.m2);
+        var ki = 0.5 * v.m1 * v.v1 * v.v1 + 0.5 * v.m2 * v.v2 * v.v2;
+        var kf = 0.5 * (v.m1 + v.m2) * vf * vf;
+        var steps = [];
+        steps.push("Momentum conservation: $m_1v_1 + m_2v_2 = (m_1 + m_2)v_f$");
+        steps.push("$v_f = \\\\dfrac{" + v.m1 + "(" + v.v1 + ") + " + v.m2 + "(" + v.v2 + ")}{" + v.m1 + " + " + v.m2 + "} = " + vf.toFixed(3) + "\\,\\mathrm{m/s}$");
+        steps.push("Kinetic energy before: $" + ki.toFixed(3) + "\\,\\mathrm{J}$, after: $" + kf.toFixed(3) + "\\,\\mathrm{J}$ — the difference is lost to heat/deformation.");
+        return {
+          result: vf.toFixed(3) + " m/s (common final speed)",
+          steps: steps,
+          warning: kf < ki ? "Kinetic energy decreased by " + (ki - kf).toFixed(3) + " J — expected for a perfectly inelastic collision." : null
+        };
+      }
+    });
+    slot.appendChild(calc.node);
+  }
+})();
+</script>
+</body>
+</html>

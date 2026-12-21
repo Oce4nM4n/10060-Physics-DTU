@@ -32,6 +32,7 @@
       <li><a href="#timing">Timing planner</a></li>
       <li><a href="#shared-stems">Shared stems</a></li>
       <li><a href="#multi-answer">Multi-answer</a></li>
+      <li><a href="#answer-format">Answer format</a></li>
       <li><a href="#final-check">Final 60 seconds</a></li>
       <li><a href="#uncertainty">Uncertainty card</a></li>
       <li><a href="#constants">Constants &amp; notation</a></li>
@@ -86,6 +87,7 @@
         <div class="pill-row">
           <a class="btn btn-primary" href="#marking">Start with the rules</a>
           <a class="btn" href="#cards">Jump to topic cards</a>
+          <button class="btn" type="button" id="ec-print-kit">Print Day Kit</button>
           <button class="btn" type="button" id="ec-print">Print all cards</button>
           <a class="btn" href="../exams/index.html">Exam cockpit</a>
         </div>
@@ -160,14 +162,23 @@
             </tbody>
           </table>
         </div>
-        <div class="kit-card timing-tool" aria-label="Time per question calculator">
+        <div class="kit-card timing-tool" aria-label="Time per question calculator and exam timer">
           <h3>Your sitting</h3>
           <div class="inline-fields">
             <label>Questions <input type="number" id="tm-q" min="1" value="26" inputmode="numeric"></label>
             <label>Minutes <input type="number" id="tm-m" min="1" value="240" inputmode="numeric"></label>
             <output id="tm-out">9.2 min/item</output>
           </div>
-          <p class="small muted">Use 35–40% of the time on pass 1, 35–40% on pass 2, and keep the last 10 minutes for transfer and checks.</p>
+          <div class="exam-clock" aria-label="Exam countdown timer">
+            <span class="clock-readout" id="tm-clock" role="timer" aria-live="off">4:00:00</span>
+            <div class="clock-actions">
+              <button class="btn btn-sm btn-primary" type="button" id="tm-start">Start timer</button>
+              <button class="btn btn-sm" type="button" id="tm-pause" hidden>Pause</button>
+              <button class="btn btn-sm" type="button" id="tm-reset" hidden>Reset</button>
+            </div>
+            <p class="small muted clock-hint" id="tm-clock-hint">Start uses the minutes field above. The timer keeps running if you reload this page.</p>
+          </div>
+          <p class="small muted">Use 35–40% of the time on pass 1, 35–40% on pass 2, and keep the last 10 minutes for transfer and checks. Any remaining time is buffer.</p>
         </div>
         <div class="kit-grid">
           <div class="kit-card">
@@ -240,6 +251,47 @@
         </div>
       </section>
 
+      <!-- ========================================================= ANSWER FORMAT -->
+      <section id="answer-format">
+        <h2>Answer format — make the option match the ask</h2>
+        <p>A correct calculation in the wrong unit, precision or notation still matches a distractor. Check the requested form before you select an option.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Format checks for numeric, uncertainty, vector, graph and symbolic answers.</caption>
+            <thead><tr><th>If the answer is…</th><th>Check</th><th>Common distractor</th></tr></thead>
+            <tbody>
+              <tr><td>Numeric multiple choice</td><td>Same quantity asked, converted to the option's unit, with a plausible sign and magnitude; round only at the end.</td><td>Correct number in the wrong unit or prefix; unrounded intermediate used as the answer.</td></tr>
+              <tr><td>Uncertainty / repeated data</td><td>Quote \(x\pm\delta x\) with matching decimal places; \(\delta x\) to 1–2 significant figures; percentage only if asked.</td><td>More decimals than the uncertainty supports; quoting \(\sigma\) instead of \(\sigma/\sqrt N\).</td></tr>
+              <tr><td>Vector or direction</td><td>Magnitude and direction, or signed component, exactly as asked; state the angle reference and use degrees or radians as requested.</td><td>Magnitude only; a component with the wrong sign; radians mixed with degrees.</td></tr>
+              <tr><td>Graph or table reading</td><td>Slope or intercept with units from the axis labels; area under the curve with the product of the axes' units.</td><td>Reading a point instead of the slope; dropping the axis multiplier or prefix.</td></tr>
+              <tr><td>“Which is…” / multi-answer</td><td>Judge every option independently; select all and only defensible options; distinguish “can” from “must”.</td><td>Stopping at the first correct option; padding with an unsupported option.</td></tr>
+              <tr><td>Formula / symbolic option</td><td>Dimensions, sign and limiting case match the setup; verify the direction of a ratio, not just its variables.</td><td>A dimensionally consistent expression that is inverted or misses a factor of 2.</td></tr>
+              <tr><td>Scientific notation / prefixes</td><td>One leading digit unless the options show otherwise; exponent, sign and unit prefix included.</td><td>1 atm taken as 10⁵ Pa; 1 kWh converted as 10³ J instead of 3.6 × 10⁶ J; cm² vs m².</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>Read the ask literally</h3>
+            <ul>
+              <li>Underline the noun: speed or velocity, energy or power, charge or current, magnitude or vector.</li>
+              <li>Check “per unit length”, “per mole”, “per metre”, “per second” in the prompt and in the options.</li>
+              <li>If two options differ only by a factor of 10, 2 or a sign, check prefixes and a limiting case first.</li>
+              <li>When a question asks for a ratio, confirm whether it is larger/smaller or first/second before selecting.</li>
+            </ul>
+          </div>
+          <div class="kit-card">
+            <h3>Precision and notation</h3>
+            <ul>
+              <li>Keep extra digits through the calculation; round once at the end to match the data or the options.</li>
+              <li>Uncertainty notation: \(x = (a\pm b)\,\text{unit}\), with the last digit of \(a\) in the same decimal place as \(b\).</li>
+              <li>Write negative numbers in brackets when substituting: \((-2)^2=4\), not \(-2^2\).</li>
+              <li>For graph answers, units of slope are (y-unit)/(x-unit), even when the axes carry powers or prefixes.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <!-- ========================================================= FINAL CHECK -->
       <section id="final-check">
         <h2>Final 60 seconds — the checklist</h2>
@@ -255,7 +307,10 @@
           <label><input type="checkbox" data-ck="stem"> Shared stem: each part answered its own question; continuity checked.</label>
           <label><input type="checkbox" data-ck="transfer"> Every answer is transferred to the answer sheet and the numbering matches.</label>
         </div>
-        <button class="btn btn-sm" type="button" id="ec-checklist-reset">Reset checklist</button>
+        <div class="checklist-actions">
+          <button class="btn btn-sm" type="button" id="ec-checklist-reset">Reset checklist</button>
+          <span class="checklist-status" id="ec-checklist-status" role="status" aria-live="polite">0 of 9 done</span>
+        </div>
       </section>
 
       <!-- ========================================================= UNCERTAINTY -->
@@ -366,9 +421,9 @@
             <button type="button" data-band="light">Light</button>
             <button type="button" data-band="syllabus">Syllabus only</button>
           </div>
-          <span class="ec-count" id="ec-count">21 cards</span>
+          <span class="ec-count" id="ec-count" role="status" aria-live="polite">21 cards</span>
         </div>
-        <p class="small muted ec-filter-note">Band meanings: <strong>Revise first</strong> — Frequent and spread across many papers. <strong>Standard</strong> — Several questions; know the decision rules. <strong>Light</strong> — Thin paper evidence; one clean method is enough. <strong>Syllabus only</strong> — No past-paper evidence; revise from the lectures.</p>
+        <p class="small muted ec-filter-note">Band meanings: <strong>Revise first</strong> — Frequent and spread across many papers. <strong>Standard</strong> — Several questions; know the decision rules. <strong>Light</strong> — Thin paper evidence; one clean method is enough. <strong>Syllabus only</strong> — No past-paper evidence; revise from the lectures. · Press <kbd>/</kbd> to jump to the search box, <kbd>Esc</kbd> to clear it.</p>
 
         <div id="ec-cards">
 
@@ -1407,7 +1462,7 @@
       </div>
     </article>
 
-    <article class="ecard" id="card-potential-energy" data-slug="potential-energy" data-band="light" data-priority="HIGH" data-search="potential energy and conservative forces potential-energy a conservative force has a potential: \(f=-du/dx\); use energy conservation for motion and equilibrium from the slope of \(u\). light conservative vs nonconservative force check path independence or \(\partial f_y/\partial x=\partial f_x/\partial y\). force from a potential use \(f_x=-du/dx\) and \(f_y=-\partial u/\partial y\) in 2d. equilibrium or stability set \(du/dx=0\); stable if \(u&#x27;&#x27;&gt;0\), unstable if \(u&#x27;&#x27;&amp;lt;0\). turning point or speed at position use \(k=e-u\); turning point at \(k=0\). spring or gravity use \(u_s=\tfrac12kx^2\), \(u_g=mgh\) with a chosen reference. friction present use \(e_2=e_1+w_{\rm other}\), not conserved energy. loop/string question use energy for speed, then force balance for tension/normal. \(\delta u=-w_{\rm cons}=-\int_{x_1}^{x_2}f(x)\,dx\) potential energy from a conservative force; reference arbitrary. \(u_g=mgh,\quad u_s=\tfrac12kx^2\) uniform gravity and ideal spring; \(x\) from unstretched length. \(e=k+u,\quad k_2+u_2=k_1+u_1\) mechanical energy conserved when only conservative forces do work. \(k_2+u_2=k_1+u_1+w_{\rm other}\) general energy balance with nonconservative work. \(f_x=-\frac{du}{dx},\quad f_y=-\frac{\partial u}{\partial y}\) force from potential; equilibrium at zero slope. \(k(x)=e-u(x),\quad v=\sqrt{\frac{2(e-u)}{m}}\) allowed motion, turning points and speed. the reference point of \(u\) is arbitrary; only differences matter. the force points downhill in \(u\): \(f=-du/dx\), not \(+du/dx\). mechanical energy is not conserved when friction or an external force does work. for a loop, energy gives speed but cannot give the normal/tension force by itself. is the force conservative? if not, use the work–energy balance with \(w_{\rm other}\). did i choose a reference for \(u\) and use the same one at both states? is the turning point where \(k=0\) and \(e=u\)? did i include spring potential energy if a spring is compressed? sketch \(u(x)\), mark total \(e\), and read allowed regions, turning points and speed from the gap \(e-u\).">
+    <article class="ecard" id="card-potential-energy" data-slug="potential-energy" data-band="light" data-priority="HIGH" data-search="potential energy and conservative forces potential-energy a conservative force has a potential: \(f=-du/dx\); use energy conservation for motion and equilibrium from the slope of \(u\). light conservative vs nonconservative force check path independence or \(\partial f_y/\partial x=\partial f_x/\partial y\). force from a potential use \(f_x=-du/dx\) and \(f_y=-\partial u/\partial y\) in 2d. equilibrium or stability set \(du/dx=0\); stable if \(u&#x27;&#x27;&gt;0\), unstable if \(u&#x27;&#x27;\lt 0\). turning point or speed at position use \(k=e-u\); turning point at \(k=0\). spring or gravity use \(u_s=\tfrac12kx^2\), \(u_g=mgh\) with a chosen reference. friction present use \(e_2=e_1+w_{\rm other}\), not conserved energy. loop/string question use energy for speed, then force balance for tension/normal. \(\delta u=-w_{\rm cons}=-\int_{x_1}^{x_2}f(x)\,dx\) potential energy from a conservative force; reference arbitrary. \(u_g=mgh,\quad u_s=\tfrac12kx^2\) uniform gravity and ideal spring; \(x\) from unstretched length. \(e=k+u,\quad k_2+u_2=k_1+u_1\) mechanical energy conserved when only conservative forces do work. \(k_2+u_2=k_1+u_1+w_{\rm other}\) general energy balance with nonconservative work. \(f_x=-\frac{du}{dx},\quad f_y=-\frac{\partial u}{\partial y}\) force from potential; equilibrium at zero slope. \(k(x)=e-u(x),\quad v=\sqrt{\frac{2(e-u)}{m}}\) allowed motion, turning points and speed. the reference point of \(u\) is arbitrary; only differences matter. the force points downhill in \(u\): \(f=-du/dx\), not \(+du/dx\). mechanical energy is not conserved when friction or an external force does work. for a loop, energy gives speed but cannot give the normal/tension force by itself. is the force conservative? if not, use the work–energy balance with \(w_{\rm other}\). did i choose a reference for \(u\) and use the same one at both states? is the turning point where \(k=0\) and \(e=u\)? did i include spring potential energy if a spring is compressed? sketch \(u(x)\), mark total \(e\), and read allowed regions, turning points and speed from the gap \(e-u\).">
       <header class="ecard-head">
         <div class="ecard-title">
           <div class="ecard-kicker">Card 18 · <span class="badge badge-low">Light</span> · 1 question · 1 of 9 sources</div>
@@ -1428,7 +1483,7 @@
           <dl class="trig">
             <dt>Conservative vs nonconservative force</dt><dd>Check path independence or \(\partial F_y/\partial x=\partial F_x/\partial y\).</dd>
 <dt>Force from a potential</dt><dd>Use \(F_x=-dU/dx\) and \(F_y=-\partial U/\partial y\) in 2D.</dd>
-<dt>Equilibrium or stability</dt><dd>Set \(dU/dx=0\); stable if \(U''>0\), unstable if \(U''&lt;0\).</dd>
+<dt>Equilibrium or stability</dt><dd>Set \(dU/dx=0\); stable if \(U''>0\), unstable if \(U''\lt 0\).</dd>
 <dt>Turning point or speed at position</dt><dd>Use \(K=E-U\); turning point at \(K=0\).</dd>
 <dt>Spring or gravity</dt><dd>Use \(U_s=\tfrac12kx^2\), \(U_g=mgh\) with a chosen reference.</dd>
 <dt>Friction present</dt><dd>Use \(E_2=E_1+W_{\rm other}\), not conserved energy.</dd>
@@ -1648,7 +1703,7 @@
       </div>
     </article>
         </div>
-        <p class="small muted" id="ec-empty" hidden>No card matches that filter. Clear the search or choose “All”.</p>
+        <p class="small muted" id="ec-empty" role="status" hidden>No card matches that filter. Clear the search or choose “All”.</p>
       </section>
 
       <footer class="page-foot">

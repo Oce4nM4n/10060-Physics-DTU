@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Forces exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Forces — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-forces">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Forces — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/forces/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/forces.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/forces.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span> · In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Forces Exam Card</div>
+        <div class="eyebrow">Forces and Newton's Laws · In-exam decision card</div>
+        <h1>Forces — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/forces/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Newton's laws papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Choose the system first, then forces vs energy vs momentum; check the constraint (incline, string, rolling).</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Acceleration / net force</b> asked</td><td>Newton's 2nd law: <b>ΣF = ma</b> (component-wise)</td></tr>
+            <tr><td><b>Object at rest / constant velocity</b></td><td>Equilibrium: <b>ΣF = 0</b></td></tr>
+            <tr><td><b>Contact with a surface</b></td><td>Normal force N; friction f ≤ μN (static) or f_k = μ_kN (kinetic)</td></tr>
+            <tr><td><b>Object on an incline</b></td><td>Resolve weight: mg sinθ down slope, mg cosθ into slope</td></tr>
+            <tr><td><b>Hanging masses / string</b></td><td>Tension T same throughout a light inextensible string</td></tr>
+            <tr><td><b>Two bodies interacting</b></td><td>Newton's 3rd law: force pairs equal and opposite</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">Take direction of motion as positive; resolve forces into x and y components; 1D motion uses x right, y up.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(\sum F = ma\)</td><td>Newton's 2nd law</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>N</td></tr>
+            <tr><td class="f-eq">\(\sum F = 0\)</td><td>Equilibrium (rest or constant v)</td><td><span class="badge badge-medium">DERIVED (a = 0)</span></td><td>N</td></tr>
+            <tr><td class="f-eq">\(W = mg\)</td><td>Weight</td><td><span class="badge badge-medium">DERIVED (uniform g)</span></td><td>N</td></tr>
+            <tr><td class="f-eq">\(f_k = \mu_k N\)</td><td>Kinetic friction</td><td><span class="badge badge-medium">DERIVED (sliding)</span></td><td>N</td></tr>
+            <tr><td class="f-eq">\(f_s \le \mu_s N\)</td><td>Static friction (max μ_sN)</td><td><span class="badge badge-medium">DERIVED (not sliding)</span></td><td>N</td></tr>
+            <tr><td class="f-eq">\(N = mg\cos\theta\)</td><td>Normal force on an incline</td><td><span class="badge badge-medium">DERIVED (incline, no vertical a)</span></td><td>N</td></tr>
+            <tr><td class="f-eq">\(F_{net,\parallel} = mg\sin\theta - f\)</td><td>Net force along an incline</td><td><span class="badge badge-medium">DERIVED (incline)</span></td><td>N</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">F_s ≤ μ_sN, not f_s = μ_sN</span>Static friction adjusts up to a maximum; only equals μ_sN at impending motion.</li>
+          <li><span class="trap-tag">Normal force ≠ weight</span>On an incline N = mg cosθ, not mg; with vertical acceleration N ≠ mg.</li>
+          <li><span class="trap-tag">Free-body diagram</span>Draw forces on the chosen body only; action/reaction pairs act on different bodies.</li>
+          <li><span class="trap-tag">Components</span>Resolve weight on an incline: mg sinθ parallel, mg cosθ perpendicular.</li>
+          <li><span class="trap-tag">Tension</span>Same throughout a light string; pulley changes direction, not magnitude (ideal).</li>
+          <li><span class="trap-tag">g sign</span>g = 9.81 m/s²; weight mg is a magnitude, direction set by your + axis.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> m in kg, a in m/s², F in N, g in m/s², μ dimensionless.</li>
+          <li><b>Sign:</b> direction of motion positive; friction opposes motion; weight component signs match your axes.</li>
+          <li><b>Magnitude:</b> a = F_net/m; bigger mass → smaller acceleration for same force.</li>
+          <li><b>Dimensions:</b> F = ma → N = kg·m/s² ✓.</li>
+          <li><b>Format:</b> Give direction with force/acceleration vectors.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Draw a free-body diagram for the chosen system; label every force.</li>
+          <li>Pick + direction; write ΣF_x = ma_x and ΣF_y = ma_y separately.</li>
+          <li>On an incline, align x with the slope; resolve mg into mg sinθ / mg cosθ.</li>
+          <li>Decide static vs kinetic friction; check f_s ≤ μ_sN.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. A box sits at rest on a horizontal surface. What is the normal force?</p>
+          <p class="a">Answer: <b>N = mg</b> — vertical equilibrium, ΣF_y = 0.</p>
+          <p class="why">Trap: on an incline N = mg cosθ, not mg.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. A 10 kg block is pushed by 40 N on frictionless ice. Acceleration?</p>
+          <p class="a">Answer: <b>a = F/m = 40/10 = 4 m/s²</b>.</p>
+          <p class="why">Trap: ΣF = ma; no friction means F_net = applied force.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. A block is on the verge of sliding. Static friction equals?</p>
+          <p class="a">Answer: <b>f_s,max = μ_sN</b> (at impending motion only).</p>
+          <p class="why">Trap: before impending motion, f_s < μ_sN and matches whatever is needed.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-forces"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/forces/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+  var slot = document.getElementById("calc-slot-forces");
+  if (slot && Phys.calculator) {
+    var calc = Phys.calculator({
+      id: "calc-forces",
+      title: "Newton's second law — net force",
+      equation: "F_{\\\\text{net}} = ma",
+      description: "The net force on a body equals its mass times acceleration. Use \\Sigma F for the sum of all forces.",
+      fields: [
+        { key: "m", label: "Mass", unit: "kg", value: 10, step: "0.01", min: 0 },
+        { key: "a", label: "Acceleration", unit: "m/s^2", value: 4, step: "0.01" }
+      ],
+      solve: (v) => {
+        if (!finite(v.m) || !finite(v.a)) return { error: "Mass and acceleration must be numbers." };
+        if (v.m <= 0) return { error: "Mass must be positive." };
+        var F = v.m * v.a;
+        var steps = [];
+        steps.push("Newton's second law: $F_{\\\\text{net}} = ma$");
+        steps.push("$F_{\\\\text{net}} = " + v.m + " \\\\cdot " + v.a + " = " + F.toFixed(3) + "\\,\\mathrm{N}$");
+        return {
+          result: F.toFixed(3) + " N",
+          steps: steps,
+          method: "Use the vector sum of all forces for $F_{\\\\text{net}}$; on a horizontal frictionless surface the applied force is the net force."
+        };
+      }
+    });
+    slot.appendChild(calc.node);
+  }
+})();
+</script>
+</body>
+</html>

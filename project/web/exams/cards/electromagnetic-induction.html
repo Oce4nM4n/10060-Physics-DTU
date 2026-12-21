@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Electromagnetic Induction exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Electromagnetic Induction — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-electromagnetic-induction">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Electromagnetic Induction — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/electromagnetic-induction/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/electromagnetic-induction.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/electromagnetic-induction.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span> · In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Electromagnetic Induction Exam Card</div>
+        <div class="eyebrow">Electromagnetic Induction · In-exam decision card</div>
+        <h1>Electromagnetic Induction — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/electromagnetic-induction/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Induction and generator papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Changing flux drives emf; Lenz's law gives direction; motion through B gives motional emf.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Changing magnetic flux</b> (B, A, or θ changing)</td><td>Faraday's law: <b>|ε| = N|ΔΦ/Δt|</b></td></tr>
+            <tr><td><b>Direction of induced current</b></td><td>Lenz's law: opposes the change that caused it</td></tr>
+            <tr><td><b>Conductor moving through B</b></td><td>Motional emf: <b>ε = Bℓv</b> (B, ℓ, v mutually perpendicular)</td></tr>
+            <tr><td><b>Generator / rotating coil</b></td><td>ε = NBAω sin(ωt); ε_max = NBAω</td></tr>
+            <tr><td><b>Induced electric field</b> (changing B, no conductor)</td><td>∮E·dl = −dΦ_B/dt</td></tr>
+            <tr><td><b>Eddy currents</b> / braking</td><td>Lenz's law: currents oppose motion (damping)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">Flux Φ_B = B·A·cosθ. Lenz's law: sign of ε opposes the change in flux.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(\Phi_B = BA\cos\theta\)</td><td>Magnetic flux through area</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>Wb = T·m²</td></tr>
+            <tr><td class="f-eq">\(\varepsilon = -N\frac{\Delta\Phi_B}{\Delta t}\)</td><td>Induced emf (Faraday's law)</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>V</td></tr>
+            <tr><td class="f-eq">\(\varepsilon = B\ell v\)</td><td>Motional emf</td><td><span class="badge badge-medium">DERIVED (B,ℓ,v ⟂)</span></td><td>V</td></tr>
+            <tr><td class="f-eq">\(\varepsilon = NBA\omega\sin(\omega t)\)</td><td>Generator emf (rotating coil)</td><td><span class="badge badge-medium">DERIVED (constant ω)</span></td><td>V</td></tr>
+            <tr><td class="f-eq">\(\varepsilon_{max} = NBA\omega\)</td><td>Peak generator emf</td><td><span class="badge badge-medium">DERIVED</span></td><td>V</td></tr>
+            <tr><td class="f-eq">\(\oint\vec E\cdot d\vec l = -\frac{d\Phi_B}{dt}\)</td><td>Induced emf around a loop</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>V</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">Lenz's law direction</span>Induced current opposes the <em>change</em> in flux — if flux increases, induced field opposes B; if flux decreases, it reinforces B.</li>
+          <li><span class="trap-tag">Minus sign in Faraday's law</span>Gives direction via Lenz; magnitude uses |ε| = N|ΔΦ/Δt|.</li>
+          <li><span class="trap-tag">θ is angle between B and normal</span>Φ = BA cosθ where θ is between B and the area normal (not the plane).</li>
+          <li><span class="trap-tag">Motional emf conditions</span>ε = Bℓv only when B, ℓ and v are mutually perpendicular.</li>
+          <li><span class="trap-tag">N turns</span>Multiply emf by N for a coil of N turns.</li>
+          <li><span class="trap-tag">Units of flux</span>1 Wb = 1 T·m² = 1 V·s.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> B in tesla, A in m², flux in Wb, emf in V, v in m/s, ℓ in m.</li>
+          <li><b>Sign / direction:</b> Use Lenz's law — induced field opposes the flux change.</li>
+          <li><b>Magnitude:</b> Doubling B or ω doubles emf; doubling area doubles flux.</li>
+          <li><b>Dimensions:</b> Φ = BA (T·m² = Wb), ε = ΔΦ/Δt (Wb/s = V).</li>
+          <li><b>Format:</b> Give direction (clockwise/counterclockwise) when asked.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Draw the loop, B-field and area vector; mark which quantity changes.</li>
+          <li>Compute ΔΦ/Δt; apply Faraday for magnitude, Lenz for direction.</li>
+          <li>For a moving conductor, use ε = Bℓv with right-hand rule.</li>
+          <li>For a generator, identify N, B, A, ω and use ε_max = NBAω.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. The magnetic flux through a loop doubles in 0.5 s. N = 1. What is the average emf magnitude?</p>
+          <p class="a">Answer: <b>|ε| = ΔΦ/Δt</b> — depends on the actual flux change; emf = ΔΦ/0.5.</p>
+          <p class="why">Trap: need the flux value in Wb, not just "doubles"; emf = (2Φ₁ − Φ₁)/0.5 = 2Φ₁ V.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. Flux through a loop is increasing into the page. Which way is the induced current?</p>
+          <p class="a">Answer: <b>Counterclockwise</b> — induced field points out of the page to oppose the increase.</p>
+          <p class="why">Trap: Lenz's law — oppose the change, not the field itself.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. A conductor of length ℓ moves at speed v perpendicular to B. Motional emf?</p>
+          <p class="a">Answer: <b>ε = Bℓv</b>.</p>
+          <p class="why">Trap: only valid when B, ℓ, v are mutually perpendicular.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-electromagnetic-induction"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/electromagnetic-induction/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+  var slot = document.getElementById("calc-slot-electromagnetic-induction");
+  if (slot && Phys.calculator) {
+    var calc = Phys.calculator({
+      id: "calc-electromagnetic-induction",
+      title: "Motional emf — conductor moving through a B-field",
+      equation: "\\\\varepsilon = B\\\\ell v",
+      description: "A straight conductor of length \\ell moves at speed v perpendicular to a uniform field B. Valid only when B, \\ell and v are mutually perpendicular.",
+      fields: [
+        { key: "B", label: "Magnetic field", unit: "T", value: 0.5, step: "0.001", min: 0 },
+        { key: "ell", label: "Conductor length", unit: "m", value: 0.3, step: "0.001", min: 0 },
+        { key: "v", label: "Speed", unit: "m/s", value: 2, step: "0.01", min: 0 }
+      ],
+      solve: (v) => {
+        if (!finite(v.B) || !finite(v.ell) || !finite(v.v)) return { error: "All inputs must be numbers." };
+        if (v.B < 0 || v.ell < 0 || v.v < 0) return { error: "Inputs must be non-negative." };
+        var emf = v.B * v.ell * v.v;
+        var steps = [];
+        steps.push("Motional emf: $\\\\varepsilon = B\\\\ell v$ (valid when $B$, $\\\\ell$ and $v$ are mutually perpendicular)");
+        steps.push("$\\\\varepsilon = " + v.B + " \\\\cdot " + v.ell + " \\\\cdot " + v.v + " = " + emf.toFixed(3) + "\\,\\mathrm{V}$");
+        return {
+          result: emf.toFixed(3) + " V",
+          steps: steps,
+          method: "Use $\\\\varepsilon = -\\\\Delta\\\\Phi/\\\\Delta t$ instead when the emf comes from a changing flux rather than motion."
+        };
+      }
+    });
+    slot.appendChild(calc.node);
+  }
+})();
+</script>
+</body>
+</html>

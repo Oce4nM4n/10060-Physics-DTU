@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Electric Potential and Currents exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Electric Potential and Currents — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-electric-potential-currents">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Electric Potential and Currents — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/electric-potential-currents/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/electric-potential-currents.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/electric-potential-currents.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>Priority: <span class="badge badge-high">HIGH</span> · In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Electric Potential and Currents Exam Card</div>
+        <div class="eyebrow">Electric Potential and Currents · In-exam decision card</div>
+        <h1>Electric Potential and Currents — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/electric-potential-currents/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-high">HIGH PRIORITY</span>
+          <span class="badge badge-info">Circuits and potential papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Potential = energy per charge; field points from high to low potential; Ohm's law links V, I, R.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Potential difference / voltage</b> between two points</td><td><b>ΔV = −∫E·dl</b> or <b>ΔV = Ed</b> (uniform field)</td></tr>
+            <tr><td><b>Current, resistance, voltage</b> in a circuit</td><td>Ohm's law: <b>V = IR</b></td></tr>
+            <tr><td><b>Resistivity / dimensions</b> of a wire</td><td><b>R = ρL/A</b></td></tr>
+            <tr><td><b>Power / Joule heating</b></td><td><b>P = IV = I²R = V²/R</b></td></tr>
+            <tr><td><b>E from V</b> (potential given)</td><td><b>E = −dV/dx</b> (field points down the potential gradient)</td></tr>
+            <tr><td><b>Drift velocity</b> asked</td><td><b>v_d = I/(nqA)</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">E points from high to low potential. Ohm's law holds for ohmic materials at constant temperature.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(\Delta V = -\int \vec E\cdot d\vec l\)</td><td>Potential difference from field</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>V</td></tr>
+            <tr><td class="f-eq">\(\Delta V = Ed\)</td><td>Potential difference, uniform field</td><td><span class="badge badge-medium">DERIVED (uniform E)</span></td><td>V</td></tr>
+            <tr><td class="f-eq">\(V = IR\)</td><td>Ohm's law</td><td><span class="badge badge-medium">DERIVED (ohmic, const. T)</span></td><td>V</td></tr>
+            <tr><td class="f-eq">\(R = \rho L/A\)</td><td>Resistance of a uniform wire</td><td><span class="badge badge-medium">DERIVED (uniform ρ)</span></td><td>Ω</td></tr>
+            <tr><td class="f-eq">\(P = IV = I^2R = V^2/R\)</td><td>Electric power / Joule heating</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>W</td></tr>
+            <tr><td class="f-eq">\(\vec E = -\nabla V\)</td><td>Field from potential (1D: E = −dV/dx)</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>V/m = N/C</td></tr>
+            <tr><td class="f-eq">\(v_d = I/(nqA)\)</td><td>Drift velocity</td><td><span class="badge badge-medium">DERIVED (steady current)</span></td><td>m/s</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">E points down potential</span>Field goes from high V to low V; E = −dV/dx (the minus sign matters).</li>
+          <li><span class="trap-tag">V = IR conditions</span>Only for ohmic materials; R changes with temperature.</li>
+          <li><span class="trap-tag">Power forms</span>P = IV = I²R = V²/R — all equivalent; pick the one with the givens you have.</li>
+          <li><span class="trap-tag">Resistivity vs resistance</span>ρ is material property; R depends on L and A too.</li>
+          <li><span class="trap-tag">Electron drift</span>Electrons move opposite to conventional current; v_d is tiny (~mm/s).</li>
+          <li><span class="trap-tag">kV / mA units</span>Convert kV→V, mA→A, kΩ→Ω before substituting.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> V in volts, I in amps, R in ohms, P in watts, ρ in Ω·m, E in V/m.</li>
+          <li><b>Sign:</b> E points high→low potential; conventional current + terminal to − terminal outside source.</li>
+          <li><b>Magnitude:</b> Doubling L doubles R; doubling A halves R; thicker wire → lower resistance.</li>
+          <li><b>Dimensions:</b> V = IR (V = A·Ω), P = VI (W = V·A), R = ρL/A (Ω).</li>
+          <li><b>Format:</b> Give current direction; potential difference as a signed value if asked.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Draw the circuit; label V, I, R on each element.</li>
+          <li>Write V = IR and P = IV; pick the form matching your knowns.</li>
+          <li>For E from V, remember E points down the potential slope.</li>
+          <li>Check units: kV→V, mA→A before computing.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. A wire's length is doubled (same material, same cross-section). What happens to R?</p>
+          <p class="a">Answer: <b>R doubles</b> — R = ρL/A, so R ∝ L.</p>
+          <p class="why">Trap: don't say R quadruples; that's for area halved.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. The potential decreases as you move right. Which way does E point?</p>
+          <p class="a">Answer: <b>Right</b> — E points from high to low potential, down the gradient.</p>
+          <p class="why">Trap: E points toward lower V, opposite to increasing V.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Which power formula uses only I and R?</p>
+          <p class="a">Answer: <b>P = I²R</b>.</p>
+          <p class="why">Trap: P = V²/R needs V, not I.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-electric-potential-currents"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/electric-potential-currents/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+  var slot = document.getElementById("calc-slot-electric-potential-currents");
+  if (slot && Phys.calculator) {
+    var calc = Phys.calculator({
+      id: "calc-electric-potential-currents",
+      title: "Ohm's law — voltage from current and resistance",
+      equation: "V = IR",
+      description: "For an ohmic conductor, the potential difference equals current times resistance.",
+      fields: [
+        { key: "I", label: "Current", unit: "A", value: 0.5, step: "0.001", min: 0 },
+        { key: "R", label: "Resistance", unit: "\\\\Omega", value: 10, step: "0.01", min: 0 }
+      ],
+      solve: (v) => {
+        if (!finite(v.I) || !finite(v.R)) return { error: "Current and resistance must be numbers." };
+        if (v.I < 0 || v.R < 0) return { error: "Current and resistance must be non-negative." };
+        var V = v.I * v.R;
+        var P = v.I * v.I * v.R;
+        var steps = [];
+        steps.push("Ohm's law: $V = IR$");
+        steps.push("$V = " + v.I + " \\\\cdot " + v.R + " = " + V.toFixed(3) + "\\,\\mathrm{V}$");
+        steps.push("Dissipated power: $P = I^2R = " + P.toFixed(3) + "\\,\\mathrm{W}$");
+        return {
+          result: V.toFixed(3) + " V",
+          steps: steps,
+          method: "Assumes an ohmic (constant-R) conductor; real components may deviate at high current."
+        };
+      }
+    });
+    slot.appendChild(calc.node);
+  }
+})();
+</script>
+</body>
+</html>

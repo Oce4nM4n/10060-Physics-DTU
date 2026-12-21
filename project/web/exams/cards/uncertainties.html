@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Uncertainties exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Uncertainties — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-uncertainties">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Uncertainties — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/uncertainties/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/uncertainties.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/uncertainties.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Uncertainties Exam Card</div>
+        <div class="eyebrow">Uncertainties · In-exam decision card</div>
+        <h1>Uncertainties — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/uncertainties/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-info">All papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Quote result as value ± uncertainty; independent random uncertainties add in quadrature; correlated or worst-case add linearly.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Sum/difference: z = x ± y</b></td><td>Independent: <b>Δz = √(Δx² + Δy²)</b>; worst case: Δz = Δx + Δy</td></tr>
+            <tr><td><b>Product/quotient: z = xy or x/y</b></td><td>Relative: <b>Δz/z = √((Δx/x)² + (Δy/y)²)</b></td></tr>
+            <tr><td><b>Power: z = x^n</b></td><td><b>Δz/z = |n| Δx/x</b></td></tr>
+            <tr><td><b>Repeated measurements</b></td><td>Mean \(\bar x\); standard deviation s; SEM = s/√N</td></tr>
+            <tr><td><b>Standard score</b></td><td>\(t = |x_\text{meas} − x_\text{ref}| / \sqrt{Δx_\text{meas}² + Δx_\text{ref}²}\)</td></tr>
+            <tr><td><b>Compatibility</b></td><td>|t| < ~2 → compatible (within ~2 combined standard uncertainties)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">Absolute uncertainty Δx has same units as x; relative uncertainty Δx/x is dimensionless (often %). Round uncertainty to 1–2 sig figs.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(\Delta z = \sqrt{\Delta x^2 + \Delta y^2}\)</td><td>Uncertainty of sum/difference</td><td><span class="badge badge-medium">INDEPENDENT random inputs</span></td><td>same as x</td></tr>
+            <tr><td class="f-eq">\(\Delta z/z = \sqrt{(\Delta x/x)^2 + (\Delta y/y)^2}\)</td><td>Relative uncertainty of product/quotient</td><td><span class="badge badge-medium">INDEPENDENT random inputs</span></td><td>–</td></tr>
+            <tr><td class="f-eq">\(\Delta z/z = |n|\,\Delta x/x\)</td><td>Relative uncertainty of power</td><td><span class="badge badge-high">FUNDAMENTAL (calculus)</span></td><td>–</td></tr>
+            <tr><td class="f-eq">\(\text{SEM} = s/\sqrt{N}\)</td><td>Uncertainty of the mean</td><td><span class="badge badge-medium">N repeated readings</span></td><td>same as x</td></tr>
+            <tr><td class="f-eq">\(t = \|\Delta\mathbf{x}\|\)</td><td>Standard score / compatibility</td><td><span class="badge badge-medium">Independent measurements</span></td><td>–</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">Quadrature vs linear</span>Independent random → quadrature. Correlated/worst-case → linear sum Δx + Δy.</li>
+          <li><span class="trap-tag">Relative vs absolute</span>For products use relative uncertainties; convert back: Δz = z · (Δz/z).</li>
+          <li><span class="trap-tag">Powers multiply relative uncertainty</span>x² → relative uncertainty doubles (|n| = 2).</li>
+          <li><span class="trap-tag">SEM shrinks with √N</span>Uncertainty of mean = s/√N, not s — more readings reduce it.</li>
+          <li><span class="trap-tag">Rounding</span>Uncertainty to 1–2 sig figs; value rounded to same decimal place.</li>
+          <li><span class="trap-tag">g = 9.81 vs stated</span>Use course standard g = 9.81 m/s² unless the paper states another value.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Format:</b> value ± uncertainty, same units/decimal place.</li>
+          <li><b>Rule:</b> quadrature for independent; linear for correlated/worst case.</li>
+          <li><b>Relative:</b> used for products, quotients, powers; back to absolute at the end.</li>
+          <li><b>Mean vs single:</b> SEM = s/√N for the average.</li>
+          <li><b>Compatibility:</b> |t| < 2 → consistent; larger → discrepancy.</li>
+          <li><b>Sig figs:</b> uncertainty 1–2 significant figures.</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Identify operation: sum → quadrature of absolute; product → quadrature of relative.</li>
+          <li>Convert absolute → relative (Δx/x), combine, convert back (Δz = z · combined relative).</li>
+          <li>Repeated readings: compute mean, then s, then SEM = s/√N for the mean.</li>
+          <li>Compatibility: difference divided by combined standard uncertainty; compare to 2.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. z = x + y, x = 5.0 ± 0.2, y = 3.0 ± 0.1 (independent). Δz?</p>
+          <p class="a">Answer: <b>Δz = √(0.2² + 0.1²) = √0.05 ≈ 0.22 → 0.2</b>; z = 8.0 ± 0.2.</p>
+          <p class="why">Trap: don't add linearly (0.3) unless correlated/worst case.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. z = xy, x = 4.0 ± 0.2 (5%), y = 2.0 ± 0.2 (10%). Rel. Δz?</p>
+          <p class="a">Answer: <b>√(0.05² + 0.10²) ≈ 0.112 → 11%</b>; z = 8.0 ± 0.9.</p>
+          <p class="why">Trap: combine relative uncertainties in quadrature, then back to absolute.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. N = 16 repeated readings, s = 0.04. Uncertainty of mean?</p>
+          <p class="a">Answer: <b>SEM = s/√N = 0.04/4 = 0.01</b>.</p>
+          <p class="why">Trap: divide by √N, not N.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-uncertainties"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/uncertainties/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+})();
+</script>
+</body>
+</html>

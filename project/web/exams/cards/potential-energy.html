@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Potential energy exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Potential Energy — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-potential-energy">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Potential Energy — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/potential-energy/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/potential-energy.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/potential-energy.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Potential Energy Exam Card</div>
+        <div class="eyebrow">Potential Energy · In-exam decision card</div>
+        <h1>Potential Energy — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/potential-energy/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-info">Mechanics papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Potential energy is stored energy of position/configuration; only changes ΔU are physical, never absolute values.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Mass raised/lifted near Earth</b></td><td>Gravitational PE: <b>U = mgh</b> near Earth's surface (g ≈ 9.81 m/s² course standard)</td></tr>
+            <tr><td><b>Mass far from Earth</b></td><td>Newtonian gravity: <b>U = −GMm/r</b> (zero at infinity)</td></tr>
+            <tr><td><b>Spring stretched/compressed</b></td><td>Elastic PE: <b>U = ½ kx²</b></td></tr>
+            <tr><td><b>Charge in electric field</b></td><td>Electric PE: <b>U = qV</b></td></tr>
+            <tr><td><b>Energy conservation, no friction</b></td><td><b>ΔK + ΔU = 0</b> (E = K + U constant)</td></tr>
+            <tr><td><b>Work done against conservative force</b></td><td><b>W = −ΔU</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">Reference level for U is arbitrary — always state it; only ΔU matters. mgh valid only near surface where g is constant.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(U_g = mgh\)</td><td>Gravitational PE near Earth</td><td><span class="badge badge-medium">APPROXIMATION (g const.)</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(U_g = -GMm/r\)</td><td>Gravitational PE (two bodies)</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(U_s = \tfrac12 kx^2\)</td><td>Elastic PE of spring</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(U = qV\)</td><td>Electric PE of charge</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(W = -\Delta U\)</td><td>Work by conservative force</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(E = K + U = \text{const}\)</td><td>Total mechanical energy</td><td><span class="badge badge-medium">DERIVED (conservative only)</span></td><td>J</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">Only ΔU matters</span>The zero level of potential energy is arbitrary; never quote an absolute U without a stated reference.</li>
+          <li><span class="trap-tag">Sign of U for gravity</span>U = −GMm/r is negative (zero at infinity); bound states have E < 0.</li>
+          <li><span class="trap-tag">mgh vs −GMm/r</span>Use mgh only near Earth's surface where g is constant; don't mix with orbital formulas.</li>
+          <li><span class="trap-tag">Spring displacement</span>x is displacement from equilibrium (unstretched length), not total length.</li>
+          <li><span class="trap-tag">Conservation requires conservative forces only</span>Friction/air resistance converts mechanical energy to thermal — E_mech not conserved.</li>
+          <li><span class="trap-tag">Work sign</span>Work done <i>by</i> the field = −ΔU; work done <i>against</i> the field = +ΔU.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> m, kg, s → J; k in N/m, x in m.</li>
+          <li><b>Reference level:</b> state where U = 0 (ground, equilibrium, infinity).</li>
+          <li><b>Sign:</b> bound gravitational systems have U < 0; ΔU sign matches height change.</li>
+          <li><b>Dimensions:</b> mgh → kg·(m/s²)·m = J ✓; kx² → (N/m)·m² = J ✓.</li>
+          <li><b>Conservation:</b> K_initial + U_initial = K_final + U_final only if no friction.</li>
+          <li><b>Format:</b> energy is a scalar — no direction; quote J to right precision.</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Draw the initial and final states; mark the zero of potential energy.</li>
+          <li>Identify the force type: gravity → mgh or −GMm/r; spring → ½kx².</li>
+          <li>If no friction: write E_initial = E_final and solve for the unknown.</li>
+          <li>If friction present: W_friction = ΔE_mech; use work-energy theorem.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. A 2 kg mass is lifted 5 m. ΔU = ? (g = 9.81 m/s²)</p>
+          <p class="a">Answer: <b>ΔU = mgh = 2 × 9.81 × 5 = 98.1 J</b>.</p>
+          <p class="why">Trap: sign is positive — mass gains PE going up.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. Spring compressed by x = 0.1 m, k = 200 N/m. Stored energy?</p>
+          <p class="a">Answer: <b>U = ½kx² = ½ × 200 × 0.01 = 1 J</b>.</p>
+          <p class="why">Trap: square the displacement — x² = 0.01, not 0.1.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Friction is present. Is mechanical energy conserved?</p>
+          <p class="a">Answer: <b>No</b> — friction converts mechanical energy to thermal; E_mech decreases.</p>
+          <p class="why">Trap: E = K + U = const only for conservative forces.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-potential-energy"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/potential-energy/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+})();
+</script>
+</body>
+</html>

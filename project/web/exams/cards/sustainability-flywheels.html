@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sustainability and Flywheels exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Sustainability and Flywheels — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-sustainability-flywheels">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Sustainability and Flywheels — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/sustainability-flywheels/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/sustainability-flywheels.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/sustainability-flywheels.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Sustainability and Flywheels Exam Card</div>
+        <div class="eyebrow">Sustainability and Flywheels · In-exam decision card</div>
+        <h1>Sustainability and Flywheels — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/sustainability-flywheels/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-info">Energy / sustainability papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">Flywheel = rotating energy store; energy = ½Iω²; power = τω; stress limits set max speed; efficiency accounts for losses.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Energy stored in flywheel</b></td><td><b>E = ½ Iω²</b></td></tr>
+            <tr><td><b>Power delivered/absorbed</b></td><td><b>P = τω</b> (or P = dE/dt)</td></tr>
+            <tr><td><b>Flywheel spins up/slows</b></td><td>\(\tau = I\alpha\), \(\omega = \omega_0 + \alpha t\)</td></tr>
+            <tr><td><b>Solid disc flywheel</b></td><td><b>I = ½ MR²</b></td></tr>
+            <tr><td><b>Energy / mass or volume</b></td><td>Specific energy E/m; energy density E/V</td></tr>
+            <tr><td><b>Efficiency</b></td><td>\(\eta = E_\text{out}/E_\text{in}\) or \(P_\text{out}/P_\text{in}\)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">ω in rad/s. Real flywheels limited by material tensile stress; bearings and air drag cause losses.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(E = \tfrac12 I\omega^2\)</td><td>Rotational stored energy</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(P = \tau\omega\)</td><td>Rotational power</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>W</td></tr>
+            <tr><td class="f-eq">\(\tau = I\alpha\)</td><td>Angular acceleration</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>N·m</td></tr>
+            <tr><td class="f-eq">\(I = \tfrac12 MR^2\)</td><td>Solid disc about centre</td><td><span class="badge badge-high">DERIVED (solid disc)</span></td><td>kg·m²</td></tr>
+            <tr><td class="f-eq">\(\eta = P_\text{out}/P_\text{in}\)</td><td>Efficiency</td><td><span class="badge badge-high">DEFINITION</span></td><td>– (% )</td></tr>
+            <tr><td class="f-eq">\(\omega = 2\pi f\)</td><td>Angular speed from frequency</td><td><span class="badge badge-high">DEFINITION</span></td><td>rad/s</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">ω in rad/s</span>Convert rpm → rad/s: ω = 2π·rpm/60 before energy/power formulas.</li>
+          <li><span class="trap-tag">I depends on shape</span>Solid disc I = ½MR²; hoop I = MR²; don't use the wrong one.</li>
+          <li><span class="trap-tag">Energy scales as ω²</span>Doubling speed quadruples stored energy — stress also rises.</li>
+          <li><span class="trap-tag">P = τω needs both</span>High torque at low speed ≠ high power; check units W.</li>
+          <li><span class="trap-tag">Efficiency ≤ 1</span>η < 1 for real flywheels (friction, drag, electrical losses).</li>
+          <li><span class="trap-tag">Stress limit</span>Max ω set by material tensile strength — not in basic formulas, but appears in design questions.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> ω in rad/s, I in kg·m², τ in N·m, E in J, P in W.</li>
+          <li><b>Conversion:</b> rpm → rad/s via ×2π/60.</li>
+          <li><b>Magnitude:</b> E doubles if I doubles, quadruples if ω doubles.</li>
+          <li><b>Dimensions:</b> ½Iω² → kg·m²/s² = J ✓; τω → N·m·rad/s = W ✓.</li>
+          <li><b>Efficiency:</b> output ≤ input; η between 0 and 1.</li>
+          <li><b>Format:</b> energy scalar (J), power (W), give % for efficiency if asked.</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Identify the flywheel shape → pick I (disc ½MR², hoop MR²).</li>
+          <li>Convert rpm to rad/s first; then E = ½Iω² or P = τω.</li>
+          <li>For spin-up: τ = Iα and ω = ω₀ + αt; eliminate α or t as needed.</li>
+          <li>For efficiency: η = E_out/E_in; losses = E_in − E_out.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. Flywheel, I = 4 kg·m², ω = 10 rad/s. Stored energy?</p>
+          <p class="a">Answer: <b>E = ½Iω² = ½ × 4 × 100 = 200 J</b>.</p>
+          <p class="why">Trap: ω² = 100, don't forget the square.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. Wheel at 300 rpm. ω in rad/s?</p>
+          <p class="a">Answer: <b>ω = 2π × 300/60 = 10π ≈ 31.4 rad/s</b>.</p>
+          <p class="why">Trap: convert rpm → rad/s with ×2π/60.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. τ = 50 N·m, ω = 20 rad/s. Power?</p>
+          <p class="a">Answer: <b>P = τω = 50 × 20 = 1000 W = 1 kW</b>.</p>
+          <p class="why">Trap: units N·m·rad/s = W; rad is dimensionless.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-sustainability-flywheels"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/sustainability-flywheels/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+})();
+</script>
+</body>
+</html>

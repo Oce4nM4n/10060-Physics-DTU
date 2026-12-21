@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Heat Pumps and Refrigerators exam card — triggers, core formulas, traps, 60-second check, stuck routine and rapid check for in-exam use. DTU 10060 Physics.">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/physics.css">
+<title>Heat Pumps and Refrigerators — Exam Card</title>
+<style>
+body.exam-card-page .exam-card h3 { color: var(--accent-text); }
+body.exam-card-page .rapid-q { border-left: 4px solid var(--ok); }
+body.exam-card-page .exam-traps li { border-left-color: var(--high); }
+body.exam-card-page .exam-check li { border-left: 4px solid var(--accent); }
+</style>
+</head>
+<body class="exam-card-page topic-heat-pumps">
+
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+  <span class="tb-title">Heat Pumps and Refrigerators — Exam Card</span>
+  <span class="spacer"></span>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
+</div>
+
+<div class="scrim"></div>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Topic navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Exam card</h5>
+    <ul>
+      <li><a href="#triggers">1. Triggers</a></li>
+      <li><a href="#formulas">2. Formulas</a></li>
+      <li><a href="#traps">3. Traps</a></li>
+      <li><a href="#check">4. 60-second check</a></li>
+      <li><a href="#stuck">5. If stuck</a></li>
+      <li><a href="#rapid">6. Rapid check</a></li>
+    </ul>
+    <h5>Related</h5>
+    <ul>
+      <li><a href="../topics/heat-pumps/index.html">Full topic page</a></li>
+      <li><a href="../../cheatsheets/heat-pumps.html">Formula cheatsheet</a></li>
+      <li><a href="../../quick-recaps/heat-pumps.html">Quick recap</a></li>
+      <li><a href="../index.html">Exam training cockpit</a></li>
+      <li><a href="../exam-day-kit.html">Exam Day Kit</a></li>
+      <li><a href="../exam-pack.html">Printable Exam Pack</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+    </ul>
+    <div class="sidebar-foot">
+      <p>In-exam decision card</p>
+    </div>
+  </nav>
+
+  <main class="content">
+    <div class="wrap">
+      <div class="page-head">
+        <div class="breadcrumb"><a href="../../index.html">Home</a> / <a href="../index.html">Exams</a> / Heat Pumps and Refrigerators Exam Card</div>
+        <div class="eyebrow">Heat Pumps and Refrigerators · In-exam decision card</div>
+        <h1>Heat Pumps and Refrigerators — Exam Card</h1>
+        <p class="lede">Use this card <em>during</em> the paper: identify the trigger, pick the formula, avoid the trap, run the 60-second check. Derivations and worked examples live on the <a href="../topics/heat-pumps/index.html">full topic page</a>.</p>
+        <div class="pill-row">
+          <span class="badge badge-info">Thermal physics papers</span>
+          <span class="badge badge-new">Printable</span>
+        </div>
+      </div>
+
+      <div class="section-index">
+        <h4>On this card</h4>
+        <ol>
+          <li><a href="#triggers">1. Triggers — when to use each formula</a></li>
+          <li><a href="#formulas">2. Core formulas — validity and units</a></li>
+          <li><a href="#traps">3. Sign / unit / format traps</a></li>
+          <li><a href="#check">4. 60-second final check</a></li>
+          <li><a href="#stuck">5. If you're stuck</a></li>
+          <li><a href="#rapid">6. Rapid check</a></li>
+        </ol>
+      </div>
+
+      <!-- 1. TRIGGERS -->
+      <section id="triggers" class="exam-card exam-triggers">
+        <h3><span class="n">1</span> Triggers — when to use each formula</h3>
+        <p class="muted small">A heat pump/refrigerator is a heat engine run backwards; COP = what you want / work you put in.</p>
+        <table>
+          <thead><tr><th>Question says / gives …</th><th>Use …</th></tr></thead>
+          <tbody>
+            <tr><td><b>Refrigerator</b> (want heat removed from cold reservoir)</td><td><b>COP_R = Q_c / W</b></td></tr>
+            <tr><td><b>Heat pump</b> (want heat delivered to hot reservoir)</td><td><b>COP_HP = Q_h / W</b></td></tr>
+            <tr><td><b>First law for the cycle</b></td><td><b>Q_h = Q_c + W</b> (energy conservation)</td></tr>
+            <tr><td><b>Carnot (ideal) COP</b></td><td>COP_R,Carnot = T_c/(T_h − T_c); COP_HP,Carnot = T_h/(T_h − T_c)</td></tr>
+            <tr><td><b>Work input</b> asked</td><td><b>W = Q_h − Q_c</b> or W = Q_c/COP_R</td></tr>
+            <tr><td><b>Temperatures</b> given</td><td>Convert to kelvin before using Carnot COP</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 2. CORE FORMULAS -->
+      <section id="formulas" class="exam-card exam-formulas">
+        <h3><span class="n">2</span> Core formulas — validity and units</h3>
+        <p class="muted small">COP can exceed 1 (you move more heat than the work you supply). Temperatures in kelvin.</p>
+        <table>
+          <thead><tr><th>Formula</th><th>Gives</th><th>Validity</th><th>Units</th></tr></thead>
+          <tbody>
+            <tr><td class="f-eq">\(\mathrm{COP}_R = Q_c/W\)</td><td>Refrigerator coefficient of performance</td><td><span class="badge badge-info">DEFINITION</span></td><td>dimensionless</td></tr>
+            <tr><td class="f-eq">\(\mathrm{COP}_{HP} = Q_h/W\)</td><td>Heat pump coefficient of performance</td><td><span class="badge badge-info">DEFINITION</span></td><td>dimensionless</td></tr>
+            <tr><td class="f-eq">\(Q_h = Q_c + W\)</td><td>First law for the cycle</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td><td>J</td></tr>
+            <tr><td class="f-eq">\(\mathrm{COP}_{R,\mathrm{Carnot}} = T_c/(T_h - T_c)\)</td><td>Ideal refrigerator COP</td><td><span class="badge badge-medium">DERIVED (Carnot, kelvin)</span></td><td>dimensionless</td></tr>
+            <tr><td class="f-eq">\(\mathrm{COP}_{HP,\mathrm{Carnot}} = T_h/(T_h - T_c)\)</td><td>Ideal heat-pump COP</td><td><span class="badge badge-medium">DERIVED (Carnot, kelvin)</span></td><td>dimensionless</td></tr>
+            <tr><td class="f-eq">\(\mathrm{COP}_{HP} = \mathrm{COP}_R + 1\)</td><td>Relation between the two COPs</td><td><span class="badge badge-info">DEFINITION</span></td><td>dimensionless</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. TRAPS -->
+      <section id="traps" class="exam-card exam-traps">
+        <h3><span class="n">3</span> Sign / unit / format traps</h3>
+        <ul>
+          <li><span class="trap-tag">COP_R vs COP_HP</span>Different "what you want": Q_c for refrigerator, Q_h for heat pump. COP_HP = COP_R + 1.</li>
+          <li><span class="trap-tag">Temperatures in kelvin</span>Carnot COP needs T_h and T_c in K, not °C.</li>
+          <li><span class="trap-tag">COP > 1 is normal</span>COP is not an efficiency; it can exceed 1 because you move heat, not create it.</li>
+          <li><span class="trap-tag">W is input</span>Work is done <em>on</em> the refrigerator/heat pump; W = Q_h − Q_c > 0.</li>
+          <li><span class="trap-tag">Carnot is the maximum</span>Real COP < Carnot COP; a quoted COP above Carnot is impossible.</li>
+          <li><span class="trap-tag">T_h − T_c small</span>COP_HP grows as the temperature gap shrinks; heat pumps work best in mild climates.</li>
+        </ul>
+      </section>
+
+      <!-- 4. 60-SECOND CHECK -->
+      <section id="check" class="exam-card exam-check">
+        <h3><span class="n">4</span> 60-second final check</h3>
+        <ol>
+          <li><b>Units:</b> Q_h, Q_c, W in J (or kJ); T in kelvin; COP dimensionless.</li>
+          <li><b>Sign:</b> W > 0 input; Q_h > Q_c; COP_HP > COP_R.</li>
+          <li><b>Magnitude:</b> COP = desired effect / work input; bigger COP = better.</li>
+          <li><b>Dimensions:</b> Q_c/W = J/J = dimensionless ✓.</li>
+          <li><b>Format:</b> COP as decimal; temperatures converted to K.</li>
+          <li><b>Multi-answer:</b> Did you select every correct statement and only those?</li>
+        </ol>
+      </section>
+
+      <!-- 5. IF STUCK -->
+      <section id="stuck" class="exam-card exam-stuck">
+        <h3><span class="n">5</span> If you're stuck</h3>
+        <ul>
+          <li>Identify refrigerator (want Q_c) or heat pump (want Q_h) — pick matching COP.</li>
+          <li>Use Q_h = Q_c + W to find the missing energy.</li>
+          <li>For Carnot: convert T to kelvin, use T_c/(T_h−T_c) or T_h/(T_h−T_c).</li>
+          <li>Check COP_HP = COP_R + 1 as a consistency test.</li>
+        </ul>
+      </section>
+
+      <!-- 6. RAPID CHECK -->
+      <section id="rapid" class="exam-card exam-rapid">
+        <h3><span class="n">6</span> Rapid check</h3>
+        <div class="rapid-q">
+          <p class="q">1. A refrigerator removes Q_c = 400 J from the cold reservoir using W = 100 J work. COP_R?</p>
+          <p class="a">Answer: <b>COP_R = Q_c/W = 400/100 = 4</b>.</p>
+          <p class="why">Trap: COP_R = Q_c/W, not W/Q_c.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">2. A heat pump delivers Q_h = 500 J using W = 100 J. COP_HP?</p>
+          <p class="a">Answer: <b>COP_HP = Q_h/W = 500/100 = 5</b> (= COP_R + 1 = 4 + 1).</p>
+          <p class="why">Trap: COP_HP uses Q_h in the numerator; COP_R uses Q_c.</p>
+        </div>
+        <div class="rapid-q">
+          <p class="q">3. Carnot refrigerator between T_c = 273 K and T_h = 303 K. COP?</p>
+          <p class="a">Answer: <b>COP = T_c/(T_h−T_c) = 273/30 = 9.1</b>.</p>
+          <p class="why">Trap: temperatures must be in kelvin; 273 − 303 would be wrong both in values and sign.</p>
+        </div>
+        <section id="calc" class="exam-card exam-calc">
+          <h3><span class="n">7</span> Calculator sanity check</h3>
+          <p class="muted small">Enter the values from the question and check the result, sign and order of magnitude before you commit.</p>
+          <div id="calc-slot-heat-pumps"></div>
+        </section>
+        <p class="exam-deep"><a class="btn btn-primary" href="../topics/heat-pumps/index.html">Full topic page — derivations, worked examples &amp; problem guides</a></p>
+      </section>
+
+      <footer class="page-foot">
+        <p>
+          DTU 10060 Physics (PG) learning ecosystem ·
+          <a href="../../index.html">Home</a> ·
+          <a href="../exam-day-kit.html">Exam Day Kit</a> ·
+          <a href="../exam-pack.html">Printable Exam Pack</a>
+        </p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/physics.js"></script>
+<script>
+(function () {
+  Phys.initChrome({ themeKey: "phys-theme" });
+  var root = document.getElementById("formulas");
+  if (root) Phys.renderMath(root);
+})();
+</script>
+</body>
+</html>
