@@ -7785,7 +7785,73 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d26f30f4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=graphs-sections-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
+<li>Plot data and functions with Matplotlib (points, lines, error bars).</li>
+<li>Label axes, add titles, legends, and gridlines for publication-quality figures.</li>
+<li>Interpret slope and intercept from linear graphs in physics contexts.</li>
+<li>Use log-log and semi-log plots to identify power laws and exponentials.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Graph as model test.</strong> A straight-line graph confirms a hypothesised linear relationship; slope and intercept carry physical meaning.</li>
+<li><strong>Power law detection.</strong> On a log-log plot, $y = ax^b$ becomes a straight line of slope $b$ — the exponent is read from the graph.</li>
+<li><strong>Exponential detection.</strong> On a semi-log plot ($\ln y$ vs $x$), $y = ae^{bx}$ is a straight line of slope $b$.</li>
+<li><strong>Error bars.</strong> Vertical error bars show uncertainty in each point; the fit must pass within them for the model to be credible.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead><tr><th>Relationship</th><th>Plot form</th><th>Slope means</th><th>Validity</th></tr></thead>
+<tbody>
+<tr>
+<td>$y = mx + c$</td><td>$y$ vs $x$, linear axes</td><td>Slope $m$, intercept $c$</td>
+<td><span class="badge badge-info">DEFINITION</span> of linear relation</td>
+</tr>
+<tr>
+<td>$y = ax^b$</td><td>$\ln y$ vs $\ln x$ (log-log)</td><td>Slope $b = $ exponent</td>
+<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span> for $x,y>0$</td>
+</tr>
+<tr>
+<td>$y = ae^{bx}$</td><td>$\ln y$ vs $x$ (semi-log)</td><td>Slope $b = $ growth rate</td>
+<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="Concept-explainer-graphs">Concept explainer — graphing and reading physics from plots<sa class="anchor-link" href="#Concept-explainer-graphs">¶</sa></h2>
+<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Graphs turn data into physical insight. Plotting the right combination of variables linearises a relationship, making the slope and intercept directly measurable physical quantities.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>A well-chosen graph can confirm a model, extract a constant like $g$, and reveal systematic deviations — all at a glance.</p>
+<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>For $T^2$ vs $l$ pendulum data with slope $k = 3.943\,\mathrm{s^2/m}$, $g = 4\pi^2/k \approx 10.01\,\mathrm{m/s^2}$, near the course standard $9.81\,\mathrm{m/s^2}$. The intercept near zero confirms the model.</p>
+<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
+<li><strong>Linearising assumes the model.</strong> Fitting a straight line to transformed data assumes the underlying law holds; residuals must be checked.</li>
+<li><strong>Uncertainty in both axes.</strong> Ordinary least squares assumes exact $x$ values; if $x$ is uncertain, use orthogonal regression or errors-in-both-variables.</li>
+<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Some comparisons use $9.82\,\mathrm{m/s^2}$; the course standard is $9.81\,\mathrm{m/s^2}$.</li>
+</ul>
+<h3 id="Formula-glossary-graphs">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-graphs">¶</a></h3><table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$m$</td><td>Slope</td><td>depends on axes</td><td>varies</td></tr>
+<tr><td>$c$</td><td>Intercept</td><td>unit of $y$</td><td>varies</td></tr>
+<tr><td>$a, b$</td><td>Power-law coefficient and exponent</td><td>varies</td><td>varies</td></tr>
+</tbody>
+</table>
+<h3 id="Quick-recap-graphs">Quick recap<a class="anchor-link" href="#Quick-recap-graphs">¶</a></h3><table>
+<thead><tr><th>Plot</th><th>Use for</th><th>Slope gives</th></tr></thead>
+<tbody>
+<tr><td>$y$ vs $x$</td><td>Linear relationships</td><td>Slope $m$</td>
+</tr>
+<tr><td>$\ln y$ vs $\ln x$</td><td>Power laws $y=ax^b$</td><td>Exponent $b$</td>
+</tr>
+<tr><td>$\ln y$ vs $x$</td><td>Exponentials $y=ae^{bx}$</td><td>Rate $b$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d26f30f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

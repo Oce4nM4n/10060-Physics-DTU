@@ -7785,7 +7785,92 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0cce236a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=kin1d-sections-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
+<li>Apply the five constant-acceleration equations to 1-D motion problems.</li>
+<li>Distinguish displacement from distance and average velocity from average speed.</li>
+<li>Solve free-fall problems with $a = -g$ (upward positive).</li>
+<li>Interpret $x$-$t$, $v$-$t$, and $a$-$t$ graphs.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Position and displacement.</strong> Position $x(t)$ is a signed coordinate on a line. Displacement $\Delta x = x_f - x_i$ is signed; distance is path length and never negative.</li>
+<li><strong>Average vs instantaneous velocity.</strong> Average velocity is $\Delta x/\Delta t$ over an interval; instantaneous velocity is $dx/dt$, the slope of the tangent.</li>
+<li><strong>Acceleration.</strong> $a = dv/dt = d^2x/dt^2$ — the slope of the $v$-$t$ graph and curvature of the $x$-$t$ graph. Sign matters: $a>0$ can mean speeding up or slowing down depending on direction.</li>
+<li><strong>Free fall.</strong> Near Earth's surface, $a = -g$ with upward positive, valid only when air resistance is negligible.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
+<tbody>
+<tr>
+<td>$v = v_0 + at$</td>
+<td>Velocity after time $t$ at constant $a$</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — constant acceleration</td>
+</tr>
+<tr>
+<td>$x = x_0 + v_0t + \tfrac12at^2$</td>
+<td>Position after time $t$ at constant $a$</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — constant acceleration</td>
+</tr>
+<tr>
+<td>$v^2 = v_0^2 + 2a\Delta x$</td>
+<td>Velocity-displacement relation (time-independent)</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — constant acceleration</td>
+</tr>
+<tr>
+<td>$\bar v = \Delta x/\Delta t$</td>
+<td>Average velocity over an interval</td>
+<td><span class="badge badge-info">DEFINITION</span> of average velocity</td>
+</tr>
+<tr>
+<td>$a = -g$</td>
+<td>Free-fall acceleration (upward positive)</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — near surface, vacuum, $h \ll R_\oplus$</td>
+</tr>
+</tbody>
+</table>
+<h2 id="Concept-explainer-kin1d">Concept explainer — kinematics in one dimension<sa class="anchor-link" href="#Concept-explainer-kin1d">¶</sa></h2>
+<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Kinematics describes motion without asking what causes it. In one dimension, a body moves along a straight line so position is a single signed coordinate. The five constant-acceleration equations let you solve for position, velocity, acceleration, and time given any three knowns.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Kinematics is the language of motion — the prerequisite for dynamics and every later topic in mechanics. It underlies stopping distances, projectile motion, and oscillatory motion.</p>
+<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>A car starts from rest and accelerates at $2.0$ m/s² for $5.0$ s. Final speed: $v = 0 + (2.0)(5.0) = 10$ m/s. Distance: $x = 0 + \tfrac12(2.0)(5.0^2) = 25$ m. Check: $\bar v = (0+10)/2 = 5.0$ m/s, so distance $= 5.0\times5.0 = 25$ m — consistent.</p>
+<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
+<li><strong>Constant acceleration only.</strong> The five equations fail if $a$ changes (drag, thrust, springs) — integrate or simulate numerically instead.</li>
+<li><strong>Displacement is not distance.</strong> Reversing direction makes displacement small or zero while distance accumulates.</li>
+<li><strong>Sign conventions.</strong> Choose upward positive → free fall $a=-g$; downward positive → $a=+g$. Never mix conventions mid-problem.</li>
+<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Some cells use $9.8$ or $9.82$; the course standard is $9.81\,\mathrm{m/s^2}$.</li>
+</ul>
+<h3 id="Formula-glossary-kin1d">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-kin1d">¶</a></h3><table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$x$</td><td>Position coordinate</td><td>m</td><td>L</td></tr>
+<tr><td>$\Delta x$</td><td>Displacement</td><td>m</td><td>L</td></tr>
+<tr><td>$v_0, v$</td><td>Initial / final velocity</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$a$</td><td>Acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr><td>$t$</td><td>Time</td><td>s</td><td>T</td></tr>
+<tr><td>$g$</td><td>Gravitational acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="Quick-recap-kin1d">Quick recap<a class="anchor-link" href="#Quick-recap-kin1d">¶</a></h3><table>
+<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+<tbody>
+<tr><td>$v = v_0 + at$</td><td>Velocity after time $t$</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$x = x_0 + v_0t + \tfrac12at^2$</td><td>Position after time $t$</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$v^2 = v_0^2 + 2a\Delta x$</td><td>Velocity-displacement relation</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$a = -g$</td><td>Free-fall acceleration</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0cce236a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

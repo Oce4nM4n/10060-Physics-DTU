@@ -467,65 +467,65 @@
     },
     {
       "file": "project/web/notebooks/Course Originals/Data-analysis-notebook.html",
-      "bytes": 872997,
+      "bytes": 878480,
       "sections": [],
-      "ids": 13,
+      "ids": 24,
       "runtime_ids": 0,
       "kind": "notebook"
     },
     {
       "file": "project/web/notebooks/Course Originals/Experiments-notebook.html",
-      "bytes": 329204,
+      "bytes": 334721,
       "sections": [],
-      "ids": 6,
+      "ids": 17,
       "runtime_ids": 0,
       "kind": "notebook"
     },
     {
       "file": "project/web/notebooks/Course Originals/Graphs-notebook.html",
-      "bytes": 1473576,
+      "bytes": 1478698,
       "sections": [],
-      "ids": 53,
+      "ids": 64,
       "runtime_ids": 0,
       "kind": "notebook"
     },
     {
       "file": "project/web/notebooks/Course Originals/Gravitation-notebook.html",
-      "bytes": 9292271,
+      "bytes": 9298711,
       "sections": [],
-      "ids": 23,
+      "ids": 34,
       "runtime_ids": 0,
       "kind": "notebook"
     },
     {
       "file": "project/web/notebooks/Course Originals/Kinematics-2D-notebook.html",
-      "bytes": 355405,
+      "bytes": 361762,
       "sections": [],
-      "ids": 13,
+      "ids": 24,
       "runtime_ids": 0,
       "kind": "notebook"
     },
     {
       "file": "project/web/notebooks/Course Originals/Kinematics1D-notebook.html",
-      "bytes": 503435,
+      "bytes": 509954,
       "sections": [],
-      "ids": 20,
+      "ids": 31,
       "runtime_ids": 0,
       "kind": "notebook"
     },
     {
       "file": "project/web/notebooks/Course Originals/Newtons-laws-notebook.html",
-      "bytes": 386897,
+      "bytes": 393054,
       "sections": [],
-      "ids": 26,
+      "ids": 37,
       "runtime_ids": 0,
       "kind": "notebook"
     },
     {
       "file": "project/web/notebooks/Course Originals/Numpy-notebook.html",
-      "bytes": 412997,
+      "bytes": 418373,
       "sections": [],
-      "ids": 6,
+      "ids": 17,
       "runtime_ids": 0,
       "kind": "notebook"
     },
@@ -539,9 +539,9 @@
     },
     {
       "file": "project/web/notebooks/Course Originals/Problems-in-uncertainty-Solutions.html",
-      "bytes": 329479,
+      "bytes": 335541,
       "sections": [],
-      "ids": 38,
+      "ids": 49,
       "runtime_ids": 0,
       "kind": "notebook"
     },
@@ -555,9 +555,9 @@
     },
     {
       "file": "project/web/notebooks/Course Originals/Simulation-notebook.html",
-      "bytes": 2006013,
+      "bytes": 2012003,
       "sections": [],
-      "ids": 44,
+      "ids": 55,
       "runtime_ids": 0,
       "kind": "notebook"
     },
@@ -571,9 +571,9 @@
     },
     {
       "file": "project/web/notebooks/Course Originals/Work-and-Energy.html",
-      "bytes": 658631,
+      "bytes": 664992,
       "sections": [],
-      "ids": 10,
+      "ids": 21,
       "runtime_ids": 0,
       "kind": "notebook"
     },
@@ -603,17 +603,17 @@
     },
     {
       "file": "project/web/notebooks/Course Originals/physics_python_cheatsheet.html",
-      "bytes": 456703,
+      "bytes": 461588,
       "sections": [],
-      "ids": 56,
+      "ids": 67,
       "runtime_ids": 0,
       "kind": "notebook"
     },
     {
       "file": "project/web/notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.html",
-      "bytes": 400118,
+      "bytes": 406070,
       "sections": [],
-      "ids": 40,
+      "ids": 51,
       "runtime_ids": 0,
       "kind": "notebook"
     },

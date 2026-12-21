@@ -7785,7 +7785,80 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c547eac">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cheatsheet-sections-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
+<li>Use NumPy arrays for numerical physics computation.</li>
+<li>Use SymPy for symbolic physics (solve equations, units, calculus).</li>
+<li>Use SciPy for ODE integration and curve fitting.</li>
+<li>Use the uncertainties package for automatic error propagation.</li>
+<li>Plot results with Matplotlib.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Computational physics.</strong> Numerical and symbolic tools let you solve problems that have no closed-form solution.</li>
+<li><strong>Automatic uncertainty propagation.</strong> The uncertainties package tracks errors through arithmetic using first-order propagation.</li>
+<li><strong>Visualisation.</strong> Plots reveal physical relationships and validate models.</li>
+<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Use this unless a problem states otherwise.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead><tr><th>Tool</th><th>Use</th><th>Example</th></tr></thead>
+<tbody>
+<tr>
+<td>NumPy</td><td>Arrays, linear algebra</td><td>`np.array`, `np.sqrt`, `np.sin`</td>
+</tr>
+<tr>
+<td>SymPy</td><td>Symbolic math, units</td><td>`sp.symbols`, `sp.Eq`, `sp.solve`</td>
+</tr>
+<tr>
+<td>SciPy</td><td>ODE integration, fitting</td><td>`solve_ivp`, `curve_fit`</td>
+</tr>
+<tr>
+<td>Uncertainties</td><td>Error propagation</td><td>`ufloat`, `ufloat_fromstr`</td>
+</tr>
+<tr>
+<td>Matplotlib</td><td>Plotting</td><td>`plt.plot`, `plt.errorbar`</td>
+</tr>
+</tbody>
+</table>
+<h2 id="Concept-explainer-cheatsheet">Concept explainer — physics computing with Python<sa class="anchor-link" href="#Concept-explainer-cheatsheet">¶</sa></h2>
+<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A cheatsheet of the core Python packages used in computational physics: NumPy for arrays, SymPy for symbolic math, SciPy for ODEs and fitting, uncertainties for error propagation, pandas for data, and Matplotlib for plots.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>These tools are the standard computational toolkit of a physicist — knowing them lets you simulate, fit, and visualise physical systems efficiently.</p>
+<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Compute $g$ from pendulum slope $k = 3.943\pm0.031$ s²/m: `g = ufloat(4*pi**2, 0) / ufloat(k, uk)` gives $g \approx 10.01\pm0.08$ m/s², compared to course standard $9.81$ m/s².</p>
+<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
+<li><strong>First-order propagation only.</strong> Uncertainties package uses linear error propagation — breaks down for large relative uncertainties.</li>
+<li><strong>SymPy units vs plain numbers.</strong> Mixing SymPy quantities with plain floats can silently drop units — be explicit.</li>
+<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Some examples use $9.82$; the course standard is $9.81\,\mathrm{m/s^2}$.</li>
+</ul>
+<h3 id="Formula-glossary-cheatsheet">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-cheatsheet">¶</a></h3><table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$g$</td><td>Gravitational acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
+<tr><td>$k$</td><td>Pendulum fit slope</td><td>s²/m</td><td>T² L⁻¹</td></tr>
+</tbody>
+</table>
+<h3 id="Quick-recap-cheatsheet">Quick recap<a class="anchor-link" href="#Quick-recap-cheatsheet">¶</a></h3><table>
+<thead><tr><th>Package</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>NumPy</td><td>Arrays and numerical computation</td>
+</tr>
+<tr><td>SymPy</td><td>Symbolic mathematics</td>
+</tr>
+<tr><td>SciPy</td><td>ODEs, fitting, signal processing</td>
+</tr>
+<tr><td>Uncertainties</td><td>Automatic error propagation</td>
+</tr>
+<tr><td>Matplotlib</td><td>Plotting and visualisation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c547eac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

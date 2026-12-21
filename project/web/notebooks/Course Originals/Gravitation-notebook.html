@@ -7785,7 +7785,99 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d064f509">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=gravitation-sections-001">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
+<li>Apply Newton's law of universal gravitation $F = GMm/r^2$ to orbital problems.</li>
+<li>Compute orbital speed, period, and energy for circular orbits.</li>
+<li>Understand escape velocity and bound vs unbound orbits.</li>
+<li>Recognise the course standard $g = 9.81\,\mathrm{m/s^2}$ at Earth's surface.</li>
+</ol>
+<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
+<li><strong>Universal gravitation.</strong> Every mass attracts every other mass with force $F = GMm/r^2$ along the line joining them.</li>
+<li><strong>Circular orbits.</strong> Gravity supplies centripetal force: $GMm/r^2 = mv^2/r$, giving $v = \sqrt{GM/r}$ and $T = 2\pi\sqrt{r^3/GM}$.</li>
+<li><strong>Gravitational potential energy.</strong> $U = -GMm/r$ with zero at infinity; only differences are physical.</li>
+<li><strong>Escape velocity.</strong> $v_{\rm esc} = \sqrt{2GM/r}$ — the speed needed to reach infinity with zero kinetic energy.</li>
+<li><strong>Bound vs unbound.</strong> Total energy $E = K+U$: $E<0$ bound, $E=0$ marginal (parabolic), $E>0$ unbound.</li>
+</ul>
+<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
+<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
+<tbody>
+<tr>
+<td>$F = GMm/r^2$</td>
+<td>Newton's law of universal gravitation</td>
+<td><span class="badge badge-high">FUNDAMENTAL LAW</span> — point masses or spherical symmetry</td>
+</tr>
+<tr>
+<td>$v = \sqrt{GM/r}$</td>
+<td>Circular orbit speed</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — circular orbit, $m \ll M$</td>
+</tr>
+<tr>
+<td>$T = 2\pi\sqrt{r^3/GM}$</td>
+<td>Orbital period</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — circular orbit</td>
+</tr>
+<tr>
+<td>$U = -GMm/r$</td>
+<td>Gravitational potential energy</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — zero at infinity</td>
+</tr>
+<tr>
+<td>$v_{\rm esc} = \sqrt{2GM/r}$</td>
+<td>Escape velocity</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — from radius $r$, no atmosphere</td>
+</tr>
+<tr>
+<td>$g = GM_\oplus/R_\oplus^2 = 9.81\,\mathrm{m/s^2}$</td>
+<td>Surface gravity</td>
+<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — near surface, course standard</td>
+</tr>
+</tbody>
+</table>
+<h2 id="Concept-explainer-gravitation">Concept explainer — gravitation and orbits<sa class="anchor-link" href="#Concept-explainer-gravitation">¶</sa></h2>
+<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Newton's law of universal gravitation governs the motion of planets, satellites, and falling objects. Circular orbits result when gravity exactly provides the centripetal force; escape velocity marks the boundary between bound and unbound motion.</p>
+<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Gravitation explains planetary motion, satellite orbits, tides, and why objects fall. It's one of the fundamental interactions of nature.</p>
+<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Low Earth orbit at $r = R_\oplus + 400$ km $\approx 6.77\times10^6$ m: $v = \sqrt{GM/r} \approx 7.67$ km/s, $T = 2\pi\sqrt{r^3/GM} \approx 5550$ s $\approx 92.5$ min.</p>
+<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
+<li><strong>Spherical symmetry.</strong> $F = GMm/r^2$ applies exactly to point masses or spherically symmetric bodies with $r$ measured from centre.</li>
+<li><strong>$m \ll M$.</strong> Orbit formulas assume the satellite mass is negligible compared to Earth.</li>
+<li><strong>No atmospheric drag.</strong> Real low-Earth orbits decay due to drag — not modelled here.</li>
+<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Surface gravity computed from $GM/R^2$ gives the course standard.</li>
+</ul>
+<h3 id="Formula-glossary-gravitation">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-gravitation">¶</a></h3><table>
+<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
+<tbody>
+<tr><td>$G$</td><td>Gravitational constant</td><td>m³ kg⁻¹ s⁻²</td><td>M⁻¹ L³ T⁻²</td></tr>
+<tr><td>$M, m$</td><td>Masses</td><td>kg</td><td>M</td></tr>
+<tr><td>$r$</td><td>Separation</td><td>m</td><td>L</td></tr>
+<tr><td>$v$</td><td>Orbital speed</td><td>m/s</td><td>L T⁻¹</td></tr>
+<tr><td>$T$</td><td>Orbital period</td><td>s</td><td>T</td></tr>
+<tr><td>$U$</td><td>Gravitational potential energy</td><td>J</td><td>M L² T⁻²</td></tr>
+<tr><td>$g$</td><td>Surface gravity</td><td>m/s²</td><td>L T⁻²</td></tr>
+</tbody>
+</table>
+<h3 id="Quick-recap-gravitation">Quick recap<a class="anchor-link" href="#Quick-recap-gravitation">¶</a></h3><table>
+<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
+<tbody>
+<tr><td>$F = GMm/r^2$</td><td>Gravitational force</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td>
+</tr>
+<tr><td>$v = \sqrt{GM/r}$</td><td>Circular orbit speed</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$v_{\rm esc} = \sqrt{2GM/r}$</td><td>Escape velocity</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+<tr><td>$g = GM_\oplus/R_\oplus^2$</td><td>Surface gravity</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d064f509">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
