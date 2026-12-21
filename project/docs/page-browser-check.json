@@ -5,10 +5,202 @@
   "date": "2026-12-21",
   "driver": "headless Chromium driven by project/tools/check_pages_browser.py; the site is served by an http.server thread inside the same process (the sandbox blocks cross-process loopback)"
  },
- "pages": 21,
- "clean": 21,
+ "pages": 147,
+ "clean": 147,
  "problems": 0,
  "detail": [
+  {
+   "page": "cheatsheets/collisions.html",
+   "title": "Collisions and Momentum \u2014 DTU 10060 Physics",
+   "katex": 8,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/electric-charges-fields.html",
+   "title": "Electric Charges and Fields \u2014 DTU 10060 Physics",
+   "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/electric-potential-currents.html",
+   "title": "Electric Potential and Currents \u2014 DTU 10060 Physics",
+   "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/electricity_relationships_cheatsheet.html",
+   "title": "Electricity \u2014 Field, Force, Potential & Potential Energy \u2014 DTU 10060 Physics",
+   "katex": 13,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/electromagnetic-induction.html",
+   "title": "Electromagnetic Induction \u2014 DTU 10060 Physics",
+   "katex": 8,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/energy-conservation.html",
+   "title": "Energy Conservation \u2014 DTU 10060 Physics",
+   "katex": 4,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/equations-of-motion.html",
+   "title": "Equations of Motion and Numerical Simulation \u2014 DTU 10060 Physics",
+   "katex": 11,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/forces.html",
+   "title": "Forces and Newton's Laws \u2014 DTU 10060 Physics",
+   "katex": 8,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/generators-motors.html",
+   "title": "Generators and Electric Motors \u2014 DTU 10060 Physics",
+   "katex": 6,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/gravitation.html",
+   "title": "Gravitation \u2014 DTU 10060 Physics",
+   "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/harmonic-motion.html",
+   "title": "Harmonic Motion and Oscillations \u2014 DTU 10060 Physics",
+   "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/heat-pumps.html",
+   "title": "Heat Pumps and Refrigerators \u2014 DTU 10060 Physics",
+   "katex": 6,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/kinematics-1d.html",
+   "title": "Kinematics in One Dimension \u2014 DTU 10060 Physics",
+   "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/kinematics-2d.html",
+   "title": "Kinematics in Two Dimensions \u2014 DTU 10060 Physics",
+   "katex": 5,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/magnetic-fields-forces.html",
+   "title": "Magnetic Fields and Forces \u2014 DTU 10060 Physics",
+   "katex": 6,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/potential-energy.html",
+   "title": "Potential Energy and Conservative Forces \u2014 DTU 10060 Physics",
+   "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/rotation.html",
+   "title": "Rotation, Torque and Angular Momentum \u2014 DTU 10060 Physics",
+   "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/sources-magnetic-field.html",
+   "title": "Sources of Magnetic Fields \u2014 DTU 10060 Physics",
+   "katex": 6,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/sustainability-flywheels.html",
+   "title": "Sustainability and Flywheel Energy Storage \u2014 DTU 10060 Physics",
+   "katex": 6,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/thermodynamics.html",
+   "title": "Thermodynamics \u2014 DTU 10060 Physics",
+   "katex": 8,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/thermodynamics_cheat_sheet.html",
+   "title": "Thermodynamics \u2014 DTU 10060 Physics",
+   "katex": 11,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/uncertainties.html",
+   "title": "Uncertainties and Experimental Method \u2014 DTU 10060 Physics",
+   "katex": 9,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "cheatsheets/work-and-energy.html",
+   "title": "Work, Energy and Power \u2014 DTU 10060 Physics",
+   "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "exam-mode/index.html",
+   "title": "Exam Mode \u2014 Exam Day Kit and Topic Exam Cards \u2014 DTU 10060 Physics",
+   "katex": 523,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
   {
    "page": "exams/cards/collisions.html",
    "title": "Collisions \u2014 Exam Card",
@@ -173,6 +365,822 @@
    "page": "exams/cards/work-and-energy.html",
    "title": "Work and Energy \u2014 Exam Card",
    "katex": 7,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "exams/exam-day-kit.html",
+   "title": "Exam Mode \u2014 Exam Day Kit and Topic Exam Cards \u2014 DTU 10060 Physics",
+   "katex": 523,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "exams/exam-pack.html",
+   "title": "Exam Mode \u2014 Exam Day Kit and Topic Exam Cards \u2014 DTU 10060 Physics",
+   "katex": 523,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "exams/index.html",
+   "title": "Exam Training \u2014 DTU 10060 Physics (PG)",
+   "katex": 74,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "exams/search.html",
+   "title": "Scoped Exam Search \u2014 Formulas, Traps & Constants",
+   "katex": 0,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "exercises/index.html",
+   "title": "Exercise Index \u2014 DTU 10060 Physics",
+   "katex": 1591,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "glossary/index.html",
+   "title": "Glossary \u2014 DTU 10060 Physics",
+   "katex": 1,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "hard-questions/index.html",
+   "title": "Hard Questions \u2014 DTU 10060 Physics",
+   "katex": 5676,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "index.html",
+   "title": "DTU 10060 Physics \u2014 Interactive Learning Ecosystem",
+   "katex": 0,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "knowledge-graph.html",
+   "title": "Central knowledge graph \u2014 DTU 10060 Physics",
+   "katex": 10,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Collisions/collisions_main.html",
+   "title": "collisions_main",
+   "katex": 196,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Data-analysis-notebook.html",
+   "title": "Data-analysis-notebook",
+   "katex": 43,
+   "katexErrors": 0,
+   "images": 20,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Experiments-notebook.html",
+   "title": "Experiments-notebook",
+   "katex": 44,
+   "katexErrors": 0,
+   "images": 2,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Graphs-notebook.html",
+   "title": "Graphs-notebook",
+   "katex": 0,
+   "katexErrors": 0,
+   "images": 32,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Gravitation-notebook.html",
+   "title": "Gravitation-notebook",
+   "katex": 19,
+   "katexErrors": 0,
+   "images": 3,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Kinematics-2D-notebook.html",
+   "title": "Kinematics-2D-notebook",
+   "katex": 32,
+   "katexErrors": 0,
+   "images": 1,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Kinematics1D-notebook.html",
+   "title": "Kinematics1D-notebook",
+   "katex": 28,
+   "katexErrors": 0,
+   "images": 5,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Newtons-laws-notebook.html",
+   "title": "Newtons-laws-notebook",
+   "katex": 60,
+   "katexErrors": 0,
+   "images": 3,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Numpy-notebook.html",
+   "title": "Numpy-notebook",
+   "katex": 1,
+   "katexErrors": 0,
+   "images": 4,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Physics_Winter_Exam_2024-a-Carl_Johan.html",
+   "title": "Physics_Winter_Exam_2024-a-Carl_Johan",
+   "katex": 12,
+   "katexErrors": 0,
+   "images": 3,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Problems-in-uncertainty-Solutions.html",
+   "title": "Problems-in-uncertainty-Solutions",
+   "katex": 48,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Problems-in-uncertainty.html",
+   "title": "Problems-in-uncertainty",
+   "katex": 34,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Simulation-notebook.html",
+   "title": "Simulation-notebook",
+   "katex": 48,
+   "katexErrors": 0,
+   "images": 27,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Uncertainties-notebook.html",
+   "title": "Uncertainties-notebook",
+   "katex": 55,
+   "katexErrors": 0,
+   "images": 2,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/Work-and-Energy.html",
+   "title": "Work-and-Energy",
+   "katex": 85,
+   "katexErrors": 0,
+   "images": 9,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/exam.html",
+   "title": "exam",
+   "katex": 15,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/mynotebook.html",
+   "title": "mynotebook",
+   "katex": 31,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/new.html",
+   "title": "new",
+   "katex": 14,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/physics_python_cheatsheet.html",
+   "title": "physics_python_cheatsheet",
+   "katex": 0,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Course Originals/physics_toolkit_kinematics_forces_uncertainty.html",
+   "title": "physics_toolkit_kinematics_forces_uncertainty",
+   "katex": 0,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/electric-charges-fields_exercises.html",
+   "title": "electric-charges-fields_exercises",
+   "katex": 117,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/electric-charges-fields_main.html",
+   "title": "electric-charges-fields_main",
+   "katex": 254,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/electric-potential-currents_main.html",
+   "title": "electric-potential-currents_main",
+   "katex": 84,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/electromagnetic-induction_main.html",
+   "title": "electromagnetic-induction_main",
+   "katex": 245,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/generators-motors_exercises.html",
+   "title": "generators-motors_exercises",
+   "katex": 59,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/generators-motors_main.html",
+   "title": "generators-motors_main",
+   "katex": 82,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/magnetic-fields-forces_main.html",
+   "title": "magnetic-fields-forces_main",
+   "katex": 179,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/sources-magnetic-field_biot-savart.html",
+   "title": "sources-magnetic-field_biot-savart",
+   "katex": 117,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/sources-magnetic-field_hall-effect.html",
+   "title": "sources-magnetic-field_hall-effect",
+   "katex": 128,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Electromagnetism/sources-magnetic-field_main.html",
+   "title": "sources-magnetic-field_main",
+   "katex": 233,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Energy Conservation/energy-conservation_main.html",
+   "title": "energy-conservation_main",
+   "katex": 61,
+   "katexErrors": 0,
+   "images": 4,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Equations of Motion/equations-of-motion_main.html",
+   "title": "equations-of-motion_main",
+   "katex": 268,
+   "katexErrors": 0,
+   "images": 14,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Forces/forces_main.html",
+   "title": "forces_main",
+   "katex": 252,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Gravitation/gravitation_main.html",
+   "title": "gravitation_main",
+   "katex": 82,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Gravitation/gravitation_orbits.html",
+   "title": "gravitation_orbits",
+   "katex": 109,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Harmonic Motion/harmonic-motion_main.html",
+   "title": "harmonic-motion_main",
+   "katex": 259,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Harmonic Motion/harmonic-motion_resonance.html",
+   "title": "harmonic-motion_resonance",
+   "katex": 231,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Kinematics/kinematics-1d_exercises.html",
+   "title": "kinematics-1d_exercises",
+   "katex": 100,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Kinematics/kinematics-1d_main.html",
+   "title": "kinematics-1d_main",
+   "katex": 240,
+   "katexErrors": 0,
+   "images": 5,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Kinematics/kinematics-1d_numpy_primer.html",
+   "title": "kinematics-1d_numpy_primer",
+   "katex": 51,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Kinematics/kinematics-2d_main.html",
+   "title": "kinematics-2d_main",
+   "katex": 210,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Rotation/rotation_main.html",
+   "title": "rotation_main",
+   "katex": 111,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Sustainability/sustainability-flywheels_main.html",
+   "title": "sustainability-flywheels_main",
+   "katex": 217,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Thermodynamics/heat-pumps_main.html",
+   "title": "heat-pumps_main",
+   "katex": 122,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Thermodynamics/thermodynamics_main.html",
+   "title": "thermodynamics_main",
+   "katex": 82,
+   "katexErrors": 0,
+   "images": 6,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Uncertainties/uncertainties_main.html",
+   "title": "uncertainties_main",
+   "katex": 166,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Work and Energy/potential-energy_main.html",
+   "title": "potential-energy_main",
+   "katex": 70,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/Work and Energy/work-and-energy_main.html",
+   "title": "work-and-energy_main",
+   "katex": 203,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "notebooks/index.html",
+   "title": "Notebook Hub \u2014 DTU 10060 Physics",
+   "katex": 0,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/collisions.html",
+   "title": "Collisions and Momentum \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/electric-charges-fields.html",
+   "title": "Electric Charges and Fields \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/electric-potential-currents.html",
+   "title": "Electric Potential and Currents \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/electromagnetic-induction.html",
+   "title": "Electromagnetic Induction \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/energy-conservation.html",
+   "title": "Energy Conservation \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/equations-of-motion.html",
+   "title": "Equations of Motion and Numerical Simulation \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/forces.html",
+   "title": "Forces and Newton's Laws \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/generators-motors.html",
+   "title": "Generators and Electric Motors \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/gravitation.html",
+   "title": "Gravitation \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/harmonic-motion.html",
+   "title": "Harmonic Motion and Oscillations \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/heat-pumps.html",
+   "title": "Heat Pumps and Refrigerators \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/kinematics-1d.html",
+   "title": "Kinematics in One Dimension \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/kinematics-2d.html",
+   "title": "Kinematics in Two Dimensions \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/magnetic-fields-forces.html",
+   "title": "Magnetic Fields and Forces \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/potential-energy.html",
+   "title": "Potential Energy and Conservative Forces \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/rotation.html",
+   "title": "Rotation, Torque and Angular Momentum \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/sources-magnetic-field.html",
+   "title": "Sources of Magnetic Fields \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/sustainability-flywheels.html",
+   "title": "Sustainability and Flywheel Energy Storage \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/thermodynamics.html",
+   "title": "Thermodynamics \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/uncertainties.html",
+   "title": "Uncertainties and Experimental Method \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "quick-recaps/work-and-energy.html",
+   "title": "Work, Energy and Power \u2014 Quick recap \u2014 DTU 10060 Physics",
+   "katex": 3,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "search.html",
+   "title": "Search \u2014 DTU 10060 Physics",
+   "katex": 0,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "tools/index.html",
+   "title": "Tools & Utilities \u2014 DTU 10060 Physics",
+   "katex": 12,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/collisions/index.html",
+   "title": "Collisions and Momentum \u2014 DTU 10060 Physics",
+   "katex": 1236,
+   "katexErrors": 0,
+   "images": 8,
+   "problems": []
+  },
+  {
+   "page": "topics/electric-charges-fields/index.html",
+   "title": "Electric Charges and Fields \u2014 DTU 10060 Physics",
+   "katex": 1743,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/electric-potential-currents/index.html",
+   "title": "Electric Potential and Currents \u2014 DTU 10060 Physics",
+   "katex": 1655,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/electromagnetic-induction/index.html",
+   "title": "Electromagnetic Induction \u2014 DTU 10060 Physics",
+   "katex": 1487,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/energy-conservation/index.html",
+   "title": "Energy Conservation \u2014 DTU 10060 Physics",
+   "katex": 1609,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/equations-of-motion/index.html",
+   "title": "Equations of Motion and Numerical Simulation \u2014 DTU 10060 Physics",
+   "katex": 1883,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/forces/index.html",
+   "title": "Forces and Newton's Laws \u2014 DTU 10060 Physics",
+   "katex": 1814,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/generators-motors/index.html",
+   "title": "Generators and Electric Motors \u2014 DTU 10060 Physics",
+   "katex": 1801,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/gravitation/index.html",
+   "title": "Gravitation \u2014 DTU 10060 Physics",
+   "katex": 1890,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/harmonic-motion/index.html",
+   "title": "Harmonic Motion and Oscillations \u2014 DTU 10060 Physics",
+   "katex": 1316,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/heat-pumps/index.html",
+   "title": "Heat Pumps and Refrigerators \u2014 DTU 10060 Physics",
+   "katex": 1357,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/kinematics-1d/index.html",
+   "title": "Kinematics in One Dimension \u2014 DTU 10060 Physics",
+   "katex": 1731,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/kinematics-2d/index.html",
+   "title": "Kinematics in Two Dimensions \u2014 DTU 10060 Physics",
+   "katex": 1983,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/magnetic-fields-forces/index.html",
+   "title": "Magnetic Fields and Forces \u2014 DTU 10060 Physics",
+   "katex": 1635,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/potential-energy/index.html",
+   "title": "Potential Energy and Conservative Forces \u2014 DTU 10060 Physics",
+   "katex": 1715,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/rotation/index.html",
+   "title": "Rotation, Torque and Angular Momentum \u2014 DTU 10060 Physics",
+   "katex": 1462,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/sources-magnetic-field/index.html",
+   "title": "Sources of Magnetic Fields \u2014 DTU 10060 Physics",
+   "katex": 1754,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/sustainability-flywheels/index.html",
+   "title": "Sustainability and Flywheel Energy Storage \u2014 DTU 10060 Physics",
+   "katex": 961,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/thermodynamics/index.html",
+   "title": "Thermodynamics \u2014 DTU 10060 Physics",
+   "katex": 853,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/uncertainties/index.html",
+   "title": "Uncertainties and Experimental Method \u2014 DTU 10060 Physics",
+   "katex": 1510,
+   "katexErrors": 0,
+   "images": 0,
+   "problems": []
+  },
+  {
+   "page": "topics/work-and-energy/index.html",
+   "title": "Work, Energy and Power \u2014 DTU 10060 Physics",
+   "katex": 1578,
    "katexErrors": 0,
    "images": 0,
    "problems": []

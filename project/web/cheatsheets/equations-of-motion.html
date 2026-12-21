@@ -127,6 +127,36 @@
       <thead><tr><th>Formula</th><th>Symbol gloss</th><th>Validity</th><th>When to use</th></tr></thead>
       <tbody>
         <tr>
+          <td class="f-eq">\(v=u+at\)</td>
+          <td><b>v</b> final velocity (m/s) · <b>u</b> initial velocity (m/s) · <b>a</b> acceleration (m/s²) · <b>t</b> time (s)</td>
+          <td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS (constant a)</span></td>
+          <td>Velocity after time t under constant acceleration — free fall uses a = g = 9.81 m/s².</td>
+        </tr>
+        <tr>
+          <td class="f-eq">\(s=ut+\tfrac12 at^2\)</td>
+          <td><b>s</b> displacement (m) · <b>u</b> initial velocity (m/s) · <b>a</b> acceleration (m/s²) · <b>t</b> time (s)</td>
+          <td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS (constant a)</span></td>
+          <td>Displacement after time t under constant acceleration.</td>
+        </tr>
+        <tr>
+          <td class="f-eq">\(v^2=u^2+2as\)</td>
+          <td><b>v</b> final velocity (m/s) · <b>u</b> initial velocity (m/s) · <b>a</b> acceleration (m/s²) · <b>s</b> displacement (m)</td>
+          <td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS (constant a)</span></td>
+          <td>Final speed without needing time — stopping distances, projectile height.</td>
+        </tr>
+        <tr>
+          <td class="f-eq">\(s=\tfrac{u+v}{2}t\)</td>
+          <td><b>s</b> displacement (m) · <b>u,v</b> initial/final velocity (m/s) · <b>t</b> time (s)</td>
+          <td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS (constant a)</span></td>
+          <td>Displacement from average velocity under constant acceleration.</td>
+        </tr>
+        <tr>
+          <td class="f-eq">\(x_{n+1}=x_n+v_n\,\Delta t,\qquad v_{n+1}=v_n+a_n\,\Delta t\)</td>
+          <td><b>x,v</b> position/velocity at step n · <b>a</b> acceleration (m/s²) · <b>Δt</b> time step (s)</td>
+          <td><span class="badge badge-low">APPROXIMATION (explicit Euler integrator)</span></td>
+          <td>Numerical time-stepping for equations of motion — small Δt keeps the error bounded.</td>
+        </tr>
+        <tr>
           <td class="f-eq">\(\dot x=v,\qquad \dot v=a\)</td>
           <td><b>x</b> position (m) · <b>v</b> velocity (m/s) · <b>a</b> acceleration (m/s²) · <b>t</b> time (s)</td>
           <td><span class="badge badge-info">MATHEMATICAL IDENTITY (first-order form)</span></td>

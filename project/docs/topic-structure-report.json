@@ -4,10 +4,10 @@
   "detail": [
     {
       "slug": "collisions",
-      "bytes": 304736,
+      "bytes": 305063,
       "sections": {
         "overview": 10081,
-        "theory": 35901,
+        "theory": 35917,
         "formulas": 25010,
         "problems": 26694,
         "calculators": 2280,
@@ -24,15 +24,15 @@
     },
     {
       "slug": "electric-charges-fields",
-      "bytes": 338471,
+      "bytes": 338852,
       "sections": {
         "overview": 9339,
-        "theory": 43546,
+        "theory": 43562,
         "formulas": 54666,
         "problems": 19450,
         "calculators": 506,
         "simulations": 5778,
-        "exercises": 27128
+        "exercises": 27143
       },
       "formulaCards": 25,
       "simulations": 3,
@@ -44,10 +44,10 @@
     },
     {
       "slug": "electric-potential-currents",
-      "bytes": 308481,
+      "bytes": 308859,
       "sections": {
         "overview": 8415,
-        "theory": 30605,
+        "theory": 30621,
         "formulas": 31950,
         "problems": 25257,
         "calculators": 2606,
@@ -64,10 +64,10 @@
     },
     {
       "slug": "electromagnetic-induction",
-      "bytes": 276457,
+      "bytes": 276829,
       "sections": {
         "overview": 9137,
-        "theory": 33151,
+        "theory": 33167,
         "formulas": 36011,
         "problems": 15909,
         "calculators": 1425,
@@ -84,15 +84,15 @@
     },
     {
       "slug": "energy-conservation",
-      "bytes": 318641,
+      "bytes": 319010,
       "sections": {
         "overview": 10669,
-        "theory": 39015,
+        "theory": 39031,
         "formulas": 38464,
         "problems": 27441,
         "calculators": 2325,
         "simulations": 15636,
-        "exercises": 24114
+        "exercises": 24129
       },
       "formulaCards": 23,
       "simulations": 3,
@@ -104,10 +104,10 @@
     },
     {
       "slug": "equations-of-motion",
-      "bytes": 392076,
+      "bytes": 392430,
       "sections": {
         "overview": 8282,
-        "theory": 42643,
+        "theory": 42659,
         "formulas": 32468,
         "problems": 43915,
         "calculators": 1094,
@@ -124,10 +124,10 @@
     },
     {
       "slug": "forces",
-      "bytes": 339804,
+      "bytes": 340119,
       "sections": {
         "overview": 11379,
-        "theory": 48704,
+        "theory": 48720,
         "formulas": 40625,
         "problems": 36801,
         "calculators": 875,
@@ -144,10 +144,10 @@
     },
     {
       "slug": "generators-motors",
-      "bytes": 303427,
+      "bytes": 303775,
       "sections": {
         "overview": 10539,
-        "theory": 24277,
+        "theory": 24293,
         "formulas": 38574,
         "problems": 24434,
         "calculators": 6984,
@@ -164,15 +164,15 @@
     },
     {
       "slug": "gravitation",
-      "bytes": 348527,
+      "bytes": 348872,
       "sections": {
         "overview": 11260,
-        "theory": 43892,
+        "theory": 43908,
         "formulas": 32210,
         "problems": 23170,
         "calculators": 1774,
         "simulations": 12675,
-        "exercises": 38252
+        "exercises": 38267
       },
       "formulaCards": 19,
       "simulations": 6,
@@ -184,10 +184,10 @@
     },
     {
       "slug": "harmonic-motion",
-      "bytes": 292140,
+      "bytes": 292482,
       "sections": {
         "overview": 9344,
-        "theory": 30249,
+        "theory": 30265,
         "formulas": 33650,
         "problems": 25418,
         "calculators": 3683,
@@ -204,10 +204,10 @@
     },
     {
       "slug": "heat-pumps",
-      "bytes": 292708,
+      "bytes": 293035,
       "sections": {
         "overview": 9480,
-        "theory": 43226,
+        "theory": 43242,
         "formulas": 31509,
         "problems": 25252,
         "calculators": 4469,
@@ -224,10 +224,10 @@
     },
     {
       "slug": "kinematics-1d",
-      "bytes": 323069,
+      "bytes": 323405,
       "sections": {
         "overview": 9110,
-        "theory": 32945,
+        "theory": 32961,
         "formulas": 30883,
         "problems": 33546,
         "calculators": 3974,
@@ -244,10 +244,10 @@
     },
     {
       "slug": "kinematics-2d",
-      "bytes": 315472,
+      "bytes": 315808,
       "sections": {
         "overview": 9130,
-        "theory": 35512,
+        "theory": 35528,
         "formulas": 28557,
         "problems": 37999,
         "calculators": 2722,
@@ -264,10 +264,10 @@
     },
     {
       "slug": "magnetic-fields-forces",
-      "bytes": 287252,
+      "bytes": 287615,
       "sections": {
         "overview": 9445,
-        "theory": 36664,
+        "theory": 36680,
         "formulas": 37415,
         "problems": 29551,
         "calculators": 2109,
@@ -284,10 +284,10 @@
     },
     {
       "slug": "potential-energy",
-      "bytes": 290660,
+      "bytes": 291005,
       "sections": {
         "overview": 9572,
-        "theory": 43581,
+        "theory": 43597,
         "formulas": 28810,
         "problems": 26023,
         "calculators": 1829,
@@ -304,10 +304,10 @@
     },
     {
       "slug": "rotation",
-      "bytes": 314118,
+      "bytes": 314439,
       "sections": {
         "overview": 10053,
-        "theory": 33090,
+        "theory": 33106,
         "formulas": 38347,
         "problems": 30862,
         "calculators": 924,
@@ -324,10 +324,10 @@
     },
     {
       "slug": "sources-magnetic-field",
-      "bytes": 346583,
+      "bytes": 346946,
       "sections": {
         "overview": 7678,
-        "theory": 44398,
+        "theory": 44414,
         "formulas": 33544,
         "problems": 31494,
         "calculators": 2201,
@@ -344,15 +344,15 @@
     },
     {
       "slug": "sustainability-flywheels",
-      "bytes": 248593,
+      "bytes": 248977,
       "sections": {
         "overview": 8736,
-        "theory": 25623,
+        "theory": 25639,
         "formulas": 21424,
         "problems": 22120,
         "calculators": 2574,
         "simulations": 9000,
-        "exercises": 17876
+        "exercises": 17891
       },
       "formulaCards": 11,
       "simulations": 5,
@@ -364,10 +364,10 @@
     },
     {
       "slug": "thermodynamics",
-      "bytes": 380371,
+      "bytes": 380710,
       "sections": {
         "overview": 9494,
-        "theory": 33079,
+        "theory": 33095,
         "formulas": 45629,
         "problems": 41220,
         "calculators": 1190,
@@ -384,10 +384,10 @@
     },
     {
       "slug": "uncertainties",
-      "bytes": 295033,
+      "bytes": 295369,
       "sections": {
         "overview": 9067,
-        "theory": 35381,
+        "theory": 35397,
         "formulas": 30611,
         "problems": 23962,
         "calculators": 1150,
@@ -404,10 +404,10 @@
     },
     {
       "slug": "work-and-energy",
-      "bytes": 282443,
+      "bytes": 282785,
       "sections": {
         "overview": 7374,
-        "theory": 26219,
+        "theory": 26235,
         "formulas": 18182,
         "problems": 25463,
         "calculators": 519,

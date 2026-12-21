@@ -160,6 +160,95 @@ def dedupe_heading_ids(raw: str) -> tuple[str, int]:
     return out, renamed
 
 
+def _title_of(raw: str) -> str:
+    """Best effort title for the page: the first h1, else the <title>."""
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S)
+    if m:
+        return re.sub(r"<[^>]+>", " ", m.group(1)).strip()
+    m = re.search(r"<title>(.*?)</title>", raw, re.S)
+    return re.sub(r"<[^>]+>", " ", m.group(1)).strip() if m else "Notebook"
+
+
+def _esc_attr(s: str) -> str:
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+
+def wrap_in_shell(raw: str, rel: str) -> tuple[str, bool]:
+    """Wrap nbconvert's output in the shared site shell.
+
+    Adds the topbar (mobile) / sticky sidebar (desktop), a back link to the
+    notebook's topic page, the theme toggle and the search chrome, then loads
+    physics.js so theme toggle, ⌘K search and the sticky section index work
+    exactly like on the topic pages. Idempotent: a page that already carries
+    the shell is returned unchanged.
+    """
+    if "class=\"notebook-page\"" in raw:
+        return raw, False
+
+    # physics.css once, right before the closing head tag.
+    if "</head>" in raw:
+        raw = raw.replace("</head>",
+                          '<link rel="stylesheet" href="%s/assets/css/physics.css">\n</head>' % rel, 1)
+    else:
+        return raw, False
+
+    title = _title_of(raw)
+    m = re.search(r'href="([^"]*/topics/([^/]+?)/index\.html)"', raw)
+    if m:
+        topic_url, topic_label = m.group(1), m.group(2).replace("-", " ").title()
+    else:
+        topic_url, topic_label = rel + "/index.html", "Topic page"
+
+    body_start = raw.find("<body")
+    if body_start < 0:
+        return raw, False
+    body_end = raw.find(">", body_start)
+    if body_end < 0:
+        return raw, False
+    body_open = body_end + 1
+    raw = raw[:body_start] + '<body class="notebook-page">' + raw[body_end + 1:]
+
+    open_shell = (
+        '<div class="topbar">\n'
+        '  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>\n'
+        '  <span class="tb-title">%s — Notebook</span>\n'
+        '  <span class="spacer"></span>\n'
+        '  <a class="btn btn-sm" href="%s">← %s</a>\n'
+        '  <button class="btn btn-sm theme-toggle" type="button">Theme</button>\n'
+        '</div>\n'
+        '<div class="scrim"></div>\n'
+        '<div class="layout">\n'
+        '  <nav class="sidebar" aria-label="Notebook navigation">\n'
+        '    <a class="sidebar-brand" href="%s/index.html">\n'
+        '      <span class="sb-title">DTU 10060 Physics</span>\n'
+        '      <span class="sb-sub">Learning ecosystem</span>\n'
+        '    </a>\n'
+        '    <h5>Notebook</h5>\n'
+        '    <ul>\n'
+        '      <li><a href="%s/notebooks/index.html">Notebook hub</a></li>\n'
+        '      <li><a href="%s">%s</a></li>\n'
+        '      <li><a href="%s/index.html">All topics</a></li>\n'
+        '      <li><a href="%s/search.html">Search</a></li>\n'
+        '    </ul>\n'
+        '  </nav>\n'
+        '  <div class="content"><div class="wrap">\n'
+    ) % (_esc_attr(title), topic_url, _esc_attr(topic_label),
+         rel, rel, topic_url, _esc_attr(topic_label), rel, rel)
+
+    close_shell = (
+        '</div></div>\n'
+        '<script src="%s/assets/js/physics.js"></script>\n'
+        '<script>Phys.initChrome({ themeKey: "phys-theme" });</script>\n'
+    ) % rel
+
+    close_pos = raw.rfind("</body>")
+    if close_pos < 0:
+        return raw, False
+    new = raw[:body_open] + open_shell + raw[body_open:close_pos] + close_shell + raw[close_pos:]
+    return new, True
+
+
 def postprocess(out: Path) -> dict:
     """Make one converted notebook page self-contained and correctly linked.
 
@@ -187,6 +276,10 @@ def postprocess(out: Path) -> dict:
     new, n_ext_script = EXTERNAL_SCRIPT.subn("", new)
     new, n_ext_link = EXTERNAL_LINK.subn("", new)
     new, n_dup = dedupe_heading_ids(new)
+
+    # Wrap in the shared site shell (topbar/sidebar, topic back link,
+    # theme toggle, search chrome, physics.js).
+    new, wrapped = wrap_in_shell(new, rel)
 
     if n_math != 1:
         raise ValueError("%s: expected exactly one MathJax block, found %d"

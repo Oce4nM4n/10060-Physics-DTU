@@ -7782,107 +7782,34 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../assets/css/physics.css">
+</head>
+<body class="notebook-page">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=mynotebook-sections-001">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" i<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">mynotebook — Notebook</span>
+  <span class="spacer"></span>
+  <a class="btn btn-sm" href="../../index.html">← Topic page</a>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
-<li>Compute the fall time of an object thrown upward from a height with uncertain inputs.</li>
-<li>Check whether a value lies within two standard deviations of a small measured set.</li>
-<li>Fit a power law by linear regression on logarithmic axes.</li>
-<li>Extract $g$ from a pendulum $T^2$-versus-$l$ regression.</li>
-<li>Apply the course standard $g = 9.81\,\mathrm{m/s^2}$ and recognise when code uses a different value.</li>
-</ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li><strong>Constant-acceleration fall.</strong> An object thrown vertically under gravity has $y(t) = H_0 + v_0t - \tfrac12gt^2$. Solving $y=0$ gives the positive root $t = (v_0 + \sqrt{v_0^2 + 2gH_0})/g$.</li>
-<li><strong>Standard score.</strong> $z = (x - \bar x)/s$ measures how many standard deviations a value is from the mean; $|z| < 2$ is the "within two standard deviations" rule.</li>
-<li><strong>Power law by log-log regression.</strong> $y = ax^b$ becomes $\ln y = \ln a + b\ln x$ — a straight line whose slope is the exponent $b$.</li>
-<li><strong>Pendulum gravity.</strong> $T = 2\pi\sqrt{l/g}$ implies $g = 4\pi^2/k$ from the slope $k$ of $T^2$ vs $l$.</li>
-<li><strong>Uncertainty propagation.</strong> First-order propagation converts fit and measurement uncertainties into uncertainties on derived quantities.</li>
-</ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
-<tbody>
-<tr>
-<td>$y(t) = H_0 + v_0t - \tfrac12gt^2$</td>
-<td>Vertical position under constant acceleration</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — constant $g$, no air resistance</td>
-</tr>
-<tr>
-<td>$t = (v_0 + \sqrt{v_0^2 + 2gH_0})/g$</td>
-<td>Positive root for fall time when $y=0$</td>
-<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span> — quadratic formula; physical root is $t>0$</td>
-</tr>
-<tr>
-<td>$z = (x - \bar x)/s$</td>
-<td>Standard score (z-score)</td>
-<td><span class="badge badge-info">DEFINITION</span> of mean and standard deviation</td>
-</tr>
-<tr>
-<td>$y = ax^b \iff \ln y = \ln a + b\ln x$</td>
-<td>Power law linearised by log-log transform</td>
-<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span> for $x,y>0$; linear fit with additive error is an APPROXIMATION</td>
-</tr>
-<tr>
-<td>$g = 4\pi^2/k$</td>
-<td>Gravity from pendulum $T^2$-vs-$l$ slope</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — small-angle pendulum</td>
-</tr>
-<tr>
-<td>$u_g = g(u_k/k)$</td>
-<td>First-order uncertainty in $g$</td>
-<td><span class="badge badge-low">APPROXIMATION</span> — first-order propagation</td>
-</tr>
-</tbody>
-</table>
-<h2 id="Concept-explainer-mynotebook">Concept explainer — computations with uncertainties and pendulum $g$<a class="anchor-link" href="#Concept-explainer-mynotebook">¶</a></h2>
-<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>This notebook runs four small computations: (1) fall time with uncertain inputs, (2) consistency check within two standard deviations, (3) power-law fit by log-log regression, and (4) extracting $g$ from a pendulum $T^2$-versus-$l$ regression. It demonstrates uncertainty propagation and regression techniques.</p>
-<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Uncertainty analysis and regression are essential experimental skills. Knowing how to propagate uncertainties through formulas and how to fit power laws by linearising them is fundamental to lab work and data analysis in physics.</p>
-<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Fall: $H_0 = 1.60 \pm 0.05$ m, $v_0 = 4.20 \pm 0.05$ m/s, $g = 9.82 \pm 0.01\,\mathrm{m/s^2}$ give $t \approx 1.141 \pm 0.011$ s. Consistency: for $[20.1, 20.2, 20.5, 19.8]$ the value 20.6 is about 1.8 standard deviations from the mean — within two standard deviations. Pendulum: lengths 0.25–1.00 m and periods 1.04–2.01 s give $g = 4\pi^2/k \approx 10.01 \pm 0.08\,\mathrm{m/s^2}$, versus the course standard $9.81\,\mathrm{m/s^2}$.</p>
-<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
-<li><strong>Code uses $g=9.82$, course standard is $9.81$.</strong> The notebook's code cells use $9.82\,\mathrm{m/s^2}$; the course standard is $9.81\,\mathrm{m/s^2}$. This note changes no code.</li>
-<li><strong>Two-standard-deviation rule is a convention.</strong> $|z|<2$ is not a law — it's a commonly used threshold.</li>
-<li><strong>Log-log linear fit is approximate.</strong> Treating logged data as linear with additive error is an approximation; the power law itself is exact for positive values.</li>
-<li><strong>Small-angle pendulum.</strong> $g = 4\pi^2/k$ assumes small-angle motion, point mass, massless string, no drag.</li>
-</ul>
-<h3 id="Formula-glossary-mynotebook">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-mynotebook">¶</a></h3><table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
-<tbody>
-<tr><td>$H_0$</td><td>Initial height</td><td>m</td><td>L</td></tr>
-<tr><td>$v_0$</td><td>Initial velocity</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$g$</td><td>Gravitational acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
-<tr><td>$t$</td><td>Fall time</td><td>s</td><td>T</td></tr>
-<tr><td>$z$</td><td>Standard score</td><td>—</td><td>1</td></tr>
-<tr><td>$x, \bar x, s$</td><td>Value, mean, standard deviation</td><td>—</td><td>—</td></tr>
-<tr><td>$a, b$</td><td>Power-law coefficient and exponent</td><td>—</td><td>—</td></tr>
-<tr><td>$k$</td><td>Slope of $T^2$ vs $l$ fit</td><td>s²/m</td><td>T² L⁻¹</td></tr>
-<tr><td>$u_g$</td><td>Uncertainty in $g$</td><td>m/s²</td><td>L T⁻²</td></tr>
-</tbody>
-</table>
-<h3 id="Quick-recap-mynotebook">Quick recap<a class="anchor-link" href="#Quick-recap-mynotebook">¶</a></h3><table>
-<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
-<tbody>
-<tr><td>$y(t) = H_0 + v_0t - \tfrac12gt^2$</td><td>Vertical position under constant acceleration</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-<tr><td>$z = (x - \bar x)/s$</td><td>Standard score</td><td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-<tr><td>$y = ax^b \iff \ln y = \ln a + b\ln x$</td><td>Power law linearised by log-log transform</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY</span></td>
-</tr>
-<tr><td>$g = 4\pi^2/k$</td><td>Gravity from pendulum slope</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-<tr><td>$u_g = g(u_k/k)$</td><td>Uncertainty in $g$ from slope uncertainty</td><td><span class="badge badge-low">APPROXIMATION</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-mynotebook">
+<div class="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Notebook navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Notebook</h5>
+    <ul>
+      <li><a href="../../notebooks/index.html">Notebook hub</a></li>
+      <li><a href="../../index.html">Topic page</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+      <li><a href="../../search.html">Search</a></li>
+    </ul>
+  </nav>
+  <div class="content"><div class="wrap">
+d="cell-id=added-explanation-mynotebook">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8064,5 +7991,8 @@ value: 3.943+/-0.031
 </div>
 </div>
 </main>
+</div></div>
+<script src="../../assets/js/physics.js"></script>
+<script>Phys.initChrome({ themeKey: "phys-theme" });</script>
 </body>
 </html>

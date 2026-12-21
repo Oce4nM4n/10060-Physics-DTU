@@ -7782,94 +7782,34 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../assets/css/physics.css">
+</head>
+<body class="notebook-page">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=newtons-sections-001">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" i<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">Newtons-laws-notebook — Notebook</span>
+  <span class="spacer"></span>
+  <a class="btn btn-sm" href="../../index.html">← Topic page</a>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
-<li>Apply Newton's second law $\sum\vec F = m\vec a$ to solve dynamics problems.</li>
-<li>Draw free-body diagrams and identify all forces acting on a body.</li>
-<li>Solve Atwood-machine and inclined-plane problems with constraints.</li>
-<li>Distinguish static and kinetic friction and their roles.</li>
-</ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li><strong>Newton's second law.</strong> $\sum\vec F = m\vec a$ — the net force on a body equals its mass times acceleration (vector equation).</li>
-<li><strong>Free-body diagram.</strong> A sketch showing the body isolated with all force vectors acting on it — never include $ma$ as a force.</li>
-<li><strong>Constraint forces.</strong> Normal force and tension adjust to enforce constraints (surface contact, inextensible string).</li>
-<li><strong>Friction.</strong> Static friction prevents relative motion up to $\mu_s N$; kinetic friction acts during sliding at $\mu_k N$.</li>
-<li><strong>Atwood machine.</strong> Two masses over a pulley with a light inextensible string share acceleration magnitude; $a = (M-m)g/(M+m)$.</li>
-</ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
-<tbody>
-<tr>
-<td>$\sum\vec F = m\vec a$</td>
-<td>Newton's second law</td>
-<td><span class="badge badge-high">FUNDAMENTAL LAW</span> — valid in inertial frames</td>
-</tr>
-<tr>
-<td>$N = mg\cos\theta$</td>
-<td>Normal force on an incline</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — incline angle $\theta$, no vertical acceleration</td>
-</tr>
-<tr>
-<td>$f_s \le \mu_s N$</td>
-<td>Static friction bound</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — no slipping, $f_s$ adjusts to prevent motion</td>
-</tr>
-<tr>
-<td>$f_k = \mu_k N$</td>
-<td>Kinetic friction during sliding</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — sliding, constant $\mu_k$</td>
-</tr>
-<tr>
-<td>$a = (M-m)g/(M+m)$</td>
-<td>Atwood machine acceleration</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — massless frictionless pulley, light inextensible string</td>
-</tr>
-</tbody>
-</table>
-<h2 id="Concept-explainer-newtons">Concept explainer — Newton's laws and dynamics<sa class="anchor-link" href="#Concept-explainer-newtons">¶</sa></h2>
-<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Newton's laws describe how forces cause motion. The second law $\sum\vec F = m\vec a$ connects force, mass, and acceleration. By drawing free-body diagrams and writing component equations, you can solve for unknown forces, accelerations, and tensions.</p>
-<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Dynamics is the core of classical mechanics. Almost every mechanics problem reduces to applying Newton's second law with the right free-body diagram.</p>
-<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Atwood machine: $M=1.0$ kg, $m=0.1$ kg, $g=9.81$ m/s². Acceleration $a = (M-m)g/(M+m) = (0.9)(9.81)/(1.1) \approx 8.02$ m/s². Tension $T = m(g+a) = 0.1(9.81+8.02) \approx 1.78$ N.</p>
-<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
-<li><strong>Don't add $ma$ to the free-body diagram.</strong> $ma$ is the result of forces, not a force itself.</li>
-<li><strong>Normal force isn't always $mg$.</strong> On an incline $N = mg\cos\theta$; in an accelerating lift $N = m(g+a)$.</li>
-<li><strong>Static friction adjusts.</strong> $f_s$ equals whatever is needed to prevent slipping, up to $\mu_s N$.</li>
-<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Some cells use $9.82\,\mathrm{m/s^2}$; the course standard is $9.81\,\mathrm{m/s^2}$.</li>
-</ul>
-<h3 id="Formula-glossary-newtons">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-newtons">¶</a></h3><table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
-<tbody>
-<tr><td>$\vec F$</td><td>Force</td><td>N</td><td>M L T⁻²</td></tr>
-<tr><td>$m$</td><td>Mass</td><td>kg</td><td>M</td></tr>
-<tr><td>$\vec a$</td><td>Acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
-<tr><td>$N$</td><td>Normal force</td><td>N</td><td>M L T⁻²</td></tr>
-<tr><td>$\mu_s, \mu_k$</td><td>Static / kinetic friction coefficient</td><td>—</td><td>1</td></tr>
-<tr><td>$T$</td><td>Tension</td><td>N</td><td>M L T⁻²</td></tr>
-</tbody>
-</table>
-<h3 id="Quick-recap-newtons">Quick recap<a class="anchor-link" href="#Quick-recap-newtons">¶</a></h3><table>
-<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
-<tbody>
-<tr><td>$\sum\vec F = m\vec a$</td><td>Newton's second law</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td>
-</tr>
-<tr><td>$N = mg\cos\theta$</td><td>Normal force on an incline</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-<tr><td>$a = (M-m)g/(M+m)$</td><td>Atwood machine acceleration</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e03a27d">
+<div class="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Notebook navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Notebook</h5>
+    <ul>
+      <li><a href="../../notebooks/index.html">Notebook hub</a></li>
+      <li><a href="../../index.html">Topic page</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+      <li><a href="../../search.html">Search</a></li>
+    </ul>
+  </nav>
+  <div class="content"><div class="wrap">
+d="cell-id=4e03a27d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7880,7 +7820,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c4ca004">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bafbc45d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7904,7 +7844,7 @@ There should be the same number of equations and unknowns.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5ee4a455">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1cccb778">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8262,7 +8202,7 @@ Here we add equations for the parameters with values.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f8cff4b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8cf9666">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8272,7 +8212,7 @@ Here we add equations for the parameters with values.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eadd4639">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=00b7bce0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8362,7 +8302,7 @@ $\displaystyle 1.78545454545455$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be192ca9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=952db9da">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8386,7 +8326,7 @@ The floor surface is smooth.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d8cac4a1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=27c41a9b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8422,7 +8362,7 @@ The floor surface is smooth.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=78cdd843">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2846949c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8484,7 +8424,7 @@ $\displaystyle \frac{F}{M + m}$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0dc50309">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b8414bb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8577,7 +8517,7 @@ $\displaystyle \frac{F m}{M + m}$
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5eecb737">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51a0f8bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8600,7 +8540,7 @@ $g$ is the acceleration of gravity.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6ae8014e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=36a1a3fb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8639,7 +8579,7 @@ $g$ is the acceleration of gravity.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=24cb54ab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=675a801d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8716,7 +8656,7 @@ $\displaystyle g m \cos{\left(\theta \right)}$
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c4c45856">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40606c28">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8810,7 +8750,7 @@ $\displaystyle \mu_{s} \geq \frac{\sin{\left(\theta \right)}}{\cos{\left(\theta 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e0380adc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f0167b75">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8847,5 +8787,8 @@ $\displaystyle \mu_{s} &gt; \frac{f_{s}}{n}$
 </div>
 </div>
 </main>
+</div></div>
+<script src="../../assets/js/physics.js"></script>
+<script>Phys.initChrome({ themeKey: "phys-theme" });</script>
 </body>
 </html>

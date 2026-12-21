@@ -7782,90 +7782,34 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../assets/css/physics.css">
+</head>
+<body class="notebook-page">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=winter-exam-sections-001">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" i<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">Physics_Winter_Exam_2024-a-Carl_Johan — Notebook</span>
+  <span class="spacer"></span>
+  <a class="btn btn-sm" href="../../index.html">← Topic page</a>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
-<li>Understand the pendulum equation of motion and its small-angle approximation.</li>
-<li>Convert a second-order differential equation to a first-order system for numerical integration.</li>
-<li>Compute average speed and propagate uncertainty in measured length.</li>
-<li>Recognise the course standard $g = 9.81\,\mathrm{m/s^2}$ versus simulation values such as $9.82\,\mathrm{m/s^2}$.</li>
-</ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li><strong>Pendulum equation of motion.</strong> $\ddot\theta = -(g/l)\sin\theta$ — Newton's second law applied tangentially to the bob; gravity provides the restoring force.</li>
-<li><strong>Small-angle approximation.</strong> $\sin\theta \approx \theta$ gives $\ddot\theta \approx -(g/l)\theta$, hence simple harmonic motion with $T = 2\pi\sqrt{l/g}$. Valid only for small angles.</li>
-<li><strong>First-order system.</strong> A second-order ODE can be rewritten as two first-order equations: $\dot\theta = \omega$, $\dot\omega = -(g/l)\sin\theta$ — required for numerical solvers like <code>solve_ivp</code>.</li>
-<li><strong>Numerical integration.</strong> <code>solve_ivp</code> approximates the solution of an initial-value problem with controlled error tolerances — not exact.</li>
-<li><strong>Average speed.</strong> $\bar v = s_{\rm total}/t_{\rm total}$ — total path length divided by total time.</li>
-<li><strong>Uncertainty propagation.</strong> First-order Taylor propagation via <code>ufloat</code> converts input uncertainties into output uncertainties.</li>
-</ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
-<tbody>
-<tr>
-<td>$\ddot\theta = -(g/l)\sin\theta$</td>
-<td>Pendulum equation of motion</td>
-<td><span class="badge badge-high">FUNDAMENTAL LAW</span> — Newton's second law applied tangentially</td>
-</tr>
-<tr>
-<td>$\ddot\theta \approx -(g/l)\theta$, $T = 2\pi\sqrt{l/g}$</td>
-<td>Small-angle pendulum, period</td>
-<td><span class="badge badge-low">APPROXIMATION</span> — $\sin\theta \approx \theta$ only for small angles</td>
-</tr>
-<tr>
-<td>$\dot\theta = \omega$, $\dot\omega = -(g/l)\sin\theta$</td>
-<td>First-order system for numerical integration</td>
-<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span> — exact rewriting</td>
-</tr>
-<tr>
-<td>$\bar v = s_{\rm total}/t_{\rm total}$</td>
-<td>Average speed over a path</td>
-<td><span class="badge badge-info">DEFINITION</span> of average speed</td>
-</tr>
-</tbody>
-</table>
-<h2 id="Concept-explainer-winter-exam">Concept explainer — pendulum dynamics and numerical integration<sa class="anchor-link" href="#Concept-explainer-winter-exam">¶</sa></h2>
-<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A pendulum released from rest swings under gravity. The exact equation is nonlinear ($\ddot\theta = -(g/l)\sin\theta$), but for small angles it becomes simple harmonic motion with period $T = 2\pi\sqrt{l/g}$. To simulate it numerically, rewrite as a first-order system and integrate with <code>solve_ivp</code>.</p>
-<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>The pendulum is a classic example of nonlinear dynamics. Understanding when the small-angle approximation breaks down, and how to numerically integrate the full equation, is essential for modelling real oscillatory systems.</p>
-<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Pendulum released from rest at $\theta_0 = \pi/4$ with $l = 10$ m. Small-angle period: $T = 2\pi\sqrt{10/9.81} \approx 6.35$ s. The full nonlinear equation integrated over 20 s gives the actual motion, which deviates slightly from the small-angle prediction at this amplitude.</p>
-<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
-<li><strong>Small-angle limit.</strong> At $\theta_0 = \pi/4$ (45°), $\sin\theta \approx \theta$ is only approximate; the full nonlinear integration is more accurate.</li>
-<li><strong>Numerical integration is approximate.</strong> <code>solve_ivp</code> with finite tolerances introduces small errors — check against conservation of energy.</li>
-<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> The simulation uses $9.82\,\mathrm{m/s^2}$; the course standard is $9.81\,\mathrm{m/s^2}$.</li>
-<li><strong>Average speed vs average velocity.</strong> Average speed uses total path length; average velocity uses displacement. They differ when the path changes direction.</li>
-</ul>
-<h3 id="Formula-glossary-winter-exam">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-winter-exam">¶</a></h3><table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
-<tbody>
-<tr><td>$\theta$</td><td>Angular displacement</td><td>rad</td><td>1</td></tr>
-<tr><td>$\omega$</td><td>Angular velocity</td><td>rad/s</td><td>T⁻¹</td></tr>
-<tr><td>$l$</td><td>Pendulum length</td><td>m</td><td>L</td></tr>
-<tr><td>$g$</td><td>Gravitational acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
-<tr><td>$T$</td><td>Period</td><td>s</td><td>T</td></tr>
-<tr><td>$\bar v$</td><td>Average speed</td><td>m/s</td><td>L T⁻¹</td></tr>
-</tbody>
-</table>
-<h3 id="Quick-recap-winter-exam">Quick recap<a class="anchor-link" href="#Quick-recap-winter-exam">¶</a></h3><table>
-<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
-<tbody>
-<tr><td>$\ddot\theta = -(g/l)\sin\theta$</td><td>Pendulum equation of motion</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td>
-</tr>
-<tr><td>$T = 2\pi\sqrt{l/g}$</td><td>Small-angle pendulum period</td><td><span class="badge badge-low">APPROXIMATION</span></td>
-</tr>
-<tr><td>$\bar v = s_{\rm total}/t_{\rm total}$</td><td>Average speed</td><td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=added-explanation-winter-exam">
+<div class="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Notebook navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Notebook</h5>
+    <ul>
+      <li><a href="../../notebooks/index.html">Notebook hub</a></li>
+      <li><a href="../../index.html">Topic page</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+      <li><a href="../../search.html">Search</a></li>
+    </ul>
+  </nav>
+  <div class="content"><div class="wrap">
+d="cell-id=added-explanation-winter-exam">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8010,5 +7954,8 @@ a.anchor-link {
 </div>
 </div>
 </main>
+</div></div>
+<script src="../../assets/js/physics.js"></script>
+<script>Phys.initChrome({ themeKey: "phys-theme" });</script>
 </body>
 </html>

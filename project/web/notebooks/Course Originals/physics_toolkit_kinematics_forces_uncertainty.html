@@ -7782,96 +7782,34 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../assets/css/physics.css">
+</head>
+<body class="notebook-page">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=toolkit-sections-001">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" i<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">Physics Toolkit: Kinematics, Forces, Uncertainty, and Simulation ¶ — Notebook</span>
+  <span class="spacer"></span>
+  <a class="btn btn-sm" href="../../index.html">← Topic page</a>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
-<li>Apply 1-D, 2-D, and 3-D kinematics equations to motion problems.</li>
-<li>Model projectile motion with and without air resistance.</li>
-<li>Analyse circular motion, conical pendulums, and banked curves.</li>
-<li>Apply Newton's laws to pulleys, friction, springs, and gravity.</li>
-<li>Propagate uncertainties through calculations.</li>
-<li>Use numerical simulation helpers for ODEs.</li>
-</ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li><strong>Kinematics.</strong> Position, velocity, and acceleration as vectors; constant-acceleration equations in 1-D, 2-D, and 3-D.</li>
-<li><strong>Projectile motion.</strong> Horizontal and vertical components independent; gravity acts only vertically.</li>
-<li><strong>Circular motion.</strong> Centripetal acceleration $a_c = v^2/r$ directed toward centre; centripetal force required.</li>
-<li><strong>Newton's laws.</strong> $\sum\vec F = m\vec a$; free-body diagrams essential.</li>
-<li><strong>Uncertainty propagation.</strong> First-order quadrature for independent errors.</li>
-</ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
-<tbody>
-<tr>
-<td>$\vec v = d\vec r/dt$, $\vec a = d\vec v/dt$</td>
-<td>Velocity and acceleration definitions</td>
-<td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-<tr>
-<td>$\vec v = \vec v_0 + \vec a t$</td>
-<td>Velocity at constant acceleration</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — constant $\vec a$</td>
-</tr>
-<tr>
-<td>$\Delta\vec r = \vec v_0 t + \tfrac12\vec a t^2$</td>
-<td>Displacement at constant acceleration</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — constant $\vec a$</td>
-</tr>
-<tr>
-<td>$F = GMm/r^2$</td>
-<td>Universal gravitation</td>
-<td><span class="badge badge-high">FUNDAMENTAL LAW</span></td>
-</tr>
-<tr>
-<td>$g = GM_\oplus/R_\oplus^2 = 9.81\,\mathrm{m/s^2}$</td>
-<td>Surface gravity (course standard)</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-</tbody>
-</table>
-<h2 id="Concept-explainer-toolkit">Concept explainer — physics toolkit<sa class="anchor-link" href="#Concept-explainer-toolkit">¶</sa></h2>
-<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>A reusable Python toolkit collecting the main equations and problem types from mechanics: kinematics, projectiles, circular motion, Newton's laws, friction, gravity, drag, uncertainty, and simulation helpers.</p>
-<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Having verified, reusable functions for standard physics computations saves time and reduces errors across problem sets and labs.</p>
-<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Projectile launched at $v_0=20$ m/s, $\theta=60^\circ$: $v_{0x}=10$, $v_{0y}=17.3$ m/s. Range $R=v_0^2\sin(2\theta)/g = 400\times0.866/9.81 \approx 35.3$ m.</p>
-<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
-<li><strong>No air resistance by default.</strong> Projectile formulas assume vacuum — drag changes trajectories significantly.</li>
-<li><strong>Constant acceleration only.</strong> Kinematic equations fail when acceleration varies.</li>
-<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Some code uses $9.82$; the course standard is $9.81\,\mathrm{m/s^2}$.</li>
-</ul>
-<h3 id="Formula-glossary-toolkit">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-toolkit">¶</a></h3><table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
-<tbody>
-<tr><td>$\vec r$</td><td>Position vector</td><td>m</td><td>L</td></tr>
-<tr><td>$\vec v$</td><td>Velocity vector</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$\vec a$</td><td>Acceleration vector</td><td>m/s²</td><td>L T⁻²</td></tr>
-<tr><td>$F$</td><td>Force</td><td>N</td><td>M L T⁻²</td></tr>
-<tr><td>$g$</td><td>Gravitational acceleration</td><td>m/s²</td><td>L T⁻²</td></tr>
-</tbody>
-</table>
-<h3 id="Quick-recap-toolkit">Quick recap<a class="anchor-link" href="#Quick-recap-toolkit">¶</a></h3><table>
-<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
-<tbody>
-<tr><td>$\vec v = \vec v_0 + \vec a t$</td><td>Velocity at constant acceleration</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-<tr><td>$\Delta\vec r = \vec v_0 t + \tfrac12\vec a t^2$</td><td>Displacement at constant acceleration</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-<tr><td>$F = GMm/r^2$</td><td>Universal gravitation</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td>
-</tr>
-<tr><td>$g = 9.81\,\mathrm{m/s^2}$</td><td>Surface gravity (course standard)</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09b68ba8">
+<div class="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Notebook navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Notebook</h5>
+    <ul>
+      <li><a href="../../notebooks/index.html">Notebook hub</a></li>
+      <li><a href="../../index.html">Topic page</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+      <li><a href="../../search.html">Search</a></li>
+    </ul>
+  </nav>
+  <div class="content"><div class="wrap">
+d="cell-id=09b68ba8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8719,5 +8657,8 @@ a.anchor-link {
 </div>
 </div>
 </main>
+</div></div>
+<script src="../../assets/js/physics.js"></script>
+<script>Phys.initChrome({ themeKey: "phys-theme" });</script>
 </body>
 </html>

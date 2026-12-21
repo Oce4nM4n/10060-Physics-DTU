@@ -7782,88 +7782,34 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../assets/css/physics.css">
+</head>
+<body class="notebook-page">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=simulation-sections-001">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" i<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">Simulation ¶ — Notebook</span>
+  <span class="spacer"></span>
+  <a class="btn btn-sm" href="../../index.html">← Topic page</a>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
-<li>Convert second-order ODEs to first-order systems for numerical integration.</li>
-<li>Use <code>scipy.integrate.solve_ivp</code> to simulate dynamical systems.</li>
-<li>Interpret phase-space plots and conservation-law checks (energy, momentum).</li>
-<li>Recognise numerical error and the role of solver tolerances.</li>
-</ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li><strong>Second-order ODE to first-order system.</strong> Introduce velocity $v=\dot x$ to turn $m\ddot x+kx=0$ into $\dot x=v$, $\dot v=-(k/m)x$ — the form required by ODE solvers.</li>
-<li><strong>Phase space.</strong> Plotting $v$ vs $x$ (or $\omega$ vs $\theta$) reveals the structure of the motion — ellipses for harmonic oscillation.</li>
-<li><strong>Conservation laws.</strong> For conservative systems, total energy is constant; numerical drift in energy measures integration error.</li>
-<li><strong>Numerical integration.</strong> <code>solve_ivp</code> approximates the solution with adaptive step size and controlled tolerances — not exact.</li>
-</ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
-<tbody>
-<tr>
-<td>$m\ddot x+kx=0$</td>
-<td>Simple harmonic oscillator (mass on spring)</td>
-<td><span class="badge badge-high">FUNDAMENTAL LAW</span> — Newton's second law with Hooke's law</td>
-</tr>
-<tr>
-<td>$\dot x=v$, $\dot v=-(k/m)x$</td>
-<td>First-order system for integration</td>
-<td><span class="badge badge-info">MATHEMATICAL IDENTITY</span> — exact rewriting</td>
-</tr>
-<tr>
-<td>$E = \tfrac12mv^2 + \tfrac12kx^2$</td>
-<td>Total mechanical energy</td>
-<td><span class="badge badge-high">FUNDAMENTAL LAW</span> — conserved for conservative systems</td>
-</tr>
-<tr>
-<td>$\omega_0 = \sqrt{k/m}$</td>
-<td>Natural angular frequency</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — ideal spring, no damping</td>
-</tr>
-</tbody>
-</table>
-<h2 id="Concept-explainer-simulation">Concept explainer — numerical simulation of ODEs<sa class="anchor-link" href="#Concept-explainer-simulation">¶</sa></h2>
-<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Many physical laws are differential equations. When they can't be solved analytically, we integrate them numerically: <code>solve_ivp</code> takes a first-order system and initial conditions and produces the trajectory as a function of time.</p>
-<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Most real physics problems have no closed-form solution — numerical simulation is how we model pendulums at large angles, orbital mechanics, damped driven oscillators, and more.</p>
-<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>Mass-spring: $m=0.5$ kg, $k=10$ N/m. $\omega_0=\sqrt{k/m}=\sqrt{20}=4.47$ rad/s, period $T=2\pi/\omega_0\approx1.41$ s. Energy $E=\tfrac12mv^2+\tfrac12kx^2$ stays constant to within solver tolerance.</p>
-<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
-<li><strong>Solver tolerance matters.</strong> Loose tolerances let energy drift; tight tolerances cost more computation.</li>
-<li><strong>Energy drift = integration error.</strong> For conservative systems, check that total energy stays constant — that's your main validation.</li>
-<li><strong>First-order form required.</strong> Solvers need $\dot{\mathbf y} = f(\mathbf y, t)$, so higher-order ODEs must be reduced first.</li>
-<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Some simulations use $9.82\,\mathrm{m/s^2}$; the course standard is $9.81\,\mathrm{m/s^2}$.</li>
-</ul>
-<h3 id="Formula-glossary-simulation">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-simulation">¶</a></h3><table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
-<tbody>
-<tr><td>$x$</td><td>Position / displacement</td><td>m</td><td>L</td></tr>
-<tr><td>$v$</td><td>Velocity</td><td>m/s</td><td>L T⁻¹</td></tr>
-<tr><td>$m$</td><td>Mass</td><td>kg</td><td>M</td></tr>
-<tr><td>$k$</td><td>Spring constant</td><td>N/m</td><td>M T⁻²</td></tr>
-<tr><td>$E$</td><td>Total mechanical energy</td><td>J</td><td>M L² T⁻²</td></tr>
-<tr><td>$\omega_0$</td><td>Natural angular frequency</td><td>rad/s</td><td>T⁻¹</td></tr>
-</tbody>
-</table>
-<h3 id="Quick-recap-simulation">Quick recap<a class="anchor-link" href="#Quick-recap-simulation">¶</a></h3><table>
-<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
-<tbody>
-<tr><td>$m\ddot x+kx=0$</td><td>Simple harmonic oscillator</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td>
-</tr>
-<tr><td>$\dot x=v$, $\dot v=-(k/m)x$</td><td>First-order system</td><td><span class="badge badge-info">MATHEMATICAL IDENTITY</span></td>
-</tr>
-<tr><td>$E = \tfrac12mv^2 + \tfrac12kx^2$</td><td>Total mechanical energy</td><td><span class="badge badge-high">FUNDAMENTAL LAW</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=856aa68b">
+<div class="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Notebook navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Notebook</h5>
+    <ul>
+      <li><a href="../../notebooks/index.html">Notebook hub</a></li>
+      <li><a href="../../index.html">Topic page</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+      <li><a href="../../search.html">Search</a></li>
+    </ul>
+  </nav>
+  <div class="content"><div class="wrap">
+d="cell-id=856aa68b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8198,7 +8144,7 @@ the times, positions, and velocities.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe603d85">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e8814554">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8218,7 +8164,7 @@ These are extracted so we can work with them without referencing sol.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=99250367">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=18a1ee44">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8273,7 +8219,7 @@ These are extracted so we can work with them without referencing sol.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=35c4cee0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=603819a0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8424,7 +8370,7 @@ Both $x$ and $v$ values are printed out at the end of the code below.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f57b577c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5df4d23a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8478,7 +8424,7 @@ Both $x$ and $v$ values are printed out at the end of the code below.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fed390e8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95a8530e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8488,7 +8434,7 @@ Both $x$ and $v$ values are printed out at the end of the code below.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cc4d5f03">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=133f54c1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9311,5 +9257,8 @@ exclusive for the last element). T[1:] return all elements from the second to th
 </div>
 </div>
 </main>
+</div></div>
+<script src="../../assets/js/physics.js"></script>
+<script>Phys.initChrome({ themeKey: "phys-theme" });</script>
 </body>
 </html>

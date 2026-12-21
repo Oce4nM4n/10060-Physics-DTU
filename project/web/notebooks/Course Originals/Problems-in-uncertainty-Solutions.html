@@ -7782,87 +7782,34 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../assets/css/physics.css">
+</head>
+<body class="notebook-page">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=uncertainty-solutions-sections-001">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" i<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">Problems-in-uncertainty-Solutions — Notebook</span>
+  <span class="spacer"></span>
+  <a class="btn btn-sm" href="../../index.html">← Topic page</a>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
-<li>Propagate uncertainties through sums, differences, products, quotients, and powers.</li>
-<li>Distinguish absolute vs relative uncertainty and quadrature vs linear addition.</li>
-<li>Compute uncertainty in projectile range, mechanical energy, and gravitational acceleration.</li>
-<li>Compare measured values with accepted values using standard scores.</li>
-</ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li><strong>Independent uncertainties add in quadrature.</strong> For $q=f(x,y,\ldots)$ with independent inputs, $\delta q = \sqrt{\sum_i(\partial f/\partial x_i\,\delta x_i)^2}$.</li>
-<li><strong>Worst-case (linear) bound.</strong> $\delta q = \sum_i|\partial f/\partial x_i|\,\delta x_i$ — conservative.</li>
-<li><strong>Relative uncertainty.</strong> $\delta x/|x|$ — for products/quotients, relative uncertainties add in quadrature.</li>
-<li><strong>Standard score.</strong> $z = (x_{\rm meas}-x_{\rm acc})/u$ compares measurement to accepted value.</li>
-</ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead><tr><th>Equation</th><th>Meaning</th><th>Validity</th></tr></thead>
-<tbody>
-<tr>
-<td>$\delta q = \sqrt{\sum_i(\partial f/\partial x_i\,\delta x_i)^2}$</td>
-<td>First-order uncertainty propagation (independent)</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — small uncertainties, independent inputs</td>
-</tr>
-<tr>
-<td>$\delta q = \sum_i|\partial f/\partial x_i|\,\delta x_i$</td>
-<td>Worst-case (linear) uncertainty bound</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — conservative upper bound</td>
-</tr>
-<tr>
-<td>$\delta(x\pm y) = \sqrt{\delta x^2+\delta y^2}$</td>
-<td>Uncertainty in sum/difference</td>
-<td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span> — independent uncertainties</td>
-</tr>
-<tr>
-<td>$z = (x_{\rm meas}-x_{\rm acc})/u$</td>
-<td>Standard score</td>
-<td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-</tbody>
-</table>
-<h2 id="Concept-explainer-uncertainty-solutions">Concept explainer — uncertainty propagation and solutions<sa class="anchor-link" href="#Concept-explainer-uncertainty-solutions">¶</sa></h2>
-<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>Worked solutions to uncertainty problems: differences of lengths, projectile range uncertainty, mechanical energy uncertainty, and measuring $g$ with uncertainty. First-order propagation is used throughout.</p>
-<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Every measured result needs an uncertainty to be meaningful. These solutions show how to propagate uncertainties correctly and compare results to accepted values.</p>
-<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>$x = 95.8\pm0.1$ cm, $y = 2.30\pm0.02$ cm. Difference $l = 93.5$ cm, $\delta l = \sqrt{0.1^2+0.02^2} = 0.10$ cm. So $l = 93.5\pm0.1$ cm.</p>
-<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
-<li><strong>Independence matters.</strong> Quadrature assumes independent uncertainties; correlated errors need covariance.</li>
-<li><strong>Uncertainties don't cancel in differences.</strong> Subtracting close numbers increases relative uncertainty.</li>
-<li><strong>First-order only.</strong> Breaks down for large relative uncertainties or strong nonlinearities.</li>
-<li><strong>Std dev vs std error.</strong> Use std dev for individual readings, $\sigma/\sqrt N$ for means.</li>
-<li><strong>Course standard $g = 9.81\,\mathrm{m/s^2}$.</strong> Some solutions use $9.82\,\mathrm{m/s^2}$; the course standard is $9.81\,\mathrm{m/s^2}$.</li>
-</ul>
-<h3 id="Formula-glossary-uncertainty-solutions">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-uncertainty-solutions">¶</a></h3><table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
-<tbody>
-<tr><td>$x, y$</td><td>Measured quantities</td><td>varies</td><td>varies</td></tr>
-<tr><td>$\delta x, \delta y$</td><td>Absolute uncertainties</td><td>same as quantity</td><td>same as quantity</td></tr>
-<tr><td>$q$</td><td>Derived quantity</td><td>varies</td><td>varies</td></tr>
-<tr><td>$z$</td><td>Standard score</td><td>—</td><td>1</td></tr>
-</tbody>
-</table>
-<h3 id="Quick-recap-uncertainty-solutions">Quick recap<a class="anchor-link" href="#Quick-recap-uncertainty-solutions">¶</a></h3><table>
-<thead><tr><th>Formula</th><th>What it means</th><th>Validity</th></tr></thead>
-<tbody>
-<tr><td>$\delta q = \sqrt{\sum_i(\partial f/\partial x_i\,\delta x_i)^2}$</td><td>First-order uncertainty propagation</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-<tr><td>$\delta(x\pm y) = \sqrt{\delta x^2+\delta y^2}$</td><td>Uncertainty in sum/difference</td><td><span class="badge badge-medium">DERIVED FORMULA UNDER ASSUMPTIONS</span></td>
-</tr>
-<tr><td>$z = (x_{\rm meas}-x_{\rm acc})/u$</td><td>Standard score</td><td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=47b16678">
+<div class="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Notebook navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Notebook</h5>
+    <ul>
+      <li><a href="../../notebooks/index.html">Notebook hub</a></li>
+      <li><a href="../../index.html">Topic page</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+      <li><a href="../../search.html">Search</a></li>
+    </ul>
+  </nav>
+  <div class="content"><div class="wrap">
+d="cell-id=61689a39">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7883,7 +7830,7 @@ $y=2.30\pm 0.02$ cm.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c992c84c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2dd6582f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7899,7 +7846,7 @@ $y=2.30\pm 0.02$ cm.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32cf2717">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23523918">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7940,7 +7887,7 @@ The relative uncertainty is 0.11%
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f56d6c1d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0561d806">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7959,7 +7906,7 @@ The measurement values are $d=5.10\pm 0.01$ m, and $t=6.02\pm 0.02$ s.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a34778e6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=56a64475">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8025,7 +7972,7 @@ p = 0.6023+/-0.0029 kg m/s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b692b5dd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80cf347a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8049,7 +7996,7 @@ Assume that the acceleration of gravity, $g=9.82 \text{m/s}^2$, has no uncertain
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f5fd4389">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=28ca8a2a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8070,7 +8017,7 @@ Assume that the acceleration of gravity, $g=9.82 \text{m/s}^2$, has no uncertain
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=edbe32b9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=542cdb9c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8128,7 +8075,7 @@ or
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a7f5afb2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ae59628">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8152,7 +8099,7 @@ The car starts from rest, and moves with a tangential acceleration, $a_\text{tan
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46561231">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca62a482">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8166,7 +8113,7 @@ The car starts from rest, and moves with a tangential acceleration, $a_\text{tan
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c6196493">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d54f09d8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8223,7 +8170,7 @@ There is no contribution from the uncertainty in the radius as it would round to
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=75296a32">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=281bdb0a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8240,7 +8187,7 @@ Assume that the acceleration of gravity, $g=9.82 \text{m/s}^2$ is exact.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e0f161f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=799418ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8251,7 +8198,7 @@ Assume that the acceleration of gravity, $g=9.82 \text{m/s}^2$ is exact.</p>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3f208fd4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=effdbbfb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8261,7 +8208,7 @@ Assume that the acceleration of gravity, $g=9.82 \text{m/s}^2$ is exact.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5355ca63">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5023bea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8298,7 +8245,7 @@ a = 3.04+/-0.19 m/s/s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=328deb30">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afbaaf9e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8320,7 +8267,7 @@ a = 3.04+/-0.19 m/s/s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=23c17431">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9d8cb002">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8337,7 +8284,7 @@ a = 3.04+/-0.19 m/s/s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a86e85d1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e29a43f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8348,7 +8295,7 @@ a = 3.04+/-0.19 m/s/s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe1c5bee">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06743187">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8368,7 +8315,7 @@ perhaps air resistance could be a source of error.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=34270af0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=60485a48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8426,7 +8373,7 @@ Wrong calculation, with wrong uncertainty (sdom used) gives
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7facecd7">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a38fed05">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8447,7 +8394,7 @@ Wrong calculation, with wrong uncertainty (sdom used) gives
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19d21acb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=138e1001">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8464,7 +8411,7 @@ Wrong calculation, with wrong uncertainty (sdom used) gives
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8fffc3d1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c7b939a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8541,5 +8488,8 @@ E=3.55+/-0.14 J
 </div>
 </div>
 </main>
+</div></div>
+<script src="../../assets/js/physics.js"></script>
+<script>Phys.initChrome({ themeKey: "phys-theme" });</script>
 </body>
 </html>

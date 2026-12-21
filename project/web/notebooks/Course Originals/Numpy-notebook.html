@@ -7782,78 +7782,34 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../assets/css/physics.css">
+</head>
+<body class="notebook-page">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=numpy-sections-001">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open navigation">&#9776;</button>
+  <span class="tb-title">Numpy-notebook — Notebook</span>
+  <span class="spacer"></span>
+  <a class="btn btn-sm" href="../../index.html">← Topic page</a>
+  <button class="btn btn-sm theme-toggle" type="button">Theme</button>
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Learning-objectives">Learning objectives<a class="anchor-link" href="#Learning-objectives">¶</a></h2><ol>
-<li>Create and manipulate NumPy arrays for numerical physics computation.</li>
-<li>Use vectorised operations (sqrt, sin, cos, exp, arithmetic) on arrays instead of loops.</li>
-<li>Understand array broadcasting, slicing, and element-wise operations.</li>
-<li>Apply NumPy to physics problems: kinematics, oscillations, and data analysis.</li>
-</ol>
-<h2 id="Physical-concepts">Physical concepts<a class="anchor-link" href="#Physical-concepts">¶</a></h2><ul>
-<li><strong>Vectorised computation.</strong> NumPy arrays let you apply the same operation to many values at once — essential for simulating particle ensembles, sampling trajectories, and plotting functions.</li>
-<li><strong>Broadcasting.</strong> Operations between arrays of different shapes follow well-defined rules; scalars broadcast to arrays automatically.</li>
-<li><strong>Element-wise vs matrix operations.</strong> `*` is element-wise multiplication on arrays; use `@` or `np.dot` for matrix products.</li>
-<li><strong>Physical arrays.</strong> Position, velocity, and acceleration arrays represent the state of a system sampled over time.</li>
-</ul>
-<h2 id="Key-equations">Key equations<a class="anchor-link" href="#Key-equations">¶</a></h2><table>
-<thead><tr><th>Operation</th><th>NumPy form</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr>
-<td>Element-wise arithmetic</td><td>`a + b`, `a * b`, `a / b`</td><td>Apply operation to each pair of elements</td>
-</tr>
-<tr>
-<td>Broadcasting</td><td>`a + c` (scalar `c`)</td><td>Scalar applied to every element</td>
-</tr>
-<tr>
-<td>Universal functions</td><td>`np.sqrt`, `np.sin`, `np.exp`</td><td>Apply math function element-wise</td>
-</tr>
-<tr>
-<td>Dot product</td><td>`a @ b`</td><td>Sum of element-wise products</td>
-</tr>
-</tbody>
-</table>
-<h2 id="Concept-explainer-numpy">Concept explainer — NumPy for physics computation<sa class="anchor-link" href="#Concept-explainer-numpy">¶</sa></h2>
-<h3 id="What-this-concept-is">What this concept is<a class="anchor-link" href="#What-this-concept-is">¶</a></h3><p>NumPy is the foundation of numerical computing in Python. Its arrays store homogeneous numeric data compactly, and its universal functions (ufuncs) apply mathematical operations element-wise at C speed. This notebook introduces arrays, vectorised math, and the operations used throughout the physics notebooks.</p>
-<h3 id="Why-it-matters">Why it matters<a class="anchor-link" href="#Why-it-matters">¶</a></h3><p>Physics computations involve arrays of positions, velocities, times, and fields. Writing loops in Python is slow; NumPy vectorisation makes array operations fast and code readable.</p>
-<h3 id="Basics--a-worked-numeric-example">Basics — a worked numeric example<a class="anchor-link" href="#Basics--a-worked-numeric-example">¶</a></h3><p>`x = np.array([1.2, 3.4, 2.7])` creates an array; `y = np.sqrt(x)` gives `[1.095, 1.844, 1.643]` — the square root of each element in one call, no loop needed.</p>
-<h3 id="Complicated-stuff--assumptions-limits-common-mistakes">Complicated stuff — assumptions, limits, common mistakes<a class="anchor-link" href="#Complicated-stuff--assumptions-limits-common-mistakes">¶</a></h3><ul>
-<li><strong>Element-wise vs matrix.</strong> `*` on arrays is element-wise, not matrix multiplication — use `@` for dot products.</li>
-<li><strong>Broadcasting shape rules.</strong> Arrays must have compatible shapes; mismatched shapes raise errors.</li>
-<li><strong>Float precision.</strong> NumPy uses double precision by default — fine for physics, but be aware of roundoff in long simulations.</li>
-</ul>
-<h3 id="Formula-glossary-numpy">Formula glossary — symbol, meaning, unit, dimension<a class="anchor-link" href="#Formula-glossary-numpy">¶</a></h3><table>
-<thead><tr><th>Symbol</th><th>Quantity</th><th>Unit</th><th>Dimension</th></tr></thead>
-<tbody>
-<tr><td>`x`, `y`</td><td>NumPy arrays of values</td><td>varies</td><td>varies</td></tr>
-<tr><td>`np.sqrt(x)`</td><td>Element-wise square root</td><td>sqrt(unit of x)</td><td>varies</td></tr>
-<tr><td>`a @ b`</td><td>Dot product</td><td>product of units</td><td>varies</td></tr>
-</tbody>
-</table>
-<h3 id="Quick-recap-numpy">Quick recap<a class="anchor-link" href="#Quick-recap-numpy">¶</a></h3><table>
-<thead><tr><th>Operation</th><th>What it means</th><th>Validity</th></tr></thead>
-<tbody>
-<tr><td>`np.array([...])`</td><td>Create a NumPy array</td><td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-<tr><td>`np.sqrt(x)`</td><td>Element-wise square root</td><td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-<tr><td>`a * b` (arrays)</td><td>Element-wise product</td><td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-<tr><td>`a @ b`</td><td>Matrix/dot product</td><td><span class="badge badge-info">DEFINITION</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="scrim"></div>
+<div class="layout">
+  <nav class="sidebar" aria-label="Notebook navigation">
+    <a class="sidebar-brand" href="../../index.html">
+      <span class="sb-title">DTU 10060 Physics</span>
+      <span class="sb-sub">Learning ecosystem</span>
+    </a>
+    <h5>Notebook</h5>
+    <ul>
+      <li><a href="../../notebooks/index.html">Notebook hub</a></li>
+      <li><a href="../../index.html">Topic page</a></li>
+      <li><a href="../../index.html">All topics</a></li>
+      <li><a href="../../search.html">Search</a></li>
+    </ul>
+  </nav>
+  <div class="content"><div class="wrap">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8500,5 +8456,8 @@ We want to extract the positives values.</p>
 </div>
 </div>
 </main>
+</div></div>
+<script src="../../assets/js/physics.js"></script>
+<script>Phys.initChrome({ themeKey: "phys-theme" });</script>
 </body>
 </html>

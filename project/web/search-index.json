@@ -1,11 +1,11 @@
 {
  "version": 1,
- "generated": "2026-12-21T13:53:13.798299+00:00",
+ "generated": "2026-12-21T20:02:02.190545+00:00",
  "counts": {
   "calculator": 118,
   "cheatsheet": 23,
   "exam": 16,
-  "exam_mode": 29,
+  "exam_mode": 30,
   "exercise": 525,
   "formula": 665,
   "glossary": 1,
@@ -652,7 +652,7 @@
   {
    "id": "section:collisions:32",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "collisions",
    "url": "topics/collisions/index.html",
@@ -1585,7 +1585,7 @@
   {
    "id": "section:electric-charges-fields:1",
    "type": "section",
-   "title": "Exercises",
+   "title": "Exercises and exam links",
    "subtitle": "",
    "topic": "electric-charges-fields",
    "url": "topics/electric-charges-fields/index.html",
@@ -2041,7 +2041,7 @@
   {
    "id": "section:electric-charges-fields:25",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "electric-charges-fields",
    "url": "topics/electric-charges-fields/index.html",
@@ -3696,7 +3696,7 @@
   {
    "id": "section:electric-potential-currents:27",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "electric-potential-currents",
    "url": "topics/electric-potential-currents/index.html",
@@ -5565,7 +5565,7 @@
   {
    "id": "section:electromagnetic-induction:25",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "electromagnetic-induction",
    "url": "topics/electromagnetic-induction/index.html",
@@ -7157,7 +7157,7 @@
   {
    "id": "section:energy-conservation:3",
    "type": "section",
-   "title": "Exercises",
+   "title": "Exercises and exam links",
    "subtitle": "",
    "topic": "energy-conservation",
    "url": "topics/energy-conservation/index.html",
@@ -7670,7 +7670,7 @@
   {
    "id": "section:energy-conservation:30",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "energy-conservation",
    "url": "topics/energy-conservation/index.html",
@@ -9503,7 +9503,7 @@
   {
    "id": "section:equations-of-motion:27",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "equations-of-motion",
    "url": "topics/equations-of-motion/index.html",
@@ -11766,7 +11766,7 @@
   {
    "id": "section:forces:62",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "forces",
    "url": "topics/forces/index.html",
@@ -13701,7 +13701,7 @@
   {
    "id": "section:generators-motors:34",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "generators-motors",
    "url": "topics/generators-motors/index.html",
@@ -15189,7 +15189,7 @@
   {
    "id": "section:gravitation:1",
    "type": "section",
-   "title": "Exercises",
+   "title": "Exercises and exam links",
    "subtitle": "",
    "topic": "gravitation",
    "url": "topics/gravitation/index.html",
@@ -15797,7 +15797,7 @@
   {
    "id": "section:gravitation:33",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "gravitation",
    "url": "topics/gravitation/index.html",
@@ -17734,7 +17734,7 @@
   {
    "id": "section:harmonic-motion:35",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "harmonic-motion",
    "url": "topics/harmonic-motion/index.html",
@@ -19493,7 +19493,7 @@
   {
    "id": "section:heat-pumps:41",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "heat-pumps",
    "url": "topics/heat-pumps/index.html",
@@ -21227,7 +21227,7 @@
   {
    "id": "section:kinematics-1d:32",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "kinematics-1d",
    "url": "topics/kinematics-1d/index.html",
@@ -22752,7 +22752,7 @@
   {
    "id": "section:kinematics-2d:28",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "kinematics-2d",
    "url": "topics/kinematics-2d/index.html",
@@ -24410,7 +24410,7 @@
   {
    "id": "section:magnetic-fields-forces:30",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "magnetic-fields-forces",
    "url": "topics/magnetic-fields-forces/index.html",
@@ -26084,7 +26084,7 @@
   {
    "id": "section:potential-energy:27",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "potential-energy",
    "url": "topics/potential-energy/index.html",
@@ -27728,7 +27728,7 @@
   {
    "id": "section:rotation:27",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "rotation",
    "url": "topics/rotation/index.html",
@@ -29650,7 +29650,7 @@
   {
    "id": "section:sources-magnetic-field:27",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "sources-magnetic-field",
    "url": "topics/sources-magnetic-field/index.html",
@@ -30851,7 +30851,7 @@
   {
    "id": "section:sustainability-flywheels:2",
    "type": "section",
-   "title": "Exercises",
+   "title": "Exercises and exam links",
    "subtitle": "",
    "topic": "sustainability-flywheels",
    "url": "topics/sustainability-flywheels/index.html",
@@ -31421,7 +31421,7 @@
   {
    "id": "section:sustainability-flywheels:32",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "sustainability-flywheels",
    "url": "topics/sustainability-flywheels/index.html",
@@ -32868,7 +32868,7 @@
   {
    "id": "section:thermodynamics:28",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "thermodynamics",
    "url": "topics/thermodynamics/index.html",
@@ -35358,7 +35358,7 @@
   {
    "id": "section:uncertainties:28",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "uncertainties",
    "url": "topics/uncertainties/index.html",
@@ -36979,7 +36979,7 @@
   {
    "id": "section:work-and-energy:29",
    "type": "section",
-   "title": "Theory",
+   "title": "Theory and derivations",
    "subtitle": "",
    "topic": "work-and-energy",
    "url": "topics/work-and-energy/index.html",
@@ -37976,12 +37976,12 @@
   {
    "id": "cheatsheet:cheatsheets/electricity_relationships_cheatsheet.html",
    "type": "cheatsheet",
-   "title": "Force, Field, Potential & Potential EnergyOne connected picture of the four quantities: what the source creates, what a…",
-   "subtitle": "A visual physics cheatsheet connecting electric field, force, electric potential and potential energy.",
+   "title": "Electricity: Field, Force, Potential & Potential Energy",
+   "subtitle": "Formula cheatsheet for Electricity: Field, Force, Potential & Potential Energy — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use fo…",
    "topic": "",
    "url": "cheatsheets/electricity_relationships_cheatsheet.html",
    "anchor": "",
-   "body": "A visual physics cheatsheet connecting electric field, force, electric potential and potential energy. Electricity — Field, Force, Potential & Energy :root{ color-scheme: light; --ink:#17243a; --muted:#607089; --paper:#f4f7fb; --card:#ffffff; --line:#dce4ef; --blue:#2563eb; --blue-soft:#eaf1ff; --teal:#0f8b8d; --teal-soft:#e7f7f5; --amber:#b86b09; --amber-soft:#fff4df; --violet:#7356c8; --violet-soft:#f1edff; --shadow:0 12px 32px rgba(28,48,82,.07); } *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,Blink",
+   "body": "Formula cheatsheet for Electricity: Field, Force, Potential & Potential Energy — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Electricity — Field, Force, Potential & Potential Energy — DTU 10060 Physics ☰Electricity: Field, Force, Potential & Energy — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated Full topic pageElectric Potential and CurrentsAll topicsSearch Priority: · Exam relevance: core electromagnetismHIGH / Electricity CheatsheetHomeElectric Char",
    "tags": [
     "cheatsheet"
    ],
@@ -38248,12 +38248,12 @@
   {
    "id": "cheatsheet:cheatsheets/thermodynamics_cheat_sheet.html",
    "type": "cheatsheet",
-   "title": "Thermodynamics cheat sheet",
-   "subtitle": "One-page visual cheat sheet for thermodynamics: isobaric, isochoric, isothermal and adiabatic processes, formulas, workflow and quiz.",
+   "title": "Thermodynamics",
+   "subtitle": "Formula cheatsheet for Thermodynamics — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants.",
    "topic": "",
    "url": "cheatsheets/thermodynamics_cheat_sheet.html",
    "anchor": "",
-   "body": "One-page visual cheat sheet for thermodynamics: isobaric, isochoric, isothermal and adiabatic processes, formulas, workflow and quiz. Thermodynamics Cheat Sheet :root { color-scheme: light; --bg: #f5f7fb; --card: #fff; --text: #172033; --muted: #647084; --line: #e2e7ef; --accent: #315fba; --soft: #edf3ff; --good: #167447; --bad: #b42318; } * { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } main { width: min(980px, calc(100% - 32px)); margin: 36px auto 64px; } header {",
+   "body": "Formula cheatsheet for Thermodynamics — DTU 10060 Physics (PG). Symbol gloss, validity label, units and when-to-use for every formula, plus standard constants. Thermodynamics — DTU 10060 Physics ☰Thermodynamics — CheatsheetTheme DTU 10060 PhysicsLearning ecosystemThis cheatsheet Quick givensFormula cheatsheetHow to useRelated Full topic pageQuick recapAll topicsSearch Priority: · Exam relevance: thermal physics papersHIGH / Thermodynamics CheatsheetHomeThermodynamics · Formula cheatsheetThermodynamicsOne-page formula cheatsheet for the four thermodynamic processes. Start by identifying what st",
    "tags": [
     "cheatsheet"
    ],
@@ -38301,7 +38301,7 @@
    "topic": "",
    "url": "exam-mode/index.html",
    "anchor": "timing",
-   "body": "Timing planner — protect the easy marksThe December sitting is four hours and has recently had 24–26 items; the summer sittings were two hours with about 14–15 items. That is roughly . Your job is not to spend ten minutes on every item—it is to finish the paper with time to check.8–10 minutes per item Nominal time per item from the paper front matter. Check the actual time on the day.SittingItemsTimeMinutes/item December 202426240 min9.2December 202524240 min10.0Summer 202414120 min8.6Summer 202515120 min8.0 Your sitting Questions Minutes 9.2 min/itemUse 35–40% of the time on pass 1, 35–40% on",
+   "body": "Timing planner — protect the easy marksThe December sitting is four hours and has recently had 24–26 items; the summer sittings were two hours with about 14–15 items. That is roughly . Your job is not to spend ten minutes on every item—it is to finish the paper with time to check.8–10 minutes per item Nominal time per item from the paper front matter. Check the actual time on the day.SittingItemsTimeMinutes/item December 202426240 min9.2December 202524240 min10.0Summer 202414120 min8.6Summer 202515120 min8.0 Your sitting Questions Minutes 9.2 min/item 4:00:00 Start timerPauseResetStart uses th",
    "tags": [
     "exam",
     "exam_mode",
@@ -38391,6 +38391,27 @@
     "exam_mode",
     "in-exam",
     "uncertainty"
+   ],
+   "level": "",
+   "meta": {
+    "kind": "kit"
+   },
+   "kind": "exam_mode"
+  },
+  {
+   "id": "exam_mode:kit:answer-format",
+   "type": "exam_mode",
+   "title": "Answer format — make the option match the ask",
+   "subtitle": "Exam Day Kit — in-exam companion",
+   "topic": "",
+   "url": "exam-mode/index.html",
+   "anchor": "answer-format",
+   "body": "Answer format — make the option match the askA correct calculation in the wrong unit, precision or notation still matches a distractor. Check the requested form before you select an option. Format checks for numeric, uncertainty, vector, graph and symbolic answers.If the answer is…CheckCommon distractor Numeric multiple choiceSame quantity asked, converted to the option's unit, with a plausible sign and magnitude; round only at the end.Correct number in the wrong unit or prefix; unrounded intermediate used as the answer.Uncertainty / repeated dataQuote \\(x\\pm\\delta x\\) with matching decimal pl",
+   "tags": [
+    "exam",
+    "exam_mode",
+    "in-exam",
+    "answer-format"
    ],
    "level": "",
    "meta": {
@@ -38532,7 +38553,7 @@
    "topic": "potential-energy",
    "url": "exam-mode/index.html",
    "anchor": "card-potential-energy",
-   "body": "potential energy and conservative forces potential-energy a conservative force has a potential: \\(f=-du/dx\\); use energy conservation for motion and equilibrium from the slope of \\(u\\). light conservative vs nonconservative force check path independence or \\(\\partial f_y/\\partial x=\\partial f_x/\\partial y\\). force from a potential use \\(f_x=-du/dx\\) and \\(f_y=-\\partial u/\\partial y\\) in 2d. equilibrium or stability set \\(du/dx=0\\); stable if \\(u''>0\\), unstable if \\(u''<0\\). turning point or speed at position use \\(k=e-u\\); turning point at \\(k=0\\). spring or gravity use \\(u_s=\\tfrac12kx^2\\), ",
+   "body": "potential energy and conservative forces potential-energy a conservative force has a potential: \\(f=-du/dx\\); use energy conservation for motion and equilibrium from the slope of \\(u\\). light conservative vs nonconservative force check path independence or \\(\\partial f_y/\\partial x=\\partial f_x/\\partial y\\). force from a potential use \\(f_x=-du/dx\\) and \\(f_y=-\\partial u/\\partial y\\) in 2d. equilibrium or stability set \\(du/dx=0\\); stable if \\(u''>0\\), unstable if \\(u''\\lt 0\\). turning point or speed at position use \\(k=e-u\\); turning point at \\(k=0\\). spring or gravity use \\(u_s=\\tfrac12kx^2\\",
    "tags": [
     "exam",
     "exam_card",
@@ -56521,7 +56542,7 @@
    "topic": "",
    "url": "notebooks/Collisions/collisions_main.html",
    "anchor": "",
-   "body": " collisions_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-edito",
+   "body": " collisions_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-backgro",
    "tags": [
     "notebook"
    ],
@@ -56841,7 +56862,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/electric-charges-fields_exercises.html",
    "anchor": "",
-   "body": " electric-charges-fields_exercises.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: v",
+   "body": " electric-charges-fields_exercises pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-c",
    "tags": [
     "notebook"
    ],
@@ -56857,7 +56878,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/electric-charges-fields_main.html",
    "anchor": "",
-   "body": " electric-charges-fields_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--",
+   "body": " electric-charges-fields_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-e",
    "tags": [
     "notebook"
    ],
@@ -56873,7 +56894,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/electric-potential-currents_main.html",
    "anchor": "",
-   "body": " electric-potential-currents_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: va",
+   "body": " electric-potential-currents_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-ce",
    "tags": [
     "notebook"
    ],
@@ -56889,7 +56910,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/electromagnetic-induction_main.html",
    "anchor": "",
-   "body": " electromagnetic-induction_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(",
+   "body": " electromagnetic-induction_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell",
    "tags": [
     "notebook"
    ],
@@ -56905,7 +56926,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/generators-motors_exercises.html",
    "anchor": "",
-   "body": " generators-motors_exercises.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--j",
+   "body": " generators-motors_exercises pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-ed",
    "tags": [
     "notebook"
    ],
@@ -56921,7 +56942,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/generators-motors_main.html",
    "anchor": "",
-   "body": " generators-motors_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cel",
+   "body": " generators-motors_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-",
    "tags": [
     "notebook"
    ],
@@ -56937,7 +56958,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/magnetic-fields-forces_main.html",
    "anchor": "",
-   "body": " magnetic-fields-forces_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--j",
+   "body": " magnetic-fields-forces_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-ed",
    "tags": [
     "notebook"
    ],
@@ -56953,7 +56974,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/sources-magnetic-field_biot-savart.html",
    "anchor": "",
-   "body": " sources-magnetic-field_biot-savart.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: ",
+   "body": " sources-magnetic-field_biot-savart pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-",
    "tags": [
     "notebook"
    ],
@@ -56969,7 +56990,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/sources-magnetic-field_hall-effect.html",
    "anchor": "",
-   "body": " sources-magnetic-field_hall-effect.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: ",
+   "body": " sources-magnetic-field_hall-effect pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-",
    "tags": [
     "notebook"
    ],
@@ -56985,7 +57006,7 @@
    "topic": "",
    "url": "notebooks/Electromagnetism/sources-magnetic-field_main.html",
    "anchor": "",
-   "body": " sources-magnetic-field_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--j",
+   "body": " sources-magnetic-field_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-ed",
    "tags": [
     "notebook"
    ],
@@ -57001,7 +57022,7 @@
    "topic": "",
    "url": "notebooks/Energy Conservation/energy-conservation_main.html",
    "anchor": "",
-   "body": " energy-conservation_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-c",
+   "body": " energy-conservation_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-edito",
    "tags": [
     "notebook"
    ],
@@ -57017,7 +57038,7 @@
    "topic": "",
    "url": "notebooks/Equations of Motion/equations-of-motion_main.html",
    "anchor": "",
-   "body": " equations-of-motion_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-c",
+   "body": " equations-of-motion_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-edito",
    "tags": [
     "notebook"
    ],
@@ -57033,7 +57054,7 @@
    "topic": "",
    "url": "notebooks/Forces/forces_main.html",
    "anchor": "",
-   "body": " forces_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-ba",
+   "body": " forces_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-background)",
    "tags": [
     "notebook"
    ],
@@ -57049,7 +57070,7 @@
    "topic": "",
    "url": "notebooks/Gravitation/gravitation_main.html",
    "anchor": "",
-   "body": " gravitation_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-edit",
+   "body": " gravitation_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-backgr",
    "tags": [
     "notebook"
    ],
@@ -57065,7 +57086,7 @@
    "topic": "",
    "url": "notebooks/Gravitation/gravitation_orbits.html",
    "anchor": "",
-   "body": " gravitation_orbits.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-ed",
+   "body": " gravitation_orbits pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-back",
    "tags": [
     "notebook"
    ],
@@ -57081,7 +57102,7 @@
    "topic": "",
    "url": "notebooks/Harmonic Motion/harmonic-motion_main.html",
    "anchor": "",
-   "body": " harmonic-motion_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-",
+   "body": " harmonic-motion_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-ba",
    "tags": [
     "notebook"
    ],
@@ -57097,7 +57118,7 @@
    "topic": "",
    "url": "notebooks/Harmonic Motion/harmonic-motion_resonance.html",
    "anchor": "",
-   "body": " harmonic-motion_resonance.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-",
+   "body": " harmonic-motion_resonance pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-edit",
    "tags": [
     "notebook"
    ],
@@ -57113,7 +57134,7 @@
    "topic": "",
    "url": "notebooks/Kinematics/kinematics-1d_exercises.html",
    "anchor": "",
-   "body": " kinematics-1d_exercises.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-ce",
+   "body": " kinematics-1d_exercises pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor",
    "tags": [
     "notebook"
    ],
@@ -57129,7 +57150,7 @@
    "topic": "",
    "url": "notebooks/Kinematics/kinematics-1d_main.html",
    "anchor": "",
-   "body": " kinematics-1d_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-ed",
+   "body": " kinematics-1d_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-back",
    "tags": [
     "notebook"
    ],
@@ -57145,7 +57166,7 @@
    "topic": "",
    "url": "notebooks/Kinematics/kinematics-1d_numpy_primer.html",
    "anchor": "",
-   "body": " kinematics-1d_numpy_primer.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp",
+   "body": " kinematics-1d_numpy_primer pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-edi",
    "tags": [
     "notebook"
    ],
@@ -57161,7 +57182,7 @@
    "topic": "",
    "url": "notebooks/Kinematics/kinematics-2d_main.html",
    "anchor": "",
-   "body": " kinematics-2d_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-ed",
+   "body": " kinematics-2d_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-back",
    "tags": [
     "notebook"
    ],
@@ -57177,7 +57198,7 @@
    "topic": "",
    "url": "notebooks/Rotation/rotation_main.html",
    "anchor": "",
-   "body": " rotation_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-",
+   "body": " rotation_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-backgroun",
    "tags": [
     "notebook"
    ],
@@ -57193,7 +57214,7 @@
    "topic": "",
    "url": "notebooks/Sustainability/sustainability-flywheels_main.html",
    "anchor": "",
-   "body": " sustainability-flywheels_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(-",
+   "body": " sustainability-flywheels_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-",
    "tags": [
     "notebook"
    ],
@@ -57209,7 +57230,7 @@
    "topic": "",
    "url": "notebooks/Thermodynamics/heat-pumps_main.html",
    "anchor": "",
-   "body": " heat-pumps_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-edito",
+   "body": " heat-pumps_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-backgro",
    "tags": [
     "notebook"
    ],
@@ -57225,7 +57246,7 @@
    "topic": "",
    "url": "notebooks/Thermodynamics/thermodynamics_main.html",
    "anchor": "",
-   "body": " thermodynamics_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-e",
+   "body": " thermodynamics_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-bac",
    "tags": [
     "notebook"
    ],
@@ -57241,7 +57262,7 @@
    "topic": "",
    "url": "notebooks/Uncertainties/uncertainties_main.html",
    "anchor": "",
-   "body": " uncertainties_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-ed",
+   "body": " uncertainties_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-back",
    "tags": [
     "notebook"
    ],
@@ -57257,7 +57278,7 @@
    "topic": "",
    "url": "notebooks/Work and Energy/potential-energy_main.html",
    "anchor": "",
-   "body": " potential-energy_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell",
+   "body": " potential-energy_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-b",
    "tags": [
     "notebook"
    ],
@@ -57273,7 +57294,7 @@
    "topic": "",
    "url": "notebooks/Work and Energy/work-and-energy_main.html",
    "anchor": "",
-   "body": " work-and-energy_main.executed pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-",
+   "body": " work-and-energy_main pre { line-height: 125%; } td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; } td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; } .highlight .hll { background-color: var(--jp-cell-editor-active-background) } .highlight { background: var(--jp-cell-editor-ba",
    "tags": [
     "notebook"
    ],
@@ -58057,7 +58078,7 @@
    "topic": "",
    "url": "quick-recaps/collisions.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Collisions and Momentum — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Collisions and Momentum — 5-Minute Recap — DTU 10060 Physics ☰Collisions and Momentum — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Collisions and MomentumHomeCollisions and Momentum · Quick recap (5-minute read)Collisions and MomentumRapid exam-focused revis",
+   "body": "Five-minute exam recap for Collisions and Momentum — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Collisions and Momentum — Quick recap — DTU 10060 Physics ☰Collisions and Momentum — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Collisions and MomentumHomeCollisions and Momentum · Quick recap (5-minute read)Collisions and MomentumRapid exam-focused revision",
    "tags": [
     "quick_recap"
    ],
@@ -58073,7 +58094,7 @@
    "topic": "",
    "url": "quick-recaps/electric-charges-fields.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Electric Charges and Fields — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electric Charges and Fields — 5-Minute Recap — DTU 10060 Physics ☰Electric Charges and Fields — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetElectricity relationships cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electric Charges and FieldsHomeElectric Charges and Fields · Quick recap (5-min",
+   "body": "Five-minute exam recap for Electric Charges and Fields — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electric Charges and Fields — Quick recap — DTU 10060 Physics ☰Electric Charges and Fields — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetElectricity relationships cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electric Charges and FieldsHomeElectric Charges and Fields · Quick recap (5-minute",
    "tags": [
     "quick_recap"
    ],
@@ -58089,7 +58110,7 @@
    "topic": "",
    "url": "quick-recaps/electric-potential-currents.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Electric Potential and Currents — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electric Potential and Currents — 5-Minute Recap — DTU 10060 Physics ☰Electric Potential and Currents — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetElectricity relationships cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electric Potential and CurrentsHomeElectric Potential and Currents ",
+   "body": "Five-minute exam recap for Electric Potential and Currents — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electric Potential and Currents — Quick recap — DTU 10060 Physics ☰Electric Potential and Currents — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetElectricity relationships cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electric Potential and CurrentsHomeElectric Potential and Currents · Q",
    "tags": [
     "quick_recap"
    ],
@@ -58105,7 +58126,7 @@
    "topic": "",
    "url": "quick-recaps/electromagnetic-induction.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Electromagnetic Induction — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electromagnetic Induction — 5-Minute Recap — DTU 10060 Physics ☰Electromagnetic Induction — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electromagnetic InductionHomeElectromagnetic Induction · Quick recap (5-minute read)Electromagnetic InductionRapid exam-f",
+   "body": "Five-minute exam recap for Electromagnetic Induction — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Electromagnetic Induction — Quick recap — DTU 10060 Physics ☰Electromagnetic Induction — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Electromagnetic InductionHomeElectromagnetic Induction · Quick recap (5-minute read)Electromagnetic InductionRapid exam-focu",
    "tags": [
     "quick_recap"
    ],
@@ -58121,7 +58142,7 @@
    "topic": "",
    "url": "quick-recaps/energy-conservation.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Energy Conservation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Energy Conservation — 5-Minute Recap — DTU 10060 Physics ☰Energy Conservation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / Energy ConservationHomeEnergy Conservation · Quick recap (5-minute read)Energy ConservationRapid exam-focused revision for Energy Conserv",
+   "body": "Five-minute exam recap for Energy Conservation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Energy Conservation — Quick recap — DTU 10060 Physics ☰Energy Conservation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / Energy ConservationHomeEnergy Conservation · Quick recap (5-minute read)Energy ConservationRapid exam-focused revision for Energy Conservati",
    "tags": [
     "quick_recap"
    ],
@@ -58137,7 +58158,7 @@
    "topic": "",
    "url": "quick-recaps/equations-of-motion.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Equations of Motion and Numerical Simulation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Equations of Motion and Numerical Simulation — 5-Minute Recap — DTU 10060 Physics ☰Equations of Motion and Numerical Simulation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Equations of Motion and Numerical SimulationHomeEquations of Mot",
+   "body": "Five-minute exam recap for Equations of Motion and Numerical Simulation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Equations of Motion and Numerical Simulation — Quick recap — DTU 10060 Physics ☰Equations of Motion and Numerical Simulation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Equations of Motion and Numerical SimulationHomeEquations of Motion",
    "tags": [
     "quick_recap"
    ],
@@ -58153,7 +58174,7 @@
    "topic": "",
    "url": "quick-recaps/forces.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Forces and Newton's Laws — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Forces and Newton's Laws — 5-Minute Recap — DTU 10060 Physics ☰Forces and Newton's Laws — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Forces and Newton's LawsHomeForces and Newton's Laws · Quick recap (5-minute read)Forces and Newton's LawsRapid exam-focused",
+   "body": "Five-minute exam recap for Forces and Newton's Laws — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Forces and Newton's Laws — Quick recap — DTU 10060 Physics ☰Forces and Newton's Laws — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Forces and Newton's LawsHomeForces and Newton's Laws · Quick recap (5-minute read)Forces and Newton's LawsRapid exam-focused re",
    "tags": [
     "quick_recap"
    ],
@@ -58169,7 +58190,7 @@
    "topic": "",
    "url": "quick-recaps/generators-motors.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Generators and Electric Motors — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Generators and Electric Motors — 5-Minute Recap — DTU 10060 Physics ☰Generators and Electric Motors — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Generators and Electric MotorsHomeGenerators and Electric Motors · Quick recap (5-minute read)Generators a",
+   "body": "Five-minute exam recap for Generators and Electric Motors — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Generators and Electric Motors — Quick recap — DTU 10060 Physics ☰Generators and Electric Motors — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Generators and Electric MotorsHomeGenerators and Electric Motors · Quick recap (5-minute read)Generators and ",
    "tags": [
     "quick_recap"
    ],
@@ -58185,7 +58206,7 @@
    "topic": "",
    "url": "quick-recaps/gravitation.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Gravitation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Gravitation — 5-Minute Recap — DTU 10060 Physics ☰Gravitation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / GravitationHomeGravitation · Quick recap (5-minute read)GravitationRapid exam-focused revision for Gravitation. The paragraph summary, three things to remember, ",
+   "body": "Five-minute exam recap for Gravitation — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Gravitation — Quick recap — DTU 10060 Physics ☰Gravitation — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / GravitationHomeGravitation · Quick recap (5-minute read)GravitationRapid exam-focused revision for Gravitation. The paragraph summary, three things to remember, for",
    "tags": [
     "quick_recap"
    ],
@@ -58201,7 +58222,7 @@
    "topic": "",
    "url": "quick-recaps/harmonic-motion.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Harmonic Motion and Oscillations — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Harmonic Motion and Oscillations — 5-Minute Recap — DTU 10060 Physics ☰Harmonic Motion and Oscillations — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Harmonic Motion and OscillationsHomeHarmonic Motion and Oscillations · Quick recap (5-minute read)Ha",
+   "body": "Five-minute exam recap for Harmonic Motion and Oscillations — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Harmonic Motion and Oscillations — Quick recap — DTU 10060 Physics ☰Harmonic Motion and Oscillations — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Harmonic Motion and OscillationsHomeHarmonic Motion and Oscillations · Quick recap (5-minute read)Harmo",
    "tags": [
     "quick_recap"
    ],
@@ -58217,7 +58238,7 @@
    "topic": "",
    "url": "quick-recaps/heat-pumps.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Heat Pumps and Refrigerators — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Heat Pumps and Refrigerators — 5-Minute Recap — DTU 10060 Physics ☰Heat Pumps and Refrigerators — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Heat Pumps and RefrigeratorsHomeHeat Pumps and Refrigerators · Quick recap (5-minute read)Heat Pumps and Refrige",
+   "body": "Five-minute exam recap for Heat Pumps and Refrigerators — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Heat Pumps and Refrigerators — Quick recap — DTU 10060 Physics ☰Heat Pumps and Refrigerators — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Heat Pumps and RefrigeratorsHomeHeat Pumps and Refrigerators · Quick recap (5-minute read)Heat Pumps and Refrigerat",
    "tags": [
     "quick_recap"
    ],
@@ -58233,7 +58254,7 @@
    "topic": "",
    "url": "quick-recaps/kinematics-1d.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Kinematics in One Dimension — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Kinematics in One Dimension — 5-Minute Recap — DTU 10060 Physics ☰Kinematics in One Dimension — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Kinematics in One DimensionHomeKinematics in One Dimension · Quick recap (5-minute read)Kinematics in One Dimension",
+   "body": "Five-minute exam recap for Kinematics in One Dimension — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Kinematics in One Dimension — Quick recap — DTU 10060 Physics ☰Kinematics in One Dimension — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Kinematics in One DimensionHomeKinematics in One Dimension · Quick recap (5-minute read)Kinematics in One DimensionRap",
    "tags": [
     "quick_recap"
    ],
@@ -58249,7 +58270,7 @@
    "topic": "",
    "url": "quick-recaps/kinematics-2d.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Kinematics in Two Dimensions — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Kinematics in Two Dimensions — 5-Minute Recap — DTU 10060 Physics ☰Kinematics in Two Dimensions — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Kinematics in Two DimensionsHomeKinematics in Two Dimensions · Quick recap (5-minute read)Kinematics in Two Dime",
+   "body": "Five-minute exam recap for Kinematics in Two Dimensions — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Kinematics in Two Dimensions — Quick recap — DTU 10060 Physics ☰Kinematics in Two Dimensions — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Kinematics in Two DimensionsHomeKinematics in Two Dimensions · Quick recap (5-minute read)Kinematics in Two Dimensi",
    "tags": [
     "quick_recap"
    ],
@@ -58265,7 +58286,7 @@
    "topic": "",
    "url": "quick-recaps/magnetic-fields-forces.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Magnetic Fields and Forces — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Magnetic Fields and Forces — 5-Minute Recap — DTU 10060 Physics ☰Magnetic Fields and Forces — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Magnetic Fields and ForcesHomeMagnetic Fields and Forces · Quick recap (5-minute read)Magnetic Fields and ForcesRapid ",
+   "body": "Five-minute exam recap for Magnetic Fields and Forces — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Magnetic Fields and Forces — Quick recap — DTU 10060 Physics ☰Magnetic Fields and Forces — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Magnetic Fields and ForcesHomeMagnetic Fields and Forces · Quick recap (5-minute read)Magnetic Fields and ForcesRapid exa",
    "tags": [
     "quick_recap"
    ],
@@ -58281,7 +58302,7 @@
    "topic": "",
    "url": "quick-recaps/potential-energy.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Potential Energy and Conservative Forces — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Potential Energy and Conservative Forces — 5-Minute Recap — DTU 10060 Physics ☰Potential Energy and Conservative Forces — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Potential Energy and Conservative ForcesHomePotential Energy and Conservativ",
+   "body": "Five-minute exam recap for Potential Energy and Conservative Forces — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Potential Energy and Conservative Forces — Quick recap — DTU 10060 Physics ☰Potential Energy and Conservative Forces — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Potential Energy and Conservative ForcesHomePotential Energy and Conservative F",
    "tags": [
     "quick_recap"
    ],
@@ -58297,7 +58318,7 @@
    "topic": "",
    "url": "quick-recaps/rotation.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Rotation, Torque and Angular Momentum — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Rotation, Torque and Angular Momentum — 5-Minute Recap — DTU 10060 Physics ☰Rotation, Torque and Angular Momentum — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Rotation, Torque and Angular MomentumHomeRotation, Torque and Angular Momentum · Quic",
+   "body": "Five-minute exam recap for Rotation, Torque and Angular Momentum — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Rotation, Torque and Angular Momentum — Quick recap — DTU 10060 Physics ☰Rotation, Torque and Angular Momentum — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Rotation, Torque and Angular MomentumHomeRotation, Torque and Angular Momentum · Quick r",
    "tags": [
     "quick_recap"
    ],
@@ -58313,7 +58334,7 @@
    "topic": "",
    "url": "quick-recaps/sources-magnetic-field.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Sources of Magnetic Fields — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Sources of Magnetic Fields — 5-Minute Recap — DTU 10060 Physics ☰Sources of Magnetic Fields — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Sources of Magnetic FieldsHomeSources of Magnetic Fields · Quick recap (5-minute read)Sources of Magnetic FieldsRapid ",
+   "body": "Five-minute exam recap for Sources of Magnetic Fields — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Sources of Magnetic Fields — Quick recap — DTU 10060 Physics ☰Sources of Magnetic Fields — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Sources of Magnetic FieldsHomeSources of Magnetic Fields · Quick recap (5-minute read)Sources of Magnetic FieldsRapid exa",
    "tags": [
     "quick_recap"
    ],
@@ -58329,7 +58350,7 @@
    "topic": "",
    "url": "quick-recaps/sustainability-flywheels.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Sustainability and Flywheel Energy Storage — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Sustainability and Flywheel Energy Storage — 5-Minute Recap — DTU 10060 Physics ☰Sustainability and Flywheel Energy Storage — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / Sustainability and Flywheel Energy StorageHomeSustainability and Fly",
+   "body": "Five-minute exam recap for Sustainability and Flywheel Energy Storage — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Sustainability and Flywheel Energy Storage — Quick recap — DTU 10060 Physics ☰Sustainability and Flywheel Energy Storage — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readMEDIUM / Sustainability and Flywheel Energy StorageHomeSustainability and Flywhe",
    "tags": [
     "quick_recap"
    ],
@@ -58345,7 +58366,7 @@
    "topic": "",
    "url": "quick-recaps/thermodynamics.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Thermodynamics — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Thermodynamics — 5-Minute Recap — DTU 10060 Physics ☰Thermodynamics — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetVisual cheatsheet (processes)All topicsExam cardSearch Priority: · 5-minute readHIGH / ThermodynamicsHomeThermodynamics · Quick recap (5-minute read)ThermodynamicsRapid exam-focused revision for Thermodynamics. T",
+   "body": "Five-minute exam recap for Thermodynamics — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Thermodynamics — Quick recap — DTU 10060 Physics ☰Thermodynamics — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetVisual cheatsheet (processes)All topicsExam cardSearch Priority: · 5-minute readHIGH / ThermodynamicsHomeThermodynamics · Quick recap (5-minute read)ThermodynamicsRapid exam-focused revision for Thermodynamics. The ",
    "tags": [
     "quick_recap"
    ],
@@ -58361,7 +58382,7 @@
    "topic": "",
    "url": "quick-recaps/uncertainties.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Uncertainties and Experimental Method — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Uncertainties and Experimental Method — 5-Minute Recap — DTU 10060 Physics ☰Uncertainties and Experimental Method — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Uncertainties and Experimental MethodHomeUncertainties and Experimental Method · Quic",
+   "body": "Five-minute exam recap for Uncertainties and Experimental Method — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Uncertainties and Experimental Method — Quick recap — DTU 10060 Physics ☰Uncertainties and Experimental Method — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Uncertainties and Experimental MethodHomeUncertainties and Experimental Method · Quick r",
    "tags": [
     "quick_recap"
    ],
@@ -58377,7 +58398,7 @@
    "topic": "",
    "url": "quick-recaps/work-and-energy.html",
    "anchor": "",
-   "body": "Five-minute exam recap for Work, Energy and Power — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Work, Energy and Power — 5-Minute Recap — DTU 10060 Physics ☰Work, Energy and Power — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Work, Energy and PowerHomeWork, Energy and Power · Quick recap (5-minute read)Work, Energy and PowerRapid exam-focused revision fo",
+   "body": "Five-minute exam recap for Work, Energy and Power — DTU 10060 Physics (PG). Summary, three things to remember, formula flash, exam traps and next topic. Work, Energy and Power — Quick recap — DTU 10060 Physics ☰Work, Energy and Power — Quick RecapTheme DTU 10060 PhysicsLearning ecosystemThis recap In one paragraph3 things to rememberFormula flashExam trapsNext topicRelated Full topic pageFormula cheatsheetAll topicsExam cardSearch Priority: · 5-minute readHIGH / Work, Energy and PowerHomeWork, Energy and Power · Quick recap (5-minute read)Work, Energy and PowerRapid exam-focused revision for W",
    "tags": [
     "quick_recap"
    ],
