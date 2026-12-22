@@ -13,13 +13,13 @@
  "detail": [
   {
    "slug": "kinematics-1d",
-   "frames": 22,
+   "frames": 21,
    "problems": [],
-   "seconds": 1.7
+   "seconds": 1.6
   },
   {
    "slug": "kinematics-2d",
-   "frames": 14,
+   "frames": 15,
    "problems": [],
    "seconds": 2.2
   },
@@ -31,7 +31,7 @@
   },
   {
    "slug": "forces",
-   "frames": 22,
+   "frames": 23,
    "problems": [],
    "seconds": 1.7
   },
@@ -39,13 +39,13 @@
    "slug": "equations-of-motion",
    "frames": 13,
    "problems": [],
-   "seconds": 2.5
+   "seconds": 2.4
   },
   {
    "slug": "work-and-energy",
    "frames": 10,
    "problems": [],
-   "seconds": 2.7
+   "seconds": 2.8
   },
   {
    "slug": "potential-energy",
@@ -67,9 +67,9 @@
   },
   {
    "slug": "rotation",
-   "frames": 22,
+   "frames": 24,
    "problems": [],
-   "seconds": 1.7
+   "seconds": 1.6
   },
   {
    "slug": "harmonic-motion",
@@ -81,23 +81,23 @@
    "slug": "gravitation",
    "frames": 23,
    "problems": [],
-   "seconds": 1.8
+   "seconds": 1.7
   },
   {
    "slug": "thermodynamics",
-   "frames": 23,
+   "frames": 22,
    "problems": [],
    "seconds": 1.5
   },
   {
    "slug": "heat-pumps",
-   "frames": 17,
+   "frames": 16,
    "problems": [],
-   "seconds": 1.9
+   "seconds": 1.8
   },
   {
    "slug": "sustainability-flywheels",
-   "frames": 24,
+   "frames": 23,
    "problems": [],
    "seconds": 1.4
   },
@@ -105,13 +105,13 @@
    "slug": "electric-charges-fields",
    "frames": 22,
    "problems": [],
-   "seconds": 1.8
+   "seconds": 1.9
   },
   {
    "slug": "electric-potential-currents",
    "frames": 23,
    "problems": [],
-   "seconds": 1.6
+   "seconds": 1.7
   },
   {
    "slug": "magnetic-fields-forces",
@@ -121,15 +121,15 @@
   },
   {
    "slug": "sources-magnetic-field",
-   "frames": 19,
+   "frames": 18,
    "problems": [],
-   "seconds": 1.9
+   "seconds": 2.1
   },
   {
    "slug": "electromagnetic-induction",
-   "frames": 21,
+   "frames": 18,
    "problems": [],
-   "seconds": 1.7
+   "seconds": 1.6
   },
   {
    "slug": "generators-motors",

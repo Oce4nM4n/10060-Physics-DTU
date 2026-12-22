@@ -1,8 +1,8 @@
 {
  "version": 1,
- "generated": "2026-12-21T20:54:27.667263+00:00",
+ "generated": "2026-12-22T05:38:04.923479+00:00",
  "counts": {
-  "calculator": 118,
+  "calculator": 123,
   "cheatsheet": 27,
   "exam": 16,
   "exam_mode": 30,
@@ -3149,6 +3149,91 @@
    "topic": "electric-charges-fields",
    "url": "topics/electric-charges-fields/index.html",
    "anchor": "calc-slot-null-points",
+   "body": "",
+   "tags": [
+    "electric-charges-fields",
+    "calculator"
+   ],
+   "level": "",
+   "meta": {},
+   "kind": "topic"
+  },
+  {
+   "id": "calc:electric-charges-fields:calc-slot-uniform-field-motion",
+   "type": "calculator",
+   "title": "calc-slot-uniform-field-motion",
+   "subtitle": "",
+   "topic": "electric-charges-fields",
+   "url": "topics/electric-charges-fields/index.html",
+   "anchor": "calc-slot-uniform-field-motion",
+   "body": "",
+   "tags": [
+    "electric-charges-fields",
+    "calculator"
+   ],
+   "level": "",
+   "meta": {},
+   "kind": "topic"
+  },
+  {
+   "id": "calc:electric-charges-fields:calc-slot-pair-energy",
+   "type": "calculator",
+   "title": "calc-slot-pair-energy",
+   "subtitle": "",
+   "topic": "electric-charges-fields",
+   "url": "topics/electric-charges-fields/index.html",
+   "anchor": "calc-slot-pair-energy",
+   "body": "",
+   "tags": [
+    "electric-charges-fields",
+    "calculator"
+   ],
+   "level": "",
+   "meta": {},
+   "kind": "topic"
+  },
+  {
+   "id": "calc:electric-charges-fields:calc-slot-surface-field",
+   "type": "calculator",
+   "title": "calc-slot-surface-field",
+   "subtitle": "",
+   "topic": "electric-charges-fields",
+   "url": "topics/electric-charges-fields/index.html",
+   "anchor": "calc-slot-surface-field",
+   "body": "",
+   "tags": [
+    "electric-charges-fields",
+    "calculator"
+   ],
+   "level": "",
+   "meta": {},
+   "kind": "topic"
+  },
+  {
+   "id": "calc:electric-charges-fields:calc-slot-field-superposition",
+   "type": "calculator",
+   "title": "calc-slot-field-superposition",
+   "subtitle": "",
+   "topic": "electric-charges-fields",
+   "url": "topics/electric-charges-fields/index.html",
+   "anchor": "calc-slot-field-superposition",
+   "body": "",
+   "tags": [
+    "electric-charges-fields",
+    "calculator"
+   ],
+   "level": "",
+   "meta": {},
+   "kind": "topic"
+  },
+  {
+   "id": "calc:electric-charges-fields:calc-slot-coulomb-force",
+   "type": "calculator",
+   "title": "calc-slot-coulomb-force",
+   "subtitle": "",
+   "topic": "electric-charges-fields",
+   "url": "topics/electric-charges-fields/index.html",
+   "anchor": "calc-slot-coulomb-force",
    "body": "",
    "tags": [
     "electric-charges-fields",

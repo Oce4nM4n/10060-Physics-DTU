@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-21T20:54:27.667263+00:00",
+ "generated": "2026-12-22T05:38:04.923479+00:00",
  "files_parsed": 152,
- "records": 2615,
+ "records": 2620,
  "counts_by_type": {
-  "calculator": 118,
+  "calculator": 123,
   "cheatsheet": 27,
   "exam": 16,
   "exam_mode": 30,
@@ -19,8 +19,8 @@
   "tool": 81,
   "topic": 22
  },
- "bytes": 3335958,
- "anchors_checked": 2615,
+ "bytes": 3338106,
+ "anchors_checked": 2620,
  "anchors_dropped": 0,
  "dropped_examples": [],
  "pages_skipped": [
