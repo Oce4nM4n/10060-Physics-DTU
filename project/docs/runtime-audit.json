@@ -3,19 +3,19 @@
  "page": "project/web/_qa/runtime_audit.html",
  "method": "every topic page is opened as the top-level document, its calculators are solved on their defaults and on an out-of-range input, its simulation controls are perturbed, its canvases are sampled for painted pixels, its KaTeX is counted and its exercise ids are counted",
  "run": {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "driver": "headless Chromium driven by project/tools/run_runtime_audit.py; the site is served by an http.server thread inside the same process (the sandbox blocks cross-process loopback).  Each topic page is the top-level document, because a hidden iframe is not painted and therefore gets no animation frames - the simulations are painted from an animation loop and could not be judged inside one.",
   "frames": "the number of animation frames the browser actually delivered to the page in 400 ms; the simulation checks are only run when this is at least 3"
  },
  "pages": 21,
- "clean": 19,
- "problems": 2,
+ "clean": 21,
+ "problems": 0,
  "detail": [
   {
    "slug": "kinematics-1d",
-   "frames": 21,
+   "frames": 22,
    "problems": [],
-   "seconds": 1.6
+   "seconds": 1.7
   },
   {
    "slug": "kinematics-2d",
@@ -31,7 +31,7 @@
   },
   {
    "slug": "forces",
-   "frames": 21,
+   "frames": 22,
    "problems": [],
    "seconds": 1.7
   },
@@ -45,19 +45,19 @@
    "slug": "work-and-energy",
    "frames": 10,
    "problems": [],
-   "seconds": 2.8
+   "seconds": 2.7
   },
   {
    "slug": "potential-energy",
    "frames": 23,
    "problems": [],
-   "seconds": 1.7
+   "seconds": 1.8
   },
   {
    "slug": "energy-conservation",
    "frames": 23,
    "problems": [],
-   "seconds": 1.6
+   "seconds": 1.7
   },
   {
    "slug": "collisions",
@@ -67,9 +67,9 @@
   },
   {
    "slug": "rotation",
-   "frames": 23,
+   "frames": 22,
    "problems": [],
-   "seconds": 1.6
+   "seconds": 1.7
   },
   {
    "slug": "harmonic-motion",
@@ -81,41 +81,37 @@
    "slug": "gravitation",
    "frames": 23,
    "problems": [],
-   "seconds": 1.7
+   "seconds": 1.8
   },
   {
    "slug": "thermodynamics",
-   "frames": 22,
+   "frames": 23,
    "problems": [],
    "seconds": 1.5
   },
   {
    "slug": "heat-pumps",
-   "frames": 16,
-   "problems": [
-    "heat-pump-second-law-check: field 1 has no unit (\"Measured heat-pump COP\")"
-   ],
+   "frames": 17,
+   "problems": [],
    "seconds": 1.9
   },
   {
    "slug": "sustainability-flywheels",
-   "frames": 23,
+   "frames": 24,
    "problems": [],
    "seconds": 1.4
   },
   {
    "slug": "electric-charges-fields",
-   "frames": 21,
-   "problems": [
-    "only 1 calculator panel(s) mounted"
-   ],
+   "frames": 22,
+   "problems": [],
    "seconds": 1.8
   },
   {
    "slug": "electric-potential-currents",
-   "frames": 19,
+   "frames": 23,
    "problems": [],
-   "seconds": 1.7
+   "seconds": 1.6
   },
   {
    "slug": "magnetic-fields-forces",
@@ -125,19 +121,19 @@
   },
   {
    "slug": "sources-magnetic-field",
-   "frames": 18,
+   "frames": 19,
    "problems": [],
    "seconds": 1.9
   },
   {
    "slug": "electromagnetic-induction",
-   "frames": 22,
+   "frames": 21,
    "problems": [],
-   "seconds": 1.6
+   "seconds": 1.7
   },
   {
    "slug": "generators-motors",
-   "frames": 23,
+   "frames": 22,
    "problems": [],
    "seconds": 1.6
   }
