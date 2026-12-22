@@ -22,7 +22,7 @@ const INDEX_PATH = path.join(WEB, "search-index.json");
 
 // Expected record counts, as produced by project/tools/build_search_index.py.
 const EXPECTED_COUNTS = {
-  topic: 22, section: 825, formula: 665, simulation: 63, calculator: 118,
+  topic: 22, section: 825, formula: 665, simulation: 63, calculator: 123,
   exercise: 525, hard_question: 95, tool: 81, notebook: 96, exam: 16,
   exam_mode: 30, graph_node: 30, cheatsheet: 27, quick_recap: 21, glossary: 1
 };
